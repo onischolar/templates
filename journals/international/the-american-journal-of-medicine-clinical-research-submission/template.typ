@@ -141,7 +141,7 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; see Figure Legends after the references. Choose Export mode → Separate figures to view the original.]}else{[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; see Figure Legends after the references.]}else{[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact({raw-data(t);block(above:6pt)[Unnumbered table follows the references.]})
   let body-art(kind,legend:false)=context {
@@ -235,16 +235,16 @@
     for (k,label,export-name) in (("clinical-significance",[Clinical Significance],[Clinical significance]),("signed-disclosure",[Conflict of Interest],[Conflict of interest statement])) {
       if has(s(k)) and (k!="signed-disclosure" or named) {
         if complete {pagebreak(weak:true);field(label,s(k))}
-        else {block(above:8pt)[#label is supplied separately. Select Export mode → #export-name.]}
+        else {block(above:8pt)[#label is supplied separately.]}
       }
     }
     if has-supp {
       if complete {pagebreak(weak:true);supplements()}
-      else {block(above:8pt)[Supplementary material is submitted separately. Select Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary material is submitted separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is submitted separately. Select Export mode → Cover letter.]}
+      else {block(above:8pt)[Cover letter is submitted separately.]}
     }
   }
 }

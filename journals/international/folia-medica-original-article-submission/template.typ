@@ -254,6 +254,6 @@
     refs()
     if mode!="text-only"{replay(kind:image);replay(kind:table);field([Figure legends],s("figure-legends"))}else{figure-legends();block([Tables and figures are supplied in the separate artwork files.])}
     if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))){if mode=="complete"{pagebreak(weak:true);supplementary()}else{block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately. Choose Supplementary material.])}}
-    if named and has(s("cover-letter")){if mode=="complete"{field([Cover letter],s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,[Choose Cover letter to export the letter.])}}
+    if named and has(s("cover-letter")){if mode=="complete"{field([Cover letter],s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,[The cover letter is supplied separately.])}}
   }
 }

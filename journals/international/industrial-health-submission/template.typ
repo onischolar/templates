@@ -214,11 +214,11 @@
     title(show-names:true)
     if has(s("body")) or has(s("abstract")){pagebreak(weak:true)}
     if has(s("abstract")){
-      if type-name=="letter" and mode=="main"{block(width:100%,[Letters do not require an abstract. Select Complete review copy to inspect the supplied abstract.])}
+      if type-name=="letter" and mode=="main"{block(width:100%,[Letters do not require an abstract.])}
       else{heading(numbering:none)[Abstract];{show parbreak: [ ];s("abstract")};parbreak()}
     }
     if terms.len()>0{
-      if type-name=="letter" and mode=="main"{block(width:100%,[Letters do not require keywords. Select Complete review copy to inspect them.])}
+      if type-name=="letter" and mode=="main"{block(width:100%,[Letters do not require keywords.])}
       else{block(width:100%,[#strong[Key words: ] #terms.map(k=>if k.len()>0{(if k.len()>0 {upper(k.clusters().first())+k.clusters().slice(1).join()} else {k})}else{k}).join(", ")])}
     }
     if mode=="main" {
@@ -239,11 +239,11 @@
     }
     if has(s("supporting-information")){
       if mode=="complete"{section("supporting-information","Supplementary material")}
-      else{block(width:100%,oni-export-notice("Supporting information: Submit this separately. Select “Supplementary material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{block(width:100%,oni-export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。"))}
     }
     if named and has(s("cover-letter")){
       if mode=="complete"{section("cover-letter","Cover letter")}
-      else{oni-export-notice("Cover letter: Submit this separately. Select “Cover letter” under Export file to create it.", "投稿信需另交。请在“导出文件”中选择“投稿信”生成文件。", "投稿信須另行提交。請在「匯出檔案」中選擇「投稿信」產生檔案。")}
+      else{oni-export-notice("Cover letter: Submit this separately.", "投稿信需另交。", "投稿信須另行提交。")}
     }
   }
   if mode in ("figures","tables","legends"){

@@ -129,7 +129,7 @@
   field([Data availability],if named{"data-availability"}else{"data-availability-blind"})
   if named{field([AI use disclosure],"ai-declaration")}else{field([AI use disclosure],"ai-declaration-blind")}
   field([Data and software references],"data-references")
-  if mode=="complete"{refs()}else if has(s("bib_manual")){block(width:100%,[The journal uses footnote citations. The manually entered reference list is included in the Reference checking copy.])}
+  if mode=="complete"{refs()}else if has(s("bib_manual")){s("bib_manual");parbreak()}
   if mode=="complete"{
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
     if named and (has(s("cover-letter")) or has(s("author-biography"))){pagebreak(weak:true);cover()}

@@ -101,7 +101,7 @@
       let number=numbering(f.numbering,n)
       [#metadata((kind:f.kind,n:number,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,alt:p.body.at("alt",default:none)))<display-record>]
       if not export {
-        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the illustration separately using Figures under Export file.]}]))
+        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the original illustration separately.]}]))
       }
     }
   }
@@ -196,12 +196,12 @@
     section("Data availability",if meta.is_blind{"data-availability-blind"}else{"data-availability"})
     section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process","ai-declaration")
     refs()
-    if has(s("highlights")){if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights is submitted separately. Select Highlights under Export file.])}}
-    if has(s("graphical-abstract")){if mode=="review-copy"{section("Graphical abstract","graphical-abstract")}else{notice([Graphical abstract is submitted separately. Select Graphical abstract under Export file.])}}
-    if has(s("author-biographies")){if mode=="review-copy"{section("Author biographies","author-biographies")}else{notice([Author biographies is submitted separately. Select Author biographies under Export file.])}}
-    if has(s("author-photographs")){if mode=="review-copy"{section("Author photographs","author-photographs")}else{notice([Author photographs are submitted separately. Select Author photographs under Export file.])}}
+    if has(s("highlights")){if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights is submitted separately.])}}
+    if has(s("graphical-abstract")){if mode=="review-copy"{section("Graphical abstract","graphical-abstract")}else{notice([Graphical abstract is submitted separately.])}}
+    if has(s("author-biographies")){if mode=="review-copy"{section("Author biographies","author-biographies")}else{notice([Author biographies is submitted separately.])}}
+    if has(s("author-photographs")){if mode=="review-copy"{section("Author photographs","author-photographs")}else{notice([Author photographs are submitted separately.])}}
     if has(s("supplement")){
-      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately. Select Supplementary material under Export file.])}
+      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately.])}
     }
   }
 }

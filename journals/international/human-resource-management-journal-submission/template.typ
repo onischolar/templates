@@ -252,7 +252,7 @@
         deferred(image)
         section("Figure captions","figure-legends")
       }
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Supplementary material is supplied separately.","补充材料另交。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Supplementary material is supplied separately.","补充材料另交。","本稿件不包含獨立補充材料。")}}
       if mode=="review-copy" {section("Figures","figures");section("Tables","tables");section("Figure captions","figure-legends")}
     }
     }

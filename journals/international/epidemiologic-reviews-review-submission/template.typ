@@ -79,7 +79,7 @@
     if p==none{return f}
     let n=art-n(f)
     pdf.artifact([#metadata((kind:f.kind,n:n,lab:if f.numbering!=none{numbering(f.numbering,n)}else{none},numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
-    if mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} #if f.kind==table{[appears after References.]}else{[has a legend after References; select Export mode → Separate figures for the image.]}]}
+    if mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} #if f.kind==table{[appears after References.]}else{[has a legend after References; the original image is supplied separately.]}]}
   }
   let record-table(t)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>#if mode not in ("figures","tables") {[Unnumbered table appears after References.]}])
 
@@ -176,6 +176,6 @@
     refs()
     print-appendix()
     replay(table);if complete{replay(image)}else{replay(image,legends:true)};field([Figure legends],s("figure-legends"))
-    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}
+    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately.]}}
   }
 }

@@ -125,7 +125,7 @@
     if not named or not present("data-availability"){section("Data availability","data-availability-blind")}
     section("Notes: AI use declaration",if meta.is_blind and present("ai-declaration-blind"){"ai-declaration-blind"}else if present("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"})
       refs()
-      if mode=="review-copy" {appendix()} else {if present("appendix") {notice("Separate appendix is not included in this manuscript. Select Separate appendix to view or export it.","本稿件不包含独立附录。请选择“独立附录”查看或导出。","本稿件不包含獨立附錄。請選擇「獨立附錄」查看或匯出。")}}
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {appendix()} else {if present("appendix") {notice("Separate appendix is not included in this manuscript.","本稿件不包含独立附录。请选择“独立附录”查看或导出。","本稿件不包含獨立附錄。請選擇「獨立附錄」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript.","本稿件不包含独立补充材料。","本稿件不包含獨立補充材料。")}}
     }
 }

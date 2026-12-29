@@ -95,7 +95,7 @@
     if f.kind==image and mode in ("main","revision"){
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. Choose Tables to export it.])
+      notice([Table #shownum(f): submit the editable table separately.])
     }
   }
   let record-table(t) = context {
@@ -220,7 +220,7 @@
    
   refs()
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information: Supplied separately.])}
   
   if mode=="revision"{
     if has(s("tables")){show figure.where(kind:table):record;show table:record-table;s("tables")}

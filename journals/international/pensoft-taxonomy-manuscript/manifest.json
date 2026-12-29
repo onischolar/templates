@@ -1,0 +1,144 @@
+{
+  "id": "pensoft-taxonomy-manuscript",
+  "name": {
+    "zh": "Pensoft 分类学期刊投稿稿",
+    "en": "Pensoft Taxonomy Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 MycoKeys、PhytoKeys 和 ZooKeys 的投稿稿及独立图件、图注与补充材料。",
+    "en": "For MycoKeys, PhytoKeys and ZooKeys submissions, with separate artwork, figure legends and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pensoft-taxonomy-manuscript/citation.csl",
+  "reference": {
+    "label": "MycoKeys Author Guidelines",
+    "url": "https://mycokeys.pensoft.net/about"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿主稿含文末图题、表格随文；原图及补材另交。完整核对稿保留图。",
+        "en": "Main has figure legends after references and inline tables. Artwork and supplements separate; complete proof keeps images."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "keyword_order": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "关键词按字母排序",
+        "en": "Alphabetical keywords"
+      },
+      "description": {
+        "zh": "ZooKeys 要求按字母序。",
+        "en": "ZooKeys requires alphabetical order."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "consortium-members",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "supplement-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "ethics",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "consortium-members"
+    ]
+  },
+  "class": "article"
+}

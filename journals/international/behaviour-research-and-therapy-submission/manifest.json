@@ -1,0 +1,275 @@
+{
+  "id": "behaviour-research-and-therapy-submission",
+  "name": {
+    "zh": "《行为研究与治疗》投稿稿",
+    "en": "Behaviour Research and Therapy Manuscript"
+  },
+  "description": {
+    "zh": "研究论文和短篇报告投稿，全文12磅双倍行距、APA7引文，支持独立图件与声明。",
+    "en": "Full-length and short research submissions, with 12-point double spacing, APA references, separate artwork and declarations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/behaviour-research-and-therapy-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/behaviour-research-and-therapy/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "biography",
+        "figures",
+        "captions",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "biography": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "单匿名投稿使用具名主稿；可独立导出原图、图说明、研究亮点和补充材料。",
+        "en": "For single-anonymous review use a named manuscript. Export artwork, captions, highlights and supplement separately."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "正文图件",
+        "en": "Artwork in main manuscript"
+      },
+      "options": [
+        "separate",
+        "embedded"
+      ],
+      "default": "embedded",
+      "optionLabels": {
+        "separate": {
+          "zh": "原图另交（正文保留图题）",
+          "en": "Separate artwork (captions in text)"
+        },
+        "embedded": {
+          "zh": "图文同排（原图仍可另交）",
+          "en": "Embedded figures (originals separate if required)"
+        }
+      },
+      "description": {
+        "zh": "按目标期刊要求选择。",
+        "en": "Choose the layout requested by the target journal."
+      }
+    },
+    "section_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文标题编号",
+        "en": "Numbered section headings"
+      },
+      "default": false,
+      "description": {
+        "zh": "选择按 1、1.1 编号的标题或不编号的标题。",
+        "en": "Number body headings as 1, 1.1, etc., or use unnumbered headings."
+      }
+    },
+    "print_author_orcids": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者 ORCID",
+        "en": "Author ORCID identifiers"
+      },
+      "default": true,
+      "description": {
+        "zh": "在具名题名页显示每位作者填写的 ORCID。",
+        "en": "Print each author’s supplied ORCID on the named title page if the journal requires it."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册机构及编号。",
+        "en": "Registry and registration number for a clinical trial."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "supplementary",
+    "highlights",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "biography",
+    "graphical-abstract",
+    "cover-letter",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "biography",
+      "data-description",
+      "impact-statement",
+      "vitae",
+      "data-responsibility",
+      "data-origin",
+      "data-sharing-contact",
+      "proprietary-restrictions",
+      "cover-fit",
+      "cover-ai",
+      "apa-confirmation",
+      "ai-declaration",
+      "cover-letter",
+      "present-address"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

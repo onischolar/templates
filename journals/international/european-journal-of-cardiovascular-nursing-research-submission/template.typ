@@ -118,9 +118,9 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only and notice {[#f.supplement #if num!=none {num} #if mode=="complete"{[appears after References.]}else if f.kind==table{[is supplied separately. Select Export mode → Separate tables.]}else{[is supplied separately. Select Export mode → Separate figures.]}]}
+      if not only and notice {[#f.supplement #if num!=none {num} #if mode=="complete"{[appears after References.]}else if f.kind==table{[is supplied separately.]}else{[is supplied separately.]}]}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only and notice {[#if mode=="complete" {[Unnumbered table appears after References.]}else{[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}]}])
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only and notice {[#if mode=="complete" {[Unnumbered table appears after References.]}else{[Unnumbered table is supplied separately.]}]}])
     if only {
       show text:none
       show raw:none
@@ -189,9 +189,9 @@
     if mode=="complete"{replay(table);replay(image)}
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{block(width:100%)[Supplementary material is submitted separately.]}
     }
-    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{block(width:100%)[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{block(width:100%)[Graphical abstract is submitted separately.]}}
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }
 }

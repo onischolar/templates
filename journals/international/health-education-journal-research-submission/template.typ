@@ -177,6 +177,6 @@
     refs()
     s("tables");s("figures");field([Figure legends],s("figure-legends"))
     appendix()
-    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}
+    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately.]}}
   }
 }

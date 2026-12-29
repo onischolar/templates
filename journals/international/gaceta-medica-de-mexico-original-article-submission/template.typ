@@ -248,6 +248,6 @@
     figure-legends()
     if complete{replay(kind:image)}
     if supplied{if complete{pagebreak(weak:true);supplementary()}else{block(width:100%,above:6pt,below:6pt,l([El material suplementario se exporta por separado. Seleccione Material suplementario.],[Supplementary material is supplied separately. Choose Supplementary material.]))}}
-    if named and has(s("cover-letter")){if complete{field(l([Carta de presentación],[Cover letter]),s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,l([Seleccione Carta de presentación para exportar la carta.],[Choose Cover letter to export the letter.]))}}
+    if named and has(s("cover-letter")){if complete{field(l([Carta de presentación],[Cover letter]),s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,l([Seleccione Carta de presentación para exportar la carta.],[The cover letter is supplied separately.]))}}
   }
 }

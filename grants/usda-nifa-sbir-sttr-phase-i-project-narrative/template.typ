@@ -78,11 +78,11 @@
   if mode in ("description",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
     let lang = meta.at("lang", default: "en-US")
     let code = meta.at("lang_code", default: "en")
-    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，提交前請切換至「项目摘要」查看並依申請規定處理。" }
-      else if code == "zh" { "此导出件不包含摘要，提交前请切换至“项目摘要”查看并按申请规定处理。" }
-      else if code == "ja" { "この出力には要約が含まれていません。提出前に「Summary / Abstract」へ切り替えて確認してください。" }
-      else if code == "fr" { "Résumé ne figure pas dans cet export — choisissez Summary / Abstract pour le vérifier avant soumission." }
-      else { "Abstract not included in this export — choose Summary / Abstract to review it before submission." }
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，摘要另交。" }
+      else if code == "zh" { "此导出件不包含摘要，摘要另交。" }
+      else if code == "ja" { "この出力には要約が含まれていません。要約は別途提出します。" }
+      else if code == "fr" { "Résumé ne figure pas dans cet export — fourni séparément." }
+      else { "Abstract not included in this export — supplied separately." }
     block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
   }
   let omitted(msg, cn, tw, ja, fr) = {
@@ -96,9 +96,9 @@
     block(width: 100%, above: 5pt, below: 3pt, inset: 5pt, stroke: .5pt, text(notice))
   }
   if mode in ("description", "summary", "budget",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
-    omitted("References are submitted separately. Select “Bibliography” in the export options to create the reference list.", "参考文献需另交，请在导出选项中选择“参考文献”生成文献表。", "參考文獻須另行提交，請在匯出選項中選擇「參考文獻」產生文獻表。", "参考文献は別途提出します。出力設定で「Bibliography」を選択してください。", "Les références sont à fournir séparément. Sélectionnez « Bibliography » dans les options d’export pour créer la liste.")
+    omitted("References are submitted separately.", "参考文献需另交。", "參考文獻須另行提交。", "参考文献は別途提出します。", "Les références sont à fournir séparément.")
   }
   if mode in ("description",) and (has(s("budget"))) {
-    omitted("This section is submitted separately. Select “Budget Justification” in the export options to create it.", "此部分需另交，请在导出选项中选择“经费说明”生成。", "此部分須另行提交，請在匯出選項中選擇「經費說明」產生。", "この部分は別途提出します。出力設定で「Budget Justification」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Budget Justification » dans les options d’export.")
+    omitted("This section is submitted separately.", "此部分需另交。", "此部分須另行提交。", "この部分は別途提出します。", "Cette section est à fournir séparément.")
   }
 }

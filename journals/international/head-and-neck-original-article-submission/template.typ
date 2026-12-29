@@ -232,7 +232,7 @@
     if mode=="complete"{appendices();supplement()}
     else if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){
       field([Supplementary captions],s("supplementary-caption"))
-      [Supplementary files and appendices are submitted separately. Choose Export file → Supplementary material.]
+      [Supplementary files and appendices are submitted separately.]
     }
   }
 }

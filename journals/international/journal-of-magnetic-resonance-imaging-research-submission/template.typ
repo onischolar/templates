@@ -230,18 +230,18 @@
       context if query(<submission-art>).any(m=>m.value.kind==image) or has(s("figure-legends")) {pagebreak(weak:true);heading[Figure legends]}
       deferred-art(image)
       if has(s("figure-legends")) {s("figure-legends");parbreak()}
-      context if query(<submission-art>).any(m=>m.value.kind==image) {block(above:8pt)[Submit original artwork separately. Choose Export mode → Separate artwork; all manuscript figures are included automatically.]}
+      context if query(<submission-art>).any(m=>m.value.kind==image) {block(above:8pt)[Submit original artwork separately.]}
     } else {
       if has(s("tables")) {pagebreak(weak:true);s("tables");parbreak()}
       field([Figure legends],s("figure-legends"))
     }
     if has-supp {
       if complete {heading[Supplementary material];supplements()}
-      else {block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.]}
+      else {block(above:8pt)[Submit supplementary material separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Choose Export mode → Cover letter to generate the separate submission letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }

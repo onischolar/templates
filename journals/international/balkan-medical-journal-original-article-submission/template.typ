@@ -239,15 +239,15 @@
   else{
     if named{author-page();pagebreak(weak:true)}
     title-line()
-    if complete {abstracts()}else if ("abstract","abstract-background","abstract-objective","abstract-design","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions").any(k=>has(s(k))) or meta.keywords_list.len()>0{block(width:100%,above:6pt,below:6pt,[The abstract and keywords are entered in the submission system. Choose Abstract to export them.])}
+    if complete {abstracts()}else if ("abstract","abstract-background","abstract-objective","abstract-design","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions").any(k=>has(s(k))) or meta.keywords_list.len()>0{block(width:100%,above:6pt,below:6pt,[The abstract and keywords are entered in the submission system.])}
     capture(place-art(narrative()))
     declarations()
     refs()
     replay(kind:table)
     if not complete{figure-legends()}else{field([Figure legends],s("figure-legends"))}
     if complete{replay(kind:image)}
-    if has(s("graphical-abstract")){if complete{pagebreak(weak:true);field([Graphical abstract],s("graphical-abstract"))}else{block([The graphical abstract is submitted separately. Choose Graphical abstract.])}}
-    if supplied{if complete{pagebreak(weak:true);supplementary()}else{block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately. Choose Supplementary material.])}}
-    if named and ("cover-letter","novelty","originality","ethical-disclosure","cover-declaration").any(k=>has(s(k))){if complete{cover-body()}else{block(width:100%,above:6pt,below:6pt,[Choose Cover letter to export the letter.])}}
+    if has(s("graphical-abstract")){if complete{pagebreak(weak:true);field([Graphical abstract],s("graphical-abstract"))}else{block([The graphical abstract is submitted separately.])}}
+    if supplied{if complete{pagebreak(weak:true);supplementary()}else{block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately.])}}
+    if named and ("cover-letter","novelty","originality","ethical-disclosure","cover-declaration").any(k=>has(s(k))){if complete{cover-body()}else{block(width:100%,above:6pt,below:6pt,[The cover letter is supplied separately.])}}
   }
 }

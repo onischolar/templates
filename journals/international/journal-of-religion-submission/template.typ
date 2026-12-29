@@ -94,7 +94,7 @@
       let number=numbering(f.numbering,n)
       [#metadata((kind:f.kind,n:number,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-record>]
       if not export {
-        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the illustration separately using Figures under Export file.]}]))
+        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the original illustration separately.]}]))
       }
     }
   }
@@ -174,7 +174,7 @@
     s("body")
       appendix()
     }
-    if mode=="review-copy" or not (mode=="accepted"){section("Figures","figures")}else if has(s("figures")){block(emph[Figures are supplied separately. Select Figures under Export file.])}
+    if mode=="review-copy" or not (mode=="accepted"){section("Figures","figures")}else if has(s("figures")){block(emph[Figures are supplied separately.])}
     section("Tables","tables")
     if named{private()}
     refs()

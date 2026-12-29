@@ -208,7 +208,7 @@
     if not full{render-art(table)}
     if has(s("supplement")){
       if full{sec("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充資料」匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}
     }
   }
 }

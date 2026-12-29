@@ -114,7 +114,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -210,7 +210,7 @@
     title-page()
     if named and (authors.len()>0 or has(s("acknowledgements")) or has(conflict-value)){pagebreak(weak:true)}
     abstract-page()
-    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
+    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
     capture(combined())
     declarations()
     capture({if named{field([Group members],s("group-members"))};appendices()})
@@ -222,9 +222,9 @@
       replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if has(s("graphical-abstract")){pagebreak(weak:true);graph()};if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
-      if has(s("graphical-abstract")){[The graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately.];parbreak()}
+      if has(s("graphical-abstract")){[The graphical abstract is submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
     }
   }
 }

@@ -233,22 +233,22 @@
     deferred-art(image)
     if main { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork; all manuscript figures are included automatically.]
+        block(above:8pt)[Submit the original figure files separately.]
       }
     } }
     field([Figure legends], s("figure-legends"))
     if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
     if has(s("article-summary")) {
       if mode=="complete" { field([Two-sentence article summary],s("article-summary")) }
-      else { block(above:8pt)[Submit the mandatory two-sentence article summary (less than 60 words) separately. Choose Export mode → Two-sentence summary.] }
+      else { block(above:8pt)[Submit the mandatory two-sentence article summary (less than 60 words) separately.] }
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) or panels.any(k=>has(s(k))) {
       if mode=="complete" { heading[Graphical abstract]; visual() }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[The graphical abstract is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.] }
+    if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

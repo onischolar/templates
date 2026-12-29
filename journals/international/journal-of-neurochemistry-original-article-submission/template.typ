@@ -214,9 +214,9 @@
       replay(image);field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if has(s("graphical-abstract")) or has(s("toc-summary")){pagebreak(weak:true);toc-graphic()}; if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately. Choose Export file → Appendices and supporting information.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
-      if has(s("graphical-abstract")) or has(s("toc-summary")){[The graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
+      if has(s("graphical-abstract")) or has(s("toc-summary")){[The graphical abstract is submitted separately.];parbreak()}
     }
   }
 }

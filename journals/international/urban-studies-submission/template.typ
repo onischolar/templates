@@ -94,14 +94,14 @@
     pdf.artifact([#metadata((kind:f.kind,raw:false,n:art-num(f),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<urban-art>])
     if mode=="manuscript" {
       block(width:100%,above:12pt,below:12pt,align(center,[
-        Insert #f.supplement #art-num(f) here — #if f.kind==table{[select Separate Tables for the file.]}else{[select Separate Figures for the file.]}
+        Insert #f.supplement #art-num(f) here
       ]))
     }
   }
   let record-table(t)={
     pdf.artifact([
       #metadata((kind:table,raw:true,body:t))<urban-art>
-      #if mode=="manuscript" {block(width:100%,above:12pt,below:12pt,align(center,[Insert table here — select Separate Tables for the file.]))}
+      #if mode=="manuscript" {block(width:100%,above:12pt,below:12pt,align(center,[Insert table here]))}
     ])
   }
   let manuscript-body(material) = {
@@ -183,8 +183,8 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
-    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate Figures to view or export them.")}
-    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate Tables to view or export them.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export.")}
   }
 }

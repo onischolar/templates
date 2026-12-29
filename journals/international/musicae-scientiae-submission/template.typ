@@ -200,7 +200,7 @@
     s("tables")
     s("figures")
     if named and mode!="review-copy" and (("acknowledgements", "author-contributions", "ethics", "consent-participate", "consent-publication", "conflicts", "funding", "data-availability",)).any(k=>has(s(k))){
-      notice("Acknowledgments and author declarations are in the separate title page. Select “Separate title page” to export them.","致谢和作者声明在独立题名页，请选择“独立题名页”导出。","致謝和作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。","Les remerciements et déclarations figurent sur la page de titre séparée. Choisissez « Separate title page » pour l’exporter.","Danksagung und Erklärungen stehen auf dem separaten Titelblatt. Wählen Sie „Separate title page“ zum Exportieren.")
+      notice("Acknowledgments and author declarations are in the separate title page.","致谢和作者声明在独立题名页。","致謝和作者聲明在獨立題名頁。","Les remerciements et déclarations figurent sur la page de titre séparée. Choisissez « Separate title page » pour l’exporter.","Danksagung und Erklärungen stehen auf dem separaten Titelblatt. Wählen Sie „Separate title page“ zum Exportieren.")
     }
     if mode!="review-copy" or not named{section("AI use statement","ai-declaration")}
     if not named{
@@ -213,11 +213,11 @@
     appendix()
     if has(s("supplement")){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充材料」匯出。","Le matériel supplémentaire est soumis séparément. Choisissez « Supplementary material » pour l’exporter.","Ergänzendes Material wird separat eingereicht. Wählen Sie „Supplementary material“ zum Exportieren.")}
+      else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。","Le matériel supplémentaire est soumis séparément. Choisissez « Supplementary material » pour l’exporter.","Ergänzendes Material wird separat eingereicht. Wählen Sie „Supplementary material“ zum Exportieren.")}
     }
     if has(s("cover-letter")) and named{
       if mode=="review-copy"{pagebreak(weak:true);section("Cover letter","cover-letter")}
-      else{notice("The cover letter is a separate file. Select “Cover letter” to export it.","投稿信是独立文件，请选择“投稿信”导出。","投稿信為獨立檔案，請選擇「投稿信」匯出。","La lettre de soumission est un document séparé. Choisissez « Cover letter » pour l’exporter.","Das Begleitschreiben wird separat eingereicht. Wählen Sie „Cover letter“ zum Exportieren.")}
+      else{notice("The cover letter is a separate file.","投稿信是独立文件。","投稿信為獨立檔案。","La lettre de soumission est un document séparé. Choisissez « Cover letter » pour l’exporter.","Das Begleitschreiben wird separat eingereicht. Wählen Sie „Cover letter“ zum Exportieren.")}
     }
   }
 }

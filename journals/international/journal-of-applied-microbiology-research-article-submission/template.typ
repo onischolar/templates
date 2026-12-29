@@ -211,7 +211,7 @@
     if has(s("figure-legends")) { pagebreak(weak:true); field([Figure legends],s("figure-legends")) }
     if not complete { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork for the figure content.]
+        block(above:8pt)[Submit the original figure files separately.]
       }
     } }
   }
@@ -242,10 +242,10 @@
     figurepart()
     if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { heading[Supplementary material]; supp() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]
+      block(above:8pt)[The cover letter is supplied separately.]
     }
   }
 }

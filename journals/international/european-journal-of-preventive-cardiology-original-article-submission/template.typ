@@ -44,7 +44,7 @@
     let p=oni-parts(f)
     if p==none { return f }
     pdf.artifact([#metadata((captions:if graphical {[Graphical abstract: #p.title]}else{p.captions},alt:meaningful-alt(p.body,p.title),note:p.note,footnotes:p.footnotes))<deferred-legend>])
-    block(width:100%,above:6pt,if graphical {[The graphical abstract image is available in the Graphical abstract export; its legend and Alt text are in Legends.]}else{[Original image is supplied separately. Find its caption in Legends; choose Separate artwork for figures or Complete review copy to view all images.]})
+    block(width:100%,above:6pt,if graphical {[The graphical abstract image is supplied separately; its legend and Alt text are in the figure legends.]}else{[Original image is supplied separately. Its caption is in the figure legends.]})
   }
   let legends()=context {
     let items=query(<deferred-legend>).map(m=>m.value)
@@ -223,7 +223,7 @@
     if has(meta.title) and (has(s("abstract")) or has(s("abstract-background")) or has(s("abstract-objective")) or has(s("abstract-methods"))) { pagebreak(weak: true) }
     abstract-block()
     print-body()
-    if supplement-present and mode in ("manuscript","revision") { field([Supplementary Data], [Additional files are exported through Export mode → Supplementary material.]) }
+    if supplement-present and mode in ("manuscript","revision") { field([Supplementary Data], [Additional files are supplied separately.]) }
     for (label,k) in (([Acknowledgements],"acknowledgements"),([Funding],"funding"),([Conflict of interest],"conflict-of-interest"),([Competing interests],"competing-interests"),([Data availability],"data-availability"),([Author contributions],"author-contributions"),([CRediT],"credit")) {
       if named or k=="data-availability" {field(label,s(k))}
     }
@@ -249,10 +249,10 @@
       field([Graphical abstract], s("graphical-abstract"))
       field([Graphical abstract text], s("graphical-abstract-text"))
     } else {field([Graphical abstract text],s("graphical-abstract-text"))}
-    if named and has(s("cover-letter")) {block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.]}
+    if named and has(s("cover-letter")) {block(above:8pt)[The cover letter is supplied separately.]}
     if supplement-present {
       if complete { heading(numbering: none, outlined: false)[Supplementary material]; supplement-content() }
-      else { block(above: 8pt)[Additional material is supplied separately. Select Export mode → Supplementary material.] }
+      else { block(above: 8pt)[Additional material is supplied separately.] }
     }
   }
 }

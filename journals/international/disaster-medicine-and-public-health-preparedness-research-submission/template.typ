@@ -72,9 +72,9 @@
     if p==none{return f}
     let n=art-n(f)
     pdf.artifact([#metadata((kind:f.kind,n:n,lab:if f.numbering!=none{numbering(f.numbering,n)}else{none},numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
-    if mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately. Select Export mode → #if f.kind==table{[Separate tables]}else{[Separate figures]}.]}
+    if mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately.]}
   }
-  let record-table(t)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>#if mode not in ("figures","tables") {[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}])
+  let record-table(t)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>#if mode not in ("figures","tables") {[Unnumbered table is supplied separately.]}])
 
   let replay(kind,legends:false,images-only:false)=context{
     for (i,item) in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind).enumerate(){
@@ -166,8 +166,8 @@
     field([AI use],s("ai-disclosure"))
     refs()
     print-appendix()
-    if complete{replay(table);s("tables");replay(image);s("figures")}else{hidden-slot("tables");hidden-slot("figures");if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.];parbreak()};if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.];parbreak()}};field([Figure legends],s("figure-legends"))
-    if has(s("graphical-abstract")){if complete{s("graphical-abstract")}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
-    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}
+    if complete{replay(table);s("tables");replay(image);s("figures")}else{hidden-slot("tables");hidden-slot("figures");if has(s("tables")){[Tables are supplied separately.];parbreak()};if has(s("figures")){[Figures are supplied separately.];parbreak()}};field([Figure legends],s("figure-legends"))
+    if has(s("graphical-abstract")){if complete{s("graphical-abstract")}else{[Graphical abstract is submitted separately.]}}
+    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately.]}}
   }
 }

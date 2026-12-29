@@ -1,0 +1,203 @@
+{
+  "id": "american-journal-of-clinical-dermatology-research-submission",
+  "name": {
+    "zh": "《美国临床皮肤病学杂志》投稿论文",
+    "en": "American Journal of Clinical Dermatology Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于 American Journal of Clinical Dermatology 原著及综述投稿，支持双倍行距、连续行号、要点与声明。",
+    "en": "American Journal of Clinical Dermatology original research and reviews, with double spacing, continuous line numbers and declarations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-vancouver-brackets",
+  "reference": {
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/40257_American%20Journal%20of%20Clinical%20Dermatology_2025.pdf#page=1",
+    "label": "American Journal of Clinical Dermatology Additional Information for Authors (2025)"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著及系统综述用结构摘要；叙述性综述用非结构摘要。",
+        "en": "Use structured abstracts for original research and systematic reviews; narrative reviews use unstructured abstracts."
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "systematic",
+        "narrative"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "narrative": {
+          "zh": "叙述性综述",
+          "en": "Narrative review"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名、正文、图表及声明；补材独立，完整稿保全。声明不适用时填写Not applicable。",
+        "en": "Main includes title, text, displays and declarations. Supplement separate; complete retains all. State Not applicable where appropriate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿须保留连续行号；仅核对无障碍阅读时可关闭。",
+        "en": "Continuous line numbers are required in manuscript submissions; disable only for accessible reading copy."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running heading"
+      },
+      "description": {
+        "zh": "不超过100字符的短题名。",
+        "en": "Short version of the title, no more than 100 characters."
+      },
+      "default": ""
+    },
+    "registration_id": {
+      "type": "string",
+      "label": {
+        "zh": "注册编号",
+        "en": "Registration number"
+      },
+      "description": {
+        "zh": "临床试验或系统综述注册编号。",
+        "en": "Clinical trial or systematic review registry and identifier."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "plain-language-summary",
+    "key-points",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "bib_manual",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "registration_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "code-availability",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

@@ -209,7 +209,7 @@
     if has(s("figure-legends")) { pagebreak(weak:true); field([Figure legends],s("figure-legends")) }
     if mode!="complete" { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork for the figure content.]
+        block(above:8pt)[Submit the original figure files separately.]
       }
     } }
   }
@@ -246,14 +246,14 @@
     tablepart()
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if mode=="complete" { heading[Supplementary material]; supp() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
     if has(s("graphical-abstract")) {
       if mode=="complete" { field([Graphical abstract],s("graphical-abstract")) }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[The graphical abstract is supplied separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]
+      block(above:8pt)[The cover letter is supplied separately.]
     }
   }
 }

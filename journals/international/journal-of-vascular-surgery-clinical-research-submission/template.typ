@@ -92,9 +92,9 @@
     if has(s("abstract")) or fields.any(x => x.first().any(k => has(s(k)))) {
       heading(numbering: none)[Abstract]
       if mode == "manuscript" {
-        show figure.where(kind: image): f => [Image not included: the abstract may not contain figures. It is included automatically in Export mode → Figure proof.]
+        show figure.where(kind: image): f => [Image not included: the abstract may not contain figures. It is supplied separately.]
         show table: t => [#metadata("abstract")<jvs-omitted-table>]
-        show figure.where(kind: table): f => [Table not included: the abstract may not contain tables. It is included automatically in Export mode → Tables file.]
+        show figure.where(kind: table): f => [Table not included: the abstract may not contain tables. It is supplied separately.]
         if has(s("abstract")) { s("abstract"); parbreak() }
         for (keys, label) in fields {
           if keys.any(k => has(s(k))) {
@@ -229,9 +229,9 @@
     if ("body", "introduction", "methods", "results", "discussion", "conclusions", "acknowledgements", "ethics", "consent-participate", "data-availability", "consent-publication").any(k => has(s(k))) {
       pagebreak(weak: true)
       if mode == "manuscript" {
-        show figure.where(kind: image): f => context [Figure #numbering(f.numbering,f.counter.at(f.location()).first()) is supplied separately. Choose Export mode → Figure proof; it is included automatically.]
-        show table: t => pdf.artifact([#metadata("body")<jvs-omitted-table>#block(above:6pt)[Unnumbered table is in Export mode → Tables file.]])
-        show figure.where(kind: table): f => context [Table #numbering(f.numbering,f.counter.at(f.location()).first()) is supplied separately. Choose Export mode → Tables file; it is included automatically.]
+        show figure.where(kind: image): f => context [Figure #numbering(f.numbering,f.counter.at(f.location()).first()) is supplied separately.]
+        show table: t => pdf.artifact([#metadata("body")<jvs-omitted-table>#block(above:6pt)[Unnumbered table is supplied separately.]])
+        show figure.where(kind: table): f => context [Table #numbering(f.numbering,f.counter.at(f.location()).first()) is supplied separately.]
         print-body()
       } else { print-body() }
     }
@@ -247,10 +247,10 @@
       if has(s("tables")) { pagebreak(weak: true); print-tables() }
       if supplement-present { pagebreak(weak: true); print-supplement() }
     } else {
-      if has(s("figures")) { block(width: 100%, above: 8pt, [Figures are not included in the manuscript. Choose Export mode → Figure proof to review them, and submit each original artwork file separately.]) }
-      if has(s("figure-legends")) { block(width: 100%, above: 8pt, [Figure legends are submitted in a separate file. Choose Export mode → Figure legends file.]) }
-      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted separately. Choose Export mode → Tables file.]) }
-      if supplement-present { block(width: 100%, above: 8pt, [Supporting information, including appendix material, is submitted separately. Choose Export mode → Supplementary material. For independent automatic references, create a new supplement manuscript.]) }
+      if has(s("figures")) { block(width: 100%, above: 8pt, [Figures are not included in the manuscript. Each original artwork file is submitted separately.]) }
+      if has(s("figure-legends")) { block(width: 100%, above: 8pt, [Figure legends are submitted in a separate file.]) }
+      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted separately.]) }
+      if supplement-present { block(width: 100%, above: 8pt, [Supporting information, including appendix material, is submitted separately. For independent automatic references, create a new supplement manuscript.]) }
     }
   }
 }

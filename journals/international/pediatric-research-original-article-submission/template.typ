@@ -133,7 +133,7 @@
   }
   let image-legend(f) = context {
     let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { [Image supplied separately.] }
     else {
       block(width: 100%, above: 8pt, below: 8pt, {
         set align(left)
@@ -141,16 +141,16 @@
         if p.title != none { p.title } else { [Image supplied separately] }
         if p.note != none { parbreak(); p.note }
         parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Figure proof to export it automatically.])
+        text(style: "italic", [Original image is supplied separately.])
       })
     }
   }
   let mark-image(f) = context {
     let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { return [Image supplied separately.] }
     let n = f.counter.at(f.location()).first()
     [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated))<deferred-legend>]
-    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Export mode → Figure proof to export the original automatically.]))
+    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Its caption appears in Figure legends.]))
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -219,7 +219,7 @@
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => mark-image(f)
         show table: t => pdf.artifact([#metadata("body")<omitted-bare-table>#block(above:6pt)[Unnumbered table is in Export mode → Tables file.]])
-        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately. Choose Export mode → Tables file; it is included automatically.]
+        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately.]
         print-body()
       } else { print-body() }
     }
@@ -242,18 +242,18 @@
     section("competing-interests", [Competing interests])
     section("consent", [Consent statement])
     if mode == "manuscript" {
-      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted in a separate file. Choose Export mode → Tables file.]) }
+      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted in a separate file.]) }
       deferred-legends()
       if has(s("figures")) {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => image-legend(f)
         s("figures")
       }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
+      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
       for args in (("tables", [Tables]), ("figure-legends", [Figure legends]), ("figures", [Figures])) { section(..args, fresh: true) }
       if mode == "complete" and supplied { pagebreak(weak: true); supplement-content() }
-      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For independently numbered references, create a separate supplement manuscript.]) }
     }
   }
 }

@@ -180,14 +180,14 @@
     if not named{safe-statements()}
     section("AI use disclosure","ai-declaration")
     if named and mode=="review-copy"{declarations();section("Author biography","author-biography")}
-    if mode=="manuscript" and named and ("acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","author-biography").any(present){notice("Author details and acknowledgments belong on the separate title page. Choose Separate title page to export them.","作者信息及致谢另交，请选择独立题名页导出。","作者資料與致謝另交，請選擇獨立題名頁匯出。")}
+    if mode=="manuscript" and named and ("acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","author-biography").any(present){notice("Author details and acknowledgments belong on the separate title page.","作者信息及致谢另交。","作者資料與致謝另交。")}
     if present("bibliography") or present("bib_manual"){pagebreak(weak:true)}
     refs()
     deferred(table);deferred(image,artwork:true)
     section("Figure legends","figure-legends")
     if present("supplement"){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Choose Supplementary material to export it.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料另交。","補充資料另交。")}
     }
   }
 }

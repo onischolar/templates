@@ -82,7 +82,7 @@
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
       show selector(list).or(enum).or(parbreak):none
       pdf.artifact({
-        for k in ("abstract", "abstract-introduction", "abstract-hypothesis-or-gap-statement", "abstract-aim", "abstract-methodology", "abstract-results", "abstract-conclusion", "lay-summary", "data-summary", "introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") {if has(k){slot(k)}}
+        for k in ("abstract", "abstract-introduction", "abstract-hypothesis-or-gap-statement", "abstract-aim", "abstract-methodology", "abstract-results", "abstract-conclusion", "lay-summary", "data-summary", "impact-statement", "introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") {if has(k){slot(k)}}
       })
     }
     context {
@@ -182,6 +182,7 @@
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("lay-summary", "Lay summary")
       part("data-summary", "Data summary")
+      part("impact-statement", "Impact statement")
       part("introduction", "Introduction")
       part("methods", "Materials and Methods")
       part("results", "Results")
@@ -203,7 +204,7 @@
       part("figures", "Figures")
       if mode == "manuscript" {
         if has("appendix") or has("supporting-information") {
-          block(width: 100%, above: 8pt, oni-export-notice("Supporting information and appendix material: Submit this separately. Select “Separate supporting material” under Export file to create it. For an independent reference list, create a separate supplement manuscript containing only that material and its references.", "支持材料及附录需另交。请在“导出文件”中选择“补充材料”生成文件。 如需独立文献表，请新建补充材料稿件，仅放该部分及其参考文献。", "支援材料及附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。 如需獨立文獻表，請新增補充材料稿件，只放該部分及其參考文獻。"))
+          block(width: 100%, above: 8pt, oni-export-notice("Supporting information and appendix material are submitted separately.", "支持材料及附录需另交。", "支援材料及附錄須另行提交。"))
         }
       } else {
         part("appendix", "Appendix")

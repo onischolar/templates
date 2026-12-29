@@ -216,14 +216,14 @@
     print-deferred(image,show-body:complete)
     field([Figure legends],s("figure-legends"))
     if complete{if has(s("figures")){s("figures");parbreak()}}
-    else if has(s("figures")){block(above:8pt)[Figures are submitted separately. Select Separate artwork under Export mode.]}
+    else if has(s("figures")){block(above:8pt)[Figures are submitted separately.]}
 
     if supplement-present {
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

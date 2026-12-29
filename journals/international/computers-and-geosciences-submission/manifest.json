@@ -1,0 +1,204 @@
+{
+  "id": "computers-and-geosciences-submission",
+  "name": {
+    "zh": "《计算机与地球科学》投稿稿",
+    "en": "Computers & Geosciences Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文，双倍行距、连续行号、代码可用性栏目及独立投稿图件。",
+    "en": "Research manuscript with double spacing, continuous line numbering, code availability, separate artwork, highlights and cover letter."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computers-and-geosciences-submission/citation.csl",
+  "reference": {
+    "label": "Computers & Geosciences Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/computers-and-geosciences/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图件另交，亦可选图件随文稿；独立图表、图题、亮点、图摘及投稿信。",
+        "en": "Main artwork is separate, or choose embedded artwork. Export figures, tables, legends, highlights, graphical abstract and cover letter."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "tail-tables",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "tex-inline",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tail-tables": {
+          "zh": "主稿（表在文末）",
+          "en": "Main manuscript, tables at end"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "tex-inline": {
+          "zh": "主稿（图件随文）",
+          "en": "Main with embedded artwork"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "不适用时选择不适用；否则填写伦理声明。",
+        "en": "Select not applicable only when no ethics statement is required; otherwise supply a statement."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿须保留行号；核对可关闭。",
+        "en": "Required for submission; disable only for checking."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "abbreviations",
+    "highlights",
+    "graphical-abstract",
+    "code-availability",
+    "code-availability-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "code-availability",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "science-china-technological-sciences-submission",
+  "name": {
+    "zh": "中国科学：技术科学（英文）投稿稿",
+    "en": "Science China Technological Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Science China Technological Sciences 英文投稿，A4单栏10磅、1.5倍行距，图表随文。",
+    "en": "For Science China Technological Sciences submissions, on A4 with 10-point type, 1.5 spacing and inline artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-china-technological-sciences-submission/references.csl",
+  "reference": {
+    "label": "SCTS Instructions for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11431_SCTS%20Instructions%20for%20authors-20230608.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图片",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿图表随文，投稿信和补充材料可独立输出。",
+        "en": "Figures and tables stay in the main text. Cover letter and supplement can be output separately."
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author family names"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔填写姓氏，或在作者姓名中直接将姓氏大写。",
+        "en": "Enter exact family names in author order, separated by semicolons, or capitalize family names in the author records."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contribution",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contribution",
+      "author-note",
+      "cover-letter",
+      "competing-interests",
+      "data-availability",
+      "ethics-approval",
+      "consent",
+      "contact-details"
+    ]
+  }
+}

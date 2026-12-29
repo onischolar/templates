@@ -111,7 +111,7 @@
     sec("abstract", [Abstract])
     if meta.keywords_list.len() > 0 { [#emph[Keywords:] #meta.keywords_list.join("; ")]; parbreak() }
   }
-  let marker() = notice("Display supplied in “Figures and tables”.", "图表另交，请选择“独立图表”导出。", "圖表另交，請選擇「獨立圖表」匯出。")
+  let marker() = notice("Display supplied in “Figures and tables”.", "图表另交。", "圖表另交。")
   if mode == "title" {
     title-page()
     if named { declarations() }
@@ -230,7 +230,7 @@
         notice("The data availability statement is in the named title page. Add an anonymized statement to the main manuscript if appropriate.", "数据可用性声明在具名题名页；如适用，请填写匿名稿的数据可用性声明。","資料可用性聲明在具名題名頁；如適用，請填寫匿名稿的資料可用性聲明。")
       }
       if has(slot("appendix")) or has(slot("supplementary")) {
-        notice("Supplements and appendices are submitted separately. Select “Supplementary material” to export them.", "附录和补充材料须另交，请选择“补充材料”导出。","附錄和補充資料須另交，請選擇「補充資料」匯出。")
+        notice("Supplements and appendices are submitted separately.", "附录和补充材料须另交。","附錄和補充資料須另交。")
       }
       print-bib()
     }

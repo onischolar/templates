@@ -125,12 +125,12 @@
     if f.kind==image and mode=="revision"{
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. Select Separate tables under Document output.])
+      notice([Table #shownum(f): submit the editable table separately.])
     }
   }
   let record-table(t) = context {
     pdf.artifact([#metadata((origin: t.location(), kind: table, raw: true, body: t))<submission-deferred-art>])
-    if mode=="revision"{pdf.artifact(notice([Unnumbered table: select Separate tables under Document output or upload the editable original.]))}
+    if mode=="revision"{pdf.artifact(notice([Unnumbered table: the editable table is supplied separately.]))}
   }
   show ref: r => context {
     let f = r.element
@@ -144,7 +144,7 @@
     if ((k==image and mode=="revision") or (k==table and mode=="revision")) and items.len()>0 {
       heading(numbering:none,if k==image{[Figure legends]}else{[Table legends]})
       for x in items{
-        if x.raw{notice([Unnumbered table: select Separate tables under Document output or upload the editable original.]);continue}
+        if x.raw{notice([Unnumbered table: the editable table is supplied separately.]);continue}
         pdf.artifact([#metadata(none)#dest(k,x.n)])
         block(width:100%,above:6pt,[#strong[#x.supplement #x.n.] #if x.title!=none{x.title}])
         if x.translated!=none{block(x.translated)}
@@ -231,7 +231,7 @@
     section("ethics-statement",[Ethics statement])
   }
   section("ai-declaration",[Declaration of AI use])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information: Supplied separately.])}
   refs()
   section("supporting-note",[Supporting information legends])
   appendix()
@@ -245,8 +245,8 @@
     section("figures",[Figures])
   }
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract image: Export separately using Document output → Graphical abstract image after acceptance.])}
-  if mode in ("main","revision") and has(s("graphical-abstract-text")){notice([Graphical abstract text: Export separately using Document output → Graphical abstract text after acceptance.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract image: Supplied separately after acceptance.])}
+  if mode in ("main","revision") and has(s("graphical-abstract-text")){notice([Graphical abstract text: Supplied separately after acceptance.])}
   if mode=="preview"{
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}
     if has(s("graphical-abstract-text")){pagebreak(weak:true);section("graphical-abstract-text",[Graphical abstract])}

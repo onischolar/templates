@@ -233,16 +233,16 @@
     if main{deferred(image)}
     if main {
       if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))
       }
       if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
       }
       if slots.at("graphical-summary", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical summary: Submit this separately. Select “Separate graphical abstract” under Export file to create it.", "图文概要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。", "圖文概要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical summary: Submit this separately.", "图文概要需另交。", "圖文概要須另行提交。")))
       }
       if slots.at("graphical-abstract", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately. Select “Separate graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。")))
       }
     }
     if not main{{

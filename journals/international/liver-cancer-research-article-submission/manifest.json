@@ -1,0 +1,209 @@
+{
+  "id": "liver-cancer-research-article-submission",
+  "name": {
+    "zh": "《肝癌》投稿论文",
+    "en": "Liver Cancer Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于 Liver Cancer 原著、综述投稿，含声明、文内图与替代文字、文末表、独立图形摘要及补材。",
+    "en": "For Liver Cancer research and review manuscripts, with declarations, visible figure alt text, end tables and separate supporting files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "karger-journals",
+  "reference": {
+    "url": "https://academic.oup.com/LIC/pages/author-guidelines",
+    "label": "Liver Cancer Author Guidelines and Article Templates"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著及系统综述用结构摘要；叙述性综述用非结构摘要。",
+        "en": "Use structured abstracts for original research and systematic reviews; narrative reviews use unstructured abstracts."
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "systematic",
+        "narrative",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "narrative": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿图随文、表文末；图形摘要及补充材料另交，完整稿保留全部。",
+        "en": "Initial figures inline, tables at end; graphical abstract and supplementary material separate. Complete retains all."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running heading"
+      },
+      "description": {
+        "zh": "用于页眉的简短题名。",
+        "en": "Short title for the running head."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "acknowledgements",
+    "statement-of-ethics",
+    "statement-of-ethics-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "bib_manual",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "statement-of-ethics",
+      "conflict-of-interest",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

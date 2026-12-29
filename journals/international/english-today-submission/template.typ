@@ -134,7 +134,7 @@
     
     if has(s("supplement")){
       if mode=="review-copy"{section(word("Supplementary material","Matériel supplémentaire"),"supplement")}
-      else{block(above:leading,emph(word("Supplementary material is supplied separately. Select Supplementary material under Export file.","Le matériel supplémentaire est fourni séparément. Choisissez Matériel supplémentaire dans les options d’exportation.")))}
+      else{block(above:leading,emph(word("Supplementary material is supplied separately.","Le matériel supplémentaire est fourni séparément. Choisissez Matériel supplémentaire dans les options d’exportation.")))}
     }
   }
 }

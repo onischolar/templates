@@ -244,8 +244,8 @@
       if mode!="separate"{render-displays(image)}else{
         context{
           let records=query(<infa-display>)
-          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this manuscript. Select Separate figures to export it.])}
-          if records.any(x=>x.value.kind==table){notice([Tables are not included in this manuscript. Select Separate tables to export them.])}
+          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this manuscript.])}
+          if records.any(x=>x.value.kind==table){notice([Tables are not included in this manuscript.])}
         }
       }
     appendix()
@@ -253,7 +253,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
       if named and available("cover-letter"){pagebreak(weak:true);sect("Cover Letter","cover-letter")}
     }else{
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

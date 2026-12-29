@@ -242,8 +242,8 @@
       if mode!="revision"{render-displays(image)}else{
         context{
           let records=query(<jra-display>)
-          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this revision. Select Separate figures to export it.])}
-          if records.any(x=>x.value.kind==table){notice([Tables are not included in this revision. Select Separate tables to export them.])}
+          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this revision.])}
+          if records.any(x=>x.value.kind==table){notice([Tables are not included in this revision.])}
         }
       }
     }
@@ -251,8 +251,8 @@
       appendix()
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
-      if available("appendix"){notice([Appendices are not included in this manuscript. Select Separate appendix to export them.])}
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("appendix"){notice([Appendices are not included in this manuscript.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

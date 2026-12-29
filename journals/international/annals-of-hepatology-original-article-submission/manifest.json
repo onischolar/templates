@@ -1,0 +1,278 @@
+{
+  "id": "annals-of-hepatology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "肝病学年鉴（原始研究）",
+    "en": "Annals of Hepatology — Original article"
+  },
+  "description": {
+    "zh": "适用于 Annals of Hepatology 原始研究及同格式简报的投稿稿。",
+    "en": "Submission manuscript for original articles and brief reports in Annals of Hepatology."
+  },
+  "reference": {
+    "url": "https://www.sciencedirect.com/journal/annals-of-hepatology/publish/guide-for-authors",
+    "label": "Annals of Hepatology Guide for Authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-hepatology-original-article-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双匿名投稿先关闭匿名导出题页，再开启匿名导出主稿和补材；亮点、图摘及原图按须知另交。",
+        "en": "Double-anonymous: named title page and anonymous main. Submit highlights, graphical abstract and original art separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "如期刊要求全文双倍行距则启用，包括表格、图题和文献。例如短篇通讯（正文及图表合计限10页）。",
+        "en": "Enable when required throughout; e.g. short communications limited to ten double-spaced pages including figures and tables."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "结构摘要不超过250词；填写适用分段，试验注册号置于摘要末。",
+        "en": "Structured abstract, maximum 250 words; add trial registration at the end, when applicable."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
+    },
+    "eleven_pt_one_half": {
+      "type": "boolean",
+      "label": {
+        "zh": "11 磅、1.5 倍行距",
+        "en": "11 pt, 1.5 line spacing"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求 11 磅字、1.5 倍行距时启用。",
+        "en": "Enable when the journal specifies 11-point text and 1.5 line spacing."
+      }
+    },
+    "acknowledgements_title_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "致谢只在题名页",
+        "en": "Acknowledgments on title page only"
+      },
+      "description": {
+        "zh": "致谢按须知只在具名题页，完整核对稿仍保留。",
+        "en": "Acknowledgments belong on the separate named title page. Retained in the complete proof."
+      },
+      "default": true
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "非标准缩写",
+        "en": "Abbreviations"
+      },
+      "description": {
+        "zh": "首页脚注中的非标准缩写及全称。",
+        "en": "Non-standard abbreviations and expansions for the first-page footnote."
+      }
+    },
+    "notation_second_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "术语表另起页",
+        "en": "Nomenclature on next page"
+      },
+      "description": {
+        "zh": "期刊要求术语表在第二页时启用；无内容不换页。",
+        "en": "Enable when a journal requires the nomenclature table on page two."
+      },
+      "default": false
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "方法内伦理声明",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "期刊要求伦理声明在方法部分时启用。",
+        "en": "Enable when the journal requires the ethics statement within Methods."
+      },
+      "default": false
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册平台及编号（如适用）。",
+        "en": "Trial registry and registration number, if applicable."
+      }
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "协作团体名称（如适用）；成员名单可写入附录。",
+        "en": "Collaborative author group, if applicable; list members in an appendix."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "group_authorship"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement"
+    ]
+  }
+}

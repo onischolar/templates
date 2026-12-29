@@ -156,11 +156,11 @@
     if mode=="main" and has(s("tables")){capture-independent(s("tables"))}
     bib()
     if mode=="main" {
-      if has(s("appendix")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Appendix: Submit this separately. Select “Supporting information” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))}
-      if has(s("supporting-information")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Supporting information: Submit this separately. Select “Supporting information” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))}
-      if has(s("tables")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Tables: Submit this separately. Select “Tables file” under Export file to create it.", "表格需另交。请在“导出文件”中选择“独立表格”生成文件。", "表格須另行提交。請在「匯出檔案」中選擇「獨立表格」產生檔案。")))}
-      if has(s("figures")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Figures: Submit this separately. Select “Figures file” under Export file to create it.", "图件需另交。请在“导出文件”中选择“独立图件”生成文件。", "圖件須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。")))}
-      if has(s("figure-legends")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Figure legends: Submit this separately. Select “Figures file” under Export file to create it.", "图注需另交。请在“导出文件”中选择“独立图件”生成文件。", "圖說須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。")))}
+      if has(s("appendix")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))}
+      if has(s("supporting-information")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))}
+      if has(s("tables")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Tables: Submit this separately.", "表格需另交。", "表格須另行提交。")))}
+      if has(s("figures")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Figures: Submit this separately.", "图件需另交。", "圖件須另行提交。")))}
+      if has(s("figure-legends")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Figure legends: Submit this separately.", "图注需另交。", "圖說須另行提交。")))}
     }
     if mode=="complete" {
       {

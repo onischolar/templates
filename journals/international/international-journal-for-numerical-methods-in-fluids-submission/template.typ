@@ -114,7 +114,7 @@
     if f.kind==image and mode=="revision"{
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. Choose Tables to export it.])
+      notice([Table #shownum(f): submit the editable table separately.])
     }
   }
   let record-table(t) = context {
@@ -218,7 +218,7 @@
   section("ai-declaration",[Declaration of AI use])
   
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information: Supplied separately.])}
   refs()
   
   if mode=="revision"{
@@ -231,10 +231,10 @@
     section("figures",[Figures])
   }
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("appendix")){notice([Appendix: Export separately using Document output → Separate appendix.])}
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
-  if mode in ("main","revision") and has(s("graphical-abstract-text")){notice([Graphical TOC text: Export separately using Document output → Graphical TOC text.])}
-  if mode in ("main","revision") and has(s("novelty-statement")){notice([Novelty statement: Export separately using Document output → Novelty statement.])}
+  if mode in ("main","revision") and has(s("appendix")){notice([Appendix: Supplied separately.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract: Supplied separately.])}
+  if mode in ("main","revision") and has(s("graphical-abstract-text")){notice([Graphical TOC text: Supplied separately.])}
+  if mode in ("main","revision") and has(s("novelty-statement")){notice([Novelty statement: Supplied separately.])}
   if mode=="preview"{
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}

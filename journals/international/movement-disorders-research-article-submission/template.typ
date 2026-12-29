@@ -233,8 +233,8 @@
     capture(appendices())
     if mode=="complete"{context if query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}}
     context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,if mode=="complete"{[Figures and legends]}else{[Figure legends]});replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))}
-    if mode!="complete" and (has(s("toc-summary")) or has(s("graphical-abstract"))){[The Table of Contents graphic and summary are supplied separately. Choose Export file → Graphical table of contents.];parbreak()}
-    if mode!="complete" and named and has(s("cover-letter")){[Cover letter is supplied separately. Choose Export file → Cover letter.];parbreak()}
-    if mode=="complete"{supplement();toc-graphic();if named{field([Cover letter],s("cover-letter"))}}else if has(s("supplementary")) or has(s("supplementary-caption")){parbreak();[Supplementary files are submitted separately. Choose Export file → Supplementary material.];parbreak()}
+    if mode!="complete" and (has(s("toc-summary")) or has(s("graphical-abstract"))){[The Table of Contents graphic and summary are supplied separately.];parbreak()}
+    if mode!="complete" and named and has(s("cover-letter")){[Cover letter is supplied separately.];parbreak()}
+    if mode=="complete"{supplement();toc-graphic();if named{field([Cover letter],s("cover-letter"))}}else if has(s("supplementary")) or has(s("supplementary-caption")){parbreak();[Supplementary files are submitted separately.];parbreak()}
   }
 }

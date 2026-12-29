@@ -1,0 +1,288 @@
+{
+  "id": "journal-of-physiotherapy-quantitative-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Physiotherapy 定量研究投稿稿",
+    "en": "Journal of Physiotherapy Quantitative Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Physiotherapy 定量研究，七段摘要、12磅字1.5倍正文、单倍参后图表及独立电子补材。",
+    "en": "Quantitative studies for Journal of Physiotherapy, with structured abstract, 1.5-spaced text, single-spaced end artwork and separate eAddenda."
+  },
+  "reference": {
+    "label": "Journal of Physiotherapy Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-physiotherapy/publish/guide-for-authors"
+  },
+  "citationStyle": "american-medical-association-10th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "单匿名投稿导具名主稿；表图文末。电子附录与补充材料另导出 eAddenda；完整核对稿含全部。",
+        "en": "Single-anonymous: named main, tables/figures at end. Appendices and supplements as eAddenda; complete proof includes all."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立电子补材",
+          "en": "eAddenda"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文字数；需要时填写。",
+        "en": "Manuscript word count, if requested."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过6个英文词。",
+        "en": "No more than six words."
+      },
+      "default": ""
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页脚作者姓",
+        "en": "Running author surname"
+      },
+      "description": {
+        "zh": "填写首作者用于页脚的姓氏。",
+        "en": "First author surname as it should appear in the footer."
+      },
+      "default": ""
+    },
+    "manuscript_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      },
+      "description": {
+        "zh": "填写稿件日期。",
+        "en": "Date of manuscript."
+      },
+      "default": ""
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要字数，不超过250。",
+        "en": "Word count of abstract, maximum 250."
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献数",
+        "en": "Reference count"
+      },
+      "description": {
+        "zh": "稿件参考文献数量。",
+        "en": "Number of references."
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "表格总数。",
+        "en": "Number of tables."
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图件数",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "图件总数。",
+        "en": "Number of figures."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-question",
+    "abstract-design",
+    "abstract-participants",
+    "abstract-intervention",
+    "abstract-outcome",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "conclusions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "review-correspondence",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "equipment-notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "running_author"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "review-correspondence",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

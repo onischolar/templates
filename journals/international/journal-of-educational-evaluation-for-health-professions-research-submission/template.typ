@@ -55,7 +55,7 @@
       flow(s("abstract"))
       for (k,label) in keys{if has(s(k)){block(width:100%,[#strong(label): #s(k)])}}
     }
-    if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
+    if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.sorted(key:k=>lower(k)).join(", ")])}
   }
   let appendix()=if has(s("appendix")){
     let parts=s("appendix")

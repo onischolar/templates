@@ -242,7 +242,7 @@
     }
     if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
   }
 }

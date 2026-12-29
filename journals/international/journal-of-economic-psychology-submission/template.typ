@@ -156,11 +156,11 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"review-copy")=="manuscript" {
-    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate appendix for submission to view or export it.")}
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
-    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate figures to view or export them.")}
-    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate tables to view or export them.")}
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. It is supplied separately.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export.")}
   }
-  if mode in ("review-copy","manuscript") and available("highlights") {block(width:100%,oni-export-notice("Highlights: Select “Highlights” to export the separate file.","研究亮点：请选择“研究亮点”导出独立文件。","研究亮點：請選擇「研究亮點」匯出獨立檔案。"))}
-  if named and mode in ("review-copy","manuscript") and available("cover-letter") {block(width:100%,oni-export-notice("Cover letter: Select “Cover letter” to export the separate file.","投稿信：请选择“投稿信”导出独立文件。","投稿信：請選擇「投稿信」匯出獨立檔案。"))}
+  if mode in ("review-copy","manuscript") and available("highlights") {block(width:100%,oni-export-notice("Highlights: supplied separately.","研究亮点另行提交。","研究亮點另行提交。"))}
+  if named and mode in ("review-copy","manuscript") and available("cover-letter") {block(width:100%,oni-export-notice("Cover letter: supplied separately.","投稿信另行提交。","投稿信另行提交。"))}
 }

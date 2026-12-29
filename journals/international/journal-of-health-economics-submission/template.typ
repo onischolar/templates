@@ -91,7 +91,7 @@
     pdf.artifact([#metadata((origin:f.location(),n:n,body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,footnotes:parts.footnotes,supplement:f.supplement))<jhe-art>])
     if mode=="manuscript"{
       pdf.artifact([#metadata(none)#fid(n)])
-      block(width:100%,above:6pt,below:6pt,align(center,[Figure #n near here — select Separate artwork for the image.]))
+      block(width:100%,above:6pt,below:6pt,align(center,[Figure #n near here]))
       if parts.title!=none{block(width:100%,below:6pt,[#strong[#f.supplement #n.] #parts.title])}
       if parts.translated!=none{block(parts.translated)}
       if parts.note!=none{block(parts.note)}
@@ -180,15 +180,15 @@
     if named {identity()}
     main-body()
       if mode=="review-copy"{appendix()}
-      else if present("appendix"){notice("Submit appendices as supplementary material. Select Separate supplementary material to view or export them.","附录需作为独立补充材料提交。请选择独立补充材料查看或导出。","附錄需作為獨立補充資料提交。請選擇獨立補充材料查看或匯出。")}
+      else if present("appendix"){notice("Submit appendices as supplementary material.","附录需作为独立补充材料提交。","附錄需作為獨立補充資料提交。")}
       if named {declarations()}
     else {section("Data availability (anonymized)","data-availability-blind")}
       section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named and present("ai-declaration-blind"){"ai-declaration-blind"}else if present("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"}); if named{section("Acknowledgments","acknowledgements")}
       refs()
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript.","本稿件不包含独立补充材料。","本稿件不包含獨立補充材料。")}}
       if mode=="review-copy" {section("Highlights","highlights");section("Graphical abstract","graphical-abstract")} else {
-      if present("highlights") {notice("Highlights is not included in this manuscript. Select Highlights to view or export it.","本稿件不包含研究亮点。请选择“研究亮点”查看或导出。","本稿件不包含研究亮點。請選擇「研究亮點」查看或匯出。")}
-      if present("graphical-abstract") {notice("Graphical abstract is not included in this manuscript. Select Graphical abstract to view or export it.","本稿件不包含图形摘要。请选择“图形摘要”查看或导出。","本稿件不包含圖形摘要。請選擇「圖形摘要」查看或匯出。")}
+      if present("highlights") {notice("Highlights is not included in this manuscript.","本稿件不包含研究亮点。","本稿件不包含研究亮點。")}
+      if present("graphical-abstract") {notice("Graphical abstract is not included in this manuscript.","本稿件不包含图形摘要。","本稿件不包含圖形摘要。")}
     }
     }
 }

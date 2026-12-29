@@ -116,6 +116,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
   }
 }

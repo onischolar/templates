@@ -1,0 +1,199 @@
+{
+  "id": "zamm-journal-of-applied-mathematics-and-mechanics-submission",
+  "name": {
+    "zh": "《应用数学与力学杂志》ZAMM 投稿稿",
+    "en": "ZAMM – Journal of Applied Mathematics and Mechanics Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究稿，NJD 数理数字引文、初投稿图表随文及最终修订分件。",
+    "en": "Research manuscript using NJD Math and Physical Sciences numeric citations, with inline initial artwork and separate final-revision files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zamm-journal-of-applied-mathematics-and-mechanics-submission/citation.csl",
+  "reference": {
+    "label": "ZAMM Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15214001/homepage/2233_authorguidelines.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿图表随文，最终修订稿图表独立；独立题页、图题、附信与补材。",
+        "en": "Initial figures and tables are embedded. For final revision export them separately, with legends and supporting information."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "revision": {
+          "zh": "修订主稿（独立图表）",
+          "en": "Revised manuscript"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "不适用时选择不适用；否则填写伦理声明。",
+        "en": "Select not applicable only when no ethics statement is required; otherwise supply a statement."
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent",
+    "permission",
+    "trial-registration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "consent",
+      "permission",
+      "trial-registration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

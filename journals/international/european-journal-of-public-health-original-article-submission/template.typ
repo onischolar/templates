@@ -192,10 +192,10 @@
   }
   let mark-image(f) = context {
     let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Full preview to view it.] }
+    if p == none { return [Image supplied separately.] }
     let n = f.counter.at(f.location()).first()
     [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated, body: p.body))<deferred-legend>]
-    if mode!="figures-file" {block(width:100%,above:8pt,below:8pt,align(left,[Figure #numbering(f.numbering,n) is supplied separately. Select Export mode → Separate figures.]))}
+    if mode!="figures-file" {block(width:100%,above:8pt,below:8pt,align(left,[Figure #numbering(f.numbering,n) is supplied separately.]))}
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -249,11 +249,11 @@
     else { section("figure-legends", [Figure legends], fresh: true); section("figures", [Figures], fresh: true) }
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.] }
+      else { [Supporting information is submitted separately. For independently numbered references, create a new supplement manuscript.] }
     }
     if named and has(s("cover-letter")) {
       if mode == "complete" { section("cover-letter", [Cover letter], fresh: true) }
-      else { [Cover letter is submitted separately. Choose Export mode → Cover letter.] }
+      else { [Cover letter is submitted separately.] }
     }
   }
 }

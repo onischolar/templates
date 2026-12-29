@@ -91,9 +91,9 @@
     if p==none{if not silent{return f};return}
     let n=art-n(f)
     pdf.artifact([#metadata((kind:f.kind,n:n,lab:if f.numbering!=none{numbering(f.numbering,n)}else{none},numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
-    if not silent and mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately. Select Export mode → #if f.kind==table{[Separate tables]}else{[Separate figures]}.]}
+    if not silent and mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately.]}
   }
-  let record-table(t,silent:false)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art> #if not silent and mode not in ("figures","tables") {[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}])
+  let record-table(t,silent:false)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art> #if not silent and mode not in ("figures","tables") {[Unnumbered table is supplied separately.]}])
 
   let display-note=counter("q-display-note")
   show footnote.entry:e=>context{if not query(<q-display-note>).any(m=>m.value.loc==e.note.location()){e}}
@@ -181,8 +181,8 @@
       pdf.artifact(s("tables"))
     }
     refs()
-    if complete{replay(table);s("tables");replay(image);s("figures")}else{if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.];parbreak()};if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.];parbreak()}};field([Figure legends],s("figure-legends"))
-    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}
-    if complete{field([Key message],s("key-message"));field([Graphical abstract],s("graphical-abstract"))}else{if has(s("key-message")){[Key message is submitted separately. Select Export mode → Key message.]};if has(s("graphical-abstract")){parbreak();[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
+    if complete{replay(table);s("tables");replay(image);s("figures")}else{if has(s("tables")){[Tables are supplied separately.];parbreak()};if has(s("figures")){[Figures are supplied separately.];parbreak()}};field([Figure legends],s("figure-legends"))
+    if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately.]}}
+    if complete{field([Key message],s("key-message"));field([Graphical abstract],s("graphical-abstract"))}else{if has(s("key-message")){[Key message is submitted separately.]};if has(s("graphical-abstract")){parbreak();[Graphical abstract is submitted separately.]}}
   }
 }

@@ -1,0 +1,161 @@
+{
+  "id": "oae-biomedical-original-article-submission",
+  "name": {
+    "zh": "OAE 生物医学原创论文投稿稿",
+    "en": "OAE Biomedical Original Article"
+  },
+  "description": {
+    "zh": "适用于 OAE 生物医学原创研究，四段结构摘要、顺序上标引文、首引后图表、完整声明及独立图形摘要和补材。",
+    "en": "OAE biomedical manuscripts with structured abstract, numbered superscript citations, artwork after first mention, full declarations and separate graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oae-biomedical-original-article-submission/citation-locator.csl",
+  "reference": {
+    "label": "EVCNA Author Instructions",
+    "url": "https://www.oaepublish.com/evcna/author_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "zh": "具名主稿；复审图摘（≥1228×730像素）、独立支持材料和投稿信分别导出。研究摘要为四段≤250词，关键词3–8。",
+        "en": "Named main; separate revision graphical abstract (≥1228×730 px), supplement and cover. Abstract ≤250 words; 3–8 keywords."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Confirmed inapplicable keys: data-availability; ai-declaration; funding; competing-interests; ethics-statement; consent-publication.",
+        "zh": "填写确认不适用的声明键，以分号隔开，如 data-availability; funding。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记平台及注册号。",
+        "en": "Registry and trial registration number, if applicable."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "methods-ethics",
+    "methods-ethics-blind",
+    "body",
+    "results",
+    "discussion",
+    "results-and-discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "appendix",
+    "supporting-note",
+    "supplementary-information",
+    "graphical-abstract",
+    "abbreviations",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-statement",
+      "consent-publication",
+      "methods-ethics"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

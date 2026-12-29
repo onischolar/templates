@@ -207,9 +207,9 @@
     }
     field([Media legends],s("media-legends"))
     if mode=="complete"{supplement();field([Media transcript],s("media-transcript"));if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Appendices and supporting material are submitted separately. Choose Export file → Appendices and supporting information.];parbreak()}
-      if has(s("media-transcript")){[Media transcript is submitted separately. Choose Export file → Media transcript.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Appendices and supporting material are submitted separately.];parbreak()}
+      if has(s("media-transcript")){[Media transcript is submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
     }
   }
 }

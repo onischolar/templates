@@ -93,11 +93,10 @@
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
   let title-line()=if filled(meta.title){
-    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))
+    block(width:100%,below:12pt,sticky:authors.len()>0,[#text(size:14pt,weight:"bold",meta.title)#if mode in ("review-copy","manuscript") and has("abbreviations"){footnote([*Abbreviations:* #slot("abbreviations")])}])
   }
   let author-line() = {
     if authors.len() > 0 {
-      set par(first-line-indent: 0pt, justify: false)
       block(width: 100%, below: 8pt, {
         for (i, a) in authors.enumerate() {
           if i > 0 { if i == authors.len()-1 { [ and ] } else { [, ] } }
@@ -190,11 +189,11 @@
     title-line()
     author-line()
     if named {
-      set par(first-line-indent: 0pt, justify: false)
       if filled(get("correspondence_address")){block([*Correspondence address:* #get("correspondence_address")])}
       if has("correspondence") {slot("correspondence");parbreak()}
     }
     if mode != "title-page" {
+      if not filled(meta.title) and has("abbreviations") {footnote([*Abbreviations:* #slot("abbreviations")])}
       if has("abstract") or abstract-parts.any(p=>has(p.first())) {
         heading(numbering: none)[Abstract]
         if has("abstract") {slot("abstract");parbreak()}

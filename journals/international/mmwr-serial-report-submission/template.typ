@@ -86,7 +86,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is supplied separately. Choose Export file → Separate tables.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is supplied separately.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -168,9 +168,9 @@
     context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){
       pagebreak(weak:true);heading(numbering:none,if mode=="complete"{[Figures and legends]}else{[Figure legends]})
       replay(image,legends:false);field([Additional figure captions],s("figure-legends"))
-    }}else{if has(s("figure-legends")){[Figure captions are supplied separately. Choose Export file → Figure legends.];parbreak()}}
+    }}else{if has(s("figure-legends")){[Figure captions are supplied separately.];parbreak()}}
     if mode=="complete"{supplement();field([Supplementary appendix],s("appendix"))}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supporting information is submitted separately. Choose Export file → Supplementary material.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supporting information is submitted separately.];parbreak()}
     }
   }
 }

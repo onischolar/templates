@@ -1,0 +1,203 @@
+{
+  "id": "plants-people-planet-submission",
+  "name": {
+    "zh": "《Plants, People, Planet》投稿稿",
+    "en": "Plants, People, Planet Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Plants, People, Planet 的研究与综述投稿稿及独立投稿信、图件、补材。",
+    "en": "For Plants, People, Planet research and review submissions, with separate cover, artwork and supporting material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plants-people-planet-submission/citation.csl",
+  "reference": {
+    "label": "Plants, People, Planet Author Guidelines",
+    "url": "https://nph.onlinelibrary.wiley.com/hub/journal/25722611/about/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含表和图题，原图另交；核对稿保留随文图。投稿信和补材可单独导出。",
+        "en": "Main includes tables and legends; original figures separate. Complete proof keeps inline art. Cover and supplements export separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须连续行号，关闭可生成无行号校对稿。",
+        "en": "Continuous lines required for submission; disable for line-free proof."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "字数",
+        "en": "Main manuscript word count."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "图数",
+        "en": "Number of figures."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "表数",
+        "en": "Number of tables."
+      }
+    },
+    "supporting_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "补材数",
+        "en": "Supplement count"
+      },
+      "description": {
+        "zh": "补材数",
+        "en": "Number of supporting information items."
+      }
+    }
+  },
+  "slotOrder": [
+    "societal-impact",
+    "societal-impact-translation",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "supplement-description",
+    "translated-article",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "ethics",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

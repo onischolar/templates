@@ -210,7 +210,7 @@
     s("graphical-abstract")
   }
   let graphical-notice()=if has(s("graphical-abstract")){
-    [Graphical abstract is submitted separately. Choose Export file → Graphical abstract to review it; submit the original file.]
+    [Graphical abstract is submitted separately; submit the original file.]
     parbreak()
   }
   let figure-legends()={
@@ -248,6 +248,6 @@
       figure-legends()
     }
     if mode=="complete"{supplement()}
-    else if has(s("supplementary")){[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("supplementary")){[Supplementary material is submitted separately.]}
   }
 }

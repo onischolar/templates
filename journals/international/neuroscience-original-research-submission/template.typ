@@ -102,7 +102,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -201,7 +201,7 @@
     title-page()
     if has(s("abbreviations")){pagebreak(weak:true);field([Abbreviations],s("abbreviations"))}
     pagebreak(weak:true);abstract-page()
-    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
+    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
     if mode=="revised"{capture(combined());capture(appendices())}else{combined();appendices()}
     declarations()
     field([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],priv("ai-declaration"))
@@ -212,10 +212,10 @@
       replay(image,legends:mode=="revised");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if has(s("graphical-abstract")){pagebreak(weak:true);toc-graphic()}; if named{field([Cover letter],s("cover-letter"));field([Response to reviewers],s("response-to-reviewers"))}}else{
-      if ("supplementary","supplementary-caption","supplementary-methods","supplementary-references").any(k=>has(s(k))){[Supporting material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
-      if named and has(s("response-to-reviewers")){[The response is separate. Choose Export file → Response to reviewers.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
-      if has(s("graphical-abstract")){[The graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+      if ("supplementary","supplementary-caption","supplementary-methods","supplementary-references").any(k=>has(s(k))){[Supporting material is submitted separately.];parbreak()}
+      if named and has(s("response-to-reviewers")){[The response is separate.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
+      if has(s("graphical-abstract")){[The graphical abstract is submitted separately.];parbreak()}
     }
   }
 }

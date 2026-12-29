@@ -187,7 +187,7 @@
     section("Figure legends","figure-legends")
     if present("supplement"){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Choose Supplementary material to export it.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料另交。","補充資料另交。")}
     }
   }
 }

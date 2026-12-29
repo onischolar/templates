@@ -88,7 +88,7 @@
           translated:if p==none{none}else{p.translated},
           note:if p==none{none}else{p.note}))<az-object>])
         if prompt {
-          block(above:6pt,below:6pt, [#if f.kind == table { [Insert Table] } else { [Insert Figure] } #nr here — #if f.kind==table or mode=="Complete" { [see end of manuscript.] } else { [select Export part → Figures.] }])
+          block(above:6pt,below:6pt, [#if f.kind == table { [Insert Table] } else { [Insert Figure] } #nr here — #if f.kind==table or mode=="Complete" { [see end of manuscript.] } else { [supplied separately.] }])
         }
       } else if prompt { f }
     }
@@ -133,7 +133,7 @@
         field("Acknowledgements",s("acknowledgements"))
         field("Funding",funding())
         field("Author contributions",s("author-contributions"))
-        if has(s("cover-letter")) {block(above:6pt)[The cover letter is available from Export part → Cover letter.]}
+        if has(s("cover-letter")) {block(above:6pt)[The cover letter is supplied separately.]}
       }
       field("Ethical approval",s("ethics-statement"))
       field("AI declaration",s("ai-declaration"))

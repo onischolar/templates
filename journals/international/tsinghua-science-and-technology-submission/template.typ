@@ -107,8 +107,6 @@
       }
       section("author-note",[Author Note])
       section("contact-details",[Contact Details])
-      section("acknowledgements",[Acknowledgment])
-      section("funding",[Funding])
       heading(numbering:none)[Author contributions]
       if has(s("author-contributions")){s("author-contributions")}
       heading(numbering:none)[Declaration of competing interest]
@@ -214,11 +212,6 @@
     }
   }
   if named{
-    if has(s("acknowledgements")) or has(s("funding")){
-      heading(numbering:none)[Acknowledgment]
-      if has(s("acknowledgements")){s("acknowledgements")}
-      if has(s("funding")){parbreak();s("funding")}
-    }
     heading(numbering:none)[Author contributions]
     if has(s("author-contributions")){s("author-contributions")}
     heading(numbering:none)[Availability of data and materials]
@@ -236,6 +229,11 @@
     heading(numbering:none)[Electronic Supplementary Material]
     if has(s("supplementary-material-description")){s("supplementary-material-description")}
     if has(s("supplementary")){notice([Supporting material is supplied separately.])}
+  }
+  if named and (has(s("acknowledgements")) or has(s("funding"))){
+    heading(numbering:none)[Acknowledgment]
+    if has(s("acknowledgements")){s("acknowledgements");parbreak()}
+    if has(s("funding")){s("funding");parbreak()}
   }
   refs()
   if named and (has(s("biography")) or has(s("author-biographies"))){

@@ -233,10 +233,10 @@
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
 
   if meta.at("document_part",default:"complete")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
-    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate displays (individual index) to view or export them.")}
-    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate displays (individual index) to view or export them.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. They are supplied in separate display files.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. They are supplied in separate display files.")}
   }
-  if mode in ("complete","manuscript") and ("ethics","consent-participate","consent-publication","data-availability","permissions").any(k=>has(s(k))) {block(width:100%,oni-export-notice("Ethics, consent, data availability or permissions statements: Select “Named title page” to export them.","伦理、同意、数据可用性或授权声明：请选择“具名题名页”导出。","倫理、同意、資料可用性或授權聲明：請選擇「具名題名頁」匯出。"))}
+  if mode in ("complete","manuscript") and ("ethics","consent-participate","consent-publication","data-availability","permissions").any(k=>has(s(k))) {block(width:100%,oni-export-notice("Ethics, consent, data availability or permissions statements: supplied in the named title page.","伦理、同意、数据可用性或授权声明：在具名题名页提供。","倫理、同意、資料可用性或授權聲明：在具名題名頁提供。"))}
 
 }

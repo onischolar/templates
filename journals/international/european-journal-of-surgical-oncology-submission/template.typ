@@ -144,19 +144,19 @@
     refs()
     if has(s("highlights")) {
       if complete { field([Highlights],s("highlights")) }
-      else { block(above:7pt)[Submit the highlights in a separate file. Choose Export mode → Highlights.] }
+      else { block(above:7pt)[Submit the highlights in a separate file.] }
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
       if complete { field([Visual abstract],s("graphical-abstract")); s("graphical-abstract-text") }
-      else { block(above:7pt)[Submit the visual abstract separately. Choose Export mode → Visual abstract.] }
+      else { block(above:7pt)[Submit the visual abstract separately.] }
     }
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { supporting() }
-      else { block(above:7pt)[Submit supplementary material as an additional file. Choose Export mode → Supplementary material.] }
+      else { block(above:7pt)[Submit supplementary material as an additional file.] }
     }
     if named and has(s("cover-letter")) {
       if complete { field([Cover letter],s("cover-letter")) }
-      else { block(above:7pt)[Choose Export mode → Cover letter for the separate submission letter.] }
+      else { block(above:7pt)[The cover letter is supplied separately.] }
     }
   }
 }

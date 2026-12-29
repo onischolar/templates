@@ -216,7 +216,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
       appendix()
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

@@ -181,6 +181,6 @@
     }
     appendix()
     if mode=="review-copy"{section("Online Appendix","supplement")}
-    else if present("supplement"){notice([Online appendix material is submitted separately. Select Separate supplementary material to view or export it.])}
+    else if present("supplement"){notice([Online appendix material is submitted separately.])}
   }
 }

@@ -110,7 +110,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -205,7 +205,7 @@
   }else{
     if named{title-page();pagebreak(weak:true)}else{title()}
     abstract-page()
-    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
+    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
     if has(s("abstract")) or ("abstract-background","abstract-methods","abstract-results","abstract-conclusions").any(k=>has(s(k))){pagebreak(weak:true)}
     capture(combined())
     declarations()
@@ -218,10 +218,10 @@
       replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"));field([Response to reviewers],s("response-to-reviewers"));field([Supplement issue statement],s("supplement-issue-statement"))}}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
-      if named and has(s("response-to-reviewers")){[The response is submitted separately. Choose Export file → Response to reviewers.];parbreak()}
-      if named and has(s("supplement-issue-statement")){[The supplement issue statement is separate. Choose Export file → Supplement issue statement.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately.];parbreak()}
+      if named and has(s("response-to-reviewers")){[The response is submitted separately.];parbreak()}
+      if named and has(s("supplement-issue-statement")){[The supplement issue statement is separate.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
     }
   }
 }

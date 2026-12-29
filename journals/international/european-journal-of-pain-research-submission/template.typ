@@ -110,9 +110,9 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only {[#f.supplement #if num!=none {num} #if f.kind==table{[is supplied separately. Select Export mode → Separate tables.]}else{[is supplied separately. Select Export mode → Separate figures.]}]}
+      if not only {[#f.supplement #if num!=none {num} #if f.kind==table{[is supplied separately.]}else{[is supplied separately.]}]}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}])
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is supplied separately.]}])
     if only {
       show text:none
       show heading:none
@@ -179,13 +179,13 @@
     if mode=="complete"{replay(table);field([Tables],s("tables"));replay(image);field([Figures],s("figures"))}
     else{
       if has(s("tables")){capture-art(s("tables"),only:true);[Tables are supplied separately.]}
-      if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.]}
+      if has(s("figures")){[Figures are supplied separately.]}
     }
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
       else{
-        if has(s("appendix")){[Appendix is supplied separately as Supporting Information. Select Export mode → Separate supplement.]}
-        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+        if has(s("appendix")){[Appendix is supplied separately as Supporting Information.]}
+        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately.]}
       }
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}

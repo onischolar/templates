@@ -101,7 +101,7 @@
       let num=if f.numbering!=none {numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
       if not only {
-        [[#f.supplement#if num!=none { [ #num] }] #if f.kind==table {[is printed after References.]}else{[is submitted separately. Select Export file → Separate figures.]}]
+        [[#f.supplement#if num!=none { [ #num] }] #if f.kind==table {[is printed after References.]}else{[is submitted separately.]}]
       }
     }
     show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is printed after References.]}])
@@ -178,13 +178,13 @@
     } else if has(s("figure-legends")) {pagebreak(weak:true);section("figure-legends","Figure legends")}
     if has(s("figures")){
       if mode=="complete"{pagebreak(weak:true);section("figures","Figures")}
-      else{part-label(oni-export-notice("Figures: Submit this separately. Select “Separate figures” under Export file to create it.", "图件需另交。请在“导出文件”中选择“独立图件”生成文件。", "圖件須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。"))}
+      else{part-label(oni-export-notice("Figures: Submit this separately.", "图件需另交。", "圖件須另行提交。"))}
     }
     if mode=="main" {replay-art(table)}
     if has(s("tables")){pagebreak(weak:true);section("tables","Tables")}
     if has(s("supporting-information")){
       if mode=="complete"{pagebreak(weak:true);section("supporting-information","Supplementary material")}
-      else{part-label(oni-export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{part-label(oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}
     }
   }
   if mode=="supplement"{

@@ -217,7 +217,7 @@
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
 
   if meta.at("document_part",default:"complete")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
     if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate table/figure file to view or export them.")}
     if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate table/figure file to view or export them.")}
   }

@@ -155,7 +155,6 @@
   capture({s("body");s("tables");s("figures")})
   if named{
     section("Data availability statement","data-availability")
-    section("Anonymous data availability statement","data-availability-blind")
   }
   else{section("Data availability statement","data-availability-blind")}
   if present("bibliography") or present("bib_manual"){pagebreak(weak:true);refs()}

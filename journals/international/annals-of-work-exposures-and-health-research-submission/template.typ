@@ -117,7 +117,7 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only {[#f.supplement #if num!=none {num} #if f.kind==image and mode=="revision"{[is supplied separately. Select Export mode → Separate figures.]}else{[appears after References.]}]}
+      if not only {[#f.supplement #if num!=none {num} #if f.kind==image and mode=="revision"{[is supplied separately.]}else{[appears after References.]}]}
     }
     show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table appears after References.]}])
     if only {
@@ -169,7 +169,7 @@
   }else{
     if named{titlepage(with-declarations:false)}else if has(meta.title){block(width:100%,strong(meta.title))}
     abstract-part()
-    if has(s("importance-statement")){if mode=="complete"{field([What’s important about this paper],s("importance-statement"))}else{[The importance statement is provided through the submission system. Select Export mode → Importance statement.]}}
+    if has(s("importance-statement")){if mode=="complete"{field([What’s important about this paper],s("importance-statement"))}else{[The importance statement is provided through the submission system.]}}
     if ("introduction","conceptual-framework","methods","anonymous-ethics","anonymous-consent","body","results","discussion","limitations","conclusions","implications").any(k=>has(s(k))){capture-art(body-part())}
     if named{declarations()}
     refs()
@@ -180,13 +180,13 @@
       context{if query(<submission-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){heading(numbering:none)[Figure legends]}}
       replay(image,legends:true)
       if has(s("figure-legends")){s("figure-legends")}
-      if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.]}
+      if has(s("figures")){[Figures are supplied separately.]}
     }else{replay(image);field([Figures],s("figures"));field([Figure legends],s("figure-legends"))}
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
       else{
-        if has(s("appendix")){[Appendix material is supplied separately. Select Export mode → Separate supplement.]}
-        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+        if has(s("appendix")){[Appendix material is supplied separately.]}
+        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately.]}
       }
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}

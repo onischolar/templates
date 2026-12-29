@@ -215,10 +215,10 @@
     section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named and has(s("ai-declaration-blind")){"ai-declaration-blind"}else if has(s("ai-declaration")){"ai-declaration"}else{"ai-declaration-blind"})
     refs()
     if has(s("highlights")){
-      if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights must be submitted separately. Select Highlights under Export file.])}
+      if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights must be submitted separately.])}
     }
     if has(s("graphical-abstract")){
-      if mode=="review-copy"{section("Graphical abstract","graphical-abstract")}else{notice([Graphical abstract is supplied separately. Select Graphical abstract under Export file.])}
+      if mode=="review-copy"{section("Graphical abstract","graphical-abstract")}else{notice([Graphical abstract is supplied separately.])}
     }
     if named{
       section("Author biographies","author-biography")
@@ -226,7 +226,7 @@
       section("Cover letter","cover-letter")
     }
     if has(s("supplement")){
-      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately. Select Supplementary material under Export file.])}
+      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately.])}
     }
   }
 }

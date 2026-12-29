@@ -235,18 +235,18 @@
       parbreak()
     }
     if complete {context for item in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==image) {pagebreak(weak:true);align(center,item.body)}}
-    else {context if query(<submission-art>).any(m=>m.value.kind==image) {block(above:8pt)[Submit original artwork separately. Choose Export mode → Separate artwork; all manuscript figures are included automatically.]}}
+    else {context if query(<submission-art>).any(m=>m.value.kind==image) {block(above:8pt)[Submit original artwork separately.]}}
     if has(s("central-illustration")) {
       if complete {set figure(numbering:none);field([Central illustration],s("central-illustration"))}
-      else {block(above:8pt)[Submit the central illustration separately. Choose Export mode → Central illustration.]}
+      else {block(above:8pt)[Submit the central illustration separately.]}
     }
     if has-supp {
       if complete {heading[Supplementary material];supplements()}
-      else {block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.]}
+      else {block(above:8pt)[Submit supplementary material separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Choose Export mode → Cover letter to generate the separate submission letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }

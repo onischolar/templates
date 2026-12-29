@@ -65,7 +65,11 @@
   }
   let conflicts-specified=has(s("competing-interests")) or "competing-interests" in na
   let cover-conflicts()=if meta.at("cover_conflict_statement",default:false) and conflicts-specified {declaration("competing-interests",[Conflicts of interest],[All authors declared that there are no conflicts of interest.],private:true)}
-  if part=="cover-letter" {
+  if part=="highlights"{
+    set par(first-line-indent:0pt,justify:false)
+    heading[Highlights]
+    if has(s("highlights")){s("highlights")}
+  } else if part=="cover-letter" {
     set par(first-line-indent:0pt,justify:false)
     heading[Cover letter]
     if named {
@@ -208,9 +212,6 @@
   declaration("competing-interests",[Conflicts of interest],[All authors declared that there are no conflicts of interest.])
   declaration("ethics-statement",[Ethical approval and consent to participate],[Not applicable.])
   declaration("consent-publication",[Consent for publication],[Not applicable.])
-  if part=="main" and has(s("supplementary-information")) {
-    block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supporting Information is supplied separately. Choose Supporting information in Document output.]))
-  }
   if part=="preview" and has(s("supplementary-information")) {
     pagebreak(weak:true)
     heading[Supporting information]
@@ -244,9 +245,8 @@
   }
   if named and has(s("cover-letter")){
     if part=="preview"{pagebreak(weak:true);heading[Cover letter];s("cover-letter");cover-conflicts()}
-    else{[Cover letter is supplied separately. Choose Cover letter in Document output.]}
   }
-  if part=="main" and has(s("graphical-abstract")){[Graphical abstract is supplied separately. Choose Graphical abstract in Document output.]}
+  if part=="preview" and has(s("highlights")){pagebreak(weak:true);heading[Highlights];s("highlights")}
   if part=="preview" and has(s("graphical-abstract")) {
     pagebreak(weak:true)
     set text(font:latin-sans,size:10pt)

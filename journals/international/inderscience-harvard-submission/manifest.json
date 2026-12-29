@@ -1,0 +1,122 @@
+{
+  "id": "inderscience-harvard-submission",
+  "name": {
+    "zh": "Inderscience Harvard 期刊投稿稿",
+    "en": "Inderscience Harvard Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Inderscience Harvard 作者年引文的初投稿；Times 12 磅、单双倍行距、匿名正文、文末图表及尾注。",
+    "en": "Initial manuscripts using the Inderscience Harvard style, with 12-point text, selectable spacing, end-of-manuscript artwork and notes."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/inderscience-harvard-submission/references.csl",
+  "reference": {
+    "label": "Inderscience Preparing Articles",
+    "url": "https://www.inderscience.com/mobile/inauthors/index.php?pid=71"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "author-details": {
+          "zh": "作者资料",
+          "en": "Author details"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿开启匿名审阅；作者资料录入投稿系统，文末自动排图表和尾注。",
+        "en": "Enable anonymous review for submission. Author details belong in the submission system; artwork and notes appear at manuscript end."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double spacing"
+      },
+      "setup": true,
+      "description": {
+        "zh": "关闭为单倍，须知允许两者。",
+        "en": "Disable for single spacing, also permitted by the guide."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "acknowledgements",
+    "funding",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "biography",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "competing-interests",
+      "consent",
+      "ethics-approval",
+      "ai-declaration",
+      "data-availability"
+    ]
+  }
+}

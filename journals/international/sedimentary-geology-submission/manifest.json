@@ -1,0 +1,221 @@
+{
+  "id": "sedimentary-geology-submission",
+  "name": {
+    "zh": "《沉积地质学》投稿稿",
+    "en": "Sedimentary Geology Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文、综述，双倍行距、连续行号、独立图表与作者年份制引文。",
+    "en": "Research and review manuscript with double spacing, continuous line numbers, separate figures and tables, and author–date references."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sedimentary-geology-submission/citation.csl",
+  "reference": {
+    "label": "Sedimentary Geology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/sedimentary-geology/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿不嵌图表，图表文件、图题、亮点、图摘、投稿信及补材独立导出。",
+        "en": "Artwork and tables are separate from the manuscript. Export captions, highlights, graphical abstract, cover and supplements individually."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "不适用时选择不适用；否则填写伦理声明。",
+        "en": "Select not applicable only when no ethics statement is required; otherwise supply a statement."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿须保留行号；核对可关闭。",
+        "en": "Required for submission; disable only for checking."
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图号格式",
+        "en": "Figure numbering"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "two-digits"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "1、2、3",
+          "en": "1, 2, 3"
+        },
+        "two-digits": {
+          "zh": "01、02、03",
+          "en": "01, 02, 03"
+        }
+      },
+      "description": {
+        "zh": "正文超过10张图时选择两位数图号。",
+        "en": "Choose two digits when the manuscript contains more than 10 figures."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "highlights",
+    "graphical-abstract",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "cover-letter",
+    "group-authorship",
+    "group-members",
+    "supplement-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "group-members"
+    ]
+  },
+  "class": "article"
+}

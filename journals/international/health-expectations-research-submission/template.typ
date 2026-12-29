@@ -105,7 +105,7 @@
       block(width:100%,above:8pt,below:8pt,[#kind #if f.numbering!=none {numbering(f.numbering,art-number(f))} is submitted separately. Select Export mode → #if f.kind==table {[Separate tables]}else{[Separate figures]}.])
     }
   }
-  let record-bare(t,silent:false) = pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:none))<submission-art>#if not silent {block(above:6pt,below:6pt,if mode=="revision" {[Unnumbered table is submitted separately. Select Export mode → Separate tables.]} else {[Unnumbered table appears after References.]})}])
+  let record-bare(t,silent:false) = pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:none))<submission-art>#if not silent {block(above:6pt,below:6pt,if mode=="revision" {[Unnumbered table is submitted separately.]} else {[Unnumbered table appears after References.]})}])
   let capture-for-export(source) = {
     show figure: f=>if f.kind in (image,table) {record-art(f,silent:true)}
     show table: t=>record-bare(t,silent:true)
@@ -204,17 +204,17 @@
     if mode!="revision" {
       deferred-art(table)
       field([Tables],s("tables"))
-    } else if has(s("tables")) {[Submit tables separately. Select Export mode → Separate tables.];parbreak()}
+    } else if has(s("tables")) {[Submit tables separately.];parbreak()}
     if mode=="complete" {field([Figures],s("figures"))}
     else {
       deferred-legends()
-      if has(s("figures")) {[Submit figures separately. Select Export mode → Separate figures.];parbreak()}
-      context {if query(<submission-art>).any(m=>m.value.kind==image) {[Select Export mode → Separate figures to export body images.]}}
+      if has(s("figures")) {[Submit figures separately.];parbreak()}
+      context {if query(<submission-art>).any(m=>m.value.kind==image) {[Body images are supplied separately.]}}
     }
     field([Figure legends],s("figure-legends"))
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")) {
       if mode=="complete" {pagebreak(weak:true);appendix();supplement()}
-      else {[Submit the appendix and supporting files separately. Select Export mode → Separate supplement.];parbreak()}
+      else {[Submit the appendix and supporting files separately.];parbreak()}
     }
     if named and has(s("cover-letter")) {field([Cover letter],s("cover-letter"))}
   }

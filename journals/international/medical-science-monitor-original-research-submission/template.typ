@@ -129,7 +129,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately. Select Separate tables to review it.]}else{[is submitted separately. Select Separate figures to review it.]}
+  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately.]}else{[is submitted separately.]}
   let capture(content,source-only:false,notices:true)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -220,13 +220,13 @@
     refs()
     context if query(<art-item>).any(m=>m.value.kind==table){heading(numbering:none,[Table legends])}
     replay(table,legend:mode!="complete")
-    if mode!="complete"{context if query(<art-item>).any(m=>m.value.kind==table){[Tables are supplied separately. Choose Separate tables.];parbreak()}}
+    if mode!="complete"{context if query(<art-item>).any(m=>m.value.kind==table){[Tables are supplied separately.];parbreak()}}
     context if query(<art-item>).any(m=>m.value.kind==image) or has(s("figure-legends")){heading(numbering:none,[Figure legends])}
     replay(image,legend:mode!="complete")
-    if mode!="complete"{context if query(<art-item>).any(m=>m.value.kind==image){[Figures are supplied separately. Choose Separate figures.];parbreak()}}
+    if mode!="complete"{context if query(<art-item>).any(m=>m.value.kind==image){[Figures are supplied separately.];parbreak()}}
     if has(s("figure-legends")){s("figure-legends");parbreak()}
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"));field([Prior presentation],s("presentation"));field([AI use in cover letter],s("ai-cover"))}}
-    else if has(s("appendix")) or has(s("supplementary")){[Appendices and supplementary material are supplied separately. Choose Supplementary material.];parbreak()}
+    else if has(s("appendix")) or has(s("supplementary")){[Appendices and supplementary material are supplied separately.];parbreak()}
 
   }
 }

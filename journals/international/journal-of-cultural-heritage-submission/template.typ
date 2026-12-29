@@ -140,10 +140,10 @@
       section("Highlights","highlights")
       section("Graphical abstract","graphical-abstract")
     } else {
-      notice("supplement",[Supplementary material is submitted separately. Select Supplementary material under Export file to export it.])
-      notice("cover-letter",[The cover letter is a separate file. Select Cover letter under Export file to export it.])
-      notice("highlights",[Highlights are a separate submission file. Select Highlights under Export file to export them.])
-      notice("graphical-abstract",[The graphical abstract is a separate submission file. Select Graphical abstract under Export file to export it.])
+      notice("supplement",[Supplementary material is submitted separately.])
+      notice("cover-letter",[The cover letter is a separate file.])
+      notice("highlights",[Highlights are a separate submission file.])
+      notice("graphical-abstract",[The graphical abstract is a separate submission file.])
     }
     refs()
   }

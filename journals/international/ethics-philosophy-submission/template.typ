@@ -119,7 +119,7 @@
       let number=numbering(f.numbering,n)
       [#metadata((kind:f.kind,n:number,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-record>]
       if not export {
-        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[table appears at the end of this manuscript.]}else{[submit the illustration separately using Figures under Export file.]}]))
+        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[table appears at the end of this manuscript.]}else{[submit the original illustration separately.]}]))
       }
     }
   }
@@ -195,7 +195,7 @@
       block(width:100%,sticky:true,strong([#title#super("*")]))
     }else{front-title()}
     if named{authors-block()}
-    if mode=="manuscript" and has(s("abstract")){block(emph[The initial abstract is uploaded separately. Select Abstract under Export file.])}else{abstract()}
+    if mode=="manuscript" and has(s("abstract")){block(emph[The initial abstract is uploaded separately.])}else{abstract()}
     {
       let separate=mode=="accepted"
       show figure.where(kind:image):set figure(alt:"Separate illustration") if separate
@@ -206,7 +206,7 @@
     s("body")
       appendix()
     }
-    if mode=="review-copy" or not (mode=="accepted"){section("Figures","figures")}else if has(s("figures")){block(emph[Figures are supplied separately. Select Figures under Export file.])}
+    if mode=="review-copy" or not (mode=="accepted"){section("Figures","figures")}else if has(s("figures")){block(emph[Figures are supplied separately.])}
     if mode=="accepted"{
       {show text:_=>[]
         show figure.where(kind:table):set figure(alt:"End table")
@@ -218,7 +218,7 @@
     if named and mode!="accepted"{private()}else if named{section("Funding","funding");section("Competing interests","conflicts")}
     if mode=="accepted"{notes()}else{section("Additional notes","endnotes")}
     refs()
-    if named and has(s("author-bios")){block(emph[Author biography is supplied separately. Select Author biography under Export file.])}
+    if named and has(s("author-bios")){block(emph[Author biography is supplied separately.])}
     if mode=="accepted"{
       context if query(<display-record>).any(v=>v.value.kind==table){
         pagebreak(weak:true)

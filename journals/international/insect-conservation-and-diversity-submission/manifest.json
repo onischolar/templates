@@ -1,0 +1,237 @@
+{
+  "id": "insect-conservation-and-diversity-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Insect Conservation and Diversity》投稿稿",
+    "en": "Insect Conservation and Diversity Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Insect Conservation and Diversity 初投、返修及独立题页、图表、图摘和补材。",
+    "en": "For Insect Conservation and Diversity initial and revised manuscripts, title page, artwork and supplements."
+  },
+  "reference": {
+    "label": "Insect Conservation and Diversity Author Guidelines",
+    "url": "https://resjournals.onlinelibrary.wiley.com/hub/journal/17524598/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/insect-conservation-and-diversity-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末表和图题，另可初投合稿；返修表和图另交。",
+        "en": "Initial text has end tables and legends; combined initial optional. For revision, submit tables and figures separately."
+      },
+      "options": [
+        "manuscript",
+        "initial",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "graphical-text",
+        "graphical-image"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投合稿",
+          "en": "Initial combined manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-text": {
+          "zh": "图文摘要文字",
+          "en": "Graphical abstract text"
+        },
+        "graphical-image": {
+          "zh": "图文摘要原图",
+          "en": "Graphical abstract image"
+        },
+        "manuscript": {
+          "zh": "初投主稿（图另交）",
+          "en": "Initial text, separate figures"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "40 字符以内。",
+        "en": "Running title, no more than 40 characters."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿需连续行号；无行号可用于无障碍核对。",
+        "en": "Continuous numbering for submission; switch off for accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "title_translation": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "译题",
+        "en": "Optional translated title."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联系号码",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "联系号码",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "传真",
+        "en": "Corresponding author fax."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-translation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-statement",
+    "consent-statement-blind",
+    "permissions",
+    "trial-registration",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "cover-letter",
+    "graphical-text",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-statement",
+      "consent-statement",
+      "permissions"
+    ],
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

@@ -139,7 +139,7 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[#if complete {[follows the references with its legend.]} else {[is supplied separately; see Figure Legends after the references. Choose Export mode → Separate figures to view the original.]}]}else{[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[#if complete {[follows the references with its legend.]} else {[is supplied separately; see Figure Legends after the references.]}]}else{[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact({raw-data(t);block(above:6pt)[Unnumbered table follows the references.]})
   let body-art(kind,legend:false)=context {
@@ -239,15 +239,15 @@
     }
     if has-supp {
       if complete {pagebreak(weak:true);supplements()}
-      else {block(above:8pt)[Supplementary material is submitted separately. Select Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary material is submitted separately.]}
     }
     if named and has(s("review-response")) {
       if complete {field([Response to reviewers],s("review-response"))}
-      else {block(above:8pt)[Response to reviewers is supplied separately. Select Export mode → Response to reviewers.]}
+      else {block(above:8pt)[Response to reviewers is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is submitted separately. Select Export mode → Cover letter.]}
+      else {block(above:8pt)[Cover letter is submitted separately.]}
     }
   }
 }

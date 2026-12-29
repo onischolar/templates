@@ -250,7 +250,7 @@
       {show figure:f=>f.body;s("graphical-abstract")}
     }
     if main {
-      let notices=((not jgp and has("appendix") or has("supporting-information"),locale-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.","补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。","補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")),(has("graphical-abstract"),locale-notice("Graphical abstract: Submit this separately. Select “Separate graphical abstract” under Export file to create it.","图形摘要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。","圖形摘要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。")))
+      let notices=((not jgp and has("appendix") or has("supporting-information"),locale-notice("Supplementary material: Submit this separately.","补充材料需另交。","補充材料須另行提交。")),(has("graphical-abstract"),locale-notice("Graphical abstract: Submit this separately.","图形摘要需另交。","圖形摘要須另行提交。")))
       for (needed,msg) in notices.filter(v=>v.first()){
         block(width:100%,above:6pt,below:6pt,text(style:"italic",msg))
       }

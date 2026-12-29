@@ -127,7 +127,7 @@
   if not named{field([AI use disclosure],"ai-declaration-blind")}
   }
   endnotes()
-  if mode=="complete"{refs()}else if has(s("bib_manual")){block(width:100%,[The quarterly journal uses endnotes rather than a separate bibliography. The manually entered reference list is retained in Reference checking copy.])}
+  if mode=="complete"{refs()}else if has(s("bib_manual")){s("bib_manual");parbreak()}
   if mode=="complete"{
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
     if named and (has(s("cover-letter")) or has(s("ai-declaration"))){pagebreak(weak:true);cover()}

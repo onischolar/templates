@@ -1,0 +1,253 @@
+{
+  "id": "chinese-chemical-letters-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Chinese Chemical Letters（中国化学快报）投稿稿",
+    "en": "Chinese Chemical Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chinese Chemical Letters 通讯和综述投稿，通讯正文无分节标题，支持双匿名、独立图摘、图题及投稿信。",
+    "en": "Communications and reviews for Chinese Chemical Letters, with unheaded communication text, double anonymity, separate graphical abstracts, legends and cover letters."
+  },
+  "reference": {
+    "label": "Chinese Chemical Letters Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/chinese-chemical-letters/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-chemical-letters-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双匿名投稿关闭匿名导具名题页，开启匿名导主稿；图摘、原图、利益冲突官方 Word 表和投稿信另交。",
+        "en": "For review, use named title page and anonymous main. Submit graphical abstract, original figures, COI form and cover letter separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "无冲突时选无；有冲突时填写利益冲突栏目。",
+        "en": "Select none only when all authors have no conflicts; otherwise enter the statement."
+      },
+      "options": [
+        "not-entered",
+        "none",
+        "provided"
+      ],
+      "default": "not-entered",
+      "optionLabels": {
+        "not-entered": {
+          "zh": "未填写",
+          "en": "Not entered"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "详见声明",
+          "en": "Statement provided"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "通讯正文不设分节标题（标题文字转为普通正文），综述按需要保留标题。",
+        "en": "Communications use unheaded body text; heading words are retained as prose. Reviews retain section headings."
+      },
+      "options": [
+        "communication",
+        "review"
+      ],
+      "optionLabels": {
+        "communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "communication",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "informed-consent-blind",
+    "informed-consent",
+    "ethics-statement-blind",
+    "ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "graphical-abstract",
+    "preferred-reviewers",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "ethics-statement",
+      "informed-consent",
+      "preferred-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

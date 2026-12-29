@@ -125,6 +125,6 @@
     section("Data availability (anonymized)","data-availability-blind")
     section("AI use declaration (anonymized)","ai-declaration-blind")
       refs()
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript.","本稿件不包含独立补充材料。","本稿件不包含獨立補充材料。")}}
     }
 }

@@ -1,0 +1,113 @@
+{
+  "id": "ecology-and-society-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Ecology and Society Research Manuscript",
+    "zh": "《生态与社会》研究论文投稿"
+  },
+  "description": {
+    "en": "Initial research submissions with double spacing, continuous line numbers, inline artwork and appendices, and Ecology and Society references.",
+    "zh": "研究论文初投稿，双倍行距、连续行号、正文图表和附录及本刊引文体例。"
+  },
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://ecologyandsociety.org/submissions/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ecology-and-society-research-submission/ecology-and-society.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出部分"
+      },
+      "options": [
+        "manuscript",
+        "portal-details",
+        "appendices"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "portal-details": {
+          "en": "Submission portal details",
+          "zh": "投稿信息"
+        },
+        "appendices": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Enable software anonymity for review. Initial PDF includes artwork and appendices. Portal details include the cover letter.",
+        "zh": "初投PDF含正文图表及附录。评审时开启软件匿名；投稿信息另含投稿信。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for initial review. Turn off only when checking an accessible PDF.",
+        "zh": "初投须连续行号；无障碍版本核对时可关。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "tables",
+    "figures",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "contact-details",
+    "present-address",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ai-declaration",
+      "data-availability",
+      "ethics",
+      "cover-letter",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

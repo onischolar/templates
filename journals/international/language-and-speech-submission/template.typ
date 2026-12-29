@@ -131,11 +131,11 @@
     appendix()
     if has(s("supplement")){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充材料」匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}
     }
     if has(s("cover-letter")) and named{
       if mode=="review-copy"{pagebreak(weak:true);section("Cover letter","cover-letter")}
-      else{notice("The cover letter is a separate file. Select “Cover letter” to export it.","投稿信是独立文件，请选择“投稿信”导出。","投稿信為獨立檔案，請選擇「投稿信」匯出。")}
+      else{notice("The cover letter is a separate file.","投稿信是独立文件。","投稿信為獨立檔案。")}
     }
   }
 }

@@ -129,9 +129,9 @@
   let separate(k,label,option)=if has(s(k)){
     if mode=="complete"{section(k,label)}
     else{block(width:100%,oni-export-notice(
-      [#label is supplied separately. Select “#option” under Export file to create it.],
-      if k=="highlights" {[研究亮点需另交。请在“导出文件”选择“独立研究亮点”。]}else{[补充材料需另交。请在“导出文件”选择“独立补充材料”。]},
-      if k=="highlights" {[研究亮點須另交。請在「匯出檔案」選擇「獨立研究亮點」。]}else{[補充材料須另交。請在「匯出檔案」選擇「獨立補充材料」。]}
+      [#label is supplied separately.],
+      if k=="highlights" {[研究亮点需另交。请在“导出文件”选择“独立研究亮点”。]}else{[补充材料需另交。]},
+      if k=="highlights" {[研究亮點須另交。請在「匯出檔案」選擇「獨立研究亮點」。]}else{[補充材料須另交。]}
     ))}
   }
   let source-art(content)={
@@ -162,7 +162,7 @@
         s("graphical-abstract")
         counter(figure.where(kind:image)).update(0)
         parbreak()
-      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。"))}
+      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。"))}
     }
     section("nomenclature","Nomenclature")
     s("body");parbreak()
@@ -184,7 +184,7 @@
     bib()
     appendix()
     separate("supporting-information","Supplementary material","Supplementary material")
-    if named and has(s("cover-letter")){if mode=="complete"{section("cover-letter","Cover letter")}else{block(width:100%,oni-export-notice("Cover letter: Submit this separately. Select “Cover letter” under Export file to create it.", "投稿信需另交。请在“导出文件”中选择“投稿信”生成文件。", "投稿信須另行提交。請在「匯出檔案」中選擇「投稿信」產生檔案。"))}}
+    if named and has(s("cover-letter")){if mode=="complete"{section("cover-letter","Cover letter")}else{block(width:100%,oni-export-notice("Cover letter: Submit this separately.", "投稿信需另交。", "投稿信須另行提交。"))}}
   }
   if mode=="figures"{
     // Artwork preview only; the manuscript carries captions and references.
