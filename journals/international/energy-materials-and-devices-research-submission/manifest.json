@@ -1,0 +1,149 @@
+{
+  "id": "energy-materials-and-devices-research-submission",
+  "name": {
+    "zh": "《能源材料与器件》研究论文投稿稿",
+    "en": "Energy Materials and Devices Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Energy Materials and Devices 研究论文、综述及通讯的投稿；包含独立具名题页与声明、主稿及补充材料。",
+    "en": "Research, review, and communication submissions to Energy Materials and Devices, with a separate title page and declarations, manuscript, and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/energy-materials-and-devices-research-submission/citation.csl",
+  "reference": {
+    "label": "Energy Materials and Devices Submission Guidelines and EMD Template 2027",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1663090367047270401&issn=3005-3315"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main document"
+        },
+        "title-page": {
+          "zh": "题名页与声明",
+          "en": "Title page and declarations"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "description": {
+        "zh": "投稿时分别导出具名题页与声明，以及匿名主稿。",
+        "en": "Export the named title page and declarations separately from the anonymous main document."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review",
+        "Communication",
+        "Perspective"
+      ],
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "官方推荐主稿加连续行号。",
+        "en": "Continuous line numbering is recommended for review."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "None"
+        },
+        "disclosed": {
+          "zh": "有说明",
+          "en": "Disclosed"
+        }
+      },
+      "description": {
+        "zh": "未使用可选择“未使用”；已使用则填写声明。",
+        "en": "Select None only if applicable; otherwise provide the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "graphical-abstract",
+    "graphical-text",
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "competing-interests",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "equal-contribution",
+    "contact-details",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter"
+  ]
+}

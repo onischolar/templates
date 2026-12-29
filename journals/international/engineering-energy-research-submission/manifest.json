@@ -1,0 +1,223 @@
+{
+  "id": "engineering-energy-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《能源工程》英文研究论文投稿稿",
+    "en": "ENGINEERING Energy research manuscript"
+  },
+  "description": {
+    "zh": "适用于 ENGINEERING Energy（原 Frontiers in Energy）的研究论文、综述与小综述投稿，支持独立题页、亮点及附属材料。",
+    "en": "Research papers, reviews and mini-reviews for ENGINEERING Energy (formerly Frontiers in Energy), with separate title page, highlights and supplementary material."
+  },
+  "reference": {
+    "label": "ENGINEERING Energy — Instructions for Authors (2026)",
+    "url": "https://journal.hep.com.cn/fie/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineering-energy-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双盲投稿：具名题页、匿名主稿。亮点、补材（含Read-me）和投稿信可独立导出。完整核对稿保留正文与各栏目。",
+        "en": "Choose named title page, main manuscript (use blind switch for review), highlights, artwork or supplementary files with a read-me."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "highlights",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "须知优先采用连续行号。",
+        "en": "Continuous line numbers, preferred by the journal."
+      }
+    },
+    "contact_telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      }
+    },
+    "contact_mobile": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "手机号码",
+        "en": "Mobile telephone"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "所有作者确认无竞争利益时勾选。",
+        "en": "Select only if all authors confirm no competing interests."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-readme",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "contact_telephone",
+      "contact_mobile"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

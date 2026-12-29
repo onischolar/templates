@@ -1,0 +1,135 @@
+{
+  "id": "briefings-in-bioinformatics-submission",
+  "name": {
+    "zh": "《生物信息学简报》投稿稿",
+    "en": "Briefings in Bioinformatics — Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Briefings in Bioinformatics 论文、独立图表及补充材料。",
+    "en": "For Briefings in Bioinformatics manuscripts, separate artwork, tables and supplementary materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "label": "Briefings in Bioinformatics Author Guidelines",
+    "url": "https://academic.oup.com/bib/pages/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "graphical-abstract",
+        "supplement",
+        "title-page",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "投稿正文含原位图题、替代文字及表题；图表与图文摘要单独导出。",
+        "en": "Main manuscript includes captions and alt text at original positions. Artwork, tables, graphical abstract and supplements export separately."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "key-points",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "author-contributions",
+    "author-biographies",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "fax",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

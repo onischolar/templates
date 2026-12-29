@@ -1,0 +1,236 @@
+{
+  "id": "sustainable-structures-research-submission",
+  "name": {
+    "zh": "《Sustainable Structures》投稿稿",
+    "en": "Sustainable Structures Submission"
+  },
+  "description": {
+    "zh": "适用于《Sustainable Structures》的英文研究论文、综述和技术论文投稿。",
+    "en": "For research articles, review articles and technical papers submitted to Sustainable Structures."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Sustainable Structures Guide for Authors and Submission Template",
+    "url": "https://www.sustain-dpl.com/qknews.asp?qkid=155&qkxx=For+Authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sustainable-structures-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "highlights",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting material"
+        }
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "按投稿须知分别选择需提交的文件。",
+        "en": "Select the corresponding file requested by the journal."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "options": [
+        "Original article",
+        "Review article",
+        "Technical note",
+        "Meeting report",
+        "Case report"
+      ],
+      "optionLabels": {
+        "Original article": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "Review article": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "Technical note": {
+          "zh": "技术简报",
+          "en": "Technical note"
+        },
+        "Meeting report": {
+          "zh": "会议报告",
+          "en": "Meeting report"
+        },
+        "Case report": {
+          "zh": "病例/案例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "Original article",
+      "description": {
+        "zh": "选择稿件类别。",
+        "en": "Select the article type."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "default": ""
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "文章 DOI",
+        "en": "Article DOI"
+      },
+      "default": "",
+      "description": {
+        "zh": "仅填写已分配的 DOI。",
+        "en": "Enter an assigned DOI if one is available."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "已注明",
+          "en": "Declaration provided"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "无资助时选择无。",
+        "en": "Select None only when no funding exists."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "已注明",
+          "en": "Declaration provided"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "无利益冲突时选择无。",
+        "en": "Select None only when no conflict exists."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "ethics-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "contact-details",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "short_title",
+      "doi",
+      "funding_status",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

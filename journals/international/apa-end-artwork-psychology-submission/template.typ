@@ -18,8 +18,9 @@
   let abstract-separate=g("separate_abstract",d:false) and mode=="manuscript"
   let ai-cover=g("ai_on_cover",d:false)
   let wordcount()=if has(g("word_count")){block([Word count: #g("word_count")])}
-  let inline-notes=g("inline_notes",d:false) and mode!="complete"
+  let inline-notes=g("inline_notes",d:true) and mode!="complete"
   show footnote:f=>if inline-notes{[(Note: #f.body)]}else{f}
+  set footnote.entry(separator:none) if inline-notes
   show footnote.entry:e=>if not inline-notes{e}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,header:context{

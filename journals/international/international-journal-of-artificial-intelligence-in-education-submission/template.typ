@@ -1,0 +1,148 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let g(k,d:"") = meta.at(k,default:d)
+  let s(k) = slots.at(k,default:none)
+  let has(x) = x not in (none, [], [ ], "")
+  let available(k) = has(s(k))
+  let selected-file=g("document_part",d:"manuscript")
+  let mode=selected-file
+  let named = not meta.is_blind
+  let authors = if named { meta.at("authors",default:()) } else { () }
+  let title = g("title")
+  let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
+  let all-aff = authors.map(affiliations).flatten().dedup()
+  set document(title:title,author:authors.map(a=>a.name))
+  set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
+  set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
+  set heading(numbering:none)
+  show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading: set text(size:12pt,weight:"bold")
+  set math.equation(numbering:"(1)",number-align:right)
+  set figure(gap:8pt)
+  show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+  show figure.caption: set block(width:100%,below:4pt)
+  show figure.where(kind:table): set figure.caption(position:top)
+  set table(align:left+top,inset:(x:4pt,y:4pt))
+  show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  show table: set text(size:12pt)
+  show footnote.entry: set text(size:10pt)
+  show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  show raw.where(block:true): oni-raw-block
+
+  let first-title(t:title) = {
+    if has(t) { block(width:100%,below:15.6pt,sticky:true,align(center,strong(t))) }
+  }
+  let section(t,k) = {
+    if available(k) { heading(numbering:none,t); s(k); parbreak() }
+  }
+  let abstract() = {
+    section("Abstract","abstract")
+    if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+  }
+  let ident() = {
+    set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
+
+    if authors.len()>0 {
+      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}]).join([, ]))
+      for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
+      for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false)) {
+        block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if has(a.at("email",default:"")){[: #a.email]}])
+        if has(a.at("address",default:"")){block(a.address)}
+      }
+    }
+    section("Contact details","contact-details")
+  }
+  let ai-statement()={
+    let keys=if meta.is_blind{("ai-declaration-blind",)}else{("ai-declaration","ai-declaration-blind")}
+    let declarations=keys.map(s).filter(x=>x not in (none,"",[],[ ]))
+    if declarations.len()>0{
+      heading(numbering:none)[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process]
+      declarations.first();parbreak()
+    }
+  }
+  let refs() = {
+    if available("bibliography") or available("bib_manual") {
+      pagebreak(weak:true)
+      heading(numbering:none)[References]
+      if available("bibliography") {
+        render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
+      } else { s("bib_manual") }
+    }
+  }
+  let flow(x,levels:()) = {
+    if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
+  }
+  let private() = {
+    section("Acknowledgments","acknowledgements")
+    section("Declaration of competing interests","conflicts")
+    section("Funding","funding")
+    section("Author contributions","author-contributions")
+  }
+  let ethical-statements() = {
+    for (t,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Data availability","data-availability")) {
+      section(t,if named{k}else{k+"-blind"})
+    }
+  }
+
+  set heading(numbering:"1.1")
+
+  let appendix() = {
+    let material=s("appendix")
+    if not has(material) {return}
+    let pieces=if material.has("children"){material.children}else{(material,)}
+    let cuts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+    let count=calc.max(1,cuts.len())
+    for i in range(count) {
+      pagebreak(weak:true)
+      let letter=numbering("A",i+1)
+      let start=if i==0{0}else{cuts.at(i)}
+      let end=if cuts.len()>0{cuts.at(i+1,default:pieces.len())}else{pieces.len()}
+      counter(figure.where(kind:table)).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(math.equation).update(0)
+      {
+        set figure(numbering:n=>numbering("A.1",i+1,n))
+        set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+        set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
+        pieces.slice(start,end).join()
+      }
+    }
+  }
+
+  let suppl() = {
+    first-title(t:[Supplementary material])
+    first-title()
+    s("supplement")
+  }
+
+  if mode=="title" {first-title(); if named {ident();private()}}
+  else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
+  else if mode=="supplement" {suppl();if available("supplement"){refs()}}
+  else {
+    first-title()
+    if named{ident()}
+    abstract()
+      flow(s("body"))
+      appendix()
+    ethical-statements()
+    if named{private()}
+    ai-statement()
+    refs()
+    if mode=="review-copy" {section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    let lang=meta.at("lang",default:"en-US")
+    let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
+    if omitted-slot("supplement") {omission-notice(localized("Supplementary material is supplied separately.","补充材料另行提交。","補充資料另行提交。"))}
+  }
+}

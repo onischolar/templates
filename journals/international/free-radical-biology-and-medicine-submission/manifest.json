@@ -1,0 +1,201 @@
+{
+  "id": "free-radical-biology-and-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Free Radical Biology and Medicine》研究与综述投稿稿",
+    "en": "Free Radical Biology and Medicine Research and Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Free Radical Biology and Medicine 研究论文和综述投稿，包含独立亮点、图形摘要和原图分件。",
+    "en": "Research articles and reviews for Free Radical Biology and Medicine, with separate highlights, graphical abstract, and artwork."
+  },
+  "reference": {
+    "label": "Free Radical Biology and Medicine Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/free-radical-biology-and-medicine/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/free-radical-biology-and-medicine-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含图题及表格；亮点、图摘和原图另交，完整核对稿可同时预览。",
+        "en": "Main includes captions and tables. Submit highlights, graphical abstract and original images separately; complete proof previews all."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "separate",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿保留行号，核对无障碍 PDF 可关闭。",
+        "en": "Keep line numbers for the submission; turn off for an accessible checking copy."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "abbreviation-list",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "business-and-information-systems-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Business & Information Systems Engineering 投稿稿",
+    "en": "Business & Information Systems Engineering manuscript"
+  },
+  "description": {
+    "zh": "适用于 Business & Information Systems Engineering 的研究论文、研究札记、综述和 Catchword 稿件，支持独立匿名主稿、题名页、投稿信及在线附录。",
+    "en": "For BISE research articles, research notes, state-of-the-art articles and catchwords, with separate main manuscript, title page, cover letter and online appendix."
+  },
+  "reference": {
+    "label": "BISE Submission Guidelines and Word Manuscript Template",
+    "url": "https://bise-journal.com/?page_id=18"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/business-and-information-systems-engineering-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "appendix",
+        "additional",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "additional": {
+          "zh": "附加资料",
+          "en": "Additional information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "双盲投稿：具名题页、匿名主稿和匿名在线附录，独立投稿信。",
+        "en": "Double-blind: named title page, anonymous main and appendix, separate cover letter. Anonymize self-citations and repository links."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "registered",
+        "note",
+        "review",
+        "catchword"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "registered": {
+          "zh": "注册报告",
+          "en": "Registered report"
+        },
+        "note": {
+          "zh": "研究札记",
+          "en": "Research note"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "State-of-the-art article"
+        },
+        "catchword": {
+          "zh": "术语短文",
+          "en": "Catchword article"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": {
+        "zh": "研究札记和 Catchword 上限12页或6000词；Catchword 不列摘要。",
+        "en": "Research notes and catchwords: at most 12 pages or 6000 words. No abstract for catchwords."
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": {
+        "zh": "论文副标题，如有。",
+        "en": "Subtitle, if applicable."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名和完整邮政地址。",
+        "en": "Name and full postal address for correspondence."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-problem",
+    "abstract-relevance",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-implications",
+    "body",
+    "questionnaire-extract",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "additional-information",
+    "questionnaire",
+    "cover-letter",
+    "cover-prior-work",
+    "cover-ai-disclosure"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "cover-prior-work",
+      "cover-ai-disclosure"
+    ]
+  }
+}

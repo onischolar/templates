@@ -57,7 +57,7 @@
       block(width:100%,sticky:true,[*Abstract*])
       slots.abstract
       let ks=meta.at("keywords_list",default:())
-      if ks.len()>0{block(width:100%,[*Keywords:* #ks.slice(0,calc.min(5,ks.len())).join(", ")])}
+      if ks.len()>0{block(width:100%,[*Keywords:* #ks.join(", ")])}
     }
     set heading(numbering:"1.1")
     show heading:set block(above:43.2pt,below:15.6pt,sticky:true)

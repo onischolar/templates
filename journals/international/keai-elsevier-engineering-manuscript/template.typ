@@ -26,8 +26,7 @@
     }
   }
   let contact()=if not meta.is_blind{
-    let val=g("correspondence")
-    if has(val){block(width:100%,val)}
+    if has(g("correspondence")){block(width:100%,g("correspondence"))}
     if has(s("contact-details")){s("contact-details");parbreak()}
     for x in a{
       let address=x.at("address",default:"")
@@ -60,7 +59,8 @@
   show heading.where(level:4):set text(size:10pt,weight:"regular")
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
-  show figure.where(kind:table): set figure.caption(position:top)
+  let table-pos=if g("table_caption_position",d:"top")=="bottom"{bottom}else{top}
+  show figure.where(kind:table): set figure.caption(position:table-pos)
   show figure.caption: set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   show figure.caption: set text(size:9pt)
   show figure.caption.where(position:top): set block(sticky:true)
@@ -68,7 +68,7 @@
   show table.cell: set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
-  set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
+  set table(stroke:if g("table_style",d:"horizontal")=="three-line"{(_,y)=>if y==0{(top:.9pt,bottom:.5pt)}}else{(x:none,y:.45pt)},inset:(x:4pt,y:4pt))
   let source-art(content) = {
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
@@ -83,7 +83,7 @@
     pdf.artifact(content)
   }
   show footnote.entry:f=>context {if not query(<export-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<export-hidden-note>).any(m=>m.value==f.note.location()){f}}
-  let table-body(body)=context {
+  let table-body(body,after:[])=context {
     let start=here()
     counter("export-table-note").update(0)
     {
@@ -96,6 +96,7 @@
       }
       body
     }
+    after
     context {
       for m in query(selector(<export-table-note>).after(start).before(here())){
         block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
@@ -106,8 +107,7 @@
     if p.kind==table{
       p.words
       if p.above{p.captions;v(6pt,weak:true)}
-      table-body(p.body)
-      if not p.above{v(6pt,weak:true);p.captions}
+      table-body(p.body,after:if not p.above{v(6pt,weak:true);p.captions}else{[]})
       if p.note!=none{block(width:100%,above:4pt,p.note)}
     }else{oni-figure-layout(p)}
   })
@@ -116,10 +116,10 @@
     for (i,x) in items.enumerate(){
       let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
       if not legends and i>0{pagebreak(weak:true)}
-      if kind==table and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
-      if not legends{if kind==table{table-body(x.body)}else{align(center,x.body)}}
+      if kind==table and table-pos==top and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
+      if not legends{if kind==table{table-body(x.body,after:if table-pos==bottom{if caption!=none{block(width:100%,above:6pt,caption)};if x.translated!=none{block(x.translated)}}else{[]})}else{align(center,x.body)}}
       if kind!=table and caption!=none{block(width:100%,above:6pt,caption)}
-      if x.translated!=none{block(x.translated)}
+      if x.translated!=none and (kind!=table or table-pos==top){block(x.translated)}
       if x.note!=none{block(x.note)}
       if not legends{x.footnotes}
     }

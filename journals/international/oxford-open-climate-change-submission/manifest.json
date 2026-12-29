@@ -1,0 +1,139 @@
+{
+  "id": "oxford-open-climate-change-submission",
+  "name": {
+    "zh": "《牛津开放气候变化》投稿稿",
+    "en": "Oxford Open Climate Change — Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Oxford Open Climate Change 论文、独立图件与补充材料。",
+    "en": "For Oxford Open Climate Change manuscripts, separate figures and supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "label": "Oxford Open Climate Change Author Guidelines",
+    "url": "https://academic.oup.com/oocc/pages/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "graphical-abstract",
+        "supplement",
+        "title-page",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "投稿正文自动移表至文末，保留原位置图题与替代文字。图件、图文摘要及补充材料另交。",
+        "en": "Main moves tables to the end and retains figure captions and alt text. Export figures, graphical abstract and supplements separately."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50个字符。",
+        "en": "Up to 50 characters."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿正文要求连续行号。",
+        "en": "Required for the submission manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "lay-summary",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "apc-funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "apc-funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

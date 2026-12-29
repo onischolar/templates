@@ -31,7 +31,7 @@
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
   show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short"
-  show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table): set figure.caption(position:if g("table_caption_position",d:"top")=="bottom"{bottom}else{top})
   set table(align:left+top,inset:(x:4pt,y:4pt),fill:none)
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show table: set text(size:12pt)
@@ -79,7 +79,6 @@
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
-
     if authors.len()>0 {
       block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if has(a.at("note",default:"")){footnote(a.note)}]).join([, ]))
       for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
@@ -116,9 +115,11 @@
   let flow(x,levels:()) = {
     if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
   }
+  let ack-nil=g("acknowledgements_status",d:"unspecified")=="nil" and not available("acknowledgements")
+  let acknowledgements()=if available("acknowledgements"){section("Acknowledgments","acknowledgements")}else if ack-nil{heading(numbering:none)[Acknowledgments];[Nil];parbreak()}
   let private() = {
     if not end-ack{
-      if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
+      if mode in ("title","review-copy"){acknowledgements()}else if available("acknowledgements") or ack-nil{block(width:100%,[Acknowledgments belong on the separate title page.])}
     }
     section("CRediT authorship contribution statement","author-contributions")
     section("Ethical considerations","ethics")
@@ -131,7 +132,6 @@
     section("Data availability","data-availability")
   }
   set heading(numbering:"1.1")
-
   let appendix() = {
     let material=s("appendix")
     if not has(material) {return}
@@ -156,7 +156,6 @@
       }
     }
   }
-
   let suppl() = {
     first-title(t:[Supplementary material])
     first-title()
@@ -166,7 +165,6 @@
     s("supplement")
     section("Supplementary file captions","supplementary-caption")
   }
-
   let capture(body)={
     show figure.where(kind:image): f=>context{
       let p=oni-parts(f)
@@ -238,11 +236,10 @@
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
     ai-statement()
-    if named and end-ack{section("Acknowledgments","acknowledgements")}
+    if named and end-ack{acknowledgements()}
     refs()
     if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract");if named and has-cover{heading(numbering:none)[Cover letter];cover-fields();s("cover-letter")}}
   }
-
   // Non-empty sections left out of a submission variant must remain findable.
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))

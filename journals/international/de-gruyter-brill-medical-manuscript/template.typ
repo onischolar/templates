@@ -55,7 +55,7 @@
       for (i,t) in parts.enumerate(){field(titles.at(i),t)}
     }else{slots.abstract}
     let kw=meta.at("keywords_list",default:())
-    if kw.len()>0{field([Keywords:],kw.slice(0,calc.min(6,kw.len())).join("; "))}
+    if kw.len()>0{field([Keywords:],kw.join("; "))}
   }
   set figure(gap:6pt)
   set figure.caption(separator:[: ])

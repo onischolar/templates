@@ -58,7 +58,7 @@
      (0pt,strong(title)),(19.6pt,[by]),(15.6pt,author),
      (57pt,[A #noun submitted to the Graduate Faculty of #linebreak() Auburn University #linebreak() in partial fulfillment of the #linebreak() requirements for the Degree of #linebreak() #degree]),
      (15.6pt,[Auburn, Alabama #linebreak() #m("graduation-date")]),
-     ..if kw.len()>0 {((57pt,[Keywords: #kw.slice(0,calc.min(6,kw.len())).join(", ")]),)}else{()},
+     ..if kw.len()>0 {((57pt,[Keywords: #kw.join(", ")]),)}else{()},
      ..if not blind and m("copyright-year")!="" and author!="" {((29.4pt,[Copyright #m("copyright-year") by #author]),)}else{()},
      (29.4pt,[Approved by]),(15.6pt,chair),
      ..if co!="" {((1.8pt,co),)}else{()},

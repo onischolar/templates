@@ -34,7 +34,7 @@
   }
   if "abstract" in slots{v(24pt);front(10pt,2pt,[*Abstract.* #slots.abstract],justify:true)}
   let keys=meta.at("keywords_list",default:())
-  if keys.len()>0{v(8pt);front(10pt,2pt,[*Keywords:* #keys.slice(0,calc.min(6,keys.len())).join(", ").])}
+  if keys.len()>0{v(8pt);front(10pt,2pt,[*Keywords:* #keys.join(", ").])}
   if corresponding!=none and corresponding.at("email",default:"")!=""{
     v(8pt)
     front(10pt,2pt,[#strong("*")#corresponding.name, #link("mailto:"+corresponding.email,corresponding.email)])

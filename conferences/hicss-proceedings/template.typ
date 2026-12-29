@@ -74,7 +74,7 @@
   if meta.keywords_list.len() > 0 {
     {
       set par(first-line-indent: 0pt)
-      [#strong[Keywords:] #meta.keywords_list.slice(0, calc.min(5, meta.keywords_list.len())).join(", ")]
+      [#strong[Keywords:] #meta.keywords_list.join(", ")]
     }
   }
   let body = slots.body

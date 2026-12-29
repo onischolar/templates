@@ -1,0 +1,227 @@
+{
+  "id": "bioresource-technology-submission",
+  "name": {
+    "zh": "《生物资源技术》研究论文投稿稿",
+    "en": "Bioresource Technology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Bioresource Technology 的研究论文、综述和短通讯投稿稿与独立题页、图表、亮点及图形摘要。",
+    "en": "Research articles, reviews and short communications for Bioresource Technology, with separate title page, artwork, tables, highlights and graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Bioresource Technology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/bioresource-technology/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "双盲投稿另导具名题页和匿名主稿。表格自动文末另页，图件、亮点、图形摘要独立导出。",
+        "en": "Export title page and anonymous main separately. Tables follow text; export figures, highlights and graphical abstract separately."
+      },
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract",
+        "biographies-file",
+        "notation-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies-file": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        },
+        "notation-file": {
+          "zh": "独立符号表",
+          "en": "Separate nomenclature"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
+      "default": false,
+      "setup": false
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "按投稿规范选择。Artificial Intelligence in Agriculture 使用小写字母。",
+        "en": "Choose as required by the journal. Artificial Intelligence in Agriculture uses lowercase letters."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "description": {
+        "zh": "按期刊须知选择主稿内或独立补充材料。",
+        "en": "Choose main manuscript or separate supporting information as required, e.g. separate for Sustainable Production and Consumption."
+      },
+      "options": [
+        "main",
+        "separate"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿内",
+          "en": "Within manuscript"
+        },
+        "separate": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "default": "main"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-context-objective",
+    "abstract-methods",
+    "abstract-results-conclusions",
+    "abstract-significance",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract",
+    "author-biographies",
+    "notation",
+    "cover-letter",
+    "cover-publications"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-biographies",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "cover-publications"
+    ]
+  },
+  "requires": "0.18.4"
+}

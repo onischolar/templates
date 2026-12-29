@@ -4,12 +4,12 @@
   "category": "journal",
   "lang": "en-US",
   "name": {
-    "zh": "KeAi 工程与材料期刊顺序编码投稿稿",
-    "en": "KeAi Engineering and Materials Manuscript (numbered)"
+    "zh": "Elsevier / KeAi 工程与材料期刊顺序编码投稿稿",
+    "en": "Elsevier / KeAi Engineering and Materials Manuscript (numbered)"
   },
   "description": {
-    "zh": "适用于采用 KeAi 顺序数字引文格式的工程与材料研究论文和综述投稿；支持第二页符号表、独立题名页、图形摘要及图表附件。",
-    "en": "For engineering and materials research articles and reviews following the shared KeAi numbered reference format, with second-page nomenclature, separate title page, graphical abstract and artwork exports."
+    "zh": "适用于已逐刊核证采用同一顺序编码格式的 Elsevier 和 KeAi 工程与材料期刊研究论文、综述投稿。支持符号表、独立题名页、图形摘要及图表附件。",
+    "en": "For verified Elsevier and KeAi engineering and materials journals sharing this numbered research and review manuscript format, with nomenclature, separate title page, graphical abstract and artwork exports."
   },
   "reference": {
     "label": "Guide for Authors — Smart Materials in Manufacturing",
@@ -150,6 +150,59 @@
       "description": {
         "zh": "单匿名且要求致谢仅在文末时关闭。",
         "en": "Disable when acknowledgments must appear only before the references."
+      }
+    },
+    "table_style": {
+      "type": "string",
+      "label": {
+        "zh": "表格线式",
+        "en": "Table rules"
+      },
+      "description": {
+        "zh": "按须知选择线式；Biomimetic Intelligence and Robotics 用三线表。",
+        "en": "Choose the required table rules. Biomimetic Intelligence and Robotics requires three-line tables."
+      },
+      "options": [
+        "horizontal",
+        "three-line"
+      ],
+      "optionLabels": {
+        "horizontal": {
+          "zh": "横线表",
+          "en": "Horizontal rules"
+        },
+        "three-line": {
+          "zh": "三线表",
+          "en": "Three-line tables"
+        }
+      },
+      "default": "horizontal",
+      "setup": false
+    },
+    "table_caption_position": {
+      "type": "string",
+      "default": "top",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption placement"
+      },
+      "optionLabels": {
+        "top": {
+          "zh": "表上方",
+          "en": "Above table"
+        },
+        "bottom": {
+          "zh": "表下方",
+          "en": "Below table"
+        }
+      },
+      "description": {
+        "zh": "Global Transitions 选择表下方；其他期刊按投稿须知。",
+        "en": "Choose below the table for Global Transitions; otherwise follow the target journal’s guide."
       }
     }
   },

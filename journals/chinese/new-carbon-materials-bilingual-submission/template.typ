@@ -143,6 +143,7 @@
   }
   if named and has(s("acknowledgements")){heading(numbering:none)[#if en{[Acknowledgements]}else{[致谢]}];s("acknowledgements")}
   if has(s("bibliography")) or slots.bib_entries.len()>0{
+    pagebreak(weak:true)
     block(sticky:true,row(if en{[References]}else{[参考文献]},size:12pt,font:zh-strong,weight:"bold"))
     let mapping(k)={
       let result=(:)
@@ -153,10 +154,10 @@
       result
     }
     let ov=mapping("reference_override")
-    set text(size:9pt)
-    set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
+    set par(first-line-indent:0pt,leading:11.7pt,spacing:11.7pt)
     if slots.bib_entries.len()>0 and ov.len()>0{
-      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:5.5pt)
+      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:11.7pt,entry-spacing:11.7pt)
       let entries=slots.bib_entries.enumerate().map(((i,e))=>{
         if ov.at(e.key,default:none)!=none{
           if e.label==none{e.insert("label",[\[#(i+1)\]])}
@@ -164,8 +165,8 @@
         }
         e
       })
-      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:5.5pt)
-    }else{render-bib(slots.bibliography,size:9pt,leading:5.5pt)}
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:11.7pt,entry-spacing:11.7pt)
+    }else{render-bib(slots.bibliography,size:9pt,leading:11.7pt,entry-spacing:11.7pt)}
   }
   [#metadata(none)#marker]
   if has(title-secondary) or has(s(if en{"abstract-zh"}else{"abstract-en"})){

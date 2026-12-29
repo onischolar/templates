@@ -1,0 +1,104 @@
+{
+  "id": "macromolecules-submission",
+  "name": {
+    "zh": "《Macromolecules》论文投稿稿",
+    "en": "Macromolecules manuscript"
+  },
+  "description": {
+    "zh": "适用于 Macromolecules 研究论文投稿，含首页目录图、独立支持材料与投稿信。",
+    "en": "For Macromolecules research manuscripts, with the opening-page TOC graphic, supporting information, and cover letter."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/macromolecules-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Macromolecules Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=mamobx"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "导出主稿、完整核对稿、支持材料、仅评审材料、目录图或投稿信。",
+        "en": "Export the manuscript, complete proof, supporting or review-only material, TOC graphic, or cover letter."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "toc-graphic",
+    "abstract",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "abbreviations",
+    "bibliography",
+    "appendix",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

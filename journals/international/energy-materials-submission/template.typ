@@ -37,11 +37,10 @@
     let k=if h1<=h0 or h1==0pt {100%} else {h0/h1*100%}
     align(center+horizon,scale(x:k,y:k,reflow:true,img))
   }
-  let refs() = {
-    if slots.bibliography!=none and slots.bibliography!=[] {
-      heading[References]
-      render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)
-    }else if has(slots.at("bib_manual",default:none)){heading[References];slots.at("bib_manual")}
+  let refs() = if has(slots.bibliography) or has(s("bib_manual")){
+    heading[References]
+    if has(slots.bibliography){render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)}
+    else {s("bib_manual")}
   }
   let separate-front()={
     if meta.title!=""{block(width:100%,below:10pt,align(center,text(size:14pt,meta.title)))}
@@ -54,6 +53,17 @@
     set math.equation(numbering:"(S1)")
     s("supplementary-information")
   }
+  let na=str(meta.at("not_applicable_declarations",default:"")).split(regex("\\s*;\\s*"))
+  let declaration(k,label,fallback,private:false)={
+    if private and not named{return}
+    heading(level:2,numbering:none,label)
+    let val=s(if named or private{k}else{k+"-blind"})
+    if has(val){val}
+    else if k in na{fallback}
+    parbreak()
+  }
+  let conflicts-specified=has(s("competing-interests")) or "competing-interests" in na
+  let cover-conflicts()=if meta.at("cover_conflict_statement",default:false) and conflicts-specified {declaration("competing-interests",[Conflicts of interest],[All authors declared that there are no conflicts of interest.],private:true)}
   if part=="cover-letter" {
     set par(first-line-indent:0pt,justify:false)
     heading[Cover letter]
@@ -61,7 +71,8 @@
       separate-front()
       if c-mail.len()>0 {c-mail.map(a=>link("mailto:"+a.email,a.email)).join("; ");parbreak()}
       if meta.at("corresponding_postal_address",default:"")!="" {meta.corresponding_postal_address;parbreak()}
-      if "cover-letter" in slots {slots.at("cover-letter")}
+      s("cover-letter")
+      cover-conflicts()
     }
   } else if part=="supporting" {
     set par(first-line-indent:0pt)
@@ -157,7 +168,7 @@
       put(j)
     }
   }
-  let ordered=(("introduction",[Introduction]),("methods",[Experimental]),("results-and-discussion",[Results and discussion]),("conclusions",[Conclusions]))
+  let ordered=(("introduction",[Introduction]),("methods",if meta.at("methods_heading",default:"experimental")=="materials-methods"{[Materials and Methods]}else{[Experimental]}),("results-and-discussion",[Results and discussion]),("conclusions",[Conclusions]))
   let head-key(h)=if h.func()==heading and h.depth==1{
     let label=lower(h.body.at("text",default:""))
     if label in ("materials and methods","methods","experimental"){return "methods"}
@@ -185,16 +196,6 @@
   if named and has(s("acknowledgements")) {heading[Acknowledgments];s("acknowledgements")}
   if "supporting-note" in slots {heading[Supplementary material];slots.at("supporting-note")}
   heading[Declarations]
-  let na=str(meta.at("not_applicable_declarations",default:"")).split(regex("\\s*;\\s*"))
-  let declaration(k,label,fallback,private:false)={
-    if not private or named{
-      heading(level:2,numbering:none,label)
-      let val=s(if named or private{k}else{k+"-blind"})
-      if has(val){val}
-      else if k in na{fallback}
-      parbreak()
-    }
-  }
   if named{
     heading(level:2)[Authors’ contributions]
     if has(s("author-contributions")){s("author-contributions")}
@@ -234,8 +235,7 @@
       {
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
         show heading.where(level:1): h=>block(width:100%,above:18pt,below:10pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
-        show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
-        show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
+        show figure.where(kind:table).or(figure.where(kind:image)): set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         if starts.len()==0{heading(level:1,[Appendix])}
         pieces.slice(start,stop).join()
@@ -243,7 +243,7 @@
     }
   }
   if named and has(s("cover-letter")){
-    if part=="preview"{pagebreak(weak:true);heading[Cover letter];s("cover-letter")}
+    if part=="preview"{pagebreak(weak:true);heading[Cover letter];s("cover-letter");cover-conflicts()}
     else{[Cover letter is supplied separately. Choose Cover letter in Document output.]}
   }
   if part=="main" and has(s("graphical-abstract")){[Graphical abstract is supplied separately. Choose Graphical abstract in Document output.]}
