@@ -1,0 +1,100 @@
+{
+  "id": "aar-annual-meeting-research-paper-proposal",
+  "name": {
+    "zh": "美国宗教学会（AAR）年会个人论文提案",
+    "en": "American Academy of Religion (AAR) Annual Meeting Paper Proposal"
+  },
+  "description": {
+    "zh": "适用于 AAR 年会个人学术论文提案的评审说明和公开会议册摘要撰写与核对，按最新可核 2026 PAPERS 手册。",
+    "en": "Individual research paper proposal drafting and checking for the AAR Annual Meetings, including the review description and separate public program abstract, based on the documented 2026 PAPERS manual."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2026 AAR PAPERS Submission Instructions",
+    "url": "https://papers.aarweb.org/sites/default/files/uploads/PAPERS_Submission_Instructions%202026%20_1.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy with both texts, review description or program abstract.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "proposal",
+        "program"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "proposal": {
+          "zh": "评审说明",
+          "en": "Review description"
+        },
+        "program": {
+          "zh": "会议册摘要",
+          "en": "Program abstract"
+        }
+      },
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "专题组",
+        "en": "Program unit"
+      },
+      "description": "Program unit or seminar selected in PAPERS."
+    },
+    "meeting": {
+      "type": "string",
+      "label": {
+        "zh": "会议形式",
+        "en": "Meeting format"
+      },
+      "description": "For example online June meeting or in-person November meeting."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "Designated presenting author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary",
+    "ai-disclosure",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

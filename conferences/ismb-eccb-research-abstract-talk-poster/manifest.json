@@ -1,0 +1,122 @@
+{
+  "id": "ismb-eccb-research-abstract-talk-poster",
+  "name": {
+    "zh": "ISMB/ECCB 国际生物信息学与计算生物学大会研究摘要",
+    "en": "ISMB/ECCB Research Abstract (Talk or Poster)"
+  },
+  "description": {
+    "zh": "适用于 ISMB/ECCB 大会普通研究报告或海报短摘要及会议口头报告长摘要 PDF，支持 CAMDA 专属长度要求。与 proceedings 全文不同。",
+    "en": "Short research abstract preparation and long abstract PDF for oral talks at ISMB/ECCB, including the distinct CAMDA length rule. This is separate from the proceedings paper format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ISMB/ECCB 2027 — Call for Abstracts",
+    "url": "https://www.iscb.org/ismbeccb2027/call-for-submissions/abstracts"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy, 250-word short text, or long abstract PDF for talk review. Enable anonymous review before uploading the long PDF.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "short",
+        "long"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "short": {
+          "zh": "短摘要文本",
+          "en": "Short abstract text"
+        },
+        "long": {
+          "zh": "长摘要PDF",
+          "en": "Long abstract PDF"
+        }
+      },
+      "setup": true
+    },
+    "length_rule": {
+      "type": "string",
+      "label": {
+        "zh": "长摘要长度",
+        "en": "Long abstract length"
+      },
+      "description": "Ordinary talk up to two pages; CAMDA three to five pages.",
+      "default": "regular",
+      "options": [
+        "regular",
+        "camda"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "普通报告",
+          "en": "Ordinary talk"
+        },
+        "camda": {
+          "zh": "CAMDA",
+          "en": "CAMDA"
+        }
+      },
+      "setup": true
+    },
+    "cosi": {
+      "type": "string",
+      "label": {
+        "zh": "专题组",
+        "en": "COSI / open session"
+      },
+      "description": "Primary COSI or open session selected in EasyChair."
+    },
+    "alternate_tracks": {
+      "type": "string",
+      "label": {
+        "zh": "备选分组",
+        "en": "Alternate tracks"
+      },
+      "description": "Up to two alternative tracks selected in EasyChair."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Author who will make the presentation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "propuesta-educativa-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Propuesta Educativa",
+    "zh": "《教育提案》投稿"
+  },
+  "description": {
+    "en": "Research articles for Propuesta Educativa with multilingual abstracts, an author cover and the journal’s Harvard references.",
+    "zh": "适用于《教育提案》研究论文投稿，含多语摘要、作者封面及该刊哈佛引文格式。"
+  },
+  "reference": {
+    "label": "Propuesta Educativa – Protocolo para colaboradores",
+    "url": "https://propuestaeducativa.flacso.org.ar/wp-content/uploads/2020/08/PropEduc-Protocoloparacolaboradores2020.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/propuesta-educativa-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for a manuscript in another language.",
+        "zh": "外语稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Separate Spanish keywords with semicolons.",
+        "zh": "西语关键词，以分号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出范围"
+      },
+      "options": [
+        "main",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "论文主稿"
+        },
+        "cover": {
+          "en": "Author cover",
+          "zh": "作者封面"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "author_country": {
+      "type": "string",
+      "label": {
+        "en": "Countries",
+        "zh": "作者所在国家"
+      },
+      "description": {
+        "en": "Countries in author order, separated by semicolons.",
+        "zh": "按作者顺序填写国家，以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "introduction",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "notes",
+    "appendix",
+    "figures",
+    "tables",
+    "author-bio"
+  ]
+}

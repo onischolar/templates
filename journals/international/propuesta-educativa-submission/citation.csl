@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="es-AR" page-range-format="expanded">
+  <info>
+    <title>Propuesta Educativa (Harvard)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/propuesta-educativa-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/propuesta-educativa-submission/citation.csl" rel="self"/>
+    <link href="https://propuestaeducativa.flacso.org.ar/wp-content/uploads/2020/08/PropEduc-Protocoloparacolaboradores2020.pdf" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="author-date"/>
+    <category field="education"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <locale xml:lang="es"><terms><term name="open-quote">“</term><term name="close-quote">”</term></terms></locale>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <et-al font-style="italic"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="place-publisher">
+    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><label variable="page" form="short" plural="always"/><text variable="page"/></group>
+  </macro>
+  <macro name="date-full">
+    <date variable="event-date" form="text"/>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI URL" match="any">
+        <group delimiter=" ">
+          <text value="Disponible en:"/>
+          <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+          <choose><if variable="accessed"><group prefix="(" suffix=")" delimiter=" "><text value="último acceso"/><date variable="accessed" form="text"/></group></if></choose>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <group delimiter=": "><text macro="year"/><text variable="locator"/></group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="1">
+    <sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <choose>
+        <if type="legislation bill regulation" match="any">
+          <group delimiter=", "><text variable="title"/><text variable="number" prefix="Nº "/></group>
+        </if>
+        <else>
+          <group delimiter=" ">
+            <text macro="author"/>
+            <text macro="year" prefix="(" suffix=")"/>
+            <choose>
+              <if type="article-journal article-magazine article-newspaper" match="any">
+                <group delimiter=", ">
+                  <text variable="title" quotes="true"/>
+                  <text variable="container-title" font-style="italic"/>
+                  <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+                  <text macro="pages"/>
+                </group>
+              </if>
+              <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any">
+                <group delimiter=". ">
+                  <group delimiter=" ">
+                    <text variable="title" quotes="true"/>
+                    <text term="in"/>
+                    <text macro="editor"/>
+                    <text variable="container-title" font-style="italic"/>
+                    <choose><if variable="container-title" match="none"><text variable="event-title" font-style="italic"/></if></choose>
+                  </group>
+                  <group delimiter=", "><text variable="event-place"/><text macro="date-full"/></group>
+                  <group delimiter=", "><text macro="place-publisher"/><text macro="pages"/></group>
+                </group>
+              </else-if>
+              <else-if type="thesis" match="any">
+                <group delimiter=". "><text variable="title" font-style="italic"/><text variable="genre"/><text variable="publisher"/></group>
+              </else-if>
+              <else-if type="personal_communication interview" match="any">
+                <group delimiter=", "><text variable="title"/><text term="personal communication"/><date variable="issued" form="text"/></group>
+              </else-if>
+              <else>
+                <group delimiter=". "><text variable="title" font-style="italic"/><text macro="place-publisher"/></group>
+              </else>
+            </choose>
+          </group>
+        </else>
+      </choose>
+      <text macro="access" prefix=". "/>
+    </layout>
+  </bibliography>
+</style>

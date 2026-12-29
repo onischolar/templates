@@ -1,0 +1,106 @@
+{
+  "id": "nigde-omer-halisdemir-university-journal-of-engineering-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "尼代厄梅尔哈利斯德米尔大学工程科学学报投稿",
+    "en": "Niğde Ömer Halisdemir University Journal of Engineering Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《尼代厄梅尔哈利斯德米尔大学工程科学学报》的土耳其语及英语研究稿件。",
+    "en": "Turkish and English research manuscripts for Niğde Ömer Halisdemir University Journal of Engineering Sciences."
+  },
+  "lang": "tr",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://dergipark.org.tr/en/pub/ngumuh/writing-rules"
+  },
+  "citationStyle": "ieee",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "title-note",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript or separate title page. Anonymity is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the title.",
+      "default": "",
+      "setup": false
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语题名",
+        "en": "Turkish title"
+      },
+      "description": "Turkish translation of the title.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Turkish-language keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

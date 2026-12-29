@@ -1,0 +1,111 @@
+{
+  "id": "academy-of-marketing-uk-competitive-short-paper",
+  "name": {
+    "zh": "英国营销学会（AM）年会竞争性短论文",
+    "en": "Academy of Marketing (UK) Conference Competitive Short Paper"
+  },
+  "description": {
+    "zh": "适用于英国 Academy of Marketing 年会竞争性短论文，含500词论文正文、75词会议册概述及独立APA 7参考文献。",
+    "en": "Competitive short paper preparation for the UK Academy of Marketing conference, including the 500-word paper, separate 75-word programme summary and APA 7 references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AM2027 Conference — Call for Papers and Submission Guidelines",
+    "url": "https://academyofmarketing.org/conference-call-for-papers/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or online short-paper and summary fields. For review use the software anonymous switch.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "short"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "short": {
+          "zh": "短论文投稿字段",
+          "en": "Short-paper submission fields"
+        }
+      },
+      "setup": true
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "投稿分组",
+        "en": "Track"
+      },
+      "description": "One track selected in Oxford Abstracts."
+    },
+    "research_stage": {
+      "type": "string",
+      "label": {
+        "zh": "研究阶段",
+        "en": "Research stage"
+      },
+      "description": "For example conceptualisation, data collection, analysis or completed paper."
+    },
+    "primary_keyword": {
+      "type": "string",
+      "label": {
+        "zh": "预设关键词",
+        "en": "Predefined keyword"
+      },
+      "description": "One keyword selected from the official list."
+    },
+    "student_status": {
+      "type": "string",
+      "label": {
+        "zh": "提交人博士在读",
+        "en": "PhD student"
+      },
+      "description": "Whether the submitting author is a PhD student: Yes or No."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "Designated author presenting at the conference."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "student_status",
+      "presenter"
+    ]
+  }
+}

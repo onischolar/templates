@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="expanded">
+  <info>
+    <title>Acta Geotechnica Slovenica</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geotechnica-slovenica-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geotechnica-slovenica-submission/citation.csl" rel="self"/>
+    <link href="https://journal-ags.fgpa.um.si/instructions-for-authors.html" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with="." delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <citation>
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=" ">
+        <text macro="author"/>
+        <text macro="year" suffix="."/>
+        <choose>
+          <if type="chapter">
+            <group delimiter=", ">
+              <text variable="title"/>
+              <names variable="editor" prefix="in "><name initialize-with="." delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names>
+              <text variable="container-title"/>
+              <text variable="collection-title"/>
+              <text variable="volume" prefix="Vol. "/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text variable="page" prefix="pp. "/>
+            </group>
+          </if>
+          <else>
+            <group delimiter=". ">
+              <text variable="title"/>
+              <choose>
+                <if type="article-journal article-magazine" match="any">
+                  <group delimiter=", ">
+                    <group delimiter=" "><text variable="container-title"/><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group></group>
+                    <text variable="page"/>
+                  </group>
+                </if>
+                <else-if type="paper-conference">
+                  <group delimiter=", "><text variable="container-title"/><text variable="event-place"/><text variable="page" prefix="pp. "/></group>
+                </else-if>
+                <else-if type="webpage post-weblog" match="any">
+                  <group delimiter=" "><text variable="URL"/><date variable="accessed" prefix="(accessed " suffix=")" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group>
+                </else-if>
+                <else><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></else>
+              </choose>
+            </group>
+          </else>
+        </choose>
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

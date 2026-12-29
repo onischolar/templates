@@ -10,7 +10,7 @@
     <updated>2026-12-28T00:00:00+00:00</updated>
   </info>
   <macro name="author">
-    <names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/></substitute></names>
+    <names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="publisher"/></substitute></names>
   </macro>
   <macro name="issued">
     <date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
@@ -41,7 +41,23 @@
         <else-if type="webpage post-weblog" match="any">
           <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><group delimiter=" "><text term="accessed"/><date variable="accessed" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group><text macro="access"/></group>
         </else-if>
-        <else-if type="article-journal article-magazine article-newspaper paper-conference" match="any">
+        <else-if type="paper-conference speech" match="any">
+          <choose>
+            <if variable="container-title">
+              <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="volume"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+            </if>
+            <else>
+              <group delimiter=", ">
+                <text macro="author"/><text variable="title" quotes="true"/><text variable="event-title" font-style="italic"/><text variable="event-place"/>
+                <choose>
+                  <if variable="event-date"><date variable="event-date" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></if>
+                  <else><text macro="issued"/></else>
+                </choose>
+              </group>
+            </else>
+          </choose>
+        </else-if>
+        <else-if type="article-journal article-magazine article-newspaper" match="any">
           <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="volume"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
         </else-if>
         <else-if type="book">

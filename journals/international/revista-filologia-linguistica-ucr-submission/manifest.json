@@ -1,0 +1,99 @@
+{
+  "id": "revista-filologia-linguistica-ucr-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Filología y Lingüística de la Universidad de Costa Rica",
+    "zh": "《哥斯达黎加大学语文学与语言学杂志》投稿"
+  },
+  "description": {
+    "en": "Research and Página abierta articles for the Revista de Filología y Lingüística de la Universidad de Costa Rica, with bilingual abstracts and APA 7 references.",
+    "zh": "适用于哥斯达黎加大学《语文学与语言学杂志》研究论文及开放栏目论文，含双语摘要及APA第七版引文。"
+  },
+  "reference": {
+    "label": "Normas de presentación de manuscritos",
+    "url": "https://revistas.ucr.ac.cr/index.php/rfilyling/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-filologia-linguistica-ucr-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for a manuscript in another language.",
+        "zh": "外语稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Separate Spanish keywords with semicolons.",
+        "zh": "西语关键词，以分号分隔。"
+      }
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "en": "Article section",
+        "zh": "论文栏目"
+      },
+      "options": [
+        "research",
+        "open-page"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "open-page": {
+          "en": "Página abierta",
+          "zh": "开放栏目"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "author_identifiers": {
+      "type": "string",
+      "label": {
+        "en": "Author identifiers",
+        "zh": "作者标识"
+      },
+      "description": {
+        "en": "Redalyc or Google Scholar identifiers, in author order.",
+        "zh": "按作者顺序填写Redalyc或Google Scholar标识。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "introduction",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "notes",
+    "appendix",
+    "figures",
+    "tables",
+    "abstract-de",
+    "abstract-fr"
+  ]
+}

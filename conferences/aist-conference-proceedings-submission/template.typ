@@ -6,7 +6,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let units(a)=a.affiliation_list.map(u=>u.name).filter(has).dedup()
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let all-units=authors.map(units).flatten().dedup()
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"us-letter",margin:(top:.5in,bottom:1in,left:.75in,right:.75in),columns:1)
@@ -64,7 +64,9 @@
         authors.map(a=>[#a.name#if all-units.len()>1 and units(a).len()>0{super(units(a).map(u=>str(all-units.position(x=>x==u)+1)).join(","))}]).join(", ")
         v(11.5pt)
         for (i,u) in all-units.enumerate(){
-          let people=authors.enumerate().filter(((j,a))=>u in units(a))
+          // Contact parameters are supplied in author order, not once per affiliation.
+          // Keep all affiliation markers; put each author's contact details at the first unit.
+          let people=authors.enumerate().filter(((j,a))=>units(a).at(0,default:none)==u)
           block(width:100%,below:6pt,[
             #if all-units.len()>1{super(str(i+1))}#u
             #contacts(people)

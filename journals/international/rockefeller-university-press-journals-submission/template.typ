@@ -143,7 +143,7 @@
   }
   let title-page(details:true) = {
     if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))}
-    if filled(g("running_title",d:g("short_title"))){field([Running title:],g("running_title",d:g("short_title")))}
+    if filled(g("running_title")){field([Running title:],g("running_title"))}else if filled(g("short_title")){field([Running title:],g("short_title"))}
     if details and authors.len()>0 {
       block(authors.map(a => [
         #a.name#if aff(a).len()>0{super(aff(a).map(u=>str(units.position(x=>x==u)+1)).join(","))}

@@ -27,7 +27,8 @@
       "options": [
         "complete",
         "manuscript",
-        "portal"
+        "portal",
+        "abstract"
       ],
       "optionLabels": {
         "complete": {
@@ -41,9 +42,13 @@
         "portal": {
           "zh": "会议系统描述",
           "en": "Convention Central descriptions"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
         }
       },
-      "description": "Choose Paper for submission and enable anonymous review when uploading. Portal descriptions are separate.",
+      "description": "Choose Paper for submission and enable anonymous review for upload. Portal descriptions and manuscript abstract are separate.",
       "setup": true
     },
     "page_limit": {
@@ -68,6 +73,15 @@
           "en": "30 pages"
         }
       }
+    },
+    "apa_layout": {
+      "type": "boolean",
+      "label": {
+        "zh": "APA 7 版式",
+        "en": "APA 7 layout"
+      },
+      "default": false,
+      "description": "Enable for divisions or units that require APA 7 headings and figure/table title placement."
     }
   },
   "slotOrder": [
@@ -84,7 +98,9 @@
     "acknowledgements",
     "funding",
     "author-contributions",
-    "conflicts"
+    "conflicts",
+    "data-availability",
+    "author-note"
   ],
   "review": {
     "privateSlots": [
@@ -92,7 +108,9 @@
       "acknowledgements",
       "funding",
       "author-contributions",
-      "conflicts"
+      "conflicts",
+      "data-availability",
+      "author-note"
     ]
   },
   "class": "article"

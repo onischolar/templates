@@ -1,0 +1,102 @@
+{
+  "id": "appam-fall-research-conference-abstract",
+  "name": {
+    "zh": "公共政策分析与管理协会（APPAM）秋季研究会议摘要",
+    "en": "APPAM Fall Research Conference Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 APPAM 秋季研究会议个人论文、学术海报及学生研究论文摘要的撰写和线上投稿核对。依据最新可核的 2026 投稿流程。",
+    "en": "Research abstract preparation and online submission checking for APPAM Fall Research Conference single papers, posters and student research papers, based on the documented 2026 process."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2026 APPAM Fall Research Conference — Submission Guidelines",
+    "url": "https://www.appam.org/fall-conference/2026appam-submissions/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract text for copying to the conference system.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract text"
+        }
+      },
+      "setup": true
+    },
+    "primary_area": {
+      "type": "string",
+      "label": {
+        "zh": "主要政策领域",
+        "en": "Primary policy area"
+      },
+      "description": "Primary policy area selected in All Academic."
+    },
+    "secondary_area": {
+      "type": "string",
+      "label": {
+        "zh": "次要政策领域",
+        "en": "Secondary policy area"
+      },
+      "description": "A second policy area, if applicable."
+    },
+    "submitter": {
+      "type": "string",
+      "label": {
+        "zh": "原提交人",
+        "en": "Original submitter"
+      },
+      "description": "Original person submitting the paper, who may differ from the presenter."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "Designated presenting author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "submitter",
+      "presenter"
+    ]
+  }
+}

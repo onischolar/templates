@@ -1,0 +1,126 @@
+{
+  "id": "iaia-annual-conference-abstract-and-proceedings-paper",
+  "name": {
+    "zh": "国际影响评价协会（IAIA）年会摘要与论文",
+    "en": "IAIA Annual Conference Abstract and Proceedings Paper"
+  },
+  "description": {
+    "zh": "适用于 IAIA 国际影响评价协会年会口头及海报摘要、会议册概述与任选会议论文PDF。",
+    "en": "Paper or poster abstract preparation, separate programme summary and optional proceedings paper PDF for the International Association for Impact Assessment (IAIA) annual conference."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IAIA27 — Guidelines and Policies for Presenting Authors",
+    "url": "https://2027.iaia.org/guidelines-and-policies-for-presenting-authors/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "For PDF, use abstract ID_family name_first four title words as filename. Summary and bio remain in online abstract fields.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract",
+        "paper"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要字段",
+          "en": "Online abstract fields"
+        },
+        "paper": {
+          "zh": "会议论文PDF",
+          "en": "Proceedings paper PDF"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Paper/oral presentation or poster.",
+      "default": "paper",
+      "options": [
+        "paper",
+        "poster"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "口头报告",
+          "en": "Paper / oral"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        }
+      },
+      "setup": true
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "专题组",
+        "en": "Preferred session"
+      },
+      "description": "Preferred session from the conference list."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "The author responsible for the on-site presentation and submission."
+    },
+    "presenter_country": {
+      "type": "string",
+      "label": {
+        "zh": "报告人国家",
+        "en": "Presenter country"
+      },
+      "description": "Country of the presenting author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary",
+    "summary-statement",
+    "presenter-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "presenter-bio"
+    ],
+    "privateFields": [
+      "presenter",
+      "presenter_country"
+    ]
+  }
+}

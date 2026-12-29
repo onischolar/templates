@@ -1,0 +1,122 @@
+{
+  "id": "iccb-international-congress-conservation-biology-abstract",
+  "name": {
+    "zh": "国际保护生物学大会（ICCB）研究摘要",
+    "en": "International Congress for Conservation Biology (ICCB) Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ICCB 国际保护生物学大会口头报告、速讲和海报研究摘要的撰写与线上投稿核对，支持英文及西班牙文。",
+    "en": "Research abstract preparation and online submission checking for oral talks, speed talks and posters at the International Congress for Conservation Biology (ICCB), in English and Spanish."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ICCB 2027 — Session Types and Contributed Abstracts",
+    "url": "https://conbio.org/mini-sites/iccb-2027/program/session-types/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract text for copying to the conference system.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract text"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Contributed oral talk, speed talk or poster.",
+      "default": "oral",
+      "options": [
+        "oral",
+        "speed",
+        "poster"
+      ],
+      "optionLabels": {
+        "oral": {
+          "zh": "口头报告",
+          "en": "Oral talk"
+        },
+        "speed": {
+          "zh": "速讲",
+          "en": "Speed talk"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        }
+      },
+      "setup": true
+    },
+    "presentation_language": {
+      "type": "string",
+      "label": {
+        "zh": "报告语言",
+        "en": "Presentation language"
+      },
+      "description": "Preferred presentation language, for example English, Spanish or Portuguese."
+    },
+    "topic": {
+      "type": "string",
+      "label": {
+        "zh": "研究主题",
+        "en": "Research topic"
+      },
+      "description": "Topic of the contributed research."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Designated author presenting the work."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

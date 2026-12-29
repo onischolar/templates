@@ -1,0 +1,191 @@
+{
+  "id": "sociologias-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt",
+  "name": {
+    "zh": "巴西《社会学》（Sociologias）投稿稿",
+    "en": "Sociologias Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《Sociologias》原创研究论文投稿。",
+    "en": "For research manuscripts submitted to Sociologias."
+  },
+  "reference": {
+    "label": "Sociologias — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/soc/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociologias-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Separate keywords with semicolons, for example: Governança; Políticas públicas."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "title",
+        "declaration",
+        "artwork",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title",
+          "zh": "题名页"
+        },
+        "declaration": {
+          "en": "Declaration",
+          "zh": "作者声明"
+        },
+        "artwork": {
+          "en": "Artwork",
+          "zh": "图表文件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "complete": {
+          "en": "Complete",
+          "zh": "完整核对"
+        }
+      },
+      "default": "main"
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Spanish title if supplied."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Separate keywords with semicolons, for example: Governança; Políticas públicas."
+    },
+    "dossier": {
+      "type": "string",
+      "label": {
+        "zh": "专辑",
+        "en": "Dossier"
+      },
+      "description": "Special issue or dossier name, if applicable."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Full name of the corresponding author."
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据状态",
+        "en": "Data availability"
+      },
+      "options": [
+        "not-specified",
+        "Nenhum dado de pesquisa foi usado.",
+        "Os dados de pesquisa não estão disponíveis.",
+        "Os dados de pesquisa estão disponíveis em um repositório.",
+        "Os dados de pesquisa estão disponíveis apenas mediante solicitação.",
+        "Os dados de pesquisa estão disponíveis no corpo do artigo."
+      ],
+      "default": "not-specified",
+      "optionLabels": {
+        "not-specified": {
+          "zh": "暂未填写",
+          "en": "Not specified"
+        }
+      }
+    },
+    "essential_appendix": {
+      "type": "boolean",
+      "label": {
+        "zh": "必需附录",
+        "en": "Essential appendix"
+      },
+      "default": false,
+      "description": "Include appendices indispensable to understanding the manuscript."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "conclusions",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary-material",
+    "correspondence",
+    "author-qualifications",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "ai-use",
+    "authorship-declaration",
+    "anonymous-conflicts",
+    "anonymous-ethics",
+    "anonymous-data-availability"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "correspondence",
+      "author-qualifications",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "authorship-declaration"
+    ]
+  }
+}

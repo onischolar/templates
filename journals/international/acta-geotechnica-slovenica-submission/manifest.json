@@ -1,0 +1,89 @@
+{
+  "id": "acta-geotechnica-slovenica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geotechnica-slovenica-submission/citation.csl",
+  "name": {
+    "en": "Acta Geotechnica Slovenica — Submission",
+    "zh": "《斯洛文尼亚岩土工程学报》投稿论文"
+  },
+  "description": {
+    "en": "For research-article submissions to Acta Geotechnica Slovenica (ISSN 1854-0171).",
+    "zh": "适用于《斯洛文尼亚岩土工程学报》（ISSN 1854-0171）的研究论文投稿。"
+  },
+  "reference": {
+    "label": "Acta Geotechnica Slovenica — Instructions for Authors",
+    "url": "https://journal-ags.fgpa.um.si/instructions-for-authors.html"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous submission line numbering. Disable for a reading copy.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "en": "Show",
+          "zh": "显示"
+        },
+        "no": {
+          "en": "Hide",
+          "zh": "隐藏"
+        }
+      },
+      "setup": true
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "description": "Main manuscript or separate suggested reviewer list.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "reviewers": {
+          "en": "Suggested reviewers",
+          "zh": "推荐审稿人"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contact",
+    "suggested-reviewers",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact"
+    ]
+  }
+}

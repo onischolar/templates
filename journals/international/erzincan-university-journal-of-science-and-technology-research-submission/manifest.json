@@ -1,0 +1,107 @@
+{
+  "id": "erzincan-university-journal-of-science-and-technology-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "埃尔津詹大学科学与技术学报投稿",
+    "en": "Erzincan University Journal of Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《埃尔津詹大学科学与技术学报》的英文研究及综述稿件。",
+    "en": "Research manuscripts for Erzincan University Journal of Science and Technology."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://dergipark.org.tr/en/pub/erzifbed/writing-rules"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/erzincan-university-journal-of-science-and-technology-research-submission/apa-numeric.csl",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "title-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "competing-interests",
+    "data-availability",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Use complete for checking, then export the anonymous main manuscript and separate identified title page.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous line numbers for review.",
+      "default": true,
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Research or review article.",
+      "default": "research",
+      "setup": false,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    }
+  }
+}

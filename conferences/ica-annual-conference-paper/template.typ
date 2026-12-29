@@ -1,13 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let selected-file=g("document_part",d:"manuscript")
-  let mode=if selected-file=="accepted" {"manuscript"} else {selected-file}
+  let mode=if selected-file=="accepted" {"manuscript"} else if selected-file=="named" {"complete"} else {selected-file}
+  let apa-layout=g("apa_layout",d:false)
+  show: oni-academic-defaults.with(quote-inset: if apa-layout{(left:.5in)}else{(x:2em)})
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -16,14 +17,20 @@
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(width:100%,above:23.6pt,below:15.6pt,sticky:true)
-  show heading:set par(first-line-indent:0pt)
+  let block-level=heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)).or(heading.where(level:6))
+  show heading:set block(width:100%,above:23.6pt,below:15.6pt,sticky:true) if not apa-layout
+  show heading:set par(first-line-indent:0pt) if not apa-layout
+  show block-level:set block(width:100%,above:23.6pt,below:15.6pt,sticky:true)
+  show block-level:set par(first-line-indent:0pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:4):set text(style:"italic",weight:"regular")
+  show heading.where(level:4):it=>if apa-layout{[#strong[#it.body.]#h(.3em)]}else{it}
+  show heading.where(level:5):it=>if apa-layout{[#strong[#emph[#it.body.]]#h(.3em)]}else{it}
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure.caption(position:if apa-layout{top}else{bottom})
+  show figure.caption:it=>if apa-layout{context block(width:100%,sticky:true,align(left,[#strong[#it.supplement #it.counter.display(it.numbering)]#linebreak()#emph(it.body)]))}else{it}
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show figure:set block(above:10pt,below:10pt)
   set table(align:left+top,inset:4pt)
@@ -32,6 +39,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show:oni-figures
   set math.equation(numbering:"(1)")
+  let body-format(c)=if has(c){if apa-layout{oni-run-in-headings(c,levels:(4,5))}else{c}}
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:15.6pt,sticky:true,align(center,strong(t)))}
   let notice(en,zh,tw)=block(width:100%,above:6pt,below:6pt,text(style:"italic",if g("lang") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}))
@@ -81,6 +89,10 @@
     set par(first-line-indent:0pt)
     if present("abstract"){s("abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
+    if (
+      present("body") or present("appendix") or present("figures") or present("tables")
+      or present("bibliography") or present("bib_manual")
+    ){notice([The manuscript and additional material remain in the complete checking copy.],[正文与其余材料保留在完整核对稿中。],[正文與其餘材料保留在完整核對稿中。])}
   }else{
     let prefix=if typ=="wip"{"Work in Progress: "}else if g("submission_label",d:false) and typ=="extended"{"Extended Abstract: "}else if g("submission_label",d:false) and typ=="poster"{"Poster: "}else{""}
     title(t:[#prefix#meta.title])
@@ -95,13 +107,13 @@
       let level=nodes.at(method).at("depth",default:1)
       let end=nodes.slice(method+1).position(n=>n.func()==heading and n.at("depth",default:1)<=level)
       let stop=if end==none{nodes.len()}else{method+1+end}
-      nodes.slice(0,stop).join()
+      body-format(nodes.slice(0,stop).join())
       heading(level:level+1,numbering:none)[AI use disclosure]
       s("ai-disclosure")
       parbreak()
-      nodes.slice(stop).join()
+      body-format(nodes.slice(stop).join())
     }else{
-      content
+      if has(content){body-format(content)}
       if present("ai-disclosure"){section("Acknowledgments — AI use disclosure","ai-disclosure")}
     }
     section("Citation diversity statement","citation-diversity")
@@ -110,6 +122,8 @@
       section("Funding","funding")
       section("Author contributions","author-contributions")
       section("Conflicts of interest","conflicts")
+      section("Data availability","data-availability")
+      section("Author note","author-note")
     }
     refs()
     section("Tables","tables")

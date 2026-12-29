@@ -1,0 +1,141 @@
+{
+  "id": "kajian-malaysia-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "马来西亚研究投稿",
+    "en": "Kajian Malaysia Submission"
+  },
+  "description": {
+    "zh": "适用于《马来西亚研究》的马来语及英语研究稿件。",
+    "en": "Research manuscripts for Kajian Malaysia."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://ejournal.usm.my/km/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/kajian-malaysia-research-submission/author-date.csl",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "author-bio",
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Use the complete manuscript for checking; submit the main manuscript and separate figures and tables.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures-file",
+        "tables-file"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        },
+        "figures-file": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional mailing address.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for a Malay manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语题名",
+        "en": "Malay title"
+      },
+      "description": "Malay translation of the title, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": "Malay-language keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Running title, no more than 50 characters.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

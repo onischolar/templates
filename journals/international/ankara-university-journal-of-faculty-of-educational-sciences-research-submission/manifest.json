@@ -1,0 +1,115 @@
+{
+  "id": "ankara-university-journal-of-faculty-of-educational-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "安卡拉大学教育科学学院学报投稿",
+    "en": "Ankara University Journal of Faculty of Educational Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《安卡拉大学教育科学学院学报》的土耳其语及英语研究稿件。",
+    "en": "Turkish and English research manuscripts for Ankara University Journal of Faculty of Educational Sciences."
+  },
+  "lang": "tr",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Yazım Kuralları",
+    "url": "https://dergipark.org.tr/tr/pub/auebfd/writing-rules"
+  },
+  "citationStyle": "apa",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "title-note",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript or separate title page. Anonymity is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the title.",
+      "default": "",
+      "setup": false
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语题名",
+        "en": "Turkish title"
+      },
+      "description": "Turkish translation of the title.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Turkish-language keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    },
+    "ror_id": {
+      "type": "string",
+      "label": {
+        "zh": "机构ROR编号",
+        "en": "Institution ROR ID"
+      },
+      "description": "ROR identifier for the author’s institution.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

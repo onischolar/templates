@@ -5,16 +5,16 @@
     "en": "Bulletin of the Polish Academy of Sciences: Technical Sciences manuscript"
   },
   "description": {
-    "zh": "适用于 Bulletin of the Polish Academy of Sciences: Technical Sciences 的技术科学论文和综述。",
-    "en": "For technical science research and review papers in Bulletin of the Polish Academy of Sciences: Technical Sciences."
+    "en": "For research and review submissions to Bulletin of the Polish Academy of Sciences: Technical Sciences, with the official Word and LaTeX layouts.",
+    "zh": "适用于《波兰科学院通报：技术科学》的研究论文和综述，支持期刊 Word 与 LaTeX 投稿版式。"
   },
   "class": "article",
   "category": "journal",
-  "lang": "en-GB",
+  "lang": "en-US",
   "requires": "0.19.0",
   "citationStyle": "ieee",
   "reference": {
-    "label": "Bulletin of the Polish Academy of Sciences: Technical Sciences — Author Guidelines",
+    "label": "BPASTS — Author Guidelines, Word and LaTeX Templates",
     "url": "https://wydawnictwo.pan.pl/index.php/bpasts/about/submissions"
   },
   "params": {
@@ -27,6 +27,48 @@
       "description": "Assigned DOI if available.",
       "default": "",
       "setup": false
+    },
+    "manuscript_layout": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript layout",
+        "zh": "投稿版式"
+      },
+      "description": "Choose the journal’s Word or LaTeX manuscript layout.",
+      "default": "word",
+      "setup": true,
+      "options": [
+        "word",
+        "latex"
+      ],
+      "optionLabels": {
+        "word": {
+          "en": "Word layout",
+          "zh": "Word 版式"
+        },
+        "latex": {
+          "en": "LaTeX layout",
+          "zh": "LaTeX 版式"
+        }
+      }
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "经费资助",
+        "en": "Funding statement"
+      },
+      "description": "Enter the funding organisation and award number, if applicable.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "简短页眉题名"
+      },
+      "default": "",
+      "description": "Short running title for the LaTeX layout, e.g. Sustainable Control Systems."
     }
   },
   "slotOrder": [
@@ -48,7 +90,10 @@
     "figure-legends"
   ],
   "review": {
-    "privateFields": [],
+    "privateFields": [
+      "funding_statement",
+      "doi"
+    ],
     "privateSlots": [
       "acknowledgements",
       "funding",
