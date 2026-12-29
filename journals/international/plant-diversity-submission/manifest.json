@@ -1,0 +1,152 @@
+{
+  "id": "plant-diversity-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《植物多样性（英文）》投稿稿",
+    "en": "Plant Diversity manuscript"
+  },
+  "description": {
+    "zh": "适用于 Plant Diversity 的研究论文、综述与短篇通讯投稿，主稿自带连续行号，图表自动排在参考文献后。",
+    "en": "Research articles, reviews and short communications for Plant Diversity, with continuous line numbers and tables and figures after references."
+  },
+  "reference": {
+    "label": "Plant Diversity — Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/plant-diversity/guide-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-diversity-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "具名主稿含文献后表、图和附录；亮点、图摘与补材可分件。",
+        "en": "Main includes tables, figures and appendices after references; highlights, graphical abstract and supplement can be exported separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "所有作者确认无竞争利益时勾选。投稿另需官网下载Word声明表。",
+        "en": "Select if confirmed by all authors. Submit the publisher’s separate Word declaration as well."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿要求连续行号。关闭可输出无障碍核对稿。",
+        "en": "The journal requires continuous line numbers; disable for an accessible review copy."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

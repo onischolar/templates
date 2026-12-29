@@ -78,8 +78,10 @@
     let base-parts=(("Purpose","abstract-purpose"),("Design/Approach/Method","abstract-methods"),("Findings","abstract-findings"),("Originality/Value","abstract-originality"))
     let summary-parts=(("Summary","abstract-summary"),("Findings","abstract-findings"),("Applications","abstract-applications"))
     let research-parts=(("Purpose","abstract-purpose"),("Method","abstract-methods"),("Results","abstract-results"),("Discussion","abstract-discussion"))
-    let primary=if format=="summary-findings-applications"{summary-parts}else if format=="purpose-method-results-discussion"{research-parts}else{base-parts}
-    let more=(base-parts+summary-parts+research-parts).filter(p=>not primary.any(q=>q.at(1)==p.at(1))).dedup(key:p=>p.at(1))
+    let clinical-parts=(("Background & aims","abstract-purpose"),("Methods","abstract-methods"),("Results","abstract-results"),("Conclusions","abstract-conclusions"),("Implications","abstract-implications"))
+    let theoretical-parts=(("Background & aims","abstract-purpose"),("Methods","abstract-methods"),("Main contribution","abstract-main-contribution"),("Conclusions","abstract-conclusions"),("Implications","abstract-implications"))
+    let primary=if format=="summary-findings-applications"{summary-parts}else if format=="purpose-method-results-discussion"{research-parts}else if format=="background-methods-results-conclusions-implications"{clinical-parts}else if format=="background-methods-contribution-conclusions-implications"{theoretical-parts}else{base-parts}
+    let more=(base-parts+summary-parts+research-parts+clinical-parts+theoretical-parts).filter(p=>not primary.any(q=>q.at(1)==p.at(1))).dedup(key:p=>p.at(1))
     let structured=primary+more
     if available("abstract") or structured.any(p=>available(p.at(1))) or has(g("trial_registration")){
       heading(numbering:none)[Abstract]

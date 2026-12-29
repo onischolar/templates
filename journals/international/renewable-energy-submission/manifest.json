@@ -154,10 +154,14 @@
         "zh": "摘要结构",
         "en": "Abstract format"
       },
-      "description": "CBM: title ≤150 chars; five-part. Information Sciences/JPS: abstract ≤200 words; JIE: ≤150 words.",
+      "description": {
+        "en": "CBM 5-part; Atherosclerosis 4-part. CBM title ≤150 chars; Information Sciences/JPS abstract ≤200 words; JIE ≤150 words.",
+        "zh": "CBM五段/题名≤150字符；Atherosclerosis四段；IS/JPS≤200词；JIE≤150词。"
+      },
       "options": [
         "standard",
-        "structured"
+        "structured",
+        "clinical-four-part"
       ],
       "default": "standard",
       "setup": true,
@@ -169,6 +173,10 @@
         "structured": {
           "zh": "五段结构摘要",
           "en": "Five-part structured abstract"
+        },
+        "clinical-four-part": {
+          "en": "Four-part clinical abstract",
+          "zh": "四段临床摘要"
         }
       }
     },
@@ -187,9 +195,11 @@
   },
   "slotOrder": [
     "abstract",
+    "abstract-background-aims",
     "abstract-background",
     "abstract-aim",
     "abstract-methods",
+    "abstract-results",
     "abstract-key-results",
     "abstract-conclusions",
     "notation",

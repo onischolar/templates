@@ -1,0 +1,186 @@
+{
+  "id": "limnology-and-oceanography-letters-submission",
+  "name": {
+    "zh": "《Limnology and Oceanography Letters》投稿稿",
+    "en": "Limnology and Oceanography Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Limnology and Oceanography Letters 的研究论文投稿及图件与补充材料。",
+    "en": "For Limnology and Oceanography Letters research manuscripts and separate artwork and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/limnology-and-oceanography-letters-submission/citation.csl",
+  "reference": {
+    "label": "Limnology and Oceanography Letters Author Guidelines",
+    "url": "https://aslopubs.onlinelibrary.wiley.com/hub/journal/23782242/about/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "title-page"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "投稿正文、题页、独立图表或补充材料；完整稿用于核对。",
+        "en": "Export the manuscript, title page, separate artwork, tables, supplementary material or complete review copy."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "inline",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "初稿随文",
+          "en": "Inline figures for initial submission"
+        },
+        "separate": {
+          "zh": "返修原图另交",
+          "en": "Separate artwork for revision"
+        }
+      },
+      "description": {
+        "zh": "初稿宜图题和图同页；返修原图另交，图题保留在正文。",
+        "en": "Initial figures and legends are together; revision supplies original figure files separately while retaining legends."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "正文必须带连续行号。",
+        "en": "Required for the manuscript text."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过40字符。",
+        "en": "Up to 40 characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Letter",
+      "options": [
+        "Letter",
+        "Essay",
+        "Current Evidence"
+      ],
+      "optionLabels": {
+        "Letter": {
+          "zh": "研究快报",
+          "en": "Letter"
+        },
+        "Essay": {
+          "zh": "论述",
+          "en": "Essay"
+        },
+        "Current Evidence": {
+          "zh": "最新证据",
+          "en": "Current Evidence"
+        }
+      },
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      }
+    },
+    "equal_leads": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal co-leads"
+      },
+      "description": {
+        "zh": "按作者列表填写共同第一作者姓名，以分号分隔。",
+        "en": "Exact names of equal co-leads, separated by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "author-contributions",
+    "scientific-significance",
+    "data-availability",
+    "data-availability-blind",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "equal_leads"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

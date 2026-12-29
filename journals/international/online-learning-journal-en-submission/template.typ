@@ -3,41 +3,16 @@
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let blind=meta.at("is_blind",default:false)
- let note-id(n)=label("olj-note-"+str(n))
- let transform(c, ns)={
-   if c==none {([],ns)} else if c.func()==footnote {
-     let idx=ns.position(x=>repr(x)==repr(c.body))
-     if idx==none{ns.push(c.body);idx=ns.len() - 1}
-     (super(link(note-id(idx+1),str(idx+1))),ns)
-   }else if c.func()==[].func(){
-     let result=()
-     for child in c.children {
-       let (v, updated)=transform(child,ns)
-       ns=updated
-       result.push(v)
-     }
-     (if result.len()==0 {[]} else {result.join()},ns)
-   }else if c.func() in (strong,emph,underline,strike){
-     let (v,new)=transform(c.body,ns)
-     (c.func()(v),new)
-   }else{(c,ns)}
+ let s(k)={let c=slots.at(k,default:[]);if c==none {[]}else{c}}
+ let has(c)=c not in (none,"",[],[ ],())
+ let mode=meta.at("document_part",default:"main")
+ let endnote-counter=counter("olj-endnote")
+ set footnote.entry(separator:none)
+ show footnote.entry:e=>context{if not query(<olj-endnote>).any(m=>m.value.origin==e.note.location()){e}}
+ show footnote:it=>context{
+   endnote-counter.step()
+   context{let i=endnote-counter.get().first();[#metadata((index:i,body:it.body,origin:it.location()))<olj-endnote>#link(label("olj-endnote-"+str(i)),super(str(i)))]}
  }
- let notes=()
- let converted=(:)
- for k in ("abstract","body","acknowledgements","ethics","ethics-review","funding","funding-review","genai-disclosure","conflicts","conflicts-review","data-availability","data-availability-review","appendix"){
-   let hidden=blind and k in ("acknowledgements","ethics","funding","conflicts","data-availability")
-   let unused=not blind and k.ends-with("-review")
-   if not hidden and not unused{
-     let value=slots.at(k,default:[])
-     if not blind and k in ("ethics","funding","conflicts","data-availability") and value in (none,[],[ ],""){
-       value=slots.at(k+"-review",default:[])
-     }
-     let (c,updated)=transform(value,notes)
-     converted.insert(k,c)
-     notes=updated
-   }
- }
- let s(k)={let c=converted.at(k,default:slots.at(k,default:[]));if c==none {[]}else{c}}
  let authors=if blind {()} else {meta.at("authors",default:())}
  let lead=1.8pt
  let after=lead+12pt
@@ -45,7 +20,9 @@
  let single(c)={set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead);c}
  let pg()=pagebreak(weak:true)
  set document(title:meta.title,author:authors.map(a=>a.name))
- set page(paper:"us-letter",margin:1in,header:none,footer:none,numbering:none)
+ let short=meta.at("short_title",default:"")
+ let running=if has(short){short}else{let words=meta.title.split(" ");let combined="";for w in words{if (combined+" "+w).len()<=50{combined=if combined==""{w}else{combined+" "+w}}};combined}
+ set page(paper:"us-letter",margin:1in,header:context{grid(columns:(1fr,auto),gutter:10pt,text(size:10pt,upper(running)),counter(page).display())},footer:none)
  set text(font:latin-serif,lang:"en",region:"US",fill:black,size:12pt,top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:.5in,all:true),leading:lead,spacing:after,justify:false)
  show link:set text(fill:black)
@@ -57,6 +34,13 @@
    set par(first-line-indent:0pt,leading:20.8pt,spacing:20.8pt)
    c
  }))
+ let endnotes()=context{
+   let entries=query(<olj-endnote>).map(e=>e.value)
+   if entries.len()>0{
+     head([Notes])
+     for e in entries{block(width:100%,above:lead,below:12pt,flat([#metadata(none)#label("olj-endnote-"+str(e.index))#(e.index). #e.body]))}
+   }
+ }
  ptitle(meta.title)
  if authors.len()>0{
    let lab(u)={let en=u.at("name_en",default:"");if en!="" and en!=none {en}else{u.at("name",default:"")}}
@@ -78,6 +62,11 @@
      }))
    }
  }
+ if mode=="title"{
+   if not blind{s("contact-details");if has(s("author-contributions")){head([Author Contributions]);s("author-contributions")}}
+   endnotes();return
+ }
+ if mode=="supplement"{head([Supplementary Materials]);s("supplement");endnotes();return}
  if s("abstract")!=[]{
    set text(size:10.5pt)
    set par(first-line-indent:0pt,leading:1.6pt,spacing:1.6pt)
@@ -107,22 +96,18 @@
  set table(align:left+top,inset:(x:5pt,y:3pt),stroke:(_,y)=>(top:if y==0{.8pt}else{none},bottom:if y==0{.5pt}else{none}))
  show table:set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
  show table:it=>align(center,block(breakable:true,stroke:(bottom:.8pt),it))
- s("body")
+ s("body");s("figures");s("tables")
  let dec=(("acknowledgements",[Acknowledgments]),("ethics",[Ethics Statement]),("funding",[Funding Statement]),("genai-disclosure",[AI Use Statement]),("conflicts",[Conflicts of Interest Statement]),("data-availability",[Data Availability Statement]))
  let declared=dec.map(((k,t))=>{
-    let key=if not blind or k=="genai-disclosure"{k}else if k=="acknowledgements"{""}else{k+"-review"}
-    (t,s(key))
- }).filter(p=>p.last()!=[])
+     let key=if not blind{k}else if k=="acknowledgements"{""}else{k+"-review"}
+    let value=if not blind and not has(s(key)) and k!="acknowledgements"{s(k+"-review")}else{s(key)}
+    (t,value,k)
+ }).filter(p=>p.at(2)!="acknowledgements" or has(p.at(1)))
  if declared.len()>0{
    head([Declarations])
-   for (t,c) in declared {head(t,level:2);flat(c)}
+   for (t,c,k) in declared {head(t,level:2);if has(c){flat(c)}else{flat([Not provided])}}
  }
- if notes.len()>0{
-   head([Notes])
-   for (i,n) in notes.enumerate(){
-     block(width:100%,above:lead,below:12pt,flat([#metadata(i+1)#note-id(i+1)#(i+1). #n]))
-   }
- }
+ endnotes()
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
    pg();head([References]);render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:after,hanging-indent:.5in)
  }
@@ -134,4 +119,8 @@
    show heading.where(level:1): it=>{pg();it}
    x
  }
+ if has(s("supplement")){
+   if mode=="complete"{pg();head([Supplementary Materials]);s("supplement")}else{block(width:100%,above:12pt,[Supplementary materials are submitted separately.])}
+ }
+ if mode=="complete" and not blind{if has(s("contact-details")){head([Contact Details]);s("contact-details")};if has(s("author-contributions")){head([Author Contributions]);s("author-contributions")}}
 }

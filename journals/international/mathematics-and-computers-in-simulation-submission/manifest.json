@@ -1,0 +1,224 @@
+{
+  "id": "mathematics-and-computers-in-simulation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Mathematics and Computers in Simulation 投稿稿",
+    "en": "Mathematics and Computers in Simulation manuscript"
+  },
+  "description": {
+    "zh": "适用于 Mathematics and Computers in Simulation 研究论文与教程的单栏投稿，参考文献按姓氏字母排序并编号。",
+    "en": "Single-column research and tutorial manuscripts for Mathematics and Computers in Simulation, with alphabetically numbered references."
+  },
+  "reference": {
+    "label": "Mathematics and Computers in Simulation — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/mathematics-and-computers-in-simulation/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mathematics-and-computers-in-simulation-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿、完整核对稿、亮点、图表和补充材料可分别导出。",
+        "en": "Main manuscript, complete proof, separate highlights, artwork and supplements."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "table_style": {
+      "type": "string",
+      "label": {
+        "zh": "表格线式",
+        "en": "Table rules"
+      },
+      "description": {
+        "zh": "选择横线表或三线表。不得使用竖线。",
+        "en": "Horizontal or three-line rules; no vertical rules."
+      },
+      "options": [
+        "horizontal",
+        "three-line"
+      ],
+      "optionLabels": {
+        "horizontal": {
+          "zh": "横线表",
+          "en": "Horizontal rules"
+        },
+        "three-line": {
+          "zh": "三线表",
+          "en": "Three-line tables"
+        }
+      },
+      "default": "horizontal",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "novelty-statement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "novelty-statement"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "quantum-journal-manuscript",
+  "name": {
+    "zh": "Quantum 论文稿",
+    "en": "Quantum manuscript"
+  },
+  "description": {
+    "zh": "适用于 Quantum 推荐的 quantumarticle 论文版式，初审可自由格式。支持双栏、单栏与独立题页。",
+    "en": "Recommended quantumarticle layout for Quantum papers; initial submission permits free formatting. Supports two columns, one column and separate title pages."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quantum-journal-manuscript/citation.csl",
+  "reference": {
+    "label": "Quantum — Guidelines for Authors and quantumarticle template",
+    "url": "https://quantum-journal.org/instructions/authors/"
+  },
+  "params": {
+    "columns": {
+      "type": "string",
+      "label": {
+        "zh": "栏数",
+        "en": "Column layout"
+      },
+      "options": [
+        "two",
+        "one"
+      ],
+      "default": "two",
+      "optionLabels": {
+        "two": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "one": {
+          "zh": "单栏",
+          "en": "One column"
+        }
+      }
+    },
+    "title_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "独立题页",
+        "en": "Separate title pages"
+      },
+      "default": false,
+      "description": {
+        "zh": "长篇论文可采用独立题页和摘要页。",
+        "en": "Separate title and abstract pages for long articles."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "competing-interests",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "popular-summary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ai-declaration",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

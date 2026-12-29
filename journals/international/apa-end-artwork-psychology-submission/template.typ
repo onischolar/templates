@@ -17,6 +17,8 @@
   let conflict-value()=if named and available("conflicts"){s("conflicts")}else{s("anonymous-conflicts")}
   let abstract-separate=g("separate_abstract",d:false) and mode=="manuscript"
   let ai-cover=g("ai_on_cover",d:false)
+  let ai-methods=g("ai_in_methods",d:false) and not ai-cover
+  let ai-value()=if named and available("ai-declaration"){s("ai-declaration")}else{s("anonymous-ai-declaration")}
   let wordcount()=if has(g("word_count")){block([Word count: #g("word_count")])}
   let inline-notes=g("inline_notes",d:true) and mode!="complete"
   show footnote:f=>if inline-notes{[(Note: #f.body)]}else{f}
@@ -84,12 +86,13 @@
       if (k!="conflicts" or not conflict-end) and (all-decl or available(k)){heading(level:2,numbering:none,label);if available(k){s(k)}else{[Not applicable]};parbreak()}
     }
     sect("Permissions","permissions")
-    if not ai-cover or mode=="complete"{if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}
+    if not ai-methods and (not ai-cover or mode=="complete"){if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}
   }
   let titlepage()={
     title()
     wordcount()
     author-block()
+    if g("title_page_keywords",d:false){keys()}
     declarations()
     if named and (not bio-separate or mode=="complete"){sect("Author biography","author-biography")}
   }
@@ -124,18 +127,21 @@
   }
   let method-preregistration(x)={
     let disclosure=s("preregistration")
-    if not has(disclosure){flow(x);return}
+    let ai=if ai-methods{ai-value()}else{none}
+    if not has(disclosure) and not has(ai){flow(x);return}
     let pieces=if not has(x){()}else if x.has("children"){x.children}else{(x,)}
     let hi=pieces.position(h=>h.func()==heading and heading-text(h.body).match(regex("(?i)^(method|methods|methodology|materials and methods|method and materials|methods and materials|material and methods|research methods|research methodology)$"))!=none)
     if hi==none{
       flow(x)
-      heading(level:1,numbering:none)[Preregistration]
-      disclosure
+      if has(disclosure){heading(level:1,numbering:none)[Preregistration];disclosure}
+      if has(ai){heading(level:1,numbering:none)[AI use disclosure];ai}
     }else{
       let depth=pieces.at(hi).at("depth",default:1)
       let next=range(hi+1,pieces.len()).find(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)<=depth)
       let stop=if next==none{pieces.len()}else{next}
-      flow(pieces.slice(0,stop).join()+parbreak()+heading(level:calc.min(depth+1,6),numbering:none,[Preregistration])+disclosure+parbreak()+pieces.slice(stop).join())
+      let info=if has(disclosure){heading(level:calc.min(depth+1,6),numbering:none,[Preregistration])+disclosure+parbreak()}else{[]}
+      if has(ai){info+=heading(level:calc.min(depth+1,6),numbering:none,[AI use disclosure])+ai+parbreak()}
+      flow(pieces.slice(0,stop).join()+parbreak()+info+pieces.slice(stop).join())
     }
   }
   let graphic-alt(c)={
@@ -167,18 +173,9 @@
         #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — #if artwork-separate{[table supplied separately.]}else{[table appears after the references.]}\]]))}
       ])
       if source-only{
-        show text:none
-        show raw:none
+        show selector(text).or(raw,line,heading,ref,math.equation,list,enum,parbreak,pagebreak):none
         show quote:q=>q.body
-        show line:none
-        show heading:none
-        show ref:none
-        show math.equation:none
         show footnote:f=>context{pdf.artifact([#metadata(f.location())<submission-source-footnote>])}
-        show list:none
-        show enum:none
-        show parbreak:none
-        show pagebreak:none
         pdf.artifact(body)
       }else{body}
     }else{body}
@@ -239,7 +236,7 @@
     if available("body") or (not named and not has-abstract and meta.keywords_list.len()==0) or abstract-separate{title();if not named and (abstract-separate or not has-abstract){wordcount()}}
     if abstract-separate and (has-abstract or meta.keywords_list.len()>0){notice([The abstract and keywords are supplied separately.])}
     capture({method-preregistration(s("body"));s("tables");s("figures")})
-    if not named and not ai-cover{sect("AI use disclosure","anonymous-ai-declaration")}
+    if not named and not ai-cover and not ai-methods{sect("AI use disclosure","anonymous-ai-declaration")}
     if ai-cover and mode=="manuscript" and (available("ai-declaration") or available("anonymous-ai-declaration")){notice([AI use disclosure is included in the cover letter.])}
     if conflict-end and has(conflict-value()){heading(numbering:none)[Declaration of Conflicting Interests];conflict-value();parbreak()}
     if not conflict-end and available("anonymous-conflicts") and (not named or not available("conflicts")){sect("Declaration of conflicting interest","anonymous-conflicts")}

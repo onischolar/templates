@@ -1,0 +1,245 @@
+{
+  "id": "neurotherapeutics-original-research-submission",
+  "name": {
+    "zh": "《神经治疗学》原创研究论文投稿稿",
+    "en": "Neurotherapeutics Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Neurotherapeutics 原创研究论文及独立图件、图形摘要和补充材料。",
+    "en": "For Neurotherapeutics original research with separate artwork, graphical abstract and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neurotherapeutics-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Neurotherapeutics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/neurotherapeutics/publish/guide-for-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿包括题页、正文、文末表格和图题；原图与补材另件，完整核对稿展示全部。",
+        "en": "Main file includes title, text, tables and legends; artwork and supplement are separate. Complete copy shows all."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "传真",
+        "en": "Fax"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "按需打印行号。",
+        "en": "Add continuous line numbers if desired."
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多40字符（含空格）。",
+        "en": "Up to 40 characters including spaces."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original research"
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None to declare"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "若确实没有利益冲突可选择无；有利益冲突请填声明栏目。",
+        "en": "Select none only if confirmed; otherwise enter the declaration in its section."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "sponsor-role"
+    ]
+  },
+  "class": "article"
+}

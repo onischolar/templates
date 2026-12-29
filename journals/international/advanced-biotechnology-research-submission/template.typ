@@ -98,12 +98,9 @@
       let letter=numbering("A",i+1)
       let start=if i==0{0}else{cuts.at(i)}
       let end=if cuts.len()>0{cuts.at(i+1,default:pieces.len())}else{pieces.len()}
-      counter(figure.where(kind:table)).update(0)
-      counter(figure.where(kind:image)).update(0)
       counter(math.equation).update(0)
       counter(heading).update((i,0))
       {
-        set figure(numbering:n=>letter+"."+str(n))
         set math.equation(numbering:n=>[(#(letter+"."+str(n)))])
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
         show heading.where(level:1):h=>block(width:100%,above:12pt,below:5pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
@@ -135,7 +132,14 @@
     declarations()
     refs()
     section("supplementary-description",[Supplementary Information])
-    if mode=="complete"{s("supplementary")}
+    if mode=="complete" and has(s("supplementary")){
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      set figure(numbering:"S1")
+      set math.equation(numbering:"(S1)")
+      s("supplementary")
+    }
     else if has(s("supplementary")){block([Supplementary information is submitted separately.])}
   }
 }

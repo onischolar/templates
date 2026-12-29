@@ -92,18 +92,12 @@
       field([Acknowledgments],s("acknowledgements"))
       field([Funding],s("funding"))
       field([Contribution statement],s("author-contributions"))
-      if has(s("competing-interests")){field([Conflict of interest],s("competing-interests"))}
-      else if g("conflict_status")=="none"{field([Conflict of interest],[None declared.])}
-      if has(s("ai-disclosure")){field([AI statement],s("ai-disclosure"))}
-      else if g("ai_status")=="none"{field([AI statement],[Artificial intelligence was not used in preparation of this manuscript.])}
-      field([Data availability],s("data-availability"))
-    }else{
-      if has(s("competing-interests-blind")){field([Conflict of interest],s("competing-interests-blind"))}
-      else if g("conflict_status")=="none"{field([Conflict of interest],[None declared.])}
-      if has(s("ai-disclosure")){field([AI statement],s("ai-disclosure"))}
-      else if g("ai_status")=="none"{field([AI statement],[Artificial intelligence was not used in preparation of this manuscript.])}
-      field([Data availability],s("data-availability-blind"))
     }
+    if has(s(if named{"competing-interests"}else{"competing-interests-blind"})){field([Conflict of interest],s(if named{"competing-interests"}else{"competing-interests-blind"}))}
+    else if g("conflict_status")=="none"{field([Conflict of interest],[None declared.])}
+    if has(s("ai-disclosure")){field([AI statement],s("ai-disclosure"))}
+    else if g("ai_status")=="none"{field([AI statement],[Artificial intelligence was not used in preparation of this manuscript.])}
+    field([Data availability],s(if named{"data-availability"}else{"data-availability-blind"}))
   }
   let method-disclosure()={
     field([Ethics approval],s(if meta.is_blind {"ethics-blind"} else {"ethics"}),level:2)
@@ -128,8 +122,7 @@
       if method-end==i{method-disclosure()}
       e
       if i in idx {
-        let n=idx.position(v=>v==i)
-        s(groups.at(n).at(1))
+        s(groups.at(idx.position(v=>v==i)).at(1))
         parbreak()
       }
     }
@@ -138,7 +131,6 @@
       if idx.at(i)==none and has(s(groups.at(i).at(1))) {emit(i)}
     }
   }
-  let supplied=("appendix","supplementary","supplementary-references").any(k=>has(s(k)))
   let supplementary()={
     let doc=s("appendix")
     if has(doc) {
@@ -212,14 +204,24 @@
     }else{c}
   }
   set footnote.entry(separator:none) if mode in ("artwork","tables")
-  show footnote.entry:e=>context if mode not in ("artwork","tables") or not query(<source-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if not query(<paim-table-note>).any(m=>m.value.loc==e.note.location()) and (mode not in ("artwork","tables") or not query(<source-note>).any(m=>m.value==e.note.location())) {e}
+  let table-notes(body)=context {
+    let start=here()
+    counter("paim-note").update(0)
+    {show footnote:f=>{counter("paim-note").step();context {
+      let mark=numbering("a",counter("paim-note").get().first())
+      [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<paim-table-note>]
+    }}; body}
+    context {for m in query(selector(<paim-table-note>).after(start).before(here())) {
+      block(width:100%,above:6pt,[#super(m.value.mark) #m.value.body])
+    }}
+  }
   let replay(kind:none,legend:false,fresh:true,group:none)=context {
     for (i,item) in query(<art-item>).map(m=>m.value).filter(v=>(kind==none or v.kind==kind) and (group==none or v.group==group)).enumerate() {
       if fresh and (i>0 or (not legend and mode not in ("artwork","tables"))) {pagebreak(weak:true)}
-      let caption-label=item.supplement
-      let title=if item.numbering!=none and item.n!=none {block(width:100%,below:5pt,sticky:kind==table or item.kind==table,[#strong[#caption-label #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
+      let title=if item.numbering!=none and item.n!=none {block(width:100%,below:5pt,sticky:kind==table or item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
       if item.kind==table {title}
-      if not legend {if item.kind==table {item.body} else {align(center,item.body)}}
+      if not legend {if item.kind==table {table-notes(item.body)} else {align(center,item.body)}}
       if item.kind==image {title}
       if item.translated!=none {block(item.translated)}
       if item.note!=none {block(item.note)}
@@ -248,10 +250,10 @@
     replay(kind:table)
     figure-legends()
     if complete{replay(kind:image)}
-    if supplied{
+    if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))){
       if complete{pagebreak(weak:true);supplementary()}
-      else{[Supplementary material is supplied separately. Choose Supplementary material.]}
+      else{[Supplementary material is supplied separately.]}
     }
-    if named and has(s("cover-letter")){if complete{field([Cover letter],s("cover-letter"))}else{[Choose Cover letter to export the supplied letter separately.]}}
+    if named and has(s("cover-letter")){if complete{field([Cover letter],s("cover-letter"))}else{[The cover letter is submitted separately.]}}
   }
 }

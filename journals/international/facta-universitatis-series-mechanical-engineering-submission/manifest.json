@@ -1,0 +1,117 @@
+{
+  "id": "facta-universitatis-series-mechanical-engineering-submission",
+  "name": {
+    "zh": "《Facta Universitatis：机械工程》投稿稿",
+    "en": "Facta Universitatis, Series: Mechanical Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Facta Universitatis, Series: Mechanical Engineering 的论文投稿。",
+    "en": "For submissions to Facta Universitatis, Series: Mechanical Engineering."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/facta-universitatis-series-mechanical-engineering-submission/citation.csl",
+  "reference": {
+    "label": "FU Mech Eng Author Guidelines and paper template",
+    "url": "https://casopisi.junis.ni.ac.rs/index.php/FUMechEng/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "submission-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "submission-letter": {
+          "zh": "投稿函声明草稿",
+          "en": "Submission letter draft"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿或投稿函声明草稿；另按官网原表签名提交。",
+        "en": "Export manuscript or letter text and declaration; submit the signed official Letter of Submission form separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original scientific paper",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Original scientific paper",
+        "Review paper",
+        "Case study"
+      ],
+      "optionLabels": {
+        "Original scientific paper": {
+          "zh": "原创论文",
+          "en": "Original scientific paper"
+        },
+        "Review paper": {
+          "zh": "综述",
+          "en": "Review paper"
+        },
+        "Case study": {
+          "zh": "案例研究",
+          "en": "Case study"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者单位和邮寄地址。",
+        "en": "Corresponding author’s affiliation and postal address."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短题名，用于奇数页页眉。",
+        "en": "Short article title for odd-page running headers."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "submission-letter",
+    "competing-interests"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "submission-letter",
+      "competing-interests"
+    ]
+  }
+}

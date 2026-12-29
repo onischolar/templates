@@ -32,7 +32,7 @@
   let title()={
     block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))
     if a.len()>0{
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if units(x).len()>0{super(units(x).map(u=>str(aff.position(v=>v==u)+1)).join(","))}#if x.at("corresponding",default:false){super("*")}#if x.at("note",default:"")!=""{footnote(numbering:"a",x.note)}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if units(x).len()>0{super(units(x).map(u=>str(aff.position(v=>v==u)+1)).join(","))}#if x.at("corresponding",default:false){super("*")}#if x.at("note",default:"")!=""{footnote(numbering:"a",x.note)}#if x.at("present_address",default:"")!=""{footnote(numbering:"a",[Present address: #x.present_address])}]).join(", "))
       for (i,u) in aff.enumerate(){block(width:100%,[#super(str(i+1)) #u])}
       for x in a{
         if x.at("email",default:"")!=""{block(width:100%,[#x.name: #x.email])}
@@ -102,10 +102,10 @@
     }
     part(safe("data-availability"),"Data availability",required:true)
     part(safe("competing-interests"),"Conflict of interest",required:true)
-    part("ethics-statement","Ethics approval")
-    part("consent","Patient consent")
-    part("permission","Permission to reproduce material")
-    part("trial-registration","Clinical trial registration")
+    part(safe("ethics-statement"),"Ethics approval")
+    part(safe("consent"),"Patient consent")
+    part(safe("permission"),"Permission to reproduce material")
+    part(safe("trial-registration"),"Clinical trial registration")
   }
   let front()={
     part("abstract","Abstract")

@@ -10,7 +10,9 @@
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let value(k) = meta.at(k, default: "")
   let filled(v)=v not in (none,"",[],[ ],())
-  let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none))
+  let abs-parts=(("abstract-background-objectives",[Background/Objectives:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-conclusions",[Conclusions:]))
+  let structured=abs-parts.filter(p=>filled(slots.at(p.first(),default:none)))
+  let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none)) or structured.len()>0
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
 
   let journal = value("journal_name")
@@ -106,11 +108,15 @@
       block(above:11pt,below:6pt,text(weight:"bold")[Highlights])
       if filled(highlights){block({set par(first-line-indent:0pt);highlights})}
     }
-    if "abstract" in slots {
+    if "abstract" in slots or structured.len()>0 {
       v(11pt)
       block(above: 3pt, below: 6pt, text(weight: "bold")[Abstract])
       set par(first-line-indent: 0pt)
-      slots.abstract
+      if "abstract" in slots {slots.abstract; if filled(slots.abstract) and structured.len()>0 {parbreak()}}
+      for (i,p) in structured.enumerate() {
+        if i>0 {[ ]}
+        [#strong(p.last()) #slots.at(p.first())]
+      }
     }
     if meta.keywords_list.len() > 0 {
       block[

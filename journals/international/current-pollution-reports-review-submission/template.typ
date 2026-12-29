@@ -6,7 +6,6 @@
   let part=meta.at("document_part", default:"main")
   let ack-front = true
   let authors = if named { meta.authors } else { () }
-  let names = authors.map(a => a.name)
   let split-aff(a) = a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let affs = authors.map(split-aff).flatten().dedup()
   let correspond(a) = a.at("corresponding", default: false)
@@ -35,7 +34,7 @@
   }
   let declarations = ("funding","competing-interests","ethics","consent-publication","data-availability","materials-availability","code-availability","author-contributions")
   let lab = ([Funding], [Competing interests], [Ethics approval and consent to participate], [Consent for publication], [Data availability], [Materials availability], [Code availability], [Author contribution])
-  set document(title: meta.title, author: names)
+  set document(title: meta.title, author: authors.map(a => a.name))
   set columns(gutter: 8mm)
   set page(paper: "a4", columns: if double {2} else {1},
     margin: (inside: inner, outside: outer, top: 26mm, bottom: if double {55mm} else {76.75mm}),
@@ -136,7 +135,7 @@
     align(center, block(sticky: true, text(size: 17pt, weight: "regular", meta.title)))
     let subtitle = meta.at("subtitle", default: "")
     if subtitle != "" { v(9pt); align(center, block(text(size: 14pt, subtitle))) }
-    if names.len() > 0 {
+    if authors.len() > 0 {
       v(21pt)
       let by = authors.map(a => {
         let ni = split-aff(a).map(s => str(affs.position(t => t == s) + 1)).join(",")
@@ -205,20 +204,19 @@
   let small-section(t,c) = { heading(t, level: 2, numbering: none); c }
   let run(t,c) = block(above:6pt, [#strong[#t.] #c])
   if "supplementary-information" in slots { run([Supplementary information], slots.at("supplementary-information")) }
-  if "supporting-information" in slots{if part=="complete"{heading(numbering:none)[Supporting information];slots.at("supporting-information")}else{[Supporting information is supplied separately.]}}
+  if "supporting-information" in slots and part!="complete"{[Supporting information is supplied separately.]}
   if named and not ack-front and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
   let identity = ("funding", "author-contributions")
   let explicit-na = declarations.filter(k => meta.at(if k=="author-contributions"{"na_author_contribution"}else{"na_"+k.replace("-","_")},default:false))
-  let statements-heading = true
   let declaration-source(k)=if not named and k in ("competing-interests","data-availability"){k+"-blind"}else{k}
-  let relevant = declarations.filter(k => (declaration-source(k) in slots or k in explicit-na or (statements-heading and k=="competing-interests")) and (named or k not in identity))
+  let relevant = declarations.filter(k => (declaration-source(k) in slots or k in explicit-na or k=="competing-interests") and (named or k not in identity))
   if relevant.len() > 0 or (named and "declarations" in slots) {
-    heading(numbering: none, if statements-heading {[Statements and Declarations]}else{[Declarations]})
+    heading(numbering: none, [Statements and Declarations])
     if named and "declarations" in slots { slots.at("declarations") }
     for (i,k) in declarations.enumerate() {
       if k in relevant {
         let value=slots.at(declaration-source(k),default:none)
-        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}else if statements-heading and k=="competing-interests"{small-section(lab.at(i),[])}
+        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}else if k=="competing-interests"{small-section(lab.at(i),[])}
       }
     }
   }
@@ -228,11 +226,6 @@
     let parts = if d.func() == [].func() { d.children } else { (d,) }
     let a = 0
     counter(heading).update(0)
-    let continuous-figures = false
-    if not continuous-figures {
-      counter(figure.where(kind:image)).update(0)
-      counter(figure.where(kind:table)).update(0)
-    }
     counter(math.equation).update(0)
     set heading(numbering: (..args) => {
       let n=args.pos()
@@ -244,7 +237,6 @@
         p
       } else {
         let n=calc.max(a,1)
-        set figure(numbering: i=>numbering("A1",n,i)) if not continuous-figures
         set math.equation(numbering: i=>[(#numbering("A1",n,i))])
         p
       }
@@ -254,4 +246,14 @@
     section([References], render-bib(slots.bibliography, size:10pt, leading:lead, entry-spacing:10pt))
   } else if slots.at("bib_manual",default:none) not in (none,[],[ ]) { section([References],slots.at("bib_manual")) }
   if named and "biography" in slots { text(size: 8pt, slots.at("biography")) }
+  if part=="complete" and "supporting-information" in slots{
+    pagebreak(weak:true)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    heading(numbering:none)[Supporting information]
+    slots.at("supporting-information")
+  }
 }

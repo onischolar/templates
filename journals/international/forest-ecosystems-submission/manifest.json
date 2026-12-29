@@ -1,0 +1,281 @@
+{
+  "id": "forest-ecosystems-submission",
+  "name": {
+    "zh": "森林生态系统（Forest Ecosystems）投稿稿",
+    "en": "Forest Ecosystems Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Forest Ecosystems》研究论文、题名页及独立图件等投稿附件。双盲投稿时开启匿名导出主稿，并关闭匿名单独导出题名页。",
+    "en": "Research manuscripts and separate title page and artwork for Forest Ecosystems. For double-blind review, export the main manuscript with anonymity on and the title page with anonymity off."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/forest-ecosystems/guide-for-authors/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if requested."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、题页或独立附件；投稿信和作者近期成果可单独导出。",
+        "en": "Choose manuscript, title page or separate attachment; export the cover letter and recent relevant publications separately."
+      },
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract",
+        "biographies-file",
+        "notation-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies-file": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        },
+        "notation-file": {
+          "zh": "独立符号表",
+          "en": "Separate nomenclature"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿须开启连续行号。",
+        "en": "Continuous line numbers are required for submission."
+      },
+      "default": true,
+      "setup": true
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "选择表注标记。",
+        "en": "Choose table-note markers."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "table_caption_position": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption position"
+      },
+      "description": {
+        "zh": "按投稿须知选择表格标题位于表上方或下方。",
+        "en": "Place table captions above or below tables, as required by the journal."
+      },
+      "options": [
+        "above",
+        "below"
+      ],
+      "default": "above",
+      "optionLabels": {
+        "above": {
+          "zh": "表格上方",
+          "en": "Above table"
+        },
+        "below": {
+          "zh": "表格下方",
+          "en": "Below table"
+        }
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "description": {
+        "zh": "附录随稿或作为独立补材。",
+        "en": "Keep appendices in the manuscript or export them as supporting material."
+      },
+      "options": [
+        "main",
+        "separate"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿内",
+          "en": "Within manuscript"
+        },
+        "separate": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "default": "main"
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话，含国际区号。",
+        "en": "Corresponding author telephone, including country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者的传真号码，含国际区号。",
+        "en": "Corresponding author fax, including country code."
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract",
+    "author-biographies",
+    "notation",
+    "cover-letter",
+    "cover-publications"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-biographies",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "cover-publications",
+      "ethics"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -184,11 +184,14 @@
   }
   if part in ("preview","main"){
     author-front()
-    let structured-abstract = (("abstract-background",[Background]),("abstract-aim",[Aim]),("abstract-methods",[Methods]),("abstract-key-results",[Key Results]),("abstract-conclusions",[Conclusions]))
-    if (g("abstract_format",d:"standard") == "structured" and has(s("abstract"))) or structured-abstract.any(x=>has(s(x.first()))) {
+    let clinical=g("abstract_format",d:"standard")=="clinical-four-part" or has(s("abstract-background-aims")) or has(s("abstract-results"))
+    let structured-abstract=if clinical {
+      ((("abstract-background-aims","abstract-background","abstract-aim"),[Background and Aims]),(("abstract-methods",),[Methods]),(("abstract-results","abstract-key-results"),[Results]),(("abstract-conclusions",),[Conclusions]))
+    }else{((("abstract-background",),[Background]),(("abstract-aim",),[Aim]),(("abstract-methods",),[Methods]),(("abstract-key-results",),[Key Results]),(("abstract-conclusions",),[Conclusions]))}
+    if (g("abstract_format",d:"standard")!="standard" and has(s("abstract"))) or structured-abstract.any(x=>x.first().any(k=>has(s(k)))) {
       heading(numbering:none,outlined:false,level:1,[Abstract])
-      for (k,label) in structured-abstract {
-        if has(s(k)) {block(width:100%,below:4pt,[#strong(label): #s(k)])}
+      for (keys,label) in structured-abstract {
+        if keys.any(k=>has(s(k))){block(width:100%,below:4pt,[#strong(label): #keys.filter(k=>has(s(k))).map(s).join([ ])])}
       }
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}

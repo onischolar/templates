@@ -1,0 +1,119 @@
+{
+  "id": "high-power-laser-science-and-engineering-submission",
+  "name": {
+    "zh": "High Power Laser Science and Engineering 投稿稿",
+    "en": "High Power Laser Science and Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于《High Power Laser Science and Engineering》Word 版投稿格式。",
+    "en": "For High Power Laser Science and Engineering submissions in the journal’s Word layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "HPLSE Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/high-power-laser-science-and-engineering/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/high-power-laser-science-and-engineering-submission/citation.csl",
+  "params": {
+    "revision_mode": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "返修分件稿",
+        "en": "Revision with separate artwork"
+      },
+      "description": {
+        "zh": "初稿图表随文，返修图件另交、表格文末。",
+        "en": "Embed figures and tables for review; place tables at the end and submit source artwork separately for revision."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "figures",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "主稿、独立图件、补充材料或完整核对稿。",
+        "en": "Export the main manuscript, separate artwork, supplement or complete checking copy."
+      }
+    },
+    "competing_interests_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      },
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "无利益冲突时选择无；其他情况填声明栏目。",
+        "en": "Select none if there are no competing interests; otherwise enter the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "author-contributions"
+    ],
+    "privateFields": []
+  }
+}

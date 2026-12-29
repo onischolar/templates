@@ -1,0 +1,80 @@
+{
+  "id": "progress-in-electromagnetics-research-submission",
+  "name": {
+    "zh": "Progress in Electromagnetics Research（PIER）投稿稿",
+    "en": "Progress in Electromagnetics Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 PIER 系列期刊论文，按官方双栏样稿排版，可独立导出作者联系方式和补充材料。",
+    "en": "For PIER journal articles, following the official two-column sample, with separate author details and supplementary information."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/progress-in-electromagnetics-research-submission/citation.csl",
+  "reference": {
+    "label": "PIER Manuscript Preparation and LaTeX Sample",
+    "url": "https://www.jpier.org/guidelines/authors/manuscript-preparation.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "author-details",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "作者联系方式",
+          "en": "Author details"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿使用官方样稿；作者全名、单位、邮箱与补充材料可另行导出。",
+        "en": "Main manuscript follows the official sample; full author contact details and supplementary material can be supplied separately."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

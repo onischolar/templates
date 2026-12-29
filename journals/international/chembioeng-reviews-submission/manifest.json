@@ -1,0 +1,138 @@
+{
+  "id": "chembioeng-reviews-submission",
+  "name": {
+    "zh": "化学与生物化学工程评论投稿稿",
+    "en": "ChemBioEng Reviews Submission"
+  },
+  "description": {
+    "zh": "适用于 ChemBioEng Reviews 的化学及生物化学工程综述投稿。",
+    "en": "For review manuscripts submitted to ChemBioEng Reviews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "ChemBioEng Reviews — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/21969744/homepage/2326_forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chembioeng-reviews-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "supporting-note",
+    "acknowledgements",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding-statement",
+    "author-biographies",
+    "appendix",
+    "symbols",
+    "greek-letters",
+    "sub-superscripts",
+    "abbreviations",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "toc-text",
+    "toc-graphic",
+    "supporting-contents",
+    "supporting-information",
+    "cover-letter",
+    "author-addresses",
+    "author-note"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "supporting",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "研究论文主稿",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含文末表格、图题和末页目录图；支持材料、投稿信另导出。",
+        "en": "Main manuscript includes end tables, figure legends and the last-page TOC entry. Export the supporting file and cover letter separately."
+      }
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence postal address"
+      },
+      "default": "",
+      "description": "Full postal address of the corresponding author."
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "目录图文字",
+        "en": "TOC description"
+      },
+      "default": "",
+      "description": {
+        "zh": "350–400字符（含空格）的目录图说明。",
+        "en": "350–400 characters including spaces for the table-of-contents entry."
+      }
+    },
+    "academic_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者学术头衔",
+        "en": "Academic titles"
+      },
+      "description": {
+        "zh": "各作者及其学术头衔（如 Jane Smith, Prof. Dr.）。",
+        "en": "Each author’s name and academic title, e.g. Jane Smith, Prof. Dr."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_postal_address",
+      "academic_titles"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "author-biographies",
+      "cover-letter",
+      "acknowledgements",
+      "funding-statement",
+      "conflict-of-interest",
+      "author-note",
+      "ai-declaration",
+      "data-availability"
+    ]
+  }
+}

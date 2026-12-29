@@ -17,11 +17,13 @@
   set document(title: if has(title) {title} else {"Untitled manuscript"}, author: if mode in ("title","review-copy","biography","manuscript","cover"){authors.map(a => a.name)}else{()})
   set page(paper:"a4",margin:if g("page_margin",d:"inch")=="25mm"{25mm}else{1in},numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
+  let review-leading=if g("review_line_spacing",d:"double")=="single"{1.8pt}else if g("review_line_spacing",d:"double")=="one-and-half"{8.7pt}else{15.6pt}
+  let section-gap=calc.max(6pt,review-leading)
+  set par(first-line-indent:(amount:.5in,all:true),leading:review-leading,spacing:review-leading,justify:false)
   set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if g("line_numbers",d:false) and mode in ("manuscript","review-copy")
   set heading(numbering:none)
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading: set block(width:100%,above:24pt,below:section-gap,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   show heading.where(level:2):set text(style:"italic",size:11pt)
   show heading.where(level:3):set text(weight:"regular",style:"italic",size:11pt)
@@ -67,7 +69,7 @@
     p.footnotes
   }else{oni-figure-layout(p)})}else{body=>body}
   let first-title(t:title) = {
-    if has(t) { block(width:100%,below:15.6pt,sticky:true,align(center,strong(t))) }
+    if has(t) { block(width:100%,below:section-gap,sticky:true,align(center,strong(t))) }
   }
   let section(t,k) = {
     if available(k) { heading(numbering:none,t); s(k); parbreak() }
@@ -108,7 +110,7 @@
       pagebreak(weak:true)
       heading(numbering:none)[References]
       if available("bibliography") {
-        render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
+        render-bib(s("bibliography"),size:12pt,leading:review-leading,entry-spacing:review-leading)
       } else { s("bib_manual") }
     }
   }
@@ -150,7 +152,7 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:section-gap,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
         if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }

@@ -5,8 +5,8 @@
     "zh": "European Urology 投稿稿"
   },
   "description": {
-    "en": "Original research submission manuscript for European Urology.",
-    "zh": "适用于 European Urology 的研究论文投稿稿件。"
+    "en": "Original research submission manuscripts for European Urology, with structured abstracts and Advancing Practice.",
+    "zh": "适用于 European Urology 的研究论文投稿稿、结构式摘要及临床实践要点。"
   },
   "class": "article",
   "category": "journal",
@@ -74,8 +74,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
-        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+        "zh": "主稿、完整核对稿、独立补材、要点、临床实践要点或独立图表与图说明。",
+        "en": "Main, full preview, separate supplement, Take home message, Advancing Practice, or separate figures, tables and captions."
       },
       "setup": true,
       "default": "review-copy",
@@ -83,7 +83,11 @@
         "review-copy",
         "manuscript",
         "supplement",
-        "message-file"
+        "message-file",
+        "advancing-practice",
+        "figures-file",
+        "tables-file",
+        "legends-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -101,7 +105,45 @@
         "message-file": {
           "en": "Take home message",
           "zh": "要点独立文件"
+        },
+        "advancing-practice": {
+          "en": "Advancing Practice",
+          "zh": "临床实践要点"
+        },
+        "figures-file": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables-file": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends-file": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
         }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Enter the corresponding author’s telephone number.",
+        "zh": "填写通讯作者电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Enter the corresponding author’s fax number.",
+        "zh": "填写通讯作者传真号码。"
       }
     }
   },
@@ -111,12 +153,17 @@
     "competing-interests",
     "funding-support-and-role-of-the-sponsor",
     "abstract",
+    "abstract-background-objective",
     "abstract-background",
     "abstract-objective",
+    "abstract-methods",
     "abstract-design-setting-and-participants",
     "abstract-outcome-measurements-and-statistical-analysis",
+    "abstract-key-findings-limitations",
     "abstract-results-and-limitations",
+    "abstract-conclusions-clinical-implications",
     "abstract-conclusions",
+    "what-study-adds",
     "abstract-patient-summary",
     "introduction",
     "methods",
@@ -136,7 +183,16 @@
   "review": {
     "privateFields": [
       "author_degrees",
-      "correspondence_address"
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-contributions",
+      "competing-interests",
+      "funding-support-and-role-of-the-sponsor",
+      "acknowledgements"
     ]
   },
   "requires": "0.18.4"

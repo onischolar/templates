@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-environmental-informatics-submission",
+  "name": {
+    "zh": "《Journal of Environmental Informatics》投稿稿",
+    "en": "Journal of Environmental Informatics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Environmental Informatics 研究稿件投稿。",
+    "en": "For Journal of Environmental Informatics research manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-environmental-informatics-submission/citation.csl",
+  "reference": {
+    "label": "JEI Instructions For Authors",
+    "url": "https://www.jeionline.org/index.php?journal=mys&op=authorInstruction&page=about"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "title-page",
+        "reviewers"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "投稿正文自动将表图置于文末，另可导出题页、图表、补材和建议审稿人名单。",
+        "en": "The main manuscript places tables and figures at the end; title page, art, tables, supplement and reviewers can export separately."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "reviewers": {
+          "zh": "建议审稿人",
+          "en": "Suggested reviewers"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "正文必须带连续行号。",
+        "en": "Required for the manuscript text."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of corresponding author."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真。",
+        "en": "Corresponding author’s fax number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "nomenclature",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supporting-information",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "suggested-reviewers"
+    ]
+  },
+  "requires": "0.18.4"
+}

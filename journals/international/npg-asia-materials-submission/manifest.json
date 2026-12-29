@@ -1,0 +1,206 @@
+{
+  "id": "npg-asia-materials-submission",
+  "name": {
+    "zh": "《NPG Asia Materials》投稿稿",
+    "en": "NPG Asia Materials Manuscript"
+  },
+  "description": {
+    "zh": "适用于 NPG Asia Materials 的研究论文和综述投稿及图件、补材。",
+    "en": "For NPG Asia Materials research and review manuscripts and separate artwork and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/npg-asia-materials-submission/citation.csl",
+  "reference": {
+    "label": "NPG Asia Materials Guide to Authors",
+    "url": "https://www.nature.com/documents/am-gta.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "graphical-abstract",
+        "supplement",
+        "title-page",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "图件、表格、图文摘要与补材可单独导出，完整稿用于核对。",
+        "en": "Export manuscript, separate artwork, tables, graphical abstract, cover letter, title page or complete copy."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "简短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符，不用缩写。",
+        "en": "Up to 50 characters; no abbreviations."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "inline",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figures"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "初稿随文",
+          "en": "Inline for initial review"
+        },
+        "separate": {
+          "zh": "独立图件（图题文末）",
+          "en": "Separate artwork; legends at end"
+        }
+      },
+      "description": {
+        "zh": "初稿可随文或另交，采用分件时图题在文末。",
+        "en": "Initial figures may be inline; separate artwork uses a figure-legend list after references."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "主稿按投稿规则开启连续行号。",
+        "en": "Required for the submission manuscript."
+      }
+    },
+    "competing_interests_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict of interest"
+        }
+      },
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "无利益冲突时选择无；其他情况填写对应栏目。",
+        "en": "Select none only if appropriate; otherwise enter the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "equal-contributions",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary-summary",
+    "graphical-abstract",
+    "graphical-abstract-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "equal-contributions",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

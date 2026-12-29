@@ -1,0 +1,133 @@
+{
+  "id": "jasist-research-submission",
+  "name": {
+    "zh": "《信息科学与技术协会期刊》投稿稿",
+    "en": "Journal of the Association for Information Science and Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JASIST 研究论文及短篇报告投稿，含文末尾注、正文图表及独立图件。",
+    "en": "For JASIST research articles and brief communications, with endnotes, inline figures and tables, and separate artwork export."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JASIST Author Guidelines",
+    "url": "https://asistdl.onlinelibrary.wiley.com/hub/journal/23301643/homepage/forauthors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "单匿名投稿通常导出具名主稿。图表保留在正文，原图按要求另交；投稿信和补充材料可独立导出。",
+        "en": "Single-anonymized: use named main with inline figures and tables. Submit original art separately; cover and supplement export as needed."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "one-and-half",
+      "options": [
+        "one-and-half",
+        "single"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single line"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}
