@@ -28,7 +28,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:25.6pt,below:15.6pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:7pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,leading:7pt,justify:false)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set align(left)
   show heading.where(level:3):set text(style:"italic")
@@ -133,7 +133,7 @@
   if mode=="title"{
     titlepage()
     endnotes()
-    if not named {notice([Identifying details are hidden in anonymous review mode. Turn off anonymous review to export the named title page.])}
+    if not named {notice([Identifying details are omitted from this anonymous title page.])}
   }
   else if mode=="supplement"{
     title()
@@ -160,7 +160,7 @@
       heading(numbering:none)[Appendix]
       body-flow(s("appendix"))
     }
-    if mode!="complete" and available("supplement"){notice([Supplementary material is not included in this main manuscript. Select Separate supplement to export it.])}
+    if mode!="complete" and available("supplement"){notice([Supplementary material is not included in this main manuscript.])}
     if mode=="complete" and available("supplement"){
       pagebreak(weak:true)
       heading(numbering:none)[Supplementary material]

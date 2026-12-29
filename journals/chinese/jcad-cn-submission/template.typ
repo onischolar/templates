@@ -134,12 +134,7 @@
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:face,size:8pt)
   show table:set par(first-line-indent:0pt,leading:6.5pt,justify:false)
-  show table:t=>{
-    let hdr=t.children.at(0,default:none)
-    if hdr!=none and hdr.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   set footnote.entry(separator:line(length:29mm,stroke:.5pt),clearance:4pt,gap:2pt,indent:0pt)
   show footnote.entry:set text(font:face,size:8pt,top-edge:1em,bottom-edge:0pt)

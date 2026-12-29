@@ -139,7 +139,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay()
-    capture(source())
+    capture({abstracts();source()})
   }else if mode=="supplement"{
     title-page()
     field([Supplementary material],s("supplement"))

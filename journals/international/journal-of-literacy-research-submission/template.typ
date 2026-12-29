@@ -22,7 +22,7 @@
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:10pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false,leading:10pt)
   show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:3))): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   show heading.where(level:1): set align(center)
@@ -115,7 +115,7 @@
   }
   let mark(it)=context {
         let n=counter(figure.where(kind:it.kind)).at(it.location()).first()
-        block(width:100%,above:12pt,below:12pt,align(center,locale-notice([Insert #it.supplement #numbering(it.numbering,n) here. #text(style:"italic",[Submit separately. Select “#if it.kind==table{[Separate tables for submission]}else{[Separate figures for submission]}” under Export file.])],[请在此插入#if it.kind==table{[表]}else{[图]} #numbering(it.numbering,n)。#text(style:"italic",[请在“导出文件”中选择“#if it.kind==table{[独立表格（投稿）]}else{[独立图件（投稿）]}”另行生成。])],[請在此插入#if it.kind==table{[表]}else{[圖]} #numbering(it.numbering,n)。#text(style:"italic",[請在「匯出檔案」中選擇「#if it.kind==table{[獨立表格（投稿）]}else{[獨立圖件（投稿）]}」另行產生。])])))
+        block(width:100%,above:12pt,below:12pt,align(center,locale-notice([Insert #it.supplement #numbering(it.numbering,n) here. #text(style:"italic",[Supplied separately.])],[请在此插入#if it.kind==table{[表]}else{[图]} #numbering(it.numbering,n)。#text(style:"italic",[另行提交。])],[請在此插入#if it.kind==table{[表]}else{[圖]} #numbering(it.numbering,n)。#text(style:"italic",[另行提交。])])))
       }
   let appendix() = {
     let material=s("appendix")
@@ -248,10 +248,10 @@
     appendix()
     if mode in ("review-copy","complete") {section("Supplementary material","supplement")}
     if mode in ("complete","manuscript") and ("ethics","consent-participate","consent-publication","data-availability").any(available) {
-      block(width:100%,text(style:"italic",locale-notice("Ethics, consent or data availability statements: Select “Named title page” to export them.","伦理、同意或数据可用性声明：请选择“具名题名页”导出。","倫理、同意或資料可用性聲明：請選擇「具名題名頁」匯出。")))
+      block(width:100%,text(style:"italic",locale-notice("Ethics, consent or data availability statements:","伦理、同意或数据可用性声明：请选择“具名题名页”导出。","倫理、同意或資料可用性聲明：請選擇「具名題名頁」匯出。")))
     }
     if mode == "manuscript" {
-      for (key,msg) in (("tables",locale-notice("Tables: Submit this separately. Select “Separate tables for submission” under Export file to create it.","表格需另交。请在“导出文件”中选择“独立表格（投稿）”生成文件。","表格須另行提交。請在「匯出檔案」中選擇「獨立表格（投稿）」產生檔案。")),("figures",locale-notice("Figures: Submit this separately. Select “Separate figures for submission” under Export file to create it.","图件需另交。请在“导出文件”中选择“独立图件（投稿）”生成文件。","圖件須另行提交。請在「匯出檔案」中選擇「獨立圖件（投稿）」產生檔案。")),("supplement",locale-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.","补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。","補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))) {
+      for (key,msg) in (("tables",locale-notice("Tables are supplied separately.","表格需另交。","表格須另行提交。")),("figures",locale-notice("Figures are supplied separately.","图件需另交。","圖件須另行提交。")),("supplement",locale-notice("Supplementary material: Submit this separately.","补充材料需另交。","補充材料須另行提交。"))) {
         if available(key) { block(width:100%, above:6pt, below:6pt, text(style:"italic", msg)) }
       }
     }

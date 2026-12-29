@@ -18,7 +18,7 @@
   show heading:set text(size:12pt,weight:"regular")
   show heading.where(level:1):set text(weight:"bold")
   show heading:set block(width:100%,above:leading,below:leading,sticky:true)
-  show heading:set par(first-line-indent:0pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt)
   show quote.where(block:true):q=>block(inset:(left:0.5in),{
     set par(first-line-indent:0pt,leading:leading,spacing:leading)
     q.body
@@ -84,7 +84,8 @@
       }
     }
     show heading.where(level:2):set heading(numbering:none)
-    show heading.where(level:3):set heading(numbering:none)
+    show heading.where(level:3).or(heading.where(level:4),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set heading(numbering:none)
+    show heading.where(level:4).or(heading.where(level:5)):h=>[#h.body. ]
     let an(n)=[#numbering("A",counter(heading).get().first())#n]
     set figure(numbering:an)
     set math.equation(numbering:n=>[(#an(n))])
@@ -120,7 +121,7 @@
       if mode=="accepted"{
         block(width:100%,above:leading,below:leading,[
           #f.supplement #numbering(f.numbering,n): #p.title
-          #linebreak()Illustration supplied separately; select Figures under Export file.
+          #linebreak()Illustration supplied separately.
         ])
       }else{f}
     }
@@ -183,7 +184,7 @@
     refs()
     if has(s("supplement")){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{block(above:leading,emph[Supplementary material is supplied separately. Select Supplementary material under Export file.])}
+      else{block(above:leading,emph[Supplementary material is supplied separately.])}
     }
   }
 }

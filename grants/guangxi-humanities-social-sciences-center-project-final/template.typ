@@ -47,7 +47,7 @@
     align(center,pad(left:12pt,text(font:latin-serif,size:9pt,str(n))))
   })
   let cv(f)={
-    pad(left:6pt,image("center-mark.png",width:224pt))
+    pad(left:6pt,image("center-mark.png",width:224pt, alt: "广西人文社会科学发展研究中心标志及全名"))
     v(102pt*f);align(center,text(font:zh-sans,size:26pt)[项目鉴定结项审批书]);v(105pt*f)
     pad(left:36pt,right:23pt,{
       set text(font:zh-fangsong,weight:"bold",stroke:.32pt + black,size:16pt)

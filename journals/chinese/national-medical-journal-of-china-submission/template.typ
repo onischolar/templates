@@ -108,14 +108,7 @@
   set table(stroke:none,inset:(x:4pt,y:4pt))
   show table:set par(first-line-indent:0pt,leading:4pt)
   show figure.where(kind:table):f=>{
-    show table:t=>{
-      let head=t.children.at(0,default:none)
-      if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        block(breakable:true,table(columns:t.columns,align:t.align,
-          table.header(table.hline(stroke:.7pt),..head.children,table.hline(stroke:.45pt)),
-          ..t.children.slice(1),table.hline(stroke:.7pt)))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
     let parts=f.body.at("children",default:())
     block(breakable:true,above:7pt,below:7pt,if f.caption!=none and parts.len()==2 and parts.first().func()==table{
       f.caption

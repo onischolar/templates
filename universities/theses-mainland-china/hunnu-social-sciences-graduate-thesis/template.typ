@@ -40,7 +40,7 @@
     let prof=meta.at("professional",default:false)==true
     let tick(on)=box(baseline:1.2pt,square(size:9pt,stroke:.55pt,if on{align(center+horizon,square(size:4pt,fill:black,stroke:none))}else{none}))
     let specialty=[#tick(not prof) 学术学位　#tick(prof) 专业学位]
-    v(.5fr);align(center,image("wordmark.png",width:124mm));v(1fr)
+    v(.5fr);align(center,image("wordmark.png",width:124mm, alt: "湖南师范大学校徽及中英文校名"));v(1fr)
     cen(title,n:28pt);v(.7fr)
     cen(meta.title,n:22pt)
     if g("subtitle")!=""{v(5pt);cen(g("subtitle"))}

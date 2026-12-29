@@ -164,7 +164,7 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<display-note>])}
       show figure.where(kind:image).or(figure.where(kind:table)):f=>if f.kind==kind {art-data(f,source-only:true)}
       show table:t=>if kind==table {raw-table(t,source-only:true)}
-      for k in ("introduction","methods","results","body","discussion","conclusion","tables","figures") {slot(k)}
+      for k in ("abstract","introduction","methods","results","body","discussion","conclusion","tables","figures") {slot(k)}
     })
     display-output(kind,legend:legend)
     if legend and has("figure-legends") {part("figure-legends","Additional figure legends")}
@@ -202,14 +202,14 @@
     if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
     if mode != "title-page" {
       if (filled(meta.title) or authors.len() > 0) and has("abstract") {pagebreak(weak: true)}
-      if has("abstract") {
-        heading(numbering: none)[Abstract]
-        if has("abstract") {slot("abstract"); parbreak()}
-      }
       {
       show figure.where(kind:image).or(figure.where(kind:table)):set figure(alt:"Display supplied after the main text or separately.")
       show figure.where(kind:image).or(figure.where(kind:table)):art-data
       show table:raw-table
+      if has("abstract") {
+        heading(numbering: none)[Abstract]
+        if has("abstract") {slot("abstract"); parbreak()}
+      }
       part("introduction", "Introduction")
       part("methods", "Materials and Methods")
       part("results", "Results")

@@ -66,7 +66,7 @@
     set par(justify:false,leading:9pt,spacing:9pt,first-line-indent:0pt)
     v(17pt)
     align(center,grid(columns:(64pt,222pt),gutter:6pt,align:(left+horizon,left+horizon),
-      image("school-image-1.png",width:63.8pt),image("school-image-2.png",width:221.9pt)))
+      image("school-image-1.png",width:63.8pt, alt: "湖南工程学院校徽"),image("school-image-2.png",width:221.9pt, alt: "湖南工程学院校名")))
     v(38pt)
     say([毕 业 设 计（论 文）],s:36pt)
     v(112pt)

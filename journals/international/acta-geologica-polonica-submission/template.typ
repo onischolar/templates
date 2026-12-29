@@ -106,11 +106,11 @@
     set footnote.entry(separator:none)
     title-page()
     replay(if mode=="plates"{"plate"}else{"image"})
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
     capture(plate-block(),source-only:true,plate:true)
   }else{
     title-page()
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if has(s("body")){pagebreak(weak:true)}
     if mode=="complete"{s("body");s("tables");s("figures");appendix()}
     else{capture(source())}

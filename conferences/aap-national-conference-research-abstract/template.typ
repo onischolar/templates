@@ -81,8 +81,6 @@
       } else {
         slots.at("bib_manual",default:none)
       }
-    } else {
-      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* The meeting has no separate reference-list field. Include essential citations in the abstract text only where permitted. Select Complete review copy under Export file to view the full list.])
     }
   }
 

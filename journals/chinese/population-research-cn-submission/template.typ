@@ -103,12 +103,7 @@
   set table(stroke:none,inset:(x:4pt,y:3pt))
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let header=t.children.first(default:none)
-    if header!=none and header.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.85pt,bottom:.45pt)})
   line-text(meta.title,font:sans,size:18pt,weight:"bold",place:center,below:6pt,keep:true)
   if get("subtitle")!=""{line-text([——#get("subtitle")],size:14pt,place:center,below:6pt)}
   if authors.len()>0{line-text(authors.map(cn-name).join("　"),font:kai,place:center,below:6pt)}

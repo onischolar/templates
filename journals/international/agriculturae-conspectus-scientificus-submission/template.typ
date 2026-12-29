@@ -65,7 +65,7 @@
       block(width:100%,sticky:true,strong[Abstract])
       if mode=="manuscript"{
         show figure.where(kind:image).or(figure.where(kind:table)):f=>[\[Figures and tables are not permitted in the abstract. Their content is preserved in the Complete copy.\]]
-        show table:t=>[\[Tables are not permitted in the abstract. See the Complete copy.\]]
+        show table:t=>pdf.artifact([\[Tables are not permitted in the abstract. See the Complete copy.\]])
         show math.equation:e=>[\[Equations are not permitted in the abstract. See the Complete copy.\]]
         show ref:r=>[\[Cross-references are not permitted in the abstract. See the Complete copy.\]]
         s("abstract")
@@ -157,7 +157,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(image)
-    capture(source(),source-only:true)
+    capture({s("abstract");source()},source-only:true)
   }else if mode=="cover-letter"{
     title-page()
     field([Cover letter],s("cover-letter"))

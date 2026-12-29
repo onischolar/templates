@@ -189,7 +189,7 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
       show figure.where(kind:image):set figure(alt:"Artwork collected for the separate figure file.")
       show figure.where(kind:image):f=>capture-figure(f,source-only:true)
-      pdf.artifact({for k in ("introduction","methods","results","body","discussion","figures","appendix") {slots.at(k,default:[])}})
+      pdf.artifact({for k in ("abstract","introduction","methods","results","body","discussion","figures","appendix") {slots.at(k,default:[])}})
     }
     replay-figures()
   }

@@ -53,7 +53,7 @@
   set heading(numbering:nums)
   show heading:set text(size:body-size,weight:"regular")
   show heading:set block(width:100%,above:if accepted{8pt}else{15.6pt},below:if accepted{3pt}else{15.6pt},sticky:true)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9))))))):set par(first-line-indent:0pt,justify:false)
   show heading.where(level:1):h=>align(center,smallcaps(h))
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):it=>context [#h(4.2mm)#emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:]#h(.35em)]
@@ -172,11 +172,11 @@
       set par(leading:2pt,spacing:3pt)
       show image:set image(width:1in,height:1.25in,fit:"contain")
       show figure.where(kind:image):set figure(numbering:none)
-      show figure.where(kind:image):f=>if mode=="preview"{align(left,f.body)}else{notice([Biographical photos are omitted from the accepted manuscript. Select Complete proof to view them.])}
+      show figure.where(kind:image):f=>if mode=="preview"{align(left,f.body)}else{notice([Biographical photos are retained in the complete proof but omitted from the accepted manuscript.])}
       s("biography")
       s("author-biographies")
     }else{
-      notice([Author biographies are supplied with the accepted manuscript. Select Accepted manuscript or Complete proof to view them.])
+      notice([Author biographies are supplied with the accepted manuscript.])
     }
   }
   if mode=="preview"{
@@ -191,8 +191,8 @@
       }
     }
   }else{
-    if has(s("graphical-abstract")){notice([Graphical abstract is submitted separately. Select Graphical abstract under Document output.])}
-    if has(s("supplementary")){notice([Supporting material is submitted separately. Select Supplementary material under Document output.])}
-    if named and has(s("cover-letter")){notice([Cover letter is submitted separately. Select Cover letter under Document output.])}
+    if has(s("graphical-abstract")){notice([Graphical abstract is submitted separately.])}
+    if has(s("supplementary")){notice([Supporting material is submitted separately.])}
+    if named and has(s("cover-letter")){notice([Cover letter is submitted separately.])}
   }
 }

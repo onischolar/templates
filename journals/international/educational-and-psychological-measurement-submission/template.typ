@@ -21,7 +21,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:25.6pt,below:15.6pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:7pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,leading:7pt,justify:false)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set align(left)
   show heading.where(level:3):set text(style:"italic")
@@ -174,7 +174,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
       if named and available("cover-letter"){pagebreak(weak:true);sect("Cover letter","cover-letter")}
     }else{
-      if available("supplement"){notice([Supplementary material is not included here. Select Separate supplement to export it.])}
+      if available("supplement"){notice([Supplementary material is not included here.])}
     }
   }
 }

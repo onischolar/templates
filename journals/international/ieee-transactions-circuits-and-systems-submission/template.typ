@@ -37,7 +37,7 @@
   set heading(numbering:nums)
   show heading:set text(size:10pt,weight:"regular")
   show heading:set block(width:100%,above:8pt,below:3pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9))))))):set par(first-line-indent:0pt,justify:false)
   show heading.where(level:1):h=>align(center,smallcaps(h))
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):it=>context [#h(4.2mm)#emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:]#h(.35em)]
@@ -152,8 +152,8 @@
   section("data-availability",[Data Availability])
   if mode=="main" and g("article_type",d:"regular")=="brief" and (has(s("biography")) or has(s("author-biographies"))){notice([Author biographies are retained in Complete proof; the brief reserves the final column for references.])}
   if mode=="main" and g("article_type",d:"regular")=="brief"{
-    if has(s("graphical-abstract")){notice([Graphical abstract: submitted separately. Select Graphical abstract under Document output.])}
-    if has(s("supplementary")){notice([Supplementary material: submitted separately. Select Supplementary material under Document output.])}
+    if has(s("graphical-abstract")){notice([Graphical abstract is submitted separately.])}
+    if has(s("supplementary")){notice([Supplementary material is submitted separately.])}
   }
   if mode=="main" and g("article_type",d:"regular")=="brief" and (has(s("bibliography")) or has(s("bib_manual"))){colbreak(weak:true)}
   refs()
@@ -180,7 +180,7 @@
     }
     if has(s("supplementary")){pagebreak(weak:true);section("supplementary",[Supplementary Material])}
   }else if g("article_type",d:"regular")!="brief"{
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission — export Document output → Graphical abstract.])}
-    if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript — export Document output → Supplementary material.])}
+    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission.])}
+    if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript.])}
   }
 }

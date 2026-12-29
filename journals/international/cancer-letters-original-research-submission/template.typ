@@ -215,7 +215,7 @@
       field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{field([Highlights],s("highlights"));supplement()}
-    else if has(s("highlights")){[Highlights are uploaded separately. Choose Export file → Highlights.];parbreak()}
-    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("highlights")){[Highlights are uploaded separately.];parbreak()}
+    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

@@ -154,7 +154,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(if mode=="figures"{image}else{table})
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
   }else if mode=="title-page"{
     title-page()
   }else if mode=="cover-letter"{
@@ -166,7 +166,7 @@
     field([Supplementary material],s("supplement"))
   }else{
     title-page()
-    abstracts()
+    if mode=="accepted"{capture(abstracts())}else{abstracts()}
     if mode=="accepted"{capture(source())}else{source()}
     statements()
     refs()

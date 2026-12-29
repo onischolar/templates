@@ -182,21 +182,21 @@
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if double{14.3pt}else{4pt})
     if part == "main" {
-      if has(s("figure-legends")){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Figure captions: Export separately using Document output → Separate figure captions.]))}
+      if has(s("figure-legends")){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Figure captions: Supplied separately.]))}
       if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission.]))
       }
       if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission — export Document output → Graphical abstract.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission.]))
       }
       if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: Not included in this submission — export Document output → Author biographies.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies are supplied separately.]))
       }
       if has(s("novelty-statement")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Novelty statement: Not included in this submission — export Document output → Novelty statement.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [The novelty statement is supplied separately.]))
       }
       if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission.]))
       }
     }
   }

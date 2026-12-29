@@ -165,7 +165,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(image)
-    capture(source(),source-only:true)
+    capture({s("abstract");for k in ("abstract-background","abstract-methods","abstract-results","abstract-conclusions"){s(k)};source()},source-only:true)
   }else if mode=="cover-letter"{
     title-page()
     field([Cover letter],s("cover-letter"))
@@ -180,7 +180,7 @@
     }
     {
       set par.line(numbering:"1",numbering-scope:"document") if mode in ("manuscript","revision") and m("line_numbers",default:true)
-      abstracts()
+      if mode=="complete"{abstracts()}else{capture(abstracts())}
       if has(s("body")) or ("introduction","methods","results","discussion").any(k=>has(s(k))){pagebreak(weak:true)}
       if mode=="complete"{source()}else{capture(source())}
       statements()

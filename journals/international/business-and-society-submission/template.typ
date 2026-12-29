@@ -184,6 +184,6 @@
     refs()
     appendix()
     if mode=="complete"{section("Supporting information","supplement")}
-    else if present("supplement"){notice("Submit supporting information separately. Select Separate supporting information to export it.","补充材料需另交，请选择独立补充材料导出。","補充資料須另交，請選擇獨立補充資料匯出。")}
+    else if present("supplement"){notice("Submit supporting information separately.","补充材料需另交。","補充資料須另交。")}
   }
 }

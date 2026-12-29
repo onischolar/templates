@@ -148,7 +148,7 @@
   show figure.caption:set align(center)
   show figure.caption:set text(font:hei,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:step - fs,spacing:step - fs)
-  set table(stroke:none,inset:(x:2.2pt,y:2.4pt),align:center)
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.45pt)},inset:(x:2.2pt,y:2.4pt),align:center)
   show table:set text(size:fs,font:cn)
   show table:set par(first-line-indent:0pt,leading:step - fs,spacing:step - fs)
   let records(k,n)=m(k).split("
@@ -166,17 +166,14 @@
     })
     f
   }
-  show figure.where(kind:table):f=>{
-    let seq=f.body.at("children",default:())
-    let paired=seq.len()==2 and seq.first().func()==table
-    show block.where(above:.35em):v=>if not paired or v.body.func()==align{v}
-    show table:t=>{
+  show figure.where(kind:table):f=>context{
+    let p=oni-parts(f)
+    if p==none{return f}
+    let t=p.body
+    let shown=t
+    if t.func()==table{
       let head=t.children.at(0,default:none)
-      if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let caption=table.cell(colspan:head.children.len(),inset:0pt,context if paired and here().page()==f.location().page(){
-          show block.where(above:.35em):v=>if v.body.func()!=align{plain([Table #num(f) #v.body],edge:center)}
-          seq.last()
-        })
+      if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
         let count=head.children.len()
         let rest=t.children.slice(1)
         let numeric=x=>{
@@ -194,16 +191,23 @@
               context {
                 let w=calc.max(..vals.map(v=>measure(txt(v,0)).width))
                 let u=calc.max(..vals.map(v=>measure(txt(v,1)+txt(v,2)).width))
-                box(width:w+u,[#box(width:w)[#align(right,txt(hit,0))]#box(width:u)[#txt(hit,1)#txt(hit,2)]])
+                box(width:w+u,[#box(width:w)[#align(right,txt(hit,0))]#box(width:u)[#align(left,[#txt(hit,1)#txt(hit,2)])]])
               }
             }else{x}
           })
         }else{rest}
-        table(columns:t.columns,align:t.align,table.header(caption,table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),..aligned,table.hline(stroke:.8pt))
-      }else{t}
+        shown=table(columns:t.columns,align:t.at("align",default:center),inset:t.at("inset",default:(x:2.2pt,y:2.4pt)),stroke:t.at("stroke",default:(_,y)=>if y==0{(top:.8pt,bottom:.45pt)}),table.header(..head.children),..aligned)
+      }
     }
-    f
-    context{for r in records("table_notes",num(f)){plain(r.last(),edge:center)}}
+    let whole=block(breakable:true,{
+      p.caption
+      if p.translated!=none{block(sticky:true,plain([Table #num(f) #p.translated],edge:center))}
+      shown
+      if p.note!=none{plain(p.note,edge:center)}
+      p.footnotes
+      for r in records("table_notes",num(f)){plain(r.last(),edge:center)}
+    })
+    if f.placement==none{whole}else{place(f.placement,scope:f.scope,float:true,whole)}
   }
   oni-run-in-headings(body,levels:(2,))
   if s("appendix")!=[]{render-appendix(s("appendix"))}

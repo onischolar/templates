@@ -18,7 +18,7 @@
   page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none,{
     set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
     place(top+left,dx:281pt,dy:43pt,text(font:hei,size:14pt,weight:"bold")[学号：#pv("student_id")])
-    place(top+left,dx:28.3pt,dy:86pt,image("wordmark.png",width:351pt))
+    place(top+left,dx:28.3pt,dy:86pt,image("wordmark.png",width:351pt,alt:"西北农林科技大学校徽及中英文校名"))
     place(top+center,dy:230pt,text(font:hei,size:18pt)[#underline([　#g("cohort",d:"2027")　])届本科生毕业论文开题报告])
     place(top+left,dx:26.4pt,dy:321pt,block(width:391pt,above:0pt,below:0pt,{
       set par(leading:4pt,spacing:4pt)
@@ -83,18 +83,10 @@
   show figure.caption:set text(font:song,size:10.5pt)
   show figure.caption:set par(leading:7.5pt,spacing:7.5pt,first-line-indent:0pt)
   set math.equation(numbering:n=>[（#object-num(n)）],number-align:right+horizon)
-  let clean-stroke=(x,y)=>none
-  show table: t=>{
-    let a=t.children.find(c=>c.func()==table.header)
-    if a==none or t.stroke==clean-stroke{t}
-    else{
-      set text(font:song,size:10.5pt)
-      set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
-      table(columns:(1fr,)*t.columns.len(),align:t.align,inset:t.inset,stroke:clean-stroke,
-        table.header(repeat:true,table.hline(stroke:1.5pt),..a.children,table.hline(stroke:1pt)),
-        ..t.children.filter(c=>c!=a),table.hline(stroke:1.5pt))
-    }
-  }
+  set table(stroke:(_,y)=>if y==0{(top:1.5pt,bottom:1pt)})
+  show table:set text(font:song,size:10.5pt)
+  show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
+
   show footnote.entry:set text(font:song,size:9pt)
   show footnote.entry:set par(leading:3.5pt,spacing:3.5pt,first-line-indent:0pt,justify:false)
   let section(n,t,k,empty:false)={

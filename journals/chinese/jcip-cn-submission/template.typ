@@ -141,14 +141,7 @@
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:song,size:9pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:0pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,
-        table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.55pt)})
   slots.body
   if not blind and has("acknowledgements"){
     v(5pt);linebox([#strong[致谢]　#slots.acknowledgements],s:9pt,j:true)

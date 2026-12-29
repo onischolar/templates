@@ -21,7 +21,7 @@
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
     align(center,{
       v(13mm)
-      grid(columns:(28mm,78mm),column-gutter:5mm,align:center+horizon,image("zafuLogo.jpg",width:28mm),image("zafu.png",height:18mm))
+      grid(columns:(28mm,78mm),column-gutter:5mm,align:center+horizon,image("zafuLogo.jpg",width:28mm, alt: "浙江农林大学校徽"),image("zafu.png",height:18mm, alt: "浙江农林大学校名"))
       v(16mm)
       tx([本科生毕业论文（设计）],size:24pt,font:ch,weight:"bold")
       if g("graduation_year")!=""{v(13mm);tx([（#g("graduation_year") 届）],size:24pt,font:ch,weight:"bold")}

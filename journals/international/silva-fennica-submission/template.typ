@@ -133,7 +133,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(image)
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
   }else if mode=="highlights"{
     title-page()
     field([Highlights],s("highlights"))
@@ -145,7 +145,7 @@
     if has(s("abstract")) or has(s("highlights")){pagebreak(weak:true)}
     field([Highlights],s("highlights"))
     set par.line(numbering:"1",numbering-scope:"document") if mode=="manuscript" and m("line_numbers",default:true)
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if has(s("body")) and (has(s("abstract")) or has(s("highlights"))){pagebreak(weak:true)}
     if mode=="complete"{source()}else{capture(source())}
     statements()

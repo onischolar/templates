@@ -30,7 +30,7 @@
   set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
   page(..cover,{
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-    v(96pt);align(center,image("official-wordmark.png",width:295pt))
+    v(96pt);align(center,image("official-wordmark.png",width:295pt, alt: "福建理工大学校徽及中英文校名"))
     v(107pt);align(center,t([硕士研究生学位论文开题报告],size:26pt,font:hf,b:true))
     v(91pt)
     align(center,block(width:250pt,grid(columns:(81pt,1fr),row-gutter:11pt,column-gutter:7pt,align:left+bottom,

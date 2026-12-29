@@ -109,7 +109,7 @@
     set footnote.entry(separator:none)
     title-lines()
     replay(if mode=="figures"{image}else{table})
-    capture(source())
+    capture({abstracts();source()})
   }else{
     title-lines()
     authors()

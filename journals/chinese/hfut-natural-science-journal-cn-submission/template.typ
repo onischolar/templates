@@ -94,12 +94,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.4pt))
  show table.cell:set text(font:song,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:6.5pt,spacing:6.5pt)
- show table:q=>{
-  let hd=q.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not q.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:q.columns,align:q.align,inset:q.inset,table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.4pt)),..q.children.slice(1),table.hline(stroke:.75pt))
-  }else{q}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.4pt)})
  let private-matter()={
   let d=((([收稿日期：]),f("received")),(([修回日期：]),f("revised"))).filter(q=>p(q.last()))
   let data=()

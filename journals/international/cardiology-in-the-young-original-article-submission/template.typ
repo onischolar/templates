@@ -233,7 +233,7 @@
       field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{appendices();supplement()}
-    else if has(s("appendix")){[Appendices are submitted as supplementary material. Choose Export file → Supplementary material.];parbreak()}
-    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("appendix")){[Appendices are submitted as supplementary material.];parbreak()}
+    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

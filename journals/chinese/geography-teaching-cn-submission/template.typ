@@ -84,12 +84,7 @@
   set table(stroke:none,align:left+top,inset:(x:2pt,y:2pt))
   show table:set text(font:zh-kai,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:2.1pt,spacing:2.1pt)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",number-align:end)
   align(center,plain([#text(font:zh-sans,size:18pt,meta.title)#if funding {footnote(get("funding"))}]))
   if get("subtitle")!="" {align(center,plain(text(font:zh-fangsong,size:18pt,[——#get("subtitle")])))}

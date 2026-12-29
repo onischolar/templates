@@ -47,7 +47,7 @@
   set heading(numbering:nums)
   show heading:set text(size:10pt,weight:"regular")
   show heading:set block(width:100%,above:8pt,below:3pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9))))))):set par(first-line-indent:0pt,justify:false)
   show heading.where(level:1):h=>align(center,smallcaps(h))
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):it=>context [#h(4.2mm)#emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:]#h(.35em)]
@@ -175,7 +175,7 @@
     }
     if has(s("supplementary")){pagebreak(weak:true);section("supplementary",[Supplementary Material])}
   }else{
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission — export Document output → Graphical abstract.])}
+    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission.])}
   }
   if mode in ("main","accepted"){
     let lim=if article=="review"{12}else if article=="letter"{4}else{10}

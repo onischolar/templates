@@ -14,6 +14,7 @@
  let s(x)=slots.at(x,default:[])
  let q(v,z,font:song,bold:false)=text(font:font,size:z,top-edge:z,bottom-edge:0pt,weight:if bold{"bold"}else{"regular"},v)
  let people=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.title,author:people.map(a=>a.name))
  let ul(a)=a.affiliation_list.filter(u=>ok(u.name))
  let units=people.map(ul).flatten().map(v=>v.name).dedup()
  let idx(u)=units.position(v=>v==u)+1
@@ -52,13 +53,7 @@
  set table(inset:(x:4pt,y:3pt),stroke:none)
  show table.cell:set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
- show table:t=>{
-  let g=t.children.find(v=>v.func()==table.header)
-  if g!=none and not t.children.any(v=>v.func()==table.hline or v.func()==table.vline){
-   let top=table.header(repeat:true,table.hline(stroke:.8pt),..g.children,table.hline(stroke:.45pt))
-   table(columns:t.columns,align:t.align,inset:t.inset,..t.children.map(v=>if v==g{top}else{v}),table.hline(stroke:.8pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
  if m("submission_stage")=="revised"{row([稿件编号：],m("manuscript_id"))}
  let questions=(
   [本文要解决什么科学问题？],

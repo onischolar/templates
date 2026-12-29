@@ -24,7 +24,7 @@
   page(paper:"a4",margin:0pt,header:none,footer:none,{
     place(top+left,dx:72pt,dy:84pt,tx([请用蓝黑或碳素墨水书写],k:12pt,f:black))
     place(top+left,dx:207pt,dy:150pt,block(width:162pt,height:39pt,stroke:(top:0.5pt,left:0.5pt)))
-    place(top+left,dx:207.05pt,dy:150pt,image("wordmark.png",width:161.9pt,height:38.9pt,fit:"stretch"))
+    place(top+left,dx:207.05pt,dy:150pt,image("wordmark.png",width:161.9pt,height:38.9pt,fit:"stretch", alt: "河海大学校名"))
     place(top+center,dy:221pt,cover-title([工程管理硕士（MEM）研究生]))
     place(top+center,dy:333pt,cover-title([学位论文计划及开题报告书]))
     let rule(x)=block(width:171pt,height:33pt,inset:(bottom:2pt),stroke:(bottom:.55pt),align(bottom+center,label(x)))

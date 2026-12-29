@@ -119,11 +119,11 @@
     set footnote.entry(separator:none)
     title-lines()
     replay(if mode=="tables"{table}else{image})
-    capture({s("body");s("tables");s("figures");appendix()},source-only:true)
+    capture({abstracts();s("body");s("tables");s("figures");appendix()},source-only:true)
   }else{
     title-lines()
     people-info()
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if mode=="complete"{s("body");s("tables");s("figures")}
     else{capture({s("body");s("tables");s("figures")})}
     if has(s("conclusions")){heading(tr([Conclusions],[Conclusiones]));s("conclusions")}

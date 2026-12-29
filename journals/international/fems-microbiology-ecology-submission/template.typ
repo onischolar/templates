@@ -119,7 +119,7 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<display-note>])}
       show figure.where(kind:image).or(figure.where(kind:table)):f=>if f.kind==kind {art-data(f,source-only:true)}
       show table:t=>if kind==table {raw-table(t,source-only:true)}
-      for k in ("introduction","methods","results","body","discussion","tables","figures","appendix") {slot(k)}
+      for k in ("abstract","introduction","methods","results","body","discussion","tables","figures","appendix") {slot(k)}
     })
     display-output(kind,legend:legend)
     if legend and has("figure-legends") {part("figure-legends","Additional figure legends")}

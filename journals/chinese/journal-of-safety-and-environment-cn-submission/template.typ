@@ -83,14 +83,7 @@
   set table(align:(x,y)=>if x==0 {left+top} else {center+top},inset:(x:3pt,y:3pt),stroke:none)
   show table.cell: set text(font:cn,size:9pt)
   show table.cell: set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-  show table:t=>{
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(c=>c.func()==table.hline) {
-      table(columns:t.columns,align:t.align,inset:t.inset,stroke:none,
-        table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.75pt))
-    } else {t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
   body
   if has("appendix") { {
       let ap-content=s("appendix")

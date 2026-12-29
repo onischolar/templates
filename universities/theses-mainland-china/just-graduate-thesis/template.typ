@@ -45,7 +45,14 @@
     v(20pt);cen(dated,n:14pt);v(4mm)
   })
   let vals(k)=g(k).split("\n").map(row=>row.split("=")).filter(x=>x.len()>1)
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),align(center,text(font:face,size:10.5pt)[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续） #f.caption.body]))
+      }
+    }
+  })
   set document(title:title,author:people)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:24pt,all:true),leading:8pt,spacing:8pt,justify:true)
@@ -190,28 +197,18 @@
     }
     f
   }
-  set table(stroke:none,align:center+horizon,inset:(x:2.5pt,y:3pt))
+  set table(stroke:(_,y)=>if y==0{(top:.9pt,bottom:.45pt)},align:center+horizon,inset:(x:2.5pt,y:3pt))
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show figure.where(kind:table):f=>{
-    let ch=f.body.at("children",default:())
-    let bil=f.caption!=none and ch.len()==2 and ch.first().func()==table
-    show block.where(above:.35em):z=>if not bil or z.body.func()==align{z}
-    show table:t=>{
-      let hd=t.children.at(0,default:none)
-      if hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){t}else{
-        let n=hd.children.len()
-        let eng=table.cell(colspan:n,inset:0pt,if bil{context if here().page()==f.location().page(){
-          show block.where(above:.35em):z=>if z.body.func()!=align{context cen([Table #f.caption.counter.display(f.numbering) #z.body],n:10.5pt,font:latin-serif)}
-          ch.last()
-        }})
-        let resume=table.cell(colspan:n,inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          block(width:100%,inset:(bottom:5pt),cen([表 #f.caption.counter.display(f.numbering)（续） #f.caption.body],n:10.5pt))
-        })
-        table(columns:t.columns,table.header(eng,resume,table.hline(stroke:.9pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.9pt))
-      }
+  show figure.where(kind:table):f=>context {
+    let p=oni-parts(f)
+    if p==none{f}else{
+      p.caption
+      if p.translated!=none{cen([Table #f.caption.counter.display(f.numbering) #p.translated],n:10.5pt,font:latin-serif)}
+      p.body
+      if p.note!=none{block(above:.35em,align(left,text(size:.85em,p.note)))}
+      p.footnotes
     }
-    f
   }
   for x in chunks{
     if x.func()==heading and x.at("depth",default:x.at("level",default:1))==1{br()}

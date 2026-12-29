@@ -136,7 +136,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(kind)=if kind==table or true{[is included after the reference list.]}else{[is submitted separately. Select Separate figures to review it.]}
+  let destination(kind)=if kind==table or true{[is included after the reference list.]}else{[is submitted separately.]}
   let capture(content,source-only:false,notices:true)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)

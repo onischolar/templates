@@ -20,7 +20,7 @@
     #grid(columns:(1fr,auto),[分类号：#p("clc")],[单位代码：10312],
       [密　级：#p("confidentiality")],[学　　号：#if named {p("student_id")}])
     #v(23pt)
-    #align(center)[#image("seal.jpg",width:17mm)#h(5mm)#image("wordmark.jpg",width:50mm)
+    #align(center)[#image("seal.jpg",width:17mm, alt: "南京医科大学校徽")#h(5mm)#image("wordmark.jpg",width:50mm, alt: "南京医科大学校名")
       #v(24pt)
       #text(size:36pt,font:zh-serif,weight:"bold",typ)
       #v(12pt)

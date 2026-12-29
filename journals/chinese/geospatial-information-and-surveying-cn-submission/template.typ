@@ -62,12 +62,7 @@
   set table(stroke:none,inset:(x:3.7pt,y:2.3pt),align:center)
   show table:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show table:set par(leading:6.6pt,spacing:6.6pt,first-line-indent:0pt)
-  show table:t=>{
-    let hd=t.children.first()
-    if hd.func()==table.header and not t.children.any(c=>c.func() in (table.hline,table.vline)) {
-      table(columns:t.columns,align:t.at("align",default:auto),table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.4pt)})
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): f=>context {

@@ -88,14 +88,8 @@
   set table(stroke:none,align:left+top,inset:(x:3pt,y:2.5pt))
   show table.cell:set text(font:cn,size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.align,inset:t.inset,stroke:none,
-        table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show figure.where(kind:table): f=>context{
     let bits=f.body.fields().at("children",default:(f.body,))
     let t=bits.first()

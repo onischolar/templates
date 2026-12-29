@@ -26,14 +26,14 @@
     let c=args.pos().first(default:meta.title)
     if has(c){block(width:100%,above:0pt,below:12pt,sticky:true,align(center,strong(c)))}
   }
-  let flow(x,levels:())={
-    if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
+  let flow(x,levels:(),numbered:false)={
+    if numbered{set heading(numbering:"1.1"); if has(x){oni-run-in-headings(x,levels:levels)}}else if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
   }
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:4),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
@@ -51,11 +51,11 @@
   show raw.where(block:true):oni-raw-block
   show: oni-figures
 
-  show heading.where(level:1):h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,align(center,strong(upper(h.body))))
+  show heading.where(level:1):h=>context block(width:100%,above:24pt,below:15.6pt,sticky:true,align(center,strong([#if h.numbering!=none{[#counter(heading).display(h.numbering) ]}#upper(h.body)])))
   show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3):set text(weight:"regular",style:"italic")
-  show heading.where(level:4):set text(weight:"regular",style:"italic")
-  show heading.where(level:5):set text(weight:"regular",style:"italic")
+  show heading.where(level:3):set text(weight:"bold",style:"normal")
+  show heading.where(level:4):set text(weight:"bold",style:"normal")
+  show heading.where(level:5):h=>context strong([#if h.numbering!=none{[#counter(heading).display(h.numbering) ]}#h.body. ])
   show heading.where(level:6):set text(weight:"regular",style:"italic")
 
   let selected-file=g("document_part",d:"manuscript")
@@ -172,7 +172,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<sms-source-note>).any(m=>m.value==e.note.location()){e}}
     first-title([Figures and tables])
-    capture({flow(s("body"));s("tables");s("figures");appendix()},source-only:true)
+    capture({flow(s("body"),levels:(5,),numbered:true);s("tables");s("figures");appendix()},source-only:true)
     deferred()
   }
   else if mode=="supplement"{
@@ -187,7 +187,7 @@
     section("Managerial Summary","managerial-summary")
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
     if (available("abstract") or available("managerial-summary")) and available("body"){pagebreak(weak:true)}
-    capture({flow(s("body"));s("tables");s("figures")})
+    capture({flow(s("body"),levels:(5,),numbered:true);s("tables");s("figures")})
     if named{
       section("Ethics statement","ethics")
       section("Consent to participate","consent-participate")
@@ -211,6 +211,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary materials to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is supplied separately.")}
   }
 }

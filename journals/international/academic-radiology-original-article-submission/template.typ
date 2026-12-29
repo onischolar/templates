@@ -220,7 +220,7 @@
     abstract-page()
     capture(combined())
     declarations()
-    if named and has(s("acknowledgements")){if mode=="complete"{field([Acknowledgments file],s("acknowledgements"))}else{[Acknowledgments are submitted separately. Choose Export file → Acknowledgments file.];parbreak()}}
+    if named and has(s("acknowledgements")){if mode=="complete"{field([Acknowledgments file],s("acknowledgements"))}else{[Acknowledgments are submitted separately.];parbreak()}}
     refs()
     capture(appendices())
     context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){
@@ -232,6 +232,6 @@
     context if query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}
     context if query(<art-item>).any(x=>x.value.kind==image){pagebreak(weak:true);heading(numbering:none,[Figures]);replay(image,artwork-only:true)}
     if mode=="complete"{supplement()}
-    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

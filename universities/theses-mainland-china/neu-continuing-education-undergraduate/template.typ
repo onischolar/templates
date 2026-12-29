@@ -27,7 +27,7 @@
       v(15pt)
       at-top([本科毕业设计（论文）], size: 22pt, weight: "bold")
       v(22pt)
-      align(center, image("emblem.jpeg", width: 39.58mm))
+      align(center, image("emblem.jpeg", width: 39.58mm, alt: "东北大学校徽"))
       v(.73fr)
       let entries = (([题　　目], meta.title), ([学习中心], g("learning_center")),
         ([专　　业], g("major")), ([学生姓名], if names.len() == 0 { "" } else { names.join("、") }),

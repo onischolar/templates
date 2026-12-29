@@ -2,7 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),align(center,text(font:latin-serif.slice(0,2)+zh-serif+latin-serif,size:10.5pt)[表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续表） #f.caption.body]))
+      }
+    }
+  })
   let blind = meta.is_blind
   let address = "北京印刷学院"
   let cn = latin-serif.slice(0, 2) + zh-serif + latin-serif
@@ -70,7 +77,7 @@
     set text(size: if outer { 14pt } else { 10.5pt })
     grid(columns: (1fr, 1fr), align: (left, right), [学校代码：10015], [密级：#g("secrecy", d: "公开")])
     v(if outer { 14pt } else { 40pt })
-    image("school-name.png", width: if outer { 133pt } else { 132pt })
+    image("school-name.png",alt:"北京印刷学院校名", width: if outer { 133pt } else { 132pt })
     v(if outer { 5pt } else { 18pt })
     block(text(font: cn, size: if outer { 18pt } else { 22pt }, weight: if outer { "regular" } else { "bold" })[硕士学位论文])
     v(if outer { 110pt } else { 46pt })
@@ -169,25 +176,7 @@
   let fig-number(n) = numbering(dash, calc.max(1, counter(heading).get().first()), n)
   set figure(numbering: fig-number)
   show figure.where(kind:image): f=>if f.placement==none{block(above:20pt,below:20pt,f)}else{f}
-  show figure.where(kind:table): f=>{
-    show table:t=>{
-      let header=t.children.first(default:none)
-      if header==none or header.func()!=table.header or t.children.any(x=>x.func()==table.hline){t}
-      else{
-        let token=("bigc-table",f.location())
-        let title=table.cell(colspan:t.columns.len(),stroke:none,inset:0pt,context{
-          metadata(token)
-          let anchor=query(metadata).find(x=>x.value==token)
-          if anchor!=none and here().page()>anchor.location().page() and f.caption!=none{
-            block(inset:(bottom:5pt),align(center,text(font:cn,size:10.5pt,[表#numbering(f.numbering,..f.caption.counter.at(f.location()))（续表） #f.caption.body])))
-          }
-        })
-        table(columns:t.columns,rows:t.rows,align:t.align,inset:t.inset,stroke:none,
-          table.header(title,table.hline(stroke:.9pt),..header.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
-      }
-    }
-    block(above:20pt,below:20pt,breakable:true,f)
-  }
+  show figure.where(kind:table):set block(above:20pt,below:20pt,breakable:true)
   set figure.caption(separator: [　])
   set math.equation(numbering: n => [(#fig-number(n))], number-align: end)
   {

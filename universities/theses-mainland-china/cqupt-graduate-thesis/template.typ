@@ -30,7 +30,7 @@
     ..pairs.map(((k,value))=>(k,underline-field(value))).flatten())
   let children(c)=if c.func()==[].func(){c.children}else{(c,)}
   let plain(c)=if c.has("text"){str(c.text)}else if c.has("children"){c.children.map(plain).join()}else if c.has("body"){plain(c.body)}else{""}
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(none,[（续）],[（续）]),repeat-caption:true)
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
@@ -42,7 +42,7 @@
     v(20mm)
     centerline(if pro{[专业学位硕士学位论文]}else{[#degree#h(0pt)学位论文]},size:42pt)
     v(14pt);centerline(degree-en,size:16pt)
-    v(20mm);align(center,image("assets/emblem.jpg",width:51mm,height:51mm,fit:"contain"))
+    v(20mm);align(center,image("assets/emblem.jpg",width:51mm,height:51mm,fit:"contain",alt:"重庆邮电大学校徽"))
     v(6mm)
     set text(weight:"bold")
     context {
@@ -214,35 +214,11 @@
   show figure.where(kind:image):set figure(numbering:local-n,supplement:[图])
   show figure.where(kind:table):set figure(numbering:local-n,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.caption:it=>context{
-    let (zh,en)=cap-parts(it.body)
-    let n=counter(figure.where(kind:it.kind)).at(here()).first()
-    let nr=figure-n(n,here())
-    set par(first-line-indent:0pt,leading:3pt,justify:false)
-    align(center,text(size:10.5pt,[#it.supplement #nr #h(.5em)#zh#if en!=[]{linebreak();[ #if it.kind==table{[Table]}else{[Fig.]} #nr #h(.5em)#en]}]))
-  }
-  let en-caption(f,c)=context{
-    let loc=f.location()
-    let n=figure-n(counter(figure.where(kind:f.kind)).at(loc).first(),loc)
-    let prefix=if f.kind==table{[Table]}else{[Fig.]}
-    align(center,block(above:3pt,below:3pt,text([#prefix #n #h(.5em)#c],size:10.5pt)))
-  }
-  show figure.where(kind:image):f=>{
-    show block.where(above:.35em):it=>if it.body.func()==align or plain(it.body).match(regex("^\\([a-z]\\)"))!=none{it}else{en-caption(f,it.body)}
-    f
-  }
-  show figure.where(kind:table):f=>{
-    let rest=children(f.body).filter(x=>x.func()!=table)
-    show block.where(above:.35em):it=>if it.body.func()==align{it}else{[]}
-    show table:it=>{
-      {
-        show block.where(above:.35em):b=>if b.body.func()==align{[]}else{en-caption(f,b.body)}
-        rest.join()
-      }
-      it
-    }
-    f
-  }
+  set figure.caption(separator:h(.5em))
+  show figure.caption:set text(size:10.5pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:3pt,justify:false)
+  show figure.caption:set align(center)
+  show:oni-figures.with(translated:(image:[Fig.],table:[Table]))
   show figure:set align(center)
   show figure:set block(spacing:8pt)
   show figure.where(kind:"algorithm"): f=>{show line:set block(above:4pt,below:4pt);f}

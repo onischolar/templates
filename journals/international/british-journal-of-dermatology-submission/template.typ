@@ -84,7 +84,7 @@
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none { if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。") } else { it } } else {
+    if parts == none { if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Upload the original image separately.", "正文不包含原始图片。原图须另行上传。", "正文不包含原始圖片。原圖須另行上傳。") } else { it } } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky:true, align(left, {
         if parts.number != none { parts.number }
         if parts.title != none {
@@ -100,7 +100,7 @@
       }
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
-      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。")
+      oni-export-notice("Source artwork is not included in the main manuscript. Upload the original image separately.", "正文不包含原始图片。原图须另行上传。", "正文不包含原始圖片。原圖須另行上傳。")
       parts.footnotes
     }
   }
@@ -239,7 +239,7 @@
     part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
     if not is-main { part("graphical-abstract", "Graphical abstract") }
     if not is-main { print-supplement() } else if has("appendix") {
-      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+      oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。")
     }
   }
 }

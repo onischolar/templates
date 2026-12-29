@@ -39,7 +39,7 @@
   let supervisor=(p("advisor"),p("advisor_rank")).filter(x=>x!="").join(" ")
   let assistant=(p("coadvisor"),p("coadvisor_rank")).filter(x=>x!="").join(" ")
   let degree=if g("degree_cn")==""{level}else{g("degree_cn")}
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(none,[（续）],[（续）]),repeat-caption:true)
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:10pt,spacing:10pt,justify:true)
@@ -48,7 +48,7 @@
   else{
     page(paper:"a4",margin:(x:0pt,y:15mm),fill:if phd{rgb(231,216,173)}else{rgb(185,203,227)},
       header:none,footer:none,numbering:none,{
-      v(17mm);align(center,image(badge,width:116mm));v(15mm)
+      v(17mm);align(center,image(badge,width:116mm,alt:"燕山大学校徽及中英文校名，"+level+"学位论文（"+kind+"学位）"));v(15mm)
       form(row([论 文 题 名],zh-title,n:18pt,key:kai,val:kai),w:145mm,label:39mm)
       v(1fr)
       form((..row([作 者 姓 名],names.join("、"),n:18pt,key:kai,val:kai),
@@ -198,7 +198,7 @@
   show figure.where(kind:table):set block(above:11pt,below:11pt)
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
-  set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))
+  set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.6pt)},align:center+horizon,inset:(x:3pt,y:3pt))
   let ch=counter("ysu-chapter")
   let ap=counter("ysu-appendix")
   let render(items,i,app:false)={
@@ -217,28 +217,14 @@
       if extra!=""{center-text([#word #numbering(fg.numbering,n)#h(1em)#extra],n:10.5pt,f:latin-serif)}
     }
   }
+  show:oni-figures.with(translated:(image:[Figure],table:[Table]))
   show figure.where(kind:image):fg=>{
     show figure.caption: cp=>[#cp#en-caption(fg,"figures_en","Figure")]
     fg
   }
   show figure.where(kind:table):fg=>{
     show figure.caption: cp=>[#cp#en-caption(fg,"tables_en","Table")]
-    show table:it=>{
-      let hdr=it.children.at(0,default:none)
-      if hdr!=none and hdr.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-        let n=hdr.children.len()
-        let continued=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          let x=fg.location()
-          let a=ap.at(x).first()
-          let i=counter(figure.where(kind:table)).at(x).first()
-          let num=if a>0{numbering("A-1",a,i)}else{numbering("1-1",calc.max(1,ch.at(x).first()),i)}
-          v(11pt);block(width:100%,inset:(bottom:5pt),align(center,[表 #num（续）]))
-        })
-        table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,
-          table.header(continued,table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.6pt)),
-          ..it.children.slice(1),table.hline(stroke:1pt))
-      }else{it}
-    }
+
     fg
   }
   let restart()={

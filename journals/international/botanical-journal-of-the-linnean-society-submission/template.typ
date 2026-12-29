@@ -159,7 +159,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(image)
-    capture({source();appendix()},source-only:true)
+    capture({abstracts();source();appendix()},source-only:true)
   }else if mode=="title-page"{
     title-page()
   }else if mode=="cover-letter"{
@@ -172,7 +172,7 @@
   }else{
     title-page()
     if has(s("abstract")) or has(s("body")){pagebreak(weak:true)}
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if has(s("abstract")) and (has(s("body")) or has(s("introduction"))){pagebreak(weak:true)}
     if mode=="complete"{source()}else{capture(source())}
     statements()

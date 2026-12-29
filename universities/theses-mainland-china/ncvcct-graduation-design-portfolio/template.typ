@@ -22,7 +22,7 @@
         let end=query(<nc-design-end>).first()
         align(center,text([1 / #end.location().page()],font:latin-serif,size:9pt))
       })
-    align(center,image("wordmark.png",width:132mm))
+    align(center,image("wordmark.png",width:132mm, alt: "南充文化旅游职业学院校徽及中英文校名"))
     v(12mm)
     title([#m("cohort") 年学生毕业设计成果],size:22pt)
     v(12mm)

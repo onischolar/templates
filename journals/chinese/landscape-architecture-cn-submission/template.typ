@@ -24,6 +24,7 @@
  let m(k)=meta.at(k,default:none)
  let s(k)=slots.at(k,default:[])
  let a=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.title,author:a.map(x=>x.name))
  let doc=if meta.is_blind{"main"}else{m("document_part")}
  let al(x)=x.affiliation_list.filter(u=>ok(u.name))
  let us=a.map(x=>al(x).map(u=>u.name)).flatten().dedup()
@@ -81,12 +82,7 @@
   show figure.caption:set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show figure.caption.where(position:top):set block(sticky:true)
   set table(inset:(x:4pt,y:3pt),stroke:none)
-  show table:x=>{
-   let top=x.children.at(0,default:none)
-   if top!=none and top.func()==table.header and not x.children.any(v=>v.func() in (table.hline,table.vline)){
-    table(columns:x.columns,inset:x.inset,align:x.align,table.header(table.hline(stroke:.85pt),..top.children,table.hline(stroke:.5pt)),..x.children.slice(1),table.hline(stroke:.85pt))
-   }else{x}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.85pt,bottom:.5pt)})
   show table:set par(first-line-indent:0pt,leading:9pt,spacing:9pt)
   let centered(x,font)=if ok(x){block(width:100%,below:10pt,sticky:true,align(center,face(x,18pt,font:font)))}
   centered(meta.title,zh-serif)

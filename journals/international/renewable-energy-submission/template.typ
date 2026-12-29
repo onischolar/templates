@@ -197,19 +197,19 @@
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
     if part == "main" {
       if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission.]))
       }
       if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission — export Document output → Graphical abstract.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission.]))
       }
       if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission.]))
       }
       if has(s("figure-legends")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions: Not included in this submission — export Document output → Separate figure captions.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions: Not included in this submission.]))
       }
       if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: Not included in this submission — export Document output → Separate biographies.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: Not included in this submission.]))
       }
     }
   }

@@ -1,7 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),align(center,text(font:latin-serif+zh-serif,size:10.5pt,weight:"bold")[表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
+      }
+    }
+  })
   let p(k,default:"")=meta.at(k,default:default)
   let named=not meta.is_blind
   let author=if named{meta.authors.map(a=>a.name)}else{()}
@@ -151,23 +158,7 @@
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
   set math.equation(numbering:"(1)",supplement:[式])
-  show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      let n=if repr(t.columns).starts-with("("){t.columns.len()}else{t.columns}
-      let first=if h==none{none}else{h.at("children",default:()).at(0,default:none)}
-      let added=first!=none and first.func()==table.cell and first.at("inset",default:auto)==0pt and first.at("colspan",default:1)==n
-      if h==none or h.func()!=table.header or added{t}else{
-        let cont=table.cell(colspan:n,inset:0pt,context{
-          if here().page()>f.location().page() and f.caption!=none{
-            block(inset:(bottom:5pt),align(center,text(font:face,size:10.5pt,weight:"bold",[表#numbering(f.numbering,..f.caption.counter.at(f.location()))（续）])))
-          }
-        })
-        table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,stroke:none,table.header(cont,table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
-      }
-    }
-    f
-  }
+
   let chapters(doc, appendix:false)={
     let children=if doc.func()==[].func(){doc.children}else{(doc,)}
     let seen=false

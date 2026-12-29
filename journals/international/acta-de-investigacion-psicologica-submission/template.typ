@@ -17,7 +17,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,sticky:true,above:23pt,below:15.6pt)
-  show heading:set par(first-line-indent:0pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt)
   show heading.where(level:1):h=>block(width:100%,align(center,h.body))
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):h=>strong([#h.body. ])

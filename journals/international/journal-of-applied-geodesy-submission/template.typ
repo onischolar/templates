@@ -68,7 +68,7 @@
       heading(numbering:none,[Abstract])
       if mode=="complete"{s("abstract")}else{
         show figure:f=>[\[This illustration is not permitted in the abstract. It is visible in the Complete copy.\]]
-        show table:t=>[\[This table is not permitted in the abstract. It is visible in the Complete copy.\]]
+        show table:t=>pdf.artifact([\[This table is not permitted in the abstract. It is visible in the Complete copy.\]])
         show footnote:f=>[\[This footnote is not permitted in the abstract. It is visible in the Complete copy.\]]
         show math.equation:e=>[\[This equation is not permitted in the abstract. It is visible in the Complete copy.\]]
         s("abstract")
@@ -146,7 +146,7 @@
     set footnote.entry(separator:none)
     if has(title){title}
     replay(if mode=="tables"{table}else{image})
-    capture(source(),source-only:true)
+    capture({s("abstract");source()},source-only:true)
   }
   else{
     title-page()

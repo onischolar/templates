@@ -111,7 +111,7 @@
     show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect, pagebreak): none
     show footnote: f => context { pdf.artifact([#metadata(f.location())<source-art-note>]) }
     pdf.artifact({
-      for k in ("introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") { slot(k) }
+      for k in ("abstract","introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") { slot(k) }
       appendix()
     })
   }

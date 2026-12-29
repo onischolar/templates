@@ -53,12 +53,7 @@
   set table(align:left+top,stroke:none,inset:(x:2pt,y:3pt))
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",number-align:end)
   align(center,plain(text(font:zh-sans,size:21pt,weight:"regular",meta.title)))
   if named and authors.len()>0 {

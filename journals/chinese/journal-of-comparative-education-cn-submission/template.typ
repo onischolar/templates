@@ -72,12 +72,7 @@
  set table(align:center,stroke:none,inset:(x:3pt,y:3pt))
  show table.header:set text(weight:"bold")
  show table.cell:set par(first-line-indent:0pt,leading:4.6pt,spacing:4.6pt)
- show table:t=>{
-  let head=t.children.at(0,default:none)
-  if head!=none and head.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.65pt),..head.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.65pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.65pt,bottom:.45pt)})
  let unit(x)=x.affiliation_list.map(y=>y.name).filter(ok)
  let units=authors.map(unit).flatten().dedup()
  let lab(t)=text(font:zh-sans,size:10pt,weight:"bold",t)

@@ -18,10 +18,10 @@
   })
   set document(title:meta.title,author:a.map(x=>x.name))
   set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),numbering:"1",number-align:center,
-    footer-descent:3mm,header:counter(footnote).update(0))
+    footer-descent:3mm)
   set text(font:cn,size:size,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:pitch - size,spacing:pitch - size,justify:true)
-  set footnote(numbering:"①")
+  set footnote(numbering:page-footnotes("①"))
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set heading(numbering:(..args)=>{

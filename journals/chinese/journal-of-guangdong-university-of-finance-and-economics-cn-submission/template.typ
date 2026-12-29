@@ -66,12 +66,7 @@
  set table(align:center,stroke:none,inset:(x:3pt,y:2.8pt))
  show table.cell:set text(font:ser,size:7.76pt,top-edge:7.76pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.38pt,spacing:4.38pt,justify:false)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.42pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.42pt)})
  let item(label,v,en:false)=if p(v){
   block(width:100%,above:2pt,below:4pt,pad(x:21pt,{
    set par(first-line-indent:0pt,leading:if en{4.36pt}else{5.67pt},spacing:if en{4.36pt}else{5.67pt},justify:true)

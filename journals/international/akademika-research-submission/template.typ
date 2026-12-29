@@ -29,7 +29,7 @@
   set text(font: face, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: tr("en", "ms"), region: if ms { "MY" } else { "GB" })
   set par(first-line-indent: (amount: 1.25cm, all: false), leading: lead, spacing: lead, justify: true)
   set heading(numbering: none)
-  show heading: set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent: 0pt, justify: false)
   show heading: set text(size: 12pt, weight: "regular")
   show heading: set block(width: 100%, sticky: true, above: 13.8pt, below: 7pt)
   show heading.where(level: 1): h => context block(width: 100%, sticky: true, above: 13.8pt, below: 7pt,
@@ -56,7 +56,7 @@
   set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if not complete
   show footnote.entry: it => if complete { it } else { none }
   show footnote: it => if complete { it } else {
-    text(style: "italic", tr([ (Footnotes are not accepted. See Complete manuscript to review this note before incorporating it into the text.) ], [ (Nota kaki tidak diterima. Lihat Dokumen lengkap untuk menyemak nota ini sebelum memasukkannya ke dalam teks.) ]))
+    text(style: "italic", tr([ (Footnotes are not accepted in the submission manuscript. This note is retained in the complete manuscript.) ], [ (Nota kaki tidak diterima dalam manuskrip penyerahan. Nota ini dikekalkan dalam dokumen lengkap.) ]))
   }
   let title-lines() = {
     if has(meta.title) { block(width: 100%, sticky: true, below: 13.8pt, align(center, text(size: 14pt, meta.title))) }

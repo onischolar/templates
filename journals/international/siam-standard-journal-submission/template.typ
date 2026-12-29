@@ -214,7 +214,7 @@
     slots.at("bib_manual")
   }
   if has-supplement and part=="main"{
-    block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material: export separately using Document output → Supplementary material.]))
+    block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))
   }
   if has-supplement and part=="preview"{
     pagebreak(weak:true)

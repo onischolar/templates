@@ -76,6 +76,14 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
+  show:oni-academic-defaults.with(quote-inset:(x:1em),continued:(page,last)=>context {
+    if page>0 {
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none {
+        block(width:100%,inset:(bottom:5pt),align(center,run([表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],caption-size,font:zh-sans,weight:"bold")))
+      }
+    }
+  })
   let native-extra=block.where(above:.35em)
   let caption-run(x,table:false,font:zh-sans)=block(width:100%,sticky:table,above:4pt,align(if table{left}else{center},{
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
@@ -96,23 +104,10 @@
     if it.placement==none{block(above:pitch,below:pitch,it)}
     else{set place(clearance:calc.max(pitch.to-absolute(),place.clearance.to-absolute()));it}
   }
-  let table-style(t,continued:none)={
-    let top=t.children.at(0,default:none)
-    if top!=none and top.func()==table.header and not t.children.any(x=>x.func() in (table.vline,table.hline,table.footer)){
-      let opts=t.fields()
-      let cs=opts.remove("children")
-      table(..opts,table.header(..if continued==none{()}else{(continued,)},table.hline(stroke:.8pt),..top.children,
-        table.hline(stroke:.45pt),repeat:top.at("repeat",default:true)),..cs.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
   show figure.where(kind:table):it=>context{
     set block(breakable:true)
     let extras=if it.body.has("children"){it.body.children.last()}else{none}
     let n=it.counter.display(it.numbering)
-    let first=it.location().page()
-    show table:t=>table-style(t,continued:table.cell(colspan:t.columns.len(),inset:0pt,align:center,context{
-      if here().page()!=first{run([表#n（续）],caption-size,font:zh-sans,weight:"bold");v(5pt)}
-    }))
     if extras!=none and extras.func()==(context {}).func() and it.caption!=none{
       show native-extra:e=>if e.body.func()==align{e}
       show figure.caption.where(position:top):cap=>{
@@ -120,7 +115,7 @@
         show native-extra:e=>if e.body.func()!=align{caption-run([Table #n #e.body],table:true,font:latin-serif)}
         extras
       }
-      if measure(it,width:172mm).height < 123.5mm{block(breakable:false,it)}else{it}
+      it
     }else{it}
   }
   show figure.caption:cap=>context{
@@ -129,6 +124,7 @@
     caption-run([#k#n#h(.65em)#cap.body],table:cap.kind==table)
   }
   set table(stroke:none,inset:(x:3pt,y:2.5pt),align:(x,_)=>if x==0{left}else{center})
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
   show table:set text(font:zh-serif,size:tiny,top-edge:tiny,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)")

@@ -130,9 +130,9 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is included automatically in Export mode → Separate figures; captions are available in Figure legends.]} else {[is included automatically in Export mode → Separate tables.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; captions are available in Figure legends.]} else {[is supplied separately.]}]))
   }
-  let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>#block(above:6pt)[Unnumbered table is included automatically in Export mode → Separate tables.]])
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>#block(above:6pt)[Unnumbered table is supplied separately.]])
   let body-art(kind,legend:false)=context {
     let items=query(<art-item>).map(m=>m.value).filter(v=>v.kind==kind)
     if items.len()>0 or (legend and has(s("figure-legends"))) {
@@ -219,7 +219,7 @@
   else if mode=="ack-file" {if named {field([Acknowledgment],s("acknowledgements"))}}
   else if mode=="references-file" {refs()}
   else {
-    if complete {title-page();pagebreak(weak:true);abstract-block()} else {title-top();if named {authors.map(a=>a.name).join(", ");parbreak();for u in orgs {u;parbreak()}};if abs-labs.any(x=>x.first().any(k=>has(s(k)))) or has(s("abstract")) {block(above:8pt)[The abstract is entered directly in Editorial Manager; use Export mode → Abstract text for portal.]}}
+    if complete {title-page();pagebreak(weak:true);abstract-block()} else {title-top();if named {authors.map(a=>a.name).join(", ");parbreak();for u in orgs {u;parbreak()}};if abs-labs.any(x=>x.first().any(k=>has(s(k)))) or has(s("abstract")) {block(above:8pt)[The abstract is entered directly in Editorial Manager.]}}
     {
       show figure.where(kind:image):record
       show figure.where(kind:table):record
@@ -231,16 +231,16 @@
     }
     field([Data availability],if named and has(s("data-availability")) {s("data-availability")} else {g("anonymous_data")},level:2)
     if complete and named {field([Acknowledgment],s("acknowledgements"))}
-    if complete {if has(s("bibliography")) or has(s("bib_manual")) {pagebreak(weak:true)};refs()} else if has(s("bibliography")) or has(s("bib_manual")) {block(above:8pt)[References are included automatically in Export mode → References file.]}
+    if complete {if has(s("bibliography")) or has(s("bib_manual")) {pagebreak(weak:true)};refs()} else if has(s("bibliography")) or has(s("bib_manual")) {block(above:8pt)[References are supplied separately.]}
     if complete {body-art(table);body-art(image)}
-    else if has(s("figure-legends")) {block(above:8pt)[Figure legends are included automatically in Export mode → Figure legends.]}
+    else if has(s("figure-legends")) {block(above:8pt)[Figure legends are supplied separately.]}
     if has-supp {
       if complete {pagebreak(weak:true);supplements()}
-      else {pdf.artifact({show selector(text).or(heading,raw,table,parbreak,math.equation):none;show figure: none;supplements()});block(above:8pt)[Supplementary content is included automatically in Export mode → Supplementary material.]}
+      else {pdf.artifact({show selector(text).or(heading,raw,table,parbreak,math.equation):none;show figure: none;supplements()});block(above:8pt)[Supplementary material is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is included automatically in Export mode → Cover letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }

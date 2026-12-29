@@ -73,13 +73,7 @@
   set table(stroke:none,inset:(x:4pt,y:3pt))
   show table:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-      table(columns:t.columns,align:t.align,inset:t.inset,
-        table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
   v(12.2pt)
   centerline(meta.title,font:zh-sans,sz:26pt,advance:71.7pt,below:9pt)
   if has(val("subtitle")){centerline([——#val("subtitle")],font:zh-sans,sz:18pt,advance:32pt,below:9pt)}

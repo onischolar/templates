@@ -43,7 +43,7 @@
     align(center,{
       set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
       v(30mm)
-      image("school-name.png",width:116mm)
+      image("school-name.png",width:116mm, alt: "河北北方学院标志及中英文校名")
       v(6mm)
       block(text(font:hei,size:28pt)[学士学位论文（设计）])
       v(6mm)

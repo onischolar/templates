@@ -19,7 +19,7 @@
   set par(justify:true,leading:4.35pt,spacing:4.35pt,first-line-indent:(amount:1em,all:false))
   set heading(numbering:"1.1.")
   show heading:set text(font:latin-serif,size:10pt,weight:"bold")
-  show heading:set par(justify:false,first-line-indent:0pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:4).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9)))))))):set par(justify:false,first-line-indent:0pt)
   show heading:set block(above:7pt,below:4pt,sticky:true)
   show heading.where(level:1):set text(size:14pt)
   show heading.where(level:1):set block(above:9pt,below:6pt)
@@ -101,8 +101,8 @@
     if anonymous-ack not in (none,[],[ ]){anonymous-ack;parbreak()}
     if ai not in (none,[],[ ]){ai}
   }
-  if part=="main" and s("appendix") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Appendix not included in this main paper. Select Complete manuscript for inline appendices, or Separate supplement if permitted.])}
-  if s("supplementary-material") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Supplementary material is not included here. Select Separate supplement to export it.])}
+  if part=="main" and s("appendix") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Appendices are retained in the complete manuscript, or supplied separately where permitted.])}
+  if s("supplementary-material") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Supplementary material is not included here.])}
   } else {
     if s("supplementary-material") not in (none,[],[ ]){oni-run-in-headings(s("supplementary-material"),levels:(3,))}
   }

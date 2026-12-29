@@ -29,7 +29,7 @@
         #place(top+left,dy:-16.6pt,line(length:100%,stroke:.75pt))
         #if inner{v(136pt)}else{
           v(49pt)
-          mid(image("cover-wordmark.png",width:283.85pt))
+          mid(image("cover-wordmark.png",width:283.85pt, alt: "齐鲁工业大学校名"))
           v(23pt)
         }
         #mid(text(font:zh-sans,size:if inner{24pt}else{36pt},weight:"bold",tracking:if inner{2.8pt}else{3.4pt})[本科毕业论文（设计）])

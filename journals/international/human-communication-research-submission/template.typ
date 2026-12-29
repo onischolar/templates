@@ -37,7 +37,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:24pt,below:15.6pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:7pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,leading:7pt,justify:false)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set align(left)
   show heading.where(level:3):set text(style:"italic")
@@ -222,10 +222,10 @@
       let first=bits.find(x=>x!=none and x.func()==heading)
       show heading.where(level:1):it=>if first!=none and first.body in ([Introduction],[INTRODUCTION]) and it.body==first.body{[]}else{block(width:100%,above:24pt,below:15.6pt,sticky:true,align(left,strong(it.body)))}
       show heading.where(level:2):set text(style:"italic")
-      show heading.where(level:3):it=>strong([#it.body. ])
+      show heading.where(level:3):set text(weight:"bold",style:"italic")
       show heading.where(level:4):it=>strong(emph([#it.body. ]))
       show heading.where(level:5):it=>strong(emph([#it.body. ]))
-      oni-run-in-headings(body,levels:(3,4,5))
+      oni-run-in-headings(body,levels:(4,5))
     }
     {
       set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
@@ -254,6 +254,6 @@
     if mode=="review-copy"{sect("Supplementary material","supplement");if named{sect("Cover letter","cover-letter")}}
   }
   if mode=="manuscript" and available("supplement"){
-    block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic","Supplementary material is not included in this main export. Select Separate supplementary material to view or export it."))
+    block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic","Supplementary material is not included in this main export."))
   }
 }

@@ -25,7 +25,14 @@
   }))
   let lines(c)=if c.func()==[].func(){c.children}else{(c,)}
   let plain(c)=if c.has("text"){str(c.text)}else if c.has("children"){c.children.map(plain).join()}else if c.has("body"){plain(c.body)}else{""}
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none{
+        let n=counter(figure.where(kind:table)).at(f.location()).first();let a=counter("hainanu-app").at(f.location()).first();let num=if a>0{numbering("A1",a,n)}else{numbering("1.1",counter(heading).at(f.location()).at(0,default:1),n)};block(width:100%,inset:(bottom:5pt),ctitle([续表#h(1em)表 #num#h(1em)#f.caption.body],size:10.5pt,font:face,weight:"regular",below:3pt))
+      }
+    }
+  })
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
@@ -34,9 +41,9 @@
     set par(first-line-indent:0pt,leading:8pt,justify:false)
     grid(columns:(1fr,28mm),align:left+top,
       block([学校代码：10589#linebreak()分　类　号：#g("clc")#linebreak()学　　　号：#if not blind{g("student_id")}#linebreak()密　　　级：#g("secrecy")]),
-      image("assets/emblem.png",width:28mm,height:34mm,fit:"contain"))
+      image("assets/emblem.png",alt:"海南大学校徽",width:28mm,height:34mm,fit:"contain"))
     v(if doc{16mm}else{11mm})
-    align(center,image("assets/wordmark.png",width:77mm,height:20mm,fit:"contain"))
+    align(center,image("assets/wordmark.png",alt:"海南大学校名",width:77mm,height:20mm,fit:"contain"))
     ctitle([#degree 学位论文],size:42pt,font:face,below:16pt)
     let glyph=meta.title.clusters()
     let width=if glyph.len()>17 and glyph.filter(x=>x >= "一" and x <= "龿").len()*2>=glyph.len(){
@@ -182,20 +189,7 @@
   show figure.where(kind:table):set figure(supplement:[表],numbering:figure-number)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): set block(breakable:true)
-  show figure.where(kind:table):f=>{
-    show table:it=>{
-      let hdr=it.children.at(0,default:none)
-      if hdr!=none and hdr.func()==table.header and not it.children.any(c=>c.func()==table.hline){
-        let n=hdr.children.len()
-        let repeat-head=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
-          block(inset:(bottom:5pt),ctitle([续表#h(1em)表 #ref-number(figure.where(kind:table),f.location())#h(1em)#f.caption.body],size:10.5pt,font:face,weight:"regular",below:3pt))
-        })
-        table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,stroke:none,
-          table.header(repeat-head,table.hline(stroke:.9pt),..hdr.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:.9pt))
-      }else{it}
-    }
-    f
-  }
+
   show math.equation.where(block:true):set math.equation(numbering:n=>[(#figure-number(n))],number-align:right)
   let chapter-seen=false
   let reset-floats()={

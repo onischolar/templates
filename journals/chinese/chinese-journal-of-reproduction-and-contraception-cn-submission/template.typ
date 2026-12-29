@@ -101,17 +101,10 @@
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set figure.caption(separator:h(.5em))
-  set table(stroke:none,align:left+top,inset:(x:3pt,y:2.5pt))
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},align:left+top,inset:(x:3pt,y:2.5pt))
   show table.cell:set text(font:zh-serif,size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not h.children.any(x=>x.func()==table.hline or x.func()==table.vline) and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.at("align",default:left+top),inset:t.at("inset",default:(x:3pt,y:2.5pt)),stroke:none,
-        table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+
   show:oni-caption-en-above
   pair([伦理审批：],"ethics",private:true)
   pair([知情同意：],"consent",private:true)

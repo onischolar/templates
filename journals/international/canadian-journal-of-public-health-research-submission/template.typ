@@ -40,7 +40,7 @@
         let p=oni-parts(f)
         let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
         if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,numbering:f.numbering,n:n,supplement:f.supplement))<submission-art>])}
-        if not only {l([#if f.kind==table {[Table #n appears after References.]}else{[Figure #n is supplied separately. Select Export mode → Separate artwork.]}],[#if f.kind==table {[Le tableau #n suit les références.]}else{[La figure #n est soumise séparément. Choisir Mode d’exportation → Figures et tableaux.]}])}
+        if not only {l([#if f.kind==table {[Table #n appears after References.]}else{[Figure #n is supplied separately.]}],[#if f.kind==table {[Le tableau #n suit les références.]}else{[La figure #n est soumise séparément. Choisir Mode d’exportation → Figures et tableaux.]}])}
       }
       show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,numbering:none,n:none,supplement:[Table]))<submission-art>#if not only {l([Unnumbered table follows References.],[Le tableau non numéroté suit les références.])}])
     if only {
@@ -238,7 +238,7 @@
       parbreak()
     }
     if has(s("figures")) {
-      if main { block(above:8pt)[#l([Figures are submitted separately. Select Export mode → Separate artwork.],[Les figures sont soumises séparément. Choisir Mode d’exportation → Figures et tableaux.])] }
+      if main { block(above:8pt)[#l([Figures are submitted separately.],[Les figures sont soumises séparément. Choisir Mode d’exportation → Figures et tableaux.])] }
       else { s("figures"); parbreak() }
     }
     if main {capture-art(print-appendix())} else {print-appendix()}
@@ -247,8 +247,8 @@
       if complete {
         heading(numbering:none,outlined:false,l([Supplementary material],[Matériel supplémentaire]))
         supplement-content()
-      } else { block(above:8pt)[#l([Supplementary material is supplied separately. Select Export mode → Supplementary material.],[Les documents supplémentaires sont séparés. Choisir Mode d’exportation → Matériel supplémentaire.])] }
+      } else { block(above:8pt)[#l([Supplementary material is supplied separately.],[Les documents supplémentaires sont séparés. Choisir Mode d’exportation → Matériel supplémentaire.])] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[#l([Select Export mode → Cover letter to export the separate submission letter.],[Choisir Mode d’exportation → Lettre de présentation.])] }
+    if named and has(s("cover-letter")) { block(above:8pt)[#l([The cover letter is supplied separately.],[Choisir Mode d’exportation → Lettre de présentation.])] }
   }
 }

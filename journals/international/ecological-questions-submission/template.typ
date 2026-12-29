@@ -118,7 +118,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(if mode=="tables"{table}else{image})
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
   }else if mode=="cover-letter"{
     title-page()
     field([Cover letter],s("cover-letter"))
@@ -127,7 +127,7 @@
     field([Supplementary material],s("supplement"))
   }else{
     title-page()
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if mode=="complete"{s("body");s("tables");s("figures")}else{capture({s("body");s("tables");s("figures")})}
     if not blind{
       field([Funding],s("funding"))

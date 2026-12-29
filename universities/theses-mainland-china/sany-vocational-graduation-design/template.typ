@@ -23,9 +23,9 @@
       {set par(first-line-indent:0pt);text([附件3：毕业设计成果（产品设计类）],font:fang,size:16pt)}
       v(12mm)
     }
-    align(center,image(if english {"assets/logo-english.png"} else {"assets/logo-mechatronic.png"},width:if english {34.9mm} else {25.9mm}))
+    align(center,image(if english {"assets/logo-english.png"} else {"assets/logo-mechatronic.png"},width:if english {34.9mm} else {25.9mm}, alt: "湖南三一工业职业技术学院三一标志"))
     v(if english {19mm} else {10mm})
-    align(center,image(if english {"assets/wordmark-english.png"} else {"assets/wordmark-mechatronic.png"},width:139.4mm))
+    align(center,image(if english {"assets/wordmark-english.png"} else {"assets/wordmark-mechatronic.png"},width:139.4mm, alt: "湖南三一工业职业技术学院校名"))
     v(5mm)
     centred([毕 业 设 计],font:kai,size:48pt)
     v(20mm)

@@ -47,12 +47,7 @@
   set table(inset:(x:4pt,y:3pt),stroke:none)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let header=t.children.first(default:none)
-    if header!=none and header.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.85pt,bottom:.45pt)})
   let foot=if named{get("funding")}else{""}
   printed([#meta.title#if foot!=""{footnote([基金项目：#foot],numbering:fund-marker)}],font:sans,weight:"bold",size:18pt,place:center,below:6pt,keep:true)
   if get("subtitle")!=""{printed([——#get("subtitle")],size:14pt,place:center,below:6pt)}

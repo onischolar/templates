@@ -178,7 +178,7 @@
     bib([References],12pt,12pt)
     if part == "main" {
       if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission.]))
       }
     }
     pagebreak(weak:true)

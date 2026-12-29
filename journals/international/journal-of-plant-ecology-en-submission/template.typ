@@ -155,7 +155,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(image)
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
   }else if mode=="title-page"{
     title-page()
     statements()
@@ -175,7 +175,7 @@
       title-page()
       if people.len()>0 and (has(s("abstract")) or has(s("body"))){pagebreak(weak:true)}
     }else if has(title){block(width:100%,sticky:true,text(weight:"bold",title))}
-    abstracts()
+    if mode=="complete"{abstracts()}else{capture(abstracts())}
     if mode=="complete"{source()}else{capture(source())}
     statements()
     refs()

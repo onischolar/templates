@@ -62,6 +62,7 @@
       field([Funding:],s("funding"))
       field([Conflict of interest:],s("conflict-of-interest"))
       field([Acknowledgments:],s("acknowledgements"))
+      field([Author contributions:],s("author-contributions"))
       field([Data sharing statement:],s("data-availability"))
     }
     if has(title) or authors.len()>0{field([Manuscript Type:],art)}
@@ -69,57 +70,106 @@
   }
   let abstract=(("abstract-background",[Background:]),("abstract-purpose",[Purpose:]),("abstract-methods",[Materials and Methods:]),("abstract-results",[Results:]),("abstract-conclusion",[Conclusion:]))
   let body-exists=has(s("body")) or has(s("abstract")) or abstract.any(x=>has(s(x.first()))) 
-  set footnote.entry(separator: none) if out == "figures"
-  show footnote.entry: e => context if out != "figures" or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
-  let figures-proof() = {
-    {
-      show figure.where(kind: image): f => context {
-        let p = oni-parts(f)
-        let n = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
-        pdf.artifact([#metadata((n:n,supplement:f.supplement,body:if p==none{f.body}else{p.body},
-          title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},
-          translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes}))<proof-image>])
+  let body-material()={
+    s("body")
+    s("tables")
+    s("figures")
+  }
+  set footnote.entry(separator:none) if out=="figures"
+  show footnote.entry:e=>context if not query(<table-note>).any(m=>m.value.loc==e.note.location()) and (out!="figures" or not query(<proof-source-note>).any(m=>m.value==e.note.location())){e}
+  let capture(content,source-only:false)={
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+      let p=oni-parts(f)
+      if p==none{f}else{
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<proof-item>])
+        if not source-only{
+          let dest=if f.kind==table{[is presented after the references.]}else if out=="preview"{[is presented with the figures.]}else{[is supplied in the separate figure file.]}
+          block(width:100%,above:6pt,below:6pt,[#f.supplement #n #dest])
+        }
       }
-      show image: it => pdf.artifact([#metadata((n:none,supplement:none,body:it,title:none,translated:none,note:none,footnotes:none))<proof-image>])
-      show figure.where(kind: table).or(table): none
-      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
-      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
-      pdf.artifact({
-        for k in ("summary","key-results","abstract","abstract-background","abstract-purpose","abstract-methods","abstract-results","abstract-conclusion","body") { if has(s(k)){s(k)} }
-        if not flagship and has(s("anonymized-acknowledgments")){s("anonymized-acknowledgments")}
-        for k in ("figure-legends","tables","figures","appendix") { if has(s(k)){s(k)} }
-      })
     }
-    context {
-      let items = query(<proof-image>).map(m => m.value)
-      if items.len()>0 { heading(numbering:none)[Figures] }
-      for item in items {
-        align(center,item.body)
-        if item.n!=none or item.title!=none { block(width:100%,above:5pt,below:5pt,[#if item.n!=none{[#item.supplement #item.n. ]}#item.title]) }
-        for c in (item.translated,item.note) { if c!=none{block(width:100%,c)} }
-        item.footnotes
-        parbreak()
+    show table:t=>pdf.artifact([
+      #metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<proof-item>
+      #if not source-only{block(width:100%,above:6pt,[[Unnumbered table] is presented after the references.])}
+    ])
+    show image:it=>pdf.artifact([
+      #metadata((kind:image,n:none,supplement:[Figure],body:it,title:none,translated:none,note:none,footnotes:none))<proof-item>
+      #if not source-only{block(width:100%,above:6pt,if out=="preview"{[Image is presented with the figures.]}else{[Image is supplied in the separate figure file.]})}
+    ])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<proof-source-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  let table-with-notes(body,i,note:none)={
+    counter("table-note-local").update(0)
+    context{
+      {show footnote:f=>{
+        counter("table-note-local").step()
+        context{
+          let mark=numbering("a",counter("table-note-local").get().first())
+          [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<table-note>]
+        }
+      };show table.cell:set par(leading:14.3pt,spacing:14.3pt,first-line-indent:0pt);body}
+      if note!=none{block(note)}
+      context for n in query(<table-note>).filter(q=>q.value.table==i){block(width:100%,above:4pt,[#super(n.value.mark) #n.value.body])}
+    }
+  }
+  let replay(kind,legends:false)=context{
+    for (i,item) in query(<proof-item>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      set par(leading:14.3pt,spacing:14.3pt,first-line-indent:0pt)
+      let cap=if item.n!=none or item.title!=none{block(width:100%,above:6pt,below:6pt,sticky:kind==table,[#if item.n!=none{[#item.supplement #item.n. ]}#item.title])}
+      if kind==table{
+        set footnote.entry(separator:none)
+        cap
+        if item.translated!=none{block(sticky:true,item.translated)}
+        table-with-notes(item.body,i,note:item.note)
+      }else{
+        if not legends{align(center,item.body)}
+        cap
+        if item.translated!=none{block(item.translated)}
       }
-      if items.len()==0 and not has(s("figure-legends")){[No figures are present in the manuscript.]}
+      if kind!=table and item.note!=none{block(item.note)}
+      item.footnotes
     }
-    {
-      show figure.where(kind:image).or(figure.where(kind:table),table,image):none
-      section([Figure Legends],"figure-legends")
+  }
+  let figures-proof()={
+    capture(body-material(),source-only:true)
+    context if query(<proof-item>).any(q=>q.value.kind==image){heading(numbering:none)[Figures]}
+    replay(image)
+    section([Additional figure legends],"figure-legends")
+  }
+  let supplement()={
+    if has(s("appendix")){
+      heading(numbering:none)[Supplemental File for Review]
+      counter(heading).update(0)
+      set heading(numbering:"S1.1")
+      show figure.where(kind:image):set figure(numbering:"S1")
+      show figure.where(kind:table):set figure(numbering:"S1")
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      s("appendix")
     }
   }
   if out=="title"{full-title()}
   else if out=="figures"{
     figures-proof()
+  }else if out=="supplement"{
+    supplement()
+    if has(s("appendix")) and has(s("bibliography")){pagebreak(weak:true);heading(numbering:none)[References];render-bib(s("bibliography"),size:11pt,leading:14.3pt,entry-spacing:14.3pt)}
   }else{
     if out=="preview" and (has(title) or authors.len()>0){full-title();if body-exists{pagebreak(weak:true)}}
-    if out=="manuscript" and identified {
+    if out in ("manuscript","revision") and identified {
       full-title()
     }else{
       if has(title){block(width:100%,strong(title))}
       if has(title){field([Article Type:],art)}
     }
     if has(s("summary")){field([Summary Statement:],strong(s("summary")))}
-    if has(s("key-results")){section(if flagship{[Key Results]}else{[Key Points]},"key-results")}
+    if has(s("key-results")){section(if art=="Review"{[Essentials]}else if flagship{[Key Results]}else{[Key Points]},"key-results")}
     if has(m("abbreviations")){field([Abbreviations:],m("abbreviations"))}
     if (has(title) or has(s("summary")) or has(s("key-results"))) and body-exists{pagebreak(weak:true)}
     if has(s("abstract")) or abstract.any(x=>has(s(x.first()))){
@@ -131,10 +181,10 @@
         }
       }
     }
-    if has(s("body")){
+    if has(s("body")) or has(s("tables")) or has(s("figures")){
       set par(spacing:22.55pt)
       show heading:set block(above:28pt,below:14.3pt)
-      s("body")
+      capture(body-material())
     }
     if not flagship{section([Acknowledgments],"anonymized-acknowledgments")}
     if identified and out!="preview" and out!="manuscript"{section([Acknowledgments],"acknowledgements")}
@@ -142,27 +192,24 @@
       heading(numbering:none,[References])
       render-bib(s("bibliography"),size:11pt,leading:14.3pt,entry-spacing:14.3pt)
     }
-    if has(s("figure-legends")) or (has(s("figures")) and out=="manuscript"){
-      heading(numbering:none,[Figure Legends])
-      if has(s("figure-legends")){s("figure-legends")}
-    }
-    if has(s("figures")) and out=="manuscript"{
-      show figure.where(kind:image):it=>{
-        let p=oni-parts(it)
-        if p==none{it}else{p.captions;if p.note!=none{p.note};[Source artwork is not included here. Choose Output → Figures to export a figure proof or Complete private preview to see the full manuscript.];p.footnotes}
+    if out=="revision"{
+      context if query(<proof-item>).any(q=>q.value.kind==image) or has(s("figure-legends")){
+        pagebreak(weak:true);heading(numbering:none)[Figure Legends]
+        replay(image,legends:true)
+        s("figure-legends")
       }
-      s("figures")
     }
-    if has(s("tables")){
-      pagebreak(weak:true)
-      show figure.where(kind:table):it=>{
-        pagebreak(weak:true)
-        let p=oni-parts(it)
-        if p==none{it}else{p.captions;p.body;if p.note!=none{p.note};p.footnotes}
+    context if query(<proof-item>).any(q=>q.value.kind==table){
+      pagebreak(weak:true);heading(numbering:none)[Tables]
+      replay(table)
+    }
+    if out=="preview"{
+      context if query(<proof-item>).any(q=>q.value.kind==image) or has(s("figure-legends")){
+        pagebreak(weak:true);heading(numbering:none)[Figures]
+        replay(image);section([Additional figure legends],"figure-legends")
       }
-      s("tables")
-    }
-    if has(s("figures")) and out=="preview"{pagebreak(weak:true);s("figures")}
-    if has(s("appendix")){pagebreak(weak:true);s("appendix")}
+      if has(s("appendix")){pagebreak(weak:true);supplement()}
+    }else if has(s("appendix")){block([Supplementary material is provided in a separate file.])}
+
   }
 }

@@ -9,8 +9,8 @@
       #place(top+left,dx:25mm,dy:49.1pt,image("ncn-wordmark.png",width:259.85pt,height:21.55pt))
       #place(top+right,dx:-25mm,dy:35.35pt,image("nsfc-mark.png",width:38.25pt,height:38.25pt))
     ],
-    foreground:place(top+left,dy:812.25pt,
-      block(width:210mm,context pad(right:25mm,align(right,text(font:latin-sans.slice(1),size:11pt,top-edge:11pt,bottom-edge:0pt,str(counter(page).get().first())))))))
+    foreground:pdf.artifact(place(top+left,dy:812.25pt,
+      block(width:210mm,context pad(right:25mm,align(right,text(font:latin-sans.slice(1),size:11pt,top-edge:11pt,bottom-edge:0pt,str(counter(page).get().first()))))))))
   set text(font:latin-sans.slice(1), lang:"en", size:size, top-edge:size, bottom-edge:0pt)
   set par(leading:leading,spacing:leading,justify:true)
   set heading(numbering:none)

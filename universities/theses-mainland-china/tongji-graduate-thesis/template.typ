@@ -26,7 +26,7 @@
   set par(first-line-indent:(amount:24pt,all:true),leading:8pt,spacing:8pt,justify:true)
   let cover(en:false)=page(paper:"a4",margin:margins,header:none,footer:none,{
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-    v(19pt);align(center,image("assets/wordmark.png",width:100mm));v(16pt)
+    v(19pt);align(center,image("assets/wordmark.png",width:100mm, alt: "同济大学校徽及中英文校名"));v(16pt)
     let group=if en{if pro{[Professional Degree]}else{[Academic Degree]}}else if pro{[（专业学位）]}else{[（学术学位）]}
     title(if en{if level=="博士"{[Doctoral Dissertation]}else{[Master’s Thesis]}}else{[#level 学位论文]},22pt,font:if en{latin-serif}else{zh-kai})
     v(10pt);title(group,16pt,font:if en{latin-serif}else{zh-kai});v(28pt)

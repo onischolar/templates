@@ -12,7 +12,7 @@
     "en": "For manuscript submissions to Radiology, Radiology: Artificial Intelligence, Radiology: Cardiothoracic Imaging and Radiology: Imaging Cancer."
   },
   "reference": {
-    "label": "RSNA December 2026 Editorial Manager current Publication Instructions for Authors, four journals",
+    "label": "RSNA Radiology Publication Instructions for Authors",
     "url": "https://pubs.rsna.org/page/radiology/author-instructions"
   },
   "requires": "0.18.4",
@@ -29,6 +29,7 @@
     "body",
     "anonymized-acknowledgments",
     "acknowledgements",
+    "author-contributions",
     "funding",
     "data-availability",
     "conflict-of-interest",
@@ -79,14 +80,19 @@
         "zh": "输出文件",
         "en": "Output"
       },
-      "description": "Choose manuscript, title page, figures or complete preview. Enable anonymous review for blinded submission.",
+      "description": {
+        "zh": "初投稿另交图件，修订稿附图题；附录另交补材。完整预览保留全部。匿名开关不改变导出部分。",
+        "en": "Initial main and revised main differ by legends. Figures and supplement are separate files. Complete preview retains all."
+      },
       "setup": true,
       "default": "manuscript",
       "options": [
         "manuscript",
         "title",
         "figures",
-        "preview"
+        "preview",
+        "revision",
+        "supplement"
       ],
       "optionLabels": {
         "manuscript": {
@@ -104,6 +110,14 @@
         "preview": {
           "zh": "完整预览",
           "en": "Complete private preview"
+        },
+        "revision": {
+          "zh": "修订稿（含图题）",
+          "en": "Revised manuscript (figure legends)"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplemental File for Review"
         }
       }
     },

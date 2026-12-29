@@ -136,7 +136,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(if mode=="tables"{table}else{image})
-    capture(source(),source-only:true)
+    capture({abstracts();source()},source-only:true)
   }else{
     if mode=="complete"{
       title-page()

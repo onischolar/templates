@@ -17,7 +17,7 @@
  set par(leading:14pt,spacing:14pt,first-line-indent:0pt)
  let centered(c)=block(width:100%,above:0pt,below:0pt,align(center,{set par(first-line-indent:0pt,justify:false);c}))
  v(1pt)
- centered(grid(columns:(79.6pt,240.7pt),gutter:0pt,align:bottom,image("emblem.png",width:79.6pt),image("wordmark.jpeg",width:240.7pt)))
+ centered(grid(columns:(79.6pt,240.7pt),gutter:0pt,align:bottom,image("emblem.png",width:79.6pt, alt: "湖南工商大学校徽"),image("wordmark.jpeg",width:240.7pt, alt: "湖南工商大学中英文校名")))
  v(48pt)
  centered(text(font:hei,size:42pt,weight:"bold")[研究生课程论文])
  v(54pt)

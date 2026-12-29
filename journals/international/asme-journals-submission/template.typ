@@ -157,7 +157,7 @@
     }
   }}
   if part=="main" and has-support{
-    block(width:100%,above:8pt,below:8pt,text(size:10pt,style:"italic")[Supporting material: Export separately using Document output → Supporting material.])
+    block(width:100%,above:8pt,below:8pt,text(size:10pt,style:"italic")[Supporting material: Supplied separately.])
   }
   if part=="preview" and has-support{
     pagebreak(weak:true)

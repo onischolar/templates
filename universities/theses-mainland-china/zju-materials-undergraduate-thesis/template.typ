@@ -32,9 +32,9 @@
   page(..paper,header:none,footer:none,{
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
     align(right,tx([涉密论文 #tag(secret)　公开论文 #tag(not secret)],size:10.5pt))
-    v(10mm);align(center,image("wordmark.jpg",width:108mm))
+    v(10mm);align(center,image("wordmark.jpg",width:108mm, alt: "浙江大学校名"))
     v(8mm);title([本科生毕业论文（设计）],size:26pt);v(5mm)
-    align(center,image("crest.jpg",width:30mm,height:30mm,fit:"stretch"));v(9mm)
+    align(center,image("crest.jpg",width:30mm,height:30mm,fit:"stretch", alt: "浙江大学校徽"));v(9mm)
     align(center,block(width:117mm,grid(columns:(32mm,1fr),column-gutter:4mm,align:left+bottom,tx([题目],size:16pt),field(tx(meta.title,size:16pt,b:true)))));v(12mm)
     align(center,block(width:117mm,grid(columns:(32mm,1fr),column-gutter:4mm,row-gutter:21pt,align:left+bottom,
       tx([姓名与学号],size:16pt),field((names.join("、"),safe("student_id")).filter(x=>x!="").join("　")),

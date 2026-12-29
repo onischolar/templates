@@ -8,8 +8,8 @@
   let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
-  let fs=(..latin-serif,..zh-fangsong)
+  let hf=zh-sans
+  let fs=zh-fangsong
   let paper=(paper:"a4",margin:(x:31.75mm,y:25.4mm))
   let t(c,size:12pt,font:sf,b:false)=text(c,font:font,size:size,weight:if b{"bold"}else{"regular"})
   let center-title(c,size:16pt,font:hf)=align(center,t(c,size:size,font:font,b:true))

@@ -106,15 +106,8 @@
    }
  }
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
-  show table:t=>{
-    set text(size:7.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(c=>c.func()==table.hline){
-      table(columns:t.at("columns"),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
+  show table: set text(size:7.5pt)
   show link:it=>if repr(it.dest).contains("oni-ref-") and not (it.body.func()==super or (it.body.has("children") and it.body.children.any(a=>a.func()==super))){super(it)}else{it}
   let pieces=if slots.body.func()==[].func(){slots.body.children}else{(slots.body,)}
   let first=true

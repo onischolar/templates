@@ -16,13 +16,13 @@
   set par(justify:true,first-line-indent:(amount:12.5mm,all:true),leading:15.6pt,spacing:15.6pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,justify:false)
   show heading:set block(sticky:true,above:20.7pt,below:15.6pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(size:12pt,style:"normal")
   show heading.where(level:3):set text(size:12pt,style:"italic",weight:"bold")
-  show heading.where(level:4):h=>text(weight:"bold")[#h.body.]
-  show heading.where(level:5):h=>text(weight:"bold",style:"italic")[#h.body.]
+  show heading.where(level:4):h=>text(weight:"bold")[#h.body. ]
+  show heading.where(level:5):h=>text(weight:"bold",style:"italic")[#h.body. ]
   show figure.where(kind:image):set figure(supplement:[#F])
   show figure.where(kind:table):set figure(supplement:[#TB])
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:15.6pt)

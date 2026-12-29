@@ -55,7 +55,7 @@
       block(width:100%,sticky:true,strong[Abstract])
       if mode=="manuscript"{
         show figure.where(kind:image).or(figure.where(kind:table)):f=>[\[Figures and tables are not permitted in the abstract. Their content is preserved in the Complete copy.\]]
-        show table:t=>[\[Tables are not permitted in the abstract. See the Complete copy.\]]
+        show table:t=>pdf.artifact([\[Tables are not permitted in the abstract. See the Complete copy.\]])
         show math.equation:e=>[\[Equations are not permitted in the abstract. See the Complete copy.\]]
         show quote:q=>[\[Quotations are not permitted in the abstract. See the Complete copy.\]]
         s("abstract")
@@ -104,7 +104,7 @@
   show footnote.entry:e=>context if mode not in ("figures","tables") or not query(<bf-source-note>).any(m=>m.value==e.note.location()){e}
   let replay(kind,legends:false,figure-only:false)=context{
     for (i,item) in query(<bf-art>).map(x=>x.value).filter(x=>x.kind==kind).enumerate(){
-      if (i>0 or kind==table) and not legends{pagebreak(weak:true)}
+      if (i>0 or (kind==table and mode=="manuscript")) and not legends{pagebreak(weak:true)}
       let cap=if has(item.num) or has(item.title){block(width:100%,above:8pt,below:6pt,sticky:kind==table,[#strong(item.num). #item.title])}else{none}
       if kind==table and legends{cap}else if kind==table{cap;item.body}
       else if legends{cap}
@@ -124,7 +124,7 @@
     set footnote.entry(separator:none)
     title-page()
     replay(if mode=="figures"{image}else{table})
-    capture(source(),source-only:true)
+    capture({s("abstract");source()},source-only:true)
   }else if mode=="cover-letter"{
     title-page()
     field([Cover letter],s("cover-letter"))

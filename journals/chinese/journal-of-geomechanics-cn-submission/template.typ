@@ -84,12 +84,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2pt))
  show table.cell:set text(font:serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.8pt),..hd.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.8pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.4pt)})
  let value(lbl,val,font:serif,lfont:sans,above:0pt)=if p(val){
   lineblock([#text(lbl,font:lfont,weight:"bold")#val],10.5pt,font:font,above:above,justify:true)
  }

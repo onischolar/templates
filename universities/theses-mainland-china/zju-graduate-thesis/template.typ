@@ -1,7 +1,14 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),{set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false);align(center,text(font:latin-serif+zh-serif,size:10.5pt)[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续） #f.caption.body])})
+      }
+    }
+  })
   let professional = meta.at("professional",default:false)==true
   let level = meta.at("degree_level", default: "硕士")
   let title-en = meta.at("title_en", default: "")
@@ -34,11 +41,11 @@
         field("密级", secrecy), align(right, if not meta.is_blind { field("学号", meta.at("student_id", default: "")) }))
       #v(0.7fr)
       #align(center)[
-        #image("wordmark.png", width: 6cm)
+        #image("wordmark.png",alt:"浙江大学校名", width: 6cm)
         #v(1em)
         #text(font: fangsong, size: 24pt, weight: "bold", cover-label)
         #v(12pt)
-        #image("seal.png", width: if professional { 2.65cm } else { 2.25cm })
+        #image("seal.png",alt:"浙江大学校徽", width: if professional { 2.65cm } else { 2.25cm })
         #if professional { v(10pt); text(font: fangsong, size: 24pt, weight: "bold")[（专业学位）] }
         #v(1em)
         #block(width: 84%, align(left, [
@@ -92,24 +99,7 @@
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
   show figure.caption: set figure.caption(separator: h(1em))
   show table: set text(size: 10.5pt)
-  show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      let n=if repr(t.columns).starts-with("("){t.columns.len()}else{t.columns}
-      let first=if h==none{none}else{h.at("children",default:()).at(0,default:none)}
-      let added=first!=none and first.func()==table.cell and first.at("inset",default:auto)==0pt and first.at("colspan",default:1)==n
-      if h==none or h.func()!=table.header or added{t}else{
-        let cont=table.cell(colspan:n,inset:0pt,context{
-          if here().page()>f.location().page() and f.caption!=none{
-            set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-            block(inset:(bottom:5pt),align(center,text(font:serif,size:10.5pt,[表 #numbering(f.numbering,..f.caption.counter.at(f.location()))（续） #f.caption.body])))
-          }
-        })
-        table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,stroke:none,table.header(cont,table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
-      }
-    }
-    f
-  }
+
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.25em)
   let head(fixed: none,last:none) = context {

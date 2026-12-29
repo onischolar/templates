@@ -17,7 +17,7 @@
   let txt(c,size:12pt,b:false,font:song)=text(c,font:font,size:size,weight:if b{"bold"}else{"regular"},top-edge:size,bottom-edge:0pt)
   let ctr(c,k:16pt,b:true)=align(center,txt(c,size:k,b:b,font:black))
   page(paper:"a4",margin:0pt,header:none,footer:none,{
-    place(top+left,dx:111.05pt,dy:74.9pt,image("wordmark.jpeg",width:373.2pt,height:89.85pt,fit:"stretch"))
+    place(top+left,dx:111.05pt,dy:74.9pt,image("wordmark.jpeg",width:373.2pt,height:89.85pt,fit:"stretch", alt: "江苏理工学院校徽及中英文校名"))
     place(top+center,dy:204pt,ctr(if pro {[专业学位研究生学位论文开题报告]}else{[学术学位研究生学位论文开题报告]},k:28pt))
     let rule(v)=block(width:252pt,height:24pt,stroke:(bottom:.6pt),inset:(bottom:2pt),align(bottom+center,txt(v,size:16pt)))
     place(top+left,dx:108pt,dy:362pt,grid(columns:(102pt,252pt),rows:(54pt,)*(if pro{7}else{6}),align:(bottom+left,bottom+left),

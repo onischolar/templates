@@ -33,7 +33,7 @@
   show heading:set text(size:10pt,weight:"bold")
   show heading:set block(width:100%,sticky:true,above:18pt,below:7.5pt)
   show heading.where(level:1):set align(center)
-  show heading:set par(justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(justify:false)
   show heading.where(level:2):set align(left)
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:3):set align(left)

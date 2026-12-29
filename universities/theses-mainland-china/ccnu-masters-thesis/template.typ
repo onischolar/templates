@@ -56,7 +56,7 @@
       txt([分类号],12pt,f:bold,w:"bold"),align(right,txt([密级 #p("access")],12pt,f:bold,w:"bold")),
       txt([U D C],13.3pt,w:"bold"),align(right,txt([编号],12pt,f:bold,w:"bold")))
     v(.6fr)
-    if not b{align(center,image("wordmark.png",width:86.5mm));v(.25fr)}
+    if not b{align(center,image("wordmark.png",width:86.5mm, alt: "华中师范大学校名"));v(.25fr)}
     c((degree+"学位论文").clusters().join(" "),n:32pt,f:bold,w:"bold")
     v(.95fr)
     c(meta.title,n:30pt,f:zh-kai,w:"bold")
