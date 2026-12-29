@@ -39,7 +39,9 @@
     }
   }
   let author-front()={
-    if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
+    if has(meta.title){
+      block(width:100%,below:10pt,text(weight:"bold",size:16pt,[#meta.title#if g("document_part",d:"preview") in ("main","preview") and has(s("abbreviations")){footnote([Abbreviations: #s("abbreviations")])}]))
+    }
     if a.len()>0{
       block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote(x.note)}#if has(x.at("present_address",default:"")){footnote([Present address: #x.present_address])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
@@ -64,14 +66,10 @@
   show figure.caption.where(position:top): set block(sticky:true)
   show table: set text(size:9pt)
   show table.cell: set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
-  set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
-
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
-  // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {
-
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
       if p!=none {
@@ -163,6 +161,13 @@
     separate-art(if part=="tables"{table}else{image},legends:part=="captions")
     return
   }
+  let cover-letter()=if not meta.is_blind{
+    if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
+    contact()
+    sec("cover-letter",[Cover letter])
+    sec("novelty-statement",[Novelty statement])
+  }
+  if part=="cover-letter"{cover-letter();return}
   if part=="title-page"{
     author-front()
     if not meta.is_blind{
@@ -184,6 +189,7 @@
       }else{f}
     }
     author-front()
+    if not has(meta.title) and has(s("abbreviations")){[Abbreviations#footnote(s("abbreviations"))];parbreak()}
     sec("abstract",[Abstract])
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(s("notation")){
@@ -201,6 +207,9 @@
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})
     if part == "main" {
+      if not meta.is_blind and (has(s("cover-letter")) or has(s("novelty-statement"))){
+        block(width:100%,above:6pt,text(style:"italic",[The cover letter and novelty statement are supplied separately.]))
+      }
       if has(s("highlights")) {
         block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: supplied separately.]))
       }
@@ -217,6 +226,10 @@
         block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: supplied separately.]))
       }
     }
+  }
+  if part=="preview" and not meta.is_blind and (has(s("cover-letter")) or has(s("novelty-statement"))){
+    pagebreak(weak:true)
+    cover-letter()
   }
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}

@@ -270,13 +270,13 @@
           "en": "Separate title page (double anonymous)"
         },
         "end-of-manuscript": {
-          "zh": "具名主稿书目前（单匿名）",
-          "en": "Before references in named main (single anonymous)"
+          "zh": "具名主稿书目前",
+          "en": "Before references in named main"
         }
       },
       "description": {
-        "zh": "单盲期刊选具名主稿，致谢在参考文献前，利益声明随主稿。",
-        "en": "For single-anonymous use, acknowledgments precede references; interests appear in named main."
+        "zh": "须知要求文末致谢时选主稿书目前；双盲主稿不打印身份信息。",
+        "en": "Choose the end-of-manuscript option when the guide requires acknowledgments before references; blind output omits identifying information."
       }
     },
     "line_numbers": {
@@ -311,6 +311,84 @@
       "description": {
         "en": "Fax number including the international code.",
         "zh": "包含国际区号的号码。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "separate",
+      "label": {
+        "zh": "主稿图件位置",
+        "en": "Figure placement"
+      },
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "inline": {
+          "zh": "正文内",
+          "en": "Embedded in text"
+        }
+      },
+      "description": {
+        "zh": "按目标期刊须知选择随文图件或另交，图题保留。",
+        "en": "Select embedded or separately submitted artwork as required by the journal."
+      }
+    },
+    "table_note_style": {
+      "type": "string",
+      "default": "number",
+      "label": {
+        "zh": "表注编号",
+        "en": "Table note numbering"
+      },
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      },
+      "description": {
+        "zh": "小写字母模式在表下排注，正文脚注仍连续数字。",
+        "en": "Lettered notes are printed beneath each table; ordinary notes remain numbered."
+      }
+    },
+    "figure_label": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "图编号标签",
+        "en": "Figure label"
+      },
+      "options": [
+        "full",
+        "short"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "Figure",
+          "en": "Figure"
+        },
+        "short": {
+          "zh": "Fig.",
+          "en": "Fig."
+        }
+      },
+      "description": {
+        "zh": "按目标期刊要求选择图标签。",
+        "en": "Use the figure label specified by the target journal."
       }
     }
   },

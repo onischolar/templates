@@ -1,0 +1,118 @@
+{
+  "id": "cambridge-prisms-research-submission",
+  "name": {
+    "zh": "Cambridge Prisms 系列期刊投稿稿",
+    "en": "Cambridge Prisms Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cambridge Prisms: Coastal Futures、Extinction 和 Plastics 的研究、综述等稿件。",
+    "en": "Research and review manuscripts for Cambridge Prisms: Coastal Futures, Extinction and Plastics."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-prisms-research-submission/citation.csl",
+  "reference": {
+    "label": "Cambridge Prisms Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/cambridge-prisms-coastal-futures/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿末尾为表和图题，原图另交；完整稿保留图件。",
+        "en": "Main has tables and figure captions at end. Complete manuscript includes artwork."
+      },
+      "options": [
+        "main",
+        "figures",
+        "graphical-abstract",
+        "supplement",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文词数（不含影响声明、摘要、图表、致谢和参考文献）。",
+        "en": "Words excluding impact statement, abstract, figures, tables, acknowledgements and references."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿必需。",
+        "en": "Required for submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "impact-statement",
+    "abstract",
+    "abstract-translated",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "inclusivity-statement",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

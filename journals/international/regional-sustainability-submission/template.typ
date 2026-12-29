@@ -13,8 +13,8 @@
   let aff=a.map(units).flatten().dedup()
   set document(title:meta.title,author:a.map(x=>x.name))
   set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),numbering:"1",number-align:bottom+right)
-  set text(font:("Times New Roman",)+latin-serif,size:10.5pt,lang:"en",top-edge:1em,bottom-edge:0pt)
-  set par(leading:3.4pt,spacing:6pt,justify:true,first-line-indent:0pt)
+  set text(font:("Times New Roman",)+latin-serif,size:10.5pt,lang:"en",top-edge:1em,bottom-edge:0pt,hyphenate:false)
+  set par(leading:3.4pt,spacing:6pt,justify:false,first-line-indent:0pt)
   set heading(numbering:"1.1.")
   show heading:set text(size:10.5pt,weight:"bold")
   show heading:set par(justify:false,first-line-indent:0pt)
@@ -50,7 +50,6 @@
     if named{
       section("author-contributions",[Authorship contribution statement])
       section("funding",[Funding])
-      section("acknowledgements",[Acknowledgements])
       section("ethics-statement",[Ethics Statement])
     }
   }
@@ -82,7 +81,7 @@
     section("figures",[Figures])
     section("data-availability",[Data availability])
     section("ai-disclosure",[Declaration of generative AI and AI-assisted technologies in the writing process])
-    if named{private-sections()}
+    if named{private-sections();section("acknowledgements",[Acknowledgements])}
     bib()
     ap()
     if mode=="complete" {

@@ -7,6 +7,8 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
+  let cover-details=g("cover_author_details",d:false)
+  let double-captions=g("double_caption_notes",d:false)
   let ai-place=g("ai_disclosure_placement",d:"title")
   let named=not meta.is_blind and mode in ("title","complete","cover", "manuscript")
   let authors=if named{meta.authors}else{()}
@@ -32,12 +34,13 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:top)
   show figure.caption:c=>block(width:100%,sticky:true,align(left,{
-    set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+    set par(first-line-indent:0pt,leading:if double-captions{15.6pt}else{5pt},spacing:if double-captions{15.6pt}else{5pt})
     if c.numbering!=none{strong([#c.supplement #context c.counter.display(c.numbering)]);linebreak()}
     emph(c.body)
   }))
   set table(align:left+top,inset:4pt)
   show table:set par(first-line-indent:0pt,justify:false)
+  show footnote.entry:e=>if double-captions{set text(size:12pt);set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt);e}else{e}
   set math.equation(numbering:"(1)",number-align:right)
   let notice(body)=block(width:100%,above:10pt,below:10pt,text(size:10pt,style:"italic",body))
   let title()=if has(meta.title){block(width:100%,below:15.6pt,sticky:true,align(center,strong(meta.title)))}
@@ -58,7 +61,9 @@
   let declarations()=if named{
     sect("Author note","author-note")
     sect("Acknowledgments","acknowledgements")
-    sect("Author contributions","author-contributions")
+    if g("credit_entry_at_submission",d:false) and mode!="complete"{
+      heading(numbering:none)[Author contributions]
+    }else{sect("Author contributions","author-contributions")}
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
       heading(level:2,numbering:none,label);if available(k){s(k)}else{[Not applicable]};parbreak()
@@ -69,7 +74,13 @@
     }
   }
   let abs()={
-    let structured=(("Purpose","abstract-purpose"),("Design/Approach/Method","abstract-methods"),("Findings","abstract-findings"),("Originality/Value","abstract-originality"))
+    let format=g("abstract_format",d:"purpose-design")
+    let base-parts=(("Purpose","abstract-purpose"),("Design/Approach/Method","abstract-methods"),("Findings","abstract-findings"),("Originality/Value","abstract-originality"))
+    let summary-parts=(("Summary","abstract-summary"),("Findings","abstract-findings"),("Applications","abstract-applications"))
+    let research-parts=(("Purpose","abstract-purpose"),("Method","abstract-methods"),("Results","abstract-results"),("Discussion","abstract-discussion"))
+    let primary=if format=="summary-findings-applications"{summary-parts}else if format=="purpose-method-results-discussion"{research-parts}else{base-parts}
+    let more=(base-parts+summary-parts+research-parts).filter(p=>not primary.any(q=>q.at(1)==p.at(1))).dedup(key:p=>p.at(1))
+    let structured=primary+more
     if available("abstract") or structured.any(p=>available(p.at(1))) or has(g("trial_registration")){
       heading(numbering:none)[Abstract]
       if available("abstract"){s("abstract")}
@@ -78,6 +89,7 @@
       }
       if has(g("trial_registration")){block([#strong[Trial registration:] #g("trial_registration")])}
     }
+    if available("lay-abstract"){sect("Lay abstract","lay-abstract")}
     keys()
   }
   let titlepage()={
@@ -85,6 +97,7 @@
     author-block()
     if mode=="title" and g("title_page_abstract",d:false){abs()}
     declarations()
+    if named and available("author-biography") and (not cover-details or mode=="complete"){sect("Author biography","author-biography")}
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)
@@ -190,7 +203,7 @@
     }
   }
   if mode=="title"{titlepage()}
-  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter")}}
+  else if mode=="cover"{if named{title();if cover-details{author-block();sect("Author biography","author-biography")};sect("Cover letter","cover-letter")}}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");if available("supplement"){refs()}}
   else if mode=="figures"{record-only();deferred(image,break-first:false)}
   else{
@@ -203,6 +216,7 @@
     }
     s("tables")
     s("figures")
+    if named and cover-details and mode=="manuscript" and available("author-biography"){notice([Author biographies are supplied in the cover letter.])}
     refs()
     if available("appendix"){pagebreak(weak:true);appendix()}
     if mode=="complete"{

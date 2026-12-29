@@ -1,0 +1,112 @@
+{
+  "id": "aggregate-research-submission",
+  "name": {
+    "zh": "Aggregate 聚集科学期刊投稿稿",
+    "en": "Aggregate Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Aggregate 研究论文和综述的投稿稿，支持文末图表、独立目录图及支持材料。",
+    "en": "For Aggregate research articles and reviews, with end-positioned display items, separate TOC artwork and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Aggregate — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/26924560/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aggregate-research-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "acknowledgements",
+    "conflict-of-interest",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "supporting-information",
+    "cover-letter",
+    "joint-authorship"
+  ],
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "article",
+        "supporting",
+        "complete",
+        "toc-graphic",
+        "cover"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文主稿",
+          "en": "Research manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "Separate TOC graphic"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "目录图、支持材料另交；完整核对稿保留所有内容。",
+        "en": "TOC artwork and supporting information are separate files; the complete copy retains all content."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding organization and grant number."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "declaration",
+      "publications",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "cover-letter",
+      "joint-authorship"
+    ]
+  },
+  "requires": "0.19.0"
+}

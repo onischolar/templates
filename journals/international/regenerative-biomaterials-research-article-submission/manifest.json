@@ -1,0 +1,212 @@
+{
+  "id": "regenerative-biomaterials-research-article-submission",
+  "name": {
+    "zh": "《再生生物材料》研究论文投稿稿",
+    "en": "Regenerative Biomaterials Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Regenerative Biomaterials 研究论文投稿，支持图形摘要与独立补充材料。",
+    "en": "For research articles submitted to Regenerative Biomaterials, including graphical abstract and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/regenerative-biomaterials-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Regenerative Biomaterials Author Guidelines",
+    "url": "https://academic.oup.com/rb/pages/author-guidelines"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿含补充材料；投稿主稿内嵌图件、图形摘要及文末原表，补充材料另交。",
+        "en": "Complete proof includes supplements. Main manuscript embeds figures, the graphical abstract and end tables; supplements are separate."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者姓名 | 现址，多人以分号分隔。",
+        "en": "Author name | present address; separate multiple authors with semicolons."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "无资助时显示规定声明。",
+        "en": "Choose no funding only when applicable."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时显示规定声明。",
+        "en": "Choose no conflict only when applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "graphical-abstract",
+    "introduction",
+    "body",
+    "methods",
+    "results-and-discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions"
+    ]
+  },
+  "class": "article"
+}

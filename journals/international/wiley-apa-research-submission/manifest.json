@@ -27,8 +27,8 @@
       "default": "manuscript",
       "setup": true,
       "description": {
-        "zh": "按期刊要求分别导出题名页、主稿、图表、补充材料或投稿信。",
-        "en": "Export the title page, manuscript, figures, tables, supporting information or cover letter as required."
+        "zh": "按期刊要求分别导出题名页、主稿、图表、图形摘要、补充材料或投稿信。",
+        "en": "Export the title page, main manuscript, artwork, graphical abstract, supporting information or cover letter as required."
       },
       "options": [
         "manuscript",
@@ -38,7 +38,10 @@
         "legends",
         "supplement",
         "cover",
-        "tables"
+        "tables",
+        "graphical-abstract",
+        "toc",
+        "acknowledgment-file"
       ],
       "optionLabels": {
         "manuscript": {
@@ -72,6 +75,18 @@
         "tables": {
           "zh": "独立表格",
           "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "toc": {
+          "zh": "图文目录摘要",
+          "en": "Graphical TOC entry"
+        },
+        "acknowledgment-file": {
+          "zh": "独立致谢页",
+          "en": "Separate acknowledgments"
         }
       }
     },
@@ -129,7 +144,8 @@
       "options": [
         "inline",
         "separate-figures",
-        "separate-all"
+        "separate-all",
+        "tail-tables"
       ],
       "optionLabels": {
         "inline": {
@@ -143,11 +159,15 @@
         "separate-all": {
           "zh": "图表均另交",
           "en": "Separate figures and tables"
+        },
+        "tail-tables": {
+          "zh": "文末逐页表格、独立图件",
+          "en": "Tables after references, separate figures"
         }
       },
       "description": {
-        "zh": "IJTR、BEER修回选图表均另交；JIFMA选图件另交；RPR可图表随文。",
-        "en": "IJTR/BEER revisions: separate figures and tables; JIFMA: separate figures; RPR: inline figures and tables."
+        "zh": "按须知选择；要求参考文献后逐页排表时选文末逐页表格。",
+        "en": "Choose according to the journal guide. Select tables after references when revision instructions require one table per page."
       }
     },
     "appendix_layout": {
@@ -188,6 +208,90 @@
         "zh": "图件另交时始终在主稿文末列图题；随文时可关闭。",
         "en": "Always included for separate figures; may be disabled for inline artwork."
       }
+    },
+    "declarations_placement": {
+      "type": "string",
+      "default": "end",
+      "setup": true,
+      "label": {
+        "zh": "声明位置",
+        "en": "Declarations placement"
+      },
+      "options": [
+        "end",
+        "title-page"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末",
+          "en": "End of manuscript"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "description": {
+        "zh": "须知要求声明在题页时选择题页。",
+        "en": "Choose title page when the journal requires declarations before the abstract."
+      }
+    },
+    "table_note_style": {
+      "type": "string",
+      "default": "number",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note marks"
+      },
+      "options": [
+        "number",
+        "symbol"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "symbol": {
+          "zh": "†、‡、§、¶",
+          "en": "†, ‡, §, ¶"
+        }
+      },
+      "description": {
+        "zh": "要求顺序符号表注时选符号；星号留给统计显著性。",
+        "en": "Choose ordered symbols when required for table notes; asterisks remain for statistical significance."
+      }
+    },
+    "acknowledgments_placement": {
+      "type": "string",
+      "label": {
+        "zh": "致谢编排",
+        "en": "Acknowledgments placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate-page",
+        "separate-file"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "原位",
+          "en": "In place"
+        },
+        "separate-page": {
+          "zh": "单独一页",
+          "en": "Separate page"
+        },
+        "separate-file": {
+          "zh": "独立文件",
+          "en": "Separate file"
+        }
+      },
+      "description": {
+        "zh": "按期刊要求将致谢放在独立一页或独立文件。资助声明仍保留在题名页。",
+        "en": "Choose a separate acknowledgments page or file when required. The funding statement stays on the title page."
+      }
     }
   },
   "slotOrder": [
@@ -222,7 +326,10 @@
     "figure-legends",
     "cover-letter",
     "consent",
-    "trial-registration"
+    "trial-registration",
+    "graphical-abstract",
+    "toc-text",
+    "toc-graphic"
   ],
   "review": {
     "privateSlots": [

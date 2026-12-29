@@ -1,0 +1,114 @@
+{
+  "id": "advanced-biotechnology-research-submission",
+  "name": {
+    "zh": "Advanced Biotechnology 前沿生物技术期刊投稿稿",
+    "en": "Advanced Biotechnology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Advanced Biotechnology 研究论文投稿，采用作者–年份引用及 NLM 式按作者排序参考文献。",
+    "en": "For Advanced Biotechnology research articles with author–date citations and an alphabetically ordered NLM-style bibliography."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Advanced Biotechnology — Submission Guidelines",
+    "url": "https://link.springer.com/journal/44307/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advanced-biotechnology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary information"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "补充材料独立提交；主稿包含正文、图表及声明。",
+        "en": "Submit supplementary information separately; the main manuscript includes the article, display items and declarations."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认没有相关利益冲突时勾选。",
+        "en": "Select only to confirm there are no competing interests."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号及日期",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填注册号、日期及回顾性注册说明。",
+        "en": "If applicable, registration identifier and date; indicate retrospective registration."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "supplementary-description",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent-publication"
+    ]
+  }
+}

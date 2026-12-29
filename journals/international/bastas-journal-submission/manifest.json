@@ -1,0 +1,104 @@
+{
+  "id": "bastas-journal-submission",
+  "name": {
+    "zh": "Bastas 教育与传播类期刊投稿稿",
+    "en": "Bastas Education and Communication Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Bastas 采用具名题名页及独立匿名正文格式的教育与传播类学术期刊。",
+    "en": "For Bastas education and communication journals using the separate title page and blinded manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Bastas Submission Guidelines and Manuscript Templates",
+    "url": "https://www.bastas.me/home/submission-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "题名页和主稿独立选择；匿名开关只控制署名及私有栏目。",
+        "en": "Choose title page or manuscript independently; anonymity determines identity and private information."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "default": "",
+      "description": {
+        "zh": "6–8词简短题名。",
+        "en": "A concise 6–8-word short title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

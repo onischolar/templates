@@ -1,0 +1,237 @@
+{
+  "id": "jomes-original-article-submission",
+  "name": {
+    "zh": "《肥胖与代谢综合征杂志》原创研究论文投稿稿",
+    "en": "Journal of Obesity & Metabolic Syndrome Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Obesity & Metabolic Syndrome 原创研究论文投稿。",
+    "en": "For original research submitted to Journal of Obesity & Metabolic Syndrome."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jomes-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Obesity & Metabolic Syndrome Instructions to Authors",
+    "url": "https://www.jomes.org/content/authors/instructions-to-authors.html"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末图表及图题；补充材料与接受后图摘独立。默认完整核对稿。",
+        "en": "Main file includes end tables, figures and legends. Supplemental material and accepted-paper graphical abstract are separate."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形摘要图件",
+          "en": "Graphical abstract image"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于50字符。",
+        "en": "Fewer than 50 characters."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "投稿行号",
+        "en": "Submission line numbers"
+      },
+      "description": {
+        "zh": "正式主稿使用连续行号。",
+        "en": "Continuous line numbers for revised main manuscript."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of Interest"
+      },
+      "description": {
+        "zh": "无利益冲突时选择无。",
+        "en": "Choose none only when no conflict exists."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

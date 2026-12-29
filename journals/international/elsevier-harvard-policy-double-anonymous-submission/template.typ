@@ -30,6 +30,7 @@
   set figure(gap:8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
+  show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short"
   show figure.where(kind:table): set figure.caption(position:top)
   set table(align:left+top,inset:(x:4pt,y:4pt),fill:none)
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -37,7 +38,34 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true): oni-raw-block
-
+  let letter-notes=g("table_note_style",d:"number")=="letter"
+  show footnote.entry:e=>context {if not letter-notes or not query(<harvard-table-note>).any(m=>m.value.loc==e.note.location()){e}}
+  let table-body(body)=context{
+    let owner=here()
+    let tc=counter("harvard-table-note")
+    tc.update(0)
+    {
+      show footnote:f=>context{
+        tc.step()
+        context{
+          let mark=numbering("a",tc.get().first())
+          [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<harvard-table-note>#super(mark)]
+        }
+      }
+      body
+    }
+    context for e in query(<harvard-table-note>).map(m=>m.value).filter(e=>e.owner==owner){
+      block(width:100%,above:3pt,[#super(e.mark) #e.body])
+    }
+  }
+  show:if letter-notes{oni-figures.with(layout:p=>if p.kind==table{
+    p.words
+    if p.above{p.captions;v(5pt,weak:true)}
+    table-body(p.body)
+    if not p.above{v(5pt,weak:true);p.captions}
+    if p.note!=none{block(width:100%,above:4pt,p.note)}
+    p.footnotes
+  }else{oni-figure-layout(p)})}else{body=>body}
   let first-title(t:title) = {
     if has(t) { block(width:100%,below:15.6pt,sticky:true,align(center,strong(t))) }
   }
@@ -93,9 +121,6 @@
       if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
     }
     section("CRediT authorship contribution statement","author-contributions")
-    if false and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
-      heading(numbering:none)[Statements and Declarations]
-    }
     section("Ethical considerations","ethics")
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
@@ -104,10 +129,7 @@
     }else if available("conflicts") or g("conflict_status",d:"unspecified")=="none"{block(width:100%,[The declaration of competing interests belongs on the separate title page.])}
     section("Funding","funding")
     section("Data availability","data-availability")
-    
   }
-
-
   set heading(numbering:"1.1")
 
   let appendix() = {
@@ -211,7 +233,7 @@
     abstract()
     if available("nomenclature"){pagebreak(weak:true);section("Nomenclature","nomenclature");pagebreak(weak:true)}
     let manuscript()={flow(s("body"));if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()};s("tables");s("figures");appendix()}
-    if mode=="manuscript"{figures-only(manuscript())}else{manuscript()}
+    if mode=="manuscript" and g("figure_placement",d:"separate")=="separate"{figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}

@@ -5,8 +5,8 @@
     "en": "APA Psychology Research Manuscript with End Artwork"
   },
   "description": {
-    "zh": "适用于 APA 第7版、图表排于参考文献之后的心理学研究论文投稿。",
-    "en": "For APA 7 psychology research manuscripts requiring tables and figures after the references."
+    "zh": "适用于 APA 第7版、图表排于文末或单独提交的研究论文。",
+    "en": "For APA 7 research manuscripts with tables and figures at the end or submitted separately."
   },
   "class": "article",
   "category": "journal",
@@ -26,8 +26,8 @@
       },
       "default": "manuscript",
       "description": {
-        "zh": "题名页与主稿可独立导出；匿名仍保留第三人称自引；图表在参考文献后各另起一页。",
-        "en": "Export title and main separately. Retain third-person self-citations; each table and figure starts a new page after references."
+        "zh": "题名页、摘要、主稿、图表及补材可独立导出；匿名控制身份，不改变导出范围。",
+        "en": "Export the title page, abstract, manuscript, artwork and supplement independently. Anonymity controls identity only."
       },
       "options": [
         "manuscript",
@@ -36,7 +36,9 @@
         "supplement",
         "cover",
         "figures",
-        "tables"
+        "tables",
+        "abstract",
+        "biography"
       ],
       "optionLabels": {
         "manuscript": {
@@ -66,6 +68,14 @@
         "tables": {
           "zh": "独立表格",
           "en": "Separate tables"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biography"
         }
       },
       "setup": true
@@ -92,6 +102,132 @@
       "description": {
         "zh": "期刊不接受脚注时开启，正文注释全文保留在原位置；完整核对稿保留原脚注。",
         "en": "For journals prohibiting footnotes, keep notes inline at their original location. The complete copy preserves native footnotes."
+      }
+    },
+    "separate_artwork": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表另交",
+        "en": "Separate tables and figures"
+      },
+      "default": false,
+      "description": {
+        "zh": "主稿原位置保留图表编号和去向，图表由独立文件导出。完整核对稿仍在参考文献后排图表。",
+        "en": "Mark the original positions in the manuscript and export tables and figures separately. The complete copy includes end artwork."
+      }
+    },
+    "separate_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "摘要另交",
+        "en": "Separate abstract"
+      },
+      "default": false,
+      "description": {
+        "zh": "投稿主稿不印摘要，选择独立摘要导出；完整核对稿保留摘要。",
+        "en": "Export the abstract as a separate file. The complete checking copy retains it."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Manuscript word count"
+      },
+      "default": ""
+    },
+    "conflict_heading": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突标题",
+        "en": "Conflict declaration heading"
+      },
+      "default": "declaration",
+      "options": [
+        "declaration",
+        "conflicts"
+      ],
+      "optionLabels": {
+        "declaration": {
+          "zh": "利益冲突声明",
+          "en": "Declaration of conflicting interest"
+        },
+        "conflicts": {
+          "zh": "利益冲突",
+          "en": "Conflicts of Interest"
+        }
+      }
+    },
+    "ai_on_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "AI说明放投稿信",
+        "en": "AI disclosure in cover letter"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求披露AI使用情况的投稿信时开启。",
+        "en": "Print the author-provided AI disclosure in the cover letter when the journal requires it."
+      }
+    },
+    "separate_figures_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "仅图件另交",
+        "en": "Separate figures only"
+      },
+      "default": false,
+      "description": {
+        "zh": "表格仍排参考文献后，图片另交。",
+        "en": "Keep tables after the references and submit figures separately."
+      }
+    },
+    "biography_separate": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者简介另交",
+        "en": "Separate biography"
+      },
+      "default": false,
+      "description": {
+        "zh": "作者简介不在题名页内，独立简介文件。",
+        "en": "Provide the author biography as a separate file rather than on the title page."
+      }
+    },
+    "required_declarations": {
+      "type": "boolean",
+      "label": {
+        "zh": "保留全部声明栏目",
+        "en": "Mandatory declarations"
+      },
+      "default": false,
+      "description": {
+        "zh": "如须知要求六项声明标题均出现，空项印 Not applicable。",
+        "en": "Keep all six required declaration headings; empty fields read Not applicable."
+      }
+    },
+    "conflicts_before_references": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿文末利益声明",
+        "en": "Conflicts before references"
+      },
+      "default": false,
+      "description": {
+        "zh": "在参考文献前印作者提供的利益冲突声明；匿名稿使用匿名声明。",
+        "en": "Print the author-provided conflict statement before the references, using the anonymized version in masked review."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册机构、网址和编号；无则留空。",
+        "en": "Registry name, URL and number, if applicable."
       }
     }
   },
@@ -120,7 +256,9 @@
     "consent-publication",
     "ai-declaration",
     "anonymous-ai-declaration",
-    "cover-letter"
+    "cover-letter",
+    "author-biography",
+    "anonymous-conflicts"
   ],
   "review": {
     "privateSlots": [
@@ -135,7 +273,8 @@
       "consent-participate",
       "consent-publication",
       "ai-declaration",
-      "cover-letter"
+      "cover-letter",
+      "author-biography"
     ]
   }
 }

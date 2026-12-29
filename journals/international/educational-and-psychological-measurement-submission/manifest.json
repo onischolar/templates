@@ -123,6 +123,65 @@
         "zh": "期刊规定关键词按字母排列时开启。",
         "en": "Enable when the journal requires keywords in alphabetical order."
       }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要格式",
+        "en": "Structured abstract format"
+      },
+      "default": "purpose-design",
+      "options": [
+        "purpose-design",
+        "summary-findings-applications",
+        "purpose-method-results-discussion"
+      ],
+      "optionLabels": {
+        "purpose-design": {
+          "zh": "目的／设计／发现／价值",
+          "en": "Purpose / Design / Findings / Originality"
+        },
+        "summary-findings-applications": {
+          "zh": "概述／发现／应用",
+          "en": "Summary / Findings / Applications"
+        },
+        "purpose-method-results-discussion": {
+          "zh": "目的／方法／结果／讨论",
+          "en": "Purpose / Method / Results / Discussion"
+        }
+      }
+    },
+    "cover_author_details": {
+      "type": "boolean",
+      "label": {
+        "zh": "投稿信附作者信息",
+        "en": "Author details in cover letter"
+      },
+      "default": false,
+      "description": {
+        "zh": "若期刊要求投稿信包含作者身份、联系方式及简介，开启。",
+        "en": "Include authors and biographies in the cover letter when required."
+      }
+    },
+    "double_caption_notes": {
+      "type": "boolean",
+      "label": {
+        "zh": "图题和注释双倍行距",
+        "en": "Double-space captions and notes"
+      },
+      "default": false
+    },
+    "credit_entry_at_submission": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者贡献在投稿系统填写",
+        "en": "Author contributions entered at submission"
+      },
+      "default": false,
+      "description": {
+        "zh": "投稿题名页保留作者贡献标题，具体CRediT信息由投稿系统填写；完整核对稿保留手稿中的作者贡献内容。",
+        "en": "Keep the contributions heading on the title page. Enter CRediT in the submission system; the complete copy retains your text."
+      }
     }
   },
   "slotOrder": [
@@ -131,6 +190,11 @@
     "abstract-methods",
     "abstract-findings",
     "abstract-originality",
+    "abstract-summary",
+    "abstract-applications",
+    "abstract-results",
+    "abstract-discussion",
+    "lay-abstract",
     "body",
     "appendix",
     "bibliography",
@@ -149,7 +213,8 @@
     "consent-publication",
     "ai-declaration",
     "anonymous-ai-declaration",
-    "cover-letter"
+    "cover-letter",
+    "author-biography"
   ],
   "review": {
     "privateSlots": [
@@ -164,7 +229,8 @@
       "consent-participate",
       "consent-publication",
       "ai-declaration",
-      "cover-letter"
+      "cover-letter",
+      "author-biography"
     ]
   }
 }

@@ -1,0 +1,241 @@
+{
+  "id": "food-sciences-superscript-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "食品科学期刊上标数字引文投稿稿",
+    "en": "Food Sciences Superscript Numeric Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于使用上标方括号数字引文的食品科学研究论文和综述，支持双盲、独立题页、图件、亮点、图摘与补充材料。",
+    "en": "For food science research articles and reviews using superscript bracketed citations, with double-anonymous submission and separate title page, artwork, highlights, graphical abstract and supplements."
+  },
+  "reference": {
+    "label": "Journal of Future Foods — Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/journal-of-future-foods/guide-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/food-sciences-superscript-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双盲独立提交具名题页及匿名主稿；亮点、图摘、图件、投稿信和补充材料可独立导出。",
+        "en": "Double-blind review: export named title and blind manuscript. Highlights, graphical abstract, artwork, cover and supplement are separate."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者的联系电话。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者的传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者的通信地址。",
+        "en": "Corresponding author postal address."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确认无利益冲突时勾选。",
+        "en": "Select only if there are no competing interests."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "notes",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "ethics",
+      "consent-publication"
+    ]
+  }
+}

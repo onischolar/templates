@@ -24,6 +24,42 @@
   show heading.where(level:2):set text(size:11pt)
   show heading.where(level:3):set text(size:11pt,style:"italic")
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,style:"italic")
+  let part(label,k,required:false)=if has(k) or required{
+    heading(label)
+    if has(k){slots.at(k)}
+  }
+  if get("output_part")=="cover-letter"{
+    if not meta.is_blind{
+      heading[Cover letter]
+      block(width:100%,below:10pt,text(weight:"bold",meta.title))
+      if people.len()>0{block(width:100%,below:6pt,people.map(a=>a.name).join(", "))}
+      slots.at("cover-letter",default:[])
+    }
+    return
+  }
+  if get("output_part")=="title-page"{
+    block(width:100%,below:10pt,text(size:16pt,weight:"bold",meta.title))
+    if get("short_title")!=""{block([Running title: #get("short_title")])}
+    for a in people{
+      block(width:100%,above:6pt,below:4pt,[#strong[#a.name]#if is-cor(a){super("*")}])
+      for u in a.at("affiliation_list",default:()){block(if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")})}
+      if a.at("email",default:"")!=""{block(a.email)}
+      if a.at("orcid",default:"")!=""{block([ORCID: #a.orcid])}
+      if a.at("note",default:"")!=""{block(a.note)}
+    }
+    if not meta.is_blind{
+      part([Acknowledgements],"acknowledgements")
+      if get("funding")!=""{heading[Funding];get("funding")}
+      part([Author Contributions],"author-contributions")
+      part([Patient Consent],"consent")
+      part([Permission to Reproduce Material],"permission")
+      part([Clinical Trial Registration],"trial-registration")
+    }
+    part([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})
+    part([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"},required:true)
+    part([Ethics Statement],if meta.is_blind{"ethics-statement-blind"}else{"ethics-statement"})
+    return
+  }
   if get("output_part")=="toc-graphic"{
     let wide=get("toc_shape")=="wide"
     let w=if wide{110mm}else{55mm}
@@ -91,7 +127,12 @@
   if not support{
     section([Experimental Section],"experimental-methods")
     section([Ethics Statement],if meta.is_blind{"ethics-statement-blind"}else{"ethics-statement"})
-    if not meta.is_blind{section([Author Contributions],"author-contributions")}
+    if not meta.is_blind{
+      section([Author Contributions],"author-contributions")
+      part([Patient Consent],"consent")
+      part([Permission to Reproduce Material],"permission")
+      part([Clinical Trial Registration],"trial-registration")
+    }
     section([Supporting Information],"supporting-note")
     if not complete and has("supporting-information"){
       block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information is supplied in a separate file.]))
@@ -128,6 +169,10 @@
       })
     }
     if not complete and graphic!=[]{block(width:100%,above:5pt,below:5pt,text(style:"italic",[The TOC graphic is supplied in a separate file.]))}
+    if not meta.is_blind and has("cover-letter"){
+      if complete{part([Cover letter],"cover-letter")}
+      else{block(width:100%,above:5pt,below:5pt,text(style:"italic",[The cover letter is supplied separately.]))}
+    }
     if complete and has("supporting-information"){
       heading[Supporting Information]
       slots.at("supporting-information")

@@ -173,7 +173,7 @@
     slots.supplementary
   }
   if part=="main" and (slots.at("appendix",default:none) not in (none,[],[ ]) or slots.at("supplementary",default:none) not in (none,[],[ ])) {
-    let notice=if itp{[ITP papers do not include appendices. Export Separate supplement for additional material, or Complete proof to inspect it.]}else if cpm{[CPM proceedings exclude reviewer-only appendices. Select Separate appendix to export supporting material, or Complete review copy to inspect it.]}else{[CONCUR proceedings exclude appendices. Select Separate appendix for the supplementary file, or Complete review copy to inspect it.]}
+    let notice=if itp{[ITP submissions exclude appendices. Supporting material is supplied separately.]}else if cpm{[CPM proceedings exclude reviewer-only appendices.]}else{[CONCUR proceedings exclude reviewer-only appendices.]}
     block(width:100%,above:6pt,text(style:"italic",notice))
   }
   if part=="supplement"{bibliography-block()}

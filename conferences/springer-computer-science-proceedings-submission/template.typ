@@ -186,7 +186,7 @@
   }
   }
   if (mode=="eswc") {general-appendix()}
-  if mode=="eswc" and slots.at("supplemental-statement",default:none) not in (none,[],[ ]) {block(width:100%,above:9pt,[#emph[Supplemental Material Statement:] #slots.at("supplemental-statement")])}
+  if mode=="eswc" {block(width:100%,above:9pt,[#emph[Supplemental Material Statement:] #slots.at("supplemental-statement",default:[])])}
   let pam-ai=if pam{(slots.at("ai-disclosure",default:[]),slots.at("ai-use",default:[])).filter(c=>c not in (none,[],[ ])).join(parbreak())}else{[]}
   let compact-statement(content) = {
     v(9pt)
@@ -199,9 +199,9 @@
   if ("acknowledgements" in slots and not anonymous) or pam-ai not in (none,[],[ ]) {
     compact-statement(if not pam {[*Acknowledgments.* #slots.acknowledgements]}else{[*Acknowledgments.* #if not anonymous {slots.at("acknowledgements",default:[])} #if pam-ai not in (none,[],[ ]){pam-ai}]})
   }
-  if seq and slots.at("ai-disclosure",default:none) not in (none,[],[ ]) {
+  if seq {
     heading(numbering:none)[AI Disclosure]
-    slots.at("ai-disclosure")
+    slots.at("ai-disclosure",default:[])
   }
   if "disclosure" in slots and not anonymous {
     compact-statement([*Disclosure of Interests.* #slots.disclosure])
@@ -228,15 +228,15 @@
       [*Data Availability Statement.* #slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:[])]
     })
   }
-  if mode in ("dlt","icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ]) {
+  if mode=="dlt" or (mode in ("icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ])) {
     heading(numbering:none,if (mode=="eswc"){[Use of Generative AI]}else{[Declaration of use of Generative AI]})
-    slots.at("ai-disclosure")
+    slots.at("ai-disclosure",default:[])
   }
   if not vmcai and mode!="iswc-review" and not (mode=="dimva" and meta.is_blind) {
     print-refs()
   }
   if pam {
-    if slots.at(if meta.is_blind{"ethics-considerations-blind"}else{"ethics-considerations"},default:none) not in (none,[],[ ]){heading(numbering:none)[Ethics];slots.at(if meta.is_blind{"ethics-considerations-blind"}else{"ethics-considerations"})}
+    heading(numbering:none)[Ethics];slots.at(if meta.is_blind{"ethics-considerations-blind"}else{"ethics-considerations"},default:[])
     general-appendix()
   }
   if recomb and output=="proof" {recomb-appendix()}

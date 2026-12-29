@@ -1,0 +1,131 @@
+{
+  "id": "green-synthesis-catalysis-research-submission",
+  "name": {
+    "zh": "《绿色合成与催化》研究论文投稿稿",
+    "en": "Green Synthesis and Catalysis Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Green Synthesis and Catalysis 研究论文双栏投稿稿，支持独立图形摘要、补充材料及图件。",
+    "en": "Research submissions to Green Synthesis and Catalysis in the journal’s two-column manuscript format, with separate graphical abstract, supplementary information and artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/green-synthesis-catalysis-research-submission/citation.csl",
+  "reference": {
+    "label": "Green Synthesis and Catalysis — Guide for Authors and manuscript stylesheet",
+    "url": "https://www.keaipublishing.com/en/journals/green-synthesis-and-catalysis/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "graphical-abstract",
+        "supplement",
+        "figures",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "研究论文主稿",
+          "en": "Research manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        }
+      },
+      "description": {
+        "zh": "图形摘要含题名、作者、单位、图片、1–2句简述，单独导出。",
+        "en": "Export the graphical abstract separately, with title, authors, affiliations, artwork and a one- or two-sentence summary."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者电话，含国际区号。",
+        "en": "Corresponding author telephone with country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通讯作者传真，含国际区号。",
+        "en": "Corresponding author fax with country code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "experimental",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "graphical-abstract",
+    "graphical-text",
+    "supplement",
+    "figure-legends",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

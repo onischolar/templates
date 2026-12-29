@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let slots = if meta.is_blind {
     let review-slots = slots
-    for (original, anonymous) in (("ethics", "anonymous-ethics"),) {
+    for (original, anonymous) in (("ethics", "anonymous-ethics"),("data-availability","anonymous-data-availability"),("supplemental-statement","anonymous-supplemental-statement")) {
       let _ = review-slots.remove(original, default: none)
       if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
     }
@@ -95,6 +95,8 @@
       heading(numbering:none,[Limitations]);if s("limitations") not in (none,[],[ ]) {s("limitations")}
     }
     if s("ethics") not in (none,[]){heading(numbering:none,[Ethical Considerations]);s("ethics")}
+    if venue=="inlg-experimental" or s("data-availability") not in (none,[],[ ]) {heading(numbering:none,[Data Availability Statement]);if s("data-availability") not in (none,[],[ ]){s("data-availability")}}
+    if s("supplemental-statement") not in (none,[],[ ]) {heading(numbering:none,[Supplementary Material Statement]);s("supplemental-statement")}
     if s("ai-use") not in (none,[]) or (not blind and s("acknowledgements") not in (none,[])){
       heading(numbering:none,[Acknowledgments])
       if s("ai-use") not in (none,[]){s("ai-use")}

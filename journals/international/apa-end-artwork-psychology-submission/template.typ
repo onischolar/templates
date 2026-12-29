@@ -7,8 +7,17 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("title","complete","cover", "manuscript")
+  let named=not meta.is_blind and mode in ("title","complete","cover","biography", "manuscript")
   let authors=if named{meta.authors}else{()}
+  let artwork-separate=g("separate_artwork",d:false) and mode=="manuscript"
+  let figures-separate=(artwork-separate or g("separate_figures_only",d:false)) and mode=="manuscript"
+  let bio-separate=g("biography_separate",d:false)
+  let all-decl=g("required_declarations",d:false)
+  let conflict-end=g("conflicts_before_references",d:false)
+  let conflict-value()=if named and available("conflicts"){s("conflicts")}else{s("anonymous-conflicts")}
+  let abstract-separate=g("separate_abstract",d:false) and mode=="manuscript"
+  let ai-cover=g("ai_on_cover",d:false)
+  let wordcount()=if has(g("word_count")){block([Word count: #g("word_count")])}
   let inline-notes=g("inline_notes",d:false) and mode!="complete"
   show footnote:f=>if inline-notes{[(Note: #f.body)]}else{f}
   show footnote.entry:e=>if not inline-notes{e}
@@ -69,21 +78,22 @@
     sect("Author note","author-note")
     sect("Acknowledgments","acknowledgements")
     sect("Author contributions","author-contributions")
-    if ("ethics","consent-participate","consent-publication","conflicts","funding","data-availability").any(available){heading(numbering:none)[Statements and Declarations]}
-    for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
-      if available(k){heading(level:2,numbering:none,label);s(k);parbreak()}
+    if all-decl or ("ethics","consent-participate","consent-publication","conflicts","funding","data-availability").any(available){heading(numbering:none)[Statements and Declarations]}
+    for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),(if g("conflict_heading",d:"declaration")=="conflicts"{"Conflicts of Interest"}else{"Declaration of conflicting interest"},"conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
+      if (k!="conflicts" or not conflict-end) and (all-decl or available(k)){heading(level:2,numbering:none,label);if available(k){s(k)}else{[Not applicable]};parbreak()}
     }
     sect("Permissions","permissions")
-    if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}
+    if not ai-cover or mode=="complete"{if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}
   }
   let titlepage()={
     title()
+    wordcount()
     author-block()
-    
     declarations()
+    if named and (not bio-separate or mode=="complete"){sect("Author biography","author-biography")}
   }
   let ab-parts=(([Objective],"abstract-objective"),([Method],"abstract-methods"),([Results],"abstract-results"),([Conclusions],"abstract-conclusions"))
-  let has-abstract=available("abstract") or ab-parts.any(p=>available(p.at(1)))
+  let has-abstract=available("abstract") or ab-parts.any(p=>available(p.at(1))) or has(g("trial_registration"))
   let abs()={
     title()
     if has-abstract{
@@ -93,6 +103,7 @@
         let parts=ab-parts.filter(p=>available(p.at(1))).map(p=>[#strong[#p.at(0):] #s(p.at(1))])
         if parts.len()>0{parts.join([ ]);parbreak()}
         if available("abstract"){s("abstract");parbreak()}
+        if has(g("trial_registration")){block([#strong[Trial registration:] #g("trial_registration")])}
       }
     }
     keys()
@@ -144,15 +155,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — table appears after the references.\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — figure appears after the references.]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — #if artwork-separate{[table supplied separately.]}else{[table appears after the references.]}\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — #if figures-separate{[figure supplied separately.]}else{[figure appears after the references.]}]))}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — table appears after the references.\]]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — #if artwork-separate{[table supplied separately.]}else{[table appears after the references.]}\]]))}
       ])
       if source-only{
         show text:none
@@ -211,7 +222,9 @@
     }
   }
   if mode=="title"{titlepage()}
-  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter")}}
+  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter");if ai-cover{if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}}}
+  else if mode=="abstract"{abs()}
+  else if mode=="biography"{title();if named{sect("Author biography","author-biography")}}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");if available("supplement"){refs()}}
   else if mode in ("figures","tables"){
     set footnote.entry(separator:none)
@@ -221,19 +234,23 @@
   }
   else{
     if named{titlepage();if available("body") or has-abstract or meta.keywords_list.len()>0{pagebreak(weak:true)}}
-    if has-abstract or meta.keywords_list.len()>0{abs();if available("body"){pagebreak(weak:true)}}
-    if available("body") or (not named and not has-abstract and meta.keywords_list.len()==0){title()}
+    if (has-abstract or meta.keywords_list.len()>0) and not abstract-separate{if not named{wordcount()};abs();if available("body"){pagebreak(weak:true)}}
+    if available("body") or (not named and not has-abstract and meta.keywords_list.len()==0) or abstract-separate{title();if not named and (abstract-separate or not has-abstract){wordcount()}}
+    if abstract-separate and (has-abstract or meta.keywords_list.len()>0){notice([The abstract and keywords are supplied separately.])}
     capture({method-preregistration(s("body"));s("tables");s("figures")})
-    if not named{sect("AI use disclosure","anonymous-ai-declaration")}
+    if not named and not ai-cover{sect("AI use disclosure","anonymous-ai-declaration")}
+    if ai-cover and mode=="manuscript" and (available("ai-declaration") or available("anonymous-ai-declaration")){notice([AI use disclosure is included in the cover letter.])}
+    if conflict-end and has(conflict-value()){heading(numbering:none)[Declaration of Conflicting Interests];conflict-value();parbreak()}
+    if not conflict-end and available("anonymous-conflicts") and (not named or not available("conflicts")){sect("Declaration of conflicting interest","anonymous-conflicts")}
+    if named and bio-separate and mode=="manuscript" and available("author-biography"){notice([Author biographies are supplied in a separate file.])}
     refs()
-    deferred(table)
-    deferred(image)
+    if artwork-separate{context{if query(<submission-art>).len()>0{notice([The marked tables and figures are supplied separately.])}}}else{deferred(table);if figures-separate{context{if query(<submission-art>).any(m=>m.value.kind==image){notice([The marked figures are supplied separately.])}}}else{deferred(image)}}
     if available("appendix"){pagebreak(weak:true);appendix()}
     if mode=="complete"{
       if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
       if named and available("cover-letter"){pagebreak(weak:true);sect("Cover letter","cover-letter")}
     }else{
-      if available("supplement"){notice([Supplementary material is submitted separately. Select Separate supplement to export it.])}
+      if available("supplement"){notice([Supplementary material is supplied separately.])}
     }
   }
 }

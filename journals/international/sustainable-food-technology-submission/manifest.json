@@ -1,0 +1,171 @@
+{
+  "id": "sustainable-food-technology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Sustainable Food Technology 可持续食品技术期刊投稿稿",
+    "en": "Sustainable Food Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Sustainable Food Technology 研究论文、通讯及综述投稿，含可持续性亮点声明、独立补充材料与目录图文。",
+    "en": "For Sustainable Food Technology research articles, Communications and Reviews, with a Sustainability Spotlight Statement and separate supplementary and table-of-contents materials."
+  },
+  "reference": {
+    "label": "Sustainable Food Technology Author Guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/sustainable-food-technology"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sustainable-food-technology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含可持续性亮点声明；可单独导出声明、投稿信、补充材料与修订阶段目录图文。",
+        "en": "Main includes Sustainability Spotlight. Export the cover letter, statement, supplement and revision-stage TOC separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "spotlight-statement",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "spotlight-statement": {
+          "zh": "独立可持续性亮点声明",
+          "en": "Separate Sustainability Spotlight Statement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "可持续性亮点声明不超过120词：现状、可持续进展及对应联合国可持续发展目标。通讯另说明快速发表理由。",
+        "en": "Spotlight: ≤120 words on the problem, sustainability advance and relevant UN SDGs. Communications need rapid-publication justification."
+      },
+      "options": [
+        "Full paper",
+        "Communication",
+        "Review",
+        "Comment",
+        "Reply"
+      ],
+      "optionLabels": {
+        "Full paper": {
+          "zh": "研究论文",
+          "en": "Full paper"
+        },
+        "Communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "Reply": {
+          "zh": "回复",
+          "en": "Reply"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "Full paper",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "sustainability-spotlight",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter",
+    "communication-justification"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "communication-justification"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "environmental-science-advances-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Environmental Science: Advances 环境科学期刊投稿稿",
+    "en": "Environmental Science: Advances Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Environmental Science: Advances 研究论文、通讯及综述投稿，含环境意义声明、独立补充材料及目录图文。",
+    "en": "For Environmental Science: Advances research articles, Communications and Reviews, with an Environmental Significance Statement and separate supplementary and table-of-contents materials."
+  },
+  "reference": {
+    "label": "Environmental Science: Advances Author Guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/environmental-science-advances"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-science-advances-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含环境意义声明；可单独导出声明、投稿信、补充材料与修订阶段目录图文。",
+        "en": "Main includes the environmental significance statement. Export the cover letter, statement, supplement and revision-stage TOC separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "significance-statement",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "significance-statement": {
+          "zh": "独立环境意义声明",
+          "en": "Separate Environmental Significance Statement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "环境意义声明不超过120词：问题、重要性、发现和意义。通讯另说明快速发表理由。",
+        "en": "Environmental significance: ≤120 words, problem, importance, findings and implications. Communications need a rapid-publication reason."
+      },
+      "options": [
+        "Full paper",
+        "Communication",
+        "Perspective",
+        "Critical review",
+        "Frontier review",
+        "Tutorial review",
+        "Comment",
+        "Reply"
+      ],
+      "optionLabels": {
+        "Full paper": {
+          "zh": "研究论文",
+          "en": "Full paper"
+        },
+        "Communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "Critical review": {
+          "zh": "批判性综述",
+          "en": "Critical review"
+        },
+        "Tutorial review": {
+          "zh": "教程综述",
+          "en": "Tutorial review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "Frontier review": {
+          "zh": "前沿综述",
+          "en": "Frontier review"
+        },
+        "Reply": {
+          "zh": "回复",
+          "en": "Reply"
+        }
+      },
+      "default": "Full paper",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "environmental-significance",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter",
+    "communication-justification"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "communication-justification"
+    ]
+  }
+}

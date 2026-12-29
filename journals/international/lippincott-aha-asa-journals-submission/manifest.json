@@ -5,15 +5,15 @@
     "en": "Lippincott AHA/ASA Journals Submission Manuscript"
   },
   "description": {
-    "zh": "适用于 Arteriosclerosis, Thrombosis, and Vascular Biology; Circulation; Circulation Research; Hypertension; Stroke; Circulation: Arrhythmia and Electrophysiology; Circulation: Cardiovascular Imaging; Circulation: Cardiovascular Interventions; Circulation: Cardiovascular Quality and Outcomes; Circulation: Genomic and Precision Medicine; Circulation: Heart Failure; Stroke: Vascular and Interventional Neurology 的共同研究稿投稿格式。",
-    "en": "Shared research submission manuscript for Arteriosclerosis, Thrombosis, and Vascular Biology; Circulation; Circulation Research; Hypertension; Stroke; Circulation: Arrhythmia and Electrophysiology; Circulation: Cardiovascular Imaging; Circulation: Cardiovascular Interventions; Circulation: Cardiovascular Quality and Outcomes; Circulation: Genomic and Precision Medicine; Circulation: Heart Failure; Stroke: Vascular and Interventional Neurology."
+    "zh": "适用于 Arteriosclerosis, Thrombosis, and Vascular Biology; Circulation; Circulation Research; Hypertension; Stroke; Circulation: Arrhythmia and Electrophysiology; Circulation: Cardiovascular Imaging; Circulation: Cardiovascular Interventions; Circulation: Population Health and Outcomes (formerly Circulation: Cardiovascular Quality and Outcomes); Circulation: Genomic and Precision Medicine; Circulation: Heart Failure; Stroke: Vascular and Interventional Neurology 的共同研究稿投稿格式。",
+    "en": "Shared research submission manuscript for Arteriosclerosis, Thrombosis, and Vascular Biology; Circulation; Circulation Research; Hypertension; Stroke; Circulation: Arrhythmia and Electrophysiology; Circulation: Cardiovascular Imaging; Circulation: Cardiovascular Interventions; Circulation: Population Health and Outcomes (formerly Circulation: Cardiovascular Quality and Outcomes); Circulation: Genomic and Precision Medicine; Circulation: Heart Failure; Stroke: Vascular and Interventional Neurology."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "stroke",
   "reference": {
-    "label": "AHA/ASA Journal Submission Guidelines (current shared original research format, 2026-12-23)",
+    "label": "AHA/ASA Journal Submission Guidelines",
     "url": "https://www.ahajournals.org/submission-guidelines"
   },
   "params": {
@@ -78,22 +78,143 @@
         "en": "Co-corresponding author 3"
       },
       "description": "Optional additional corresponding author position in the author list, starting at 1."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "perspective",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "perspective": {
+          "zh": "独立临床视角",
+          "en": "Clinical perspective"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphic abstract"
+        }
+      },
+      "description": {
+        "zh": "完整稿含全部材料；主稿自动排文末表和图题，图件、补材、图摘可独立导出。",
+        "en": "Complete copy includes all content; main manuscript includes end tables and legends. Figures, supplement and graphic abstract are separate."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或已填写声明",
+          "en": "Not specified or declaration entered"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "确认无冲突时选无；有冲突请填写声明。",
+        "en": "Select None only if there are no conflicts; otherwise enter disclosures."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔，例如 MD; PhD。",
+        "en": "Academic degrees in author order, separated by semicolons, e.g., MD; PhD."
+      }
+    },
+    "perspective_format": {
+      "type": "string",
+      "label": {
+        "zh": "视角小节格式",
+        "en": "Perspective format"
+      },
+      "default": "clinical",
+      "options": [
+        "clinical",
+        "population-health"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "zh": "临床视角",
+          "en": "Clinical Perspective"
+        },
+        "population-health": {
+          "zh": "人群健康研究",
+          "en": "Population health and outcomes"
+        }
+      },
+      "description": {
+        "zh": "人群健康期刊使用 What is Known / What the Study Adds 两段，不加总标题。",
+        "en": "Population Health and Outcomes uses What is Known / What the Study Adds without a parent heading."
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
     "trial-registration",
+    "graphical-abstract",
     "clinical-perspective",
+    "what-is-known",
+    "what-the-study-adds",
     "abbreviations",
     "body",
     "acknowledgements",
     "funding",
     "disclosures",
+    "disclosures-blind",
     "supplemental-material",
+    "group-members",
     "bibliography",
     "tables",
     "figures",
+    "figure-legends",
     "appendix",
+    "supplement",
     "novelty-significance"
   ],
   "review": {
@@ -101,10 +222,13 @@
       "corresponding_index",
       "correspondence_address",
       "co_corresponding_index_2",
-      "co_corresponding_index_3"
+      "co_corresponding_index_3",
+      "author_degrees"
     ],
     "privateSlots": [
-      "funding"
+      "funding",
+      "disclosures",
+      "group-members"
     ]
   }
 }

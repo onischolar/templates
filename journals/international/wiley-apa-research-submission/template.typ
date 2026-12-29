@@ -2,7 +2,6 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
-  show: oni-figures
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
@@ -10,6 +9,9 @@
   let placement=g("artwork_layout",d:"inline")
   let appendices-inline=g("appendix_layout",d:"separate")=="inline"
   let figure-list=g("legend_list",d:true)
+  let early=g("declarations_placement",d:"end")=="title-page"
+  let ack-placement=g("acknowledgments_placement",d:"inline")
+  let symbol-notes=g("table_note_style",d:"number")=="symbol"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt
@@ -36,6 +38,34 @@
   show figure:set block(above:10pt,below:10pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
+  show footnote.entry:e=>context if not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==e.note.location()){e}
+  let table-body(body)=context{
+    let owner=here()
+    let tc=counter("wiley-table-symbol")
+    tc.update(0)
+    {
+      show footnote:f=>context{
+        tc.step()
+        context{
+          let n=tc.get().first() - 1
+          let mark=("†","‡","§","¶").at(calc.rem(n,4))*(calc.floor(n/4)+1)
+          [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<wiley-table-symbol-note>#super(mark)]
+        }
+      }
+      body
+    }
+    context for e in query(<wiley-table-symbol-note>).map(m=>m.value).filter(e=>e.owner==owner){
+      block(width:100%,above:3pt,[#super(e.mark) #e.body])
+    }
+  }
+  show: if symbol-notes {oni-figures.with(layout:p=>if p.kind==table{
+    p.words
+    if p.above{p.captions;v(4pt,weak:true)}
+    table-body(p.body)
+    if not p.above{v(4pt,weak:true);p.captions}
+    if p.note!=none{block(width:100%,above:3pt,p.note)}
+    p.footnotes
+  }else{oni-figure-layout(p)})}else{oni-figures}
   let title(t:meta.title)=if has(t){block(width:100%,below:lead,sticky:true,align(center,strong(t)))}
   let section(k,label)=if has(s(k)){heading(numbering:none,label);s(k);parbreak()}
   let ident()=if named{
@@ -53,13 +83,12 @@
   }
   let private()=if named{
     if has(s("acknowledgements")) or has(s("funding")) or has(s("ai-declaration")) or mode=="title"{
-      heading(numbering:none)[Acknowledgments]
-      s("acknowledgements")
-      if has(s("funding")) or mode=="title"{heading(level:2,numbering:none)[Funding statement];s("funding");parbreak()}
-      section("ai-declaration",[AI use declaration])
+      if ack-placement=="inline"{heading(numbering:none)[Acknowledgments];s("acknowledgements")}else if ack-placement=="separate-file" and mode!="complete" and has(s("acknowledgements")){block([Acknowledgments are supplied separately.])}
+      if has(s("funding")) or mode=="title"{heading(level:if ack-placement=="inline"{2}else{1},numbering:none)[Funding statement];s("funding");parbreak()}
+      section("ai-declaration",if early{[Disclosing the use of AIGC]}else{[AI use declaration]})
     }
     section("author-contributions",[Author contributions (CRediT)])
-    if has(s("conflicts")) or g("conflict_status")=="none" or mode=="title"{
+    if has(s("conflicts")) or g("conflict_status")=="none" or mode=="title" or early{
       heading(numbering:none)[Conflicts of interest]
       if has(s("conflicts")){s("conflicts")}else if g("conflict_status")=="none"{[The authors declare no conflicts of interest.]}
       parbreak()
@@ -67,8 +96,19 @@
     section("ethics",[Ethics approval statement])
     section("consent",[Patient consent statement])
     section("trial-registration",[Clinical trial registration])
-    if has(s("data-availability")) or mode=="title"{heading(numbering:none)[Data availability statement];s("data-availability");parbreak()}
+    if has(s("data-availability")) or mode=="title" or early{heading(numbering:none)[Data availability statement];s("data-availability");parbreak()}
     section("permission",[Permission to reproduce material])
+  }
+  let ack-page(new-page:true)=if named and has(s("acknowledgements")){
+    if new-page{pagebreak(weak:true)}
+    heading(numbering:none)[Acknowledgments]
+    s("acknowledgements")
+  }
+  let declarations()=if named{private()}else{
+    section("conflicts-blind",[Conflicts of interest])
+    section("ethics-blind",[Ethics approval statement])
+    section("data-availability-blind",[Data availability statement])
+    section("ai-declaration-blind",if early{[Disclosing the use of AIGC]}else{[AI use declaration]})
   }
   let abstract()={
     let parts=(("abstract-introduction","Introduction"),("abstract-background","Background"),("abstract-objective","Objective"),("abstract-methods","Methods"),("abstract-results","Results"),("abstract-conclusion","Conclusion"))
@@ -111,20 +151,20 @@
   }
   let main-content()={if has(s("body")){oni-run-in-headings(s("body"),levels:(4,5))};s("figures");s("tables")}
   let body-with-appendix()={main-content();if appendices-inline{appendix()}}
-  let collect(content,images:true,tables:false,move:false,source-only:false)={
+  let collect(content,images:true,tables:false,move:false,source-only:false,tail:false)={
     show figure:f=>context{
       if (f.kind!=image or not images) and (f.kind!=table or not tables){if not source-only{f};return}
       let p=oni-parts(f)
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},caption:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:f.at("alt",default:none)))<wiley-art>])
       if not source-only{
-        if move{block(width:100%,above:6pt,below:6pt,align(center,[#f.supplement#if n!=none{[ #n]} supplied separately.]))}else{f}
+        if move{block(width:100%,above:6pt,below:6pt,align(center,[#f.supplement#if n!=none{[ #n]} #if tail and f.kind==table{[appears after the references.]}else{[supplied separately.]}]))}else{f}
       }
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,caption:none,translated:none,note:none,footnotes:none,alt:none))<wiley-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[Table supplied separately.]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,if tail{[Table appears after the references.]}else{[Table supplied separately.]}))}
       ])
       if source-only{
         show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect,pagebreak):none
@@ -139,7 +179,10 @@
     for (i,x) in items.enumerate(){
       if display{
         if i>0{pagebreak(weak:true)}
-        if kind==table and x.n==none and x.caption==none{x.body}
+        if kind==table and symbol-notes{
+          if x.caption!=none or x.n!=none{block(width:100%,below:4pt,sticky:true,[*Table#if x.n!=none{[ #x.n]}.* #x.caption])}
+          table-body(x.body)
+        }else if kind==table and x.n==none and x.caption==none{x.body}
         else{figure(x.body,kind:kind,caption:x.caption,numbering:if x.n==none{none}else{_=>x.n},alt:x.alt)}
       }else if kind==image and x.caption!=none{block(width:100%,below:lead,[#strong[Figure#if x.n!=none{[ #x.n]}.] #x.caption])}
       if x.translated!=none{block(x.translated)}
@@ -148,11 +191,29 @@
     }
     if kind==image{section("figure-legends",[Additional figure legends])}
   }
-  if mode=="title"{title();ident();private()}
+  let toc()={
+    title(t:[Graphical table of contents entry])
+    title()
+    if named and authors.len()>0{block(align(center,authors.map(a=>[#a.name#if a.at("corresponding",default:false){super("*")}]).join([, ])))}
+    if has(s("toc-text")){s("toc-text");parbreak()}
+    if has(s("toc-graphic")){
+      show figure:f=>f.body
+      show image:set image(width:50mm,height:60mm,fit:"contain")
+      align(center,s("toc-graphic"))
+    }
+  }
+  let graphical()=if has(s("graphical-abstract")){
+    show figure:f=>f.body
+    align(center,s("graphical-abstract"))
+  }
+  if mode=="graphical-abstract"{title(t:[Graphical abstract]);graphical()}
+  else if mode=="toc"{toc()}
+  else if mode=="acknowledgment-file"{ack-page(new-page:false)}
+  else if mode=="title"{title();ident();private();if ack-placement=="separate-page"{ack-page()}}
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter")}}
   else if mode in ("figures","legends","tables"){
     set footnote.entry(separator:none)
-    show footnote.entry:f=>context if not query(<wiley-source-note>).any(m=>m.value==f.note.location()){f}
+    show footnote.entry:f=>context if not query(<wiley-source-note>).any(m=>m.value==f.note.location()) and (not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==f.note.location())){f}
     if mode!="legends"{title(t:if mode=="tables"{[Tables]}else{[Figures]})}
     collect(body-with-appendix(),images:mode!="tables",tables:mode=="tables",source-only:true)
     art(if mode=="tables"{table}else{image},display:mode!="legends")
@@ -161,22 +222,28 @@
   else{
     title()
     ident()
+    if early{declarations();pagebreak(weak:true)}
     abstract()
     if mode=="complete"{
       if figure-list{collect({main-content();appendix()},move:false)}else{main-content();appendix()}
-    }else if placement=="separate-all"{collect(body-with-appendix(),tables:true,move:true)}
+    }else if placement=="tail-tables"{collect(body-with-appendix(),tables:true,move:true,tail:true)}
+    else if placement=="separate-all"{collect(body-with-appendix(),tables:true,move:true)}
     else if placement=="separate-figures"{collect(body-with-appendix(),move:true)}
     else if figure-list{collect(body-with-appendix(),move:false)}else{body-with-appendix()}
     if mode!="complete" and not appendices-inline and has(s("appendix")){block(width:100%,above:6pt,[Appendices are submitted as supporting information.])}
-    if named{private()}else{
-      section("conflicts-blind",[Conflicts of interest])
-      section("ethics-blind",[Ethics approval statement])
-      section("data-availability-blind",[Data availability statement])
-      section("ai-declaration-blind",[AI use declaration])
-    }
+    if not early{declarations()}
     refs()
+    if mode!="complete" and placement=="tail-tables" {pagebreak(weak:true);art(table,display:true)}
     if figure-list or placement!="inline"{art(image)}else{section("figure-legends",[Additional figure legends])}
-    if mode=="complete"{section("supplement",[Supporting information])}
-    else if has(s("supplement")){block(width:100%,above:6pt,[Supporting information is submitted separately.])}
+    if mode=="complete"{
+      section("supplement",[Supporting information])
+      if has(s("graphical-abstract")){pagebreak(weak:true);title(t:[Graphical abstract]);graphical()}
+      if has(s("toc-text")) or has(s("toc-graphic")){pagebreak(weak:true);toc()}
+    }else{
+      if has(s("graphical-abstract")){block(width:100%,[Graphical abstract is supplied separately.])}
+      if has(s("toc-text")) or has(s("toc-graphic")){block(width:100%,[Graphical table of contents entry is supplied separately.])}
+    }
+    if mode!="complete" and has(s("supplement")){block(width:100%,above:6pt,[Supporting information is submitted separately.])}
+    if ack-placement=="separate-page" or (ack-placement=="separate-file" and mode=="complete"){ack-page()}
   }
 }

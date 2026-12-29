@@ -1,0 +1,193 @@
+{
+  "id": "autoimmunity-reviews-review-article-submission",
+  "name": {
+    "zh": "《自身免疫评论》综述投稿稿",
+    "en": "Autoimmunity Reviews Review Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Autoimmunity Reviews 综述论文投稿。",
+    "en": "For review articles submitted to Autoimmunity Reviews."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/autoimmunity-reviews-review-article-submission/citation.csl",
+  "reference": {
+    "label": "Autoimmunity Reviews Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/autoimmunity-reviews/publish/guide-for-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末表和图题；图件、亮点、图摘及补材另交。默认完整核对稿。",
+        "en": "Main file includes tables and captions. Separate highlights, artwork, graphical abstract and supplements; default complete proof."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical",
+        "highlights"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形摘要图件",
+          "en": "Graphical abstract image"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者姓名 | 现址，多人以分号分隔。",
+        "en": "Author name | present address; separate multiple authors with a semicolon."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认无利益冲突时选择无。",
+        "en": "Select no competing interests only if applicable."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "take-home-message",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "highlights",
+    "graphical-abstract",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

@@ -149,6 +149,6 @@
     set heading(numbering:"A.1", supplement: [Appendix]);counter(heading).update(0)
     slots.appendix
   }
-  if not include-appendix and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if venue=="ismm"{[ISMM requires appendices as supplementary material. Select Separate appendix to export it, or Complete reading copy to inspect everything.]}else{[Appendix not included in this venue submission. Select Complete reading copy to inspect it, or Separate appendix where permitted.]})) }
+  if not include-appendix and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if venue=="ismm"{[ISMM requires appendices as separate supplementary material.]}else{[Appendix not included in this venue submission. Select Complete reading copy to inspect it, or Separate appendix where permitted.]})) }
   }
 }

@@ -1,0 +1,253 @@
+{
+  "id": "endoscopy-original-article-submission",
+  "name": {
+    "zh": "《内镜检查》原创研究论文投稿稿",
+    "en": "Endoscopy Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Endoscopy 原创研究论文的初稿、修回稿与补充材料。",
+    "en": "For Endoscopy original articles, initial or revised submissions and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/endoscopy-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Endoscopy Author Guidelines 2026",
+    "url": "https://connect.thieme.com/en/journals/endoscopy/author-guidelines"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿可内嵌图件；修回主稿自动分离图件，补充图件另交。",
+        "en": "Initial manuscript embeds figures. Revision separates figures; supplementary figures are separate."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "initial",
+        "revision",
+        "figures",
+        "supplement",
+        "supplement-figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "initial": {
+          "zh": "初次投稿主稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修回主稿",
+          "en": "Revised manuscript"
+        },
+        "figures": {
+          "zh": "独立正文图件",
+          "en": "Main figure files"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "supplement-figures": {
+          "zh": "独立补充图件",
+          "en": "Supplementary figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "唯一通讯作者的完整通信地址；期刊仅允许一位通讯作者。",
+        "en": "Full mailing address of the single corresponding author; the journal permits only one."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "临床试验注册号及登记系统，例如 NCT12345678。",
+        "en": "Clinical trial registration number and registry, e.g., NCT12345678."
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者姓名 | 现址，多人以分号分隔。",
+        "en": "Author name | present address; separate multiple authors with semicolons."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "无资助时显示规定声明。",
+        "en": "Choose no funding only when applicable."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时显示规定声明。",
+        "en": "Choose no conflict only when applicable."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或填写声明",
+          "en": "Not specified or statement provided"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No generative AI used"
+        }
+      },
+      "description": {
+        "zh": "只有未使用生成式AI时选未使用；其他情况填写声明栏目。",
+        "en": "Select no generative AI only if none was used; otherwise enter the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

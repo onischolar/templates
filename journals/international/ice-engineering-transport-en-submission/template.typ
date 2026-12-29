@@ -5,7 +5,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let part=get("document_part",d:"preview")
-  set footnote.entry(separator:none) if part in ("figures","tables")
+  set footnote.entry(separator:none) if part in ("figures","tables","main")
   let blind=get("is_blind")==true
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
@@ -15,6 +15,25 @@
   let band(s)=block(width:100%,above:lead,below:lead,sticky:true,strong(s))
   let refs=slots.at("bib_entries",default:())
   let notes=slots.at("acknowledgements",default:none)
+  let impact=slots.at("practical-implications",default:none)
+  let body-nodes=slots.body.fields().at("children",default:(slots.body,))
+  let impact-heading(h)=h.func()==heading and {
+    let t=lower(h.body.at("text",default:""))
+    t.contains("application") or t.contains("practical relevance") or t.contains("practical implication") or t.contains("contribution")
+  }
+  let body-with-impact(required:false)={
+    let placed=false
+    for n in body-nodes{
+      n
+      if not placed and impact-heading(n){
+        if has(impact){parbreak();impact;parbreak()}
+        placed=true
+      }
+    }
+    if not placed and (required or has(impact)){
+      band("Practical implications and applications");if has(impact){impact;parbreak()}
+    }
+  }
   let abs=slots.at("abstract",default:none)
   let keys=get("keywords_list",d:())
   let main=part in ("preview","main")
@@ -58,7 +77,7 @@
     show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
     pdf.artifact(content)
   }
-  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
+  show footnote.entry:f=>context{if part!="main" and not query(<source-note>).any(m=>m.value==f.note.location()){f}}
   let art-replay(kind)=context {
     for (i,p) in query(<art-file>).map(m=>m.value).filter(p=>p.kind==kind).enumerate(){
       if i>0{pagebreak(weak:true)}
@@ -81,6 +100,7 @@
   }
   let article-art-source()={
     slots.body
+    if has(impact){impact}
     if has(appendix){appendix}
     if has(table-parts){table-parts}
     if has(fig-parts){fig-parts}
@@ -93,7 +113,7 @@
       let em=a.at("email",default:"")
       if has(em){link("mailto:"+em,em.replace(regex("[@._/+:-]"),m=>m.text+str(sym.zws)));parbreak()}
     }
-    if has(abs){band("Abstract");abs;parbreak()}
+    if has(abs){band("Abstract");if part=="main"{show footnote:f=>[(Footnote text: #f.body)];abs}else{abs};parbreak()}
     if keys.len()>0{[#strong[Keywords:] #keys.join("; ")];parbreak()}
     let nomen=get("notation")
     if has(nomen){band("Notation");nomen;parbreak()}
@@ -104,20 +124,24 @@
         show figure:f=>context{
           if f.kind in (image,table){
             let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
-            block(width:100%,above:6pt,below:6pt,emph([Insert #f.supplement #n here. Export #if f.kind==table{[Separate tables]}else{[Proof of original figure artwork]}.]))
+            block(width:100%,above:6pt,below:6pt,emph([Insert #f.supplement #n here. #if f.kind==table{[Table is supplied separately.]}else{[Figure artwork is supplied separately.]}]))
           }else{f}
         }
         show figure.where(kind:image):set figure(alt:"Figure in separate artwork file.")
         show figure.where(kind:table):set figure(alt:"Table in separate table file.")
-        show table:t=>pdf.artifact(block[Insert unnumbered table here. Export Separate tables.])
+        show table:t=>pdf.artifact(block[Insert unnumbered table here. Table is supplied separately.])
         set par(spacing:lead+6pt)
-        slots.body
-        if has(appendix){band("Appendix");appendix;parbreak()}
+        {
+          show footnote:f=>[(Footnote text: #f.body)]
+          show footnote.entry:none
+          body-with-impact(required:true)
+        }
+        if has(appendix){band("Appendix");show footnote:f=>[(Footnote text: #f.body)];show footnote.entry:none;appendix;parbreak()}
         if has(table-parts){table-parts;parbreak()}
         if has(fig-parts){fig-parts;parbreak()}
       }else{
         set par(spacing:lead+6pt)
-        slots.body
+        body-with-impact()
         if has(appendix){band("Appendix");appendix;parbreak()}
         if has(table-parts){band("Separate tables");table-parts;parbreak()}
         if has(fig-parts){band("Separate figures");fig-parts;parbreak()}

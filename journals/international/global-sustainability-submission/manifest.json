@@ -1,0 +1,160 @@
+{
+  "id": "global-sustainability-submission",
+  "name": {
+    "zh": "《全球可持续性》投稿稿",
+    "en": "Global Sustainability Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Global Sustainability 研究、综述及观点稿，包含技术与非技术摘要、尾注和独立补充材料。",
+    "en": "Research, review and perspective manuscripts for Global Sustainability, with technical and non-technical summaries, endnotes and supplements."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-sustainability-submission/citation.csl",
+  "reference": {
+    "label": "Global Sustainability Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/global-sustainability/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "补充材料需单独提交；完整稿包含补充材料。",
+        "en": "Supplementary material is a separate file. Complete manuscript includes it."
+      },
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "Intelligence Briefing 可不提供摘要。",
+        "en": "Abstracts are optional for an Intelligence Briefing."
+      },
+      "options": [
+        "research",
+        "report",
+        "review",
+        "intelligence",
+        "perspective"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "长篇研究",
+          "en": "Long form Research Paper"
+        },
+        "report": {
+          "zh": "研究简报",
+          "en": "Research Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Paper"
+        },
+        "intelligence": {
+          "zh": "智识简报",
+          "en": "Intelligence Briefing"
+        },
+        "perspective": {
+          "zh": "概念与观点",
+          "en": "Concepts and Perspectives"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文词数（不含图表和参考文献）。",
+        "en": "Words excluding figures, tables and references."
+      }
+    },
+    "social_media_summary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "社交媒体摘要",
+        "en": "Social media summary"
+      },
+      "description": {
+        "zh": "不超过120字符的简短宣传摘要。",
+        "en": "A short promotional summary, up to 120 characters."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求连续行号。",
+        "en": "Continuous line numbers are required for submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "non-technical-summary",
+    "abstract",
+    "technical-summary",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

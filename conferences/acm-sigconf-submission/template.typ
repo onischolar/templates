@@ -24,7 +24,7 @@
   let spaa-cover=spaa and not spaa-brief
   let export-file=meta.at("export_file",default:"standard")
   let supplement=export-file=="supplement"
-  let include-appendix=export-file=="complete" or (venue=="icpe" and b) or (pact and not b) or (venue=="ictir" and b) or (nime and meta.at("nime_separate_appendix",default:false)!=true) or (not spaa-brief and venue not in ("sigmod","multimedia","mmasia","ics","icmr","icpe","hri","pact","hotnets","nime","ictir","iswc"))
+  let include-appendix=export-file=="complete" or (venue=="icpe" and b) or (pact and not b) or (venue=="ictir" and b) or (nime and meta.at("nime_separate_appendix",default:false)!=true) or (not spaa-brief and venue not in ("sigmod","multimedia","mmasia","ics","icmr","icpe","hri","pact","hotnets","nime","ictir","iswc","las","vrst"))
   let category=meta.at("sigmod_type",default:"regular")
   let suffix=if not sigmod {""}else if category=="experiments"{": [Experiments & Analysis]"}else if category=="applications"{": [Data-Intensive & Data Science Application]"}else{""}
   let paper-title=if spaa-brief and not meta.title.contains("Brief Announcement"){"Brief Announcement: "+meta.title}else if spaa and meta.at("spaa_kind",default:"regular")=="full-only" and not meta.title.contains("full paper only"){meta.title+" (full paper only)"}else if ((asiaccs and meta.at("asiaccs_sok",default:false)==true) or (secdev and meta.at("secdev_sok",default:false)==true)) and not meta.title.starts-with("SoK:"){ "SoK: "+meta.title } else if suffix!="" and not meta.title.ends-with(suffix){meta.title+suffix}else if pact and meta.at("pact_tpe",default:false)==true and not meta.title.starts-with("TPE:"){ "TPE: "+meta.title }else{meta.title}
@@ -35,7 +35,7 @@
   let isca-mode=venue=="isca" or isca!=""
   let isca-label=if g("isca_year")==""{[ISCA]}else{[ISCA #g("isca_year")]}
   let review=b or g("review_copy")==true
-  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva","chiir","iticse")
+  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva","chiir","iticse","las")
   let pts=if not spaa and (sigmobile or hotnets or sac or venue=="hotos" or ((venue=="ewsn") and b) or (not (venue=="ewsn") and g("body_10pt")==true)){10pt}else{9pt}
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
@@ -89,7 +89,7 @@
       let pid=if hpdc{g("hpdc_paper_id")}else{g("submission_id")}
       if pid!="" {align(center,text([Paper \##pid],size:12pt))}
     } else if b and not isca-mode and not hri and venue!="hotos" {
-      align(center, text([Anonymous Author(s)], size: if hotnets{14.35pt}else{12pt}))
+      align(center, text(if venue=="las"{[XXXX #linebreak() XXXX]}else{[Anonymous Author(s)]}, size: if hotnets{14.35pt}else{12pt}))
     } else if (sigcse or sac or nime or (venue=="ewsn")) and authors.len()>0 {
       for row in authors.chunks(3) {
         grid(columns: row.map(_ => 1fr), column-gutter: 11pt,
@@ -209,7 +209,7 @@
     heading(numbering: none)[Acknowledgments]
     v(calc.max(0, int(meta.at("acknowledgment_lines", default: 0))) * (pts + 2pt))
   } else {
-    let anon-ack=if (hscc or nime or venue in ("pads","websci","icail","hotos","iswc")) and b{none}else{slots.at("anonymous-acknowledgements",default:none)}
+    let anon-ack=if (hscc or nime or venue in ("pads","websci","icail","hotos","iswc","las","vrst")) and b{none}else{slots.at("anonymous-acknowledgements",default:none)}
     if (not b and "acknowledgements" in slots) or anon-ack not in (none,[],[ ]) or ((secdev or spaa or venue=="cf") and ai != []) {
       heading(numbering:none)[Acknowledgments]
       if not b and "acknowledgements" in slots {slots.acknowledgements;parbreak()}
@@ -245,7 +245,7 @@
     set heading(numbering:"A.1",supplement:[Appendix]);counter(heading).update(0)
     slots.appendix
   }
-  if not include-appendix and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if spaa-brief{[Brief announcements do not allow appendices. Select Complete reading copy to inspect this material.]}else if nime{[Supplementary material omitted from this NIME main paper. Select Separate appendix to export it, or Complete reading copy to inspect everything.]}else if venue=="iswc"{[ISWC Notes and Briefs do not allow appendices. Select Complete reading copy to inspect this material before preparing your submission.]}else if venue=="ictir"{[ICTIR does not publish appendices. Select Complete reading copy to inspect the material, or Separate appendix for your records.]}else if hotnets{[HotNets submissions do not allow appendices. Select Complete reading copy to inspect the material before preparing your submission.]}else if venue=="mmasia"{[ACM Multimedia Asia requires a separate supplementary file. Select Separate appendix to export it for upload.]}else if hri{[Appendix not included in the HRI main paper. Select Separate appendix to export it for upload.]}else if pact{[Supplementary material is not included in this PACT review paper. Select Separate appendix to export it.]}else{[Appendix not included in this venue submission. Select Complete reading copy to inspect it, or Separate appendix where permitted.]})) }
+  if not include-appendix and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if spaa-brief{[Brief announcements do not allow appendices. Select Complete reading copy to inspect this material.]}else if nime{[Supplementary material omitted from this NIME main paper. Select Separate appendix to export it, or Complete reading copy to inspect everything.]}else if venue=="iswc"{[ISWC Notes and Briefs do not allow appendices. Select Complete reading copy to inspect this material before preparing your submission.]}else if venue=="ictir"{[ICTIR does not publish appendices. Select Complete reading copy to inspect the material, or Separate appendix for your records.]}else if hotnets{[HotNets submissions do not allow appendices. Select Complete reading copy to inspect the material before preparing your submission.]}else if venue=="mmasia"{[ACM Multimedia Asia requires a separate supplementary file. Select Separate appendix to export it for upload.]}else if venue=="las"{[Appendices and supporting materials are hosted separately in an online repository.]}else if venue=="vrst"{[Appendices are supplied as separate supplementary material.]}else if hri{[Appendix not included in the HRI main paper. Select Separate appendix to export it for upload.]}else if pact{[Supplementary material is not included in this PACT review paper. Select Separate appendix to export it.]}else{[Appendix not included in this venue submission. Select Complete reading copy to inspect it, or Separate appendix where permitted.]})) }
   }else{
     if venue=="iswc"{block(above:5pt,text(style:"italic")[ISWC Notes and Briefs do not accept appendices. This separate file is for your records only.])}
     place(top+left,scope:"parent",float:true,clearance:6pt,block(width:100%,{set par(justify:false,first-line-indent:0pt);align(center,text(size:17.2pt,font:latin-sans,weight:"bold",hyphenate:false,paper-title))}))

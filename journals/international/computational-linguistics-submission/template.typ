@@ -35,11 +35,12 @@
   set par(justify:true,first-line-indent:(amount:18pt,all:false),leading:lead(10pt),spacing:lead(10pt))
   set heading(numbering:"1.1",supplement:[Section])
   show heading: set text(font:pal,size:11pt,weight:"bold")
-  show heading: set block(above:12pt,below:5pt,sticky:true)
-  show heading: set par(justify:false,first-line-indent:0pt)
+  show heading.where(level:1).or(heading.where(level:2)): set block(above:12pt,below:5pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)): set par(justify:false,first-line-indent:0pt)
   show heading.where(level:1):it=>block(width:100%,sticky:true,[#if it.numbering!=none{numbering("1.",..counter(heading).at(it.location()));h(4pt)}#it.body])
   show heading.where(level:2):set text(size:10pt)
   show heading.where(level:3):set text(size:10pt)
+  show heading.where(level:3):it=>context strong([#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()));h(4pt)}#it.body. ])
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set heading(numbering:none)
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(size:10pt,weight:"regular",style:"italic")
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):h=>emph([#h.body. ])
@@ -83,7 +84,7 @@
     })
   }
   if meta.keywords_list.len()>0 {block(above:3pt,below:6pt,text(size:9pt)[*Keywords:* #meta.keywords_list.join(", ")])}
-  oni-run-in-headings(s("body"),levels:(4,5,6))
+  oni-run-in-headings(s("body"),levels:(3,4,5,6))
   if has(s("appendix")) {
     let ap=s("appendix")
     let nodes=ap.at("children",default:(ap,))
@@ -103,18 +104,18 @@
         show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         if starts.len()==0{heading(level:1,[Appendix])}
-        oni-run-in-headings(nodes.slice(start,stop).join(),levels:(4,5,6))
+        oni-run-in-headings(nodes.slice(start,stop).join(),levels:(3,4,5,6))
       }
     }
   }
-  columns(2,gutter:14pt,{
+  {
     set text(size:9pt)
     set par(first-line-indent:0pt,leading:lead(9pt),spacing:lead(9pt))
     if not blind {section("acknowledgements",[Acknowledgments]);section("funding",[Funding]);section("author-contributions",[Author Contributions])}
     section("competing-interests",[Competing Interests])
     section("data-availability",[Data Availability])
     bib()
-  })
+  }
 }
 
 

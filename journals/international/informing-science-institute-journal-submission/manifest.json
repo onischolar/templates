@@ -1,0 +1,99 @@
+{
+  "id": "informing-science-institute-journal-submission",
+  "name": {
+    "zh": "Informing Science Institute 期刊论文",
+    "en": "Informing Science Institute Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Informing Science Institute 格式的学术期刊投稿及录用稿。",
+    "en": "For submissions and accepted manuscripts following the Informing Science Institute journal format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JITE: Research Article Formatting Instructions",
+    "url": "https://www.informingscience.org/Journals/JITEResearch/ArticleSubmission"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "主稿按匿名开关显示署名；完整核对稿保留原脚注。",
+        "en": "Anonymity controls author identity; the complete checking copy retains native footnotes."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-contribution",
+    "abstract-findings",
+    "abstract-practitioners",
+    "abstract-researchers",
+    "abstract-impact",
+    "abstract-future",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "author-biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}
