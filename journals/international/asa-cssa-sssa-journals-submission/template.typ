@@ -30,7 +30,7 @@
   let serif = ("Times New Roman",) + latin-serif
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: if supp-file {"S1"} else {"1"}, number-align: center + bottom)
-  set text(font: serif, size: 12pt, lang: "en", region: "US", top-edge: .8em, bottom-edge: .2em)
+  set text(font: serif, size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 36pt, all: true), leading: 15.6pt, spacing: 21.6pt, justify: false)
   set par.line(numbering: if supp-file or not meta.at("line_numbers",default:true) {none} else {n => text(font: serif, size: 10pt, str(n))}, numbering-scope: "document", number-margin: left, number-clearance: 12pt, number-align: right)
   set heading(numbering: if numbered { "1.1" } else { none })
@@ -68,12 +68,18 @@
   show footnote: it => [ (#it.body)]
   show footnote.entry: _ => []
   set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
-  let info(label, content) = if content != "" {
+  let info(label, content, required:false) = if content != "" or (required and slots.at("body",default:none) not in (none,[],[ ],"")) {
     heading(numbering: none, outlined: false, label)
     block({
       set par(first-line-indent: 0pt)
       content
     })
+  }
+  let core-ideas()={
+    let core=slots.at("core-ideas",default:none)
+    if not title-page and not supp-file and core not in (none,[],[ ],""){
+      info([Core Ideas],core)
+    }
   }
   v(12pt)
   block(width: 100%, sticky: true, {
@@ -85,6 +91,7 @@
     block(width: 100%, {
       set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
       align(center, authors.map(author).join([, ]))
+      core-ideas()
       if units.len() > 0 {
         v(12pt)
         [Affiliations: ]
@@ -96,6 +103,7 @@
       }
     })
   }
+  if authors.len()==0{core-ideas()}
   let supplement-body() = {
     heading(numbering:none)[Supplemental Material]
     if supp-file {
@@ -160,7 +168,7 @@
     }
     info([Funding], funding)
     info([Author Contributions], contrib)
-    info([Conflict of Interest], conflict)
+    info([Conflict of Interest], conflict, required:true)
     if ids.len() > 0 {
       heading(numbering: none)[ORCID]
       block({

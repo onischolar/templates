@@ -9,7 +9,12 @@
   let units = authors.map(membership).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let value(k) = meta.at(k, default: "")
+  let filled(v)=v not in (none,"",[],[ ],())
+  let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none))
+  let equal=authors.filter(a=>a.at("equal_contribution",default:false))
+
   let journal = value("journal_name")
+  let simple-required=lower(journal) in ("animals","insects")
   let date = value("version_date")
   let version = if journal != "" and date != "" { [Version #date submitted to #journal] }
     else if journal != "" { [Submitted to #journal] } else { [] }
@@ -51,12 +56,12 @@
       text(size: 10pt, weight: "bold", authors.map(a => {
         let markers = if membership(a).len()==0{[]}else{membership(a).map(u=>str(units.position(x=>x==u)+1)).join(",")}
         let suffix = if a.at("corresponding", default: false) { if markers == [] { text("*") } else { text(",*") } } else { [] }
-        [#a.name#super([#markers#suffix])]
+        [#a.name#super([#markers#suffix#if a in equal{[†]}])]
       }).join([, ]))
     }
   }
 
-  set par.line(numbering: n => text(size: 5pt, str(n)), number-align: right,
+  set par.line(numbering: if meta.at("line_numbers",default:true){n => text(size: 5pt, str(n))}else{none}, number-align: right,
     number-margin: right, number-clearance: 13pt, numbering-scope: "document")
   pad(left: inset, {
     show heading: set text(font: latin-serif, weight: "bold")
@@ -76,7 +81,7 @@
     show table: set text(size: 9pt)
     show footnote.entry: set text(size: 8pt)
     show footnote.entry: set par(first-line-indent: 0pt)
-    if units.len() > 0 or contacts.len() > 0 {
+    if units.len() > 0 or contacts.len() > 0 or equal.len()>0 {
       set text(size: 8pt)
       set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
       set par.line(numbering: none)
@@ -88,6 +93,12 @@
       for a in contacts {
         grid(columns: (14pt, 1fr), text("*"), [Correspondence: #a.email])
       }
+      if equal.len()>0 {grid(columns:(14pt,1fr),text("†"),[These authors contributed equally to this work.])}
+    }
+    let simple=slots.at("simple-summary",default:none)
+    if filled(simple) or (simple-required and writing){
+      block(above:11pt,below:6pt,text(weight:"bold")[Simple Summary])
+      if filled(simple){block({set par(first-line-indent:0pt);simple})}
     }
     if "abstract" in slots {
       v(11pt)
@@ -104,24 +115,28 @@
     line(length: 100%, stroke: 0.35pt)
     set heading(numbering: "1.1.")
     slots.body
-    let statement(label, val) = if val != "" {
+    if filled(slots.at("supplementary-materials",default:none)){
+      block(width:100%,sticky:true,strong([Supplementary Materials:]))
+      slots.at("supplementary-materials")
+    }
+    let statement(label, val, required:false) = if filled(val) or (required and writing) {
       block[
         #set par(first-line-indent: 0pt)
         #strong(label) #val
       ]
     }
     if not meta.is_blind {
-      statement([Author Contributions:], value("contributions"))
-      statement([Funding:], value("funding"))
-      statement([Institutional Review Board Statement:], value("ethics"))
-      statement([Informed Consent Statement:], value("consent"))
+      statement([Author Contributions:], value("contributions"),required:true)
+      statement([Funding:], value("funding"),required:true)
+      statement([Institutional Review Board Statement:], value("ethics"),required:true)
+      statement([Informed Consent Statement:], value("consent"),required:true)
     }
-    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }))
+    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }),required:true)
     if not meta.is_blind and "acknowledgements" in slots {
       heading(numbering: none)[Acknowledgments]
       slots.acknowledgements
     }
-    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }))
+    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }),required:true)
     if "appendix" in slots {
       heading(numbering: none)[Appendix]
       counter(heading).update(0)

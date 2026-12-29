@@ -1,0 +1,179 @@
+{
+  "id": "chemical-society-reviews-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "化学学会评论投稿",
+    "en": "Chemical Society Reviews manuscript"
+  },
+  "description": {
+    "zh": "化学学会评论期刊投稿稿，保留必需专用栏目及补材分件。",
+    "en": "Manuscripts for Chemical Society Reviews, including the journal-specific submission section and separate supporting information."
+  },
+  "reference": {
+    "label": "Chemical Society Reviews Author guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/chem-soc-rev"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemical-society-reviews-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Export supporting information, TOC graphic/text, the journal-specific statement or cover letter separately.",
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "key-learning-points",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "key-learning-points": {
+          "zh": "核心学习要点",
+          "en": "Key learning points"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript type.",
+      "options": [
+        "Tutorial review",
+        "Review",
+        "Viewpoint"
+      ],
+      "optionLabels": {
+        "Tutorial review": {
+          "zh": "教程综述",
+          "en": "Tutorial review"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        }
+      },
+      "default": "Tutorial review",
+      "setup": true
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突情况",
+        "en": "Competing interests status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Supply declaration"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "只有确无利益冲突时选择无；否则填写利益冲突声明。",
+        "en": "Select None only if true. Otherwise supply a conflicts of interest statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-learning-points",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

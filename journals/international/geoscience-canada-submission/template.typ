@@ -15,11 +15,13 @@
   set document(title:title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:lang,top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(justify:false,leading:8.7pt,spacing:8.7pt)
+  let lead=if mode=="manuscript"{15.6pt}else{8.7pt}
+  set par(justify:false,leading:lead,spacing:lead)
+  set par.line(numbering:"1",numbering-scope:"document") if mode=="manuscript" and m("line_numbers",default:true)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading.where(level:1):h=>block(width:100%,above:13pt,below:8.7pt,sticky:true,upper(h.body))
-  show heading:set block(width:100%,above:13pt,below:8.7pt,sticky:true)
+  show heading.where(level:1):h=>block(width:100%,above:lead+5pt,below:lead,sticky:true,upper(h.body))
+  show heading:set block(width:100%,above:lead+5pt,below:lead,sticky:true)
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"bold",style:"italic")
   show heading.where(level:4):set text(weight:"bold",style:"italic")
@@ -80,11 +82,11 @@
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,num:[#f.supplement #n],body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<gc-art>])
       if not source-only{
-        block(width:100%,if f.kind==table{tr([\[#f.supplement #n is included in the separate Tables export.\]],[\[#f.supplement #n figure dans le fichier de tableaux séparé.\]])}else{tr([\[#f.supplement #n is included in the separate Figures export.\]],[\[#f.supplement #n figure dans le fichier d’illustrations séparé.\]])})
+        block(width:100%,if f.kind==table{if mode=="manuscript"{tr([\[#f.supplement #n is included after References.\]],[\[#f.supplement #n figure après les Références.\]])}else{tr([\[#f.supplement #n is included in the separate Tables export.\]],[\[#f.supplement #n figure dans le fichier de tableaux séparé.\]])}}else{if mode=="manuscript"{tr([\[#f.supplement #n is included after References.\]],[\[#f.supplement #n figure après les Références.\]])}else{tr([\[#f.supplement #n is included in the separate Figures export.\]],[\[#f.supplement #n figure dans le fichier d’illustrations séparé.\]])}})
       }
     }
     show table:t=>{
-      pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<gc-art>#if not source-only{block(width:100%,tr([\[This table is included in the separate Tables export.\]],[\[Ce tableau figure dans le fichier de tableaux séparé.\]]))}])
+      pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<gc-art>#if not source-only{block(width:100%,if mode=="manuscript"{tr([\[This table is included after References.\]],[\[Ce tableau figure après les Références.\]])}else{tr([\[This table is included in the separate Tables export.\]],[\[Ce tableau figure dans le fichier de tableaux séparé.\]])})}])
     }
     if source-only{
       show figure.where(kind:"algorithm").or(figure.where(kind:"theorem"),figure.where(kind:"lemma"),figure.where(kind:"proposition"),figure.where(kind:"corollary"),figure.where(kind:"definition"),figure.where(kind:"example"),figure.where(kind:"remark"),figure.where(kind:"proof")):none
@@ -94,16 +96,18 @@
     }else{doc}
   }
   show footnote.entry:e=>context if (mode not in ("tables","figures") or not query(<gc-source-note>).any(m=>m.value==e.note.location())) and not query(<gc-omitted-note>).any(m=>m.value==e.note.location()){e}
-  let replay(kind,legends:false)=context{
+  let replay(kind,legends:false,labels-only:false)=context{
     for (i,item) in query(<gc-art>).map(x=>x.value).filter(x=>x.kind==kind).enumerate(){
       if i>0 and not legends{pagebreak(weak:true)}
-      let cap=if has(item.num) or has(item.title){block(width:100%,above:8pt,below:6pt,sticky:kind==table,[#strong(item.num). #item.title])}else{none}
+      let cap=if has(item.num) or has(item.title){block(width:100%,above:8pt,below:6pt,sticky:kind==table,if labels-only{strong(item.num)}else{[#strong(item.num). #item.title]})}else{none}
       if kind==table and legends{cap}else if kind==table{cap;item.body}
       else if legends{cap}
       else{v(6pt);align(center,item.body);cap}
-      if has(item.translated){block(width:100%,item.translated)}
-      if has(item.note){block(width:100%,item.note)}
-      if has(item.footnotes){item.footnotes}
+      if not labels-only and has(item.translated){block(width:100%,item.translated)}
+      if not (legends and mode=="manuscript"){
+        if has(item.note){block(width:100%,item.note)}
+        if has(item.footnotes){item.footnotes}
+      }
     }
   }
   let source()={s("body");s("figures");s("tables");appendix()}
@@ -128,10 +132,10 @@
     }
     if has(s("bibliography")) or has(s("bib_manual")){
       heading(numbering:none,tr([References],[Références]))
-      if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:6mm)}
+      if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:6mm)}
       else{s("bib_manual")}
     }
-    if mode=="manuscript"{
+    if mode in ("manuscript","accepted"){
       context if query(<gc-art>).any(v=>v.value.kind==image){
         heading(numbering:none,tr([Figure captions],[Légendes des figures]))
         replay(image,legends:true)
@@ -140,6 +144,10 @@
         pagebreak(weak:true)
         heading(numbering:none,tr([Table captions],[Légendes des tableaux]))
         replay(table,legends:true)
+      }
+      if mode=="manuscript"{
+        context if query(<gc-art>).any(v=>v.value.kind==image){pagebreak(weak:true);replay(image,labels-only:true)}
+        context if query(<gc-art>).any(v=>v.value.kind==table){pagebreak(weak:true);replay(table,labels-only:true)}
       }
     }
   }

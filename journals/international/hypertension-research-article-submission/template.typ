@@ -24,7 +24,8 @@
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.caption:set block(width:100%)
   show figure.caption.where(position:top):set block(sticky:true,below:7pt)
-  set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt))
+  set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:7.8pt))
+  show table.cell: set par(leading:lead,spacing:lead)
   show footnote.entry:set par(leading:lead,spacing:lead,first-line-indent:0pt)
   let field(label,value,level:1)=if has(value){heading(level:level,numbering:none,label);value;parbreak()}
   let pair(label,value)=if has(value){[*#label:* #value];parbreak()}

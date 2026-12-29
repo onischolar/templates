@@ -77,6 +77,9 @@
   let flow(x,levels:()) = {
     if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
   }
+  let bio()=if named{
+    if has(s("vitae")){heading(numbering:none)[Author biographies];s("vitae")}
+  }
   let private() = {
     section("Acknowledgments","acknowledgements")
     section("Author contributions","author-contributions")
@@ -146,7 +149,8 @@
       show table:t=>if k==table{context{pdf.artifact([#metadata((raw:true,body:t))<export-art>])}}
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
-      pdf.artifact([#s("body") #s("tables") #s("figures")])
+      show pagebreak:none
+      pdf.artifact([#s("body") #s("tables") #s("figures") #appendix()])
     }
     counter(footnote).update(0)
     context for (i,x) in query(<export-art>).map(m=>m.value).enumerate(){
@@ -154,6 +158,9 @@
       if x.raw{x.body;continue}
       if legends{
         block(width:100%,above:8pt,[#if x.n!=none{strong([#x.supplement #x.n. ])}#x.title])
+      }else if k==table{
+        if x.n!=none or x.title!=none{block(width:100%,below:6pt,sticky:true,[#if x.n!=none{strong([#x.supplement #x.n: ])}#if x.title!=none{x.title}])}
+        x.body
       }else{
         figure(x.body,kind:k,supplement:x.supplement,numbering:if x.n==none{none}else{n=>x.n},caption:x.title,alt:x.alt)
       }
@@ -162,7 +169,8 @@
       x.footnotes
     }
   }
-  if mode=="title" {first-title(); if named {ident();private()}}
+  if mode=="vitae"{first-title();bio()}
+  else if mode=="title" {first-title(); if named {ident();private()}}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
@@ -179,12 +187,12 @@
       appendix()
     if not named {section("Data availability","data-availability-blind")}else{section("Anonymous data availability","data-availability-blind")}
     if named{private()}
-    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named and available("ai-declaration-blind"){"ai-declaration-blind"}else if available("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"})
+    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named{"ai-declaration-blind"}else if available("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"})
     refs()
     section("Tables","tables")
     section("Figures","figures")
     section("Figure legends","figure-legends")
-    if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
+    if mode=="review-copy" {bio();section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
   }
 
   // Non-empty sections left out of a submission variant must remain findable.
@@ -193,6 +201,7 @@
   if meta.at("document_part",default:"manuscript")=="manuscript" {
     let lang=meta.at("lang",default:"en-US")
     let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
+    if named and omitted-slot("vitae") {omission-notice(localized("Author biographies are submitted separately. Select Author biographies to export them.","作者简介需另交，请选择独立作者简介导出。","作者簡介需另交，請選擇獨立作者簡介匯出。"))}
     if omitted-slot("supplement") {omission-notice(localized("Supplementary material is not included in this manuscript. Select Supplementary material to view or export it.","本稿件不包含补充材料。请选择“独立补材”查看或导出。","本稿件不包含補充資料。請選擇「獨立補充資料」查看或匯出。"))}
     if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately. Select Highlights to view or export them.","研究亮点需单独提交。请选择“研究亮点”查看或导出。","研究亮點需獨立提交。請選擇「研究亮點」查看或匯出。"))}
     if omitted-slot("graphical-abstract") {omission-notice(localized("The graphical abstract is submitted separately. Select Graphical abstract to view or export it.","图形摘要需单独提交。请选择“图形摘要”查看或导出。","圖形摘要需獨立提交。请選擇「圖形摘要」查看或匯出。"))}

@@ -1,8 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  show:oni-academic-defaults.with(table-align:left)
-  show:oni-figures
+  show:oni-academic-defaults.with(table-align:left); show:oni-figures
   let has(v)=v not in (none,"",[],[ ],())
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
@@ -69,7 +68,6 @@
     }
     if abstract and has(s("abstract")){heading(numbering:none)[Abstract];s("abstract")}
     if abstract and meta.keywords_list.len()>0{block(width:100%,above:lead)[#strong[Keywords:] #meta.keywords_list.sorted(key:lower).join(", ")]}
-
   }
   let refs()=if has(s("bibliography")){
     pagebreak(weak:true)
@@ -195,7 +193,6 @@
   }
   let supporting()={
     if named{section("author-information",[Author information]);section("open-science",[Open Science information]);section("cover-letter",[Cover letter])}
-
   }
   let support-present=(named and ("author-information","open-science","cover-letter").any(k=>has(s(k))))
   let supplement()=if has(s("supplementary")){
@@ -230,18 +227,21 @@
     if has(s("body")){pagebreak(weak:true)}
     capture()
     section("conclusions",[Conclusions])
-    
     if (named and has(s("acknowledgements"))) or has(safe("ai-declaration")){heading(numbering:none)[Acknowledgements];if named{s("acknowledgements")};if has(safe("ai-declaration")){block(width:100%)[#strong[AI-assisted technologies:] #safe("ai-declaration")]}}
-    if named{section("funding",[Funding]);section("author-contributions",[Author contributions])}
-    if named and not has(s("funding")){heading(numbering:none)[Funding]}
-    if not has(safe("competing-interests")){heading(numbering:none)[Declaration of interest]}
+    if named{
+      heading(numbering:none)[Funding]
+      if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]}else{[Supply the funding statement or confirm that no specific grant was received before submission.]}
+      section("author-contributions",[Author contributions])
+    }
+    if not has(safe("competing-interests")){
+      heading(numbering:none)[Declaration of interest]
+      if g("coi_status")=="none"{[The authors declare no competing interests.]}else{[Supply or confirm the declaration of interest before submission.]}
+    }
     statement("data-availability",[Data availability])
     statement("competing-interests",[Declaration of conflicts of interest])
     statement("ethics",[Ethical approval])
-
     section("voucher-information",[Voucher specimens])
     refs()
-    
     appendix()
     table-index()
     if mode=="complete"{artwork(table)}

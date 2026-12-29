@@ -21,11 +21,11 @@
     #if h.level==1{strong(h.body)}else if h.level==2{strong(emph(h.body))}else{emph(h.body)}
   ]))
   set figure(gap:6pt)
-  show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.caption:set block(width:100%)
   show figure.caption.where(position:top):set block(sticky:true,below:7pt)
-  set table(stroke:none,align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt))
+  show table.cell: set par(leading:lead,spacing:lead)
+  set table(stroke:none,align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:7.8pt))
   show footnote.entry:set par(leading:lead,spacing:lead,first-line-indent:0pt)
   let field(label,value,level:1)=if has(value){heading(level:level,numbering:none,label);value;parbreak()}
   let pair(label,value)=if has(value){[*#label:* #value];parbreak()}

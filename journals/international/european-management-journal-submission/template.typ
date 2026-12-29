@@ -7,7 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
-  let named= not meta.is_blind and mode in ("title","review-copy","manuscript")
+  let named= not meta.is_blind and mode in ("title","review-copy","manuscript","vitae")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
@@ -41,14 +41,21 @@
   }
   let identity()=if named{
     set par(first-line-indent:0pt)
-    for (i,a) in people.enumerate(){
-      block([#strong(a.name)#if i==0 and present("present-address"){footnote(s("present-address"))}])
-      let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
-      if units.len()>0{block(units.join("; "))}
-      for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:"")){
-        if has(v){block(v)}
+    let aff(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
+    let units=people.map(aff).flatten().dedup()
+    if people.len()>0{
+      block(width:100%,people.enumerate().map(((i,a))=>[
+        #strong(a.name)#if aff(a).len()>0{super(aff(a).map(u=>numbering("a",units.position(v=>v==u)+1)).join(","))}
+        #if a.at("corresponding",default:false){super("*")}
+        #if i==0 and present("present-address"){footnote(s("present-address"))}
+      ]).join([, ]))
+      for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
+      for a in people {
+        let details=(a.at("address",default:""),a.at("email",default:""),a.at("phone",default:"")).filter(has)
+        if details.len()>0 or a.at("corresponding",default:false){
+          block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if details.len()>0{[: #details.join("; ")]}])
+        }
       }
-      if a.at("corresponding",default:false){block([Corresponding author])}
     }
     section("Correspondence","contact-details")
   }
@@ -146,8 +153,12 @@
       section("Data availability","data-availability")
     }
   }
+  let bio()=if named{
+    if has(s("vitae")){heading(numbering:none)[Author biographies];s("vitae")}
+  }
   let separate(k,en,zh,tw)=if present(k){notice(en,zh,tw)}
-  if mode=="title"{title-fields()}
+  if mode=="vitae"{title();bio()}
+  else if mode=="title"{title-fields()}
   else if mode=="figures"{
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
@@ -184,14 +195,16 @@
       section("Consent for publication","consent-publication")
       section("Author note","author-note")
     }
-    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named and present("anonymous-ai-declaration"){"anonymous-ai-declaration"}else if present("ai-declaration"){"ai-declaration"}else{"anonymous-ai-declaration"})
+    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named{"anonymous-ai-declaration"}else if present("ai-declaration"){"ai-declaration"}else{"anonymous-ai-declaration"})
     refs()
     if mode=="manuscript"{deferred(image)}
     if mode=="review-copy"{
+      bio()
       section("Supplementary material","supplement")
       section("Highlights","highlights")
       section("Graphical abstract","graphical-abstract")
     }else{
+      if named and present("vitae"){notice("Author biographies are submitted separately. Select Author biographies to export them.","作者简介另交，请选择独立作者简介导出。","作者簡介另交，請選擇獨立作者簡介匯出。")}
       separate("supplement","Select Separate supplementary material to export the supplemental file.","补充材料需单独提交，请选择独立补充材料导出。","補充資料須另交，請選擇獨立補充資料匯出。")
       separate("highlights","Select Highlights to export the separate highlights file.","研究亮点需另交，请选择研究亮点导出。","研究亮點須另交，請選擇研究亮點匯出。")
       separate("graphical-abstract","Select Graphical abstract to export the separate graphical abstract.","图形摘要需另交，请选择图形摘要导出。","圖形摘要須另交，請選擇圖形摘要匯出。")

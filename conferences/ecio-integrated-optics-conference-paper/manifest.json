@@ -1,0 +1,54 @@
+{
+  "id": "ecio-integrated-optics-conference-paper",
+  "name": {
+    "zh": "欧洲集成光学大会（ECIO）论文",
+    "en": "European Conference on Integrated Optics (ECIO) Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲集成光学大会（ECIO）论文投稿稿件。",
+    "en": "Technical papers for the European Conference on Integrated Optics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecio-integrated-optics-conference-paper/references.csl",
+  "reference": {
+    "label": "ECIO 2027 Instructions for Authors and Paper Template",
+    "url": "https://ecio-conference.org/instructions-for-authors/"
+  },
+  "params": {
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": {
+        "zh": "填写当届会议年份，例如 2027。",
+        "en": "Conference year, e.g. 2027."
+      },
+      "default": "2027",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

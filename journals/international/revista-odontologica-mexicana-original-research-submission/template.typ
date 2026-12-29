@@ -11,7 +11,7 @@
   let en=meta.lang_code.starts-with("en")
   let tr(es,eng)=if en{eng}else{es}
   set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(paper:"us-letter",margin:(x:25.4mm,y:30mm),numbering:"1",number-align:bottom+right)
+  set page(paper:"us-letter",margin:(x:30mm,y:25mm),numbering:"1",number-align:bottom+right)
   set text(font:("Arial",)+latin-sans,size:12pt,lang:if en{"en"}else{"es"},top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
   set heading(numbering:none)
@@ -133,39 +133,62 @@
     heading(numbering:none,tr([Referencias bibliográficas],[References]))
     render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:0pt)
   }
-  let capture(content,source-only:false)={
-    show figure.where(kind:image):f=>context{
-      let p=oni-parts(f)
-      if p==none{return f}
-      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-      let num=[#f.supplement #n]
-      pdf.artifact([#metadata((num:num,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<rom-art>])
-      if not source-only{
-        block(width:100%,above:6pt,below:6pt,[
-          #tr([Insertar #num aquí; la imagen se exporta en «Figuras independientes».],[Insert #num here; the image is included in the separate figures export.])
-          #if has(p.title){parbreak();strong(num);[. ];p.title}
-          #if has(p.translated){parbreak();p.translated}
-          #if has(p.note){parbreak();p.note}
-          #if has(p.footnotes){p.footnotes}
-        ])
-      }
+  let record(f,source-only:false)=context{
+    let p=oni-parts(f)
+    if p==none{return f}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    let num=[#f.supplement #n]
+    pdf.artifact([#metadata((kind:f.kind,num:num,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<rom-art>])
+    if not source-only{
+      block(width:100%,above:6pt,below:6pt,if f.kind==image{
+        tr([Insertar #num aquí; el pie de figura aparece después de las referencias. La imagen se exporta en «Figuras independientes».],[Insert #num here; the caption follows the references. The image is in the separate figures export.])
+      }else{tr([Insertar #num aquí; la tabla aparece después de las referencias.],[Insert #num here; the table follows the references.])})
     }
+  }
+  let record-table(t)={
+    pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<rom-art>
+      #block(width:100%,above:6pt,below:6pt,tr([Insertar tabla aquí; aparece después de las referencias.],[Insert table here; it follows the references.]))])
+  }
+  let capture(content,source-only:false)={
+    show figure.where(kind:image):f=>record(f,source-only:source-only)
+    show figure.where(kind:table):f=>if not source-only{record(f)}
+    show table:t=>if not source-only{record-table(t)}
     if source-only{
-      show figure.where(kind:table):none
-      show table:none
       show selector(text).or(raw,quote,heading,ref,math.equation,list,enum,parbreak):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<rom-source-note>])}
       pdf.artifact(content)
     }else{content}
   }
+  let caption(item)={
+    if has(item.title) or has(item.num){
+      block(width:100%,sticky:true,above:6pt,below:5pt)[#if has(item.num){strong(item.num)} #if has(item.title){item.title}]
+    }
+    if has(item.translated){block(width:100%,sticky:true,below:5pt,item.translated)}
+  }
+  let notes(item)={
+    if has(item.note){block(width:100%,above:5pt,item.note)}
+    if has(item.footnotes){item.footnotes}
+  }
   let artwork()=context{
-    for (i,item) in query(<rom-art>).map(x=>x.value).enumerate(){
+    for (i,item) in query(<rom-art>).map(x=>x.value).filter(x=>x.kind==image).enumerate(){
       if i>0{pagebreak(weak:true)}
       align(center,item.body)
-      block(width:100%,align(left,[#strong(item.num) #item.title]))
-      if has(item.translated){item.translated}
-      if has(item.note){item.note}
-      if has(item.footnotes){item.footnotes}
+      caption(item);notes(item)
+    }
+  }
+  let postrefs()=context{
+    let entries=query(<rom-art>).map(x=>x.value)
+    let ts=entries.filter(x=>x.kind==table)
+    let fs=entries.filter(x=>x.kind==image)
+    if ts.len()>0{
+      pagebreak(weak:true)
+      heading(numbering:none,tr([Tablas],[Tables]))
+      for item in ts{caption(item);block(width:100%,breakable:true,item.body);notes(item);parbreak()}
+    }
+    if fs.len()>0{
+      pagebreak(weak:true)
+      heading(numbering:none,tr([Pies de figura],[Figure legends]))
+      for item in fs{caption(item);notes(item);parbreak()}
     }
   }
   show footnote.entry:e=>context if mode!="figures" or not query(<rom-source-note>).any(m=>m.value==e.note.location()){e}
@@ -176,10 +199,23 @@
     capture(content-main(),source-only:true)
   }
   else{
-    titleblock();identities()
-    abstract("es");abstract("en")
+    let lang-present(k)=has(title-for(k)) or has(s("abstract-"+k)) or has(m("keywords_"+k)) or (k==if en{"en"}else{"es"}) and (has(s("abstract")) or meta.keywords_list.len()>0) or ("background","objective","methods","results","conclusions").any(q=>has(s("abstract-"+k+"-"+q)) or (k==if en{"en"}else{"es"}) and has(s("abstract-"+q)))
+    let first=true
+    for k in ("es","en"){
+      if lang-present(k){
+        if not first{pagebreak(weak:true)}
+        let t=title-for(k)
+        if has(t){block(width:100%,sticky:true,above:6pt,below:8.7pt,align(center,strong(t)))}
+        if first{if has(m("short_title")){block(width:100%,align(center,m("short_title")))};identities()}
+        abstract(k)
+        first=false
+      }
+    }
+    if first{identities()}
+    if ("body","conclusion","conclusions","figures","tables","appendix","bibliography").any(k=>has(s(k))){pagebreak(weak:true)}
     if mode=="complete"{content-main()}else{capture(content-main())}
     declarations();refs()
+    if mode!="complete"{postrefs()}
     if mode=="complete" and named and has(s("cover-letter")){pagebreak(weak:true);cover()}
     else if named and has(s("cover-letter")){block(width:100%,tr([La carta de presentación se incluye en la exportación independiente.],[The cover letter is included in the separate export.]))}
   }

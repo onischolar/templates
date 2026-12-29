@@ -192,7 +192,7 @@
     sec("tables",[Tables])
     sec("figures",[Figures])
     render-appendix()
-    sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
+    sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
     if part == "main" {

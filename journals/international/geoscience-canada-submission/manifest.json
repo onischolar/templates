@@ -24,14 +24,15 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "选择投稿主稿、完整核对稿或独立图表。",
-        "en": "Choose manuscript, complete copy, separate figures, or separate tables."
+        "zh": "初稿文末附全部图表；录用后主稿仅附图表清单，另导图表。",
+        "en": "Review PDF includes all figures and tables at the end; accepted manuscript includes captions and separate artwork."
       },
       "options": [
         "manuscript",
         "complete",
         "figures",
-        "tables"
+        "tables",
+        "accepted"
       ],
       "optionLabels": {
         "manuscript": {
@@ -49,6 +50,10 @@
         "tables": {
           "zh": "独立表格",
           "en": "Tables"
+        },
+        "accepted": {
+          "zh": "录用后主稿",
+          "en": "Accepted manuscript"
         }
       },
       "default": "manuscript"
@@ -64,6 +69,18 @@
         "en": "Mailing address of the corresponding author, including the postal code."
       },
       "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Sequential line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿需连续行号，无障碍核对时可关闭。",
+        "en": "Required for review; turn off for accessible proofreading."
+      },
+      "default": true
     }
   },
   "slotOrder": [

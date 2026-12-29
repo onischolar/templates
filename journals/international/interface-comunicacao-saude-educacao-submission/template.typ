@@ -20,7 +20,7 @@
   show heading: set block(width: 100%, above: 15pt, below: 6pt, sticky: true)
   show heading.where(level: 2): set text(weight: "regular", style: "normal")
   show heading.where(level: 3).or(heading.where(level: 4)).or(heading.where(level: 5)): set text(weight: "regular", style: "normal")
-  show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)).or(heading.where(level: 5)): h => block(width: 100%, inset: (left: (h.depth - 2) * .5cm), above: 12pt, below: 6pt, sticky: true)[\[#h.body\]]
+  show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)).or(heading.where(level: 5)): h => block(width: 100%, inset: (left: (h.depth - 2) * .65cm), above: 12pt, below: 6pt, sticky: true)[\[#h.body\]]
   set footnote(numbering: "(a)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 1.5pt, spacing: 1.5pt)
@@ -169,7 +169,7 @@
     show heading.where(level: 1): h => context {
       block(width: 100%, sticky: true, above: 12pt, below: 6pt)[#label #numbering(h.numbering, ..counter(heading).at(h.location())) — #h.body]
     }
-    show heading.where(level: 2).or(heading.where(level: 3)): h => h
+    show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)).or(heading.where(level: 5)): h => h
     let content = s(k)
     if not content.at("children", default: (content,)).any(x => x.func() == heading and x.depth == 1) { heading(label) }
     content

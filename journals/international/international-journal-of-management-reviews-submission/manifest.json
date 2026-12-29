@@ -1,0 +1,88 @@
+{
+  "id": "international-journal-of-management-reviews-submission",
+  "name": {
+    "zh": "《国际管理评论杂志》投稿",
+    "en": "International Journal of Management Reviews Submission"
+  },
+  "description": {
+    "zh": "适用于《国际管理评论杂志》的综述、方法论文与短篇论评投稿。",
+    "en": "Review, methodology and debate essay submissions for International Journal of Management Reviews."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-management-reviews-submission/references.csl",
+  "reference": {
+    "label": "International Journal of Management Reviews Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682370/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "选择主稿、标题页、图表副本、独立附录或完整核对稿。",
+        "en": "Choose the manuscript, title page, illustrations, separate supporting information or complete check copy."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "illustrations",
+        "supporting",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "illustrations": {
+          "zh": "图表副本",
+          "en": "Illustrations"
+        },
+        "supporting": {
+          "zh": "独立附录及补充材料",
+          "en": "Supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "correspondence",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "correspondence",
+      "competing-interests"
+    ]
+  },
+  "class": "article"
+}

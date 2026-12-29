@@ -14,12 +14,12 @@
   set document(title:title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:lang,top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(justify:false,leading:8.7pt,spacing:8.7pt)
-  set par.line(numbering:"1",numbering-scope:"document") if mode=="manuscript" and m("line_numbers",default:true)
+  set par(justify:false,leading:8.7pt,spacing:29.4pt)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1):set text(size:12pt,weight:"bold")
-  show heading:set block(width:100%,above:13pt,below:8.7pt,sticky:true)
+  show heading:set block(width:100%,above:29.4pt,below:29.4pt,sticky:true)
+  show math.equation.where(block:true):set block(above:29.4pt,below:29.4pt)
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"bold",style:"italic")
   show heading.where(level:4):set text(weight:"bold",style:"italic")
@@ -51,7 +51,6 @@
     
   }
   let abstracts()={
-    field([Highlights],s("highlights"))
     field([Abstract],s("abstract"))
     let species=m("species_keywords").split(regex(" *; *")).filter(has)
     let ks=m("keywords_list",default:()).filter(x=>not species.contains(x)).sorted(key:x=>lower(x))
@@ -66,7 +65,7 @@
         counter(figure.where(kind:table)).update(0)
         counter(figure.where(kind:image)).update(0)
         counter(math.equation).update(0)
-        context block(width:100%,sticky:true,[Appendix #counter(heading).display("A") #h.body])
+        context block(width:100%,above:29.4pt,below:29.4pt,sticky:true,[Appendix #counter(heading).display("A") #h.body])
       }
       show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
       show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
@@ -97,7 +96,7 @@
   show footnote.entry:e=>context if mode!="figures" or not query(<sf-source-note>).any(m=>m.value==e.note.location()){e}
   let replay(kind,legends:false)=context{
     for (i,item) in query(<sf-art>).map(x=>x.value).filter(x=>x.kind==kind).enumerate(){
-      if (i>0 or kind==table) and not legends{pagebreak(weak:true)}
+      if i>0 or (kind==table and not legends){pagebreak(weak:true)}
       let cap=if has(item.num) or has(item.title){block(width:100%,above:8pt,below:6pt,sticky:kind==table,[#strong(item.num). #item.title])}else{none}
       if kind==table and legends{cap}else if kind==table{cap;item.body}
       else if legends{cap}
@@ -144,6 +143,8 @@
   }else{
     title-page()
     if has(s("abstract")) or has(s("highlights")){pagebreak(weak:true)}
+    field([Highlights],s("highlights"))
+    set par.line(numbering:"1",numbering-scope:"document") if mode=="manuscript" and m("line_numbers",default:true)
     abstracts()
     if has(s("body")) and (has(s("abstract")) or has(s("highlights"))){pagebreak(weak:true)}
     if mode=="complete"{source()}else{capture(source())}

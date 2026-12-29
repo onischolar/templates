@@ -1,0 +1,235 @@
+{
+  "id": "mmwr-serial-report-submission",
+  "name": {
+    "zh": "CDC MMWR 连续报告投稿稿",
+    "en": "MMWR Serial Report Manuscript"
+  },
+  "description": {
+    "zh": "适用于 MMWR Surveillance Summaries 和 Recommendations and Reports 连续报告投稿。",
+    "en": "Serial report submissions to MMWR Surveillance Summaries and MMWR Recommendations and Reports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mmwr-serial-report-submission/references.csl",
+  "reference": {
+    "label": "MMWR Serial Reports Instructions for Authors",
+    "url": "https://www.cdc.gov/mmwr/author_guide_rrss.html"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿正文不含图表原件；图表自动独立导出，完整核对稿保全。",
+        "en": "Main text excludes artwork and tables; choose the separate file modes or a complete review copy."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按署名顺序用分号隔开，例如 MD; PhD。",
+        "en": "Separate academic degrees in byline order, e.g., MD; PhD."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "report_type": {
+      "type": "string",
+      "default": "surveillance",
+      "setup": true,
+      "label": {
+        "zh": "报告类型",
+        "en": "Serial report type"
+      },
+      "description": {
+        "zh": "监测综述用六段摘要；建议与报告用275词以内概要。",
+        "en": "Surveillance Summaries use six abstract headings; Recommendations and Reports use a summary of up to 275 words."
+      },
+      "options": [
+        "surveillance",
+        "recommendations"
+      ],
+      "optionLabels": {
+        "surveillance": {
+          "zh": "监测综述",
+          "en": "Surveillance Summary"
+        },
+        "recommendations": {
+          "zh": "建议与报告",
+          "en": "Recommendations and Report"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "problem-condition",
+    "reporting-period",
+    "system-description",
+    "abstract-results",
+    "interpretation",
+    "public-health-action",
+    "introduction",
+    "methods",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "author_degrees",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

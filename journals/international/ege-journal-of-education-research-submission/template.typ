@@ -13,7 +13,7 @@
   let combine(a,b)=if has(a) and has(b){a;parbreak();b}else if has(a){a}else{b}
   let aff(a)=a.affiliation_list.map(u=>u.name).filter(has).dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false))
-  let primary=if contacts.len()>0{contacts}else if authors.len()>0{(authors.first(),)}else{()}
+  let star=if has(s("author-note")){"**"}else{"*"}
   let title-en=if tr{g("title_en")}else{meta.title}
   let title-tr=if tr{meta.title}else{g("title_tr")}
   let en=if tr{s("abstract-en")}else{combine(s("abstract"),s("abstract-en"))}
@@ -52,19 +52,32 @@
     set par(justify:false,first-line-indent:0pt,leading:3pt,spacing:3pt)
     align(left,text(weight:"bold",fill:rgb("#2a2a65"),size:if lang=="tr"{11pt}else{11pt},lang:lang,t))
   })}
-  let authorinfo()=if named{block(width:100%,above:6pt,below:10pt,{
-    set text(size:10pt)
-    set par(justify:false,first-line-indent:0pt,leading:1.5pt,spacing:5pt)
-    for (i,a) in authors.enumerate(){
-      [#(i+1)]
-      if aff(a).len()>0{[, #aff(a).join("; ")]}
-      if has(a.at("email",default:"")){[, #a.email]}
-      if has(a.at("orcid",default:"")){[ ORCID: #a.orcid]}
-      if a in primary{l([ (Sorumlu Yazar)],[ (Corresponding Author)])}
-      parbreak()
-    }
-    s("correspondence");s("author-note")
-  })}
+  show footnote.entry:set text(size:8pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt,justify:false)
+  let authorline()=if named and authors.len()>0{
+    block(width:100%,below:6pt,text(size:10pt,{
+      for (i,a) in authors.enumerate(){
+        if i>0{[, ]}
+        a.name
+        if a in contacts{
+          if a==contacts.first(){
+            footnote(numbering:n=>star,[
+              #l([Sorumlu Yazar / Corresponding Author],[Corresponding Author / Sorumlu Yazar])
+              #if has(s("correspondence")){[ — #s("correspondence")]}
+            ])
+          }else{super(star)}
+        }
+        let details=aff(a)
+        if has(a.at("email",default:"")){details.push(a.email)}
+        let orcid=a.at("orcid",default:"")
+        if has(orcid){details.push("ORCID: "+orcid)}
+        footnote(numbering:n=>str(i+1),if details.len()>0{details.join(", ")}else{a.name})
+      }
+      if contacts.len()==0 and has(s("correspondence")){
+        footnote(numbering:n=>star,s("correspondence"))
+      }
+    }))
+  }
   let article-kind(lang)=if g("article_type",d:"research")=="review"{if lang=="tr"{[Derleme]}else{[Review Article]}}else{if lang=="tr"{[Araştırma Makalesi]}else{[Research Article]}}
   let abstractpart(c,keys,lang)=if has(c) or keys.len()>0{
     block(width:100%,above:6pt,below:6pt,{
@@ -93,9 +106,12 @@
   ))
   let first-title=if tr{title-tr}else{title-en}
   let second-title=if tr{title-en}else{title-tr}
-  title(first-title,frontlang)
-  if named and authors.len()>0{
-    block(width:100%,below:6pt,text(size:10pt,authors.enumerate().map(((i,a))=>[#a.name#super(str(i+1))]).join(", ")))
+  if named and has(s("author-note")){
+    title([#first-title#footnote(numbering:n=>"*",s("author-note"))],frontlang)
+  }else{title(first-title,frontlang)}
+  authorline()
+  if named and authors.len()==0 and has(s("correspondence")){
+    footnote(numbering:n=>star,s("correspondence"))
   }
   line(length:100%,stroke:.4pt+rgb("#e75521"))
   if mode!="title-page"{
@@ -105,13 +121,13 @@
   if mode!="title-page"{
     if tr{abstractpart(en,en-keys,"en")}else{abstractpart(tu,tu-keys,"tr")}
   }
-  authorinfo()
   if mode=="title-page"{return}
   if has(ext-en){pagebreak(weak:true);field([Extended Summary],ext-en)}
   if has(ext-tr){pagebreak(weak:true);field([Genişletilmiş Türkçe Özet],ext-tr)}
   let rest=("body","tables","figures","bibliography","bib_manual","appendix","acknowledgements","funding","ethics-statement","ethics-statement-blind","competing-interests","competing-interests-blind","author-contributions","author-contributions-blind","data-availability","data-availability-blind","ai-disclosure","ai-disclosure-blind","notes").any(k=>has(s(k)))
   if rest{
     pagebreak(weak:true)
+    counter(footnote).update(0)
     set figure(numbering:"1",gap:6pt)
     show figure.where(kind:table):set figure(supplement:l([Tablo],[Table]))
     show figure.where(kind:image):set figure(supplement:l([Şekil],[Figure]))

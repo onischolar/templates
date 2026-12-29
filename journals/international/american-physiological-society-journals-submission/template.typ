@@ -88,8 +88,10 @@
   }
   if has(s("glossary")){heading(numbering:none,[Glossary]);s("glossary")}
   if has(s("supplement-links")){heading(numbering:none,[Supplemental Material]);s("supplement-links")}
-  if has(s("data-availability")){heading(numbering:none,[Data Availability]);s("data-availability")}
-  if has(s("code-availability")){heading(numbering:none,[Code Availability]);s("code-availability")}
+  let data=if blind{s("data-availability-blind")}else{s("data-availability")}
+  if has(data){heading(numbering:none,[Data Availability]);data}
+  let code=if blind{s("code-availability-blind")}else{s("code-availability")}
+  if has(code){heading(numbering:none,[Code Availability]);code}
   if not blind{
     if has(s("acknowledgements")) or has(s("funding")) or has(s("ai-disclosure")){
       heading(numbering:none,[Acknowledgments])

@@ -1,0 +1,157 @@
+{
+  "id": "ec3-cib-w78-conference-paper",
+  "name": {
+    "zh": "欧洲建筑计算大会（EC³ / CIB W78）论文及扩展摘要",
+    "en": "EC³ & CIB W78 Conference Full Paper and Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲建筑计算大会与 CIB W78 联合会议全文（8页内）及海报扩展摘要（2页、800词内），两类稿件采用相同版式。",
+    "en": "Full papers (up to 8 pages) and poster extended abstracts (up to 2 pages, 800 words) for EC³ & CIB W78."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ec3-cib-w78-conference-paper/references.csl",
+  "reference": {
+    "label": "2027 EC³ & CIB W78 Full Paper and Poster Templates",
+    "url": "https://ec-3.org/conference/c2027/submissions/instructions-and-templates/"
+  },
+  "params": {
+    "edition_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": {
+        "zh": "填写当届欧洲建筑计算大会名称。",
+        "en": "Current European Conference on Computing in Construction name."
+      },
+      "default": "2027 European Conference on Computing in Construction"
+    },
+    "edition_joint": {
+      "type": "string",
+      "label": {
+        "zh": "联合会议名称",
+        "en": "Joint conference"
+      },
+      "description": {
+        "zh": "填写当届CIB W78联合会议名称。",
+        "en": "Current CIB W78 joint conference name."
+      },
+      "default": "44th CIB W78 Conference on IT in Construction"
+    },
+    "edition_place": {
+      "type": "string",
+      "label": {
+        "zh": "会议地点",
+        "en": "Conference venue"
+      },
+      "description": {
+        "zh": "例如 Thessaloniki, Greece。",
+        "en": "Location, e.g. Thessaloniki, Greece."
+      },
+      "default": "Thessaloniki, Greece"
+    },
+    "edition_date": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期",
+        "en": "Conference dates"
+      },
+      "description": {
+        "zh": "例如 July 11–14, 2027。",
+        "en": "Dates, e.g. July 11–14, 2027."
+      },
+      "default": "July 11–14, 2027"
+    },
+    "edition_logos": {
+      "type": "boolean",
+      "label": {
+        "zh": "会议标志",
+        "en": "Conference logos"
+      },
+      "description": {
+        "zh": "使用当届官方标志；其他届次关闭。",
+        "en": "Use the official 2027 marks. Turn off for another edition."
+      },
+      "default": true
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "description": {
+        "zh": "选择是否使用生成式AI，所有稿件均须声明。",
+        "en": "Select whether generative AI was used; declaration is mandatory."
+      },
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not yet specified"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "AI 工具和版本",
+        "en": "AI tool and version"
+      },
+      "description": {
+        "zh": "填写工具及版本。",
+        "en": "Enter the tool name and version."
+      }
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用用途",
+        "en": "AI purpose"
+      },
+      "description": {
+        "zh": "填写用途，如语言润色。",
+        "en": "State the purpose, e.g. language editing."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "nomenclature",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

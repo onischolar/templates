@@ -43,7 +43,9 @@
       }
       
     }
-    label(tr([Correspondencia],[Correspondence]),m("corresponding_author"))
+    let explicit=m("corresponding_author")
+    let flagged=authors.filter(a=>a.at("corresponding",default:false)).map(a=>a.name).join(", ")
+    label(tr([Correspondencia],[Correspondence]),if has(explicit){explicit}else{flagged})
     
   }
   let abstract(k)={

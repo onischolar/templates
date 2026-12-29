@@ -1,0 +1,191 @@
+{
+  "id": "green-chemistry-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "绿色化学投稿",
+    "en": "Green Chemistry manuscript"
+  },
+  "description": {
+    "zh": "绿色化学期刊投稿稿，保留必需专用栏目及补材分件。",
+    "en": "Manuscripts for Green Chemistry, including the journal-specific submission section and separate supporting information."
+  },
+  "reference": {
+    "label": "Green Chemistry Author guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/green-chemistry"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/green-chemistry-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Export supporting information, TOC graphic/text, the journal-specific statement or cover letter separately.",
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "green-foundation",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "green-foundation": {
+          "zh": "绿色化学基础框",
+          "en": "Green Foundation box"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose primary or secondary research. Answer all three Green Foundation questions in at most 140 words in total.",
+      "options": [
+        "Full Paper",
+        "Communication",
+        "Critical review",
+        "Tutorial review",
+        "Perspective"
+      ],
+      "optionLabels": {
+        "Full Paper": {
+          "zh": "研究论文",
+          "en": "Full Paper"
+        },
+        "Communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "Critical review": {
+          "zh": "批判性综述",
+          "en": "Critical review"
+        },
+        "Tutorial review": {
+          "zh": "教程综述",
+          "en": "Tutorial review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "default": "Full Paper",
+      "setup": true
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突情况",
+        "en": "Competing interests status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Supply declaration"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "只有确无利益冲突时选择无；否则填写利益冲突声明。",
+        "en": "Select None only if true. Otherwise supply a conflicts of interest statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "green-foundation-1",
+    "green-foundation-2",
+    "green-foundation-3",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

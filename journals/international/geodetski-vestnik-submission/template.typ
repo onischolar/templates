@@ -90,6 +90,7 @@
     }
   }else{
     titles()
+    if a.len()>0{block(width:100%,above:7pt,below:11pt,align(center,a.map(x=>x.name).join(", ")))}
     if has(sl-abstract){
       block(above:20pt,below:8pt,strong[IZVLEČEK])
       sl-abstract

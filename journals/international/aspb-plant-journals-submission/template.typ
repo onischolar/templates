@@ -68,7 +68,7 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:14pt,gap:5pt)
-  let display-destination(kind)=[is supplied separately. Choose Export file → #if kind==table {[Separate tables]} else {[Separate figures]}.]
+  let display-destination(kind)=if kind==table {[is included after the figure legends at the end of this manuscript.]} else {[is supplied separately. Choose Export file → Separate figure proof.]}
   let art-data(f,source-only:false)=context {
     let p=oni-parts(f)
     if p==none {if not source-only {f};return}
@@ -86,7 +86,7 @@
     set par(first-line-indent:0pt)
     set par.line(numbering:none)
     if fresh {pagebreak(weak:true)}
-    if legend {heading(numbering:none)[Figure legends]}
+    if legend and (not is-main or not has("figure-legends")) {heading(numbering:none)[Figure legends]}
     for (i,p) in items.enumerate() {
       if not legend and i>0 {pagebreak(weak:true)}
       let cap=if p.n!=none {block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#p.supplement #p.n. #p.title])} else {p.title}
@@ -109,14 +109,20 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<display-note>])}
       show figure.where(kind:image).or(figure.where(kind:table)):f=>if f.kind==kind {art-data(f,source-only:true)}
       show table:t=>if kind==table {raw-table(t,source-only:true)}
-      for k in ("introduction","methods","results","body","discussion","conclusion","figures","tables") {slot(k)}
+      for k in ("abstract","introduction","methods","results","body","discussion","conclusion","acknowledgements","author-contributions","accession-numbers","supplement-list","funding","competing-interests","data-availability","figure-legends","figures","tables") {
+        if named or k not in ("acknowledgements","author-contributions","funding","competing-interests") {slot(k)}
+      }
     })
     display-output(kind,legend:legend)
     if legend and has("figure-legends") {part("figure-legends","Additional figure legends")}
   }
   show footnote.entry:e=>context if mode not in ("figures-file","tables-file","legends-file") or not query(<display-note>).any(m=>m.value==e.note.location()) {e}
-  show figure.where(kind:image): set figure(alt:"Legend for separately supplied figure.") if is-main
-  show figure.where(kind:image):f=>if is-main {art-data(f)} else {f}
+  let manuscript-content(doc)={
+    show figure.where(kind:image):set figure(alt:"Legend for separately supplied figure.")
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>art-data(f)
+    show table:t=>raw-table(t)
+    doc
+  }
   if mode == "supplement" {
     if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
     part("supporting-information","Supporting information")
@@ -163,13 +169,18 @@
       }
       field("journal_name","Journal:")
       field("article_type","Article type:")
-      if get("material_distribution")!="" { [*Material distribution:* #get("material_distribution")];parbreak() }
+      if get("material_distribution")!="" {
+        let tpc=lower(get("journal_name")) in ("plant cell","the plant cell")
+        let url=if tpc{"https://academic.oup.com/plcell/pages/author-guidelines"}else{"https://academic.oup.com/plphys/pages/author-guidelines"}
+        let declaration=[The author(s) responsible for distribution of materials integral to the findings presented in this article in accordance with the policy described in the Author guidelines (#link(url)) is (are): #get("material_distribution").]
+        if tpc{footnote(numbering:n=>[],declaration);counter(footnote).update(0);parbreak()}else{declaration;parbreak()}
+      }
       field("present_address","Present address:")
       if has("correspondence") {slot("correspondence");parbreak()}
     }
   }
   if not is-title {
-
+  let main-content()={
   if has("abstract") {
     heading(numbering:none)[Abstract]
     if has("abstract") {slot("abstract");parbreak()}
@@ -192,14 +203,22 @@
   if named {part("funding", "Funding")}
   if named {part("competing-interests", "Conflicts of interest")}
   part("data-availability", "Data availability statement")
-  if has("bibliography") {
+  }
+  if is-main{manuscript-content(main-content())}else{main-content()}
+  if has("bibliography") or has("bib_manual") {
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:9.7pt)
+    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:9.7pt)}
+    else{slot("bib_manual")}
   }
 
-  part("figure-legends", "Figure legends")
-  part("figures", "Figures")
-  part("tables", "Tables")
+  let art-slots()={
+    part("figure-legends", "Figure legends")
+    part("figures", "Figures")
+    part("tables", "Tables")
+  }
+  if is-main{
+    manuscript-content({part("figures", "Figures");part("tables", "Tables")})
+  }else{art-slots()}
   if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
     if slots.at("appendix", default: none) not in (none, [], [ ], "") {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
@@ -212,5 +231,9 @@
   }
   }
   }
-  if is-main {display-output(image,legend:true,fresh:true)}
+  if is-main {
+    if has("figure-legends"){pagebreak(weak:true);manuscript-content(part("figure-legends","Figure legends"))}
+    display-output(image,legend:true,fresh:not has("figure-legends"))
+    display-output(table,fresh:true)
+  }
 }

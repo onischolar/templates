@@ -1,0 +1,185 @@
+{
+  "id": "revista-chapingo-serie-horticultura-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《查平戈杂志：园艺科学》研究论文投稿",
+    "en": "Revista Chapingo Serie Horticultura – Research Article"
+  },
+  "description": {
+    "zh": "适用于墨西哥查平戈自治大学园艺科学期刊西班牙语或英语研究论文投稿。",
+    "en": "For Spanish- or English-language research manuscripts submitted to Revista Chapingo Serie Horticultura."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Revista Chapingo Serie Horticultura — Guide for Authors",
+    "url": "https://revistas.chapingo.mx/horticultura/?section=authors&subsec=guia"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿正文连续行号，图表不编号。",
+        "en": "Continuous manuscript line numbers, excluding figures and tables."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "匿名开关独立控制身份，主稿含正文；另可导出题名页和投稿信。",
+        "en": "The manuscript includes the text; anonymity follows the software switch. Export title page or cover letter separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "note",
+        "cultivar"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "note": {
+          "en": "Scientific note",
+          "zh": "科研简报"
+        },
+        "cultivar": {
+          "zh": "新品种描述",
+          "en": "Description of new cultivar"
+        }
+      },
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者姓名。",
+        "en": "Corresponding author name."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "含国家与地区号。",
+        "en": "Telephone with country and area codes."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通信邮箱。",
+        "en": "Correspondence email."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "完整机构、街道与邮编、国家。",
+        "en": "Full institution and postal address, including country."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "author-contacts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "cover-letter",
+      "author-contacts"
+    ],
+    "privateFields": [
+      "corresponding_author",
+      "corresponding_phone",
+      "corresponding_email",
+      "corresponding_address"
+    ]
+  }
+}

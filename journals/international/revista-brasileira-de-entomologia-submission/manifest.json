@@ -92,6 +92,58 @@
         "en": "Publication registration identifier for new nomenclatural acts."
       },
       "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写或确认资助声明",
+          "en": "Supply or confirm funding declaration"
+        },
+        "none": {
+          "zh": "没有专项资助",
+          "en": "No specific funding"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "未获专项资助时选择没有专项资助；有资助填写对应声明栏。",
+        "en": "Select no specific funding only if true; otherwise fill the funding declaration."
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突情况",
+        "en": "Competing interests status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写或确认利益冲突声明",
+          "en": "Supply or confirm competing interests"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "只有确无利益冲突时选择无；否则填写利益冲突声明栏。",
+        "en": "Select no competing interests only if true; otherwise supply the declaration."
+      }
     }
   },
   "slotOrder": [

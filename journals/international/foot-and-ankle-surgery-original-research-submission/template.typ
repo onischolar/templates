@@ -19,8 +19,9 @@
   show figure:set par.line(numbering:none)
   set heading(numbering:"1.1.")
   show heading:h=>context block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none and h.body not in ([Acknowledgement],[Acknowledgments],[References],[Acknowledgements]){numbering(h.numbering,..counter(heading).at(h.location()));[ ]} #if h.level==1{strong(h.body)}else if h.level==2{strong(emph(h.body))}else{emph(h.body)}]))
-  set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt))
+  set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:7.8pt))
   show figure: set block(above:12pt,below:12pt)
+  show table.cell: set par(leading:lead,spacing:lead)
   show footnote.entry:set par(leading:lead,spacing:lead,first-line-indent:0pt)
   set footnote.entry(separator:none) if mode in ("tables","figures","legends")
   let field(label,value,level:1)=if has(value){heading(level:level,numbering:none,label);value;parbreak()}

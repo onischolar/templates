@@ -1,0 +1,137 @@
+{
+  "id": "aob-plants-submission",
+  "name": {
+    "zh": "《AoB PLANTS》投稿论文",
+    "en": "AoB PLANTS — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《AoB PLANTS》研究论文，含初投稿、正式稿及独立图表。",
+    "en": "For AoB PLANTS research manuscripts and separate submission parts."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aob-plants-submission/citation.csl",
+  "reference": {
+    "label": "AoB PLANTS — Author Guidelines",
+    "url": "https://academic.oup.com/aobpla/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿所有图表合成；录用稿分图、表、支持信息。",
+        "en": "Initial PDF includes artwork; accepted manuscript separates figures, tables and supporting information."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "accepted",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立标题页",
+          "en": "Title page"
+        },
+        "accepted": {
+          "zh": "录用后主稿",
+          "en": "Accepted manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须连续行号；无障碍核对时可关闭。",
+        "en": "Continuous line numbers are required for submission. Turn off for accessible proofing."
+      },
+      "default": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认无竞争利益时选中。",
+        "en": "Select only if there are no competing interests."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "ai-declaration",
+    "supplement-information",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}
