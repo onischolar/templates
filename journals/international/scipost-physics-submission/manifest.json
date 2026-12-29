@@ -1,0 +1,106 @@
+{
+  "id": "scipost-physics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "SciPost Physics 投稿稿",
+    "en": "SciPost Physics Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SciPost Physics 和 SciPost Physics Core 投稿，支持目录和独立补充材料。",
+    "en": "For submissions to SciPost Physics and SciPost Physics Core, with a table of contents and separate supplementary material."
+  },
+  "reference": {
+    "label": "SciPost Physics LaTeX Submission Template",
+    "url": "https://scipost.org/static/submissions/latex/SciPost_LaTeX_Template.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scipost-physics-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "官方建议摘要8行以内，标题约150字符；正文长于6页建议目录。",
+        "en": "Abstract up to eight lines, title about 150 characters, and a contents page recommended over six pages."
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": {
+        "zh": "例如 29 December 2026。",
+        "en": "For example, 29 December 2026."
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "aer-insights-submission",
+  "name": {
+    "zh": "《美国经济评论：洞见》投稿",
+    "en": "American Economic Review: Insights Submission"
+  },
+  "description": {
+    "zh": "适用于《American Economic Review: Insights》投稿、正式论文与独立字数统计稿及补充附录。",
+    "en": "Research manuscripts, separate word-count PDFs and supplemental appendices for American Economic Review: Insights."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aer-insights-submission/aea-author-date.csl",
+  "reference": {
+    "label": "AER: Insights Submission Guidelines and Style Guide",
+    "url": "https://www.aeaweb.org/journals/aeri/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "字数统计稿自动保留正文、正文注及论文内附录；补充附录另交。",
+        "en": "Word-count PDF retains main text, notes and in-paper appendices only. Export supplemental appendix separately."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "word-count",
+        "supplement",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "word-count": {
+          "zh": "字数统计稿",
+          "en": "Word count PDF"
+        },
+        "supplement": {
+          "zh": "独立补充附录",
+          "en": "Supplemental appendix"
+        },
+        "disclosure": {
+          "zh": "独立利益披露声明",
+          "en": "Disclosure statement"
+        }
+      }
+    },
+    "disclosure_author": {
+      "type": "string",
+      "label": {
+        "zh": "披露声明作者",
+        "en": "Disclosure author"
+      },
+      "description": {
+        "zh": "填写这份独立声明对应的作者全名。",
+        "en": "Full name of the author making this individual disclosure."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "trial-registration",
+    "author-contributions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "endnotes",
+    "bibliography",
+    "supplement",
+    "disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "trial-registration",
+      "author-contributions",
+      "disclosure"
+    ]
+  }
+}

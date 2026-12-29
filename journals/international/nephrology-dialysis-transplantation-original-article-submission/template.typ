@@ -241,7 +241,7 @@
     if has-body or ("abstract","abstract-background","abstract-methods","abstract-results","abstract-conclusion").any(k=>has(s(k))){pagebreak(weak:true)}
     abstract-page()
     if mode=="complete"{field([Graphical abstract],graphical())}
-    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract to review it; submit the original PowerPoint file.]}
+    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately as the original PowerPoint file.]}
     if has-body{pagebreak(weak:true)}
     capture(combined())
     declarations()
@@ -254,6 +254,6 @@
       figure-legends()
     }
     if mode=="complete"{supplement()}
-    else if has(s("supplementary")){[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("supplementary")){[Supplementary material is submitted separately.]}
   }
 }

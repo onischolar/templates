@@ -102,12 +102,7 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set table(stroke:none,inset:(x:4pt,y:3pt),align:center+horizon)
   show figure.where(kind:table):f=>{
-    show table:t=>{
-      let b=t.children.at(0,default:none)
-      if b!=none and b.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-        table(columns:t.columns,table.header(table.hline(stroke:1pt),..b.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.55pt)})
     f
   }
   show math.equation:set text(size:12pt)

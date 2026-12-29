@@ -45,13 +45,13 @@
   show footnote.entry: set par(leading: 4pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
   let capture-art(body,only:false) = {
-      show figure:f=>context {
+      show figure:f=>if f.kind not in (image,table){if not only{f}}else{context {
         let p=oni-parts(f)
         let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
         if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,numbering:f.numbering,n:n,supplement:f.supplement))<submission-art>])}
-        if not only {align(center,[Insert #if f.kind==table {[Table]}else{[Figure]} #n here. Select Export mode → Separate artwork.])}
-      }
-      show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,numbering:none,n:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is submitted separately. Select Export mode → Separate artwork.]}])
+        if not only {align(center,[Insert #if f.kind==table {[Table]}else{[Figure]} #n here.])}
+      }}
+      show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,numbering:none,n:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is submitted separately.]}])
     if only {
       show selector(text).or(raw).or(quote):none
       show heading:none
@@ -197,7 +197,7 @@
     abstract-block()
     if has(s("graphical-abstract")) {
       if complete { set figure(numbering:none);field([Graphical abstract],s("graphical-abstract")) }
-      else { block(above:6pt)[Select Export mode → Graphical abstract to export the separate artwork.] }
+      else { block(above:6pt)[The graphical abstract is supplied separately.] }
     }
     if main {capture-art(print-body())} else {print-body()}
     field([Consent for publication],s("consent-publication"))
@@ -213,11 +213,11 @@
     refs()
     if main {capture-art(s("figures"),only:true);replay-art(kind:image,legends:true)}
     if has(s("tables")) {
-      if main { block(above:6pt)[Tables are supplied separately. Select Export mode → Separate artwork.] }
+      if main { block(above:6pt)[Tables are supplied separately.] }
       else { s("tables"); parbreak() }
     }
     if has(s("figures")) {
-      if main { block(above:8pt)[Figures are submitted separately. Select Export mode → Separate artwork.] }
+      if main { block(above:8pt)[Figures are submitted separately.] }
       else { s("figures"); parbreak() }
     }
     field([Figure legends],s("figure-legends"))
@@ -225,8 +225,8 @@
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

@@ -63,7 +63,8 @@
         "review-copy",
         "manuscript",
         "supplement",
-        "tables-file"
+        "tables-file",
+        "figures-file"
       ],
       "default": "review-copy",
       "setup": true,
@@ -71,7 +72,10 @@
         "zh": "稿件模式",
         "en": "Manuscript mode"
       },
-      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "description": {
+        "zh": "投稿主稿含文末图表，附录单独导出，完整核对稿保留所有内容。",
+        "en": "Submission manuscript includes end-of-text artwork. Supplementary material and artwork can be exported separately."
+      },
       "optionLabels": {
         "review-copy": {
           "zh": "完整核查稿",
@@ -88,13 +92,31 @@
         "tables-file": {
           "zh": "独立表格",
           "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
         }
       }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿稿须保留行号。",
+        "en": "Line numbers are required for submission."
+      },
+      "default": true,
+      "setup": true
     }
   },
   "slotOrder": [
     "correspondence",
     "equal-contributions",
+    "main-point",
     "abstract",
     "abstract-background",
     "abstract-methods",
@@ -113,11 +135,15 @@
     "author-contributions",
     "data-availability",
     "ethics",
+    "consent",
+    "ai-declaration",
     "bibliography",
     "figure-legends",
     "tables",
     "figures",
-    "appendix"
+    "graphical-abstract",
+    "appendix",
+    "supplementary"
   ],
   "review": {
     "privateFields": [

@@ -1,14 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:))={
   let named=not meta.is_blind
   let aa=if named {meta.authors} else {()}
   let serif=latin-serif.slice(4)
   let sans=latin-sans
-  let gray=rgb("#808080")
-  let rule(w:100%,s:.5pt)=line(length:w,stroke:s+gray)
-  let divider()=rule(s:.4pt)
+  let rule(w:100%,s:.5pt)=line(length:w,stroke:s+rgb("#808080"))
   let aff(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let places=aa.map(aff).flatten().dedup()
   let corr(a)=a.at("corresponding",default:false)
@@ -22,9 +19,25 @@
   let cross=meta.at("crossmark_url",default:"")
   let received=meta.at("received_date",default:"")
   let revised=meta.at("revised_date",default:"")
-  let highlight=rgb("#0000c0")
   set document(title:meta.title,author:aa.map(a=>a.name))
   let mode=meta.at("document_mode",default:"main")
+  let cover=slots.at("cover-letter",default:none)
+  let justification=slots.at("justification-statement",default:none)
+  if mode=="cover-letter" {
+    set page(paper:"a4",margin:25mm)
+    set text(font:serif,size:12pt,lang:meta.lang_code)
+    set par(first-line-indent:0pt,leading:4pt,spacing:8pt)
+    heading(numbering:none)[Cover letter]
+    if journal!="" {block(journal)}
+    if meta.title!="" {block(text(weight:"bold",meta.title))}
+    if named and aa.len()>0 {block(aa.map(a=>a.name).join(", ",last:" and "))}
+    if cover not in (none,[],[ ],"") {cover}
+    if justification not in (none,[],[ ],"") {
+      heading(numbering:none)[Justification statement]
+      justification
+    }
+    return
+  }
   let main-size=if mode=="main"{12pt}else{10pt}
   let front-size=if mode=="main"{12pt}else{8pt}
   let bib-size=if mode=="main"{12pt}else{9pt}
@@ -71,7 +84,7 @@
   set text(font:serif,size:main-size,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
   set par(first-line-indent:(amount:15pt,all:false),leading:4pt,spacing:4pt,justify:false)
   show regex("\\S{39,}"): t=>t.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
-  show link: set text(fill:highlight)
+  show link: set text(fill:rgb("#0000c0"))
   set heading(numbering:"1.1")
   show heading: set text(size:main-size,weight:"bold")
   show heading: set par(first-line-indent:0pt)
@@ -126,7 +139,7 @@
     if cross!="" or received!="" or revised!="" {
       place(top+left,dx:-27mm,dy:37pt,block(width:24mm,{
         set par(first-line-indent:0pt,leading:2.4pt,spacing:2pt)
-        if cross!="" {divider();block(link(cross,[Crossmark]));divider();v(10pt)}
+        if cross!="" {rule(s:.4pt);block(link(cross,[Crossmark]));rule(s:.4pt);v(10pt)}
         for (k,value) in (([RECEIVED],received),([REVISED],revised)) {
           if value!="" {block(text(font:sans,size:5pt,k));block(text(size:9pt,value))}
         }
@@ -151,14 +164,14 @@
   })
   if "abstract" in slots {
     v(15pt)
-    divider(); v(4pt)
+    rule(s:.4pt); v(4pt)
     block(sticky:true,text(size:calc.max(11pt,main-size),weight:"bold")[Abstract])
     block({
       set text(size:calc.max(11pt,main-size))
       set par(first-line-indent:0pt,leading:3.25pt,justify:false)
       slots.abstract
     })
-    v(8pt); divider()
+    v(8pt); rule(s:.4pt)
   }
   let flow(doc)={
     let nodes=if doc.func()==[].func() {doc.children} else {(doc,)}
@@ -207,6 +220,7 @@
   if code-key in slots {sec([Code availability],slots.at(code-key))}
   if conflict-key in slots {sec([Conflict of interest],slots.at(conflict-key))}
   if "ai-declaration" in slots {sec([AI use disclosure],slots.at("ai-declaration"))}
+  if cover not in (none,[],[ ],"") or justification not in (none,[],[ ],"") {block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
   if has-supplement {
     if mode=="main" {
       block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))

@@ -76,12 +76,7 @@
  set table(stroke:none,align:left,inset:(x:4pt,y:4.1pt))
  show table.cell:set text(font:font,size:8pt,top-edge:8pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5.7pt,spacing:5.7pt)
- show table:x=>{
-  let hd=x.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not x.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:x.columns,align:x.align,inset:x.inset,table.header(table.hline(stroke:.7pt),..hd.children,table.hline(stroke:.4pt)),..x.children.slice(1),table.hline(stroke:.7pt))
-  }else{x}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.4pt)})
  v(33.45pt)
  fixed(meta.title,20pt,ff:zh-serif,w:"bold",sticky:true,b:if p(f("title_en")){8.7pt}else{12pt})
  if p(f("title_en")){fixed(f("title_en"),20pt,ff:ls,sticky:true,b:if a.len()>0{21.5pt}else{16pt})}

@@ -5,8 +5,8 @@
     "en": "IOP Publishing journal LaTeX manuscript"
   },
   "description": {
-    "zh": "适用于 IOP Publishing 通用期刊研究论文投稿，支持完整核对稿、投稿主稿及独立补充材料。",
-    "en": "For submissions using the IOP Publishing standard journal format, with complete review, main manuscript and separate supplementary material exports."
+    "zh": "适用于 IOP Publishing 通用研究论文和综述稿，支持完整排版核对稿、投稿主稿、独立补充材料及投稿附信。",
+    "en": "For research and review manuscripts using the IOP Publishing standard journal format, with complete review, main manuscript, supplementary material and cover letter exports."
   },
   "class": "article",
   "category": "journal",
@@ -24,13 +24,14 @@
         "en": "Document output"
       },
       "description": {
-        "en": "Main manuscript: 12 pt body text. Complete proof uses the publisher layout and retains supplements. Supplement is a separate file.",
-        "zh": "投稿主稿正文为12磅供审稿阅读；完整排版核对稿采用出版社样式并保留补充材料；补充材料独立成稿。"
+        "en": "Choose the manuscript, complete proof, supplement, or named cover letter. Progress in Energy: justification under 150 words.",
+        "zh": "选择主稿、完整核对稿、补充材料或具名投稿附信。Progress in Energy 的理由说明少于150词。"
       },
       "options": [
         "main",
         "review-copy",
-        "supplement"
+        "supplement",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -44,6 +45,10 @@
         "supplement": {
           "zh": "补充材料",
           "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
         }
       },
       "default": "main",
@@ -162,7 +167,9 @@
     "ai-declaration",
     "supplementary-data",
     "appendix",
-    "bibliography"
+    "bibliography",
+    "cover-letter",
+    "justification-statement"
   ],
   "requires": "0.19.0",
   "review": {
@@ -177,7 +184,9 @@
       "author-contribution",
       "data-availability",
       "code-availability",
-      "competing-interests"
+      "competing-interests",
+      "cover-letter",
+      "justification-statement"
     ]
   }
 }

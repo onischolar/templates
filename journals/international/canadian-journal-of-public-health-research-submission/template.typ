@@ -36,12 +36,12 @@
   show footnote.entry: set par(leading: 4pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
   let capture-art(body,only:false) = {
-      show figure:f=>context {
+      show figure:f=>if f.kind not in (image,table){if not only{f}}else{context {
         let p=oni-parts(f)
         let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
         if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,numbering:f.numbering,n:n,supplement:f.supplement))<submission-art>])}
-        if not only {l([#if f.kind==table {[Table #n appears after References.]}else{[Figure #n is supplied separately.]}],[#if f.kind==table {[Le tableau #n suit les références.]}else{[La figure #n est soumise séparément. Choisir Mode d’exportation → Figures et tableaux.]}])}
-      }
+        if not only {l([#if f.kind==table {[Table #n appears after References.]}else{[Figure #n is supplied separately.]}],[#if f.kind==table {[Le tableau #n suit les références.]}else{[La figure #n est soumise séparément.]}])}
+      }}
       show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,numbering:none,n:none,supplement:[Table]))<submission-art>#if not only {l([Unnumbered table follows References.],[Le tableau non numéroté suit les références.])}])
     if only {
       show selector(text).or(raw).or(quote):none
@@ -52,7 +52,7 @@
       show list:none
       show enum:none
       show parbreak:none
-      body
+      pdf.artifact(body)
     } else {body}
   }
   let replay-art(kind:none,legends:false)=context {
@@ -238,7 +238,7 @@
       parbreak()
     }
     if has(s("figures")) {
-      if main { block(above:8pt)[#l([Figures are submitted separately.],[Les figures sont soumises séparément. Choisir Mode d’exportation → Figures et tableaux.])] }
+      if main { block(above:8pt)[#l([Figures are submitted separately.],[Les figures sont soumises séparément.])] }
       else { s("figures"); parbreak() }
     }
     if main {capture-art(print-appendix())} else {print-appendix()}
@@ -247,8 +247,8 @@
       if complete {
         heading(numbering:none,outlined:false,l([Supplementary material],[Matériel supplémentaire]))
         supplement-content()
-      } else { block(above:8pt)[#l([Supplementary material is supplied separately.],[Les documents supplémentaires sont séparés. Choisir Mode d’exportation → Matériel supplémentaire.])] }
+      } else { block(above:8pt)[#l([Supplementary material is supplied separately.],[Les documents supplémentaires sont séparés.])] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[#l([The cover letter is supplied separately.],[Choisir Mode d’exportation → Lettre de présentation.])] }
+    if named and has(s("cover-letter")) { block(above:8pt)[#l([The cover letter is supplied separately.],[La lettre de présentation est soumise séparément.])] }
   }
 }

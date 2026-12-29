@@ -31,7 +31,7 @@
       else{v(37pt)}
     }else{v(37pt)}
     v(.7fr)
-    align(left,pad(left:17.1pt,image("assets/hhu-lockup.jpeg",width:126.75mm)))
+    align(left,pad(left:17.1pt,image("assets/hhu-lockup.jpeg",alt:"河海大学校标",width:126.75mm)))
     v(.63fr)
     fit([本科毕业论文],26pt)
     v(.56fr)
@@ -171,13 +171,8 @@
   show table:set par(first-line-indent:0pt,leading:5.4pt,spacing:0pt)
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:2.2pt))
   show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1.4pt),..h.children,table.hline(stroke:.7pt)),
-          ..t.children.slice(1),table.hline(stroke:1.4pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.4pt,bottom:.7pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1.4pt),it)
     f
   }
   let reset()={

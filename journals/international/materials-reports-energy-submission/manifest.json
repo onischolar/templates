@@ -1,0 +1,107 @@
+{
+  "id": "materials-reports-energy-submission",
+  "name": {
+    "zh": "《材料报告：能源》研究与综述投稿稿",
+    "en": "Materials Reports: Energy Research and Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Materials Reports: Energy 研究论文和综述投稿，支持独立图形摘要与补充材料。",
+    "en": "For original research reports and reviews submitted to Materials Reports: Energy, with separate graphical abstract and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Materials Reports: Energy – Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/materials-reports-energy/publish/guide-for-authors"
+  },
+  "citationStyle": "american-medical-association-10th-edition",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "图摘原图至少1328×531px；补材独立导出。独立稿件可自行编号文献；正文补材栏配合独立补材文献栏。",
+        "en": "Graphical abstract: ≥1328 × 531 pixels. Use a separate supplement draft for independent automatic reference numbering."
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "通信作者的姓名、电子邮箱和完整邮址。",
+        "en": "Corresponding author name, email and full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "contact-details",
+    "author-biographies",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

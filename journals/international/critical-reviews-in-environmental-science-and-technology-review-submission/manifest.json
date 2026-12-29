@@ -1,0 +1,148 @@
+{
+  "id": "critical-reviews-in-environmental-science-and-technology-review-submission",
+  "name": {
+    "zh": "《环境科学与技术评论》综述投稿稿",
+    "en": "Critical Reviews in Environmental Science and Technology — Review manuscript"
+  },
+  "description": {
+    "zh": "适用于《Critical Reviews in Environmental Science and Technology》综述主稿、图形摘要、七项投稿信及补充材料。",
+    "en": "For Critical Reviews in Environmental Science and Technology review articles, graphical abstracts, seven-part cover letters and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/critical-reviews-in-environmental-science-and-technology-review-submission/citation.csl",
+  "reference": {
+    "label": "CREST Review Article Guidelines",
+    "url": "https://files.taylorandfrancis.com/style-best.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末图表与目录；图稿、图形摘要、七项投稿信、补材可独立导出。",
+        "en": "Main file includes contents and end displays; separate figures, 4×3 in graphic abstract, seven-part cover letter and supplement."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿按规定显示连续行号。",
+        "en": "Continuous line numbers are required in the review manuscript."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "cover-letter",
+    "cover-qualifications",
+    "cover-novelty",
+    "cover-justifications",
+    "cover-author-papers",
+    "cover-recent-reviews",
+    "cover-word-count",
+    "cover-reference-count",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "declaration",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "cover-qualifications",
+      "cover-novelty",
+      "cover-justifications",
+      "cover-author-papers",
+      "cover-recent-reviews",
+      "cover-word-count",
+      "cover-reference-count"
+    ]
+  }
+}

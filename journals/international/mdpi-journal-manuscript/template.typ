@@ -14,7 +14,7 @@
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
 
   let journal = value("journal_name")
-  let simple-required=lower(journal) in ("animals","insects")
+  let simple-required=lower(journal) in ("animals","insects","biology")
   let date = value("version_date")
   let version = if journal != "" and date != "" { [Version #date submitted to #journal] }
     else if journal != "" { [Submitted to #journal] } else { [] }
@@ -99,6 +99,12 @@
     if filled(simple) or (simple-required and writing){
       block(above:11pt,below:6pt,text(weight:"bold")[Simple Summary])
       if filled(simple){block({set par(first-line-indent:0pt);simple})}
+    }
+    let highlights=slots.at("highlights",default:none)
+    let highlights-required=lower(journal) in ("smart cities","systems") and lower(shown) in ("article","research article")
+    if filled(highlights) or (highlights-required and writing){
+      block(above:11pt,below:6pt,text(weight:"bold")[Highlights])
+      if filled(highlights){block({set par(first-line-indent:0pt);highlights})}
     }
     if "abstract" in slots {
       v(11pt)

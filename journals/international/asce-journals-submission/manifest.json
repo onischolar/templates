@@ -12,8 +12,8 @@
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "ASCE Official Overleaf Journal Submission Template",
-    "url": "https://www.overleaf.com/latex/templates/template-for-preparing-your-submission-to-the-american-society-of-civil-engineers-asce/pbwcqsvndpty"
+    "label": "ASCE Preparing Your Manuscript",
+    "url": "https://ascelibrary.org/author-center/preparing-manuscript"
   },
   "citationStyle": "american-society-of-civil-engineers",
   "params": {
@@ -113,6 +113,33 @@
       },
       "description": "Line numbers are on for manuscript review. Turn off only for an accessible PDF when a table spans multiple pages.",
       "default": false
+    },
+    "document_output": {
+      "type": "string",
+      "label": {
+        "zh": "导出用途",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿将图题及表格排在文末，原图单独上传；完整核对稿保留原图。",
+        "en": "Main manuscript ends with figure captions and tables; submit original figure files separately. Complete proof retains the original layout."
+      },
+      "setup": true
     }
   },
   "review": {
@@ -130,7 +157,8 @@
       "author-contact",
       "declaration",
       "publications",
-      "data-availability"
+      "data-availability",
+      "competing-interests"
     ]
   },
   "slotOrder": [
@@ -139,8 +167,13 @@
     "appendix",
     "data-availability",
     "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables"
   ],
   "requires": "0.18.4"
 }

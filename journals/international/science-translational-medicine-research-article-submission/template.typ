@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let m(k,default:"")=meta.at(k,default:default)
   let has(x)=x not in (none,"",[],[ ],())
-  let out=m("output",default:"complete")
+  let out=m("output",default:"manuscript")
   let complete=out=="complete"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}

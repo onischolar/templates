@@ -129,13 +129,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,spacing:0pt)
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:4pt))
   show table:set par(first-line-indent:0pt,leading:3.5pt,spacing:0pt)
-  show table:t=>{
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.55pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.55pt)})
   set math.equation(supplement:[式],number-align:right)
   slots.body
   if slots.bibliography!=none and slots.bibliography!=[]{

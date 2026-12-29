@@ -46,13 +46,17 @@
       parbreak()
     }
   }
+  let double = get("double_spacing", default: true)
+  let lead = if double {15.6pt}else{5pt}
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
-  set par(first-line-indent: 0pt, leading: 5.0pt, spacing: 8.0pt, justify: false)
+  set par(first-line-indent: 0pt, leading: lead, spacing: if double {18.6pt}else{8pt}, justify: false)
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if get("line_numbers",default:true) and mode in ("review-copy","manuscript")
+  show selector(figure).or(raw).or(footnote.entry):set par.line(numbering:none)
   set heading(numbering: "1.1")
   show heading: set text(size: 12pt, weight: "bold")
-  show heading: set block(above: 15pt, below: 5pt, sticky: true)
+  show heading: set block(above: if double {24.6pt}else{15pt}, below: lead, sticky: true)
   show heading: set par(first-line-indent: 0pt)
   show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
@@ -63,7 +67,7 @@
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.caption: set par(first-line-indent:0pt, leading: 5.0pt, spacing: 5.0pt)
+  show figure.caption: set par(first-line-indent:0pt, leading: lead, spacing: lead)
   show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
   show figure: set block(above: 10pt, below: 10pt)
   set table(align: left + top, inset: (x: 4pt, y: 6pt))
@@ -145,7 +149,7 @@
     slot("supporting-information")
     if has("bibliography") {
       heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 5pt, entry-spacing: 6pt)
+      render-bib(slots.bibliography, size: 12pt, leading: lead, entry-spacing: lead+1pt)
     } else if has("bib_manual") {
       heading(numbering: none)[References]
       slot("bib_manual")
@@ -201,7 +205,7 @@
       if named {part("acknowledgements", "Acknowledgments")}
       if has("bibliography") {
         heading(numbering:none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 5.0pt, entry-spacing: 6.0pt)
+        render-bib(slots.bibliography, size: 12pt, leading: lead, entry-spacing: lead+1pt)
       }
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")

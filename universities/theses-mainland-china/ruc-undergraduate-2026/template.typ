@@ -103,13 +103,8 @@
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set table(align:center+horizon,stroke:none)
   show figure.where(kind:table): fig => {
-    show table: t => {
-      let head=t.children.first()
-      if head.func()==table.header and not t.children.any(x=>x.func()==table.hline) {
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1.5pt),..head.children,table.hline(stroke:.75pt)),
-          ..t.children.slice(1),table.hline(stroke:1.5pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:.75pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1.5pt),it)
     fig
   }
   set math.equation(numbering:"(1)",supplement:[式])

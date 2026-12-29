@@ -1,0 +1,163 @@
+{
+  "id": "materials-horizons-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Materials Horizons 研究稿与综述投稿",
+    "en": "Materials Horizons Communication and Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Materials Horizons 通讯、综述及其他稿件投稿，支持 New Concepts、Wider Impact 独立声明、补充材料与目录图文。",
+    "en": "For Materials Horizons Communications, Reviews and other article types, with New Concepts or Wider Impact statements, supplementary information, and table-of-contents graphic and text."
+  },
+  "reference": {
+    "label": "Materials Horizons Author Guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/materials-horizons"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/materials-horizons-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "通讯或综述的概念／影响声明可独立导出；补材与修订阶段的目录图、文字也可分别导出。",
+        "en": "Export the manuscript, separate concept/impact statement, supplementary information, or revision-stage TOC graphic and text."
+      },
+      "options": [
+        "preview",
+        "main",
+        "concept-statement",
+        "supplement",
+        "toc-graphic",
+        "toc-text"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "concept-statement": {
+          "zh": "独立概念或影响声明",
+          "en": "Separate concept/impact statement"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "通讯须填写独立的新概念声明（不超过 200 词）；综述须填写独立的广泛影响声明（不超过 200 词）。",
+        "en": "Communications require a separate New Concepts statement (≤200 words); Reviews require a separate Wider Impact statement (≤200 words)."
+      },
+      "options": [
+        "Communication",
+        "Review",
+        "Opinion",
+        "Focus article",
+        "Comment"
+      ],
+      "optionLabels": {
+        "Communication": {
+          "zh": "通讯论文",
+          "en": "Communication"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Opinion": {
+          "zh": "观点文章",
+          "en": "Opinion"
+        },
+        "Focus article": {
+          "zh": "专题文章",
+          "en": "Focus article"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      },
+      "default": "Communication",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "new-concepts",
+    "wider-impact",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

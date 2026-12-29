@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
-  let mode=g("document_mode")
+  let mode=meta.at("document_mode",default:"main")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt
@@ -201,7 +201,7 @@
   }else{
     title-page()
     abstract-page()
-    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
+    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are supplied separately.];parbreak()}
     capture(combined())
     declarations()
     capture({if named{field([Group members],s("group-members"))};appendices()})
@@ -214,8 +214,8 @@
       replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is supplied separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is supplied separately.];parbreak()}
     }
   }
 }

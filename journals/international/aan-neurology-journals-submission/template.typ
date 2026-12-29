@@ -38,8 +38,8 @@
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
   }
   let sections = ()
-  let abs-parts = (("abstract-background", "Background"), ("abstract-objectives", "Objectives"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-discussion", "Discussion"),)
-  let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
+  let abs-parts = (("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-discussion", "Discussion"),)
+  let has-abstract = has("abstract") or has("abstract-background") or has("abstract-objectives") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom+right)
@@ -66,35 +66,59 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  // In the text-only manuscript export, the numbered legend remains a meaningful
-  // tagged placeholder for the source image submitted separately. Keep the original image
-  // and its author's alternative text unchanged in complete review copies.
-  show figure.where(kind:image): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
-  show figure.where(kind:image): it => context {
-    let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none {
-      if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。") } else { it }
-    } else {
-      block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
-        if parts.number != none { parts.number }
-        if parts.title != none {
-          if parts.number != none { [. ] }
-          parts.title
-        } else { [ (image supplied separately)] }
-      }))
-      // Retain real panel text and labels for cross-references, omitting only images.
-      if parts.body.func() == grid {
-        show image: none
-        show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the original panel image is omitted.")
-        parts.body
+  let capture(content)={
+    if not is-main{content}else{
+      show figure.where(kind:image).or(figure.where(kind:table)):it=>context{
+        let p=oni-parts(it)
+        let n=if it.numbering==none{none}else{numbering(it.numbering,..it.counter.at(it.location()))}
+        if p==none{it}else{
+          pdf.artifact([#metadata((kind:it.kind,p:p,n:n,supplement:it.supplement))<aan-art>])
+          if n!=none {block(width:100%,above:4pt,below:4pt,[#it.supplement #n #if it.kind==table{[follows References.]}else{[is supplied separately.]}])}
+        }
       }
-      if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
-      if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
-      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。")
-      parts.footnotes
+      show table:it=>pdf.artifact([#metadata((kind:table,p:(body:it,number:none,title:none,note:none,translated:none,footnotes:none),n:none,supplement:[Table]))<aan-art>])
+      show image:it=>pdf.artifact([#metadata((kind:image,p:(body:it,number:none,title:none,note:none,translated:none,footnotes:none),n:none,supplement:[Figure]))<aan-art>])
+      content
     }
   }
-  if not is-main or not false {
+  show footnote.entry:e=>context if not query(<aan-table-note>).any(q=>q.value.loc==e.note.location()){e}
+  let table-notes(p,i)={
+    counter("aan-table-note-local").update(0)
+    {show footnote:f=>context{
+      counter("aan-table-note-local").step()
+      context{
+        let mark=numbering("a",counter("aan-table-note-local").get().first())
+        [#super(mark)#metadata((i:i,mark:mark,loc:f.location(),body:f.body))<aan-table-note>]
+      }
+    };p.body}
+    if p.translated!=none{block(p.translated)}
+    if p.note!=none{block(p.note)}
+    p.footnotes
+    context for n in query(<aan-table-note>).filter(q=>q.value.i==i){block(width:100%,above:4pt,[#super(n.value.mark) #n.value.body])}
+  }
+  let replay(kind)=context{
+    for (i,v) in query(<aan-art>).map(q=>q.value).filter(v=>v.kind==kind).enumerate(){
+      let p=v.p
+      if kind==table{pagebreak(weak:true)}
+      if p.number!=none or p.title!=none{
+        block(width:100%,above:8pt,below:8pt,sticky:kind==table or p.body.func()==grid or p.translated!=none or p.note!=none,align(left,{
+          if p.number!=none{p.number}
+          if p.title!=none{if p.number!=none{[. ]};p.title}
+        }))
+      }
+      if kind==table{table-notes(p,i)}else{
+        if p.body.func()==grid {
+          show image:none
+          show figure.where(kind:"oni-subfigure"):set figure(alt:"Legend for a separately supplied panel; the original panel image is omitted.")
+          p.body
+        }
+        if p.translated!=none{block(width:100%,above:0.35em,sticky:p.note!=none,align(left,p.translated))}
+        if p.note!=none{block(width:100%,above:0.35em,align(left,text(size:0.85em,p.note)))}
+        p.footnotes
+      }
+    }
+  }
+  if not is-main {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       if meta.title != "" { block(below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title)) }
@@ -128,29 +152,35 @@
       }
       if named { for (k,title) in sections { part(k,title) } }
     }
-  } else {
-    if meta.title!="" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
   }
   if not is-title {
-  if (meta.title!="" or authors.len()>0) and (has-abstract or has-body) and not (is-main and false) { pagebreak(weak:true) }
+  if not is-main and (meta.title!="" or authors.len()>0) and (has-abstract or has-body) { pagebreak(weak:true) }
   if has-abstract {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       heading(numbering:none)[Abstract]
       if has("abstract") { slot("abstract"); parbreak() }
+      if has("abstract-background") or has("abstract-objectives") {
+        [*Background and Objectives* #if has("abstract-background"){slot("abstract-background")} #if has("abstract-objectives"){slot("abstract-objectives")}]
+        parbreak()
+      }
       for (key,title) in abs-parts {
         if has(key) { [#strong(title) #slot(key)]; parbreak() }
       }
     }
   }
+  part("classification-of-evidence","Classification of Evidence")
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   part("trial-registration","Trial registration")
   if has-abstract and has-body { pagebreak(weak:true) }
-  part("introduction","Introduction")
-  part("methods","Methods")
-  part("results","Results")
-  if has("body") { slot("body"); parbreak() }
-  part("discussion","Discussion")
+  capture({
+    part("introduction","Introduction")
+    part("methods","Methods")
+    part("results","Results")
+    if has("body") { slot("body"); parbreak() }
+    part("discussion","Discussion")
+  })
+  part("take-home-points","Take-home Points")
   part("ethics","Ethics approval and consent to participate")
   part("data-availability","Availability of data and materials")
   part("acknowledgements","Acknowledgments",allow:named)
@@ -163,9 +193,19 @@
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
-  if has("tables") { pagebreak(weak:true); part("tables","Tables") }
-  if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
-  if has("figures") { pagebreak(weak:true); part("figures","Figures") }
+  if is-main {
+    capture({slot("tables");slot("figures")})
+    context if query(<aan-art>).any(q=>q.value.kind==table){replay(table)}
+    context if query(<aan-art>).any(q=>q.value.kind==image) or has("figure-legends"){
+      pagebreak(weak:true)
+      if has("figure-legends"){part("figure-legends","Figure legends")}else{heading(numbering:none)[Figure legends]}
+      replay(image)
+    }
+  }else{
+    if has("tables") { pagebreak(weak:true); part("tables","Tables") }
+    if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
+    if has("figures") { pagebreak(weak:true); part("figures","Figures") }
+  }
   if has("appendix") { pagebreak(weak:true); part("appendix","Supplementary material") }
   }
 }

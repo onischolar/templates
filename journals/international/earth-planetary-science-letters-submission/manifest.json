@@ -39,10 +39,14 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Use Main and separate uploads. Refrigeration: export nomenclature separately. Graphical abstract readable at 13 cm.",
+      "description": {
+        "zh": "投稿主稿及附件可分别导出；双匿名另导出具名题页。制冷类符号表独立、图摘13cm。",
+        "en": "Export main and separate files; use named title page for double-anonymous review. Refrigeration nomenclature separate; graphic 13 cm."
+      },
       "options": [
         "review-copy",
         "manuscript",
+        "title-page",
         "supplement",
         "figures-file",
         "tables-file",
@@ -92,6 +96,10 @@
         "notation-file": {
           "zh": "独立符号表",
           "en": "Separate nomenclature"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
       "setup": true,
@@ -103,7 +111,7 @@
         "zh": "行号",
         "en": "Line numbers"
       },
-      "description": "Enable for EPSL, Geoderma, Field Crops and Environmental Research; turn off for IJP, IJR, Ocean Engineering, Geoenergy and JLPPI.",
+      "description": "Enable where required; turn off for IJP, IJR, Ocean Engineering, Geoenergy, JLPPI and Artificial Intelligence in Agriculture.",
       "default": true,
       "setup": true
     },
@@ -113,7 +121,7 @@
         "zh": "行距",
         "en": "Line spacing"
       },
-      "description": "Double throughout for Ocean Engineering/Geoderma; standard for IJP, PSEP, Geoenergy and JLPPI; double for EPSL.",
+      "description": "Double for EPSL/Ocean Engineering/Geoderma; standard for IJP, PSEP, Geoenergy, JLPPI and Artificial Intelligence in Agriculture.",
       "options": [
         "double",
         "double-all",
@@ -143,11 +151,42 @@
         "en": "INSPEC classification codes"
       },
       "description": "Geoenergy Science and Engineering: enter up to six standard INSPEC classification codes."
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "按投稿规范选择。Artificial Intelligence in Agriculture 使用小写字母。",
+        "en": "Choose as required by the journal. Artificial Intelligence in Agriculture uses lowercase letters."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
     }
   },
   "slotOrder": [
     "correspondence",
     "abstract",
+    "abstract-context-objective",
+    "abstract-methods",
+    "abstract-results-conclusions",
+    "abstract-significance",
+    "abbreviations",
     "introduction",
     "methods",
     "results",

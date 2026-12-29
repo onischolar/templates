@@ -1,0 +1,242 @@
+{
+  "id": "human-reproduction-update-review-submission",
+  "name": {
+    "en": "Human Reproduction Update Review Submission",
+    "zh": "《人类生殖进展》综述投稿稿"
+  },
+  "description": {
+    "en": "For approved comprehensive and systematic reviews submitted to Human Reproduction Update.",
+    "zh": "适用于 Human Reproduction Update 获准投稿的综合及系统综述。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/human-reproduction-update-review-submission/citation.csl",
+  "reference": {
+    "label": "Human Reproduction Update Information for Authors",
+    "url": "https://academic.oup.com/humupd/pages/General"
+  },
+  "params": {
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文6000–10000词。",
+        "en": "Main manuscript text, normally 6,000–10,000 words."
+      },
+      "default": ""
+    },
+    "joint_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal-contribution authors"
+      },
+      "description": {
+        "zh": "用分号分隔作者全名。",
+        "en": "Full names as shown in the author list, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者详细邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "No more than 50 characters."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": {
+        "zh": "无利益冲突时选择无。",
+        "en": "Select None only if the authors have no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿稿要求连续行号。",
+        "en": "Continuous line numbering for submission."
+      },
+      "default": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿含图题；表格、图件、图形摘要和补材另交。完整稿可核对全部内容。",
+        "en": "Main manuscript includes figure legends. Artwork, tables, graphical abstract and supplements are separate; complete copy includes all."
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格核对稿",
+          "en": "Separate tables review file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "correspondence",
+    "author-note",
+    "abstract",
+    "abstract-background",
+    "abstract-objective-rationale",
+    "abstract-search-methods",
+    "abstract-outcomes",
+    "abstract-wider-implications",
+    "abstract-registration-number",
+    "introduction",
+    "methods",
+    "ethics",
+    "anonymous-ethics",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "credit",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "figure-legends",
+    "video-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "supplementary-references",
+    "supplementary-videos",
+    "supplementary-datasets",
+    "graphical-abstract",
+    "graphical-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "joint_authors",
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "correspondence",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "consent"
+    ]
+  },
+  "requires": "0.19.0"
+}

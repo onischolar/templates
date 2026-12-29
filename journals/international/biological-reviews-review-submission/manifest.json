@@ -1,0 +1,195 @@
+{
+  "id": "biological-reviews-review-submission",
+  "name": {
+    "zh": "《生物学评论》综述投稿稿",
+    "en": "Biological Reviews — Review manuscript"
+  },
+  "description": {
+    "zh": "适用于《Biological Reviews》综述投稿及独立图件、双倍图题、投稿信和补充材料。",
+    "en": "For Biological Reviews review manuscripts, separate figures and double-spaced legends, cover letters and supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "biological-reviews",
+  "reference": {
+    "label": "Biological Reviews Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1469185x/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末表格及图题，原图另交；图题、投稿信和补材可独立导出。",
+        "en": "Main manuscript includes tables and legends at the end. Export original figures, legends, cover letter and supplement separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "legends"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审稿主稿应采用连续行号。",
+        "en": "Continuous line numbers for the review manuscript."
+      },
+      "default": true
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者电话，含国际区号。",
+        "en": "Full telephone number of the corresponding author, including country code."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件总词数",
+        "en": "Manuscript word count"
+      },
+      "description": {
+        "zh": "摘要、正文、参考文献及图题的总词数。",
+        "en": "Word count including abstract, main text, references and figure legends."
+      },
+      "default": ""
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现地址作者",
+        "en": "Present address author"
+      },
+      "description": {
+        "zh": "需要标注现地址的作者全名。",
+        "en": "Full name of the author whose present address differs."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者现单位及完整邮寄地址。",
+        "en": "Current institution and full postal address."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "cover-letter",
+    "competing-interests-blind",
+    "cover-why-now",
+    "cover-novel-insights",
+    "cover-broad-readership",
+    "suggested-referees",
+    "present-address"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "present_address",
+      "present_address_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "declaration",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "cover-why-now",
+      "cover-novel-insights",
+      "cover-broad-readership",
+      "suggested-referees",
+      "present-address"
+    ]
+  }
+}

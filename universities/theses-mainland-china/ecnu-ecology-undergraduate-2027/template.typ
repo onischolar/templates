@@ -31,7 +31,7 @@
     set par(first-line-indent:0pt,leading:5pt,justify:false)
     grid(columns:(1fr,auto),text(if g("cohort")==""{[本科生学士学位论文]}else{[#g("cohort")届本科生学士学位论文]},size:14pt),text([学校代码：10269],size:14pt))
     v(.46fr)
-    align(center,image("assets/school-cover-mark.png",width:114mm))
+    align(center,image("assets/school-cover-mark.png",alt:"华东师范大学校标",width:114mm))
     v(.45fr)
     align(center,block(width:100%,{
       let title-field(label,value,font)=if value!="" {
@@ -133,13 +133,8 @@
   show table:set par(first-line-indent:0pt,leading:4pt)
   set table(stroke:none,align:center+horizon)
   show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.first()
-      if h.func()==table.header and not t.children.any(x=>x.func()==table.hline) {
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),
-          ..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1pt),it)
     let cs=if f.body.func()==[].func(){f.body.children}else{()}
     if cs.len()==2 and cs.first().func()==table {
       block(breakable:true,{if f.caption!=none{f.caption};cs.last();cs.first()})

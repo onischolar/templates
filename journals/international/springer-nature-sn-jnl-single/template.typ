@@ -4,6 +4,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   let named = not meta.is_blind
+  let ack-front = meta.at("acknowledgement_placement", default: "end") == "title-page"
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a => a.name)
   let split-aff(a) = a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
@@ -75,6 +76,35 @@
   show footnote.entry: set par(leading: 2.4pt, spacing: 3pt, first-line-indent: 0pt)
   set footnote.entry(clearance: if double {18pt} else {8pt}, gap: 5.75pt,
     separator: line(length: if double {100%} else {37mm}, stroke: 0.2mm))
+  let letter-table-note = meta.at("table_note_style", default: "number") == "letter"
+  show footnote.entry: e => context {
+    if not letter-table-note or not query(<sn-table-note>).any(m => m.value.loc == e.note.location()) { e }
+  }
+    let table-body(body) = context {
+      let start = here()
+      counter("sn-table-note").update(0)
+      {
+        show footnote: f => {
+          counter("sn-table-note").step()
+          context {
+            let mark = numbering("a", counter("sn-table-note").get().first())
+            [#super(mark)#metadata((loc:f.location(), mark:mark, body:f.body))<sn-table-note>]
+          }
+        }
+        body
+      }
+      context for m in query(selector(<sn-table-note>).after(start).before(here())) {
+        block(width:100%, above:4pt, text(size:8pt)[#super(m.value.mark) #m.value.body])
+      }
+    }
+  show: if letter-table-note { oni-figures.with(layout: p => if p.kind == table {
+      p.words
+      if p.above { p.captions; v(5pt, weak:true) }
+      table-body(p.body)
+      if not p.above { v(5pt, weak:true); p.captions }
+      if p.note != none { block(width:100%, above:4pt, p.note) }
+      p.footnotes
+    } else { oni-figure-layout(p) }) } else { body => body }
   show raw: set text(font: mono-stack, size: 9pt)
   show raw.where(block: true): oni-raw-block
   show quote.where(block: true): it => block(inset:(left:1em), text(size:9pt,it.body))
@@ -123,7 +153,10 @@
       }
       if "present-address" in slots { align(center, text(size: 10pt, slots.at("present-address"))) }
     }
-    if "abstract" in slots or meta.keywords_list.len() > 0 {
+    if ack-front and named and "acknowledgements" in slots {
+      block(above:8pt, [#strong[Acknowledgements.] #slots.acknowledgements])
+    }
+    if "abstract" in slots or meta.keywords_list.len() > 0 or "highlights" in slots {
       v(21pt)
       block(inset: (x: 24pt), {
         if "abstract" in slots {
@@ -132,6 +165,10 @@
           v(3pt)
           set par(justify: true, leading: 4.3pt, first-line-indent: 0pt)
           slots.abstract
+        }
+        if "highlights" in slots {
+          block(above:8pt, text(size:9pt, strong[Article Highlights]))
+          slots.at("highlights")
         }
         if meta.keywords_list.len() > 0 {
           v(8pt)
@@ -164,7 +201,7 @@
   let small-section(t,c) = { heading(t, level: 2, numbering: none); c }
   let run(t,c) = block(above:6pt, [#strong[#t.] #c])
   if "supplementary-information" in slots { run([Supplementary information], slots.at("supplementary-information")) }
-  if named and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
+  if named and not ack-front and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
   let identity = ("funding", "author-contribution")
   let explicit-na = declarations.filter(k => meta.at("na_"+k.replace("-","_"),default:false))
   let relevant = declarations.filter(k => (k in slots or k in explicit-na) and (named or k not in identity))
@@ -184,8 +221,11 @@
     let parts = if d.func() == [].func() { d.children } else { (d,) }
     let a = 0
     counter(heading).update(0)
-    counter(figure.where(kind:image)).update(0)
-    counter(figure.where(kind:table)).update(0)
+    let continuous-figures = meta.at("appendix_figure_numbering", default: "letter") == "continuous"
+    if not continuous-figures {
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+    }
     counter(math.equation).update(0)
     set heading(numbering: (..args) => {
       let n=args.pos()
@@ -197,7 +237,7 @@
         p
       } else {
         let n=calc.max(a,1)
-        set figure(numbering: i=>numbering("A1",n,i))
+        set figure(numbering: i=>numbering("A1",n,i)) if not continuous-figures
         set math.equation(numbering: i=>[(#numbering("A1",n,i))])
         p
       }

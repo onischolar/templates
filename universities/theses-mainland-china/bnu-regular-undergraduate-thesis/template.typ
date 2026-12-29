@@ -27,7 +27,7 @@
   let margins=(top:25mm,left:25mm,bottom:20mm,right:20mm)
   page(paper:"a4",margin:margins,header:none,footer:none,{
     v(35pt)
-    align(center,image("assets/bnu-wordmark.png",width:236.8pt))
+    align(center,image("assets/bnu-wordmark.png",alt:"北京师范大学",width:236.8pt))
     v(13pt)
     p([本科生毕业论文(设计)],size:36pt,font:cn,place:center,below:66pt)
     p([毕业论文（设计）题目：#meta.title],size:16pt,weight:"bold",below:84pt)
@@ -120,12 +120,8 @@
   show table:set text(font:cn,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set table(stroke:none,inset:(x:4pt,y:3pt))
-  show table:t=>{
-    let first=t.children.first(default:none)
-    if first!=none and first.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..first.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.85pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.85pt),it)
   let fold(c,appendix:false)={
     let parts=if c.has("children"){c.children}else{(c,)}
     let top(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)

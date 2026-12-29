@@ -107,13 +107,7 @@
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:3.15pt,spacing:3.15pt)
-  show table:t=>{
-    let hdr=t.children.at(0,default:none)
-    if hdr!=none and hdr.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.55pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.55pt)})
   set math.equation(supplement:[式],number-align:right)
   let reset()={
     counter(figure.where(kind:image)).update(0)

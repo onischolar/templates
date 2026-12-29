@@ -1,0 +1,195 @@
+{
+  "id": "national-science-review-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《国家科学评论》研究论文投稿稿",
+    "en": "National Science Review Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 National Science Review 研究论文投稿，支持独立题页、文末图题、图表附件及补充数据。",
+    "en": "Research manuscripts for National Science Review with a separate title sheet, final display items, figure legends and supplementary data."
+  },
+  "reference": {
+    "label": "National Science Review — Manuscript Preparation Instructions and June 2026 style checklist",
+    "url": "https://academic.oup.com/nsr/pages/Manuscript_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/national-science-review-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "final",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "supplementary",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿（图表内嵌）",
+          "en": "Initial manuscript (embedded displays)"
+        },
+        "final": {
+          "zh": "终稿（图表另交）",
+          "en": "Final manuscript (separate displays)"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题及替代文字",
+          "en": "Figure legends and alt text"
+        },
+        "supplementary": {
+          "zh": "补充数据及附录",
+          "en": "Supplementary data and appendices"
+        },
+        "cover-letter": {
+          "zh": "投稿函",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "description": {
+        "zh": "初投稿可内嵌图表；终稿图表另交，原位置保留指示。",
+        "en": "Initial manuscripts may embed displays. Final manuscripts show insertion cues and separate tables and figures."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None declared"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "无冲突时选择无；否则填写利益冲突声明栏目。",
+        "en": "Select None declared only if there are no interests; otherwise supply the conflict statement."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence"
+      },
+      "description": "Postal and email address for correspondence."
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number."
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author's fax number."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "results",
+    "discussion",
+    "conclusion",
+    "methods",
+    "experimental-methods",
+    "summary-points",
+    "future-issues",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "abbreviations",
+    "reference-annotations",
+    "related-resources",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "appendix",
+    "cover-letter",
+    "prior-submission",
+    "related-manuscripts",
+    "teaser-text",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ai-declaration",
+      "cover-letter",
+      "prior-submission",
+      "related-manuscripts",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

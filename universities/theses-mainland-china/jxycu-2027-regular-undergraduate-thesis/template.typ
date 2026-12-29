@@ -161,14 +161,8 @@
   show figure: set block(spacing: 0.5 * pitch)
   show figure.caption: set text(size: 12pt, font: zh-sans)
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
-  show table: it => {
-    let h=it.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-      table(columns:it.columns,align:it.align,inset:it.inset,stroke:none,
-        table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),
-        ..it.children.slice(1),table.hline(stroke:1.5pt))
-    }else{it}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:1pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:1.5pt),it)
   set table(stroke: (x,y)=>(top:if y==0 {1.5pt} else {none},bottom:if y==0 {1pt} else {none}),
     columns: (1fr,), inset: (x:0.5em,y:0.35em), align: center + horizon)
   show table.cell: set par(first-line-indent: 0pt, justify: false)

@@ -1,0 +1,89 @@
+{
+  "id": "strategy-science-submission",
+  "name": {
+    "zh": "《战略科学》投稿",
+    "en": "Strategy Science Submission"
+  },
+  "description": {
+    "zh": "适用于《Strategy Science》研究论文投稿及独立补充材料。",
+    "en": "Research manuscripts and separate online supplements for Strategy Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "management-science",
+  "reference": {
+    "label": "Strategy Science Submission Guidelines",
+    "url": "https://pubsonline.informs.org/page/stsc/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "摘要限200词，不含公式或引用；尽量不用脚注，补材另交。",
+        "en": "Text-only abstract (200 words max), no math or citations. Avoid footnotes. Use Online supplement for separate material."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Online supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "correspondence",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "correspondence",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

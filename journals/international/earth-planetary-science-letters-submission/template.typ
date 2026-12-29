@@ -14,17 +14,16 @@
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let designated=authors.filter(a=>a.at("corresponding",default:false))
-  let eligible=authors.filter(a=>filled(a.at("email",default:"")))
-  let contacts=if designated.len()>0{designated}else{eligible.slice(0,calc.min(1,eligible.len()))}
+  let contacts=if designated.len()>0{designated}else{authors.filter(a=>filled(a.at("email",default:""))).slice(0,calc.min(1,authors.filter(a=>filled(a.at("email",default:""))).len()))}
   let part(k, title, titled: true) = if has(k) {
-    let content = slot(k)
-    let nodes = content.fields().at("children", default: (content,))
+    let nodes = slot(k).fields().at("children", default: (slot(k),))
     if titled and not nodes.any(h => h.func() == heading and (h.fields().at("level", default: auto) == 1 or (h.fields().at("level", default: auto) == auto and h.fields().at("depth", default: 1) == 1))) {
-      if k in ("introduction","methods","results","discussion","conclusion") {heading(title)} else {heading(numbering: none, title)}
+      if k in ("introduction","methods","results","discussion","conclusion") {heading(title)} else if k.starts-with("abstract-") {block(sticky:true,strong(title))} else {heading(numbering: none, title)}
     }
-    content
+    slot(k)
     parbreak()
   }
+  let structured-abstract = (("abstract-context-objective","Context and Objective"),("abstract-methods","Methods"),("abstract-results-conclusions","Results and Conclusions"),("abstract-significance","Significance"))
   let field(k,label)=if filled(get(k)){block(width:100%,[#strong(label) #get(k)])}
   let spacing-style = get("spacing_style", default: "double")
   let lead = if spacing-style == "normal" {5pt} else {15.6pt}
@@ -54,7 +53,7 @@
   show table.cell: set par(first-line-indent: 0pt, leading: if spacing-style == "double-all" {lead} else {4pt}, spacing: if spacing-style == "double-all" {lead} else {4pt}, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
-  let title-line()=if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))}
+  let title-line()=if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold")[#meta.title#if mode in ("review-copy","manuscript") and has("abbreviations"){footnote([Abbreviations: #slot("abbreviations")])}])}
   let author-line() = if authors.len() > 0 {
     block(width: 100%, below: 8pt, {
       for (i, a) in authors.enumerate() {
@@ -63,7 +62,7 @@
         let markers = units(a).map(u => numbering("a", all-units.position(x => x == u)+1))
         if markers.len() > 0 {super(markers.join(","))}
         if a in contacts {super("*")}
-        if filled(a.at("note",default:"")){footnote(a.note)}
+        if filled(a.at("note",default:"")) or (mode=="title-page" and filled(a.at("present_address",default:""))){footnote([#a.at("note",default:"")#if mode=="title-page" and filled(a.at("present_address",default:"")){[ Present address: #a.present_address]}])}
       }
     })
     for (i,u) in all-units.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #u])}
@@ -102,7 +101,7 @@
       show footnote:f=>{
         counter("export-table-note").step()
         context{
-          let mark=str(counter("export-table-note").get().first())
+          let mark=numbering(if get("table_note_style",default:"number")=="letter"{"a"}else{"1"},counter("export-table-note").get().first())
           [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
         }
       }
@@ -123,8 +122,7 @@
     p.footnotes
   }else{oni-figure-layout(p)})}
   let separate-art(kind, legends:false)=context {
-    let items=query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind)
-    for (i,x) in items.enumerate(){
+    for (i,x) in query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
       let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
       if not legends and i>0{pagebreak(weak:true)}
       if kind==table and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
@@ -143,16 +141,14 @@
       counter(figure.where(kind:table)).update(0)
       counter(math.equation).update(0)
       context {
-        let n=counter(heading).at(h.location()).first()
-        block(width:100%,sticky:true,[Appendix #numbering("A",n)#if h.body != [Appendix] {[. #h.body]}])
+        block(width:100%,sticky:true,[Appendix #numbering("A",counter(heading).at(h.location()).first())#if h.body != [Appendix] {[. #h.body]}])
       }
     }
     let appendix-number(n) = [#numbering("A",counter(heading).get().first()).#n]
     set figure(numbering: appendix-number)
     set math.equation(numbering: n => [(#appendix-number(n))])
     let content = slot("appendix")
-    let nodes = content.fields().at("children",default:(content,))
-    if not nodes.any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
+    if not content.fields().at("children",default:(content,)).any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
       heading[Appendix]
     }
     content
@@ -168,7 +164,7 @@
   } else if mode in ("figures-file","tables-file","legends-file") {
     set footnote.entry(separator:none)
     set par.line(numbering:none)
-    source-art(("introduction","methods","results","body","discussion","conclusion").map(k=>slots.at(k,default:[])).join())
+    source-art((("abstract",)+structured-abstract.map(p=>p.first())+("introduction","methods","results","body","discussion","conclusion")).map(k=>slots.at(k,default:[])).join())
     source-art(("tables","figures").map(k=>slots.at(k,default:[])).join())
     source-art(appendix())
     if mode=="legends-file"{part("figure-legends","Figure legends")}
@@ -193,10 +189,13 @@
       if has("correspondence") {slot("correspondence");parbreak()}
     }
     if mode != "title-page" {
+      if not has("abstract") and structured-abstract.any(p=>has(p.first())) {heading(numbering:none)[Abstract]}
       part("abstract","Abstract")
+      for (key,title) in structured-abstract {part(key,title)}
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
+      if not filled(meta.title) and has("abbreviations"){[Abbreviations#footnote(slot("abbreviations"))];parbreak()}
       field("inspec_codes","INSPEC classification codes:")
-      if mode=="manuscript" and has("notation"){block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Nomenclature: Submit separately. Select “Separate nomenclature” under Export file.","符号表需另交，请在“导出文件”选择“独立符号表”。","符號表須另行提交，請在「匯出檔案」選擇「獨立符號表」。")))}
+      if mode=="manuscript" and has("notation"){block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Nomenclature is supplied separately.","符号表另行提交。","符號表另行提交。")))}
       let sections=(("introduction","Introduction"),("methods","Materials and Methods"),("results","Results"),("discussion","Discussion"),("conclusion","Conclusion"))
       let aliases=(introduction:("introduction","background"),methods:("methods","method","materials and methods","materials & methods","experimental","experimental methods","experimental section"),results:("results","result","results and discussion","results & discussion"),discussion:("discussion",),conclusion:("conclusion","conclusions"))
       let key(h)=aliases.keys().find(k=>lower(number-text(h.body)) in aliases.at(k))
@@ -236,17 +235,19 @@
         }
         parbreak()
       }
-      if named{for (k,label) in (("funding","Funding"),("author-contributions","Author Contributions"),("competing-interests","Conflict of Interest")){part(k,label)}}
-      part("data-availability", "Data Availability Statement")
-      part("ai-disclosure", "Disclosure of AI Use")
-      if named {part("acknowledgements", "Acknowledgments")}
+    }
+    if named{for (k,label) in (("funding","Funding"),("author-contributions","Author Contributions"),("competing-interests","Conflict of Interest")){part(k,label)}}
+    if mode!="title-page"{part("data-availability", "Data Availability Statement")}
+    if mode!="title-page"{part("ai-disclosure", "Disclosure of AI Use")}
+    if named {part("acknowledgements", "Acknowledgments")}
+    if mode!="title-page"{
       refs-list()
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
       appendix()
       if mode=="review-copy" and has("notation"){pagebreak(weak:true);part("notation","Nomenclature")}
-      for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.","研究亮点需另交。请在“导出文件”中选择“研究亮点”生成文件。","研究亮點須另行提交。請在「匯出檔案」中選擇「研究亮點」產生檔案。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.","图形摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。","圖形摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。")),("supporting-information","Supporting Information",locale-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.","支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。","支持材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))){
+      for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights are supplied separately.","研究亮点另行提交。","研究亮點另行提交。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")),("supporting-information","Supporting Information",locale-notice("Supporting information is supplied separately.","补充材料另行提交。","補充材料另行提交。"))){
         if mode=="review-copy"{part(key,label)}
         else if mode=="manuscript" and has(key){
           block(width:100%,above:6pt,below:6pt,text(style:"italic",msg))

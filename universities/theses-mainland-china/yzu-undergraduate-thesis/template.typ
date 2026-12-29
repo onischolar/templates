@@ -83,12 +83,7 @@
   set table(align:center+horizon,stroke:none,inset:(x:3pt,y:4pt))
   show table:set text(font:s,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
-  show table:it=>{
-    let h=it.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-      table(columns:it.columns,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
-    }else{it}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
   set math.equation(supplement:[式],number-align:right)
   show footnote.entry:set text(font:s,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)

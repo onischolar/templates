@@ -10,7 +10,7 @@
   let a4=(left:25mm,right:20mm,top:25mm,bottom:20mm)
   let m(c,n,font:hei,w:"regular")=align(center,text(c,font:font,size:n,weight:w))
   let sheet(c)=page(paper:"a4",margin:a4,header:none,footer:none,c)
-  let wordmark=image("assets/wordmark.png",width:244.55pt)
+  let wordmark=image("assets/wordmark.png",width:244.55pt,alt:"北京师范大学校名")
   set document(title:meta.title,author:if blind {()}else{meta.authors.map(a=>a.name)})
   set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:8pt,spacing:8pt)
@@ -143,13 +143,8 @@
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set table(align:center+horizon,stroke:none)
   show figure.where(kind:table):fig=>{
-    show table:t=>{
-      let h=t.children.first()
-      if h.func()==table.header and not t.children.any(x=>x.func()==table.hline) {
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
-          ..t.children.slice(1),table.hline(stroke:1.5pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:.5pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1.5pt),it)
     fig
   }
   show figure.where(kind:image):fig=>{

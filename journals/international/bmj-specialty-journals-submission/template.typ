@@ -68,32 +68,36 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  // In the text-only manuscript export, the numbered legend remains a meaningful
-  // tagged placeholder for the source image submitted separately. Keep the original image
-  // and its author's alternative text unchanged in complete review copies.
-  show figure.where(kind:image): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
-  show figure.where(kind:image): it => context {
-    let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none {
-      if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Upload the original image separately.", "正文不包含原始图片。原图须另行上传。", "正文不包含原始圖片。原圖須另行上傳。") } else { it }
-    } else {
-      block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
-        if parts.number != none { parts.number }
-        if parts.title != none {
-          if parts.number != none { [. ] }
-          parts.title
-        } else { [ (image supplied separately)] }
-      }))
-      // Retain real panel text and labels for cross-references, omitting only images.
-      if parts.body.func() == grid {
-        show image: none
-        show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the original panel image is omitted.")
-        parts.body
+  // Capture only figure legends for the formal manuscript, leaving review-copy artwork intact.
+  show figure.where(kind:image):set figure(alt:"Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
+  show figure.where(kind:image):it=>context {
+    if not is-main{it}else{
+      let parts=oni-parts(it)
+      let n=if it.numbering==none{none}else{numbering(it.numbering,..it.counter.at(it.location()))}
+      pdf.artifact([#metadata((parts:parts,caption:it.caption,n:n,supplement:it.supplement))<bmj-legend>])
+      if n!=none {block(width:100%,above:4pt,below:4pt,[#it.supplement #n is supplied separately.])}
+    }
+  }
+  let end-legends()=context {
+    for q in query(<bmj-legend>) {
+      let v=q.value
+      let p=v.parts
+      if p==none {
+        if v.caption!=none{v.caption}
+      }else{
+        block(width:100%,above:8pt,below:8pt,sticky:p.body.func()==grid or p.translated!=none or p.note!=none,align(left,{
+          if p.number!=none{p.number}
+          if p.title!=none{if p.number!=none{[. ]};p.title}
+        }))
+        if p.body.func()==grid {
+          show image:none
+          show figure.where(kind:"oni-subfigure"):set figure(alt:"Legend for a separately supplied panel; the original panel image is omitted.")
+          p.body
+        }
+        if p.translated!=none{block(width:100%,above:0.35em,sticky:p.note!=none,align(left,p.translated))}
+        if p.note!=none{block(width:100%,above:0.35em,align(left,text(size:0.85em,p.note)))}
+        p.footnotes
       }
-      if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
-      if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
-      oni-export-notice("Source artwork is not included in the main manuscript. Upload the original image separately.", "正文不包含原始图片。原图须另行上传。", "正文不包含原始圖片。原圖須另行上傳。")
-      parts.footnotes
     }
   }
   if mode == "supplement" {
@@ -204,8 +208,16 @@
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
-  part("figure-legends","Figure legends")
-  part("figures","Figures")
+  if is-main{
+    if has("figures"){slot("figures")}
+    context if query(<bmj-legend>).len()>0 or has("figure-legends"){
+      if has("figure-legends"){part("figure-legends","Figure legends")}else{heading(numbering:none)[Figure legends]}
+      end-legends()
+    }
+  }else{
+    part("figure-legends","Figure legends")
+    part("figures","Figures")
+  }
   if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
       oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。")
     }

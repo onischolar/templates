@@ -37,6 +37,53 @@
   show footnote.entry:set par.line(numbering:none)
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
+  show footnote.entry:e=>context if not query(<ash-inline-note>).any(q=>q.value==e.note.location()) and not query(<ash-table-note>).any(q=>q.value.loc==e.note.location()){e}
+  let capture(content,inline-notes:false)={
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+      let p=oni-parts(f)
+      if p==none{f}else{
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<ash-item>])
+      }
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<ash-item>])
+    show image:i=>pdf.artifact([#metadata((kind:image,n:none,supplement:[Figure],body:i,title:none,translated:none,note:none,footnotes:none))<ash-item>])
+    if inline-notes{
+      show footnote:f=>context{[#metadata(f.location())<ash-inline-note> (#f.body)]}
+      content
+    }else{content}
+  }
+  let table-content(item,i)={
+    counter("ash-table-note-local").update(0)
+    {show footnote:f=>context{
+      counter("ash-table-note-local").step()
+      context{
+        let mark=numbering("*",counter("ash-table-note-local").get().first())
+        [#super(mark)#metadata((i:i,mark:mark,loc:f.location(),body:f.body))<ash-table-note>]
+      }
+    }
+    item.body}
+    if has(item.note){block(item.note)}
+    if has(item.translated){block(item.translated)}
+    item.footnotes
+    context for n in query(<ash-table-note>).filter(q=>q.value.i==i){block(width:100%,above:4pt,[#super(n.value.mark) #n.value.body])}
+  }
+  let replay(kind,legends:false)=context{
+    for (i,item) in query(<ash-item>).map(q=>q.value).filter(v=>v.kind==kind).enumerate(){
+      if kind==table{
+        if has(item.n) or has(item.title){block(width:100%,above:8pt,below:6pt,sticky:true,[#if has(item.n){[#item.supplement #item.n. ]}#item.title])}
+        table-content(item,i)
+      }else if legends{
+        if has(item.n) or has(item.title){block(width:100%,above:8pt,below:6pt,[#strong([#if has(item.n){[#item.supplement #item.n. ]}#item.title])])}
+        if has(item.translated){block(item.translated)}
+        if has(item.note){block(item.note)}
+        item.footnotes
+      }else{
+        if has(item.n){block(width:100%,above:6pt,[#item.supplement #item.n])}
+        align(center,item.body)
+      }
+    }
+  }
   if has(m("title")) or authors.len()>0{
     if has(m("title")){block(width:100%,below:15.6pt,strong(m("title")))}
     field("Article type:",m("article_type"))
@@ -88,7 +135,7 @@
   if has(s("body")){
     set par(spacing:24.6pt)
     show heading:set block(above:31pt,below:15.6pt)
-    s("body")
+    capture(s("body"),inline-notes:true)
   }
   if blind and has(s("data-availability")){heading(numbering:none,[Data Sharing Statement]);s("data-availability")}
   if has(s("code-availability")){heading(numbering:none,[Code Availability]);s("code-availability")}
@@ -113,9 +160,16 @@
     heading(numbering:none,[References])
     render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
   }
-  if has(s("tables")){heading(numbering:none,[Tables]);s("tables")}
-  if has(s("figure-legends")){heading(numbering:none,[Figure Legends]);s("figure-legends")}
-  if has(s("figures")){heading(numbering:none,[Figures]);s("figures")}
+  capture(s("tables"));capture(s("figures"))
+  context if query(<ash-item>).any(q=>q.value.kind==table){
+    heading(numbering:none,[Tables]);replay(table)
+  }
+  context if has(s("figure-legends")) or query(<ash-item>).any(q=>q.value.kind==image){
+    heading(numbering:none,[Figure Legends]);replay(image,legends:true);s("figure-legends")
+  }
+  context if query(<ash-item>).any(q=>q.value.kind==image){
+    heading(numbering:none,[Figures]);replay(image)
+  }
   if has(s("graphical-abstract")){
     heading(numbering:none,[Visual Abstract])
     {show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}

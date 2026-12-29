@@ -24,7 +24,7 @@
   leaf({
     set par(first-line-indent:0pt,leading:5pt,justify:false)
     v(.45fr)
-    align(center,image("assets/cau-cover.jpeg",width:114mm,height:20mm,fit:"stretch"))
+    align(center,image("assets/cau-cover.jpeg",alt:"中国农业大学",width:114mm,height:20mm,fit:"stretch"))
     v(.65fr)
     mid([本科生毕业论文（设计）],n:28pt,f:zh-sans,w:"bold")
     v(.55fr)
@@ -135,13 +135,8 @@
   show table:set par(first-line-indent:0pt,leading:5pt)
   set table(stroke:none,align:center+horizon,inset:4pt)
   show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.75pt)),
-          ..t.children.slice(1),table.hline(stroke:1.5pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:.75pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1.5pt),it)
     f
   }
   let reset-series()={

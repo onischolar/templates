@@ -26,9 +26,7 @@
     let c=args.pos().first(default:meta.title)
     if has(c){block(width:100%,above:0pt,below:12pt,sticky:true,align(center,strong(c)))}
   }
-  let flow(x,levels:(),numbered:false)={
-    if numbered{set heading(numbering:"1.1"); if has(x){oni-run-in-headings(x,levels:levels)}}else if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
-  }
+  let flow(x,levels:())=if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
@@ -53,8 +51,8 @@
 
   show heading.where(level:1):h=>context block(width:100%,above:24pt,below:15.6pt,sticky:true,align(center,strong([#if h.numbering!=none{[#counter(heading).display(h.numbering) ]}#upper(h.body)])))
   show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3):set text(weight:"bold",style:"normal")
-  show heading.where(level:4):set text(weight:"bold",style:"normal")
+  show heading.where(level:3):set text(weight:"regular",style:"italic")
+  show heading.where(level:4):set text(weight:"regular",style:"italic")
   show heading.where(level:5):h=>context strong([#if h.numbering!=none{[#counter(heading).display(h.numbering) ]}#h.body. ])
   show heading.where(level:6):set text(weight:"regular",style:"italic")
 
@@ -172,7 +170,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<sms-source-note>).any(m=>m.value==e.note.location()){e}}
     first-title([Figures and tables])
-    capture({flow(s("body"),levels:(5,),numbered:true);s("tables");s("figures");appendix()},source-only:true)
+    capture({flow(s("body"),levels:(5,));s("tables");s("figures");appendix()},source-only:true)
     deferred()
   }
   else if mode=="supplement"{
@@ -187,7 +185,7 @@
     section("Managerial Summary","managerial-summary")
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
     if (available("abstract") or available("managerial-summary")) and available("body"){pagebreak(weak:true)}
-    capture({flow(s("body"),levels:(5,),numbered:true);s("tables");s("figures")})
+    capture({flow(s("body"),levels:(5,));s("tables");s("figures")})
     if named{
       section("Ethics statement","ethics")
       section("Consent to participate","consent-participate")

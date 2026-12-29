@@ -79,12 +79,7 @@
   // 原规范要求能在一页放下的表不分页；超整页的输入保留原数据并自然续排。
   show figure.caption.where(position:top):set block(sticky:true)
   show figure.where(kind:table):f=>context{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        table(columns:it.columns,align:it.align,table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
-      }else{it}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:1pt)})
     let tall=measure(f.body,width:453.54pt).height + 32pt > 700pt
     block(breakable:tall,f)
   }

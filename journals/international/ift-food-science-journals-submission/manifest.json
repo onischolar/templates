@@ -5,8 +5,8 @@
     "en": "Journal of Food Science Submission Manuscript"
   },
   "description": {
-    "zh": "适用于 Journal of Food Science original research and concise reviews 的学术研究投稿。",
-    "en": "Research submission manuscript for Journal of Food Science original research and concise reviews."
+    "zh": "适用于 Journal of Food Science 研究论文、短综述以及同版 Comprehensive Reviews in Food Science and Food Safety 综述。",
+    "en": "Research and review submissions to Journal of Food Science and Comprehensive Reviews in Food Science and Food Safety."
   },
   "class": "article",
   "category": "journal",
@@ -55,7 +55,8 @@
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -69,6 +70,44 @@
         "supplement": {
           "zh": "补充材料",
           "en": "Separate supporting material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "审阅目录",
+        "en": "Review contents"
+      },
+      "description": {
+        "zh": "综述稿可附主要标题目录，供审阅。",
+        "en": "Include the optional list of section headings for review."
+      },
+      "default": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "提供声明",
+          "en": "Provide statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflicts of interest"
         }
       }
     }
@@ -89,6 +128,7 @@
     "ethics",
     "ethics-blind",
     "competing-interests",
+    "competing-interests-blind",
     "author-contributions",
     "data-availability",
     "data-availability-blind",
@@ -97,7 +137,8 @@
     "figures",
     "figure-legends",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "cover-letter"
   ],
   "requires": "0.18.4",
   "review": {
@@ -112,7 +153,8 @@
       "correspondence",
       "data-availability",
       "ethics",
-      "competing-interests"
+      "competing-interests",
+      "cover-letter"
     ]
   }
 }

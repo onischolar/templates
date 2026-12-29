@@ -41,9 +41,15 @@
       }
     }
     section("correspondence",[Correspondence])
+    section("author-note",[Author Note])
+    if has(meta.at("word_count",default:"")){block([*Total word count:* #meta.word_count])}
   }
   let declarations()=if named{
-    section("acknowledgements",[Acknowledgments])
+    if has(s("acknowledgements")) or has(s("ai-declaration")){
+      heading(numbering:none)[Acknowledgments]
+      if has(s("acknowledgements")){s("acknowledgements");parbreak()}
+      if has(s("ai-declaration")){block([*AI disclosure:* #s("ai-declaration")]);parbreak()}
+    }
     section("author-contributions",[Author Contributions])
     heading(numbering:none)[Statements and Declarations]
     for (t,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")){
@@ -70,8 +76,9 @@
       counter(figure.where(kind:image)).update(0)
       counter(math.equation).update(0)
       {
-        set figure(numbering:n=>letter+str(n))
-        set math.equation(numbering:n=>[(#letter#n)])
+        let sep=if meta.at("appendix_numbering",default:"compact")=="letter-dot"{"."}else{""}
+        set figure(numbering:n=>letter+sep+str(n))
+        set math.equation(numbering:n=>[(#letter#sep#n)])
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
         show heading.where(level:1):h=>block(width:100%,above:23.6pt,below:15.6pt,sticky:true,align(center,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[\ #h.body]}])))
         if cuts.len()==0{heading[Appendix]}
@@ -81,15 +88,32 @@
   }
   if mode=="title"{title();identity();declarations();return}
   if mode=="supplement"{title();section("supplement",[Supplemental Material]);refs();return}
+  if mode=="graphical-abstract"{
+    title()
+    set figure(numbering:none)
+    section("graphical-abstract",[Graphical Abstract])
+    return
+  }
   title()
   identity()
   section("abstract",[Abstract])
   if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:12pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
+  if has(meta.at("management_slant",default:"")){
+    block(width:100%,sticky:true,strong([Management Slant]))
+    meta.management_slant
+    parbreak()
+  }
   oni-run-in-headings(s("body"),levels:(4,5))
   if has(s("figures")){s("figures");parbreak()}
   if has(s("tables")){s("tables");parbreak()}
   if named{declarations()}
   refs()
   appendix()
-  if mode=="complete"{section("supplement",[Supplemental Material])}
+  if mode=="complete"{
+    section("supplement",[Supplemental Material])
+    section("graphical-abstract",[Graphical Abstract])
+  }else{
+    if has(s("supplement")){block([Supplemental material is submitted separately.])}
+    if has(s("graphical-abstract")){block([The graphical abstract is submitted separately.])}
+  }
 }

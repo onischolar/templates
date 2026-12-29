@@ -136,13 +136,7 @@
   show figure.where(kind:table): set figure(supplement:[表],numbering:n=>object-number(ts,n))
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:table): item=>{
-    show table: it=>{
-      let head=it.children.at(0,default:none)
-      if head!=none and head.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        table(columns:it.columns,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:.8pt))
-      }else{it}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.5pt)})
     item
   }
   set table(stroke:none)

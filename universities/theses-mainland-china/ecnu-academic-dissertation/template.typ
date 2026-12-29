@@ -40,7 +40,7 @@
       if not blind and g("student_id")!=""{align(right,[学　号：#g("student_id")])}else{[]})
     v(23pt)
     align(center,grid(columns:(36.72pt,170.28pt),column-gutter:2.28pt,align:bottom,
-      image("assets/seal.jpeg",width:36.72pt),image("assets/wordmark.jpeg",width:170.28pt,height:27pt,fit:"stretch")))
+      image("assets/seal.jpeg",width:36.72pt,alt:"华东师范大学校徽"),image("assets/wordmark.jpeg",width:170.28pt,height:27pt,fit:"stretch",alt:"华东师范大学校名")))
     v(9pt);m([East China Normal University],11pt,font:latin-serif)
     v(22pt);m([#dname#[]学位论文],28pt,w:"bold")
     v(7pt);m(upper(english),17pt,font:latin-serif,w:"bold")
@@ -152,13 +152,8 @@
   show table:set par(first-line-indent:0pt,leading:4pt)
   set table(stroke:none,align:center+horizon)
   show figure.where(kind:table): f=>{
-    show table:t=>{
-      let h=t.children.first()
-      if h.func()==table.header and not t.children.any(x=>x.func()==table.hline) {
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),
-          ..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.55pt)})
+    show table:it=>block(breakable:true,stroke:(bottom:1pt),it)
     f
   }
   set math.equation(numbering:"(1)",supplement:[式])

@@ -71,6 +71,7 @@
   }
   let collect(c)=if has(c){
     show figure:f=>context{
+      if f.kind not in (image,table){return f}
       let p=oni-parts(f)
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},caption:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:f.at("alt",default:none)))<fbr-art>])

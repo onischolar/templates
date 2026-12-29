@@ -1,0 +1,128 @@
+{
+  "id": "acs-sustainable-chemistry-engineering-submission",
+  "name": {
+    "zh": "《ACS 可持续化学与工程》投稿稿",
+    "en": "ACS Sustainable Chemistry & Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Sustainable Chemistry & Engineering 研究论文、快报与综述投稿，含主稿末页图文摘要、投稿信与独立支持材料。",
+    "en": "For ACS Sustainable Chemistry & Engineering research articles, letters and review manuscripts with last-page TOC artwork, a cover letter and separate supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-sustainable-chemistry-engineering-submission/citation-locator.csl",
+  "reference": {
+    "label": "ACS Sustainable Chemistry & Engineering — Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=ascecg"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting Information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿末页含目录图，支持材料独立提交；完整核对稿含原文及其他材料。",
+        "en": "Place the TOC graphic on the last main-manuscript page. Submit supporting information separately. Complete proof includes all material."
+      },
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "可按通讯作者列出姓名及电话号码。",
+        "en": "List the corresponding authors and phone numbers, if available."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "sustainability-metrics",
+    "first-author-status",
+    "previous-submission",
+    "abstract",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "figures",
+    "tables",
+    "figure-legends",
+    "abbreviations",
+    "supporting-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-approval",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary-caption",
+    "author-note"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "sustainability-metrics",
+      "first-author-status",
+      "previous-submission",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-approval",
+      "author-note"
+    ]
+  }
+}

@@ -175,6 +175,15 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   if is-main{capture(combined())}else{body-parts()}
+  for (k,title) in (("points-for-clinical-practice",[Points for clinical practice]),("questions-for-future-research",[Questions for future research])){
+    if has(k){
+      block(width:100%,inset:8pt,stroke:0.5pt,above:12pt,below:12pt,breakable:true,{
+        strong(title)
+        parbreak()
+        slot(k)
+      })
+    }
+  }
   part("ethics","Ethics approval and consent to participate")
   part("acknowledgements","Acknowledgments",allow:named)
   part("funding","Funding")

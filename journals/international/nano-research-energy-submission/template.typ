@@ -112,8 +112,14 @@
   if named and has(s("author-note")){s("author-note")}
   if named and has(s("equal-contribution")){s("equal-contribution")}
   s("body")
-  section("experimental-methods",[Methods])
-  section("conclusion",[Conclusions])
+  if has(s("experimental-methods")){
+    heading(level:1,numbering:"1.1")[Methods]
+    s("experimental-methods")
+  }
+  if has(s("conclusion")){
+    heading(level:1,numbering:"1.1")[Conclusions]
+    s("conclusion")
+  }
   section("schemes",[Schemes])
   if has(s("tables")){s("tables")}
   if has(s("figures")){s("figures")}

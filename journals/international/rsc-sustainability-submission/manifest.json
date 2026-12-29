@@ -1,0 +1,172 @@
+{
+  "id": "rsc-sustainability-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "RSC Sustainability 可持续发展期刊投稿稿",
+    "en": "RSC Sustainability Manuscript"
+  },
+  "description": {
+    "zh": "适用于 RSC Sustainability 研究论文、通讯和综述投稿；含可持续性亮点声明、独立补充材料及目录图文。",
+    "en": "For RSC Sustainability research articles, Communications and Reviews, with a Sustainability Spotlight statement and separate supplementary information and TOC graphic/text."
+  },
+  "reference": {
+    "label": "RSC Sustainability Author Guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/rsc-sustainability"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rsc-sustainability-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "投稿主稿含亮点声明；可独立导出可持续性声明、补充材料和修订阶段目录图文。",
+        "en": "Main includes Sustainability Spotlight. Export the statement, supplement, or revision-stage TOC graphic and text separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "spotlight-statement",
+        "supplement",
+        "toc-graphic",
+        "toc-text"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "spotlight-statement": {
+          "zh": "独立可持续性亮点声明",
+          "en": "Separate Sustainability Spotlight statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "所有稿件须填写可持续性亮点声明（不超过 120 词），说明研究的可持续进展及与联合国可持续发展目标的关联。",
+        "en": "Every submission requires Sustainability Spotlight (≤120 words): the sustainability advance and links to UN Sustainable Development Goals."
+      },
+      "options": [
+        "Full paper",
+        "Communication",
+        "Critical review",
+        "Tutorial review",
+        "Perspective",
+        "Comment",
+        "Forum article"
+      ],
+      "optionLabels": {
+        "Full paper": {
+          "zh": "研究论文",
+          "en": "Full paper"
+        },
+        "Communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "Critical review": {
+          "zh": "批判性综述",
+          "en": "Critical review"
+        },
+        "Tutorial review": {
+          "zh": "教程综述",
+          "en": "Tutorial review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "Forum article": {
+          "zh": "论坛文章",
+          "en": "Forum article"
+        }
+      },
+      "default": "Full paper",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "sustainability-spotlight",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

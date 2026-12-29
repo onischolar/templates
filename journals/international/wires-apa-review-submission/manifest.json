@@ -1,0 +1,208 @@
+{
+  "id": "wires-apa-review-submission",
+  "name": {
+    "zh": "Wiley 跨学科综述（APA）投稿稿",
+    "en": "WIREs — APA review article"
+  },
+  "description": {
+    "zh": "适用于按 APA 引文规范投稿的 Wiley Interdisciplinary Reviews 系列综述，支持其他语言摘要和补材另交。",
+    "en": "Review manuscripts for Wiley Interdisciplinary Reviews titles using APA citations, with separate additional-language abstract and supplementary material."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "WIREs Author Guidelines",
+    "url": "https://wires.onlinelibrary.wiley.com/hub/for_authors"
+  },
+  "params": {
+    "article_category": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article category"
+      },
+      "description": {
+        "zh": "按编辑部邀请或批准的稿型选择。",
+        "en": "Choose the article category approved by the editorial office."
+      },
+      "default": "Overview",
+      "options": [
+        "Perspective",
+        "Primer",
+        "Overview",
+        "Advanced Review",
+        "Systematic Review",
+        "Focus Article",
+        "Software Focus",
+        "Update"
+      ],
+      "optionLabels": {
+        "Perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "Primer": {
+          "en": "Primer",
+          "zh": "入门综述"
+        },
+        "Overview": {
+          "en": "Overview",
+          "zh": "概述"
+        },
+        "Advanced Review": {
+          "en": "Advanced Review",
+          "zh": "高级综述"
+        },
+        "Systematic Review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "Focus Article": {
+          "en": "Focus Article",
+          "zh": "专题综述"
+        },
+        "Software Focus": {
+          "en": "Software Focus",
+          "zh": "软件专题"
+        },
+        "Update": {
+          "en": "Update",
+          "zh": "更新"
+        }
+      },
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double spacing"
+      },
+      "description": {
+        "zh": "官方允许单倍或双倍行距。",
+        "en": "The journal permits either single or double line spacing."
+      },
+      "default": false,
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含图摘、图表、声明。其他语言摘要和补充材料独立导出。",
+        "en": "Main manuscript includes graphical abstract and displays. Export additional-language abstract and supplement separately."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "additional-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "additional-abstract": {
+          "zh": "其他语言摘要",
+          "en": "Additional-language abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "additional_abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "附加摘要语言",
+        "en": "Additional abstract language"
+      },
+      "description": {
+        "zh": "填写语言名称，如 Spanish、日本語，作为独立摘要标题。",
+        "en": "Language name, e.g. Spanish or Japanese, for the separate abstract heading."
+      },
+      "default": ""
+    },
+    "additional_abstract_code": {
+      "type": "string",
+      "label": {
+        "zh": "附加摘要语码",
+        "en": "Additional abstract language code"
+      },
+      "description": {
+        "zh": "可填写 ISO 语码，如 es、ja、zh-TW。",
+        "en": "Optional ISO language code, e.g. es, ja or zh-TW."
+      },
+      "default": ""
+    },
+    "no_new_data": {
+      "type": "boolean",
+      "label": {
+        "zh": "未生成新数据",
+        "en": "No new data"
+      },
+      "description": {
+        "zh": "仅在未生成或分析新数据时选择。",
+        "en": "Select only if no new data were created or analysed."
+      },
+      "default": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Corresponding author’s full postal address."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "abstract-additional",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

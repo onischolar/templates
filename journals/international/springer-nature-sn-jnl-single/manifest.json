@@ -160,6 +160,84 @@
       },
       "description": "Classification codes, e.g. D22.",
       "default": ""
+    },
+    "acknowledgement_placement": {
+      "type": "string",
+      "label": {
+        "zh": "致谢位置",
+        "en": "Acknowledgements placement"
+      },
+      "description": {
+        "zh": "Biochar 要求题名页致谢，其余按投稿要求选择。",
+        "en": "Biochar requires acknowledgements on the title page."
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "title-page"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末",
+          "en": "End of manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "Biochar 表注使用小写字母。",
+        "en": "Biochar uses lowercase letters for table notes."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "appendix_figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "附录图表编号",
+        "en": "Appendix figure/table numbers"
+      },
+      "description": {
+        "zh": "Biochar 正文附录图表续用阿拉伯数字。",
+        "en": "Biochar continues Arabic numbering for figures and tables in the manuscript appendix."
+      },
+      "default": "letter",
+      "options": [
+        "letter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "附录字母",
+          "en": "Appendix letters"
+        },
+        "continuous": {
+          "zh": "连续数字",
+          "en": "Continuous numbers"
+        }
+      }
     }
   }
 }

@@ -27,14 +27,15 @@
       "default": "manuscript",
       "setup": true,
       "description": {
-        "zh": "主稿不含另交补充材料，可选独立补材或完整核对稿。匿名开关只控制私有信息。",
-        "en": "Supplemental material is submitted separately; select its export or the complete check copy. Anonymity controls personal information only."
+        "zh": "主稿、具名题页、补充材料和图形摘要分别导出；匿名开关只控制私有信息。",
+        "en": "Export the main manuscript, title page, supplement or graphical abstract separately. Anonymity controls personal information only."
       },
       "options": [
         "manuscript",
         "title",
         "supplement",
-        "complete"
+        "complete",
+        "graphical-abstract"
       ],
       "optionLabels": {
         "manuscript": {
@@ -52,8 +53,63 @@
         "complete": {
           "zh": "完整核对稿",
           "en": "Complete manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
         }
       }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总字数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "JHTR题页须填总字数，例如7800。",
+        "en": "JHTR requires the total word count on its title page, e.g. 7800."
+      },
+      "default": ""
+    },
+    "appendix_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "附录图表编号",
+        "en": "Appendix display numbering"
+      },
+      "description": {
+        "zh": "JHTR 要求 A.1；JTR及普通APA格式可用 A1。",
+        "en": "Journal of Hospitality & Tourism Research requires A.1; Journal of Travel Research and standard APA may use A1."
+      },
+      "default": "compact",
+      "options": [
+        "compact",
+        "letter-dot"
+      ],
+      "optionLabels": {
+        "compact": {
+          "zh": "A1、A2",
+          "en": "A1, A2"
+        },
+        "letter-dot": {
+          "zh": "A.1、A.2",
+          "en": "A.1, A.2"
+        }
+      },
+      "setup": true
+    },
+    "management_slant": {
+      "type": "string",
+      "label": {
+        "zh": "管理启示",
+        "en": "Management slant"
+      },
+      "description": {
+        "zh": "Australasian Marketing Journal 必填：用通俗语言概括主要启示，最多50词。",
+        "en": "Required by Australasian Marketing Journal: summarize the main practical takeaway in plain language, up to 50 words."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -72,7 +128,10 @@
     "conflicts",
     "funding",
     "data-availability",
-    "correspondence"
+    "correspondence",
+    "author-note",
+    "ai-declaration",
+    "graphical-abstract"
   ],
   "review": {
     "privateSlots": [
@@ -84,7 +143,9 @@
       "conflicts",
       "funding",
       "data-availability",
-      "correspondence"
+      "correspondence",
+      "author-note",
+      "ai-declaration"
     ]
   }
 }

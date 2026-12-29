@@ -43,15 +43,8 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   set table(stroke:none,inset:(x:3pt,y:4pt),align:center)
-  show table:t=>{
-    set par(first-line-indent:0pt,leading:5pt)
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(e=>e.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,
-        table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.4pt)),
-        ..t.children.slice(1),table.hline(stroke:.75pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.4pt)})
+  show table: set par(first-line-indent:0pt,leading:5pt)
   let centered(b,size:12pt,font:cn,weight:"regular")=align(center,block(width:100%,sticky:true,{
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     text(font:font,size:size,weight:weight,b)

@@ -3,6 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let complete=get("document_output")=="complete"
   let authors=if meta.is_blind{()}else{meta.authors}
   let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
   let author-info(a)={
@@ -56,8 +57,6 @@
   show heading.where(level:1):e=>block(width:100%,sticky:true,text(upper(e.body),font:latin-sans,size:12pt,weight:"bold"))
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):set text(weight:"bold",style:"italic")
-  if "abstract" in slots{v(25pt);heading[Abstract];slots.abstract}
-  if get("practical_applications")!=""{heading[Practical Applications];get("practical_applications");parbreak()}
   set figure(gap:7pt)
   set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure(supplement:[Fig.])
@@ -68,6 +67,7 @@
   show figure.caption:set text(size:12pt)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.caption.where(position:top):set block(sticky:true)
+  show figure.caption.where(position:top):set text(weight:"bold")
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show table:set par.line(numbering:none)
   set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},inset:4pt)
@@ -95,7 +95,41 @@
   show footnote.entry:set par.line(numbering:none)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
+  let has(x)=x not in (none,[],[ ],"")
+  let art-item(f,notice:true)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    let item=(kind:f.kind,num:n,supplement:f.supplement,body:if p==none {f.body}else{p.body},title:if p!=none {p.title}else if f.caption!=none {f.caption.body},translated:if p!=none {p.translated},note:if p!=none {p.note},footnotes:if p!=none {p.footnotes})
+    pdf.artifact([#metadata(item)<asce-artwork>])
+    if notice {block(width:100%,above:6pt,below:6pt,[#f.supplement #n #if f.kind==table{[appears at the end of the manuscript.]}else{[is supplied separately; its caption appears at the end.]}])}
+  }
+  let collect(doc,notice:true)={
+    if complete {doc}
+    else {
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>art-item(f,notice:notice)
+      show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none,footnotes:none))<asce-artwork>#if notice{block(width:100%,[The following table appears at the end of the manuscript.])}])
+      doc
+    }
+  }
+  let replay(kind)=context{
+    let items=query(<asce-artwork>).map(m=>m.value).filter(x=>x.kind==kind)
+    for (i,x) in items.enumerate(){
+      if kind==table {pagebreak(weak:true)}
+      let cap=if has(x.title) or has(x.num) {block(width:100%,sticky:kind==table,above:8pt,below:5pt)[#if has(x.supplement){x.supplement;[ ]}#if has(x.num){x.num;[. ]}#x.title]}
+      if kind==table {text(weight:"bold",cap)}else{cap}
+      if has(x.translated){x.translated}
+      if kind==table{
+        set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
+        set par.line(numbering:none)
+        align(center,ruled-table(x.body))
+      }
+      if has(x.note){x.note}
+      if has(x.footnotes){x.footnotes}
+    }
+  }
+  if "abstract" in slots{v(25pt);heading[Abstract];collect(slots.abstract)}
+  if get("practical_applications")!=""{heading[Practical Applications];get("practical_applications");parbreak()}
+  collect(slots.body)
   if "appendix" in slots{
     counter(heading).update(0)
     set heading(numbering:"I")
@@ -111,13 +145,16 @@
         #h.body
       ])
     }
-    slots.appendix
+    collect(slots.appendix)
   }
   let data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
   let data-slot=slots.at(if meta.is_blind{"anonymous-data-availability"}else{"data-availability"},default:none)
   heading[Data Availability Statement]
   if data!=""{data;parbreak()}
   if data-slot not in (none,[],[ ]) {data-slot;parbreak()}
+  heading[Competing Interests Statement]
+  let competing=slots.at(if meta.is_blind{"anonymous-competing-interests"}else{"competing-interests"},default:none)
+  if has(competing){competing;parbreak()}
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     heading[Acknowledgments]
     if "acknowledgements" in slots{slots.acknowledgements}
@@ -131,4 +168,14 @@
     heading[References]
     render-bib(slots.bibliography,size:12pt,leading:11.9pt,entry-spacing:11.9pt)
   }
+  if has(slots.at("figures",default:none)){collect(slots.figures,notice:false)}
+  if has(slots.at("tables",default:none)){collect(slots.tables,notice:false)}
+  if not complete{
+    context if query(<asce-artwork>).any(m=>m.value.kind==image) or has(slots.at("figure-legends",default:none)){
+      heading[Figure Captions]
+      replay(image)
+      if has(slots.at("figure-legends",default:none)){slots.figure-legends}
+    }
+    replay(table)
+  }else if has(slots.at("figure-legends",default:none)){heading[Figure Captions];slots.figure-legends}
 }

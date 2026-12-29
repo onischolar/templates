@@ -41,7 +41,7 @@
       v(4pt);title([UNIVERSITY OF ELECTRONIC SCIENCE AND TECHNOLOGY OF CHINA],10.5pt,font:latin-serif,weight:"regular")
       v(33pt);title(if pro{[专业学位#level 学位论文]}else{[#level 学位论文]},30pt,font:zh-serif,weight:"regular")
       v(7pt);title(if level=="博士"{if pro{[DOCTORAL DISSERTATION FOR PROFESSIONAL DEGREE]}else{[DOCTORAL DISSERTATION]}}else{if pro{[MASTER THESIS FOR PROFESSIONAL DEGREE]}else{[MASTER THESIS]}},14pt,font:latin-serif,weight:"regular")
-      v(28pt);align(center,image("assets/seal.png",width:51mm));v(24pt)
+      v(28pt);align(center,image("assets/seal.png",alt:"电子科技大学校徽",width:51mm));v(24pt)
       text(size:18pt,font:zh-serif,weight:"bold",grid(columns:(34mm,1fr),column-gutter:5pt,
         ..line-row([论文题目],meta.title)))
       v(1fr)
@@ -153,14 +153,8 @@
   show figure.where(kind:image):set figure(gap:6pt)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let front=t.children.at(0,default:none)
-    if front!=none and front.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,stroke:none,align:t.align,
-        table.header(table.hline(stroke:1pt),..front.children,table.hline(stroke:.6pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.6pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:1pt),it)
   let chapters(c,appendix:false)={
     let xs=if c.func()==[].func(){c.children}else{(c,)}
     let is-top(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}

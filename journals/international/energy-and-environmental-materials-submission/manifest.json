@@ -1,0 +1,146 @@
+{
+  "id": "energy-and-environmental-materials-submission",
+  "name": {
+    "zh": "《能源与环境材料》论文投稿稿",
+    "en": "Energy & Environmental Materials Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Energy & Environmental Materials 研究论文和综述投稿。",
+    "en": "Research and review article submissions to Energy & Environmental Materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/energy-and-environmental-materials-submission/citation.csl",
+  "reference": {
+    "label": "Energy & Environmental Materials Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/25750356/homepage/forauthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿正文包含表格和文末图题，原图及补充材料另交。",
+        "en": "Main text includes tables and figure legends; submit original figures and supplementary material separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "conflict"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Conflict statement"
+        }
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "如与研究机构不同，填作者现地址。",
+        "en": "Present address if different from the affiliation where the work was done."
+      }
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现地址作者",
+        "en": "Author with present address"
+      },
+      "description": {
+        "zh": "填写对应作者全名。",
+        "en": "Enter the corresponding full author name."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "填写声明",
+          "en": "Provide statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflicts of interest"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "body",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "author-biographies",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "present_address_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}

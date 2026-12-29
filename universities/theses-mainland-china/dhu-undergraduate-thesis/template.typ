@@ -34,7 +34,7 @@
   let subtitle=g("subtitle")
   let title-cn=if subtitle!=""{[#meta.title#linebreak()——#subtitle]}else{meta.title}
   leaf({
-    v(12mm);align(center,image("wordmark.png",width:86.45mm))
+    v(12mm);align(center,image("wordmark.png",alt:"东华大学",width:86.45mm))
     v(1fr);cen(title-cn,n:22pt,font:zh-sans,w:"bold")
     v(10pt);cen(g("title_en"),n:15pt,font:latin-serif,w:"bold")
     v(1fr)
@@ -111,14 +111,7 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        table(columns:it.columns,
-          table.header(table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1.2pt))
-      }else{it}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:1.2pt,bottom:.5pt)})
     f
   }
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:4pt))
