@@ -1,0 +1,124 @@
+{
+  "id": "crop-and-environment-submission",
+  "name": {
+    "zh": "《作物与环境》投稿稿",
+    "en": "Crop and Environment — Manuscript"
+  },
+  "description": {
+    "zh": "按现行牛津大学出版社投稿须知编排《作物与环境》论文，含图下替代文字、声明与独立补充材料、投稿信。研究稿正文一级标题依次为 Introduction、Materials and methods、Results、Discussion、Conclusions。",
+    "en": "For Crop and Environment manuscripts under the current Oxford University Press instructions, with figure alt text, declarations, supplementary material and cover letter. Original articles use Introduction, Materials and methods, Results, Discussion and Conclusions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Crop and Environment Author Guidelines",
+    "url": "https://academic.oup.com/crop/pages/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "supplement",
+        "title-page",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "主稿含正文和图表，图下显示替代文字；原图、补充材料和投稿信另交。",
+        "en": "Main includes figures, tables and alt text. Export original figures, supplements and cover letter separately."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "同等贡献",
+        "en": "Equal contribution"
+      },
+      "description": {
+        "zh": "说明共同第一作者或共同资深作者。",
+        "en": "Identify joint lead or joint senior authors."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conflicts-of-interest",
+    "conflicts-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supporting-information",
+    "cover-letter",
+    "ethics-approval",
+    "permission-to-reproduce"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "equal_contribution"
+    ],
+    "privateSlots": [
+      "conflicts-of-interest",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "cover-letter",
+      "ethics-approval",
+      "permission-to-reproduce"
+    ]
+  },
+  "requires": "0.18.4"
+}

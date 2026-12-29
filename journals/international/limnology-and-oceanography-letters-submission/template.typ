@@ -51,7 +51,7 @@
     heading(numbering:none)[Author Contribution Statement]
     if has("author-contributions"){slot("author-contributions")}
   }
-  let manuscript()={
+  let manuscript-head()={
     {
       set par(leading:1.8pt,spacing:6pt)
       heading(numbering:none)[Scientific Significance Statement]
@@ -61,16 +61,22 @@
       part("abstract","Abstract")
       if meta.keywords_list.len()>0{[*Keywords:* #meta.keywords_list.join("; ")];parbreak()}
     }
+  }
+  let manuscript-content()={
     {
       set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-clearance:7pt) if get("line_numbers",default:true) and mode in ("manuscript","review-copy")
       show selector(table).or(figure,footnote.entry):set par.line(numbering:none)
       slot("body")
       slot("tables");slot("figures")
     }
+  }
+  let manuscript-tail()={
     part("acknowledgements","Acknowledgements",allow:named)
     part("funding","Funding",allow:named)
     part("competing-interests","Conflict of interest")
     if has("appendix") or has("supporting-information"){[Supporting Information is supplied separately.];parbreak()}
+  }
+  let references()={
     if has("bibliography") or has("bib_manual"){
       heading(numbering:none)[References]
       if has("bibliography"){render-bib(slot("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)}else{slot("bib_manual")}
@@ -83,52 +89,68 @@
     counter(figure.where(kind:table)).update(0)
     part("appendix","Appendix");part("supporting-information","Supplementary material")
   }
-  let capture-art(content,source-only:false,inline:false)={
+  let capture-art(content,source-only:false)={
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
       let p=oni-parts(f)
-      if p==none{if not source-only{f};return}
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-      if inline or (f.kind==table and not source-only){f;return}
-      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<bib-art>])
+      let body=if p==none{f.body}else{p.body}
+      let title=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:body,title:title,note:if p==none{none}else{p.note},translated:if p==none{none}else{p.translated},footnotes:if p==none{none}else{p.footnotes},alt:f.at("alt",default:none)))<bib-art>])
       if not source-only{
-        block(width:100%,[#strong[Figure #n.] #if p.title!=none{p.title}])
-        if p.note!=none{p.note}
-        if p.translated!=none{p.translated}
-        p.footnotes
-        block(width:100%,text(style:"italic",[Artwork supplied separately.]))
+        block(width:100%,align(center,text(style:"italic",[#f.supplement #n #if f.kind==image and get("figure_placement",default:"end")=="separate"{[is supplied separately.]}else{[appears after the text.]}])))
       }
     }
-    show table:t=>if not source-only{t}else{pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<bib-art>#if not source-only{[Unnumbered table is supplied separately.] }])}
-    show image:i=>if inline{i}else{pdf.artifact([#metadata((kind:image,n:none,supplement:[Figure],body:i,title:none,note:none,translated:none,footnotes:[]))<bib-art>#if not source-only{[Figure artwork is supplied separately.] }])}
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:none,alt:none))<bib-art>#if not source-only{block(width:100%,align(center,text(style:"italic",[Table appears after the text.])))}])
+    show image:i=>pdf.artifact([#metadata((kind:image,n:none,supplement:[Figure],body:i,title:none,note:none,translated:none,footnotes:none,alt:i.at("alt",default:none)))<bib-art>#if not source-only{block(width:100%,align(center,text(style:"italic",[Figure artwork appears after the text.])))}])
     if source-only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<bib-hidden-note>])}
       pdf.artifact(content)
     }else{content}
   }
+  let table-body(body)=context{
+    let start=here()
+    counter("export-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("export-table-note").step()
+        context{
+          let mark=numbering("a",counter("export-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
+        }
+      }
+      body
+    }
+    context{
+      for m in query(selector(<export-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
   let deferred(k,legends:false,images-only:false)=context{
     let items=query(<bib-art>).map(m=>m.value).filter(x=>x.kind==k)
-    if legends and items.len()>0{pagebreak(weak:true);heading(numbering:none)[Figure legends]}
+    if legends and items.any(x=>x.title!=none){pagebreak(weak:true);heading(numbering:none)[Figure legends]}
     for (i,x) in items.enumerate(){
       let cap=if x.n!=none or x.title!=none{[#strong[#if k==image{[Fig.]}else{x.supplement} #x.n.] #if x.title!=none{x.title}]}
       if not legends and (i>0 or mode=="manuscript"){pagebreak(weak:true)}
       if k==table{
         if cap!=none{block(width:100%,sticky:true,below:5pt,cap)}
-        x.body
-      }else{
-        if not legends{align(center,x.body)}
-        if not images-only{if cap!=none{block(width:100%,cap)}}
-      }
+        table-body(x.body)
+      }else if not legends{
+        if x.n!=none and not images-only{
+          set figure(supplement:x.supplement,numbering:_=>x.n,alt:x.alt)
+          oni-figure(x.body,kind:image,caption:x.title)
+        }else{align(center,x.body)}
+      }else if cap!=none{block(width:100%,cap)}
       if not images-only{
         if x.translated!=none{x.translated}
         if x.note!=none{x.note}
-        x.footnotes
+        if x.footnotes!=none{x.footnotes}
       }
     }
   }
-
   set footnote.entry(separator:none) if mode in ("figures-file","tables-file")
-  show footnote.entry:e=>context{if not query(<bib-hidden-note>).any(m=>m.value==e.note.location()){e}}
+  show footnote.entry:e=>context{if not query(<bib-hidden-note>).any(m=>m.value==e.note.location()) and not query(<export-table-note>).any(m=>m.value.loc==e.note.location()){e}}
   if mode in ("figures-file","tables-file"){
     capture-art({for k in ("abstract","body","figures","tables"){slot(k)}},source-only:true)
     deferred(if mode=="tables-file"{table}else{image},images-only:mode=="figures-file")
@@ -137,10 +159,18 @@
   else{
     title();contributions()
     if meta.title!="" and (has("abstract") or has("body") or has("scientific-significance") or has("data-availability")){pagebreak(weak:true)}
-    if mode=="review-copy"{manuscript();part("figure-legends","Figure legends");support()}
-    else{
-      capture-art(manuscript(),inline:get("figure_placement",default:"inline")=="inline")
+    let placement=get("figure_placement",default:"end")
+    if mode=="review-copy" or placement=="inline"{
+      manuscript-head();manuscript-content();manuscript-tail()
+      part("figure-legends","Figure legends");references()
+      if mode=="review-copy"{support()}
+    }else{
+      capture-art({manuscript-head();manuscript-content()})
+      manuscript-tail()
+      deferred(table)
+      deferred(image,legends:placement=="separate")
       part("figure-legends","Figure legends")
+      references()
     }
   }
 }

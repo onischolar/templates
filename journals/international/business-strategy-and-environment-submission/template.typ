@@ -67,7 +67,7 @@
     let units = people.map(a=>a.at("affiliation_list", default: ()).map(uname)).flatten().filter(has).dedup()
     let mark(a) = a.at("affiliation_list",default:()).map(uname).filter(u=>u in units).dedup().map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     for (i,a) in people.enumerate() {
-      block(width: 100%, sticky: true, [*#a.name*#if has(mark(a)){super(mark(a))}#if i==0 and present("present-addresses"){footnote(s("present-addresses"))}])
+      block(width: 100%, sticky: true, [*#a.name*#if has(mark(a)){super(mark(a))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
       for v in (a.at("email",default:""), a.at("address",default:""), a.at("phone",default:""), a.at("orcid",default:"")) {
         if has(v) {block(v)}
       }
@@ -77,7 +77,7 @@
       block([#super(numbering("a",i+1)) #u])
     }
     section("Correspondence","contact-details")
-    if people.len()==0 {section("Present addresses","present-addresses")}
+    section("Present addresses","present-addresses")
     section("Author note","author-note")
   }
   let declarations() = {
@@ -113,7 +113,7 @@
     pdf.artifact([#metadata((origin:f.location(),kind:f.kind,raw:false,n:art-num(f),supplement:f.supplement,body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,footnotes:parts.footnotes,alt:accessible))<journal-art>])
     if mode=="manuscript" {
       if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[Table #art-num(f) near here — see tables after References.]))}
-      else{block(width:100%,above:6pt,below:6pt,align(center,[Figure #art-num(f) near here — select Figures and tables for the separate artwork.]))}
+      else{block(width:100%,above:6pt,below:6pt,align(center,[Figure #art-num(f) near here — artwork is supplied separately.]))}
     }
   }
   let record-table(t)={

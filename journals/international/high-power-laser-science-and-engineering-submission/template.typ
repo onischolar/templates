@@ -88,7 +88,7 @@
     if has(s("abstract")){block(width:100%,inset:(x:14.4pt),above:12pt,below:12pt,[#strong[Abstract ]#s("abstract")])}
     if meta.keywords_list.len()>0{block(width:100%,[#emph[Key words:] #meta.keywords_list.join("; ")])}
   }
-  if rev{
+  let revision-content(content)={
     show figure.where(kind:image):f=>context{
       let p=oni-parts(f)
       if p!=none{block(width:100%,[ #p.captions #if p.note!=none{p.note} #p.footnotes #emph[Artwork supplied separately.]])}else{f}
@@ -104,8 +104,10 @@
     show table:t=>{
       pdf.artifact([#metadata((n:none,body:t,title:none,note:none,footnotes:[],translated:none))<captured-table>#block(width:100%,[Table supplied at the end of the manuscript.])])
     }
-    s("body");s("tables");s("figures");appendix()
-  }else{s("body");s("tables");s("figures");appendix()}
+    content
+  }
+  if rev{revision-content({s("body");s("tables");s("figures")})}
+  else{s("body");s("tables");s("figures")}
   if not meta.is_blind{
     section([Acknowledgements],s("acknowledgements"))
     section([Author contributions],s("author-contributions"))
@@ -122,6 +124,7 @@
     heading(level:1,numbering:none,outlined:false)[References]
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:16pt)}else{s("bib_manual")}
   }
+  if rev{revision-content(appendix())}else{appendix()}
   if rev{
     context{
       for m in query(<captured-table>){

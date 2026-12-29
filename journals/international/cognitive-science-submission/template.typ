@@ -47,14 +47,17 @@
     let aff(a)=a.at("affiliation_list",default:()).map(uname).filter(has).dedup()
     let units=people.map(aff).flatten().dedup()
     let mark(a)=aff(a).map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
+    let matches=people.filter(a=>a.name==g("present_address_author"))
+    let owner=if matches.len()==1{matches.first()}else{none}
     for (i,a) in people.enumerate(){
-      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if has(a.at("present_address",default:"")) or (a==owner and present("present-address")){footnote([Present address: #a.at("present_address",default:"")#if a==owner and present("present-address"){if has(a.at("present_address",default:"")){linebreak()};s("present-address")}])}])
       for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:"")){
         if has(v){block(v)}
       }
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
     for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
+    if owner==none{section("Present address","present-address")}
     section("Correspondence","contact-details")
   }
   let appendix()={
@@ -89,15 +92,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — select Separate figures and tables to export it\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate figures and tables to export the original image.]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — supplied separately\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — source artwork supplied separately.]))}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — select Separate figures and tables to export it\]]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — supplied separately\]]))}
       ])
       if source-only{
         show text:none
@@ -142,7 +145,6 @@
     identity()
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
     if named{
-      if people.len()==0{section("Present address","present-address")}
       if has(g("word_count")){block([*Word count:* #g("word_count")])}
       section("Author note","author-note")
       section("Acknowledgments","acknowledgements")
@@ -184,7 +186,7 @@
     section("Author approval","cover-author-approval")
     section("Research ethics","cover-ethics")
   }
-  else if mode=="graphical-abstract"{title(t:[Graphical abstract]);s("graphical-abstract")}
+  else if mode=="graphical-abstract"{title(t:[Graphical abstract]);show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}
   else{
     title()
     if named{identity()}
@@ -209,13 +211,13 @@
     }
     refs()
     if mode=="revised"{deferred(table);deferred(image)}
-    if mode=="review-copy"{appendix()}else{if present("appendix"){notice("Appendices are submitted separately. Select Separate supplementary material to export them.","附录需另交，请选择独立补充材料导出。","附錄需另交，請選擇獨立補充資料匯出。")}}
+    if mode=="review-copy"{appendix()}else{if present("appendix"){notice("Appendices are submitted separately.","附录需另交。","附錄需另交。")}}
     if mode=="review-copy"{
       section("Supplementary material","supplement")
-      section("Graphical abstract","graphical-abstract")
+      {show figure.where(kind:image):set figure(numbering:none);section("Graphical abstract","graphical-abstract")}
     }else{
-      separate("supplement","Select Separate supplementary material to export the supplemental file.","补充材料需单独提交，请选择独立补充材料导出。","補充資料須另交，請選擇獨立補充資料匯出。")
-      separate("graphical-abstract","Select Graphical abstract to export the separate graphical abstract.","图形摘要需另交，请选择图形摘要导出。","圖形摘要須另交，請選擇圖形摘要匯出。")
+      separate("supplement","Supplementary material is supplied separately.","补充材料需单独提交。","補充資料須另交。")
+      separate("graphical-abstract","Graphical abstract is supplied separately.","图形摘要需另交。","圖形摘要須另交。")
     }
   }
 }

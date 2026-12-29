@@ -1,0 +1,129 @@
+{
+  "id": "chinese-physics-letters-submission",
+  "name": {
+    "zh": "《中国物理快报》英文投稿稿",
+    "en": "Chinese Physics Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chinese Physics Letters 的英文研究快报及评论稿，附 PACS 分类、作者通信信息和独立补充材料。",
+    "en": "English letters and comments for Chinese Physics Letters, with PACS codes, author contacts, and separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-physics-letters-submission/references.csl",
+  "reference": {
+    "label": "Chinese Physics Letters Guidelines for Authors",
+    "url": "https://iopscience.iop.org/journal/0256-307X/page/Guidelines_for_authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿、完整核对稿、补充材料或投稿信；匿名开关单独控制作者身份。",
+        "en": "Main manuscript, complete review copy, supplementary material, or cover letter. Anonymity independently controls identity."
+      },
+      "options": [
+        "main",
+        "review-copy",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete typeset proof",
+          "zh": "完整排版核对稿"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "Letter 或 Comment 等文章类型。",
+        "en": "Article type, e.g., Letter or Comment."
+      },
+      "default": ""
+    },
+    "pacs": {
+      "type": "string",
+      "label": {
+        "zh": "PACS 分类号",
+        "en": "PACS codes"
+      },
+      "description": {
+        "zh": "填写不超过5个分类号，主要分类放首位。",
+        "en": "Enter up to five PACS codes, with the principal code first."
+      },
+      "default": ""
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码（含区号）。",
+        "en": "Corresponding author's fax number, including area code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "supplementary-data",
+    "appendix",
+    "bibliography",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contribution",
+      "data-availability",
+      "code-availability",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  }
+}

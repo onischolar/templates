@@ -1,0 +1,92 @@
+{
+  "id": "msp-mathematics-initial-manuscript",
+  "name": {
+    "zh": "MSP 数学期刊初投稿",
+    "en": "MSP Mathematics Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于 MSP 数学期刊初投稿，含双语摘要、MSC 分类和作者联系信息。",
+    "en": "Initial research manuscripts for Mathematical Sciences Publishers journals, including bilingual abstracts, MSC codes, and author contacts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/msp-mathematics-initial-manuscript/references.csl",
+  "reference": {
+    "label": "MSP Mathematics and Mechanics of Complex Systems Submission Guidelines",
+    "url": "https://msp.org/memocs/about/journal/submissions.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 分类号",
+        "en": "MSC classification"
+      },
+      "description": {
+        "zh": "至少一个数学主题分类号，例如 35J05。",
+        "en": "At least one Mathematics Subject Classification code, e.g. 35J05."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文及附录；补材单独导出。",
+        "en": "Main manuscript includes the body and appendices; supplementary material has a separate export."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "supplement",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "conflicts",
+      "ai-declaration"
+    ]
+  }
+}

@@ -7,7 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("title","review-copy","manuscript","cover")
+  let named=not meta.is_blind and mode in ("title","review-copy","manuscript","cover","author-details")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:none)
@@ -49,7 +49,8 @@
     let units=people.map(aff).flatten().dedup()
     let mark(a)=aff(a).map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     for (i,a) in people.enumerate(){
-      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}])
+      if has(a.at("present_address",default:"")){block([*Present address:* #a.name — #a.present_address])}
       for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:"")){
         if has(v){block(v)}
       }
@@ -58,6 +59,7 @@
     for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
     
     section("Correspondence","contact-details")
+    if present("present-address"){block([*Present address:* #s("present-address")])}
   }
   let appendix()={
     let material=s("appendix")
@@ -89,7 +91,7 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — #{if mode=="review-copy"{[see the tables after References]}else{[select Separate tables to export it]}}\]]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — #{if mode=="review-copy"{[see the tables after References]}else{[supplied in the separate table file]}}\]]))}
           else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate figures to export it.]))}
         }
       }else if not source-only{f}
@@ -171,7 +173,7 @@
       section("Author biography","author-bio")
         section("Author contributions","author-contributions")
       }else if present("acknowledgements") or present("author-biography") or present("author-bio") or present("author-contributions"){
-        notice("Acknowledgements, biographies and contribution details are in the Author details export.","致谢、简介与作者贡献在作者资料导出中。","致謝、簡介與作者貢獻在作者資料匯出中。")
+        notice("Acknowledgements, biographies and contribution details are supplied in a separate author details file.","致谢、简介与作者贡献另交作者资料文件。","致謝、簡介與作者貢獻另交作者資料文件。")
       }
       section("Funding","funding")
       section("Conflict of interest","competing-interests")
@@ -192,6 +194,15 @@
     x
   }
   if mode=="title"{title-fields();}
+  else if mode=="author-details"{
+    title();identity()
+    if named{
+      section("Acknowledgements","acknowledgements")
+      section("Author biographies","author-biography")
+      section("Author biography","author-bio")
+      section("Author contributions","author-contributions")
+    }
+  }
   else if mode=="cover"{title();identity();section("Cover letter","cover-letter");section("Funding","funding");section("Author contributions","author-contributions");section("Open Science Compliance","open-science")}
   else if mode in ("figures","tables"){
     set footnote.entry(separator:none)
@@ -206,7 +217,7 @@
     structured-abstract()
     body-notes(capture({s("body");s("tables");s("figures");appendix()},tables:true,images:false))
     context if query(<submission-art>).any(m=>m.value.kind==table and m.value.n==none){
-      notice(if mode=="review-copy"{"Uncaptioned tables follow References."}else{"Select Separate tables to export uncaptioned tables."},"无题名表格可在独立表件中导出。","未加題名的表格可在獨立表件中匯出。")
+      notice(if mode=="review-copy"{"Uncaptioned tables follow References."}else{"Uncaptioned tables are supplied separately."},"无题名表格另交。","未加題名的表格另交。")
     }
     if named{
       if mode=="review-copy"{
@@ -215,7 +226,7 @@
       section("Author biography","author-bio")
         section("Author contributions","author-contributions")
       }else if present("acknowledgements") or present("author-biography") or present("author-bio") or present("author-contributions"){
-        notice("Acknowledgements, biographies and contribution details are in the Author details export.","致谢、简介与作者贡献在作者资料导出中。","致謝、簡介與作者貢獻在作者資料匯出中。")
+        notice("Acknowledgements, biographies and contribution details are supplied in a separate author details file.","致谢、简介与作者贡献另交作者资料文件。","致謝、簡介與作者貢獻另交作者資料文件。")
       }
       section("Funding","funding")
       section("Conflict of interest","competing-interests")
@@ -230,10 +241,10 @@
     }
     let data=if named{s("data-availability")}else{s("anonymous-data-availability")}
     if has(data){heading(numbering:none)[Data availability];data}
-    if named and mode=="review-copy"{section("Cover letter","cover-letter");section("Open Science Compliance","open-science")}else if named and (present("cover-letter") or present("open-science")){notice("The cover letter and Open Science declaration are available in the Cover letter export.","投稿信可在投稿信导出中查看。","投稿信可在投稿信匯出中查看。")}
+    if named and mode=="review-copy"{section("Cover letter","cover-letter");section("Open Science Compliance","open-science")}else if named and (present("cover-letter") or present("open-science")){notice("The cover letter and Open Science declaration are supplied separately.","投稿信另交。","投稿信另交。")}
     section("Additional information","notes")
     refs()
     if mode=="review-copy"{deferred(table,artwork:true);section("Supplementary material","supplementary")}
-    else if present("supplementary"){notice("Select Separate supplementary material to export supplemental files.","请选择独立补充材料导出补材。","請選擇獨立補充資料匯出補材。")}
+    else if present("supplementary"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
   }
 }

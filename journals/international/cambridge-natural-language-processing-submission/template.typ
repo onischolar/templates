@@ -4,7 +4,7 @@
   let review-anonymous = meta.is_blind
   let slots = if review-anonymous {
     let result = slots
-    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics", "ethics-blind"),) {
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics", "ethics-blind"),("funding","funding-blind"),("conflicts","conflicts-blind"),) {
       if original in result { let _ = result.remove(original) }
       if safe in result { result.insert(original, result.at(safe)) }
     }
@@ -22,9 +22,9 @@
     [#a.name#if contact or n != "" { super((if contact { "*" } else { "" }) + n) }]
   })
   let refs(title, body) = { heading(numbering: none, outlined: false, title); body }
-  let labeled(k, title) = {
-    if k in slots {
-      block(above: 4pt, below: 2pt)[#text(weight: "bold")[#title] #slots.at(k)]
+  let labeled(k, title, required:false) = {
+    if k in slots or required {
+      block(above: 4pt, below: 2pt)[#text(weight: "bold")[#title] #slots.at(k,default:[])]
     }
   }
   let journal = "Natural Language Processing"
@@ -50,10 +50,12 @@
   if kind != "" {
     block(sticky: true, below: 9pt, text(font: latin-sans, size: 10pt, weight: "bold", upper(kind)))
   }
-  block(sticky: true, below: 8pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
+  block(sticky: true, below: 8pt, text(font: latin-sans, size: 17pt, weight: "bold", [#meta.title#if not meta.is_blind and ("title-note" in slots or "acknowledgements" in slots or "ai-declaration" in slots){footnote(numbering:n=>"*",{
+    for k in ("title-note","acknowledgements","ai-declaration"){if k in slots{slots.at(k);parbreak()}}
+  })}]))
+  counter(footnote).update(0)
   if names.len() > 0 {
     block(sticky: true, below: 4pt, names.join(", ", last: ", and "))
-    if "title-note" in slots { footnote(numbering: "*", slots.at("title-note")); counter(footnote).update(0) }
     {
       set text(size: 8pt)
       set par(justify: false, leading: 2.3pt, spacing: 1pt, first-line-indent: 0pt)
@@ -66,6 +68,9 @@
         if mail != "" {
           [#a.name: #link("mailto:" + mail, mail)]
           parbreak()
+        }
+        for k in ("address","present_address","orcid","note"){
+          if a.at(k,default:"")!=""{a.at(k);parbreak()}
         }
       }
     }
@@ -99,17 +104,25 @@
   show table: set text(size: 9pt)
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
   slots.body
-  if not meta.is_blind {
-    labeled("acknowledgements", "Acknowledgements")
-    labeled("author-contributions", "Author Contributions")
-    labeled("conflicts", "Competing Interests")
-    labeled("funding", "Funding Statement")
-  }
-  labeled("data-availability", "Data Availability Statement")
-  labeled("ethics", "Ethics statement")
+  if not meta.is_blind {labeled("author-contributions", "Author Contributions")}
+  else{labeled("ai-declaration-blind","AI disclosure")}
+  labeled("conflicts", "Competing Interests",required:true)
+  labeled("funding", "Funding Statement",required:true)
+  labeled("data-availability", "Data Availability Statement",required:true)
+  labeled("ethics", "Ethics statement",required:true)
   if "notes" in slots { refs([Notes], slots.notes) }
   if slots.at("bibliography",default:none) not in (none,[]) {
     refs([References], render-bib(slots.bibliography, size: 8pt, leading: 3pt, entry-spacing: 3pt))
   }
-  if "appendix" in slots { refs([Appendix], slots.appendix) }
+  if "appendix" in slots {
+    counter(heading).update(0)
+    set heading(numbering:"A.1",supplement:[Appendix])
+    show heading.where(level:1):h=>context{
+      counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+      block(width:100%,sticky:true,[Appendix #numbering("A",counter(heading).at(h.location()).first()). #h.body])
+    }
+    set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
+    set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
+    slots.appendix
+  }
 }

@@ -45,7 +45,7 @@
       })
     },
   )
-  set par.line(numbering: n => text(size: 8pt, fill: gray, str(n)), number-clearance: 9pt, numbering-scope: "document") if meta.at("line_numbers",default:true) and part!="supplement"
+  set par.line(numbering: n => text(size: 8pt, fill: gray, str(n)), number-clearance: 9pt, numbering-scope: "document") if meta.at("line_numbers",default:true) and part not in ("supplement","cover-letter")
   show footnote.entry: set par.line(numbering: none)
   show table: set par.line(numbering: none)
   show table: set text(size: 8pt)
@@ -120,6 +120,20 @@
     set math.equation(numbering:"(S1)")
     if has-supplement{supplement}
   }
+  let cover=slots.at(if named{"cover-letter"}else{"cover-letter-blind"},default:none)
+  let has-cover=cover not in (none,[],[ ],"")
+  let prior=slots.at(if named{"prior-publication-note"}else{"prior-publication-note-blind"},default:none)
+  let has-prior=prior not in (none,[],[ ],"")
+  if part=="cover-letter"{
+    set page(paper:"us-letter",margin:1in,header:none,footer:none)
+    set text(size:12pt)
+    set par(justify:false,first-line-indent:0pt,leading:6pt,spacing:6pt)
+    block(width:100%,below:8pt,strong[Cover letter])
+    block(width:100%,below:8pt,strong(meta.title))
+    if named and authors.len()>0{names;parbreak()}
+    if has-cover{cover}
+    return
+  }
   if part=="supplement"{
     set page(numbering:"S1",header:none,footer:none)
     supplemental()
@@ -143,11 +157,15 @@
     v(10pt)
     block(sticky: true, below: 6pt, {
       strong(upper(meta.title))
-      if submitted != "" or funding { footnote({
+      if submitted != "" or funding or has-prior { footnote({
         if submitted != "" [Submitted to the editors #submitted.]
         if funding {
           if submitted != "" { parbreak() }
           strong[Funding:] + [ ] + slots.funding
+        }
+        if has-prior{
+          if submitted!="" or funding{parbreak()}
+          prior
         }
       }, numbering: symbol) }
     })
@@ -202,9 +220,10 @@
     heading(numbering: none)[Acknowledgments]
     slots.acknowledgements
   }
-  if slots.at("ai-declaration",default:none) not in (none,[],[ ]) {
+  let ai=slots.at(if named{"ai-declaration"}else{"ai-declaration-blind"},default:none)
+  if ai not in (none,[],[ ]) {
     heading(numbering:none)[AI disclosure]
-    slots.at("ai-declaration")
+    ai
   }
   if slots.bibliography not in (none,[],[ ]) {
     block(width: 100%, above: 11pt, below: 8pt, align(center, text(size: 8pt, [REFERENCES])))
@@ -219,5 +238,9 @@
   if has-supplement and part=="preview"{
     pagebreak(weak:true)
     supplemental()
+  }
+  if has-cover{
+    if part=="preview"{pagebreak(weak:true);heading(numbering:none)[Cover letter];cover}
+    else{block(width:100%,above:6pt,below:6pt,text(style:"italic",[The cover letter is supplied separately.]))}
   }
 }

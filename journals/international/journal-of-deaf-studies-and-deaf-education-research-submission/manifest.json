@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-deaf-studies-and-deaf-education-research-submission",
+  "name": {
+    "zh": "《聋人研究与聋人教育杂志》研究投稿稿",
+    "en": "Journal of Deaf Studies and Deaf Education Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于聋人研究与聋人教育研究论文投稿，支持独立题页、文末图表与替代文字。",
+    "en": "Research submissions to the Journal of Deaf Studies and Deaf Education with a separate title page, end artwork and alt text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://academic.oup.com/JDSDE/pages/author-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "双盲投稿分别导出具名题页与匿名主稿。初稿图表自动排于文末，返修可单独导出。",
+        "en": "Choose the export part. Use anonymous main and named title page for double-anonymous review; separate artwork and supplements are available."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名，不超过11个单词。",
+        "en": "Running title, no more than 11 words."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Manuscript word count"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "anonymous-conflicts",
+    "video-legends",
+    "ai-declaration-cover",
+    "positionality",
+    "positionality-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "ai-declaration-cover",
+      "positionality"
+    ]
+  }
+}

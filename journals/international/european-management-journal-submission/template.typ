@@ -47,7 +47,7 @@
       block(width:100%,people.enumerate().map(((i,a))=>[
         #strong(a.name)#if aff(a).len()>0{super(aff(a).map(u=>numbering("a",units.position(v=>v==u)+1)).join(","))}
         #if a.at("corresponding",default:false){super("*")}
-        #if i==0 and present("present-address"){footnote(s("present-address"))}
+        #if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}
       ]).join([, ]))
       for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
       for a in people {
@@ -58,6 +58,7 @@
       }
     }
     section("Correspondence","contact-details")
+    section("Present address","present-address")
   }
   let appendix()={
     let material=s("appendix")
@@ -140,7 +141,6 @@
     title()
     identity()
     if named{
-      if people.len()==0{section("Present address","present-address")}
       if has(g("word_count")){block([*Word count:* #g("word_count")])}
       section("Author note","author-note")
       section("Acknowledgments","acknowledgements")

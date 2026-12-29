@@ -1,0 +1,188 @@
+{
+  "id": "psychological-medicine-research-submission",
+  "name": {
+    "zh": "《心理医学》研究论文投稿稿",
+    "en": "Psychological Medicine Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Psychological Medicine 普通研究论文与综述投稿；按返修 APA 第6版排版，支持独立图件与补充材料。",
+    "en": "For research and review submissions to Psychological Medicine, with APA 6 revision formatting and separate artwork and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Psychological Medicine — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/psychological-medicine/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "投稿主稿含作者资料、文末声明、参考文献、逐页表格及独立图注页；图件原文件和补材另交。完整核对稿包含所有材料。",
+        "en": "Main includes declarations, references, tables and captions. Supply original figures and supplements separately; complete copy includes all."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "captions": {
+          "zh": "独立图注",
+          "en": "Separate figure captions"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Manuscript word count"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册机构、网址和编号；无则留空。",
+        "en": "Registry name, URL and number, if applicable."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者通信地址",
+        "en": "Correspondence postal address"
+      },
+      "description": {
+        "zh": "填写通讯作者的完整通信地址，首页脚注显示。",
+        "en": "Full postal address for correspondence, printed in a title-page footnote."
+      },
+      "default": ""
+    },
+    "corresponding_index": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "作者名单中的序号（从1开始），已有通讯作者标识则不用填写。",
+        "en": "Author-list position, starting at 1; leave empty if a corresponding author is already identified."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "preregistration",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "anonymous-conflicts",
+    "correspondence",
+    "figure-legends",
+    "notes",
+    "anonymous-funding",
+    "anonymous-ethics",
+    "anonymous-data-availability",
+    "anonymous-consent-participate",
+    "anonymous-consent-publication",
+    "anonymous-author-contributions",
+    "anonymous-permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "correspondence"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "corresponding_index"
+    ]
+  }
+}

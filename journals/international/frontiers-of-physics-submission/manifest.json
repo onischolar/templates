@@ -1,0 +1,111 @@
+{
+  "id": "frontiers-of-physics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《前沿物理学》投稿稿",
+    "en": "Frontiers of Physics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Frontiers of Physics 自由格式初投稿，含声明、图文摘要、投稿信和补充材料。",
+    "en": "Format-free initial manuscripts for Frontiers of Physics, with declarations, graphical abstract, cover letter and supplementary material."
+  },
+  "reference": {
+    "label": "Frontiers of Physics Editorial Policies and Guidelines",
+    "url": "https://journal.hep.com.cn/fop/EN/editorial_policies_and_guidelines"
+  },
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/frontiers-of-physics-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "graphic",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphic": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "初投稿可以采用自由格式；图文摘要、投稿信、补充材料可分别导出。",
+        "en": "Initial submissions allow free format; graphical abstract, cover letter and supplement can be exported separately."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "contact-details",
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "biography",
+    "author-biographies",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "biography",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}

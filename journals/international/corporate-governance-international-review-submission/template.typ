@@ -44,13 +44,13 @@
     set par(first-line-indent:0pt)
     for (i,a) in people.enumerate(){
       let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
-      block(width:100%,sticky:true,[#strong(a.name)#if i==0 and present("present-address"){footnote(s("present-address"))}#if units.len()>0{linebreak();units.join("; ")}#if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}])
+      block(width:100%,sticky:true,[#strong(a.name)#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if units.len()>0{linebreak();units.join("; ")}#if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}])
       if a.at("corresponding",default:false){
         block([*Correspondence:* #a.name#for v in (a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")){if has(v){linebreak();v}}])
       }
     }
     section("Contact details","contact-details")
-    if people.len()==0{section("Present address","present-address")}
+    section("Present address","present-address")
   }
   let keywords()=if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
   let abstract()={

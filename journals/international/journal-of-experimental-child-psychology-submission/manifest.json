@@ -64,8 +64,8 @@
         }
       },
       "description": {
-        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
-        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+        "en": "Manuscript or separate files. The anonymous-review setting only controls author identity.",
+        "zh": "主稿或独立文件；匿名开关只控制身份信息。"
       },
       "setup": true
     },
@@ -108,6 +108,18 @@
       },
       "description": "Research: 10,500 words; brief: 4,000 words and at most two figures/tables.",
       "setup": true
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "en": "Present address author",
+        "zh": "现址所属作者"
+      },
+      "description": {
+        "en": "Name as listed in the author list for the separate present-address text.",
+        "zh": "填写独立现址文字对应的作者姓名（与署名一致）。"
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -149,6 +161,9 @@
       "consent-publication",
       "data-availability",
       "ai-declaration"
+    ],
+    "privateFields": [
+      "present_address_author"
     ]
   },
   "class": "article"

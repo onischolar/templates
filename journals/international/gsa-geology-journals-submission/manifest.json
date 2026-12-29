@@ -23,7 +23,10 @@
         "zh": "期刊名",
         "en": "Journal"
       },
-      "description": "Enter the target journal name."
+      "description": {
+        "zh": "如 Geology，其18,500字符、35条文献及4个图表上限由作者核对。",
+        "en": "For Geology, check 18,500 characters, 35 references, and four total figure/table items; Bulletin and Geosphere have no fixed limits."
+      }
     },
     "line_numbers": {
       "type": "boolean",
@@ -41,15 +44,21 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Figure and table exports gather manuscript and slot artwork. Supplementary material remains in its original export.",
+      "description": {
+        "zh": "正文以原投稿顺序，图表分件；返修另交图件替代文字。完整稿供核对。",
+        "en": "Main manuscript uses submission order, with separate art and tables. Revision adds figure alt text; complete copy is for checking."
+      },
       "setup": true,
-      "default": "review-copy",
+      "default": "manuscript",
       "options": [
         "review-copy",
         "manuscript",
         "figures-file",
         "tables-file",
-        "supplement"
+        "supplement",
+        "alt-text",
+        "cover-letter",
+        "response-to-reviewers"
       ],
       "optionLabels": {
         "review-copy": {
@@ -71,6 +80,18 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Separate supplementary material"
+        },
+        "alt-text": {
+          "zh": "图件替代文字",
+          "en": "Figure alt text"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "返修回复",
+          "en": "Response to reviewers"
         }
       }
     }
@@ -94,7 +115,9 @@
     "figure-legends",
     "tables",
     "figures",
-    "supporting-information"
+    "supporting-information",
+    "cover-letter",
+    "response-to-reviewers"
   ],
   "requires": "0.18.4",
   "review": {
@@ -105,7 +128,9 @@
       "funding",
       "correspondence",
       "data-availability",
-      "competing-interests"
+      "competing-interests",
+      "cover-letter",
+      "response-to-reviewers"
     ]
   }
 }

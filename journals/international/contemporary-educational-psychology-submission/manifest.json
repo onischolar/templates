@@ -63,7 +63,10 @@
           "en": "Separate title page"
         }
       },
-      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "description": {
+        "en": "Manuscript or separate files. The anonymous-review setting only controls author identity.",
+        "zh": "主稿或独立文件；匿名开关只控制身份信息。"
+      },
       "setup": true
     },
     "word_count": {
@@ -81,11 +84,24 @@
         "en": "Running head"
       },
       "description": "A concise running head, up to 50 characters."
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "en": "Present address author",
+        "zh": "现址所属作者"
+      },
+      "description": {
+        "en": "Name as listed in the author list for the separate present-address text.",
+        "zh": "填写独立现址文字对应的作者姓名（与署名一致）。"
+      },
+      "default": ""
     }
   },
   "slotOrder": [
     "abstract",
     "body",
+    "glossary",
     "bibliography",
     "figures",
     "tables",
@@ -121,6 +137,9 @@
       "consent-participate",
       "consent-publication",
       "data-availability"
+    ],
+    "privateFields": [
+      "present_address_author"
     ]
   },
   "class": "article"

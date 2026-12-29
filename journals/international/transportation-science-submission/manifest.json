@@ -1,0 +1,126 @@
+{
+  "id": "transportation-science-submission",
+  "name": {
+    "zh": "交通运输科学投稿稿",
+    "en": "Transportation Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 INFORMS《Transportation Science》的研究论文投稿，含附录、独立电子补材和投稿信。",
+    "en": "Research manuscripts for Transportation Science, with appendices, separate electronic companions, and cover letters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "management-science",
+  "reference": {
+    "label": "Transportation Science Submission Guidelines",
+    "url": "https://pubsonline.informs.org/page/trsc/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "电子补充材料",
+          "en": "Electronic companion"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含附录；电子补材另交。匿名开关只控制身份信息。",
+        "en": "Main manuscript includes appendices; electronic companion is separate. Anonymity controls identity only."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "填写投稿系统所需的短题。",
+        "en": "Short running head for the submission system."
+      }
+    },
+    "manuscript_no": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Manuscript number"
+      },
+      "description": {
+        "zh": "新投稿留空；返修填写稿件编号及版本后缀。",
+        "en": "Leave blank for new submissions; include the manuscript number and revision suffix for revisions."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "contribution-literature",
+    "contribution-practice"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter",
+      "contribution-literature",
+      "contribution-practice"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -64,8 +64,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
-        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+        "en": "Main, complete, table or figure proof, thumbnail or supplementary file. Submit original thumbnail JPEG separately.",
+        "zh": "主稿、完整稿、独立图表、缩略图或补材。缩略图原始JPEG另传。"
       },
       "setup": true,
       "default": "review-copy",
@@ -73,7 +73,10 @@
         "review-copy",
         "manuscript",
         "figures-file",
-        "supplement"
+        "supplement",
+        "tables-file",
+        "thumbnail",
+        "title-page"
       ],
       "optionLabels": {
         "review-copy": {
@@ -91,6 +94,18 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "tables-file": {
+          "en": "Separate table proof",
+          "zh": "独立表件"
+        },
+        "thumbnail": {
+          "en": "Thumbnail proof (JPEG source separately)",
+          "zh": "缩略图核对稿（原图另传）"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
         }
       }
     },
@@ -118,6 +133,7 @@
     "abbreviated-summary",
     "introduction",
     "methods",
+    "statistical-analyses",
     "results",
     "body",
     "discussion",
@@ -126,11 +142,13 @@
     "funding",
     "competing-interests",
     "supplementary-material-statement",
+    "consortium-members",
     "bibliography",
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "thumbnail"
   ],
   "review": {
     "privateFields": [
@@ -138,7 +156,8 @@
       "correspondence_address"
     ],
     "privateSlots": [
-      "data-availability"
+      "data-availability",
+      "consortium-members"
     ]
   },
   "requires": "0.18.4"

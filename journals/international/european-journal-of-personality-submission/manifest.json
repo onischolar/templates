@@ -63,7 +63,10 @@
           "en": "Plain language summary"
         }
       },
-      "description": "Anonymous main manuscript and named title page are separate; review-copy is not an anonymous submission. Use the review switch.",
+      "description": {
+        "en": "Manuscript or separate files. The anonymous-review setting only controls author identity.",
+        "zh": "主稿或独立文件；匿名开关只控制身份信息。"
+      },
       "setup": true
     },
     "word_count": {
@@ -150,6 +153,18 @@
         }
       },
       "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "en": "Present address author",
+        "zh": "现址所属作者"
+      },
+      "description": {
+        "en": "Name as listed in the author list for the separate present-address text.",
+        "zh": "填写独立现址文字对应的作者姓名（与署名一致）。"
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -199,6 +214,9 @@
       "ai-declaration",
       "cover-letter",
       "open-science"
+    ],
+    "privateFields": [
+      "present_address_author"
     ]
   },
   "class": "article"

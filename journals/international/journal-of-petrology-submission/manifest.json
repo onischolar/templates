@@ -1,0 +1,190 @@
+{
+  "id": "journal-of-petrology-submission",
+  "name": {
+    "zh": "《岩石学杂志》投稿稿",
+    "en": "Journal of Petrology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Petrology 初次投稿及返修稿，包括独立题名页、文末图表及补充材料。",
+    "en": "For original and revised Journal of Petrology submissions, with a separate title page, end artwork and supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Petrology Author Guidelines",
+    "url": "https://academic.oup.com/petrology/pages/General_Instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "title-page",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "主稿、题名页、图件核对稿、表格、补充材料或投稿信；完整核对稿保留全部内容。",
+        "en": "Manuscript, title page, figures, tables, supplement or cover letter; complete copy retains all content."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "end",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork placement"
+      },
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "随文核对",
+          "en": "Inline checking copy"
+        },
+        "end": {
+          "zh": "初稿文末图表",
+          "en": "Initial submission: artwork at end"
+        }
+      },
+      "description": {
+        "zh": "图表默认放在文末，图题与图同页；也可随文排版。",
+        "en": "Tables and figures are placed at the end, with captions beside figures; inline artwork is also permitted."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "正文必须带连续行号。",
+        "en": "Required for the manuscript text."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Letter",
+        "Perspective",
+        "Review Article"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Letter": {
+          "zh": "短文",
+          "en": "Letter"
+        },
+        "Perspective": {
+          "zh": "观点文章",
+          "en": "Perspective"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    }
+  },
+  "slotOrder": [
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "cover-letter",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "equal_leads",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.18.4"
+}

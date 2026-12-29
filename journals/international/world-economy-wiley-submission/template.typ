@@ -58,7 +58,7 @@
     let units = people.map(a=>a.at("affiliation_list", default: ()).map(uname)).flatten().filter(has).dedup()
     let mark(a) = a.at("affiliation_list",default:()).map(uname).filter(u=>u in units).dedup().map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     for (i,a) in people.enumerate() {
-      block(width: 100%, sticky: true, [*#a.name*#if has(mark(a)){super(mark(a))}#if i==0 and present("present-addresses"){footnote(s("present-addresses"))}])
+      block(width: 100%, sticky: true, [*#a.name*#if has(mark(a)){super(mark(a))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
       for v in (a.at("email",default:""), a.at("address",default:""), a.at("orcid",default:"")) {
         if has(v) {block(v)}
       }
@@ -68,7 +68,7 @@
       block([#super(numbering("a",i+1)) #u])
     }
     section("Correspondence","contact-details")
-    if people.len()==0 {section("Present addresses","present-addresses")}
+    section("Present addresses","present-addresses")
     section("Author note","author-note")
   }
   let declarations() = {
@@ -171,11 +171,11 @@
     if has(g("short_title")) {block(width:100%,[Running title: #g("short_title")])}
     if named {identity()}
     main-body()
-      if mode=="review-copy" {appendix()} else if present("appendix"){notice("Appendices are submitted separately. Select Separate supplementary material to view or export them.","附录需单独提交。请选择独立补充材料查看或导出。","附錄需獨立提交。請選擇獨立補充資料查看或匯出。")}
+      if mode=="review-copy" {appendix()} else if present("appendix"){notice("Appendices are supplied separately.","附录需单独提交。","附錄需獨立提交。")}
       if named {declarations()}
     else {section("Data availability (anonymized)","data-availability-blind"); section("AI use declaration (anonymized)","ai-declaration-blind")}
       refs()
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Supplementary material is supplied separately.","补充材料另交。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
       if mode=="review-copy" {section("Figures","figures");section("Tables","tables")}
       else if present("figures") or present("tables"){notice("Figures and tables in the separate display fields can be exported using Figures and tables.","独立图表栏目请通过图表选项导出。","獨立圖表欄目請透過圖表選項匯出。")}
     }

@@ -42,7 +42,7 @@
   let identity()=if named{
     set par(first-line-indent:0pt)
     for (i,a) in people.enumerate(){
-      block([#strong(a.name)#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block([#strong(a.name)#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
       let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
       if units.len()>0{block(units.join("; "))}
       for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:"")){
@@ -51,6 +51,7 @@
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
     section("Correspondence","contact-details")
+    if present("present-address"){block([*Present address:* #s("present-address")])}
   }
   let appendix()={
     let material=s("appendix")
@@ -133,7 +134,6 @@
     title()
     identity()
     if named{
-      if people.len()==0{section("Present address","present-address")}
       if has(g("word_count")){block([*Word count:* #g("word_count")])}
       section("Author note","author-note")
       section("Acknowledgments","acknowledgements")

@@ -1,0 +1,175 @@
+{
+  "id": "international-journal-of-transportation-science-and-technology-submission",
+  "name": {
+    "zh": "《国际交通科学与技术》投稿稿",
+    "en": "International Journal of Transportation Science and Technology Manuscript"
+  },
+  "description": {
+    "zh": "《国际交通科学与技术》常规研究投稿稿，含完整主稿、独立题页和声明。",
+    "en": "Research submissions to the International Journal of Transportation Science and Technology, with title and declaration files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-transportation-science-and-technology-submission/citation.csl",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/international-journal-of-transportation-science-and-technology/guide-for-authors/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "declarations",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "独立声明",
+          "en": "Declarations"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "default": "us-letter"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿须保留连续行号。",
+        "en": "Keep continuous line numbers enabled for submission."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "conflicts_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified"
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "funded"
+      ],
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "present-address",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "publication-declaration",
+    "author-approval",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "data-availability",
+    "anonymous-ethics",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "present-address",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "publication-declaration",
+      "author-approval",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "conflicts_status",
+      "funding_status"
+    ]
+  }
+}

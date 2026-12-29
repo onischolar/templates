@@ -1,0 +1,273 @@
+{
+  "id": "revista-de-psicodidactica-research-submission",
+  "name": {
+    "zh": "《心理教育学杂志》研究论文投稿稿",
+    "en": "Revista de Psicodidáctica Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Revista de Psicodidáctica 西班牙语或英语研究论文，支持双语标题、摘要、关键词、独立题名页、图片与研究亮点。",
+    "en": "For Spanish- or English-language research submissions to Revista de Psicodidáctica, with bilingual titles, abstracts and keywords and separate title page, figures and highlights."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-psicodidactica-research-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Revista de Psicodidáctica — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/revista-de-psicodidactica/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "figures",
+        "captions",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "双匿名投稿请分别导出具名题名页和匿名主稿；图原件、图注、亮点与补充材料可独立导出。",
+        "en": "Export a named title page, then enable anonymity for main. Supply original figures, highlights and supplements separately."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": false,
+      "description": {
+        "zh": "按期刊须知选择。",
+        "en": "Enable if required by the target journal."
+      }
+    },
+    "print_author_orcids": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者 ORCID",
+        "en": "Author ORCID identifiers"
+      },
+      "default": false,
+      "description": {
+        "zh": "在具名题名页显示每位作者填写的 ORCID。",
+        "en": "Print each author’s supplied ORCID on the named title page if the journal requires it."
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种的题名",
+        "en": "Title in the other language"
+      },
+      "description": {
+        "zh": "西语稿填英文题名；英语稿填西文题名。",
+        "en": "English title for a Spanish manuscript, or Spanish title for an English manuscript."
+      },
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种的关键词",
+        "en": "Keywords in the other language"
+      },
+      "description": {
+        "zh": "另一语种的关键词，用分号隔开，至多6项。",
+        "en": "Up to six keywords in the other language, separated with semicolons."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "适用时填写注册号、机构及网址。",
+        "en": "Registry, identifier and URL, when applicable."
+      },
+      "default": ""
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿试验注册说明",
+        "en": "Trial registration (anonymous review)"
+      },
+      "description": {
+        "zh": "填写匿名审稿可见的注册说明；避免能识别作者的注册号和链接。",
+        "en": "Trial registration detail suitable for anonymous review; omit identifying registry links or identifiers."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-objective-es",
+    "abstract-methods-es",
+    "abstract-results-es",
+    "abstract-conclusions-es",
+    "abstract-objective-en",
+    "abstract-methods-en",
+    "abstract-results-en",
+    "abstract-conclusions-en",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "highlights",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "abbreviations",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration"
+    ]
+  },
+  "requires": "0.18.4"
+}

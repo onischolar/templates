@@ -1,0 +1,186 @@
+{
+  "id": "earthquake-engineering-and-structural-dynamics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《地震工程与结构动力学》研究论文投稿稿",
+    "en": "Earthquake Engineering & Structural Dynamics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Earthquake Engineering & Structural Dynamics 研究论文投稿。",
+    "en": "For research manuscripts submitted to Earthquake Engineering & Structural Dynamics."
+  },
+  "reference": {
+    "label": "Earthquake Engineering & Structural Dynamics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969845/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/earthquake-engineering-and-structural-dynamics-submission/eesd-ama.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿内嵌图表；修订时另交图件和表格。创新点、合著者同意及补材独立导出。",
+        "en": "Main includes inline artwork; revision artwork is separate. Export novelty, author consent and supplements independently."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "novelty",
+        "author-consent"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Title page"
+        },
+        "novelty": {
+          "zh": "创新点文件",
+          "en": "Author novelty file"
+        },
+        "author-consent": {
+          "zh": "合著者同意文件",
+          "en": "Co-author consent file"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "所有作者确认无竞争利益时勾选。",
+        "en": "Select only if all authors confirm no competing interests."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Up to 70 characters.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Telephone number of the author checking proofs.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": "Fax number of the author checking proofs.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-points",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "novelty",
+    "author-consent"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "author-consent"
+    ],
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

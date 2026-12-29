@@ -7,7 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("title","review-copy", "manuscript")
+  let named=not meta.is_blind and mode in ("title","review-copy", "manuscript","cover-letter")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:none)
@@ -49,7 +49,7 @@
     let units=people.map(aff).flatten().dedup()
     let mark(a)=aff(a).map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     for (i,a) in people.enumerate(){
-      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
       for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:"")){
         if has(v){block(v)}
       }
@@ -58,6 +58,7 @@
     for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
     if has(g("corresponding_author")){block([*Corresponding author:* #g("corresponding_author")])}
     section("Correspondence","contact-details")
+    section("Present address","present-address")
   }
   let appendix()={
     let material=s("appendix")
@@ -141,7 +142,7 @@
     if fields or present("abstract"){heading(numbering:none)[Abstract]}
     if fields{
       for (l,k) in fs{if has(g(k)){block(width:100%,[#strong(l) – #g(k)])}}
-      if present("abstract"){notice("Additional abstract text: incorporate it into the structured fields before submission.","请将以下摘要文字并入结构式摘要栏目后投稿。","請將以下摘要文字併入結構式摘要欄目後投稿。");s("abstract")}
+      if present("abstract"){notice("Additional abstract text","补充摘要","補充摘要");s("abstract")}
     }else if present("abstract"){s("abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
     if has(g("article_classification")){block([*Paper type:* #g("article_classification")])}
@@ -181,6 +182,10 @@
     }
   }
   if mode=="title"{title-fields()}
+  else if mode=="cover-letter"{
+    title();identity()
+    section("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})
+  }
   else if mode in ("figures","tables"){
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
@@ -210,7 +215,8 @@
     if has(data){heading(numbering:none)[Data availability];data}
     notes();section("Additional notes","notes")
     refs()
-    if mode=="review-copy"{deferred(table,artwork:true);section("Supplementary material","supplement")}
-    else if present("supplement"){notice("Select Separate supplementary material to export supplemental files.","请选择独立补充材料导出补材。","請選擇獨立補充資料匯出補材。")}
+    if mode=="review-copy"{deferred(table,artwork:true);section("Supplementary material","supplement");section("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
+    else if present(if named{"cover-letter"}else{"cover-letter-blind"}){notice("The cover letter is supplied separately.","投稿信另行提交。","投稿信另行提交。")}
+    if mode!="review-copy" and present("supplement"){notice("Select Separate supplementary material to export supplemental files.","请选择独立补充材料导出补材。","請選擇獨立補充資料匯出補材。")}
   }
 }

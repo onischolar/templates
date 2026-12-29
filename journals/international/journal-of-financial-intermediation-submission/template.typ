@@ -47,10 +47,11 @@
     let mark(a)=aff(a).map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     let corr=people.find(a=>a.at("corresponding",default:false))
     for (i,a) in people.enumerate(){
-      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if has(a.at("orcid",default:"")){[ · ORCID: #a.orcid]}#if (corr!=none and a==corr) or (corr==none and i==0 and present("contact-details")){footnote([#a.name#for v in (a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")){if has(v){[; #v]}}#if present("contact-details"){[; #s("contact-details")]}])}#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block(width:100%,sticky:true,[#strong(a.name)#if has(mark(a)){super(mark(a))}#if has(a.at("orcid",default:"")){[ · ORCID: #a.orcid]}#if (corr!=none and a==corr) or (corr==none and i==0 and present("contact-details")){footnote([#a.name#for v in (a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")){if has(v){[; #v]}}#if present("contact-details"){[; #s("contact-details")]}])}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
     }
     for (i,u) in units.enumerate(){block([#super(numbering("a",i+1)) #u])}
-    if people.len()==0{section("Contact details","contact-details");section("Present address","present-address")}
+    if people.len()==0{section("Contact details","contact-details")}
+    section("Present address","present-address")
   }
   let keywords()={
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}

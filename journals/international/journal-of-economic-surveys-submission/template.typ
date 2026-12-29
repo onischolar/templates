@@ -46,14 +46,14 @@
     let aff(a)=a.at("affiliation_list",default:()).map(uname).filter(has).dedup()
     for (i,a) in people.enumerate(){
       block(width:100%,sticky:true,[
-         #strong(a.name)#if i==0 and present("present-address"){footnote(s("present-address"))}
+         #strong(a.name)#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}
         #if a.at("corresponding",default:false){[ (Corresponding author)]}
         #if aff(a).len()>0{linebreak();aff(a).join("; ")}
         #if has(a.at("email",default:"")){linebreak();[Email: #a.email]}
         #if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}
       ])
     }
-    if people.len()==0{section("Present address","present-address")}
+    section("Present address","present-address")
   }
   let keywords()={
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}

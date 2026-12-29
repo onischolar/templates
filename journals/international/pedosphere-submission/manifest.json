@@ -1,0 +1,246 @@
+{
+  "id": "pedosphere-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《土壤圈》英文投稿稿",
+    "en": "Pedosphere Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Pedosphere 研究论文，包括独立题名页、亮点、图件和补充材料。",
+    "en": "For Pedosphere research submissions, including a separate title page, highlights, artwork and supplementary material."
+  },
+  "reference": {
+    "label": "Pedosphere Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/pedosphere/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pedosphere-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "送审主稿与具名题名页分开导出；亮点、图件和利益声明可另交。",
+        "en": "Export the manuscript and named title page separately. Highlights, figures and disclosure can be supplied as separate files."
+      },
+      "options": [
+        "complete",
+        "main",
+        "highlights",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "title-page",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Declaration of interest"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "artwork_placement": {
+      "type": "string",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "default": "separate",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork location"
+      },
+      "optionLabels": {
+        "inline": {
+          "zh": "正文内",
+          "en": "Within text"
+        },
+        "separate": {
+          "zh": "独立图表",
+          "en": "Separate files"
+        }
+      },
+      "description": {
+        "zh": "正式稿原图另交，默认保留正文表格；内嵌图件可用于核稿。",
+        "en": "Separate original figures for submission; tables remain inline. Embedded figures are available for review."
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "第一作者或通信作者为中国作者时填写。",
+        "en": "Required when the first or corresponding author is Chinese."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符（含空格）。",
+        "en": "Fewer than 50 characters including spaces."
+      }
+    },
+    "manuscript_pages": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript pages"
+      },
+      "description": {
+        "zh": "题名页所需的本稿实际数量，例如 5。",
+        "en": "Actual count for the title page, e.g. 5."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图总数",
+        "en": "Figures"
+      },
+      "description": {
+        "zh": "题名页所需的本稿实际数量，例如 5。",
+        "en": "Actual count for the title page, e.g. 5."
+      }
+    },
+    "color_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "彩图数",
+        "en": "Colour figures"
+      },
+      "description": {
+        "zh": "题名页所需的本稿实际数量，例如 5。",
+        "en": "Actual count for the title page, e.g. 5."
+      }
+    },
+    "bw_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "黑白图数",
+        "en": "Black-and-white figures"
+      },
+      "description": {
+        "zh": "题名页所需的本稿实际数量，例如 5。",
+        "en": "Actual count for the title page, e.g. 5."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表总数",
+        "en": "Tables"
+      },
+      "description": {
+        "zh": "题名页所需的本稿实际数量，例如 5。",
+        "en": "Actual count for the title page, e.g. 5."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

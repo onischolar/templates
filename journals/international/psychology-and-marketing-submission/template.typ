@@ -41,8 +41,10 @@
   }
   let identity()=if named{
     set par(first-line-indent:0pt)
+    let matches=people.filter(a=>a.name==g("present_address_author"))
+    let owner=if matches.len()==1{matches.first()}else{none}
     for (i,a) in people.enumerate(){
-      block([#strong(a.name)#if i==0 and present("present-address"){footnote(s("present-address"))}])
+      block([#strong(a.name)#if has(a.at("present_address",default:"")) or (a==owner and present("present-address")){footnote([Present address: #a.at("present_address",default:"")#if a==owner and present("present-address"){if has(a.at("present_address",default:"")){linebreak()};s("present-address")}])}])
       let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
       if units.len()>0{block(units.join("; "))}
       for v in (a.at("address",default:""),a.at("email",default:""),a.at("phone",default:"")){
@@ -50,6 +52,7 @@
       }
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
+    if owner==none{section("Present address","present-address")}
     section("Correspondence","contact-details")
   }
   let appendix()={
@@ -134,7 +137,6 @@
     if has(g("short_title")){block([*Running title:* #g("short_title")])}
     identity()
     if named{
-      if people.len()==0{section("Present address","present-address")}
       section("Author note","author-note")
       if present("acknowledgements") or present("funding"){
         heading(numbering:none)[Acknowledgments]
@@ -178,6 +180,6 @@
     section("Data availability (anonymized)","anonymous-data-availability")
     refs()
     if mode=="complete"{appendix();section("Supporting information","supplement")}
-    else if present("appendix") or present("supplement"){notice("Submit appendices and supporting information separately. Select Separate supporting information to export them.","附录和补充材料需另交，请选择独立补充材料导出。","附錄及補充資料須另交，請選擇獨立補充資料匯出。")}
+    else if present("appendix") or present("supplement"){notice("Appendices and supporting information are supplied separately.","附录和补充材料需另交。","附錄及補充資料須另交。")}
   }
 }

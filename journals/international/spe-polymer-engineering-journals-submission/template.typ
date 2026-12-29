@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta:(:),slots:(:)) = {
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:none)
@@ -17,7 +16,6 @@
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6pt,spacing:10pt,justify:false)
-  
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:14pt,below:8pt,sticky:true)
@@ -35,17 +33,28 @@
   show figure.caption.where(position:top):set block(sticky:true)
   set table(stroke:(x:none,y:.5pt),inset:(x:4pt,y:4pt),align:left+top)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  let section(k,title)=if has(s(k)){
+  let section(k,title,level:1)=if has(s(k)){
     let c=s(k)
     let nd=c.at("children",default:(c,))
-    if not nd.any(x=>x.func()==heading and x.at("depth",default:1)==1){heading(numbering:none,title)}
+    if not nd.any(x=>x.func()==heading and x.at("depth",default:1)==1){heading(numbering:none,level:level,title)}
     c
+  }
+  let ai-key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+  let manuscript-body()={
+    if not has(s(ai-key)){s("body");return}
+    let nodes=if has(s("body")){s("body").at("children",default:(s("body"),))}else{()}
+    let pos=nodes.position(h=>h.func()==heading and h.depth==1 and lower(number-text(h.body)) in ("experimental","experimental section","materials and methods","methods","method"))
+    let next=if pos==none{none}else{nodes.enumerate().find(((i,h))=>i>pos and h.func()==heading and h.depth==1)}
+    let cut=if next==none{nodes.len()}else{next.first()}
+    nodes.slice(0,cut).join()
+    section(ai-key,[Declaration of AI use],level:if pos==none{1}else{2})
+    nodes.slice(cut).join()
   }
   let title()=if has(meta.title){block(width:100%,below:12pt,sticky:true,text(size:18pt,weight:"bold",meta.title))}
   let notice(t)=block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic",t))
   let title-details()={
     if authors.len()>0{
-      block(width:100%,below:8pt,authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>str(affiliations.position(x=>x==u)+1)).join(","))}#if corresponding!=none and a.name==corresponding.name{super("*")}]).join(", "))
+      block(width:100%,below:8pt,authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>str(affiliations.position(x=>x==u)+1)).join(","))}#if corresponding!=none and a.name==corresponding.name{super("*")}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]).join(", "))
       for (i,u) in affiliations.enumerate(){block(width:100%,below:4pt,[#super(str(i+1)) #u])}
       for a in authors{
         if has(a.at("email",default:"")) or has(a.at("orcid",default:"")){
@@ -57,7 +66,6 @@
     if has(g("short_title")){[*Running title:* #g("short_title")];parbreak()}
     section("correspondence",[Correspondence])
     section("present-addresses",[Present addresses])
-    
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
@@ -103,8 +111,7 @@
     }
     for (c,n) in saved { c.update(n) }
   } }
-  let fnum(f) = counter(figure.where(kind: f.kind)).at(f.location()).first()
-  let shownum(f) = numbering(f.numbering, fnum(f))
+  let shownum(f) = numbering(f.numbering, counter(figure.where(kind: f.kind)).at(f.location()).first())
   let dest(k, n) = label("submission-art-" + (if k == table {"table"} else {"image"}) + "-" + str(n))
   let record(f) = context {
     let p = oni-parts(f)
@@ -113,7 +120,7 @@
     if f.kind==image and mode=="revision"{
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. Choose Tables to export it.])
+      notice([Table #shownum(f): the editable table is submitted separately.])
     }
   }
   let record-table(t) = context {
@@ -161,7 +168,6 @@
       x.footnotes
     }
   }
-  
   if mode=="supplement"{supplement();refs();return}
   let graphical()={
     set page(numbering:none)
@@ -188,7 +194,7 @@
     show table: record-table
     show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
     show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
-    pdf.artifact([#s("body") #s("tables") #s("figures")])
+    pdf.artifact({s("body");appendix();s("tables");s("figures")})
     }
     counter(footnote).update(0)
     deferred(k)
@@ -203,22 +209,20 @@
   }
   title()
   if named{title-details()}
-  
   let abstract-parts=(("abstract-background",[Introduction]),("abstract-methods",[Methods]),("abstract-key-results",[Results]),("abstract-conclusions",[Conclusion]))
   if has(s("abstract")) or abstract-parts.any(p=>has(s(p.first()))){
     heading(numbering:none)[Abstract]
     s("abstract")
     for (k,h) in abstract-parts{if has(s(k)){parbreak();[#strong(h): #s(k)]}}
   }
-  let keywords=meta.keywords_list
-  if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
+  if meta.keywords_list.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #meta.keywords_list.join(", ")])}
   section("highlights",[Highlights])
   section("practitioner-points",[Practitioner points])
   {
     show figure.where(kind:image):f=>if mode=="revision"{record(f)}else{f}
     show figure.where(kind:table):f=>if mode=="revision"{record(f)}else{f}
     show table:f=>if mode=="revision"{record-table(f)}else{f}
-    s("body")
+    manuscript-body()
   }
   if named{
     section("acknowledgements",[Acknowledgments])
@@ -228,13 +232,15 @@
     section("data-availability",[Data availability statement])
     section("ethics-statement",[Ethics statement])
   }
-  section("ai-declaration",[Declaration of AI use])
   section("notation",[Notation])
-  
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information is submitted separately.])}
   refs()
-  appendix()
+  {
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>if mode=="revision"{record(f)}else{f}
+    show table:t=>if mode=="revision"{record-table(t)}else{t}
+    appendix()
+  }
   if mode=="revision"{
     if has(s("tables")){show figure.where(kind:table):record;show table:record-table;s("tables")}
     if has(s("figures")){show figure.where(kind:image):record;s("figures")}
@@ -245,7 +251,7 @@
     section("figures",[Figures])
   }
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract is submitted separately.])}
   if mode=="preview"{
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}
     if has-si{pagebreak(weak:true);supplement()}
