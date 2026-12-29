@@ -1,0 +1,99 @@
+{
+  "id": "building-simulation-submission",
+  "name": {
+    "zh": "Building Simulation 投稿稿",
+    "en": "Building Simulation Manuscript"
+  },
+  "description": {
+    "zh": "Building Simulation 双盲主稿、具名题页及补充材料稿，A4 双倍行距。",
+    "en": "Building Simulation double-anonymous main manuscript, separate named title page and supporting material, with A4 double spacing."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/building-simulation-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Building Simulation Instructions for Authors 2025",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1419466955879391233&issn=1996-3599"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿启用匿名；题页包含投稿信与具名声明。",
+        "en": "Submission main manuscript is anonymous; the named title page includes the cover letter and declarations."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "bibliography",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-approval",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-approval",
+      "author-note",
+      "contact-details",
+      "data-availability",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  }
+}

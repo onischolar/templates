@@ -1,0 +1,186 @@
+{
+  "id": "appetite-original-research-submission",
+  "name": {
+    "en": "Appetite Original Research Manuscript",
+    "zh": "《食欲》原创研究论文"
+  },
+  "description": {
+    "en": "Original research manuscript and separate submission files for Appetite, with APA 7 references and continuous line numbering.",
+    "zh": "适用于 Appetite 原创研究投稿，采用 APA 第7版引文及连续行号，支持独立图件和补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/appetite/publish/guide-for-authors?dgcid=coauthor"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "The graphical abstract, original artwork and supplementary material are separate uploads. The review copy includes these for checking.",
+        "zh": "图形摘要、原图及补材另交；完整核对稿含附件。"
+      },
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
+      "default": true,
+      "setup": true
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "en": "Choose lowercase letters or numbers for table notes.",
+        "zh": "选择小写字母或数字作为表注标记。"
+      },
+      "default": "letter",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "ethics",
+      "consent"
+    ]
+  }
+}

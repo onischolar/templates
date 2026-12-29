@@ -14,14 +14,12 @@
     p.footnotes
   }
   show: oni-figures.with(layout:alt-layout)
-  let s(k) = slots.at(if meta.is_blind and k in ("consent","ethics","funding-role") {k+"-blind"} else {k}, default: none)
+  let s(k) = slots.at(if meta.is_blind and k in ("consent","ethics","funding-role","data-availability","competing-interests","conflict-of-interest","consent-publication") {k+"-blind"} else {k}, default: none)
   let has(v) = v not in (none, "", [], [ ], ())
   let mode=meta.at("document_mode", default:"manuscript")
-  let main=mode=="manuscript"
   let named= not meta.is_blind and mode in ("complete","manuscript","title-page","cover")
   let authors=if named { meta.authors } else { () }
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
-  let orgs=authors.map(units).flatten().dedup()
   set document(title:meta.title, author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -79,7 +77,7 @@
     pair([Data elements], meta.at("figure_table_count", default: ""))
     if named {
       field([Funding], s("funding"))
-      field([Conflict of Interest], s("conflict-of-interest"))
+      field([Conflict of Interest], (s("conflict-of-interest"),s("competing-interests")).filter(has).join([#parbreak()]))
       field([Data Availability], s("data-availability"))
       field([Acknowledgments], s("acknowledgements"))
       field([Author Contributions], s("author-contributions"))
@@ -87,7 +85,7 @@
       field([Previous presentation], s("previous-presentation"))
       field([Preprint], s("preprint"))
       field([AI disclosure], s("ai-disclosure"))
-    }
+    } else if mode!="title-page" {field([Data Availability],s("data-availability"));field([Conflict of Interest],(s("conflict-of-interest"),s("competing-interests")).filter(has).join([#parbreak()]))}
   }
   let abs-keys=("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions")
   let abs-present=abs-keys.any(k=>has(s(k))) or meta.keywords_list.len()>0 or has(meta.at("trial_registration",default:""))
@@ -116,71 +114,85 @@
     field([Informed consent], s("consent"), level:2)
     field([Role of the Funding Source], s("funding-role"), level:2)
   }
-  let art-number(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let art-number(f)=f.counter.at(f.location()).first()
   let art-anchor(kind,n)=label("submission-art-" + (if kind==table {"table"} else {"figure"}) + "-" + str(n))
+  let supp-nums=meta.at("supplementary_table_numbers",default:"").split(regex("[,;\\s]+")).filter(v=>v.match(regex("^[1-9][0-9]*$"))!=none).map(int).dedup().sorted()
+  let supp-table(kind,n)=kind==table and n!=none and n in supp-nums
+  let display-num(kind,n)=if kind!=table {n} else if supp-table(kind,n) {supp-nums.position(v=>v==n)+1} else {n - supp-nums.filter(v=>v < n).len()}
   let record-art(f)=context {
     let p=oni-parts(f)
-    if p==none { return f }
-    pdf.artifact([#metadata((kind:f.kind,n:art-number(f),numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
+    let d=if p==none {(body:f.body,title:if f.caption==none {none}else{f.caption.body},translated:none,note:none,footnotes:none)} else {p}
+    pdf.artifact([#metadata((kind:f.kind,n:art-number(f),numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:d.body,title:d.title,translated:d.translated,note:d.note,footnotes:d.footnotes))<submission-art>])
   }
+  let raw-art(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>])
   show ref:r=>context {
     let f=r.element
     if f!=none and f.func()==figure and query(<submission-art>).any(m=>m.value.origin==f.location()) {
-      let tag=if r.supplement==auto {f.supplement} else {r.supplement}
-      link(art-anchor(f.kind,art-number(f)), [#if tag!=none { [#tag ] }#numbering(f.numbering,art-number(f))])
+      let n=art-number(f)
+      let tag=if r.supplement==auto {if supp-table(f.kind,n) {[Supplementary Table]} else {f.supplement}} else {r.supplement}
+      link(art-anchor(f.kind,n), [#if tag!=none { [#tag ] }#numbering(f.numbering,display-num(f.kind,n))])
     } else { r }
   }
-  let deferred-art(kind)=context {
-    for item in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind) {
+  let deferred-art(kind,supplemental:false,legend:false)=context {
+    let items=query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind and supp-table(kind,v.n)==supplemental)
+    for (idx,item) in items.enumerate() {
+      let note-key=(kind,supplemental,idx)
+      if kind==table and (idx>0 or (mode!="artwork" and not supplemental) or (mode=="artwork" and supplemental)) {pagebreak(weak:true)}
       if item.n!=none{pdf.artifact([#metadata(none)#art-anchor(kind,item.n)])}
       let title=if item.n!=none {block(width:100%,above:8pt,below:5pt,sticky:kind==table,[
-        #strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none { item.title }
-      ])}
+        #strong[#if supplemental {[Supplementary Table]} else {item.supplement} #numbering(item.numbering,display-num(kind,item.n)).] #if item.title!=none {item.title}
+      ])} else {item.title}
       if kind==table {
-        show footnote:f=>[(#f.body)]
         title
-        item.body
-      } else { align(center,item.body); title }
-      if kind==image {alt-line(item.body,item.title)}
-      if item.translated!=none { block(item.translated) }
-      if item.note!=none { block(item.note) }
+        {
+          counter("gsa-table-note").update(0)
+          show footnote:f=>context {
+            let i=counter("gsa-table-note").get().first()+1
+            counter("gsa-table-note").step()
+            super(numbering("a",i))
+            pdf.artifact([#metadata((key:note-key,n:i,body:f.body))<gsa-table-note>])
+          }
+          item.body
+        }
+      } else {if not legend {align(center,item.body)};title;alt-line(item.body,item.title)}
+      if item.translated!=none {block(item.translated)}
+      if item.note!=none {block(if kind==table and alt-plain(item.note).match(regex("^[Nn]ote[.: ]"))==none {[*Note.* #item.note]} else {item.note})}
       item.footnotes
+      if kind==table {for v in query(<gsa-table-note>).map(x=>x.value).filter(v=>v.key==note-key) {block([#super(numbering("a",v.n)) #v.body])}}
     }
   }
   let print-body() = {
-    show figure.where(kind:table): record-art
-    field([Introduction], s("introduction"))
-    field([Methods], s("methods"))
-    let method-title=([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Methodology])
-    let is-method(h)=h.func()==heading and h.at("body",default:none) in method-title
-    let items=if has(s("body")) { s("body").at("children",default:(s("body"),)) } else { () }
-    let body-method=has(s("body")) and items.any(is-method)
-    if has(s("methods")) { methods-extra() }
-    if has(s("body")) {
-      if body-method and not has(s("methods")) {
-        let level=none
-        let inserted=false
-        for el in items {
-          if level!=none and el.func()==heading and el.depth<=level and not inserted {
-            methods-extra()
-            inserted=true
-          }
-          el
-          if is-method(el) and level==none { level=el.depth }
-        }
-        if level!=none and not inserted { methods-extra() }
-      } else {s("body")}
-      parbreak()
+    let body=s("body")
+    let items=if has(body) {body.at("children",default:(body,))} else {()}
+    let defs=(([Introduction],"introduction",([Introduction],[INTRODUCTION])),([Methods],"methods",([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Methodology])),([Results],"results",([Results],[RESULTS])),([Discussion],"discussion",([Discussion],[DISCUSSION])),([Limitations],"limitations",([Limitations],[LIMITATIONS])),([Conclusion],"conclusions",([Conclusion],[Conclusions],[CONCLUSION])))
+    let indices=defs.map(d=>items.position(e=>e.func()==heading and e.depth==1 and e.body in d.at(2)))
+    let content-of(i)={s(defs.at(i).at(1));if i==1 {methods-extra()};parbreak()}
+    for i in range(2) {
+      if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
     }
-    if not has(s("methods")) and not body-method { methods-extra() }
-    field([Results], s("results"))
-    field([Discussion], s("discussion"))
-    field([Limitations], s("limitations"))
-    field([Conclusion], s("conclusions"))
+    for (i,el) in items.enumerate() {
+      el
+      if i in indices {content-of(indices.position(v=>v==i))}
+    }
+    if indices.at(1)==none and not has(s("methods")) {methods-extra()}
+    for i in range(2,defs.len()) {
+      if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
+    }
     field([Consent for publication], s("consent-publication"))
     field([Author Notes], s("author-notes"))
   }
-  let supplements() = {
+  let capture-only() = {
+    show figure.where(kind:image).or(figure.where(kind:table)):record-art
+    show table:raw-art
+    show selector(text).or(heading,ref,math.equation,footnote,list,enum,parbreak):none
+    for k in ("introduction","methods","body","results","discussion","limitations","conclusions","tables","figures") {s(k)}
+  }
+  let supplements() = context {
+    show footnote:f=>[(#f.body)]
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(query(<submission-art>).map(m=>m.value).filter(v=>supp-table(v.kind,v.n)).len())
+    show figure.where(kind:image):set figure(supplement:[Supplementary Figure],numbering:"1")
+    show figure.where(kind:table):set figure(supplement:[Supplementary Table],numbering:"1")
     if has(s("appendix")) { context {
       let previous=counter(heading).get()
       counter(heading).update(0)
@@ -194,24 +206,18 @@
     field([Supplementary references], s("supplementary-references"))
   }
   let artwork() = {
-    show footnote:f=>[(#f.body)]
-    if mode=="artwork" {
-      {
-        set figure(alt:"Figure or table in separate artwork.")
-        show figure:f=>if f.kind in (image,table) {record-art(f)}
-        show table:t=>pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>])
-        show selector(text).or(heading,ref,math.equation,footnote,list,enum,parbreak):none
-        for k in ("introduction","methods","body","results","discussion","conclusions"){s(k)}
-      }
-      deferred-art(table)
-      deferred-art(image)
-    }
-    for k in ("tables","figures","figure-legends") {if has(s(k)){s(k);parbreak()}}
+    capture-only()
+    deferred-art(table)
+    deferred-art(table,supplemental:true)
+    deferred-art(image)
+    field([Figure legends],s("figure-legends"))
   }
   if mode=="title-page" { title-page() }
   else if mode=="cover" { title-page(); field([Cover letter], s("cover-letter")) }
   else if mode=="supplement" {
+    capture-only()
     heading[Supplementary material]
+    deferred-art(table,supplemental:true)
     supplements()
     refs()
   } else if mode=="artwork" { artwork() }
@@ -225,35 +231,26 @@
     if abs-present and beyond-abs { pagebreak(weak:true) }
     {
       show footnote:f=>[(#f.body)]
+      show figure.where(kind:image).or(figure.where(kind:table)):record-art
+      show table:raw-art
       print-body()
+      s("tables")
+      s("figures")
     }
     refs()
     deferred-art(table)
-    if has(s("tables")) {
-      pagebreak(weak:true)
-      let tables=s("tables")
-      for item in tables.at("children",default:(tables,)) {
-        if item.func()==figure or item.func()==table { pagebreak(weak:true) }
-        item
-      }
-      parbreak()
-    }
-    if has(s("figures")) {
-      if mode=="complete" {s("figures");parbreak()} else {
-        show figure.where(kind:image):f=>context {let p=oni-parts(f);if p!=none{p.captions;alt-line(p.body,p.title);p.note}}
-        s("figures")
-        block(above:8pt)[Figures are submitted separately. Choose Export mode → Separate artwork.]
-      }
-    }
-    field([Figure legends], s("figure-legends"))
-    if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))) {
+    context if query(<submission-art>).any(m=>m.value.kind==image) or has(s("figure-legends")) {pagebreak(weak:true);heading[Figure legends]}
+    deferred-art(image,legend:mode!="complete")
+    if has(s("figure-legends")) {s("figure-legends");parbreak()}
+    if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))) or supp-nums.len()>0 {
       heading[Supplementary material]
+      deferred-art(table,supplemental:true)
       supplements()
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
       if mode=="complete" { {show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}; s("graphical-abstract-text") }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[Graphical abstract is supplied separately.] }
     }
-    if named and has(s("cover-letter")) {block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]}
+    if named and has(s("cover-letter")) {block(above:8pt)[Cover letter is supplied separately.]}
   }
 }

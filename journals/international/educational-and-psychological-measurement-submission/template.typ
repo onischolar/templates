@@ -54,7 +54,7 @@
       block(strong(a.name))
       let units=a.affiliation_list.map(u=>u.at("name",default:"")).filter(has)
       if units.len()>0{block(units.join("; "))}
-      for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#label: #v])}}
+      for (label,v) in (("Address",a.at("address",default:"")),("Present address",a.at("present_address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#label: #v])}}
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
   }

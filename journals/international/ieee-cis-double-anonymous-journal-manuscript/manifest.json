@@ -1,0 +1,135 @@
+{
+  "id": "ieee-cis-double-anonymous-journal-manuscript",
+  "name": {
+    "zh": "IEEE CIS 双盲期刊投稿稿",
+    "en": "IEEE CIS Double-Anonymous Transactions Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE TFS、TCDS 双盲投稿与返修，摘要150–250词一段，图形摘要另交。",
+    "en": "For IEEE TFS and TCDS double-anonymous submissions and revisions; one-paragraph 150–250 word abstract, separate graphical abstract."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Transactions on Fuzzy Systems Information for Authors",
+    "url": "https://cis.ieee.org/publications/t-fuzzy-systems/tfs-information-for-authors"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲投稿须隐藏作者身份；图形摘要、补材和投稿信另交。",
+        "en": "Submission is double-anonymous; graphical abstract, supplementary material and cover letter are separate."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": {
+        "zh": "会员称号仅具名稿显示。",
+        "en": "IEEE membership grade for named copies only."
+      }
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": {
+        "zh": "具名稿首页说明，例如作者附注。",
+        "en": "First-page notes in named copies, e.g., author note."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers",
+    "ai-declaration-blind",
+    "response-to-reviewers-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

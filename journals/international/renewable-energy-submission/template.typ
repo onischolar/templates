@@ -208,6 +208,7 @@
     sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
+    sec("glossary",[Glossary])
     if part == "main" {
       if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
       if has(s("highlights")) {

@@ -23,6 +23,7 @@
   let accent=if alternate{rgb("#004393")}else{black}
   let allow-bios=g("include_biographies",d:true)
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
+  let native-notes(a)=((a.at("present_address",default:""),"Present address"),(a.at("note",default:""),"Author note")).filter(((v,_))=>has(v))
   let nums(..args)={
     let n=args.pos()
     if n.len()==1{numbering("I.",n.last())}
@@ -126,7 +127,7 @@
       }
     }))
   }
-  if named and (authors.any(a=>units(a).len()>0 or has(a.at("email",default:""))) or has(s("funding")) or has(g("paper_note")) or has(s("author-note")) or has(s("contact-details"))){
+  if named and (authors.any(a=>units(a).len()>0 or has(a.at("email",default:"")) or native-notes(a).len()>0) or has(s("funding")) or has(g("paper_note")) or has(s("author-note")) or has(s("contact-details"))){
     footnote(numbering:n=>"",{
       if has(g("paper_note")){g("paper_note");parbreak()}
       if has(s("author-note")){s("author-note");parbreak()}
@@ -137,6 +138,7 @@
           [#a.name#if u.len()>0{[ is with #u.join("; ")]}#if has(a.at("email",default:"")){[ (e-mail: #a.email)]}.]
           parbreak()
         }
+        for (v,label) in native-notes(a){[#a.name — #label: #v];parbreak()}
       }
       if has(s("funding")){s("funding");parbreak()}
     })
@@ -184,7 +186,7 @@
   section("data-availability",[Data Availability])
   refs()
   if named and (has(s("biography")) or has(s("author-biographies"))){
-    if mode=="preview" or (allow-bios and g("article_type",d:"regular") in ("regular","survey")){
+    if mode=="preview" or (allow-bios and g("article_type",d:"regular") in ("regular","survey","letter-with-biographies")){
       heading(numbering:none)[Author Biographies]
       set text(size:8pt)
       set par(leading:2pt,spacing:3pt)

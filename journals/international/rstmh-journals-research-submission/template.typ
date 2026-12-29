@@ -234,7 +234,7 @@
       deferred-art(image)
       field([Figures],s("figures"))
     }else{
-      if has(s("tables")) {[Submit each table separately. Select Export mode → Separate tables.];parbreak()}
+      if has(s("tables")) {capture-for-export(s("tables"));[Tables are submitted separately.];parbreak()}
       if has(s("text-boxes")) {[Submit text boxes separately. Select Export mode → Separate text boxes.];parbreak()}
       if has(s("figures")) {[Submit each figure separately. Select Export mode → Separate figures.];parbreak()}
       context {if has(s("figure-legends")) or query(<submission-art>).any(m=>m.value.kind==image) {pagebreak(weak:true)}}

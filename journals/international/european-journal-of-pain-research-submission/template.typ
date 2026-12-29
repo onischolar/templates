@@ -178,7 +178,7 @@
     replay(table,legends:true)
     if mode=="complete"{replay(table);field([Tables],s("tables"));replay(image);field([Figures],s("figures"))}
     else{
-      if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.]}
+      if has(s("tables")){capture-art(s("tables"),only:true);[Tables are supplied separately.]}
       if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.]}
     }
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){

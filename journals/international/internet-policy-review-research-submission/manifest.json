@@ -1,0 +1,99 @@
+{
+  "id": "internet-policy-review-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Internet Policy Review Research Manuscript",
+    "zh": "《互联网政策评论》研究论文投稿"
+  },
+  "description": {
+    "en": "Research papers for Internet Policy Review, with its front-matter metadata, one-sentence teaser, publication fractions and APA 7.",
+    "zh": "适用于《互联网政策评论》研究投稿，含前置元信息、导语、机构发表份额与APA第7版引文。"
+  },
+  "reference": {
+    "label": "Research Paper Template and Style Guide",
+    "url": "https://policyreview.info/template"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "teaser": {
+      "type": "string",
+      "label": {
+        "en": "Teaser",
+        "zh": "导语"
+      },
+      "description": {
+        "en": "One engaging sentence about the main finding, distinct from the title.",
+        "zh": "用一句话介绍主要发现，不重复题名。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not supplied",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        },
+        "declared": {
+          "en": "Funding received",
+          "zh": "有资助"
+        }
+      },
+      "description": {
+        "en": "Choose No funding only if no funding was received; otherwise complete the funding statement.",
+        "zh": "确无资助才选择无资助；有资助则填写资助栏目。"
+      }
+    }
+  },
+  "slotOrder": [
+    "funding",
+    "funding-blind",
+    "author-biography",
+    "abstract",
+    "publication-fractions",
+    "publication-fractions-blind",
+    "introduction",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-biography",
+      "publication-fractions",
+      "acknowledgements",
+      "ai-declaration",
+      "conflict-of-interest",
+      "data-availability"
+    ]
+  }
+}

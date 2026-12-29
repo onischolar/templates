@@ -223,6 +223,11 @@
         print-body()
       } else { print-body() }
     }
+    if mode=="manuscript" and has(s("tables")) {
+      show figure.where(kind:table): f=>pdf.artifact([#metadata(f.location())])
+      show table:t=>pdf.artifact([#metadata(t)])
+      s("tables")
+    }
     refs(fresh: true)
     if named {
       section("acknowledgements", [Acknowledgments])

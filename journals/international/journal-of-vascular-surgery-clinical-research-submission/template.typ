@@ -235,13 +235,10 @@
         print-body()
       } else { print-body() }
     }
-    if mode == "manuscript" {
-      context {
-        let bare = query(<jvs-omitted-table>)
-        if bare.len() > 0 {
-          block(width: 100%, above: 8pt, [#bare.len() untitled #if bare.len() == 1 [table is] else [tables are] not included in the submission manuscript. Choose Export mode → Tables file; these tables are included automatically.])
-        }
-      }
+    if mode=="manuscript" and has(s("tables")) {
+      show figure.where(kind:table): f=>pdf.artifact([#metadata(f.location())])
+      show table:t=>pdf.artifact([#metadata(t)])
+      s("tables")
     }
     refs()
     if mode == "complete" {

@@ -2,6 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let alt-plain(c)=if c==none {""} else if c.has("text") {c.text} else if c.func() in ([ ].func(),linebreak,parbreak) {" "} else if c.has("children") {c.children.map(alt-plain).join("")} else if c.has("body") {alt-plain(c.body)} else {""}
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup()
+  let alt-line(body,title)=block(width:100%,above:4pt,align(left,[*Alt text:* #let values=meaningful-alt(body,title); #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
   let s(k) = slots.at(if (meta.is_blind) and k in ("data-availability","ethics-statement","competing-interests") {k+"-blind"} else {k}, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
@@ -122,6 +126,7 @@
       if kind==table and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
       if not legends{if kind==table{table-body(x.body)}else{align(center,x.body)}}
       if kind!=table and caption!=none{block(width:100%,above:6pt,caption)}
+      if legends and kind==image{alt-line(x.body,x.title)}
       if x.translated!=none{block(x.translated)}
       if x.note!=none{block(x.note)}
       if not legends{x.footnotes}
@@ -207,8 +212,9 @@
       }
     }
     pagebreak(weak:true)
-    if not meta.is_blind{sec("funding",[Funding/Financial support]);sec("acknowledgements",[Acknowledgements])}
-    sec("competing-interests",[Conflict of interest])
+    if not meta.is_blind{sec("funding",[Funding/Financial support]);heading(numbering:none,outlined:false)[Acknowledgements];if has(s("acknowledgements")){s("acknowledgements")}else{[None]}}else{heading(numbering:none,outlined:false)[Acknowledgements];[Withheld for anonymous review.]}
+    heading(numbering:none,outlined:false)[Conflict of interest]
+    if has(s("competing-interests")){s("competing-interests")}else if not meta.is_blind{[None]}else{[Withheld for anonymous review.]}
     sec("data-availability",[Data availability statement])
     sec("ethics-statement",[Ethical statement])
     sec("supplementary-material-statement",[Supplementary material])

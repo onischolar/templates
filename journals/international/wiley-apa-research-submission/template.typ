@@ -6,11 +6,12 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
   let mode=g("document_part",d:"manuscript")
-  let placement=g("artwork_layout",d:"inline")
-  let appendices-inline=g("appendix_layout",d:"separate")=="inline"
-  let figure-list=g("legend_list",d:true)
-  let early=g("declarations_placement",d:"end")=="title-page"
-  let ack-placement=g("acknowledgments_placement",d:"inline")
+  let food-format=g("layout_profile",d:"standard")=="food-wiley"
+  let placement=if food-format{"tail-tables"}else{g("artwork_layout",d:"inline")}
+  let appendices-inline=not food-format and g("appendix_layout",d:"separate")=="inline"
+  let figure-list=food-format or g("legend_list",d:true)
+  let early=food-format or g("declarations_placement",d:"end")=="title-page"
+  let ack-placement=if food-format{"inline"}else{g("acknowledgments_placement",d:"inline")}
   let symbol-notes=g("table_note_style",d:"number")=="symbol"
   let endnotes=g("notes_placement",d:"footnotes")=="endnotes"
   show: if endnotes{it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);it}}else{it=>it}
@@ -155,8 +156,7 @@
       }
     }
   }
-  let main-content()={if has(s("body")){oni-run-in-headings(s("body"),levels:(4,5))};s("figures");s("tables")}
-  let body-with-appendix()={main-content();if appendices-inline{appendix()}}
+  let main-content(with-appendix:false)={if has(s("body")){oni-run-in-headings(s("body"),levels:(4,5))};s("figures");s("tables");if with-appendix and appendices-inline{appendix()}}
   let collect(content,images:true,tables:false,move:false,source-only:false,tail:false)={
     show figure:f=>context{
       if (f.kind!=image or not images) and (f.kind!=table or not tables){if not source-only{f};return}
@@ -205,7 +205,7 @@
     if has(s("toc-graphic")){
       show figure:f=>f.body
       show image:set image(width:50mm,height:60mm,fit:"contain")
-      align(center,s("toc-graphic"))
+      align(center,if food-format{block(width:50mm,height:60mm,{show image:i=>context{let size=measure(i);let factor=calc.min(1,50mm/calc.max(size.width,1pt),60mm/calc.max(size.height,1pt));scale(x:factor*100%,y:factor*100%,reflow:true,i)};s("toc-graphic")})}else{s("toc-graphic")})
     }
   }
   let graphical()=if has(s("graphical-abstract")){
@@ -221,26 +221,27 @@
     set footnote.entry(separator:none)
     show footnote.entry:f=>context if not query(<wiley-source-note>).any(m=>m.value==f.note.location()) and (not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==f.note.location())){f}
     if mode!="legends"{title(t:if mode=="tables"{[Tables]}else{[Figures]})}
-    collect(body-with-appendix(),images:mode!="tables",tables:mode=="tables",source-only:true)
+    collect(main-content(with-appendix:true),images:mode!="tables",tables:mode=="tables",source-only:true)
     art(if mode=="tables"{table}else{image},display:mode!="legends")
   }
   else if mode=="supplement"{title(t:[Supporting information]);title();s("supplement");appendix();refs()}
   else{
     title()
     ident()
-    if early{declarations();pagebreak(weak:true)}
+    if early{if food-format{if mode=="complete"{declarations()}}else{declarations();pagebreak(weak:true)}}
     abstract()
     if mode=="complete"{
-      if figure-list{collect({main-content();appendix()},move:false)}else{main-content();appendix()}
-    }else if placement=="tail-tables"{collect(body-with-appendix(),tables:true,move:true,tail:true)}
-    else if placement=="separate-all"{collect(body-with-appendix(),tables:true,move:true)}
-    else if placement=="separate-figures"{collect(body-with-appendix(),move:true)}
-    else if figure-list{collect(body-with-appendix(),move:false)}else{body-with-appendix()}
+      if figure-list and not food-format{collect({main-content();appendix()},move:false)}else{main-content();appendix()}
+    }else if placement=="tail-tables"{collect(main-content(with-appendix:true),tables:true,move:true,tail:true)}
+    else if placement=="separate-all"{collect(main-content(with-appendix:true),tables:true,move:true)}
+    else if placement=="separate-figures"{collect(main-content(with-appendix:true),move:true)}
+    else if figure-list{collect(main-content(with-appendix:true),move:false)}else{main-content(with-appendix:true)}
     if mode!="complete" and not appendices-inline and has(s("appendix")){block(width:100%,above:6pt,[Appendices are submitted as supporting information.])}
-    if not early{declarations()}
+    if not early or (food-format and mode!="complete" and not named){declarations()}
+    if food-format and mode!="complete" and named and ("acknowledgements","funding","author-contributions","conflicts","ethics","consent","trial-registration","data-availability","permission","ai-declaration").any(k=>has(s(k))){block([Author declarations and acknowledgments are supplied on the separate title page.])}
     refs()
     if mode!="complete" and placement=="tail-tables" {pagebreak(weak:true);art(table,display:true)}
-    if figure-list or placement!="inline"{art(image)}else{section("figure-legends",[Additional figure legends])}
+    if (figure-list or placement!="inline") and not (food-format and mode=="complete"){art(image)}else{section("figure-legends",[Additional figure legends])}
     if mode=="complete"{
       section("supplement",[Supporting information])
       if has(s("graphical-abstract")){pagebreak(weak:true);title(t:[Graphical abstract]);graphical()}

@@ -1,0 +1,198 @@
+{
+  "id": "food-and-energy-security-submission",
+  "name": {
+    "zh": "《食品与能源安全》投稿稿",
+    "en": "Food and Energy Security Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究与综述稿，APA第六版，具名题页、内排图表、独立补材及投稿信。",
+    "en": "APA 6 research and review manuscript with author title page, inline or separate artwork, cover letter and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Food and Energy Security Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20483694/homepage/ForAuthors.html"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿图表可随文或表移末；独立投稿信含同一利益声明，图件与补材可另导。",
+        "en": "Main uses inline artwork or tail tables. Export the cover letter with matching disclosure, artwork, and supplements separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "tail-tables",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        },
+        "tail-tables": {
+          "zh": "表在文末",
+          "en": "Manuscript with tail tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填基金说明",
+          "en": "Supply funding details"
+        },
+        "none": {
+          "zh": "确认未获资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "zh": "确认未获资助时才印期刊规定的未资助声明。",
+        "en": "Select no funding only if applicable; otherwise supply funder names and grant numbers."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "contact-details",
+    "present-address",
+    "cover-letter",
+    "consent",
+    "permission",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "consent",
+      "permission",
+      "trial-registration"
+    ]
+  }
+}

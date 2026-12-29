@@ -239,7 +239,7 @@
     refs(fresh: true)
     if mode == "manuscript" {
       if has(s("figures")) {[Figures are supplied separately. Select Export mode → Separate figures.]}
-      if has(s("tables")) { [Tables are submitted separately. Choose Export mode → Separate tables.] }
+      if has(s("tables")) { capture-art(s("tables"),source-only:true); [Tables are submitted separately.] }
       capture-art(s("figures"),source-only:true)
       print-deferred(kind:image,legends:true)
       section("figure-legends",[Figure legends])

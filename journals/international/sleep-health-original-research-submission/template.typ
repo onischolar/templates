@@ -165,7 +165,7 @@
     return
   }
   let disclosures()={
-    if not meta.is_blind {sec("author-contributions",[Author contributions]);sec("funding",[Funding])}
+    if not meta.is_blind {sec("author-contributions",[Author contributions]);sec("acknowledgements",[Acknowledgements]);sec("funding",[Funding])}
     sec("competing-interests",[Declarations of interest])
     sec("disclosures",[Disclosures])
     sec("data-availability",[Data Sharing])
@@ -201,7 +201,7 @@
     sec("tables",[Tables])
     sec("figures",[Figures])
     render-appendix()
-    if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
+    if part=="main" and not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})
     sec("figure-legends",[Figure captions])
     if part=="main" and has(s("supplementary")){block(width:100%)[Supplementary material is submitted separately.]}

@@ -167,7 +167,7 @@
       replay(image)
       field([Figures],s("figures"))
     }else{
-      if has(s("tables")){[Tables are submitted separately. Select Export mode → Separate tables.]}
+      if has(s("tables")){capture-art(s("tables"),only:true);[Tables are submitted separately.]}
       if has(s("figures")){[Figures are submitted separately. Select Export mode → Separate figures.]}
       context{if query(<submission-art>).any(m=>m.value.kind==image){heading(numbering:none)[Figure legends]}}
       replay(image,legends:true)

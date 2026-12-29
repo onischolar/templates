@@ -1,0 +1,140 @@
+{
+  "id": "computational-visual-media-submission",
+  "name": {
+    "zh": "Computational Visual Media 投稿稿",
+    "en": "Computational Visual Media Manuscript"
+  },
+  "description": {
+    "zh": "适用于研究论文、综述及短文投稿，含独立补材。",
+    "en": "Research articles, surveys, short communications and letters for Computational Visual Media, with separate supporting material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computational-visual-media-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "CVM Submission Guidelines 2026",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1396733275645935617&issn=2096-0433"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿按须知排列，补充材料、投稿信可独立成稿。",
+        "en": "Manuscript follows journal order; supporting material and cover letter are separate files."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "short",
+        "letter"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Survey"
+        },
+        "short": {
+          "zh": "短篇通信",
+          "en": "Short communication"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "短篇通信正文最多6页、总长8页，参考文献最多10条。",
+        "en": "Short communications: up to 6 main-text pages, 8 total pages and 10 references."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "supplementary-material-description",
+    "bibliography",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  }
+}

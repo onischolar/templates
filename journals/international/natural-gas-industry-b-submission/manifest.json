@@ -1,0 +1,174 @@
+{
+  "id": "natural-gas-industry-b-submission",
+  "name": {
+    "zh": "《天然气工业B》投稿稿",
+    "en": "Natural Gas Industry B Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究与综述投稿，支持独立题页、首面缩写注、图表分件和方括号数字引文。",
+    "en": "Research and review manuscript with separate title page, first-page abbreviations, artwork exports, and numeric bracket citations."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/natural-gas-industry-b-submission/citation.csl",
+  "reference": {
+    "label": "Natural Gas Industry B Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/natural-gas-industry-b/guide-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图表随文或表在文末，独立题页、图件与补材。双盲投稿开启软件匿名。",
+        "en": "Main with inline artwork or tail tables; title page, artwork and supporting files separate. Enable anonymous review for blinded submission."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "tail-tables",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tail-tables": {
+          "zh": "主稿（表在文末）",
+          "en": "Main manuscript, tables at end"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "不适用时选择不适用；否则填写伦理声明。",
+        "en": "Select not applicable only when no ethics statement is required; otherwise supply a statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "abbreviations",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration"
+    ]
+  },
+  "class": "article"
+}

@@ -59,7 +59,7 @@
   show heading.where(level:4):set text(size:10pt,weight:"regular")
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
-  show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table): set figure.caption(position:bottom)
   show figure.caption: set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   show figure.caption: set text(size:9pt)
   show figure.caption.where(position:top): set block(sticky:true)
@@ -83,7 +83,7 @@
     pdf.artifact(content)
   }
   show footnote.entry:f=>context {if not query(<export-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<export-hidden-note>).any(m=>m.value==f.note.location()){f}}
-  let table-body(body)=context {
+  let table-body(body, after:none)=context {
     let start=here()
     counter("export-table-note").update(0)
     {
@@ -96,6 +96,7 @@
       }
       body
     }
+    if after!=none{after}
     context {
       for m in query(selector(<export-table-note>).after(start).before(here())){
         block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
@@ -106,8 +107,7 @@
     if p.kind==table{
       p.words
       if p.above{p.captions;v(6pt,weak:true)}
-      table-body(p.body)
-      if not p.above{v(6pt,weak:true);p.captions}
+      table-body(p.body,after:if not p.above{v(6pt,weak:true);p.captions})
       if p.note!=none{block(width:100%,above:4pt,p.note)}
     }else{oni-figure-layout(p)}
   })

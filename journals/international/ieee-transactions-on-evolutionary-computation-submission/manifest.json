@@ -1,0 +1,134 @@
+{
+  "id": "ieee-transactions-on-evolutionary-computation-submission",
+  "name": {
+    "zh": "IEEE TEVC 期刊投稿稿",
+    "en": "IEEE Transactions on Evolutionary Computation Manuscript"
+  },
+  "description": {
+    "zh": "IEEE TEVC 研究、快报及综述初稿；双栏10pt，题名≤15词，摘要100–200词且不含缩写、公式、引文或脚注。",
+    "en": "TEVC initial manuscripts: two columns, ≥10 pt; title ≤15 words; abstract 100–200 words without acronyms, formulas, citations or footnotes."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE TEVC Information for Authors",
+    "url": "https://cis.ieee.org/publications/t-evolutionary-computation/tevc-information-for-authors"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲投稿须隐藏作者身份；图形摘要、补材和投稿信另交。",
+        "en": "Submission is double-anonymous; graphical abstract, supplementary material and cover letter are separate."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": {
+        "zh": "会员称号仅具名稿显示。",
+        "en": "IEEE membership grade for named copies only."
+      }
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": {
+        "zh": "具名稿首页说明，例如作者附注。",
+        "en": "First-page notes in named copies, e.g., author note."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

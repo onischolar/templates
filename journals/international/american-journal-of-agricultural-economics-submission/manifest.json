@@ -1,0 +1,113 @@
+{
+  "id": "american-journal-of-agricultural-economics-submission",
+  "name": {
+    "zh": "《美国农业经济学杂志》投稿稿",
+    "en": "American Journal of Agricultural Economics Submission"
+  },
+  "description": {
+    "zh": "适用于该刊初审论文，含首面题名摘要、文末附录和独立投稿信。",
+    "en": "Initial research manuscript with title and abstract on the first page, appended supplementary material, and separate cover letter."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-agricultural-economics-submission/ajae.csl",
+  "reference": {
+    "label": "American Journal of Agricultural Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678276/homepage/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "匿名初审主稿请打开软件匿名；投稿信单独导出各项披露。",
+        "en": "Enable anonymous review for initial submission; export the cover letter separately with the declarations."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "JEL codes, e.g. D12; Q12."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main text word count"
+      },
+      "description": "Include text and notes; exclude title, abstract, references, figures, tables and appendices."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": "Total number of figures in the main text."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": "Total number of tables in the main text."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "prepublication-statement",
+    "conflicts",
+    "funding",
+    "ethics",
+    "data-availability",
+    "acknowledgements",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "prepublication-statement",
+      "conflicts",
+      "funding",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

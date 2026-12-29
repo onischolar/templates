@@ -1,0 +1,156 @@
+{
+  "id": "ieee-computational-intelligence-magazine-submission",
+  "name": {
+    "zh": "IEEE Computational Intelligence Magazine 投稿稿",
+    "en": "IEEE Computational Intelligence Magazine Manuscript"
+  },
+  "description": {
+    "zh": "IEEE CIM 特写论文与技术专栏投稿，双盲两栏 IEEE 版式。",
+    "en": "Feature articles and technical columns for IEEE Computational Intelligence Magazine, in double-anonymous two-column IEEE format."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Computational Intelligence Magazine Guidelines for Paper Submission",
+    "url": "https://cis.ieee.org/publications/ci-magazine/guidelines-for-paper-submission"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲主稿不含作者身份和简介；完整核对稿保留所写内容。",
+        "en": "The double-anonymous main manuscript excludes identities and biographies; the complete proof retains authored content."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": {
+        "zh": "会员称号仅具名稿显示。",
+        "en": "IEEE membership grade for named copies only."
+      }
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": {
+        "zh": "具名稿首页说明，例如作者附注。",
+        "en": "First-page notes in named copies, e.g., author note."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "feature",
+        "technical-column"
+      ],
+      "default": "feature",
+      "optionLabels": {
+        "feature": {
+          "zh": "特写论文",
+          "en": "Feature article"
+        },
+        "technical-column": {
+          "zh": "技术专栏",
+          "en": "Technical column"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "特写摘要150–250词；技术专栏正文不含摘要。",
+        "en": "Feature abstract: 150–250 words. Technical columns do not include an abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers",
+    "ai-declaration-blind",
+    "response-to-reviewers-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

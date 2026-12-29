@@ -1,0 +1,132 @@
+{
+  "id": "tsinghua-science-and-technology-submission",
+  "name": {
+    "zh": "清华大学学报（英文版）投稿稿",
+    "en": "Tsinghua Science and Technology Manuscript"
+  },
+  "description": {
+    "zh": "Tsinghua Science and Technology 双盲主稿、具名题页、投稿信和补材。",
+    "en": "Tsinghua Science and Technology double-anonymous manuscript, named title page, cover letter and supporting material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tsinghua-science-and-technology-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Tsinghua Science and Technology Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1395347759390302209&issn=1007-0214"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "匿名主稿与具名题页、投稿信、补充材料独立输出。",
+        "en": "Anonymous main manuscript, named title page, cover letter and supplementary material are separate outputs."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Editorial"
+      ],
+      "default": "Research Article",
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "supplementary-material-description",
+    "bibliography",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "supplementary",
+    "cover-letter",
+    "ai-declaration-blind",
+    "competing-interests-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  }
+}

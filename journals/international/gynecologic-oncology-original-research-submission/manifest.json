@@ -1,0 +1,190 @@
+{
+  "id": "gynecologic-oncology-original-research-submission",
+  "name": {
+    "zh": "《妇科肿瘤学》原著投稿论文",
+    "en": "Gynecologic Oncology Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Gynecologic Oncology 原著投稿，支持连续行号及独立图件、研究亮点、图文摘要。",
+    "en": "Original research for Gynecologic Oncology with continuous line numbers and separate artwork, highlights and graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gynecologic-oncology-original-research-submission/references.csl",
+  "reference": {
+    "label": "Gynecologic Oncology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/gynecologic-oncology/publish/guide-for-authors?dgcid=coauthor"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿含正文与图题，图件、亮点、图摘及补材分别导出；完整核对稿保留全部。",
+        "en": "Main includes manuscript and captions; figures, highlights, graphical abstract and supplements export separately. Complete retains all."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "highlights",
+        "cover-letter",
+        "graphical-abstract",
+        "legend-file"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "legend-file": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Main text word count (3,500 or fewer, excluding title page, legends and references).",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry, registration number and link, when applicable.",
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "协作组名称",
+        "en": "Collaborative group"
+      },
+      "description": "Name of any study group or consortium credited as an author.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "description": "The journal requires continuous line numbering for submission."
+    },
+    "disclosure_statement": {
+      "type": "string",
+      "label": {
+        "zh": "利益披露",
+        "en": "Disclosure statement"
+      },
+      "description": "Required before References. Enter disclosure or confirm no conflicts if neither interests section is used.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "highlights",
+    "cover-letter",
+    "graphical-abstract",
+    "collaborators",
+    "medical-writer"
+  ],
+  "requires": "0.19.0"
+}

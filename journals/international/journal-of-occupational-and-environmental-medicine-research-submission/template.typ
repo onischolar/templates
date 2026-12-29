@@ -29,7 +29,7 @@
   show table.cell:set par(leading:8.7pt,spacing:8.7pt,first-line-indent:0pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(leading:8.7pt,first-line-indent:0pt)
-  show footnote.entry:entry=>context {if mode not in ("figures","tables") or not query(<source-footnote>).any(m=>m.value==entry.note.location()) {entry}}
+  show footnote.entry:entry=>context {if not query(<source-footnote>).any(m=>m.value==entry.note.location()) {entry}}
   let field(label,value,level:1)=if has(value) {
     heading(level:level,numbering:none,label)
     value
@@ -169,7 +169,17 @@
     }else{
       context{if query(<submission-art>).any(m=>m.value.kind==image){heading(numbering:none)[Figure legends]}}
       replay(image,legends:true)
-      if has(s("tables")){[Tables are submitted separately. Select Export mode → Separate tables.]}
+      if has(s("tables")){
+        [Tables are submitted separately.]
+        show figure.where(kind:table):set figure(alt:"Table supplied separately")
+        show figure.where(kind:table):f=>context pdf.artifact([#metadata(f.counter.at(f.location()))])
+        show table:none
+        show text:none
+        show heading:none
+        show ref:none
+        show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-footnote>])}
+        pdf.artifact(s("tables"))
+      }
       if has(s("figures")){[Figures are submitted separately. Select Export mode → Separate figures.]}
     }
     field([Figure legends],s("figure-legends"))

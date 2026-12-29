@@ -231,8 +231,9 @@
       for (label,key) in (([Acknowledgments],"acknowledgements"), ([Funding],"funding"), ([Disclosure of Potential Conflicts of Interest],"conflict-of-interest"), ([Competing interests],"competing-interests"), ([Author Contributions],"author-contributions"), ([CRediT],"credit"), ([Data Availability Statement],"data-availability")) {field(label,s(key))}
     }
     if not complete {
-      show figure.where(kind:image):art-data
-      s("figures")
+      show figure.where(kind:image).or(figure.where(kind:table)):art-data
+      show table:raw-data
+      for k in (if mode=="main" {("figures","tables")} else {("figures",)}) {s(k)}
     }
     refs()
     if not complete {body-art(image,legend:true)}

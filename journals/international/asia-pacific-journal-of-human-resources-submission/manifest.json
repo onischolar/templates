@@ -1,0 +1,191 @@
+{
+  "id": "asia-pacific-journal-of-human-resources-submission",
+  "name": {
+    "zh": "《亚太人力资源杂志》投稿稿",
+    "en": "Asia Pacific Journal of Human Resources Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究及综述稿，含独立题页、1.5倍行距、尾注、图表和罗马附录。",
+    "en": "Research and review manuscript with separate title page, 1.5 line spacing, endnotes, end-positioned tables and Roman-numbered appendices."
+  },
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-journal-of-human-resources-submission/apa-hr-author-date.csl",
+  "reference": {
+    "label": "Asia Pacific Journal of Human Resources Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17447941/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含末尾表格和图题；原图、题页及在线附录可另导；双盲须打开软件匿名。",
+        "en": "Main includes tables and legends. Export title page, artwork and online appendices separately. Enable anonymous review for peer review."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Fewer than 40 characters."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文字数",
+        "en": "Word count"
+      },
+      "description": "Include abstract, references, tables, figures and notes."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "key-points",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "permission",
+    "consent",
+    "trial-registration",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-originality",
+    "cover-authorship",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "permission",
+      "consent",
+      "trial-registration",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "cover-originality",
+      "cover-authorship",
+      "cover-letter"
+    ]
+  }
+}

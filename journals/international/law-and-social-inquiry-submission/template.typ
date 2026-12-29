@@ -71,7 +71,8 @@
       }
     }
   }
-  let appendix() = if has(s("appendix")) {
+  let appendix() = context if has(s("appendix")) {
+    let regular=here()
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
     show heading.where(level:1): h => {
@@ -92,6 +93,7 @@
       heading[Appendix]
     }
     contents
+    for c in (counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)){context{c.update(c.at(regular))}}
   }
   let note-counter=counter("end-note")
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
@@ -116,6 +118,14 @@
       }
       if has(s("endnotes")){s("endnotes")}
     }
+  }
+  let hidden-slot(k)={
+    show figure:f=>pdf.artifact([#metadata(none)])
+    show table:none
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak):none
+    show footnote:none
+    show pagebreak:none
+    pdf.artifact(s(k))
   }
   let record-bare(t,export:false)=context {
     pdf.artifact([#metadata((kind:table,n:t.location(),supplement:[Table],body:t,title:none,translated:none,note:none,raw:true))<display-record>])
@@ -217,6 +227,7 @@
       show table:t=>if mode!="review-copy"{record-bare(t)}else{t}
       s("body")
       appendix()
+      if mode!="review-copy"{hidden-slot("figures");hidden-slot("tables")}
     }
     if mode=="review-copy"{section("Figures","figures");section("Tables","tables")}
     else{

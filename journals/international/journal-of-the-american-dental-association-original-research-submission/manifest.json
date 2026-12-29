@@ -1,0 +1,297 @@
+{
+  "id": "journal-of-the-american-dental-association-original-research-submission",
+  "name": {
+    "zh": "《美国牙科协会杂志》原著投稿论文",
+    "en": "The Journal of the American Dental Association Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 JADA 调查研究及临床试验投稿，支持双匿名、独立题页及图表分件。",
+    "en": "Investigation and clinical trial manuscripts for JADA, with double-anonymous review and separate title page, tables and figures."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "The Journal of the American Dental Association Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-journal-of-the-american-dental-association/publish/guide-for-authors?dgcid=coauthor"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "导出主稿、完整稿、独立题页、图表或补材；匿名开关仅控制身份与私有栏目。",
+        "en": "Export manuscript, complete, title page, artwork or supplement; anonymity changes identity and private information only."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "具名题页",
+          "en": "Title page"
+        },
+        "tables-file": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Study type"
+      },
+      "description": {
+        "zh": "研究或临床试验；临床试验匿名时在摘要及方法印官规登记占位。",
+        "en": "Investigation or clinical trial; blinded clinical trials show the prescribed registry placeholder."
+      },
+      "default": "investigation",
+      "setup": true,
+      "options": [
+        "investigation",
+        "clinical-trial"
+      ],
+      "optionLabels": {
+        "investigation": {
+          "zh": "调查研究",
+          "en": "Investigation"
+        },
+        "clinical-trial": {
+          "zh": "临床试验",
+          "en": "Clinical trial"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔。",
+        "en": "Degrees in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author positions"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔。",
+        "en": "Positions in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Mailing address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "含国家代码电话。",
+        "en": "Telephone with country code."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文总词数。",
+        "en": "Main text word count."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库全名及登记号；匿名模式自动隐藏。",
+        "en": "Full clinical trial registry name and registration number; hidden in anonymous review."
+      },
+      "default": ""
+    },
+    "ethics_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理审批适用",
+        "en": "Ethics review applicable"
+      },
+      "description": {
+        "zh": "涉及人体或动物的研究需填审批或豁免。",
+        "en": "Studies involving human or animal participants require approval or waiver."
+      },
+      "default": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "未指定时保持空声明，正文填写优先。",
+        "en": "Unspecified leaves the statement blank; entered text takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": {
+        "zh": "未指定时保持空声明，正文填写优先。",
+        "en": "Unspecified leaves the statement blank; entered text takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "abstract-practical-implications",
+    "practical-implications",
+    "introduction",
+    "methods",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "author_positions",
+      "correspondence_address",
+      "correspondence_phone",
+      "trial_registration",
+      "funding_status",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

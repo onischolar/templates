@@ -89,7 +89,8 @@
       }
     }
   }
-  let appendix-body(visible:true)=if has(s("appendix")){
+  let appendix-body(visible:true)=context if has(s("appendix")){
+    let regular=here()
     if visible{pagebreak(weak:true)}
     counter(heading).update(0)
     counter(figure.where(kind:image)).update(0)
@@ -100,6 +101,7 @@
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().at(0,default:1),n))])
     show heading.where(level:1):h=>context{let letter=numbering("A",counter(heading).get().at(0,default:1));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);if visible{block(width:100%,sticky:true,strong([Appendix #letter. #h.body]))}}
     s("appendix");parbreak()
+    for c in (counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)){context{c.update(c.at(regular))}}
   }
   let print-appendix()={show figure.where(kind:image):record-art;show figure.where(kind:table):record-art;show table:record-table;appendix-body()}
   let artwork()={
@@ -121,6 +123,14 @@
       pdf.artifact({for k in ("introduction","methods","body","results","discussion","conclusions"){s(k)};appendix-body(visible:false)})
     }
     s(if mode=="figures"{"figures"}else{"tables"})
+  }
+  let hidden-slot(k)={
+    show figure:f=>pdf.artifact([#metadata(none)])
+    show table:none
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak):none
+    show footnote:none
+    show pagebreak:none
+    pdf.artifact(s(k))
   }
   let print-body()={
     show figure.where(kind:image):record-art
@@ -152,7 +162,7 @@
     if named and not complete and ("acknowledgements","funding","conflict-of-interest","ethics","consent","author-contributions","data-availability","ai-disclosure").any(k=>has(s(k))){[Author declarations are entered separately. Select Export mode → Title page.] }
     refs()
     print-appendix()
-    if complete{replay(table);s("tables");replay(image);s("figures")}else{if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.];parbreak()};if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.];parbreak()}};field([Figure legends],s("figure-legends"))
+    if complete{replay(table);s("tables");replay(image);s("figures")}else{hidden-slot("tables");hidden-slot("figures");if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.];parbreak()};if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.];parbreak()}};field([Figure legends],s("figure-legends"))
     if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}
   }
 }

@@ -211,6 +211,11 @@
       show figure.where(kind:image): record-art
       if has(s("figures")) { s("figures") }
     }
+    if mode=="manuscript" and has(s("tables")) {
+      show figure.where(kind:table): f=>pdf.artifact([#metadata(f.location())])
+      show table:t=>pdf.artifact([#metadata(t)])
+      s("tables")
+    }
     refs()
     context if query(<submission-art>).any(m=>m.value.kind==image) or has(s("figure-legends")) { heading[Figure legends] }
     deferred-art(image)

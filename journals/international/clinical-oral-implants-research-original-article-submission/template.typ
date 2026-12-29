@@ -171,7 +171,7 @@
       if has(s("figure-legends")) { s("figure-legends"); parbreak() }
     }
   }
-  let separate-art(kind:none) = {
+  let separate-art(kind:none, source:none, replay:true) = {
     let capture(f)=context {
       let p=oni-parts(f)
       let data=if p==none {(body:f.body,title:if f.caption==none {none}else{f.caption.body},translated:none,note:none,footnotes:none)} else {p}
@@ -183,9 +183,9 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<separate-artwork-note>])}
       show figure.where(kind:image).or(figure.where(kind:table)):capture
       show table:t=>pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<separate-artwork-item>])
-      for value in ("introduction","methods","body","results","discussion","limitations","conclusions","tables","figures").map(s).filter(has) {value}
+      for value in (if source==none{("introduction","methods","body","results","discussion","limitations","conclusions","tables","figures").map(s).filter(has)}else{(source,)}) {value}
     }
-    context for (index,item) in query(<separate-artwork-item>).map(m=>m.value).filter(v=>kind==none or v.kind==kind).enumerate() {
+    context for (index,item) in query(<separate-artwork-item>).map(m=>m.value).filter(v=>replay and (kind==none or v.kind==kind)).enumerate() {
         if index>0 {pagebreak(weak:true)}
         let caption=if item.n!=none and item.numbering!=none {block(width:100%,above:6pt,below:5pt,sticky:item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
         if item.kind==table {caption}
@@ -197,7 +197,7 @@
     }
     if kind!=table and s("figure-legends") not in (none,"",[],[ ],()) {block(above:8pt,s("figure-legends"))}
   }
-  show footnote.entry:e=>context if not query(<coir-table-note>).any(m=>m.value.loc==e.note.location()) and (mode not in ("artwork","figures-file","tables-file","legend-file","figures","tables") or not query(<separate-artwork-note>).any(m=>m.value==e.note.location())) {e}
+  show footnote.entry:e=>context if not query(<coir-table-note>).any(m=>m.value.loc==e.note.location()) and (not query(<separate-artwork-note>).any(m=>m.value==e.note.location())) {e}
   if mode == "supplement" {
     title-line()
     if has(s("supplementary")) {
@@ -238,7 +238,7 @@
     }
     refs(fresh: true)
     if mode == "manuscript" {
-      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted in a separate file.]) }
+      if has(s("tables")) { block(width:100%,above:8pt,[Tables are supplied in a separate file.#separate-art(kind:table,source:s("tables"),replay:false)]) }
       if has(s("figures")) {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => mark-image(f,source-only:true)

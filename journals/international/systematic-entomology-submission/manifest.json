@@ -1,0 +1,181 @@
+{
+  "id": "systematic-entomology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Systematic Entomology》投稿稿",
+    "en": "Systematic Entomology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Systematic Entomology 研究论文及综述初投与返修，支持独立图表、补材、图摘。",
+    "en": "For Systematic Entomology initial and revised research manuscripts and reviews, with separate artwork, supplements and graphical abstracts."
+  },
+  "reference": {
+    "label": "Systematic Entomology Author Guidelines",
+    "url": "https://resjournals.onlinelibrary.wiley.com/hub/journal/13653113/homepage/forauthors.html"
+  },
+  "citationStyle": "harvard-cite-them-right",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投随文图表并附题页；返修图表另交，图摘3条各≤30词、图件50×60毫米。",
+        "en": "Initial inline art and title page; revision separate art. Graphical text: 3 bullets ≤30 words each; image 50 × 60 mm."
+      },
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-text",
+        "graphical-image"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "graphical-text": {
+          "zh": "图摘文字",
+          "en": "Graphical abstract text"
+        },
+        "graphical-image": {
+          "zh": "图摘图件",
+          "en": "Graphical abstract image"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "title_translation": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "可选其他语言题名。",
+        "en": "Optional title in another language."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉用短题名。",
+        "en": "Short running title for the cover page."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-statement",
+    "consent-statement-blind",
+    "permissions",
+    "supplementary-legends",
+    "graphical-text",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent-statement"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

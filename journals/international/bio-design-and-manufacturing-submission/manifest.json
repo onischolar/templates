@@ -1,0 +1,274 @@
+{
+  "id": "bio-design-and-manufacturing-submission",
+  "name": {
+    "zh": "Bio-Design and Manufacturing 投稿稿",
+    "en": "Bio-Design and Manufacturing Manuscript"
+  },
+  "description": {
+    "zh": "Bio-Design and Manufacturing 双盲投稿核对稿、具名题页、附属披露表及返修稿；正式投稿需 Word 文件。",
+    "en": "Bio-Design and Manufacturing double-anonymous manuscript proofs, named title page with disclosure form and revision. Submission requires Word files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bio-design-and-manufacturing-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "BDM Author Guidelines and Title Page with Disclosure Form",
+    "url": "https://www.jzus.zju.edu.cn/manuscript.php?journal=bdm"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "revision",
+        "preview",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿与返修稿启用匿名；题页含披露表。",
+        "en": "Use anonymous review for main and revision manuscripts. Named title page includes the disclosure form."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "revision": {
+          "zh": "返修稿",
+          "en": "Revision"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short paper"
+        }
+      },
+      "description": {
+        "zh": "研究摘要少于300词；综述少于250词；短文无摘要或关键词。",
+        "en": "Research abstract <300 words; review abstract <250 words; short papers omit abstract and keywords."
+      }
+    },
+    "disclosure_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: Yes; No; Other (details). Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: Yes (approval number); No; Not applicable. Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_trial": {
+      "type": "string",
+      "label": {
+        "zh": "临床注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: Yes (registry and ID); No; Not applicable. Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_data": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享",
+        "en": "Data availability"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: In manuscript; Supplement; On request; Repository (link); Other. Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_research": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于研究",
+        "en": "AI in research"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Coding; Data analysis; Literature search; Other. Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_text": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于正文",
+        "en": "AI drafting"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes (section numbers). Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_references": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于文献",
+        "en": "AI in references"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes (all references verified). Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_figures": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于图片",
+        "en": "AI in figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes (figure numbers). Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_tables": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于表格",
+        "en": "AI in tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes (table numbers). Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_formatting": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于排版",
+        "en": "AI formatting"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes. Separate multiple choices by semicolons."
+      }
+    },
+    "disclosure_ai_language": {
+      "type": "string",
+      "label": {
+        "zh": "AI用于润色",
+        "en": "AI language editing"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写披露表选项；多项用分号隔开，必要时补充编号或说明。",
+        "en": "Answer: No; Yes (proofread). Separate multiple choices by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "title-note",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-approval",
+    "data-availability",
+    "ai-declaration",
+    "graphical-abstract",
+    "supplementary",
+    "revision-response"
+  ],
+  "review": {
+    "privateFields": [
+      "disclosure_conflict",
+      "disclosure_ethics",
+      "disclosure_trial",
+      "disclosure_data",
+      "disclosure_ai_research",
+      "disclosure_ai_text",
+      "disclosure_ai_references",
+      "disclosure_ai_figures",
+      "disclosure_ai_tables",
+      "disclosure_ai_formatting",
+      "disclosure_ai_language"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-approval",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

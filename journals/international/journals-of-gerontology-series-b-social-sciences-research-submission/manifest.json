@@ -1,20 +1,20 @@
 {
   "id": "journals-of-gerontology-series-b-social-sciences-research-submission",
   "name": {
-    "zh": "《老年学杂志》B 辑社会科学研究论文",
-    "en": "The Journals of Gerontology: Series B — Social Sciences Research Manuscript"
+    "zh": "《老年学杂志》B 辑心理与社会科学研究论文",
+    "en": "The Journals of Gerontology: Series B — Psychological and Social Sciences Research"
   },
   "description": {
-    "zh": "适用于《老年学杂志》B 辑社会科学研究论文投稿，支持完整核对稿与独立提交文件。",
-    "en": "Research manuscripts for The Journals of Gerontology: Series B — Social Sciences, with complete review and separate submission exports."
+    "zh": "适用于《老年学杂志》B 辑心理科学与社会科学研究论文。",
+    "en": "Research manuscripts for both Psychological Sciences and Social Sciences sections of The Journals of Gerontology: Series B."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "The Journals of Gerontology: Series B — Social Sciences Author Guidelines",
-    "url": "https://academic.oup.com/psychsocgerontology/pages/General_Instruction_1"
+    "label": "The Journals of Gerontology: Series B Instructions to Authors",
+    "url": "https://academic.oup.com/psychsocgerontology/pages/general_instructions"
   },
   "requires": "0.18.4",
   "params": {
@@ -25,8 +25,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
-        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+        "zh": "匿名开关仅控制身份信息；图件及图形摘要可独立导出，主稿图题与表格自动置于文末。",
+        "en": "Anonymous review changes identity only. Main places tables and captions at the end; figures and graphical abstracts export separately."
       },
       "setup": true,
       "default": "manuscript",
@@ -141,6 +141,18 @@
         "en": "Trial registry and identifier."
       },
       "default": ""
+    },
+    "supplementary_table_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "补充表格编号",
+        "en": "Supplementary table numbers"
+      },
+      "description": {
+        "zh": "超过两页的表格填原表编号，如 2, 4；自动归入补充材料并重新编号。",
+        "en": "Enter original numbers of tables longer than two pages (e.g. 2, 4). They are collected as supplementary tables and renumbered."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -184,7 +196,13 @@
     "supplementary",
     "supplementary-references",
     "cover-letter",
-    "author-notes"
+    "author-notes",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-of-interest-blind",
+    "consent-publication",
+    "consent-publication-blind"
   ],
   "review": {
     "privateSlots": [
@@ -200,7 +218,9 @@
       "ai-disclosure",
       "consent",
       "ethics",
-      "funding-role"
+      "funding-role",
+      "competing-interests",
+      "consent-publication"
     ]
   }
 }

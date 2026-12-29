@@ -18,8 +18,7 @@
   show heading:set text(weight:"bold",size:12pt)
   show heading:set block(above:12pt+lead,below:lead,sticky:true)
   show heading.where(level:2):set text(style:"italic")
-  show heading.where(level:3):set text(weight:"regular",style:"italic")
-  show heading.where(level:4):set text(weight:"regular",style:"italic")
+  show heading.where(level:3).or(heading.where(level:4)):set text(weight:"regular",style:"italic")
   show figure:set block(above:lead,below:lead)
   show figure.caption:set align(left)
   show figure.caption:set block(width:100%)
@@ -236,6 +235,7 @@
     if has(s("abstract")) or has(s("body")) {pagebreak(weak:true)}
     if ("abstract","abstract-background","abstract-objective","abstract-methods","abstract-design","abstract-setting","abstract-participants","abstract-intervention","abstract-outcomes","abstract-results","abstract-conclusions").any(k=>has(s(k))) {abstract-part()}
     body()
+    if mode!="complete" and has(s("tables")){capture-for-export(s("tables"))}
     if has(s("bibliography")) or has(s("bib_manual")) {pagebreak(weak:true);refs()}
     if mode=="complete" {
       deferred-art(table)

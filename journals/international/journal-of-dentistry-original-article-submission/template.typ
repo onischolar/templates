@@ -45,9 +45,11 @@
   let title-page()={
     title()
     if named{
-      let address-author=authors.find(a=>a.name==g("present_address_author"))
+      let matches=authors.filter(a=>a.name==g("present_address_author"))
+      let address-author=if matches.len()==1{matches.first()}else{none}
+      let addresses(a)=(a.at("present_address",default:""),if a==address-author{g("present_address")}else{""}).filter(has).dedup()
       if authors.len()>0{
-        authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if a==address-author and has(g("present_address")){footnote(g("present_address"))}]).join([, ])
+        authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if addresses(a).len()>0{footnote(numbering:"1",[Present address: #addresses(a).join("; ")])}]).join([, ])
         parbreak()
       }
       for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
@@ -216,8 +218,8 @@
     abstract-page()
     if mode=="complete"{highlights();graphical()}
     else{
-      if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
-      if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+      if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
+      if has(s("graphical-abstract")){[Graphical abstract is submitted separately.];parbreak()}
     }
     capture(combined())
     declarations()
@@ -229,7 +231,8 @@
       replay(image,legends:mode!="complete")
       field([Additional figure captions],s("figure-legends"))
     }
-    if mode=="complete"{supplement()}
-    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    if mode=="complete"{supplement();if named and has(s("cover-letter")){pagebreak(weak:true);field([Cover letter],s("cover-letter"))}}
+    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
+    if mode!="complete" and named and has(s("cover-letter")){block(width:100%,[The cover letter is submitted separately.])}
   }
 }

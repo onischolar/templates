@@ -162,6 +162,7 @@
     for (label,k) in (([Ethical Approval],"anonymous-ethical-approval"),([Statement of Human and Animal Rights],"anonymous-human-animal-rights"),([Statement of Informed Consent],"anonymous-informed-consent-statement")){
       field(label,s(k))
     }
+    if mode!="complete" and has(s("tables")){capture-art(s("tables"),only:true)}
     refs()
     if mode=="complete"{replay(table);field([Tables],s("tables"));replay(image);field([Figures],s("figures"))}
     else{

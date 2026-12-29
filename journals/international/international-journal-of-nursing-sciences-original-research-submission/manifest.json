@@ -1,0 +1,241 @@
+{
+  "id": "international-journal-of-nursing-sciences-original-research-submission",
+  "name": {
+    "zh": "《国际护理科学》原著投稿论文",
+    "en": "International Journal of Nursing Sciences Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Nursing Sciences 原著投稿，支持结构摘要和独立中文摘要。",
+    "en": "Original research manuscripts for International Journal of Nursing Sciences with structured abstract and separate Chinese abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-nursing-sciences-original-research-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Nursing Sciences Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-journal-of-nursing-sciences/publish/guide-for-authors?dgcid=coauthor"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "具名题页、主稿、完整稿及中文摘要等独立文件；匿名只控制身份信息。",
+        "en": "Export title page, main, complete, Chinese abstract or other parts; anonymity changes identity information only."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "chinese-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "chinese-abstract": {
+          "zh": "中文摘要",
+          "en": "Chinese abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full postal address of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "含国家和地区代码的电话。",
+        "en": "Telephone including country and area codes."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册库和编号。",
+        "en": "Study registry and identifier."
+      },
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "中文摘要的题名。",
+        "en": "Title of the Chinese abstract."
+      },
+      "default": ""
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": {
+        "zh": "以分号分隔关键词。",
+        "en": "Separate Chinese keywords with semicolons."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "未指定时不生成无资助或无冲突声明，正文栏目优先。",
+        "en": "No statement is generated if unspecified; an entered statement takes precedence."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": {
+        "zh": "未指定时不生成无资助或无冲突声明，正文栏目优先。",
+        "en": "No statement is generated if unspecified; an entered statement takes precedence."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "abstract-zh",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "funding_status",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "author-contributions",
+      "credit",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

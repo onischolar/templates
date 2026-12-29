@@ -147,9 +147,9 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is included automatically in Export mode → Separate figures; the legend follows the references.]}} else {if mode=="initial" {[follows the figure legends.]} else {[is included automatically in Export mode → Separate tables.]}}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is supplied separately; the legend follows the references.]}} else {if mode=="initial" {[follows the figure legends.]} else {[is supplied in a separate tables file.]}}]))
   }
-  let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<art-item>#block(above:6pt)[Unnumbered table is included automatically in Export mode → Separate tables.]])
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<art-item>#block(above:6pt)[Unnumbered table is supplied in a separate tables file.]])
   let body-art(kind,legend:false,proof:false)=context {
     let items=query(<art-item>).map(m=>m.value).filter(v=>v.kind==kind)
     if items.len()>0 or (legend and has(s("figure-legends"))) {
@@ -230,6 +230,7 @@
     if named {field([Competing interests],s("competing-interests"))}
     if named {field([Author Contributions],s("author-contributions"))}
     if named {field([CRediT],s("credit"))}
+    if not complete and has(s("tables")) {show figure.where(kind:table):art-data;show table:raw-data;s("tables")}
     if not complete and has(s("figures")) {
       show figure.where(kind:image):art-data
       s("figures")
@@ -237,18 +238,19 @@
     refs()
     if not complete {body-art(image,legend:true)}
     if complete {field([Figure legends],s("figure-legends"))}
+    field([Video captions],s("video-legends"))
     if complete or mode=="initial" {
       if mode=="initial" {body-art(table)}
       s("tables")
-    } else if has(s("tables")) {block(above:8pt)[Tables are included automatically in Export mode → Separate tables.]}
+    } else if has(s("tables")) {block(above:8pt)[Additional tables are supplied in a separate tables file.]}
     if complete {field([Figures],s("figures"))}
     if has-supp {
       if complete {supplements()}
-      else {block(above:8pt)[Supplementary content is included automatically in Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary content is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is included automatically in Export mode → Cover letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }

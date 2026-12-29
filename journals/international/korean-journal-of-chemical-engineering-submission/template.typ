@@ -89,8 +89,7 @@
     if has(s("appendix")){part("appendix","Appendix")}
     part("supporting-information","Supporting information")
   }
-  let separate(kind, legends:false, each-page:false) = {
-    {
+  let capture-independent(source)={
       show figure: f => context {
         if f.kind in (image,table) {
           let p=oni-parts(f)
@@ -104,10 +103,10 @@
       show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
       show selector(list).or(enum).or(parbreak):none
-      pdf.artifact({
-        for k in ("abstract","introduction","experimental-section","body","results","discussion","conclusion","tables","figures") {if has(s(k)){s(k)}}
-      })
-    }
+      pdf.artifact(source)
+  }
+  let separate(kind, legends:false, each-page:false) = {
+    capture-independent({for k in ("abstract","introduction","experimental-section","body","results","discussion","conclusion","tables","figures"){if has(s(k)){s(k)}}})
     context {
       let shown=false
       for p in query(<independent-object>).map(x=>x.value).filter(p=>p.kind==kind) {
@@ -154,6 +153,7 @@
     part("competing-interests","Conflict of interest")
     part("data-availability","Data availability")
     part("nomenclature","Nomenclature")
+    if mode=="main" and has(s("tables")){capture-independent(s("tables"))}
     bib()
     if mode=="main" {
       if has(s("appendix")) {block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Appendix: Submit this separately. Select “Supporting information” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))}

@@ -86,14 +86,14 @@
     field([Conclusions],s("conclusions"))
   }
   let art-n(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
-  let record-art(f)=context{
+  let record-art(f,silent:false)=context{
     let p=oni-parts(f)
-    if p==none{return f}
+    if p==none{if not silent{return f};return}
     let n=art-n(f)
     pdf.artifact([#metadata((kind:f.kind,n:n,lab:if f.numbering!=none{numbering(f.numbering,n)}else{none},numbering:f.numbering,supplement:f.supplement,origin:f.location(),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
-    if mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately. Select Export mode → #if f.kind==table{[Separate tables]}else{[Separate figures]}.]}
+    if not silent and mode not in ("figures","tables") {block(width:100%)[#f.supplement #if f.numbering!=none{numbering(f.numbering,n)} is supplied separately. Select Export mode → #if f.kind==table{[Separate tables]}else{[Separate figures]}.]}
   }
-  let record-table(t)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art>#if mode not in ("figures","tables") {[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}])
+  let record-table(t,silent:false)=pdf.artifact([#metadata((kind:table,n:none,lab:none,numbering:none,supplement:[Table],origin:none,body:t,title:none,translated:none,note:none,footnotes:none))<submission-art> #if not silent and mode not in ("figures","tables") {[Unnumbered table is supplied separately. Select Export mode → Separate tables.]}])
 
   let display-note=counter("q-display-note")
   show footnote.entry:e=>context{if not query(<q-display-note>).any(m=>m.value.loc==e.note.location()){e}}
@@ -174,6 +174,12 @@
     field([Conflict of interest],s("conflict-of-interest"));if not has(s("conflict-of-interest")) and g("conflict_status")=="none" {field([Conflict of interest],[The authors have no conflicts of interest to declare for this study.])}
     if named {field([Funding],s("funding"));field([Acknowledgements],s("acknowledgements"));field([Author contributions],s("author-contributions"));field([CRediT],s("credit"));pair([ORCID],authors.filter(a=>has(a.at("orcid",default:""))).map(a=>[#a.name: #a.orcid]).join([; ]))}
     field([AI use],s("ai-disclosure"));field([Data availability],s("data-availability"));field([Consent],s("consent"));field([Consent for publication],s("consent-publication"))
+    if not complete and has(s("tables")){
+      show figure:f=>if f.kind==table{record-art(f,silent:true)}
+      show table:t=>record-table(t,silent:true)
+      show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak):none
+      pdf.artifact(s("tables"))
+    }
     refs()
     if complete{replay(table);s("tables");replay(image);s("figures")}else{if has(s("tables")){[Tables are supplied separately. Select Export mode → Separate tables.];parbreak()};if has(s("figures")){[Figures are supplied separately. Select Export mode → Separate figures.];parbreak()}};field([Figure legends],s("figure-legends"))
     if sup-present {if complete {pagebreak(weak:true);supplement()}else{block(width:100%)[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}}

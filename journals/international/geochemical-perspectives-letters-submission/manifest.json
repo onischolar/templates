@@ -1,0 +1,109 @@
+{
+  "id": "geochemical-perspectives-letters-submission",
+  "name": {
+    "zh": "《地球化学展望快报》投稿稿",
+    "en": "Geochemical Perspectives Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Geochemical Perspectives Letters 研究快报投稿及独立补充材料。",
+    "en": "Research letter manuscript, cover letter, graphical abstract and supplementary information for Geochemical Perspectives Letters."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geochemical-perspectives-letters-submission/citation.csl",
+  "reference": {
+    "label": "Information for Authors",
+    "url": "https://www.geochemicalperspectivesletters.org/information-for-authors/"
+  },
+  "class": "article",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "图形摘要、投稿信、补充材料分别导出；普通主稿保持正文图表。",
+        "en": "Export graphical abstract, cover letter and supporting information separately; main manuscript retains its tables and figures."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿印连续行号，关闭可用于无障碍核对。",
+        "en": "Keep continuous line numbers for submission. Disable for an accessibility proof."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-contents",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter",
+    "suggested-editors",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "suggested-editors",
+      "suggested-reviewers"
+    ]
+  }
+}
