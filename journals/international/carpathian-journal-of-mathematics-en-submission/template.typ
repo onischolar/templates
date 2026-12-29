@@ -78,6 +78,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:it=>align(center,tx([#smallcaps[#it.supplement #it.counter.display(it.numbering).] #it.body],7.97pt))
   set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:3pt)
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set footnote.entry(separator:line(length:59.78pt,stroke:.4pt))
   show footnote.entry:set text(size:7.97pt,top-edge:7.97pt)

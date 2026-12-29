@@ -1,0 +1,174 @@
+{
+  "id": "food-frontiers-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "食品前沿投稿稿",
+    "en": "Food Frontiers Submission"
+  },
+  "description": {
+    "zh": "适用于 Food Frontiers 的研究论文、综述及短篇论文投稿。",
+    "en": "For original articles, reviews and short communications submitted to Food Frontiers."
+  },
+  "reference": {
+    "label": "Food Frontiers — Author Guidelines",
+    "url": "https://iadns.onlinelibrary.wiley.com/hub/journal/26438429/author-guidelines"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿内自动文末表及图题；高清图件、图摘、支持材料、投稿信另导出。",
+        "en": "Main includes end tables and legends; export original artwork, graphical abstract, supplementary material and cover separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Title page"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "preview"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于40字符的短题名。",
+        "en": "Short running title of fewer than 40 characters."
+      }
+    },
+    "graphical_summary": {
+      "type": "string",
+      "label": {
+        "zh": "图摘说明",
+        "en": "Graphical abstract summary"
+      },
+      "default": "",
+      "description": {
+        "zh": "2–3句概括主要发现。",
+        "en": "Two or three sentences summarizing the key findings."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "研究论文建议5000词以内、综述8000词以内（含摘要，不含引文及图表）。",
+        "en": "Research articles about 5,000 words and reviews about 8,000 words, including abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

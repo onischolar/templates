@@ -1,0 +1,138 @@
+{
+  "id": "international-journal-of-minerals-metallurgy-and-materials-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "矿物冶金与材料学报（英文）投稿稿",
+    "en": "International Journal of Minerals, Metallurgy and Materials Submission"
+  },
+  "description": {
+    "zh": "适用于《矿物冶金与材料学报》（英文）研究与综述论文投稿。",
+    "en": "For research and review submissions to the International Journal of Minerals, Metallurgy and Materials."
+  },
+  "reference": {
+    "label": "International Journal of Minerals, Metallurgy and Materials — Guidelines for authors",
+    "url": "https://journal.hep.com.cn/ijmmm/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-minerals-metallurgy-and-materials-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿、具名题页（含致谢）、完整核对稿、投稿信及补材独立导出。",
+        "en": "Separate main, named title page with acknowledgements, complete proof, cover letter and supplement."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "原创论文正文及图表≤5000词，不含参考文献。",
+        "en": "Research articles up to 5000 words including tables and figures, excluding references."
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author positions"
+      },
+      "description": {
+        "zh": "例如：张三，教授；李四，研究员。",
+        "en": "E.g. Mei Chen, Professor; Kai Li, Research Fellow."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "novelty"
+  ],
+  "review": {
+    "privateFields": [
+      "author_positions"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "novelty"
+    ]
+  }
+}

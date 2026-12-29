@@ -1,0 +1,193 @@
+{
+  "id": "energy-geoscience-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《能源地球科学》投稿稿",
+    "en": "Energy Geoscience Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Energy Geoscience 研究论文及独立题名页、研究亮点、图形摘要、投稿信和补充材料。",
+    "en": "For Energy Geoscience research manuscripts, separate title pages, highlights, graphical abstracts, cover letters and supporting material."
+  },
+  "reference": {
+    "label": "Energy Geoscience Manuscript Submission Instructions (2026)",
+    "url": "https://www.keaipublishing.com/media/v5vjxcps/energy-geoscience-gfa-update-2026.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/energy-geoscience-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "投稿主稿连续行号；具名题页、投稿信、亮点、图形摘要和利益声明另交。",
+        "en": "Main manuscript has continuous line numbers. Export title page, cover letter, highlights, graphical abstract and disclosure separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "title-page",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Declaration of interest"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "正式投稿主稿须连续编号；无障碍长表核对时可关闭。",
+        "en": "Continuous line numbering is required for submission. Disable only for accessible proofing of long tables."
+      }
+    },
+    "artwork_placement": {
+      "type": "string",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "default": "inline",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork location"
+      },
+      "optionLabels": {
+        "inline": {
+          "zh": "正文内",
+          "en": "Within text"
+        },
+        "separate": {
+          "zh": "独立图表",
+          "en": "Separate files"
+        }
+      },
+      "description": {
+        "zh": "独立图表模式中文末保留图表题，图表另行输出。",
+        "en": "Separate artwork retains captions in the manuscript; export the complete figures and tables independently."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

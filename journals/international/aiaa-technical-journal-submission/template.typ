@@ -25,7 +25,7 @@
   }
   let roles = meta.at("author_role", default: "").split(";")
   let grades = meta.at("author_grade", default: "").split(";")
-  let labels = ("*", "†", "‡", "§", "¶", "‖", "#", "**", "††", "‡‡")
+  let labels = ("*", "†", "‡", "§", "¶")
   let leading = if journal { 10pt } else { 2pt }
   let part(k, title, numbered: false) = {
     if k in slots {
@@ -51,7 +51,7 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + center)
   set text(font: latin-serif, size: 10pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: 9pt, all: false), leading: leading, spacing: leading, justify: true)
+  set par(first-line-indent: (amount: 15pt, all: false), leading: leading, spacing: leading, justify: true)
   set heading(numbering: num)
   show heading: set block(sticky: true, above: 12pt, below: 5pt)
   show heading: set text(size: 11pt, weight: "bold")
@@ -66,21 +66,25 @@
     f
   }
   show figure.where(kind: image): set figure(supplement: [Fig.])
-  set figure.caption(separator: [. ])
+  set figure.caption(separator: h(6pt))
   show figure.caption: set text(size: 10pt, weight: "bold")
   show figure.caption: set par(first-line-indent: 0pt, leading: 2pt, justify: false)
   show figure.caption: set align(center)
-  set table(inset: (x: 3pt, y: 3pt))
-  show table: set text(size: 9.5pt)
+  set table(inset: (x: 3pt, y: 3pt), stroke: (_,y)=>if y==0{(top:.4pt,bottom:.4pt)})
+  show table: set text(size: 10pt)
+  show table: it=>align(center,block(breakable:true,stroke:(top:.4pt,bottom:.4pt),inset:(top:1.5pt,bottom:1.5pt),block(breakable:true,stroke:(bottom:.4pt),it)))
   show regex("[!-~]{58,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   align(center, {
     set par(first-line-indent: 0pt, leading: 3pt)
     block(sticky: true, below: 19pt, text(size: 17pt, weight: "bold", meta.title))
     for g in groups {
       block(below: 3pt, g.members.map(((i, a)) => {
-        let info = (roles.at(i, default: ""), grades.at(i, default: "")).filter(x => x != "")
+        let addr=a.at("address",default:"")
+        let present=a.at("present_address",default:"")
+        let email=a.at("email",default:"")
+        let info=(roles.at(i,default:""),grades.at(i,default:""),if addr==aff(a){""}else{addr},a.at("note",default:""),if present!=""{"Present address: "+present}else{""},if a.at("corresponding",default:false){"Corresponding author"}else{""},email).filter(x=>x!="").dedup()
         if info.len() > 0 {
-          let m = fn => labels.at(fn - 1, default: str(fn))
+          let m = fn => labels.at(calc.rem(fn - 1,5)) * (calc.floor((fn - 1)/5)+1)
           [#a.name#footnote(info.join(", ") + ".", numbering: m)]
         } else { a.name }
       }).join(", ", last: " and "))
@@ -91,6 +95,7 @@
   if "abstract" in slots {
     block(above: if journal { 16pt } else { 11pt }, below: 14pt, pad(x: .5in, strong(slots.abstract)))
   }
+  if meta.keywords_list.len()>0 { block([#strong[Keywords:] #meta.keywords_list.join(", ")]) }
   part("nomenclature", [Nomenclature], numbered: not journal)
   slots.body
   part("conclusion", [Conclusion], numbered: true)
@@ -100,13 +105,17 @@
     slots.appendix
   }
   if not meta.is_blind {
+    part("author-contributions",[Author Contributions])
     part("funding", [Funding Sources])
-    if "acknowledgements" in slots {
-      heading(numbering: none, outlined: false)[Acknowledgments]
-      slots.at("acknowledgements", default: [])
-    }
   }
   part("data-availability", [Data Availability])
+  let ai=slots.at(if meta.is_blind{"ai-declaration-blind"}else{"ai-declaration"},default:[])
+  let acknowledgment=if meta.is_blind{[]}else{slots.at("acknowledgements",default:[])}
+  if acknowledgment!=[] or ai!=[]{
+    heading(numbering:none,outlined:false)[Acknowledgments]
+    acknowledgment
+    if ai!=[]{block(ai)}
+  }
   if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: if journal { 10pt } else { 9pt }, leading: 10pt, entry-spacing: 4pt)

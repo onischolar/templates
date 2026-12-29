@@ -52,6 +52,7 @@
     tx(it,n:9pt)
   })
   set table(align:left,stroke:(x,y)=>if y==0 {(top:.4pt,bottom:.4pt)},inset:(x:4pt,y:2pt))
+  show table: it=>block(breakable:true,inset:(bottom:1pt),stroke:(bottom:.4pt),it)
   show table:set text(size:9pt,top-edge:9pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:1.35pt,spacing:1.35pt)
   show ref:it=>{

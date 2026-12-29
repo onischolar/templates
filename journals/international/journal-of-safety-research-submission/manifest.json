@@ -1,0 +1,267 @@
+{
+  "id": "journal-of-safety-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "安全研究杂志投稿",
+    "en": "Journal of Safety Research Submission"
+  },
+  "description": {
+    "zh": "适用于该刊双盲研究论文投稿，支持五段结构式摘要、实际应用、独立题页和作者简介。",
+    "en": "For double-anonymous research submissions, with five-part structured abstract, practical applications, separate title page and author biographies."
+  },
+  "reference": {
+    "label": "Journal of Safety Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-safety-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-safety-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "匿名开关独立控制署名；投稿题页另交，匿名主稿内嵌图表，作者简介另交；完整核对稿含全部内容。 每位作者简介不超过100词。",
+        "en": "Separate named title page, anonymous main with inline figures/tables, separate bios (≤100 words each); complete proof retains all content."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件词数，如需要。摘要最多300词。",
+        "en": "Manuscript word count, if needed. Abstract maximum 300 words."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，主稿原图题和说明留在原处。完整核对稿保留图件。",
+        "en": "For separate figures, the main keeps captions and notes in place. Export artwork separately; the complete proof retains images."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "若确无利益冲突选择无，否则在声明栏填写。",
+        "en": "Choose None only if there are no interests to declare; otherwise provide the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-practical-applications",
+    "notation",
+    "body",
+    "practical-applications",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work"
+    ]
+  }
+}

@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   let export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")
@@ -15,6 +14,7 @@
   let mode = get("document_mode", default:"review-copy")
   let journal = get("journal",default:"standard")
   let people=journal=="people"
+  let applied=journal=="applied"
   let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
   let named = not meta.is_blind and mode in ("review-copy", "title-page", "manuscript")
@@ -61,10 +61,6 @@
     if content.len()>0{parbreak()}
     missing(cursor,fields.len())
   }
-  let field(k,title) = {
-    let v=get(k)
-    if v not in ("",none,[]) { [#strong(title) #v]; parbreak() }
-  }
   set document(title:if meta.title=="" {"Untitled manuscript"} else {meta.title}, author:authors.map(a=>a.name))
   set page(paper:"us-letter", margin:1in, numbering:"1", number-align: bottom+right)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
@@ -90,7 +86,7 @@
   set table(align:left+top,inset:(x:4pt,y:5pt))
   show table.cell: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:if people{n=>[eqn #n]}else{"(1)"})
-  show figure.where(kind:image):set figure(supplement:[Fig.]) if people
+  show figure.where(kind:image):set figure(supplement:[Fig.]) if people or applied
   show: content=>if people and is-main{show footnote:f=>[(Footnote text: #f.body)];show footnote.entry:none;content}else{content}
   show math.equation.where(block:true): set block(above:12pt,below:12pt)
   show footnote.entry: set text(size:10pt)
@@ -179,7 +175,7 @@
         if email not in ("",none) {[, #link("mailto:"+email,email)]}
         parbreak()
       }
-      field("short_title","Running title:")
+      if get("short_title") not in ("",none,[]){[*Running title:* #get("short_title")];parbreak()}
       if has("correspondence") {slot("correspondence");parbreak()}
     }
   }
@@ -202,13 +198,22 @@
     part("abstract-zh", "中文摘要")
   }
   if not is-title {
-
   let points=range(1,7).filter(n=>has("abstract-point-"+str(n)))
   if has("abstract") or points.len()>0{
     heading(numbering:none)[Abstract]
-    if has("abstract"){slot("abstract");parbreak()}
+    let plain-count=0
+    if has("abstract") and applied{
+      let groups=nodes(slot("abstract")).fold(((),), (acc,x)=>if x.func()==parbreak{acc+((),)}else{acc.slice(0,acc.len()-1)+(acc.last()+(x,),)})
+      let items=groups.filter(g=>g.len()>0)
+      plain-count=items.len()
+      if items.len()==1 and items.first().any(x=>x.func()==enum){slot("abstract");parbreak()}
+      else{for (i,g) in items.enumerate(){
+        [#strong(str(i+1)+".") #if i==items.len()-1 and points.len()==0{strong(get("applied_final_topic",default:"Synthesis and applications")+". ")}#g.join()]
+        parbreak()
+      }}
+    }else if has("abstract"){slot("abstract");parbreak()}
     for (i,n) in points.enumerate(){
-      [#strong(str(if journal in ("ecology","people"){i+1}else{n})+".") #if journal=="ecology" and i==points.len()-1{strong([Synthesis. ])}#slot("abstract-point-"+str(n))]
+      [#strong(str(if journal in ("ecology","people","applied"){i+1+plain-count}else{n})+".") #if journal=="ecology" and i==points.len()-1{strong([Synthesis. ])}else if applied and i==points.len()-1{strong(get("applied_final_topic",default:"Synthesis and applications")+". ")}#slot("abstract-point-"+str(n))]
       parbreak()
     }
   }
@@ -220,7 +225,7 @@
   }
   if journal=="methods"{part("data-code-review", "Data/Code for peer review",required:true)}
   if meta.keywords_list.len()>0 {
-    let keywords=if journal in ("animal","people"){meta.keywords_list.sorted(key:x=>lower(x))}else{meta.keywords_list}
+    let keywords=if journal in ("animal","people","applied"){meta.keywords_list.sorted(key:x=>lower(x))}else{meta.keywords_list}
     [#strong("Keywords:") #keywords.join(", ")];parbreak()
   }
   if journal!="methods"{part("data-code-review", "Data/Code for peer review",required:journal=="ecology")}
@@ -230,7 +235,6 @@
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)
   }
-
   part("data-sources-list", "Data sources")
   part("tables", "Tables")
   part("figures", "Figures")
@@ -242,15 +246,12 @@
   }else{
     for (k,label) in (("plain-language-summary","Plain language summary"),("graphical-abstract","Graphical abstract"),("graphical-abstract-caption","Graphical abstract caption")){if has(k){block([#label is supplied separately.])}}
   }
-  if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
-    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix is supplied as separate supporting material.", "附录作为独立补充材料提交。", "附錄另作獨立補充材料提交。")))
-    }
-  }
-  if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
-    if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information is supplied separately.", "支持材料另行提交。", "支援材料另行提交。")))
-    }
+  for (k,label,en,cn,tw) in (
+    ("appendix","Appendix","Appendix is supplied as separate supporting material.","附录作为独立补充材料提交。","附錄另作獨立補充材料提交。"),
+    ("supporting-information","Supporting information","Supporting information is supplied separately.","支持材料另行提交。","支援材料另行提交。"),
+  ){
+    if not is-main{part(k,label)}
+    else if slot(k) not in (none, [], [ ], ""){block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice(en,cn,tw)))}
   }
   }
   }

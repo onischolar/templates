@@ -46,6 +46,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   set table(inset:(x:4pt,y:3pt),stroke:(x,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none})
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show figure.caption:c=>{
     set par(first-line-indent:0pt)
     align(left,if c.numbering==none{c.body}else{[#strong[#c.supplement #c.counter.display(c.numbering).] #emph(c.body)]})

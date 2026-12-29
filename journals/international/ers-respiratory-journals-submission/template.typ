@@ -118,7 +118,43 @@
       }
     }
   }
-  let body-parts()={part("introduction","Introduction");part("methods","Methods");part("results","Results");if has("body"){slot("body");parbreak()};part("discussion","Discussion")}
+  let body-parts()={
+    let ordered=(("introduction",[Introduction]),("methods",[Methods]),("results",[Results]),("discussion",[Discussion]))
+    let keys=ordered.map(x=>x.first())
+    let match-head(h)={
+      if h==none{return ()}
+      let l=lower(h.body.at("text",default:""))
+      if l in ("results and discussion","results & discussion","results/discussion"){return ("results","discussion")}
+      if l in ("discussion and conclusions","discussion and conclusion"){return ("discussion",)}
+      let alias=(background:"introduction",introduction:"introduction",method:"methods",methodology:"methods",methods:"methods","materials and methods":"methods","patients and methods":"methods",results:"results",discussion:"discussion")
+      let k=alias.at(l,default:none)
+      if k==none{()}else{(k,)}
+    }
+    let body=slot("body")
+    let (groups,group)=((),(head:none,items:()))
+    for n in if has("body"){body.at("children",default:(body,))}else{()}{
+      if n.func()==heading and n.depth==1{
+        if group.head!=none or group.items.len()>0{groups.push(group)}
+        group=(head:n,items:())
+      }else{group.items.push(n)}
+    }
+    if group.head!=none or group.items.len()>0{groups.push(group)}
+    let represented=groups.map(g=>match-head(g.head)).flatten()
+    let emitted=()
+    for (gi,g) in groups.enumerate(){
+      let matched=match-head(g.head)
+      if matched.len()>0{
+        let at=calc.min(..matched.map(k=>keys.position(x=>x==k)))
+        for (k,l) in ordered.slice(0,at){if k not in represented and k not in emitted and has(k){part(k,l);emitted.push(k)}}
+      }
+      if g.head!=none{g.head}
+      for k in matched{if k not in emitted and has(k){slot(k);parbreak()}}
+      g.items.join()
+      emitted+=matched
+      parbreak()
+    }
+    for (k,l) in ordered{if k not in emitted and has(k){part(k,l);emitted.push(k)}}
+  }
   let combined()={body-parts();slot("tables");slot("figures")}
   if mode=="figures"{capture(combined(),source-only:true);replay(image)}
   else if mode=="legends"{capture(combined(),source-only:true);replay(image,legends:true);part("figure-legends","Additional figure legends")}

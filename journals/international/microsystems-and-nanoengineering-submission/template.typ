@@ -131,20 +131,20 @@
       section("code-availability", [Code availability], level: 2)
       if has(s("data-availability")) {section("data-availability", [Data availability])}
       else {heading(numbering:none)[Data availability]}
+      if part=="main" and (has(s("appendix")) or has(s("supplementary-information"))){block([Supplementary information accompanies the manuscript on the Microsystems & Nanoengineering website.])}
+      refs()
       if named and (has(s("acknowledgements")) or has(s("funding"))) {
         heading(numbering: none)[Acknowledgments]
         prose(s("acknowledgements"))
         if has(s("acknowledgements")) and has(s("funding")) {parbreak()}
         prose(s("funding"))
       }
-      if has(s("competing-interests")) {section("competing-interests", [Conflict of interests])}
-      else {heading(numbering:none)[Conflict of interests]}
       if named {
         if has(s("author-contributions")) {section("author-contributions", [Author contributions])}
         else {heading(numbering:none)[Author contributions]}
       }
-      if part=="main" and (has(s("appendix")) or has(s("supplementary-information"))){block([Supplementary information accompanies the manuscript on the Microsystems & Nanoengineering website.])}
-      refs()
+      if has(s("competing-interests")) {section("competing-interests", [Conflict of interests])}
+      else {heading(numbering:none)[Conflict of interests]}
       section("figure-legends", [Figure legends])
       if has(s("tables")){s("tables")}
       if has(s("figures")){s("figures")}

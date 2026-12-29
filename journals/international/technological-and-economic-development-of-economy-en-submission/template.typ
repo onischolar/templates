@@ -103,6 +103,7 @@
     #strong([#it.supplement #if it.numbering!=none {it.counter.display(it.numbering)}.]) #it.body
   ])))
   set table(stroke:(x,y)=>(top:if y==0 {.5pt}else{none},bottom:if y==0 {.5pt}else{none}),inset:4pt)
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   slots.body
   if cover {declarations()}
   if slots.bibliography not in (none,[],[ ]) {

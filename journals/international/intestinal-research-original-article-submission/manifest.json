@@ -1,0 +1,271 @@
+{
+  "id": "intestinal-research-original-article-submission",
+  "name": {
+    "zh": "《肠道研究》原创论文投稿",
+    "en": "Intestinal Research Original Article Submission"
+  },
+  "description": {
+    "zh": "《Intestinal Research》原创研究稿，支持结构摘要、独立题页及图件。",
+    "en": "Original research manuscripts for Intestinal Research with a structured abstract, title page, and separate artwork."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/intestinal-research-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Intestinal Research Instructions to Authors (March 2025)",
+    "url": "https://irjournal.org/file/IR_Instructions_to_authors.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "双盲投稿独立具名题页及匿名主稿，图件另交；完整稿核对全部。",
+        "en": "Separate title page and blind manuscript for review; separate artwork. Complete copy preserves all content."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "传真",
+        "en": "Fax"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None to declare"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "若确实没有利益冲突才选择无。",
+        "en": "Select none only if confirmed by the authors."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "题页短题（不超过50字符，含空格）。",
+        "en": "Running title, up to 50 characters including spaces."
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "美国信纸",
+          "en": "US Letter"
+        }
+      },
+      "description": {
+        "zh": "官方允许A4或Letter。",
+        "en": "A4 or US Letter, both accepted."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构、编号和链接。",
+        "en": "Trial registry, identifier and link."
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享状态",
+        "en": "Data sharing status"
+      },
+      "description": {
+        "zh": "没有数据或不适用时选择不适用；有数据请填写声明。",
+        "en": "Select Not applicable only when no data exist or sharing is not relevant. Supply a statement otherwise."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未设置",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "abstract",
+    "abstract-background-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

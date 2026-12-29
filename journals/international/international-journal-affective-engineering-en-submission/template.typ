@@ -82,6 +82,7 @@
   show table:set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
   set table(inset:(x:4pt,y:3pt),stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)})
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   let flow(b,s:10pt,p:14pt,off:0pt,face:serif,just:false)=block(width:100%,above:0pt,below:0pt,{
     set text(font:face,size:s,top-edge:s,bottom-edge:0pt)
     set par(first-line-indent:off,justify:just,leading:p - s,spacing:p - s)

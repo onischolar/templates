@@ -103,7 +103,7 @@
       if filled(simple){block({set par(first-line-indent:0pt);simple})}
     }
     let highlights=slots.at("highlights",default:none)
-    let highlights-required=lower(journal) in ("smart cities","systems") and lower(shown) in ("article","research article")
+    let highlights-required=lower(journal) in ("smart cities","systems","forecasting") and lower(shown) in ("article","research article")
     if filled(highlights) or (highlights-required and writing){
       block(above:11pt,below:6pt,text(weight:"bold")[Highlights])
       if filled(highlights){block({set par(first-line-indent:0pt);highlights})}

@@ -62,6 +62,7 @@
   show table:set text(size:8pt,top-edge:8pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   set table(stroke:(x,y)=>if y==0 {(top:.45pt,bottom:.4pt)},inset:(x:3pt,y:2pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.45pt),it)
   let conjunction(values)={
     if values.len()==1 {values.first()}
     else if values.len()==2 {values.join([ and ])}

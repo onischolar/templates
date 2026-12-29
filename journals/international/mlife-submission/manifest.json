@@ -1,0 +1,170 @@
+{
+  "id": "mlife-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《mLife》投稿稿",
+    "en": "mLife Manuscript"
+  },
+  "description": {
+    "zh": "适用于 mLife 原创研究论文、综述投稿、独立图表与补充材料。",
+    "en": "For mLife original research and review manuscripts, separate figures, tables and supplementary material."
+  },
+  "reference": {
+    "label": "mLife Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2770100x/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mlife-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含影响陈述、表格、文末独立图题与图件，补材单独导出。",
+        "en": "The main manuscript includes the impact statement and end tables, figure legends and figures. Export supporting material separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "title-page"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创研究",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原创研究摘要后填不超过100词的通俗影响陈述，方法在结果与讨论后。",
+        "en": "For Original Research, add an impact statement under 100 words after the abstract; place methods after results and discussion."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "impact-statement",
+    "abbreviations",
+    "introduction",
+    "body",
+    "results",
+    "discussion",
+    "methods",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-statement",
+    "consent-statement-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent-statement"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

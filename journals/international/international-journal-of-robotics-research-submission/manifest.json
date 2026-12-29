@@ -1,0 +1,127 @@
+{
+  "id": "international-journal-of-robotics-research-submission",
+  "name": {
+    "zh": "国际机器人研究杂志投稿",
+    "en": "The International Journal of Robotics Research Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文、综述及数据论文的双栏投稿稿。可独立核对通俗摘要与创新性声明。",
+    "en": "Two-column manuscript for IJRR research, review and data papers, with separate plain-language summary and novelty-statement review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "IJRR Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ijr"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-robotics-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "plain-language-summary",
+        "novelty-statement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "plain-language-summary": {
+          "zh": "通俗摘要",
+          "en": "Plain language summary"
+        },
+        "novelty-statement": {
+          "zh": "创新性声明",
+          "en": "Novelty statement"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿、完整核对稿及提交系统文字可分别核对。创新性声明不超过80词。",
+        "en": "Main, complete and separate submission-text proofs. Novelty statement: at most 80 words."
+      }
+    },
+    "plain_language_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通俗标题",
+        "en": "Plain language title"
+      },
+      "description": {
+        "zh": "约50词，投稿系统填写。",
+        "en": "About 50 words; entered in the submission system."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "临床试验登记",
+        "en": "Clinical trial registration"
+      },
+      "description": {
+        "zh": "如适用，登记名称、链接及编号。",
+        "en": "If applicable, the registry name, URL and number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-for-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "biography",
+      "author-biographies",
+      "novelty-statement"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "plain-language-summary",
+    "novelty-statement",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "biography",
+    "author-biographies"
+  ],
+  "requires": "0.19.0"
+}

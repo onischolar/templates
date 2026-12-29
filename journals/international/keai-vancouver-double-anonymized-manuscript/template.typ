@@ -68,11 +68,9 @@
   set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:if compact{11pt}else{8pt})
   show footnote.entry: set par(first-line-indent:0pt,leading:if compact{8pt}else if g("double_spacing",d:false){10.4pt}else{2pt})
-
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {
-
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
       if p!=none {
@@ -180,6 +178,7 @@
   }
   if part in ("preview","main"){
     author-front()
+    if has(g("abbreviations")){[#footnote([Abbreviations: #g("abbreviations")])]}
     let structured-abstract = (("abstract-background",[Background]),("abstract-aim",[Objective]),("abstract-methods",[Methods]),("abstract-key-results",[Results]),("abstract-conclusions",[Conclusions]))
     if (g("abstract_format",d:"structured") == "structured" and has(s("abstract"))) or structured-abstract.any(x=>has(s(x.first()))) {
       heading(numbering:none,outlined:false,level:1,[Abstract])
@@ -189,10 +188,20 @@
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
+    if has(s("notation")) and g("notation_second_page",d:false){pagebreak(weak:true)}
     sec("notation",[Nomenclature])
-    s("body")
+    let method-ethics=g("ethics_in_methods",d:false)
+    if method-ethics and has(s("ethics-statement")){
+      let pieces=s("body").at("children",default:(s("body"),))
+      let at=pieces.position(h=>h.func()==heading and h.depth==1 and h.body in ([Methods],[Method],[Materials and Methods],[Material and Methods],[Materials and methods],[Experimental],[Experimental Section]))
+      let cut=if at==none{pieces.len()}else{range(at+1,pieces.len()).find(i=>pieces.at(i).func()==heading and pieces.at(i).depth==1)}
+      let split=if cut==none{pieces.len()}else{cut}
+      pieces.slice(0,split).join()
+      heading(level:if at==none{1}else{2},numbering:none,outlined:false,[Ethics statement]);s("ethics-statement")
+      pieces.slice(split).join()
+    }else{s("body")}
     if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
-    sec("ethics-statement",[Ethics statement])
+    if not method-ethics{sec("ethics-statement",[Ethics statement])}
     sec("competing-interests",[Declaration of competing interest])
     sec("data-availability",[Data availability])
     sec("tables",[Tables])

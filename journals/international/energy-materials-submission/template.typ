@@ -27,6 +27,7 @@
   show figure.caption:set text(size:10pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:4pt)
   set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0{0.5pt}else{none},bottom:if y==0{.5pt}else{none}))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set text(size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:3pt)
   show: oni-figures
@@ -137,9 +138,8 @@
     let found = query(<acs-artwork-position>).map(m => m.value)
     let main-found = query(<acs-main-position>).map(m => m.value)
     let target-first = art.map(chunk => {
-      let token = (chunk.key, chunk.index)
       paragraphs.position(paragraph => found.any(m => {
-        (m.key, m.index) == token and m.target != none and m.target in references(paragraph) and found.filter(x => x.target == m.target).len() == 1 and m.target not in main-found
+        (m.key, m.index) == (chunk.key, chunk.index) and m.target != none and m.target in references(paragraph) and found.filter(x => x.target == m.target).len() == 1 and m.target not in main-found
       }))
     })
     let put(i) = {

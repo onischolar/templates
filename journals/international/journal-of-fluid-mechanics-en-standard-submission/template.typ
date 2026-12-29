@@ -49,6 +49,7 @@
   show table:set text(size:8.7pt,top-edge:8.7pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   set table(stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)} else {none},inset:(x:4pt,y:3pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   let appendix=state("jfm-appendix",false)
   let eq-label(loc,n)=numbering(if appendix.at(loc) {"(A.1)"} else {"(1.1)"},counter(heading).at(loc).at(0,default:0),n)
   set math.equation(numbering:n=>context {eq-label(here(),n)},number-align:right)

@@ -190,7 +190,12 @@
     }
     author-front()
     if not has(meta.title) and has(s("abbreviations")){[Abbreviations#footnote(s("abbreviations"))];parbreak()}
-    sec("abstract",[Abstract])
+    let structured=(("abstract-context",[Context]),("abstract-objectives",[Objectives]),("abstract-methods",[Methods]),("abstract-results",[Results]),("abstract-conclusion",[Conclusion]))
+    if structured.any(x=>has(s(x.first()))){
+      heading(numbering:none,outlined:false,level:1,[Abstract])
+      for (k,label) in structured{if has(s(k)){block(width:100%,below:4pt,[#strong(label): #s(k)])}}
+      s("abstract")
+    }else{sec("abstract",[Abstract])}
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(s("notation")){
       pagebreak(weak:true)
@@ -210,20 +215,12 @@
       if not meta.is_blind and (has(s("cover-letter")) or has(s("novelty-statement"))){
         block(width:100%,above:6pt,text(style:"italic",[The cover letter and novelty statement are supplied separately.]))
       }
-      if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: supplied separately.]))
-      }
-      if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: supplied separately.]))
-      }
-      if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: supplied separately.]))
-      }
-      if has(s("figure-legends")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions: supplied separately.]))
+      let separate-parts=(("highlights",[Highlights: supplied separately.]),("graphical-abstract",[Graphical abstract: supplied separately.]),("supplementary",[Supplementary material: supplied separately.]),("figure-legends",[Figure captions: supplied separately.]))
+      for (k,note) in separate-parts {
+        if has(s(k)){block(width:100%,above:6pt,below:6pt,text(style:"italic",note))}
       }
       if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: supplied separately.]))
+        block(width:100%,above:6pt,below:6pt,text(style:"italic",[Author biographies: supplied separately.]))
       }
     }
   }

@@ -35,6 +35,7 @@
   show figure.caption:set text(size:10pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:4pt)
   set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0{0.5pt}else{none},bottom:if y==0{.5pt}else{none}))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set text(size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:3pt)
   show: oni-figures

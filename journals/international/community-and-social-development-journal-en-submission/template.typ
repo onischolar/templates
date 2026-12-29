@@ -22,6 +22,7 @@
   } else {it}
   show table:set par(first-line-indent:0pt,justify:false)
   set table(inset:(x:4pt,y:3pt),stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)} else {none})
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:6pt)
   show figure.where(kind:image):set block(above:6pt,below:6pt)

@@ -59,6 +59,7 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.caption:it=>align(center,span(strong([#it.supplement #it.counter.display(it.numbering). #it.body]),9pt))
   set table(align:center,stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)} else {none},inset:(x:7pt,y:3pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   show table:set text(size:9pt,top-edge:9pt)
   set math.equation(numbering:"(1)",number-align:right)

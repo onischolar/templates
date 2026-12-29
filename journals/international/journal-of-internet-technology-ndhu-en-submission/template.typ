@@ -48,6 +48,7 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
   show table:set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
   set table(inset:(x:3pt,y:2pt),stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)})
+  show table: it=>block(breakable:true,inset:(bottom:1pt),stroke:(bottom:.5pt),it)
   show footnote.entry:set text(size:8pt,top-edge:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.2pt,spacing:1.2pt)
   let front(body,s:n)=align(center,{

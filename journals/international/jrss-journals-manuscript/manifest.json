@@ -25,15 +25,53 @@
         "en": "Short running head"
       },
       "description": "Enter up to 50 characters for the running head."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete working copy"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Covering letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Submission manuscript excludes the separate supplementary material and covering letter. The complete working copy includes both."
     }
   },
   "slotOrder": [
+    "author-contact",
+    "cover-letter",
     "abstract",
     "body",
     "tables",
     "data-availability",
     "anonymous-data-availability",
     "code-availability",
+    "anonymous-code-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
     "acknowledgements",
     "funding",
     "competing-interests",
@@ -54,7 +92,10 @@
       "author-contact",
       "funding",
       "data-availability",
-      "competing-interests"
+      "competing-interests",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
     ]
   }
 }

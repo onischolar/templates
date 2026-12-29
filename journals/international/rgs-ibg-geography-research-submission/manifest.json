@@ -1,0 +1,137 @@
+{
+  "id": "rgs-ibg-geography-research-submission",
+  "name": {
+    "zh": "英国皇家地理学会期刊投稿稿",
+    "en": "RGS-IBG Geography Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于已核实使用英国皇家地理学会相同投稿格式的地理学期刊研究论文，支持独立题名页、图件和补充材料。",
+    "en": "For research articles in the verified RGS-IBG geography journals, with separate title page, artwork and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rgs-ibg-geography-research-submission/rgs-chicago-author-date.csl",
+  "reference": {
+    "label": "The Geographical Journal Author Guidelines",
+    "url": "https://rgs-ibg.onlinelibrary.wiley.com/hub/journal/14754959/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "双匿名投稿时，单独导出具名题名页，开启匿名导出主稿。表格留在正文，原图、补充材料独立提交。",
+        "en": "Export the named title page separately; enable anonymity for main. Keep tables in text; submit original figures and supplements separately."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "setup": true
+    },
+    "notes_layout": {
+      "type": "string",
+      "label": {
+        "zh": "注释位置",
+        "en": "Notes"
+      },
+      "default": "endnotes",
+      "options": [
+        "endnotes",
+        "footnotes"
+      ],
+      "optionLabels": {
+        "endnotes": {
+          "zh": "文末注",
+          "en": "Endnotes"
+        },
+        "footnotes": {
+          "zh": "页下注（档案等）",
+          "en": "Footnotes (archival sources, etc.)"
+        }
+      },
+      "description": {
+        "zh": "档案、访谈等未经出版的资料可使用页下注；普通说明采用文末注。",
+        "en": "Use footnotes for unpublished archival materials and similar sources, or endnotes for general notes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -177,19 +177,7 @@
   show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.element.location(),r.element.body)}else{r}
 
   set table(stroke:(_,y)=>(top:if y==0{.75pt}else{none},bottom:if y==0{.45pt}else{none}),inset:4pt)
-  show figure.where(kind:table):f=>{
-    let t=f.body.at("children",default:(f.body,)).find(v=>v.func()==table)
-    if t==none{f}else{
-      let n=t.columns.len()
-      let h=t.children.first(default:none)
-      let has-head=h!=none and h.func()==table.header
-      let nodes=if has-head{h.children+t.children.slice(1)}else{t.children}
-      let count=nodes.filter(x=>x.func()!=table.hline and x.func()!=table.vline).map(x=>x.at("colspan",default:1)).sum(default:0)
-      let rows=calc.ceil(count/n)
-      set table(stroke:(_,y)=>(top:if y==0{.75pt}else{none},bottom:if y==rows - 1{.75pt}else if has-head and y==0{.45pt}else{none}))
-      f
-    }
-  }
+  show table: it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show table:set par(first-line-indent:0pt,justify:false)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:cp=>block(sticky:cp.kind==table,width:100%,mid(t([#cp.supplement#if cp.numbering!=none {[ #cp.counter.display(cp.numbering)]} #cp.body],size:10.5pt,weight:"bold")))

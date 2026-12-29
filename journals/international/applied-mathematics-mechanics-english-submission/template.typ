@@ -84,6 +84,7 @@
   show table:set text(size:8.97pt,top-edge:8.97pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:1.99pt,spacing:1.99pt)
   set table(align:left,stroke:(x,y)=>if y==0 {(top:.55pt,bottom:.45pt)},inset:(x:4pt,y:2.2pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.55pt),it)
   let centerline(c,s:n,space:3.96pt)=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:space,spacing:space)
     tx(c,s:s)

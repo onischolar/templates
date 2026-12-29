@@ -63,6 +63,7 @@
   show figure.where(kind:image):set block(above:13.5pt,below:13.5pt)
   show figure.where(kind:table):set block(above:13.5pt,below:13.5pt)
   set table(stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)} else {none},inset:(x:5pt,y:4pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set text(size:10pt,top-edge:10pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   set footnote.entry(separator:[],clearance:0pt,gap:0pt)

@@ -53,6 +53,7 @@
     } else {it}
   }
   set table(stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)} else {none},inset:(x:5pt,y:3pt))
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set par.line(numbering:none)
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   show footnote.entry:set par.line(numbering:none)

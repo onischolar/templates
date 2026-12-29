@@ -132,7 +132,7 @@
           let p=oni-parts(f)
           let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
           let title=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
-          pdf.artifact([#metadata((kind:f.kind,n:n,title:title,body:if p==none{f.body}else{p.body},note:if p==none{none}else{p.note},translated:if p==none{none}else{p.translated},footnotes:if p==none{()}else{p.footnotes},supplement:f.supplement))<cben-art>])
+          pdf.artifact([#metadata((kind:f.kind,n:n,title:title,body:if p==none{f.body}else{p.body},note:if p==none{none}else{p.note},translated:if p==none{none}else{p.translated},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement))<cben-art>])
           if f.kind==table{block(width:100%,align(center,[Insert Table #n here.]))}
           else {
             show table:t=>t
@@ -140,7 +140,7 @@
           }
         }else{f}
       }
-      show table:t=>[ #pdf.artifact([#metadata((kind:table,n:none,title:none,body:t,note:none,translated:none,footnotes:(),supplement:[Table]))<cben-art>]) #block(width:100%,align(center,[Table appears after the references.])) ]
+      show table:t=>pdf.artifact([#metadata((kind:table,n:none,title:none,body:t,note:none,translated:none,footnotes:[],supplement:[Table]))<cben-art> #block(width:100%,align(center,[Table appears after the references.]))])
       body
     }
     let groups(c, art:false) = if c in (none,[],[ ]) {()} else {

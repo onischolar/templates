@@ -130,7 +130,7 @@
   let author(a)={
     let ids=aff(a).map(p=>str(places.position(x=>x==p)+1)).join(",")
     let o=a.at("orcid",default:"")
-    [#a.name#if ids!="" or corr(a) {super(ids+if corr(a) {(if ids!="" {","} else {""})+"*"}else{""})}#if o!="" {h(.2em);super(link("https://orcid.org/"+o,[iD]))}#if a.at("note",default:"")!=""{h(.12em);footnote(numbering:"a",a.note)}]
+    [#a.name#if ids!="" or corr(a) {super(ids+if corr(a) {(if ids!="" {","} else {""})+"*"}else{""})}#if o!="" {h(.2em);super(link("https://orcid.org/"+o,[iD]))}#if a.at("note",default:"")!=""{h(.12em);footnote(numbering:"a",a.note)}#if a.at("present_address",default:"")!=""{h(.12em);footnote(numbering:"a",[Present address: #a.present_address])}]
   }
   block({
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

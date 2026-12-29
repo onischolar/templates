@@ -12,6 +12,8 @@
   let early=g("declarations_placement",d:"end")=="title-page"
   let ack-placement=g("acknowledgments_placement",d:"inline")
   let symbol-notes=g("table_note_style",d:"number")=="symbol"
+  let endnotes=g("notes_placement",d:"footnotes")=="endnotes"
+  show: if endnotes{it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);it}}else{it=>it}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt
@@ -38,7 +40,11 @@
   show figure:set block(above:10pt,below:10pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
-  show footnote.entry:e=>context if not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==e.note.location()){e}
+  show footnote.entry:e=>context if not endnotes and (not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==e.note.location())){e}
+  show footnote:f=>if endnotes{context{
+    counter("wiley-endnote").step()
+    context{let n=counter("wiley-endnote").get().first(); [#metadata((n:n,body:f.body))<wiley-endnote>#link(label("wiley-note-"+str(n)),super(str(n)))]}
+  }}else{f}
   let table-body(body)=context{
     let owner=here()
     let tc=counter("wiley-table-symbol")
@@ -246,4 +252,8 @@
     if mode!="complete" and has(s("supplement")){block(width:100%,above:6pt,[Supporting information is submitted separately.])}
     if ack-placement=="separate-page" or (ack-placement=="separate-file" and mode=="complete"){ack-page()}
   }
+  if endnotes{context{
+    let notes=query(<wiley-endnote>).map(m=>m.value)
+    if notes.len()>0{heading(numbering:none)[Notes];for n in notes{block(width:100%,[#metadata(none)#label("wiley-note-"+str(n.n))#super(str(n.n)) #n.body])}}
+  }}
 }

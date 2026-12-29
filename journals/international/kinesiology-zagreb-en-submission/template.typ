@@ -54,6 +54,7 @@
   #strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}])#if it.kind==table{linebreak();emph(it.body)}else{[. #it.body]}
  ],sticky:it.kind==table)
  set table(inset:5pt,stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}))
+ show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
  show table:set par(first-line-indent:0pt)
  let dest(k,n)=label("kin-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
  let mark(f)=context{

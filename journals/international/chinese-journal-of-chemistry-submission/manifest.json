@@ -1,0 +1,142 @@
+{
+  "id": "chinese-journal-of-chemistry-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "中国化学（英文）投稿稿",
+    "en": "Chinese Journal of Chemistry Submission"
+  },
+  "description": {
+    "zh": "适用于《中国化学》（英文）研究报道及综述投稿。",
+    "en": "For research reports and reviews submitted to Chinese Journal of Chemistry."
+  },
+  "reference": {
+    "label": "Chinese Journal of Chemistry — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16147065/homepage/2434_author.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-journal-of-chemistry-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿包括综合概要、彩色概述图及正文；图摘、补充材料与投稿信分别导出。",
+        "en": "Main includes Comprehensive Summary, summary illustration and manuscript; export graphical abstract, supporting material and cover separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Separate graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "contact_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真。",
+        "en": "Corresponding author fax."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-image",
+    "background-originality",
+    "notation",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "novelty",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_phone",
+      "contact_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "novelty"
+    ]
+  }
+}

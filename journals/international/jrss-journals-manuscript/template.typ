@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots = if meta.is_blind {
     let review-slots = slots
-    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),("code-availability","anonymous-code-availability"),("ai-declaration","ai-declaration-blind")) {
       let _ = review-slots.remove(original, default: none)
       if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
     }
@@ -87,6 +87,14 @@
       oni-figure-layout(p)
     }
   })
+  let mode=g("document_part",d:"main")
+  if mode=="supplement"{
+    heading(numbering:none)[Supplementary material]
+    if has(meta.title){block(strong(meta.title))}
+    s("supplementary-material")
+    bib(size:12pt,lead:13pt)
+    return
+  }
   if has(meta.title){block(below:10pt,text(size:14pt,weight:"bold",meta.title))}
 
   if authors.len()>0 {
@@ -94,24 +102,70 @@
     for (i,u) in units.enumerate(){
       block(width:100%,below:3pt,align(left,text(size:12pt,[#super(str(i+1)) #u])))
     }
-    for a in contacts {
+    for a in authors {
       let email=a.at("email",default:"")
-      if email!=""{block(width:100%,below:3pt,align(left,text(size:12pt,[#text("*") Corresponding author: #a.name, #link("mailto:"+email,email)])))}
+      let addr=a.at("address",default:"")
+      let present=a.at("present_address",default:"")
+      let note=a.at("note",default:"")
+      if a in contacts or email!="" or addr!="" or present!="" or note!="" {
+        block(width:100%,below:3pt,align(left,text(size:12pt,[#if a in contacts{[Corresponding author: ]}#a.name#if addr!=""{[, #addr]}#if email!=""{[, #link("mailto:"+email,email)]}#if present!=""{[; Present address: #present]}#if note!=""{[; #note]}])))
+      }
     }
   }
 
+  if not meta.is_blind and has(s("author-contact")){s("author-contact")}
+  if mode=="cover"{
+    heading(numbering:none)[Covering letter]
+    if not meta.is_blind{s("cover-letter");sec("competing-interests",[Conflict of Interest]);sec("ai-declaration",[Statement on AI Use])}
+    return
+  }
   if has(s("abstract")){heading(numbering:none,outlined:false)[Abstract];s("abstract")}
   if meta.keywords_list.len()>0{block(above:6pt,[*Keywords:* #meta.keywords_list.sorted(key: lower).join(", ")])}
-  slots.body
-  if has(s("tables")){sec("tables",[Tables])}
+  let capture-tables(content)={
+    show figure.where(kind:table):f=>context{
+      let p=oni-parts(f)
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))}
+      pdf.artifact([#metadata((n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes}))<jrss-deferred-table>])
+      block(above:6pt,below:6pt,align(center,[Table #n is placed at the end of the main text.]))
+    }
+    show table:tbl=>pdf.artifact([
+      #metadata((n:none,body:tbl,title:none,translated:none,note:none,footnotes:none))<jrss-deferred-table>
+      #block(above:6pt,below:6pt,align(center,[Table is placed at the end of the main text.]))
+    ])
+    content
+  }
+  let tables-end()=context{
+    let rows=query(<jrss-deferred-table>).map(x=>x.value)
+    if rows.len()>0 or has(s("tables")){
+      heading(numbering:none,outlined:false)[Tables]
+      for r in rows {
+        if r.n!=none{block(sticky:true,below:5pt,[Table #r.n#if r.title!=none{[. #r.title]}])}
+        r.body
+        if r.translated!=none{block(r.translated)}
+        if r.note!=none{block(r.note)}
+        if r.footnotes!=none{r.footnotes}
+      }
+      if has(s("tables")){s("tables")}
+    }
+  }
+  capture-tables(slots.body)
+  tables-end()
   sec("data-availability",[Data Availability])
   sec("code-availability",[Code Availability])
-  if not meta.is_blind{sec("acknowledgements",[Acknowledgements]);sec("funding",[Funding]);sec("competing-interests",[Competing interests]);sec("author-contributions",[Author Contributions])}
+  if (not meta.is_blind and has(s("acknowledgements"))) or has(s("ai-declaration")) {
+    heading(numbering:none)[Acknowledgements]
+    if not meta.is_blind{s("acknowledgements")}
+    if has(s("ai-declaration")){block(s("ai-declaration"))}
+  }
+  if not meta.is_blind{sec("funding",[Funding]);sec("competing-interests",[Competing interests]);sec("author-contributions",[Author Contributions])}
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1")
     s("appendix")
   }
   bib(size:12pt,lead:13pt)
-  sec("supplementary-material",[Supplementary material])
+  if mode=="complete"{sec("supplementary-material",[Supplementary material]);if not meta.is_blind{sec("cover-letter",[Covering letter])}}else{
+    if has(s("supplementary-material")){block([Supplementary material is supplied separately.])}
+    if not meta.is_blind and has(s("cover-letter")){block([Covering letter is supplied separately.])}
+  }
 }

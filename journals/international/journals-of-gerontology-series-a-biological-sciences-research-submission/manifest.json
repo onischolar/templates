@@ -1,20 +1,20 @@
 {
   "id": "journals-of-gerontology-series-a-biological-sciences-research-submission",
   "name": {
-    "zh": "《老年学杂志》A 辑生物科学研究论文",
-    "en": "The Journals of Gerontology: Series A — Biological Sciences Research Manuscript"
+    "zh": "《老年医学杂志 A 辑》生物科学与医学科学研究论文",
+    "en": "The Journals of Gerontology, Series A: Biological and Medical Sciences Research Submission"
   },
   "description": {
-    "zh": "适用于《老年学杂志》A 辑生物科学研究论文投稿，支持完整核对稿与独立提交文件。",
-    "en": "Research manuscripts for The Journals of Gerontology: Series A — Biological Sciences, with complete review and separate submission exports."
+    "zh": "《老年医学杂志 A 辑》生物科学和医学科学研究论文投稿。",
+    "en": "Research manuscript submission for the Biological Sciences and Medical Sciences sections of The Journals of Gerontology, Series A."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journals-of-gerontology-series-a-biological-sciences-research-submission/citation.csl",
   "reference": {
-    "label": "The Journals of Gerontology: Series A — Biological Sciences Author Guidelines",
-    "url": "https://academic.oup.com/biomedgerontology/pages/General_Instructions_1"
+    "label": "The Journals of Gerontology: Series A Instructions to Authors",
+    "url": "https://academic.oup.com/biomedgerontology/pages/general_instructions"
   },
   "requires": "0.18.4",
   "params": {
@@ -25,8 +25,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "选择投稿稿、完整核对稿或独立文件。",
-        "en": "Choose your manuscript, complete review copy, or a separate submission file."
+        "zh": "投稿稿含文末表格与图题；独立导出原图及补材，完整稿核对全部内容。",
+        "en": "Main manuscript includes tables and legends; separate artwork and supplementary files; complete proof includes all content."
       },
       "setup": true,
       "default": "manuscript",
@@ -57,8 +57,8 @@
           "en": "Supplementary material"
         },
         "artwork": {
-          "zh": "图表文件",
-          "en": "Separate artwork"
+          "zh": "独立图件及核对表格",
+          "en": "Separate artwork & table proof"
         },
         "graphical": {
           "zh": "图形摘要",
@@ -141,6 +141,33 @@
         "en": "Trial registry and identifier."
       },
       "default": ""
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "投稿分区",
+        "en": "Journal section"
+      },
+      "description": {
+        "zh": "生物科学摘要为非结构式；医学科学摘要为四段结构式。",
+        "en": "Biological Sciences: unstructured abstract. Medical Sciences: four-part structured abstract."
+      },
+      "default": "biological",
+      "options": [
+        "biological",
+        "medical"
+      ],
+      "optionLabels": {
+        "biological": {
+          "zh": "生物科学",
+          "en": "Biological Sciences"
+        },
+        "medical": {
+          "zh": "医学科学",
+          "en": "Medical Sciences"
+        }
+      },
+      "setup": true
     }
   },
   "slotOrder": [
@@ -171,6 +198,7 @@
     "author-contributions",
     "credit",
     "ai-disclosure",
+    "ai-disclosure-blind",
     "previous-presentation",
     "preprint",
     "bibliography",
@@ -199,7 +227,9 @@
       "consent",
       "ethics",
       "funding-role",
-      "data-availability"
+      "data-availability",
+      "author-notes",
+      "ai-disclosure"
     ]
   }
 }

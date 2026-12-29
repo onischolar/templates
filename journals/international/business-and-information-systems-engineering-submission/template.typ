@@ -23,7 +23,7 @@
   show heading.where(level:2):set text(size:12pt)
   show heading.where(level:4):set text(size:10pt)
   set figure(gap:5pt)
-  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:[ ])
   show figure.caption:set text(size:11pt)

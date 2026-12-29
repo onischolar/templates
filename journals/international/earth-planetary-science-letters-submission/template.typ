@@ -20,10 +20,10 @@
     if titled and not nodes.any(h => h.func() == heading and (h.fields().at("level", default: auto) == 1 or (h.fields().at("level", default: auto) == auto and h.fields().at("depth", default: 1) == 1))) {
       if k in ("introduction","methods","results","discussion","conclusion") {heading(title)} else if k.starts-with("abstract-") {block(sticky:true,strong(title))} else {heading(numbering: none, title)}
     }
-    slot(k)
+    if k=="abstract-stereochemistry"{show figure.where(kind:image):set figure(numbering:none);slot(k)}else{slot(k)}
     parbreak()
   }
-  let structured-abstract = (("abstract-context-objective","Context and Objective"),("abstract-methods","Methods"),("abstract-results-conclusions","Results and Conclusions"),("abstract-significance","Significance"))
+  let structured-abstract = (("abstract-context-objective","Context and Objective"),("abstract-methods","Methods"),("abstract-results-conclusions","Results and Conclusions"),("abstract-significance","Significance"),("abstract-stereochemistry","Stereochemistry abstract"))
   let field(k,label)=if filled(get(k)){block(width:100%,[#strong(label) #get(k)])}
   let spacing-style = get("spacing_style", default: "double")
   let lead = if spacing-style == "normal" {5pt} else if spacing-style=="fixed-24pt" {12pt} else {15.6pt}
@@ -164,7 +164,7 @@
   } else if mode in ("figures-file","tables-file","legends-file") {
     set footnote.entry(separator:none)
     set par.line(numbering:none)
-    source-art((("abstract",)+structured-abstract.map(p=>p.first())+("introduction","methods","results","body","discussion","conclusion")).map(k=>slots.at(k,default:[])).join())
+    source-art((("abstract",)+structured-abstract.map(p=>p.first()).filter(k=>k!="abstract-stereochemistry")+("introduction","methods","results","body","discussion","conclusion")).map(k=>slots.at(k,default:[])).join())
     source-art(("tables","figures").map(k=>slots.at(k,default:[])).join())
     source-art(appendix())
     if mode=="legends-file"{part("figure-legends","Figure legends")}

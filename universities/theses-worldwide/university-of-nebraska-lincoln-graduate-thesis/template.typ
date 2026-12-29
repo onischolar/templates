@@ -138,6 +138,7 @@
  [#metadata(none) <unl-body-start>]
  root-style.update("1")
  set table(align:left+top,inset:5pt,stroke:(_,y)=>(top:if y==0 {.9pt},bottom:if y==0 {.5pt}))
+ show table: it=>block(breakable:true,stroke:(bottom:.9pt),it)
  show table.cell:set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt)
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:table): f=>context{

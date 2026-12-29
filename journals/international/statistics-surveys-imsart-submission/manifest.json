@@ -1,0 +1,85 @@
+{
+  "id": "statistics-surveys-imsart-submission",
+  "name": {
+    "zh": "统计综述（Statistics Surveys）投稿稿",
+    "en": "Statistics Surveys Submission"
+  },
+  "description": {
+    "zh": "适用于 Statistics Surveys 期刊投稿稿件。",
+    "en": "For Statistics Surveys journal manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/statistics-surveys-imsart-submission/references.csl",
+  "reference": {
+    "label": "Official Statistics Surveys IMSART author package",
+    "url": "https://vtex-soft.github.io/texsupport.ims_cosponsored-ss/"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "续页短题",
+        "en": "Running title"
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "label": {
+        "zh": "续页作者",
+        "en": "Running author"
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要MSC分类号",
+        "en": "Primary MSC2020 classifications"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要MSC分类号",
+        "en": "Secondary MSC2020 classifications"
+      }
+    },
+    "arxiv_id": {
+      "type": "string",
+      "label": {
+        "zh": "arXiv编号",
+        "en": "arXiv identifier"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_author",
+      "arxiv_id"
+    ],
+    "privateSlots": [
+      "author-notes",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "author-notes",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "supplementary-material",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography"
+  ],
+  "requires": "0.19.0"
+}

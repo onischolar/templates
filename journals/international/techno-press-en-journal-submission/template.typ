@@ -61,6 +61,7 @@
   show table:set text(size:10pt,top-edge:10pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:1.6pt,spacing:1.6pt)
   set table(align:center,inset:(x:4pt,y:2.5pt),stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.5pt)})
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show ref:it=>{
     let target=it.element
     if target!=none and target.func()==figure {

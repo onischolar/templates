@@ -1,0 +1,136 @@
+{
+  "id": "acers-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国陶瓷学会期刊投稿稿",
+    "en": "American Ceramic Society Journals Manuscript"
+  },
+  "description": {
+    "zh": "适用于美国陶瓷学会期刊研究论文、独立图件、图形摘要和补充材料。",
+    "en": "For research submissions to American Ceramic Society journals, including separate artwork, graphical abstracts and supporting information."
+  },
+  "reference": {
+    "label": "ACerS Complete Manuscript Instructions",
+    "url": "https://ceramics.onlinelibrary.wiley.com/hub/authors_instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acers-journals-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿双倍行距且不编号行；图形摘要、图说明及补充材料可独立导出。",
+        "en": "Double-spaced manuscript without line numbers; graphical abstract, captions and supplemental material may be exported separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "图形摘要说明",
+        "en": "Graphical abstract text"
+      },
+      "description": {
+        "zh": "概括论文主要发现的2–3句短文，不超过80词。",
+        "en": "Two or three sentences about the article, under 80 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

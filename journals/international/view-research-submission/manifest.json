@@ -1,0 +1,167 @@
+{
+  "id": "view-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "VIEW 生物诊断研究投稿稿",
+    "en": "VIEW Research Submission"
+  },
+  "description": {
+    "zh": "适用于 VIEW 的生物诊断和生物材料研究论文、综述投稿。",
+    "en": "For research and review manuscripts submitted to VIEW."
+  },
+  "reference": {
+    "label": "VIEW — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2688268x/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/view-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留文末表格与图题。图件、支持材料、作者简介及投稿信可独立导出。",
+        "en": "Main includes end tables and figure legends; export artwork, supporting files, biographies or cover separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "biographies"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Title page"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "biographies": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于50字符的短题名。",
+        "en": "Running title of fewer than 50 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "研究论文建议5000词以内、综述8000词以内（含摘要，不含引文及图表）。",
+        "en": "Research articles about 5,000 words and reviews about 8,000 words, including abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "author-biographies",
+    "statistical-analysis",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent",
+      "author-biographies",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}
