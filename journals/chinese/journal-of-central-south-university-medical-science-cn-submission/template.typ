@@ -45,10 +45,10 @@
     set text(size:9pt,font:zh-serif)
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
     if calc.odd(n){
-      align(left,[中南大学学报（医学版）　http://xbyxb.csu.edu.cn])
+      align(left,[中南大学学报（医学版）　#text("http://xbyxb.csu.edu.cn")])
       grid(columns:(1fr,auto),align:(left,right),[J Cent South Univ (Med Sci)],str(n))
     }else{
-      grid(columns:(auto,1fr),align:(left,right),str(n),[中南大学学报（医学版）　http://xbyxb.csu.edu.cn])
+      grid(columns:(auto,1fr),align:(left,right),str(n),[中南大学学报（医学版）　#text("http://xbyxb.csu.edu.cn")])
     }
     line(length:100%,stroke:.4pt)
   })

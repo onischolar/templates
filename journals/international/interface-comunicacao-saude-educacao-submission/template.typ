@@ -19,8 +19,10 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(width: 100%, above: 15pt, below: 6pt, sticky: true)
   show heading.where(level: 2): set text(weight: "regular", style: "normal")
-  show heading.where(level: 3).or(heading.where(level: 4)).or(heading.where(level: 5)): set text(weight: "regular", style: "normal")
-  show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)).or(heading.where(level: 5)): h => block(width: 100%, inset: (left: (h.depth - 2) * .65cm), above: 12pt, below: 6pt, sticky: true)[\[#h.body\]]
+  show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)).or(heading.where(level: 5)): h => block(
+    width: 100%, inset: (left: (h.depth - 2) * .65cm), above: 12pt, below: 6pt, sticky: true,
+    text(size:12pt, weight:"regular", style:if h.depth >= 4 {"italic"} else {"normal"})[\[#h.body\]],
+  )
   set footnote(numbering: "(a)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 1.5pt, spacing: 1.5pt)

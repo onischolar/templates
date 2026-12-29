@@ -69,7 +69,8 @@
   },supplement:none)
   show outline.entry:it=>{
     set text(font:song,size:12pt)
-    block(above:base,below:base)[#it.indented(it.prefix(),it.inner())]
+    set par(first-line-indent:0pt,spacing:base)
+    it
   }
   mid(tx(16pt,zh-sans,[目录]))
   v(base)

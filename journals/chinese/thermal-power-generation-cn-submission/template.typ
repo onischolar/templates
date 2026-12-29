@@ -57,7 +57,7 @@
       }
     },
     footer: context if counter(page).get().first() > 1 {
-      align(center, text(font: latin-serif, size: 8pt)[https://rlfd.cbpt.cnki.net])
+      align(center, text(font: latin-serif, size: 8pt,text("https://rlfd.cbpt.cnki.net")))
     },
   )
   set columns(gutter: 21pt)

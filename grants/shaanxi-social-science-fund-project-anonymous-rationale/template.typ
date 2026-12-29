@@ -9,7 +9,7 @@
   let variant=if meta.at("project_type",default:"annual")=="young" {"青年"} else {"年度"}
   set document(title:meta.title,author:())
   set page(paper:"a4",margin:(left:60.8pt,right:46.5pt,top:72pt,bottom:72pt),
-    foreground:place(top+left,dy:781.4pt,block(width:210mm,context align(center,move(dx:7.2pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,str(counter(page).get().first()+1)))))))
+    foreground:pdf.artifact(place(top+left,dy:781.4pt,block(width:210mm,context align(center,move(dx:7.2pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,str(counter(page).get().first()+1))))))))
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:10.05pt,spacing:10.05pt,justify:true)
   let prose(c)={

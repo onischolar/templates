@@ -50,7 +50,7 @@
         v(2.6pt)
         row([Hydrometallurgy of China],size:9pt,step:12pt,font:ens,centred:true)
       }else if calc.even(p){
-        row(grid(columns:(1.4fr,1.7fr,2.4fr),align:(left,center,right),str(p),[湿法冶金],[投稿网址：https://sfyj.cbpt.cnki.net]),size:8pt,step:11pt)
+        row(grid(columns:(1.4fr,1.7fr,2.4fr),align:(left,center,right),str(p),[湿法冶金],[投稿网址：#text("https://sfyj.cbpt.cnki.net")]),size:8pt,step:11pt)
       }else{
         let text=if aa.len()>1{[#aa.first().name，等：#short]}else if aa.len()==1{[#aa.first().name：#short]}else{short}
         row(grid(columns:(.6fr,3.8fr,.6fr),align:(left,center,right),
@@ -120,15 +120,8 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
-  show table:t=>{
-    set text(size:9pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(c=>c.func()==table.hline){
-      table(columns:t.at("columns"),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)})
+  show table: set text(size:9pt)
   slots.body
   if has("appendix"){
     let appendix-content = slots.appendix

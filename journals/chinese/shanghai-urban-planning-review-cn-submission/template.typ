@@ -30,6 +30,7 @@
  let m(k)=meta.at(k,default:none)
  let s(k)=slots.at(k,default:[])
  let people=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.title,author:people.map(x=>x.name))
  let al(x)=x.affiliation_list.filter(u=>ok(u.name))
  let units=people.map(x=>al(x).map(u=>u.name)).flatten().dedup()
  let u-num(x)=units.position(y=>y==x)+1

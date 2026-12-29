@@ -21,6 +21,14 @@
   let contact2=if corr!=none{corr.at("email",default:"")}else{""}
   let permission=m("permission_text")
   set page(paper:"a4",margin:20mm,numbering:none,
+    header:context if here().page()>1 and has(m("proceedings_line")){
+      block(width:100%,{
+        align(center,text(font:face,size:10pt,m("proceedings_line")))
+        v(1pt)
+        line(length:100%,stroke:.5pt)
+      })
+    },
+    header-ascent:8pt,
     footer:context if here().page()==1 and has(permission){align(center,text(font:face,size:9pt,style:"italic",permission))},
     footer-descent:12pt)
   set text(font:face,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
@@ -64,17 +72,17 @@
     }
   }
   let sec(k,l)=if has(s(k)){heading(numbering:none,l);s(k)}
-  show footnote: f=>if submission {context{pdf.artifact([#metadata(f.location())<inno-hidden-note>]);[ (Footnotes are not permitted in the submitted paper. Choose Complete reading copy to inspect this note.)]}}else{f}
+  show footnote: f=>if submission {context{pdf.artifact([#metadata(f.location())<inno-hidden-note>]);[ (Footnotes are not permitted in the submitted paper.)]}}else{f}
   if has(s("abstract")){
     block(width:100%,above:18pt,below:8pt,sticky:true,align(center,strong[ABSTRACT]))
     {
       set text(style:"italic")
       set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
       if submission{
-        show figure.where(kind:image): f=>pdf.artifact([Images are not permitted in the abstract. Choose Complete reading copy to inspect this image.])
-        show figure.where(kind:table): f=>pdf.artifact([Tables are not permitted in the abstract. Choose Complete reading copy to inspect this table.])
-        show table: t=>pdf.artifact([Tables are not permitted in the abstract. Choose Complete reading copy to inspect this table.])
-        show math.equation.where(block:true):e=>pdf.artifact([Equations are not permitted in the abstract. Choose Complete reading copy to inspect this equation.])
+        show figure.where(kind:image): f=>pdf.artifact([Images are not permitted in the abstract.])
+        show figure.where(kind:table): f=>pdf.artifact([Tables are not permitted in the abstract.])
+        show table: t=>pdf.artifact([Tables are not permitted in the abstract.])
+        show math.equation.where(block:true):e=>pdf.artifact([Equations are not permitted in the abstract.])
         s("abstract")
       }else{s("abstract")}
     }
@@ -83,8 +91,12 @@
   s("body")
   s("figures")
   s("tables")
-  sec("conclusion",[Conclusions])
-  if named{if has(s("acknowledgements")){block(width:100%,above:12pt,below:8pt,sticky:true,align(center,strong[ACKNOWLEDGEMENTS]));s("acknowledgements")};sec("funding",[Funding])}
+  if has(s("conclusion")){heading(level:1)[Conclusions];s("conclusion")}
+  if named and (has(s("acknowledgements")) or has(s("funding"))){
+    block(width:100%,above:12pt,below:8pt,sticky:true,align(center,strong[ACKNOWLEDGEMENTS]))
+    if has(s("acknowledgements")){s("acknowledgements")}
+    if has(s("funding")){if has(s("acknowledgements")){parbreak()};s("funding")}
+  }
   if has(s("bibliography")) or has(s("bib_manual")){
     block(width:100%,above:12pt,below:8pt,sticky:true,align(center,strong[REFERENCES]))
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:1.8pt,hanging-indent:14pt)}

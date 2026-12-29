@@ -51,9 +51,9 @@
     if corr!=none and has(corr.at("email",default:"")){block(width:100%,align(center,[#text("*")Corresponding author email: #corr.email]))}
   }
   let sec(k,l)=if has(s(k)){heading(numbering:none,l);s(k)}
-  show footnote:f=>if submission{context{pdf.artifact([#metadata(f.location())<fib-hidden-note>]);[ (Footnotes are not permitted in the submission. Choose Complete reading copy to inspect this note.)]}}else{f}
+  show footnote:f=>if submission{context{pdf.artifact([#metadata(f.location())<fib-hidden-note>]);[ (Footnotes are not permitted in the submission.)]}}else{f}
   if has(s("abstract")){
-    if mode=="extended"{[The extended abstract has no separate abstract section. Choose Full paper or Complete reading copy to read this section.]}
+    if mode=="extended"{[The extended abstract has no separate abstract section.]}
     else{heading(numbering:none)[Abstract];s("abstract")}
   }
   if meta.keywords_list.len()>0{block(width:100%,above:10pt,below:6pt,text(style:"italic",[Keywords: #meta.keywords_list.join(", ").]))}
@@ -62,11 +62,6 @@
   s("tables")
   sec("conclusion",[Conclusions])
   if named{if has(s("acknowledgements")){block(width:100%,above:12pt,below:8pt,sticky:true,text(size:13pt,weight:"bold",[Acknowledgements]));s("acknowledgements")};sec("funding",[Funding])}
-  if has(s("bibliography")) or has(s("bib_manual")){
-    block(width:100%,above:12pt,below:8pt,sticky:true,text(size:13pt,weight:"bold",[References]))
-    if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:1.35pt,hanging-indent:5mm)}
-    else{s("bib_manual")}
-  }
   let appendices()=if has(s("appendix")){
     let mat=s("appendix")
     let pieces=mat.at("children",default:(mat,))
@@ -91,4 +86,9 @@
   }
   appendices()
   sec("supplementary",[Supplementary material])
+  if has(s("bibliography")) or has(s("bib_manual")){
+    block(width:100%,above:12pt,below:8pt,sticky:true,text(size:13pt,weight:"bold",[References]))
+    if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:1.35pt,hanging-indent:5mm)}
+    else{s("bib_manual")}
+  }
 }

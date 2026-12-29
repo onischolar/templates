@@ -49,6 +49,7 @@
   p([Keywords: ],meta.keywords_en_list.join("; "))
  }
  let authors=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.title,author:authors.map(x=>x.name))
  let au(x)=x.affiliation_list.filter(u=>ok(u.name))
  let units=authors.map(x=>au(x).map(u=>u.name)).flatten().dedup()
  let n(u)=units.position(k=>k==u)+1

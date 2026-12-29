@@ -107,7 +107,7 @@
     set text(font:latin-serif,size:9pt,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt)
     let n=counter(page).get().first()
-    if n>1{if calc.rem(meta.at("page_start",default:1)+n - 1,2)==0{align(left,[https://www.plant-ecology.com])}else if p(get("doi")){align(right,[DOI: #get("doi")])}}
+    if n>1{if calc.rem(meta.at("page_start",default:1)+n - 1,2)==0{align(left,text("https://www.plant-ecology.com"))}else if p(get("doi")){align(right,[DOI: #get("doi")])}}
   })
   set page(..frame,columns:2)
   set columns(gutter:22.5pt)
@@ -187,12 +187,7 @@
   set table(stroke:none,align:left+top,inset:(x:2.3pt,y:2pt))
   show table:set text(size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",number-align:end)
   let main()={
     body

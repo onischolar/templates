@@ -102,6 +102,7 @@
     let b=query(bm).first().location().page()
     if p >= b{str(p - b + 1)}else{numbering("I",p - f + 1)}
   }
+  let toc-entry(loc,content,inset:0pt)=clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)]))
   let toc-line(loc,content,inset:0pt)=block(width:100%,above:0pt,below:0pt,
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:33pt)))
@@ -119,14 +120,17 @@
         if item!=none{toc-line(item.location(),label)}
       }
     }
+    v(9.9pt)
     {
       show outline.entry:it=>context{
+        set text(top-edge:12pt,bottom-edge:0pt)
+        set par(first-line-indent:0pt,justify:false,leading:33pt - 12pt,spacing:33pt - 12pt)
         let hd=it.element
         let loc=hd.location()
         let printed=query(<hbpu-heading-position>).find(m=>m.value.source==loc)
         let dest=if printed==none{loc}else{printed.location()}
         let prefix=if hd.numbering==none{[]}else{numbering(hd.numbering,..counter(heading).at(loc))+h(5pt)}
-        toc-line(dest,[#prefix#hd.body],inset:if hd.level==1{0pt}else{12pt})
+        toc-entry(dest,[#prefix#hd.body],inset:if hd.level==1{0pt}else{12pt})
       }
       outline(title:none,depth:2)
     }

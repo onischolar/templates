@@ -12,7 +12,7 @@
   let project-title=if raw-title==none{""}else{raw-title}
   set document(title:project-title,author:())
   set page(paper:"a4",margin:(left:62.6pt,right:64.7pt,top:85.4pt,bottom:75.55pt),
-    foreground:place(top+left,dy:781.4pt,block(width:210mm,context align(center,move(dx:7.2pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1")))))))
+    foreground:pdf.artifact(place(top+left,dy:781.4pt,block(width:210mm,context align(center,move(dx:7.2pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))))
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:8pt,spacing:8pt,justify:false)
   set table(align:left+top)

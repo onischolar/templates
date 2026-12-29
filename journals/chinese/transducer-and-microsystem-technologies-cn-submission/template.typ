@@ -62,7 +62,7 @@
     header: context {
       set text(font: zh-serif, size: 9pt)
       align(center, [传感器与微系统])
-      grid(columns: (1fr,1fr), align: (left,right), [https://sensor.iisci.net], text("st_chinasensor@vip.126.com"))
+      grid(columns: (1fr,1fr), align: (left,right), text("https://sensor.iisci.net"), text("st_chinasensor@vip.126.com"))
     })
   set page(..frame, columns: 2)
   set columns(gutter: 7mm)

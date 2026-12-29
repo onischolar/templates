@@ -47,7 +47,7 @@
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
       if n==1{
         grid(columns:(1.15fr,.8fr,1fr),row-gutter:2pt,align:(left,center,right),
-          [Journal of Computer Applications],[ISSN 1001-9081],[],[计算机应用],[CODEN JYIIDU],link("https://www.joca.cn",[http://www.joca.cn]))
+          [Journal of Computer Applications],[ISSN 1001-9081],[],[计算机应用],[CODEN JYIIDU],text("http://www.joca.cn"))
       }else{
         grid(columns:(1fr,1fr,1fr),align:(left,center,right),if calc.even(n){str(n)}else{[]},[计算机应用],if calc.odd(n){str(n)}else{[]})
       }
@@ -95,14 +95,21 @@
     if present("abstract-en"){paragraph([#strong[Abstract: ]#s("abstract-en")],en:true)}
     if meta.keywords_en_list.len()>0{paragraph([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],en:true)}
   }
-  show:oni-academic-defaults
+  let continuation-label(page,last)=if page>0{
+    let owner=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+    if owner!=none and owner.caption!=none{
+      let no=numbering(owner.numbering,..owner.counter.at(owner.location()))
+      middle([表 #no（续） #owner.caption.body],font:hei)
+    }
+  }
+  show:oni-academic-defaults.with(continued:continuation-label)
   set document(title:meta.title,author:people.map(a=>a.name))
   let note-size=measure(block(width:mw,foot())).height
   let use-foot=note-size>0pt and note-size < 100pt
   let foot-height=if use-foot{note-size+11pt}else{0pt}
   set page(paper:"a4",columns:2,margin:(left:95.1pt,right:66.7pt,top:68pt,bottom:39.65pt+foot-height),
     header:header,header-ascent:25pt,footer:context if here().page()==1 and use-foot{
-      pad(..extra,{line(length:32mm,stroke:.4pt);v(3pt);foot()})
+      pad(..extra,{show link:l=>l.body;line(length:32mm,stroke:.4pt);v(3pt);foot()})
     },footer-descent:14pt)
   set columns(gutter:22.4pt)
   set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)
@@ -132,42 +139,12 @@
   show figure.caption:set align(center)
   show figure.caption:set text(font:hei,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>{
-      show block.where(above:.35em):t=>if t.body.func()==align{t}else{
-        context align(center,text(font:serif,size:9pt,weight:"bold")[Fig. #if c.numbering!=none{c.counter.display(c.numbering)} #t.body]);parbreak()
-      }
-      c
-    }
-    f
-  }
+
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:face,size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
-  show figure.where(kind:table):f=>{
-    let token=("joca-table-start",f.location())
-    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
-    let parts=if f.body.func()==[].func(){f.body.children}else{()}
-    let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
-    show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
-    show table:t=>{
-
-      let hd=t.children.at(0,default:none)
-      if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context {let anchor=query(metadata).find(x=>x.value==token);if f.caption!=none and anchor!=none and here().page()>anchor.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei);v(6pt)
-        }})
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if query(metadata).any(x=>x.value==token and x.location().page()==here().page()){
-          show block.where(above:.35em):it=>if it.body.func()!=align{
-            context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,weight:"bold",lead:4pt)
-          }
-          parts.last()
-        })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
-        table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-      }else{t}
-    }
-    f
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
+  show: oni-figures.with(translated:(image:[Fig.],table:[Tab.]))
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   show footnote.entry:set text(size:7.5pt,font:face)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)

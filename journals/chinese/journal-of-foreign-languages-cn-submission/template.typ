@@ -13,6 +13,7 @@
  let s(k)=slots.at(k,default:[])
  let kai=zh-kai.slice(3)+zh-kai.slice(0,3)
  let a=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.title,author:a.map(x=>x.name))
  let al(x)=x.affiliation_list.filter(u=>ok(u.name))
  let units=a.map(x=>al(x).map(u=>u.name)).flatten().dedup()
  let n(u)=units.position(y=>y==u)+1

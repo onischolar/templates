@@ -31,7 +31,7 @@
         [#year#if m!=""{[ #m 月]}],text(font:latin-serif)[Transactions of the Chinese Society of Agricultural Engineering],
         [#g("issue_date_en")#h(.6em)#n])
     }else if calc.even(here().page()){
-      grid(columns:(1fr,3.5fr,1fr),align:(left,center,right),n,[农业工程学报（http://www.tcsae.org）],year)
+      grid(columns:(1fr,3.5fr,1fr),align:(left,center,right),n,[农业工程学报（#text("http://www.tcsae.org")）],year)
     }else{
       let a=authors.at(0,default:none)
       let name=if a==none{[]}else{[#a.name#if authors.len()>1{[等]}：]}
@@ -149,38 +149,12 @@
   show figure.caption:set align(center)
   show figure.caption:set text(size:9pt,font:sans)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
-  show figure.where(kind:image):f=>{
-    show block.where(above:.35em):z=>{
-      let lead=z.body.at("children",default:(z.body,)).first().at("text",default:"")
-      if f.caption==none or z.body.func()==align or lead.starts-with("("){z}else{context mid([Fig. #f.caption.counter.display(f.numbering)#h(.6em)#z.body],n:9pt,f:latin-serif);parbreak()}
-    }
-    f
-    if f.scope=="parent"{place.flush()}
-  }
-  let table-styling(t,head,english:[],is-english:false)=table(columns:t.columns,
-    table.header(..(if is-english{(table.cell(colspan:head.children.len(),inset:0pt,english),)}else{()}),
-      table.hline(stroke:.75pt),..head.children,table.hline(stroke:.5pt)),
-    ..t.children.slice(1),table.hline(stroke:.75pt))
+
   set table(stroke:none,align:center+horizon,inset:(x:2.5pt,y:3pt))
   show table:set text(size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-  show figure.where(kind:table):f=>{
-    let ch=f.body.at("children",default:())
-    let bil=f.caption!=none and ch.len()==2 and ch.first().func()==table
-    show block.where(above:.35em):z=>if not bil or z.body.func()==align{z}
-    show table:t=>{
-      let hd=t.children.at(0,default:none)
-      if hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){t}else{
-        let en=if not bil{[]}else{context if here().page()==f.location().page(){
-          show block.where(above:.35em):z=>if z.body.func()!=align{context mid([Table #f.caption.counter.display(f.numbering)#h(.5em)#z.body],n:9pt,f:latin-serif)}
-          ch.last()
-        }}
-        table-styling(t,hd,english:en,is-english:bil)
-      }
-    }
-    f
-    if f.scope=="parent"{place.flush()}
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
+  show: oni-figures.with(translated:(image:[Fig.],table:[Table]))
   show raw.where(block:true):oni-raw-block
     slots.body
     if not blind and s("acknowledgements")!=[]{v(6pt);p([致谢],n:10pt,f:sans,keep:true);s("acknowledgements")}

@@ -61,24 +61,11 @@
     }
   }
   let bodyflow()={
-    let i=0
-    while i < seq.len(){
-      let h0=seq.at(i)
-      if h0.func()==heading and h0.depth==3{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let x=seq.at(j,default:none)
-        if x==none or x.func() in (heading,figure,list,enum,block,math.equation){h0;i+=1}
-        else{
-          let k=j
-          while k < seq.len() and not (seq.at(k).func() in (parbreak,heading,figure,list,enum,block,math.equation)){k+=1}
-          box(width:0pt,height:0pt,hide(h0))
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          context par([#numbering(num,..counter(heading).get())#h0.body#h(1em)#seq.slice(j,k).join()])
-          i=k
-        }
-      }else{h0;i+=1}
+    show heading.where(level:3): h0=>context {
+      let n=if h0.numbering==none{[]}else{numbering(h0.numbering,..counter(heading).at(h0.location()))}
+      [#n #h0.body#h(1em)]
     }
+    oni-run-in-headings(slots.body,levels:(3,))
   }
   show math.equation.where(block:true):set math.equation(numbering:"(1)",number-align:right)
   show regex("[!-~]{48,}"):t=>t.text.clusters().chunks(13).map(c=>c.join("")).join(sym.zws)
@@ -100,20 +87,16 @@
       let seq=f.body.at("children",default:())
       let paired=tab and seq.len()==2 and seq.first().func()==table
       show block.where(above:.35em):v=>if not paired or v.body.func()==align{v}
-      show table:tt=>{
-        let b=tt.children.at(0,default:none)
-        if b!=none and b.func()==table.header and not tt.children.any(g=>g.func()==table.hline){
-          let digits(x)={
-            let raw(v)=if v.func()==text{v.text}else if v.has("body"){raw(v.body)}else if v.has("children"){v.children.map(raw).join("")}else{""}
-            let r=raw(x)
-            if r.match(regex("^[+\\-]?[0-9]{1,8}[.][0-9]{1,7}$"))!=none{
-              let y=str(calc.round(float(r),digits:4)).split(".")
-              let fractional=y.at(1,default:"")
-              [#y.first().#fractional#("0" * calc.max(0,4 - fractional.len()))]
-            }else{x}
+      show table: set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
+      show table.cell: cell=>{
+        if cell.y>0{
+          show regex("^[+\\-]?[0-9]{1,8}[.][0-9]{1,7}$"): val=>{
+            let parts=str(calc.round(float(val.text),digits:4)).split(".")
+            let tail=parts.at(1,default:"")
+            [#parts.first().#tail#("0" * calc.max(0,4 - tail.len()))]
           }
-          table(columns:tt.columns,align:tt.align,table.header(table.hline(stroke:.8pt),..b.children,table.hline(stroke:.45pt)),..tt.children.slice(1).map(digits),table.hline(stroke:.8pt))
-        }else{tt}
+          cell
+        }else{cell}
       }
       f
       context{

@@ -14,7 +14,7 @@
     align(a,text(size:n,v))
   })
   set page(paper:"a4",margin:(top:70.9pt,bottom:56.7pt,x:42.55pt),
-    footer:context r([Emerging Technologies and Engineering Journal. #link("https://engiscience.com/index.php/etej") #h(1fr) #counter(page).display("1")],n:8pt)
+    footer:context r([Emerging Technologies and Engineering Journal. #text("https://engiscience.com/index.php/etej") #h(1fr) #counter(page).display("1")],n:8pt)
   )
   r(strong[Emerging Technologies and Engineering Journal],n:13pt,a:center,below:6pt,sticky:true)
   line(length:100%,stroke:.7pt)

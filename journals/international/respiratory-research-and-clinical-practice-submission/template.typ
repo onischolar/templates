@@ -7,8 +7,6 @@
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let named=not meta.is_blind
-  let pt=false
-  let L(en,br)=if pt{br}else{en}
   let authors=if named{meta.authors}else{()}
   let mode=g("document_part",d:"main")
   let lead=15.6pt
@@ -28,8 +26,8 @@
   show heading.where(level:4):set text(weight:"bold",size:12pt)
   show heading.where(level:5):set text(style:"italic",size:12pt)
   set figure(numbering:"1",gap:6pt)
-  show figure.where(kind:image):set figure(supplement:L([Figure],[Figura]))
-  show figure.where(kind:table):set figure(supplement:L([Table],[Tabela]),numbering:"1")
+  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   set figure.caption(separator:[. ])
@@ -37,7 +35,9 @@
   show figure.caption:set align(left)
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   set table(align:left+top,inset:(x:4pt,y:4pt))
-  show table.cell:set footnote(numbering:"a")
+  let symbols=("*","┼","┼┼","¶","§","||","#")
+  let note-mark(n)=symbols.at(calc.rem(n - 1,symbols.len())) * (calc.floor((n - 1)/symbols.len())+1)
+  show table.cell:set footnote(numbering:note-mark)
   show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
@@ -53,9 +53,7 @@
     if meta.keywords_list.len()>0{block(width:100%,above:lead)[#strong[Keywords:] #meta.keywords_list.sorted(key:lower).join("; ")]}
   }
   let title-sheet(abstract:true)={
-    
     block(width:100%,above:0pt,below:15pt,sticky:true,align(center,strong(meta.title)))
-    
     if named{
       let units(a)=a.affiliation_list.map(x=>x.name).filter(has).dedup()
       let all-units=authors.map(units).flatten().dedup()
@@ -75,26 +73,20 @@
   }
   let refs()=if has(s("bibliography")){
     pagebreak(weak:true)
-    heading(numbering:none,L([References],[Referências]))
+    heading(numbering:none,[References])
     render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:lead,hanging-indent:0pt)
   }
-  let marker(x,which:none)=block(width:100%,above:lead,below:lead,align(center,if pt{[Inserir #x aqui. As tabelas e as legendas estão no final do manuscrito; envie os arquivos originais das figuras separadamente.]}else{[Insert #x here. Tables and figure captions follow at the end; submit the original figures separately.]}))
-  let record(f,external:false,supp:false,keep:false)=context{
+  let marker(x)=block(width:100%,above:lead,below:lead,align(center,[Insert #x here.]))
+  let record(f,external:false,supp:false)=context{
     let p=oni-parts(f)
     if p==none{return f}
     let n=f.counter.at(f.location()).first()
     let name=[#f.supplement #numbering(f.numbering,n)]
     pdf.artifact([#metadata((kind:f.kind,n:n,target:f.at("label",default:none),name:name,external:external,supp:supp,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-entry>])
-    if keep{f}
-    else if not external and not supp and mode in ("main","complete"){marker(name,which:f.kind)}
+    if not external and not supp and mode in ("main","complete"){marker(name)}
   }
   let raw-table(t,external:false,supp:false)=context{
-    pdf.artifact([#metadata((kind:table,n:none,target:none,name:L([unnumbered table],[tabela sem número]),external:external,supp:supp,body:t,title:none,translated:none,note:none,footnotes:none))<art-entry>#if not external and not supp and mode in ("main","complete"){marker(L([the unnumbered table],[a tabela sem número]))}])
-  }
-  let structural(c,external:false,supp:false)=if has(c){
-    for el in c.at("children",default:(c,)){
-      if el.func()==table{raw-table(el,external:external,supp:supp)}else{el}
-    }
+    pdf.artifact([#metadata((kind:table,n:none,target:none,name:[unnumbered table],external:external,supp:supp,body:t,title:none,translated:none,note:none,footnotes:none))<art-entry>#if not external and not supp and mode in ("main","complete"){marker([the unnumbered table])}])
   }
   let references(c)={
     if c.func()==ref{return(c.target,)}
@@ -113,12 +105,12 @@
       if mode in ("main","complete"){
         for target in references(paragraph).dedup(){
           let ids=range(records.len()).filter(i=>records.at(i).target==target)
-          if ids.len()==1 and ids.first() not in used{marker(records.at(ids.first()).name,which:records.at(ids.first()).kind);used+=(ids.first(),)}
+          if ids.len()==1 and ids.first() not in used{marker(records.at(ids.first()).name);used+=(ids.first(),)}
         }
       }
     }
     if mode in ("main","complete"){
-      for i in range(records.len()).filter(i=>i not in used){marker(records.at(i).name,which:records.at(i).kind)}
+      for i in range(records.len()).filter(i=>i not in used){marker(records.at(i).name)}
     }
   }
   let body-with-ethics()={
@@ -161,14 +153,14 @@
       counter(figure.where(kind:table)).update(0)
       counter(math.equation).update(0)
       {
-        set heading(numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")},supplement:L([Appendix],[Apêndice]))
-        show heading.where(level:1):h=>block(width:100%,sticky:true,strong[#L([Appendix],[Apêndice]) #letter — #h.body])
+        set heading(numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")},supplement:[Appendix])
+        show heading.where(level:1):h=>block(width:100%,sticky:true,strong[#[Appendix] #letter — #h.body])
         show figure:set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>"("+numbering("A.1",i+1,n)+")")
         show figure.where(kind:image):record
         show figure.where(kind:table):record
         show table:t=>raw-table(t)
-        if cuts.len()==0{heading(L([Additional material],[Material adicional]))}
+        if cuts.len()==0{heading([Additional material])}
         parts.slice(start,end).join()
       }
     }
@@ -179,23 +171,42 @@
     capture(quiet:true)
     appendix()
   }
-  set footnote.entry(separator:none) if mode in ("figures","tables","legends")
-  show footnote.entry:e=>context{if not query(<hidden-note>).any(x=>x.value==e.note.location()){e}}
-  let artwork(which,external-only:false,legends:false,images-only:false)=context{
-    let entries=query(<art-entry>).map(x=>x.value).filter(x=>x.kind==which and not x.supp and (not external-only or x.external))
+  set footnote.entry(separator:none)
+  show footnote.entry:e=>context{if not query(<hidden-note>).any(x=>x.value==e.note.location()) and not query(<rrcp-note>).any(x=>x.value.loc==e.note.location()){e}}
+  let table-notes(body,note:none)={
+    counter("rrcp-note").update(0)
+    context{
+      set align(left)
+      let id=here()
+      {
+        show footnote:f=>{
+          counter("rrcp-note").step()
+          context{
+            let mark=note-mark(counter("rrcp-note").get().first())
+            [#super(mark)#metadata((id:id,mark:mark,loc:f.location(),body:f.body))<rrcp-note>]
+          }
+        }
+        body
+      }
+      if has(note){block(note)}
+      context for x in query(<rrcp-note>).filter(x=>x.value.id==id){block(width:100%,above:4pt,[#super(x.value.mark) #x.value.body])}
+    }
+  }
+  let artwork(which,legends:false,images-only:false)=context{
+    let entries=query(<art-entry>).map(x=>x.value).filter(x=>x.kind==which and not x.supp)
     if entries.len()>0 and mode in ("main","complete"){pagebreak(weak:true)}
-    if legends and entries.len()>0{heading(numbering:none,L([Figure legends],[Legendas das figuras]))}
+    if legends and entries.len()>0{heading(numbering:none,[Figure legends])}
     for (i,x) in entries.enumerate(){
       if not legends and i>0{pagebreak(weak:true)}
       let cap=block(width:100%,above:6pt,below:6pt,sticky:which==table)[#strong(x.name) #if has(x.title){[. #x.title]}]
-      if which==table{cap;x.body}
+      if which==table{cap;table-notes(x.body,note:x.note)}
       else if legends{cap}
       else if images-only{block(width:100%,sticky:true,strong(x.name));align(center,x.body)}
       else{align(center,x.body);cap}
       if not images-only{
         if has(x.translated){block(x.translated)}
-        if has(x.note){block(x.note)}
-        if has(x.footnotes){x.footnotes}
+        if which!=table and has(x.note){block(x.note)}
+        if which!=table and has(x.footnotes){x.footnotes}
       }
     }
   }
@@ -203,29 +214,15 @@
     if named{section("author-contributions",[Author contributions]);section("author-information",[Author information]);section("funding",[Funding]);section("acknowledgements",[Acknowledgements])}
     statement("competing-interests",[Conflict of interest])
   }
-  let required(k,l,private:false)={
-    heading(numbering:none,l)
-    if not private or named{if has(safe(k)){safe(k)}}
-  }
   let supplement()=if has(s("supplementary")){
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
     show figure.where(kind:image):set figure(numbering:"1",supplement:[Supplementary Figure])
     show figure.where(kind:table):set figure(numbering:"1",supplement:[Supplementary Table])
+    show figure.where(kind:table):f=>{let p=oni-parts(f);if p==none{f}else{p.captions;table-notes(p.body,note:p.note)}}
     counter(math.equation).update(0)
     set math.equation(numbering:"(S1)")
-    section("supplementary",L([Supplementary material],[Material suplementar]))
-  }
-  let supplement-index()={
-    {
-      show selector(text).or(math.equation,raw,ref,list,enum,parbreak,quote,line,rect,heading):_=>[]
-      show figure.where(kind:image):f=>record(f,supp:true)
-      show figure.where(kind:table):f=>record(f,supp:true)
-      show table:t=>raw-table(t,supp:true)
-      supplement()
-    }
-    context for x in query(<art-entry>).map(m=>m.value).filter(x=>x.supp and x.n!=none){block(width:100%)[#strong(x.name). #x.title]}
-    block(width:100%,above:lead)[#L([The supplementary material is available in the Supplementary material export.],[O material suplementar está na opção de exportação Material suplementar.])]
+    section("supplementary",[Supplementary material])
   }
   if mode=="title-page"{title-sheet(abstract:false);title-disclosures()}
   else if mode=="supplement"{supplement()}
@@ -252,8 +249,8 @@
     section("figure-legends",[Additional figure legends])
     if mode=="complete"{artwork(image,images-only:true);supplement();if named{section("cover-letter",[Cover letter])}}
     else{
-      if has(s("supplementary")){supplement-index()}
-      if named and has(s("cover-letter")){block(width:100%,above:lead)[Your cover letter is available in the Cover letter export.]}
+      if has(s("supplementary")){block(width:100%,above:lead,[Supplementary material is supplied separately.])}
+      if named and has(s("cover-letter")){block(width:100%,above:lead)[Cover letter is supplied separately.]}
     }
   }
 }

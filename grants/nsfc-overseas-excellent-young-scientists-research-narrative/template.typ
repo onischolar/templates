@@ -13,12 +13,12 @@
       #place(top+left,image("nsfc-2026-watermark.svg",width:595.5pt,height:842pt,fit:"stretch"))
       #place(top+left,dx:60pt,dy:27pt,image("nsfc-mark.png",width:29.04pt,height:18pt,fit:"stretch"))
     ],
-    foreground:context [
+    foreground:context pdf.artifact([
       #place(top+left,dx:219.72pt,dy:29.7pt,text([国家自然科学基金申请书NSFC Grant Proposal],font:zh-serif,size:9.9pt))
       #place(top+left,dx:506.52pt,dy:32.2pt,text([2026版],font:zh-serif,size:9.9pt))
       #place(top+left,dx:60pt,dy:50pt,line(length:475.2pt,stroke:.6pt))
       #place(top+left,dy:784.1pt,block(width:100%,align(center,text(font:zh-serif,size:9pt,[第#counter(page).display("1")页]))))
-    ])
+    ]))
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt,justify:false)
   set heading(numbering:"1.1")

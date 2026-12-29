@@ -15,7 +15,7 @@
   })
   set page(paper:"a4",margin:2.5cm,
     header:context {if counter(page).get().first()>1{r([Dimensia: Jurnal Kajian Sosiologi #h(1fr) #counter(page).display("1")],n:10pt)}},
-    footer:r(link("https://journal.uny.ac.id/index.php/dimensia/index","Laman Jurnal: Dimensia"),n:10pt))
+    footer:r(text("Laman Jurnal: Dimensia"),n:10pt))
   r(strong[Dimensia: Jurnal Kajian Sosiologi],below:3pt,keep:true)
   r([P-ISSN: 1978-192X | E-ISSN: 2654-9344],n:10pt,below:6pt,keep:true)
   line(length:100%,stroke:.6pt)

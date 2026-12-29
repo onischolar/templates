@@ -7,7 +7,7 @@
   let page-id(land:false)=context place(top+left,dy:if land {506.07pt} else {752.67pt},
     block(width:100%,above:0pt,below:0pt,
       pad(left:if land {13.2pt} else {0pt},align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
-  set page(paper:"a4",flipped:false,margin:(x:85.2pt,top:72.3pt,bottom:103pt),foreground:page-id())
+  set page(paper:"a4",flipped:false,margin:(x:85.2pt,top:72.3pt,bottom:103pt),foreground:pdf.artifact(page-id()))
   set text(font:latin-sans,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set heading(numbering:"1.1")
@@ -51,7 +51,7 @@
   frame([3.5. Data Collection Methods:],"collection")
   frame([3.6. Data Analysis Methods:],"analysis")
   frame([3.7. Research Ethics (#text(weight:"regular",[if applicable])):],"ethics",gap:0pt)
-  set page(paper:"a4",flipped:true,margin:(left:40pt,right:36.9pt,top:85.4pt,bottom:103pt),foreground:page-id(land:true))
+  set page(paper:"a4",flipped:true,margin:(left:40pt,right:36.9pt,top:85.4pt,bottom:103pt),foreground:pdf.artifact(page-id(land:true)))
   block(width:100%,height:38.6pt,above:0pt,below:0pt,sticky:true,pad(left:45.1pt,{
     set par(leading:2.6pt,spacing:2.6pt)
     set text(fill:rgb("#254061"))
@@ -87,7 +87,7 @@
       table.header(..headings),
       ..draft-rows.map(data).flatten())
   }
-  set page(paper:"a4",flipped:false,margin:(x:85.2pt,top:72.3pt,bottom:103pt),foreground:page-id())
+  set page(paper:"a4",flipped:false,margin:(x:85.2pt,top:72.3pt,bottom:103pt),foreground:pdf.artifact(page-id()))
   frame([5. Anticipated Period of Cooperative Research Project (#text(weight:"regular",[in months])):],"period",gap:23.5pt,box-height:28.4pt,head-gap:12.2pt)
   frame([6. Expected Outcomes (#text(weight:"regular",[papers, patents, etc.])):],"outcomes",gap:34.4pt,box-height:23.4pt,head-gap:12.1pt)
   frame([11. Bibliography (APA Style):],"bibliography",gap:0pt,box-height:46.2pt,head-gap:10.1pt)

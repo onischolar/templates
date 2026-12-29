@@ -32,7 +32,7 @@
   if not blind{
     page(margin:(..margins,top:222pt,bottom:75pt))[
       #set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
-      #place(top+left,dy:-137pt,image("jxufe-cover-mark.jpg",width:190pt,height:32.65pt,fit:"stretch"))
+      #place(top+left,dy:-137pt,image("jxufe-cover-mark.jpg",width:190pt,height:32.65pt,fit:"stretch",alt:"江西财经大学校名及校徽"))
       #mid([#set par(leading:45.5pt,spacing:45.5pt)
         #text([高等学历继续教育#parbreak()本科毕业论文],font:zh-sans,size:36pt,tracking:5pt)
       ])
@@ -102,6 +102,7 @@
     let b=query(bm).first().location().page()
     if p >= b{str(p - b + 1)}else{numbering("I",p - f + 1)}
   }
+  let toc-entry(loc,content,inset:0pt)=clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)]))
   let toc-line(loc,content,inset:0pt)=block(width:100%,above:0pt,below:0pt,
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:32.6pt)))
@@ -109,15 +110,17 @@
   {
     v(12pt)
     mid(h1([目#h(2em)录]))
-    v(16pt)
+    v(5.3pt)
     {
       show outline.entry:it=>context{
+        set text(top-edge:12pt,bottom-edge:0pt)
+        set par(first-line-indent:0pt,justify:false,leading:32.6pt - 12pt,spacing:32.6pt - 12pt)
         let hd=it.element
         let loc=hd.location()
         let printed=query(<jxufe-heading-position>).find(m=>m.value.source==loc)
         let dest=if printed==none{loc}else{printed.location()}
         let prefix=if hd.numbering==none{[]}else{numbering(hd.numbering,..counter(heading).at(loc))+h(5pt)}
-        toc-line(dest,cn([#prefix#hd.body],size:if hd.level==1{14pt}else{12pt},weight:if hd.level==1{"bold"}else{"regular"}),inset:(hd.level - 1)*24pt)
+        toc-entry(dest,cn([#prefix#hd.body],size:if hd.level==1{14pt}else{12pt},weight:if hd.level==1{"bold"}else{"regular"}),inset:(hd.level - 1)*24pt)
       }
       outline(title:none,depth:if m("toc_third",default:true)==true{3}else{2})
     }

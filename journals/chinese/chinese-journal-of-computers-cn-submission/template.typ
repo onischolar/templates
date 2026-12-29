@@ -68,6 +68,7 @@
     if phone!=""{[第一作者手机号码：#phone。]}
   }
   let footer-note=if details==[] or details==none{[]}else{
+    show link: l=>l.body
     line(length:41mm,stroke:.45pt); v(3pt)
     plain(details,size:7.5pt,lead:2.5pt,just:true)
   }
@@ -149,14 +150,7 @@
   set figure.caption(separator:h(.5em))
   set table(stroke:none,inset:(x:1.5pt,y:2pt),align:center+horizon)
   show table:set text(font:cn,size:9pt); show table:set par(first-line-indent:0pt,leading:2pt,spacing:0pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,
-        table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.55pt)})
   show raw:set text(font:mono-stack,size:9pt); show raw.where(block:true):oni-raw-block
   let kinds=(theorem:"定理",lemma:"引理",definition:"定义",proof:"证明",example:"例",proposition:"命题",algorithm:"算法",remark:"注")
   show figure:f=>{

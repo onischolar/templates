@@ -37,7 +37,7 @@
   if not blind{
     page(margin:(..margins,top:86.5pt,bottom:103.3pt))[
       #set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
-      #mid(image("zyufl-cover-mark.png",width:467.55pt,height:90.1pt,fit:"stretch"))
+      #mid(image("zyufl-cover-mark.png",width:467.55pt,height:90.1pt,fit:"stretch",alt:"浙江越秀外国语学院"))
       #v(34.2pt)
       #mid(cn([高等学历继续教育],size:36pt,font:zh-sans,weight:"bold"))
       #v(6.8pt)
@@ -146,6 +146,7 @@
     let b=query(bm).first().location().page()
     if p >= b{str(p - b + 1)}else{numbering("I",p - f + 1)}
   }
+  let toc-entry(loc,content,inset:0pt)=clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)]))
   let toc-line(loc,content,inset:0pt)=block(width:100%,above:0pt,below:0pt,
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:30pt)))
@@ -176,14 +177,17 @@
         if item!=none{toc-line(item.location(),label)}
       }
     }
+    v(8.4pt)
     {
       show outline.entry:it=>context{
+        set text(top-edge:12pt,bottom-edge:0pt)
+        set par(first-line-indent:0pt,justify:false,leading:30pt - 12pt,spacing:30pt - 12pt)
         let hd=it.element
         let loc=hd.location()
         let printed=query(<zyufl-heading-position>).find(m=>m.value.source==loc)
         let dest=if printed==none{loc}else{printed.location()}
         let label=prefix(hd)+h(5pt)
-        toc-line(dest,[#label#hd.body],inset:(hd.level - 1)*24pt)
+        toc-entry(dest,[#label#hd.body],inset:(hd.level - 1)*24pt)
       }
       outline(title:none,depth:3)
     }
@@ -212,6 +216,17 @@
   let eq=math.equation.where(block:true)
   let tab=figure.where(kind:table)
   let pic=figure.where(kind:image)
+  let continuation-label(page,last)=if page>0{
+    let owner=query(selector(tab).before(here())).last(default:none)
+    if owner!=none{
+      let pos=owner.location().position()
+      let chap=query(<zyufl-heading-position>).filter(h=>h.value.idx>0 and position-before(h.location().position(),pos)).last(default:none)
+      let n=counter(tab).at(owner.location()).first()
+      let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
+      align(right,cn([续表#(if chap==none{1}else{chap.value.idx})-#(n - base)],size:10.5pt))
+    }
+  }
+  show: oni-academic-defaults.with(continued:continuation-label)
   show figure:set align(center)
   show figure.where(kind:table):set figure(numbering:n=>c-no(tab,n),supplement:[表])
   show figure.where(kind:image):set figure(numbering:n=>c-no(pic,n),supplement:[图])
@@ -221,28 +236,7 @@
   show figure.caption:set text(size:10.5pt,font:zh-sans)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt},bottom:if y==0{0.6pt}))
-  let continuation=(x,y)=>none
-  show table:t=>if t.stroke==continuation{t}else{context{
-    let first=here().position()
-    let hdr=t.children.find(x=>x.func()==table.header)
-    if hdr==none{block(breakable:true,stroke:(bottom:1.1pt),t)}else{
-      let later=context{
-        if here().page()>first.page {
-          let f=query(tab).filter(x=>not position-before(first,x.location().position())).at(-1,default:none)
-          if f!=none{
-            let pos=f.location().position()
-            let chap=query(<zyufl-heading-position>).filter(h=>h.value.idx>0 and position-before(h.location().position(),pos)).at(-1,default:none)
-            let x=if chap==none{1}else{chap.value.idx}
-            let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
-            let n=counter(tab).at(f.location()).first()
-            align(right,clear(cn([续表#(x)-#(n - base)],size:10.5pt)));v(4pt)
-          }
-        }
-      }
-      let header=table.header(table.cell(colspan:t.columns.len(),inset:(x:1pt,y:0pt),stroke:none,later),table.hline(stroke:1.1pt),..hdr.children,table.hline(stroke:.6pt),repeat:true)
-      table(columns:t.columns,align:t.align,inset:t.inset,stroke:continuation,..t.children.map(x=>if x==hdr{header}else{x}),table.hline(stroke:1.1pt))
-    }
-  }}
+
   show table.cell:set text(size:9pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
   set math.equation(numbering:n=>[(#c-no(eq,n))],number-align:right+horizon)

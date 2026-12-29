@@ -18,7 +18,7 @@
       image("indo-islamika-wordmark.jpg",width:73pt,alt:"Jurnal Indo-Islamika"),
       {r(strong[JURNAL INDO-ISLAMIKA],n:10pt,a:center,below:2pt)
        r([P-ISSN 2088-9445 | e-ISSN 2723-1135],n:8pt,a:center,below:1pt)
-       r(link("https://journal.uinjkt.ac.id/index.php/indo-islamika","Journal website"),n:8pt,a:center)},
+       r(text("Journal website"),n:8pt,a:center)},
       []
     )
     line(length:100%,stroke:.55pt)

@@ -7,7 +7,7 @@
   let blank=not keys.any(k=>has(sl(k)))
   set document(title:meta.title,author:())
   set page(paper:"a4",margin:(left:71.2pt,right:74.1pt,top:96.4pt,bottom:85.05pt),
-    foreground:place(top+left,dy:761.8pt,block(width:210mm,context align(center,text(font:latin-serif,size:13pt,top-edge:13pt,bottom-edge:0pt)[— #str(counter(page).get().first()+2) —]))))
+    foreground:pdf.artifact(place(top+left,dy:761.8pt,block(width:210mm,context align(center,text(font:latin-serif,size:13pt,top-edge:13pt,bottom-edge:0pt)[— #str(counter(page).get().first()+2) —])))))
   set text(font:zh-kai,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:13pt,spacing:13pt,justify:true)
   set heading(numbering:"1.1")

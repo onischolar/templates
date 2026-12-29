@@ -48,8 +48,8 @@
       if it.kind==table{v(3pt)}
     })
   }else{it}
-  set table(align:left+top,inset:(x:3pt,y:2pt))
-  show table.cell:set text(size:if m("table_size",d:"10")=="8"{8pt}else if m("table_size",d:"10")=="9"{9pt}else{10pt})
+  set table(align:(x,y)=>if y==0{center+top}else if x==0{left+top}else{right+top},inset:(x:3pt,y:2pt))
+  show table.cell:set text(size:if m("table_size",d:"10")=="8"{8pt}else if m("table_size",d:"10")=="9"{9pt}else{10pt},number-width:"tabular")
   show table.cell:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt)
   let titles()={
     for k in ("es","en"){

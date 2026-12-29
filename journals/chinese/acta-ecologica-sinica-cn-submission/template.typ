@@ -19,7 +19,7 @@
     line(length:100%,stroke:.45pt)
   }
   set page(paper:"a4",margin:(x:56.7pt,top:72pt,bottom:42.55pt),header:header,header-ascent:7pt,footer-descent:4pt,
-    footer:align(center,text(font:latin-serif,size:7.5pt,weight:"bold")[http://www.ecologica.cn]),numbering:none)
+    footer:align(center,text(font:latin-serif,size:7.5pt,weight:"bold",text("http://www.ecologica.cn"))),numbering:none)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:16.5pt,spacing:16.5pt,first-line-indent:(amount:21pt,all:true),justify:true)
   let kai=zh-kai
@@ -127,36 +127,12 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
   show figure.caption:set align(center)
   show figure.caption.where(position:top):c=>block(sticky:true,c)
-  show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>{
-      show block.where(above:.35em):x=>if x.body.func()==align{x}else{
-        context centerline([Fig.#if c.numbering!=none{c.counter.display(c.numbering)} #x.body],font:latin-serif,size:7.5pt,weight:"bold")
-      }
-      c
-    }
-    f
-  }
+
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt,justify:false)
-  show figure.where(kind:table):f=>{
-    let parts=f.body.at("children",default:())
-    let bilingual=f.caption!=none and parts.len()==2 and parts.first().func()==table
-    show block.where(above:.35em):it=>if not bilingual or it.body.func()==align{it}
-    show table:t=>{
-      let hdr=t.children.at(0,default:none)
-      if hdr!=none and hdr.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cap=if bilingual{table.cell(colspan:hdr.children.len(),inset:0pt,context if here().page()==f.location().page(){
-          show block.where(above:.35em):it=>if it.body.func()!=align{
-            context centerline([Table #f.caption.counter.display(f.caption.numbering) #it.body],font:latin-serif,size:7.5pt,weight:"bold")
-          }
-          parts.last()
-        })}else{table.cell(colspan:hdr.children.len(),inset:0pt,[])}
-        table(columns:t.columns,table.header(cap,table.hline(stroke:.6pt),..hdr.children,table.hline(stroke:.35pt)),..t.children.slice(1),table.hline(stroke:.6pt))
-      }else{t}
-    }
-    f
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.6pt,bottom:.35pt)})
+  show: oni-figures.with(translated:(image:[Fig.],table:[Table]))
   if intro{
     nodes.slice(0,i).join()
     let introductory=nodes.at(i)

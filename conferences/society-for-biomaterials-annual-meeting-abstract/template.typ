@@ -46,7 +46,7 @@
   if named{if has(s("acknowledgements")){[#strong[Acknowledgements:] #s("acknowledgements")];parbreak()};if has(s("funding")){[#strong[Funding:] #s("funding")];parbreak()}}
   if meta.keywords_list.len()>0{
     if mode=="complete"{[#strong[Keywords (online submission):] #meta.keywords_list.join(", ")];parbreak()}
-    else{[Keywords are entered in the online form. Choose Complete reading copy to review them.];parbreak()}
+
   }
   if has(s("bibliography")) or has(s("bib_manual")){
     [#strong[References:]]

@@ -30,14 +30,14 @@
   set page(paper:"a4",margin:margins,header:none,footer:none)
   show raw.where(block:true):oni-raw-block
   let degree=m("track",default:"degree")!="ordinary"
-  let nchu-word(w)=image("nchu-wordmark.png",width:w)
+  let nchu-word(w)=image("nchu-wordmark.png",width:w,alt:"南昌航空大学")
   let named-sign(l)=[#h(21pt)#l#h(178pt) 日期：]
   let college=[职业与继续教育学院]
   if not blind{
     page(margin:(..margins,top:125.45pt,bottom:118pt))[
       #set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
-      #place(top+left,dx:43.7pt,image("nchu-emblem.jpg",width:90pt,height:83.15pt,fit:"stretch"))
-      #place(top+left,dx:142.7pt,dy:23.4pt,image("nchu-wordmark.png",width:219pt,height:43.5pt,fit:"stretch"))
+      #place(top+left,dx:43.7pt,image("nchu-emblem.jpg",width:90pt,height:83.15pt,fit:"stretch",alt:"南昌航空大学校徽"))
+      #place(top+left,dx:142.7pt,dy:23.4pt,image("nchu-wordmark.png",width:219pt,height:43.5pt,fit:"stretch",alt:"南昌航空大学"))
       #v(143.6pt)
       #mid(cn([毕业设计（论文）],size:36pt,weight:"bold"))
       #v(63.4pt)
@@ -171,6 +171,7 @@
     let b=query(bm).first().location().page()
     if p >= b{str(p - b + 1)}else{""}
   }
+  let toc-entry(loc,content,inset:0pt)=clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)]))
   let toc-line(loc,content,inset:0pt)=block(width:100%,above:0pt,below:0pt,
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:22pt)))
@@ -181,15 +182,17 @@
   {
     v(12pt)
     mid(cn([目　录],size:15pt,font:zh-sans,weight:"bold"))
-    v(16pt)
+    v(11pt)
     {
       show outline.entry:it=>context{
+        set text(top-edge:12pt,bottom-edge:0pt)
+        set par(first-line-indent:0pt,justify:false,leading:22pt - 12pt,spacing:22pt - 12pt)
         let hd=it.element
         let loc=hd.location()
         let printed=query(<nchu-heading-position>).find(m=>m.value.source==loc)
         let dest=if printed==none{loc}else{printed.location()}
         let prefix=if hd.numbering==none{[]}else{numbering(hd.numbering,..counter(heading).at(loc))+h(5pt)}
-        toc-line(dest,cn([#prefix#hd.body],size:if hd.level==1{15pt}else{12pt}),inset:if hd.level==1{0pt}else{12pt})
+        toc-entry(dest,cn([#prefix#hd.body],size:if hd.level==1{15pt}else{12pt}),inset:if hd.level==1{0pt}else{12pt})
       }
       outline(title:none,depth:3)
     }

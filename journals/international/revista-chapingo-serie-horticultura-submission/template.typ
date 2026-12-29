@@ -79,7 +79,10 @@
     title()
     authors()
   field(tr([Resumen],[Abstract]),s("abstract"))
-  if has(m("keywords_list",default:())){block(width:100%)[#strong[#tr("Palabras clave","Keywords"):] #m("keywords_list",default:()).join(", ")]}
+  if has(m("keywords_list",default:())){
+    let keyline=m("keywords_list",default:()).join(", ")
+    block(width:100%)[#strong[#tr("Palabras clave","Keywords"):] #keyline#if not keyline.ends-with("."){[.]}]
+  }
   s("body")
   if has(s("conclusion")) or has(s("conclusions")){heading(tr([Conclusiones],[Conclusions]));s("conclusion");s("conclusions")}
   if has(s("appendix")){

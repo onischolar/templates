@@ -1,7 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  let branch=state("ustc-prefix",0)
+  let in-appendix=state("ustc-appendix",false)
+  let continuation-label(page,last)=if page>0{
+    let owner=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+    if owner!=none and owner.caption!=none{
+      let loc=owner.location()
+      let chapter=calc.max(1,branch.at(loc))
+      let seq=counter(figure.where(kind:table)).at(loc).first()
+      let num=if in-appendix.at(loc){numbering("A.1",chapter,seq)}else{numbering("1.1",chapter,seq)}
+      block(width:100%,align(center,text(size:11pt,font:latin-serif+zh-serif,weight:"bold")[续表 #num#h(1em)#owner.caption.body]))
+    }
+  }
+  show: oni-academic-defaults.with(continued:continuation-label)
   let blind = meta.is_blind
   let g(k) = { let v=meta.at(k,default:""); if v==none {""} else {v} }
   let s(k) = { let v=slots.at(k,default:[]); if v==none {[]} else {v} }
@@ -27,7 +39,7 @@
     grid(columns:(label-width,1fr),align:(left+top,left+top),row-gutter:11pt,
       ..labels.zip(values).flatten().map(x=>pt(n,x)))
   }
-  let mark=align(center,image("wordmark.jpg",width:3930650/36000*1mm))
+  let mark=align(center,image("wordmark.jpg",width:3930650/36000*1mm,alt:"中国科学技术大学"))
   let secret(en:false)={
     set par(first-line-indent:0pt)
     grid(columns:(1fr,1fr),row-gutter:10pt,
@@ -42,7 +54,7 @@
     mark;v(14mm)
     center-row(48pt,cn-deg)
     v(11mm);center-row(24pt,cn-type);v(18mm)
-    align(center,image("seal.jpg",width:2322276/36000*1mm));v(15mm)
+    align(center,image("seal.jpg",width:2322276/36000*1mm,alt:"中国科学技术大学校徽"));v(15mm)
     let labels=([论文题名：],[学生姓名：],[导　　师：])
     let vals=(meta.title,people.join("、"),p("supervisor"))
     if p("practice_supervisor")!="" { labels.push([实践导师：]); vals.push(p("practice_supervisor")) }
@@ -155,7 +167,8 @@
       set par(first-line-indent:0pt)
       show outline.entry: it=>{
         set text(font:if it.level==1 {black}else{song})
-        block(width:100%,above:0pt,below:8pt,align(left,it.indented(it.prefix(),it.inner())))
+        set par(first-line-indent:0pt,spacing:8pt)
+        it
       }
       outline(title:none,depth:4,indent:12pt)
     }
@@ -184,8 +197,6 @@
   counter(page).update(1)
   [#metadata(none)<ustc-body-start>]
   counter(heading).update(0)
-  let branch=state("ustc-prefix",0)
-  let in-appendix=state("ustc-appendix",false)
   let reset-children()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }
@@ -221,31 +232,7 @@
       if tr!=none {linebreak();text(font:roman)[Table #number#h(1em)#tr.last()]}
     }))
   }
-  show table:t=>context {
-    let header=t.children.first(default:none)
-    if header==none or header.func()!=table.header or t.children.any(x=>x.func()==table.hline) {t} else {
-      let table-pos=here().position()
-      let continued=context {
-        if here().page()>table-pos.page {
-          let owner=query(figure.where(kind:table)).filter(e=>{
-            let pos=e.location().position()
-            pos.page < table-pos.page or (pos.page==table-pos.page and pos.y<=table-pos.y)
-          }).last(default:none)
-          if owner!=none {
-            let loc=owner.location()
-            let ch=calc.max(1,branch.at(loc))
-            let seq=counter(figure.where(kind:table)).at(loc).first()
-            let num=if in-appendix.at(loc) {numbering("A.1",ch,seq)}else{numbering("1.1",ch,seq)}
-            let cap=owner.caption; if cap!=none {center-row(11pt,[续表 #num#h(1em)#cap.body],f:song,w:"bold")}
-          }
-        }
-      }
-      let args=t.fields();let cs=args.remove("children")
-      table(..args,table.header(table.cell(colspan:t.columns.len(),inset:0pt,block(height:16pt,width:100%,continued)),
-        table.hline(stroke:.75pt),..header.children,table.hline(stroke:.5pt),repeat:true),
-        ..cs.slice(1),table.hline(stroke:.75pt))
-    }
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   let scheme(..nn)={
     let ns=nn.pos()
     if ns.len()==1 {[第 #ns.first() 章]} else {numbering("1.1",..ns)}

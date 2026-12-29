@@ -19,7 +19,7 @@
   let hei=latin-serif.slice(0,2)+zh-sans
   set document(title:if title in ("",none){name}else{title},author:())
   set page(paper:"a4",margin:(left:91pt,right:56.3pt,top:72.3pt,bottom:73.2pt),header:none,footer:none,
-    foreground:place(top+left,dx:91pt,dy:781pt,block(width:448pt,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
+    foreground:pdf.artifact(place(top+left,dx:91pt,dy:781pt,block(width:448pt,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1")))))))
   set text(font:song,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt,fill:black)
   set par(leading:6pt,spacing:6pt,justify:false,first-line-indent:0pt)
   let prose(c)={

@@ -3,11 +3,11 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let yrs=meta.at("scheme",default:"crs")=="yrs"
   set document(title:meta.title,author:())
-  set page(paper:"a4",margin:(x:25mm,top:91pt,bottom:25mm),foreground:[
+  set page(paper:"a4",margin:(x:25mm,top:91pt,bottom:25mm),foreground:pdf.artifact([
     #place(top+left,dx:25mm,dy:if yrs {25.5pt}else{42.2pt},
       text(font:latin-serif,size:9.5pt,top-edge:9.5pt,bottom-edge:0pt,if yrs {"YRS 1 (Nov 26)"}else{"CRS 1 (Nov 26)"}))
     #place(top+left,dx:298pt,dy:787.4pt,context text(font:latin-serif,size:9.5pt,top-edge:9.5pt,bottom-edge:0pt,str(counter(page).get().first()+(if yrs {3}else{2}))))
-  ])
+  ]))
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(spacing:1.8pt,leading:1.8pt,justify:false)
   set heading(numbering:none)

@@ -3,8 +3,8 @@
 #let oni-template(meta: (:),slots: (:)) = {
   set document(title:meta.title,author:())
   set page(width:182mm,height:257mm,margin:(left:23.7pt,right:33.3pt,top:68.35pt,bottom:68pt),
-    foreground:place(top+left,dy:666.85pt,
-      block(width:182mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,str(counter(page).get().first()+1))))))
+    foreground:pdf.artifact(place(top+left,dy:666.85pt,
+      block(width:182mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,str(counter(page).get().first()+1)))))))
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(spacing:1.8pt,leading:1.8pt,justify:false)
   set heading(numbering:none)

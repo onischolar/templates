@@ -10,7 +10,7 @@
   let heavy(t)=text(t,weight:"bold",stroke:.16pt)
   set document(title:meta.title,author:())
   set page(paper:"a4",margin:(left:84.6pt,right:72.8pt,top:72.3pt,bottom:84pt),
-    foreground:context place(top+left,dx:108.1pt,dy:775.1pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))
+    foreground:context pdf.artifact(place(top+left,dx:108.1pt,dy:775.1pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1")))))
   set text(font:ff,size:14pt,lang:"zh",top-edge:14pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:11.75pt,spacing:11.75pt,justify:true)
   set heading(numbering:"1.1")

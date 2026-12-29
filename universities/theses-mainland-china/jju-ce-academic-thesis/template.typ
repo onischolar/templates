@@ -31,7 +31,7 @@
   if not blind{
     page(margin:(..margins,top:132pt,bottom:75pt))[
       #set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
-      #mid(image("jju-wordmark.png",width:98.93mm))
+      #mid(image("jju-wordmark.png",width:98.93mm,alt:"九江学院"))
       #v(9pt)
       #mid(text([JIU JIANG UNIVERSITY],size:21pt,font:latin-serif))
       #v(42pt)
@@ -107,6 +107,7 @@
     let b=query(bm).first().location().page()
     if p >= b{[(#(p - b + 1))]}else{numbering("I",p - f + 1)}
   }
+  let toc-entry(loc,content,inset:0pt)=clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)]))
   let toc-line(loc,content,inset:0pt)=block(width:100%,above:0pt,below:0pt,
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:23.4pt)))
@@ -126,14 +127,17 @@
         if item!=none{toc-line(item.location(),label)}
       }
     }
+    v(5.1pt)
     {
       show outline.entry:it=>context{
+        set text(top-edge:12pt,bottom-edge:0pt)
+        set par(first-line-indent:0pt,justify:false,leading:23.4pt - 12pt,spacing:23.4pt - 12pt)
         let hd=it.element
         let loc=hd.location()
         let printed=query(<jju-heading-position>).find(m=>m.value.source==loc)
         let dest=if printed==none{loc}else{printed.location()}
         let prefix=if hd.numbering==none or (hd.level==1 and skip-hd(hd)){[]}else if hd.level==1{[第#numbering("一",calc.max(1,chapter-at(loc)))章]+h(5pt)}else{numbering(hd.numbering,..counter(heading).at(loc))+h(5pt)}
-        toc-line(dest,[#prefix#hd.body],inset:if hd.level==1{0pt}else{12pt})
+        toc-entry(dest,[#prefix#hd.body],inset:if hd.level==1{0pt}else{12pt})
       }
       outline(title:none,depth:2)
     }
@@ -168,6 +172,17 @@
   let eq=math.equation.where(block:true)
   let tab=figure.where(kind:table)
   let pic=figure.where(kind:image)
+  let continuation-label(page,last)=if page>0{
+    let owner=query(selector(tab).before(here())).last(default:none)
+    if owner!=none{
+      let pos=owner.location().position()
+      let chap=query(<jju-heading-position>).filter(h=>h.value.idx>0 and position-before(h.location().position(),pos)).last(default:none)
+      let n=counter(tab).at(owner.location()).first()
+      let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
+      align(right,cn([续表#(if chap==none{1}else{chap.value.idx})-#(n - base)],size:10.5pt,font:zh-kai))
+    }
+  }
+  show: oni-academic-defaults.with(continued:continuation-label)
   show figure:set align(center)
   show figure.where(kind:table):set figure(numbering:n=>c-no(tab,n),supplement:[表])
   show figure.where(kind:image):set figure(numbering:n=>c-no(pic,n),supplement:[图])
@@ -177,27 +192,7 @@
   show figure.caption:set text(size:10.5pt,font:zh-kai+latin-serif)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set table(align:center+horizon,stroke:.6pt)
-  let native-grid=(x,y)=>.6pt
-  show table:it=>if it.stroke==native-grid {it}else{context{
-    let first=here().position()
-    let header=it.children.find(x=>x.func()==table.header)
-    if header==none{it}else{
-      let cont=context{
-        if here().page()>first.page{
-          let q=query(tab).filter(x=>not position-before(first,x.location().position())).at(-1,default:none)
-          if q!=none{
-            let pos=q.location().position()
-            let chap=query(<jju-heading-position>).filter(h=>h.value.idx>0 and position-before(h.location().position(),pos)).at(-1,default:none)
-            let n=counter(tab).at(q.location()).first()
-            let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
-            block(inset:(bottom:5pt),align(right,cn([续表#(if chap==none{1}else{chap.value.idx})-#(n - base)],size:10.5pt,font:zh-kai)))
-          }
-        }
-      }
-      let head=table.header(table.cell(colspan:it.columns.len(),inset:0pt,stroke:none,cont),..header.children,repeat:true)
-      table(columns:it.columns,align:it.align,inset:it.inset,stroke:native-grid,..it.children.map(x=>if x==header{head}else{x}))
-    }
-  }}
+
   show table.cell:it=>{
     set text(size:10.5pt)
     set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)

@@ -115,16 +115,16 @@
     {
       set par(leading:pitch - size,spacing:lead,first-line-indent:0pt,justify:false)
       show outline.entry: it => {
-        let h=it.element
-        if h.func()==heading and h.level==1 and h.numbering!=none and not unnumbered(h.body) and h.numbering=="1.1." {
-          block(width:100%,align(center,[
-            #upper(ordinal(counter(heading).at(h.location()).first())) BÖLÜM
+        let hd=it.element
+        if hd.func()==heading and hd.level==1 and hd.numbering!=none and not unnumbered(hd.body) and hd.numbering=="1.1." {
+          {set par(justify:false);link(hd.location(),align(center,[
+            #upper(ordinal(counter(heading).at(hd.location()).first())) BÖLÜM
             #linebreak()
-            #upper-content(h.body)
-          ]))
+            #upper-content(hd.body)
+          ]))}
         } else {
-          link(h.location(),it.indented(if h.func()==heading and unnumbered(h.body) {[]} else {it.prefix()},
-            [#it.body() #box(width:1fr,repeat[.]) #it.page()]))
+          link(hd.location(),[#h((it.level - 1)*1.25cm)#if hd.func()==heading and unnumbered(hd.body) {[]} else {it.prefix()} #it.body() #box(width:1fr,repeat[.]) #it.page()])
+          parbreak()
         }
       }
       outline(title:none,depth:4,indent:1.25cm)

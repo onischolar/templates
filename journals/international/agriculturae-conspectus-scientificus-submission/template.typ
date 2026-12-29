@@ -34,15 +34,26 @@
   show figure.caption:set align(left)
   show figure.caption.where(position:top):set block(sticky:true)
   let field(label,v)=if has(v){block(width:100%,sticky:true,strong(label));v;parbreak()}
+  let author-name(a)={
+    let full=a.name
+    let words=full.split(" ").filter(x=>x!="")
+    let family=a.at("family_name",default:"")
+    if family in (none,""){family=words.at(-1,default:"")}
+    if family==""{full}
+    else if full==family{upper(family)}
+    else if full.ends-with(" "+family){full.slice(0,full.len()-family.len())+upper(family)}
+    else if full.starts-with(family+" ") or full.starts-with(family+","){upper(family)+full.slice(family.len())}
+    else{full}
+  }
   let title-page()={
     if has(title){block(width:100%,sticky:true,text(size:14pt,weight:"bold",title))}
     if has(m("subtitle")){block(width:100%,sticky:true,m("subtitle"))}
     if people.len()>0{
-      block(width:100%,sticky:true,people.map(a=>[#a.name#if a.at("corresponding",default:false){super("*")}]).join(", "))
+      block(width:100%,sticky:true,people.map(a=>[#author-name(a)#if a.at("corresponding",default:false){super("*")}]).join(", "))
       for a in people{
         let af=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)
         if af.len()>0{block(width:100%,af.join("; "))}
-        if has(a.at("email",default:"")){block(width:100%,[#a.name: #a.email])}
+        if has(a.at("email",default:"")){block(width:100%,[#author-name(a): #a.email])}
         if has(a.at("orcid",default:"")){block(width:100%,[ORCID: #a.orcid])}
       }
     }

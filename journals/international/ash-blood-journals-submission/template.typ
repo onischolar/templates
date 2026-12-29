@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
-  let s(k)=slots.at(k,default:none)
+  let s(k)=slots.at(if meta.is_blind and k in ("data-availability","code-availability","conflict-of-interest","funding","ethical-statement","ai-disclosure"){k+"-blind"}else{k},default:none)
   let m(k,default:"")={
     let x=meta.at(k,default:default)
     if x==none{default}else{x}
@@ -100,6 +100,12 @@
       field("AI disclosure:",s("ai-disclosure"))
     }
     if has(s("author-contributions")){heading(numbering:none,[Authorship Contributions]);s("author-contributions")}
+    if has(s("conflict-of-interest")){heading(numbering:none,[Conflict of Interest Disclosures]);s("conflict-of-interest")}
+    if has(s("ethical-statement")){heading(numbering:none,[Ethical Statement]);s("ethical-statement")}
+  }
+  if blind{
+    if has(s("funding")){field("Funding:",s("funding"))}
+    if has(s("ai-disclosure")){field("AI disclosure:",s("ai-disclosure"))}
     if has(s("conflict-of-interest")){heading(numbering:none,[Conflict of Interest Disclosures]);s("conflict-of-interest")}
     if has(s("ethical-statement")){heading(numbering:none,[Ethical Statement]);s("ethical-statement")}
   }

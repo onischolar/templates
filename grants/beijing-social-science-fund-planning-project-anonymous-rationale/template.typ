@@ -18,7 +18,7 @@
   let notes=[说明：1.活页文字表述中不得出现任何可能透露申请人身份的信息，否则取消参评资格；2.课题名称要与《申请书》一致，一般不加副标题。]
   set document(title:if title in ("",none){name}else{title},author:())
   set page(paper:"a4",margin:(left:66.3pt,right:66.2pt,top:71.15pt,bottom:70.85pt),header:none,footer:none,
-    foreground:place(top+left,dy:780.3pt,block(width:210mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
+    foreground:pdf.artifact(place(top+left,dy:780.3pt,block(width:210mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1")))))))
   set text(font:song,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,fill:black)
   set par(leading:4.5pt,spacing:4.5pt,justify:false,first-line-indent:0pt)
   let prose(c)={

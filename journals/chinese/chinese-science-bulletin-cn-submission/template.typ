@@ -16,7 +16,7 @@
   set page(paper:"a4",margin:(x:53.85pt,top:85.05pt,bottom:51.05pt),numbering:"1")
   set text(font:zh-serif,size:sz,lang:"zh",top-edge:sz,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
-  set par.line(numbering:"1",number-clearance:8pt)
+  set par.line(numbering:if g("line_numbers")!=false{"1"}else{none},number-clearance:8pt)
   show raw:set par.line(numbering:none)
   show figure:set par.line(numbering:none)
   show footnote.entry:set par.line(numbering:none)
@@ -64,7 +64,7 @@
   show heading.where(level:1):it=>if it.body in ([引言],[绪论],[Introduction]){
     counter(heading).update(0)
     set par.line(numbering:none)
-    heading(level:1,numbering:none,outlined:false)[#h(0pt)]
+    none
   }else{it}
   show heading:set text(font:zh-serif,size:10.5pt,weight:"bold")
   show heading.where(level:1):set text(font:zh-serif,size:12pt,weight:"bold")

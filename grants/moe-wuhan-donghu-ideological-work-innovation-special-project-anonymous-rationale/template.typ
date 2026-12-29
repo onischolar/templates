@@ -17,7 +17,7 @@
   let hei=latin-serif.slice(0,2)+zh-sans
   set document(title:if title in ("",none){name}else{title},author:())
   set page(paper:"a4",margin:(left:45.7pt,right:45.7pt,top:57pt,bottom:57pt),header:none,footer:none,
-    foreground:place(top+left,dy:802pt,block(width:210mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
+    foreground:pdf.artifact(place(top+left,dy:802pt,block(width:210mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1")))))))
   set text(font:song,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt,fill:black)
   set par(leading:8pt,spacing:8pt,justify:false,first-line-indent:0pt)
   set table(align:left+top)

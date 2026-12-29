@@ -20,7 +20,7 @@
   page(..sheet,header:none,footer:none,{
     set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
     v(20.15pt)
-    align(center,image("wordmark.jpeg",width:338.85pt))
+    align(center,image("wordmark.jpeg",width:338.85pt,alt:"上海海洋大学"))
     v(43pt)
     align(center,text(font:sans,size:26pt,weight:"bold")[毕业论文（设计）])
     v(23pt)
@@ -49,7 +49,7 @@
       set text(size:14pt)
       set par(leading:8.4pt,spacing:8.4pt,first-line-indent:(amount:28pt,all:true))
       let st(t)={
-        align(center,image("declaration-mark.jpeg",width:140.85pt))
+        align(center,image("declaration-mark.jpeg",width:140.85pt,alt:"上海海洋大学"))
         v(14pt)
         align(center,text(font:sans,size:15pt,weight:"bold",t))
         v(15pt)
@@ -79,8 +79,8 @@
     align(center,text(font:sans,size:16pt)[目　　录])
     v(16pt)
     show outline.entry:set text(font:ser,size:12pt)
-    show outline.entry:set par(first-line-indent:0pt,leading:7pt,spacing:7pt)
-    show outline.entry:it=>it.indented(it.prefix(),it.body() + h(1fr) + it.page())
+    show outline.entry:set par(first-line-indent:0pt,leading:7pt,spacing:18.5pt)
+    show outline.entry:it=>link(it.element.location(),[#h((it.level - 1)*12pt)#it.prefix() #it.body() #h(1fr) #it.page()])
     outline(title:none,depth:3,indent:12pt)
     skip()
   }

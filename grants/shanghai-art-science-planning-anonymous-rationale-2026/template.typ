@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))=context {
 show:oni-academic-defaults
 set page(paper:"a4",margin:(left:84.5pt,right:51.8pt,top:72.25pt,bottom:86.1pt),header:none,
-foreground:place(top+left,dy:768.8pt,block(width:210mm,context align(center,move(dx:22.65pt,text(font:zh-fangsong,size:9pt,top-edge:9pt,bottom-edge:0pt,[第 #counter(page).display("1") 页 （活页）]))))))
+foreground:pdf.artifact(place(top+left,dy:768.8pt,block(width:210mm,context align(center,move(dx:22.65pt,text(font:zh-fangsong,size:9pt,top-edge:9pt,bottom-edge:0pt,[第 #counter(page).display("1") 页 （活页）])))))))
 set text(font:zh-serif,size:10.5pt,lang:"zh",fill:black,top-edge:10.5pt,bottom-edge:0pt)
 set par(first-line-indent:0pt,leading:8.8pt,spacing:8.8pt,justify:false)
 set table(align:left+top)

@@ -42,7 +42,7 @@
     set text(font:cn,size:9pt)
     set par(first-line-indent:0pt,leading:0pt,spacing:0pt,justify:false)
     if n==1{
-      grid(columns:(1fr,auto),align:(left,right),[计　算　机　研　究　与　发　展],link("https://crad.ict.ac.cn"))
+      grid(columns:(1fr,auto),align:(left,right),[计　算　机　研　究　与　发　展],text("https://crad.ict.ac.cn"))
       v(4pt);[Journal of Computer Research and Development]
       v(4pt);line(length:100%,stroke:.45pt)
     }else if calc.odd(n){
@@ -115,13 +115,7 @@
   show table:set text(font:cn,size:9pt)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set table(stroke:none,inset:(x:1.7pt,y:2.3pt),align:center+horizon)
-  show table:it=>{
-    let tr=it.children.at(0,default:none)
-    if tr!=none and tr.func()==table.header and not it.children.any(c=>c.func()==table.hline){
-      table(columns:it.columns,align:it.align,table.header(table.hline(stroke:1pt),..tr.children,table.hline(stroke:.45pt)),
-        ..it.children.slice(1),table.hline(stroke:1pt))
-    }else{it}
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.45pt)})
   let fig-number(f)=numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))
   let bilingual(f,txt)=context if txt!=[] and f.numbering!=none{
     align(center,lines([#(if f.kind==image{"Fig."}else{"Table"}) #fig-number(f)#h(.5em)#txt],

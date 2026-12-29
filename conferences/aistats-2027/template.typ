@@ -121,15 +121,23 @@
     }))
   }
   run(slots.body)
+  // Unnumbered end sections retain the official small heading typography but are top-level PDF headings.
+  let end-heading(title)={
+    show heading:it=>block(width:100%,sticky:true,above:9pt,below:6pt,{
+      set par(justify:false,first-line-indent:0pt,leading:2pt)
+      text(size:10pt,weight:"bold",it.body)
+    })
+    heading(level:1,numbering:none,title)
+  }
   let tail=(("acknowledgements",[Acknowledgments]),("ai-use-statement",[AI use statement]))
   for (k,title) in tail{
     if k in slots and (not blind or k=="ai-use-statement"){
-      heading(depth:if k=="ai-use-statement"{2}else{3},numbering:none,title)
+      end-heading(title)
       slots.at(k)
     }
   }
   if slots.bibliography not in (none,[]){
-    heading(depth:3,numbering:none)[References]
+    end-heading([References])
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:5pt)
   }
   if "reproducibility-checklist" in slots{

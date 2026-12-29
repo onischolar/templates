@@ -59,7 +59,7 @@
   s("figures")
   s("tables")
   if has(s("conclusion")){heading(numbering:none)[Discussion];s("conclusion")}
-  if meta.keywords_list.len()>0{if mode=="complete"{[#strong[Keywords:] #meta.keywords_list.join(", ")]}else{[Keywords are not a separate section in the submission format. Choose Complete reading copy to review them.]};parbreak()}
+  if mode=="complete" and meta.keywords_list.len()>0{[#strong[Keywords:] #meta.keywords_list.join(", ")];parbreak()}
   if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
     if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:1.35pt,hanging-indent:4mm)}else{s("bib_manual")}

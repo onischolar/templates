@@ -1,7 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  let branch=state("mju-prefix",0)
+  let in-appendix=state("mju-appendix",false)
+  let continuation-label(page,last)=if page>0{
+    let owner=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+    if owner!=none and owner.caption!=none{
+      let loc=owner.location()
+      let chapter=calc.max(1,branch.at(loc))
+      let seq=counter(figure.where(kind:table)).at(loc).first()
+      let num=if in-appendix.at(loc){numbering("A.1",chapter,seq)}else{numbering("1.1",chapter,seq)}
+      block(width:100%,align(center,text(size:11pt,font:latin-serif+zh-serif,weight:"bold")[续表 #num#h(1em)#owner.caption.body]))
+    }
+  }
+  show: oni-academic-defaults.with(continued:continuation-label)
   let blind = meta.is_blind
   let g(k) = { let v=meta.at(k,default:""); if v==none {""} else {v} }
   let s(k) = { let v=slots.at(k,default:[]); if v==none {[]} else {v} }
@@ -33,12 +45,12 @@
       [学　　号：#boxed(p("student_id"),56pt)],
     ))
     if blind {
-      place(top+center,dy:190pt,image("blind-wordmark.png",width:124pt))
+      place(top+center,dy:190pt,image("blind-wordmark.png",width:124pt,alt:"闽江大学"))
     } else {
       place(top+center,dy:180pt,center-row(36pt,[闽江大学]))
     }
     place(top+center,dy:246pt,center-row(36pt,[专业学位硕士学位论文]))
-    place(top+center,dy:337.2pt,image("seal.jpeg",width:137.3pt))
+    place(top+center,dy:337.2pt,image("seal.jpeg",width:137.3pt,alt:"闽江大学校徽"))
     place(top+center,dy:507pt,block(width:368pt,height:95pt,align(center+horizon,center-row(26pt,meta.title,w:"bold"))))
     let cover-info=block(width:350pt,rows(
       ([作者姓名：],[学科专业：],[学　　院：],[导　　师：],[完成时间：]),
@@ -50,7 +62,7 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     place(top+center,dy:131pt,center-row(20pt,[Minjiang University],f:roman))
     place(top+center,dy:155pt,center-row(26pt,[A dissertation for master’s degree],f:roman))
-    place(top+center,dy:217pt,image("seal.jpeg",width:128pt))
+    place(top+center,dy:217pt,image("seal.jpeg",width:128pt,alt:"闽江大学校徽"))
     place(top+center,dy:367pt,block(width:415pt,height:81pt,align(center+horizon,center-row(26pt,g("title_en"),f:roman,w:"bold"))))
     place(top+left,dx:52.2pt,dy:547.5pt,block(width:352pt,rows(
       ([Author:], [Speciality:], [College:], [Supervisor:], [Completion Date:]),
@@ -92,8 +104,6 @@
   let nonempty(x)=x not in ([],(),none,"")
   let kw=en=>{ let a=meta.at(if en {"keywords_en_list"}else{"keywords_list"},default:()); if a==none {()}else{a} }
   let section-as-head(c)=heading(level:1,numbering:none,outlined:true,c)
-  let branch=state("mju-prefix",0)
-  let in-appendix=state("mju-appendix",false)
   let list-items(kind,label)=context {
     for el in query(figure.where(kind:kind)) {
       if el.caption!=none {
@@ -124,7 +134,9 @@
       set par(first-line-indent:0pt)
       show outline.entry: it=>{
         set text(font:if it.level==1 {black}else{song})
-        block(width:100%,above:0pt,below:if it.level==1 {14pt}else{8pt},align(left,it.indented(it.prefix(),it.inner())))
+        set par(first-line-indent:0pt)
+        set block(above:0pt,below:if it.level==1{14pt}else{8pt})
+        it
       }
       outline(title:none,depth:3,indent:12pt)
     }
@@ -182,31 +194,7 @@
       if tr!=none {linebreak();text(font:roman)[Table #number#h(1em)#tr.last()]}
     }))
   }
-  show table:t=>context {
-    let header=t.children.first(default:none)
-    if header==none or header.func()!=table.header or t.children.any(x=>x.func()==table.hline) {t} else {
-      let table-pos=here().position()
-      let continued=context {
-        if here().page()>table-pos.page {
-          let owner=query(figure.where(kind:table)).filter(e=>{
-            let pos=e.location().position()
-            pos.page < table-pos.page or (pos.page==table-pos.page and pos.y<=table-pos.y)
-          }).last(default:none)
-          if owner!=none {
-            let loc=owner.location()
-            let ch=calc.max(1,branch.at(loc))
-            let seq=counter(figure.where(kind:table)).at(loc).first()
-            let num=if in-appendix.at(loc) {numbering("A.1",ch,seq)}else{numbering("1.1",ch,seq)}
-            let cap=owner.caption; if cap!=none {center-row(11pt,[续表 #num#h(1em)#cap.body],f:song,w:"bold");v(4pt)}
-          }
-        }
-      }
-      let args=t.fields();let cs=args.remove("children")
-      table(..args,table.header(table.cell(colspan:t.columns.len(),inset:0pt,continued),
-        table.hline(stroke:.75pt),..header.children,table.hline(stroke:.5pt),repeat:true),
-        ..cs.slice(1),table.hline(stroke:.75pt))
-    }
-  }
+  show table: set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   let scheme(..nn)={
     let ns=nn.pos()
     if ns.len()==1 {[第 #ns.first() 章]} else {numbering("1.1",..ns)}
