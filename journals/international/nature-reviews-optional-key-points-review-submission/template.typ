@@ -74,6 +74,10 @@
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
+      if not source-only and mode=="main" and f.kind==image{
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        block(width:100%,[ #f.supplement #n is supplied separately. ])
+      }
     }
     show table:t=>pdf.artifact([
       #metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>
@@ -127,12 +131,12 @@
   if mode=="title-page"{title-page()}
   else if mode=="supplement"{title();supplement();field([Supplementary appendix],s("appendix"));refs()}
   else if mode in ("tables","figures","legends"){
-    capture(combined(),source-only:true)
+    capture({abstract-page();combined()},source-only:true)
     if mode=="tables"{replay(table)}
     else{replay(image,legends:mode=="legends");field([Additional figure captions],s("figure-legends"))}
   }else{
     title-page()
-    abstract-page()
+    if mode=="complete"{abstract-page()}else{capture(abstract-page())}
     capture(combined())
     refs()
     field([Highlighted references],s("highlighted-references"))
@@ -150,5 +154,8 @@
     }
     field([Boxes],s("boxes"))
     if mode=="complete"{supplement();field([Supplementary appendix],s("appendix"))}
+    else if ("supplementary","supplementary-caption","appendix").any(k=>has(s(k))){
+      block(width:100%,above:6pt)[Supplementary material is supplied separately.]
+    }
   }
 }

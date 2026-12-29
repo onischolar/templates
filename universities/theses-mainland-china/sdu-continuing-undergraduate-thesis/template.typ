@@ -28,7 +28,7 @@
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:22pt - 12pt,spacing:22pt - 12pt,justify:true)
   leaf({
-    v(28pt);align(center,image("school-emblem.png",width:57.7mm));v(24pt)
+    v(28pt);align(center,image("school-emblem.png",alt:"山东大学校标",width:57.7mm));v(24pt)
     ce([高等学历继续教育本科毕业论文],n:26pt,f:fa,w:"bold",l:32pt)
     v(151pt)
     form-fields((([题　　目],meta.title),([姓　　名],[#names.join("、")    #if p("student_id")!=""{[学号：#p("student_id")]}]),
@@ -110,15 +110,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)},inset:(x:3pt,y:4pt))
+  show table:set text(size:10.5pt)
   for c in body{if g("degree_track")=="理医经教" and c.func()==heading and c.depth==1{np()};c}
   let chapter(c)={np();heading(c,numbering:none)}
   let refs()=if q("bibliography") not in ([],none){

@@ -1,0 +1,131 @@
+{
+  "id": "studies-in-mycology-submission",
+  "name": {
+    "zh": "《真菌学研究》论文投稿稿",
+    "en": "Studies in Mycology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Studies in Mycology 研究论文、分类学专论与综述投稿。",
+    "en": "Research, taxonomic monograph and review manuscripts for Studies in Mycology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/studies-in-mycology-submission/citation.csl",
+  "reference": {
+    "label": "Studies in Mycology Instructions for Authors",
+    "url": "https://www.studiesinmycology.org/index.php/instructions-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文含文末图表说明。图原件与表格编辑文件另交。",
+        "en": "The main text includes end captions. Supply original figures and editable tables separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "表格核对稿",
+          "en": "Tables proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写页眉用短题名。",
+        "en": "Enter the abbreviated article title."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "填写声明",
+          "en": "Provide a statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict of interest"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "taxonomic-novelties",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "taxonomy",
+    "discussion",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "supplementary-legends",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

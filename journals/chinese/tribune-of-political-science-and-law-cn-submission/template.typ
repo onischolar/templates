@@ -58,12 +58,7 @@
  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
  show figure.caption.where(position:top):c=>block(sticky:true,c)
  set table(stroke:none,inset:(x:4pt,y:3pt))
- show table:t=>{
-  let head=t.children.at(0,default:none)
-  if head!=none and head.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
  v(50.4pt)
  title(meta.title,20pt,zh-serif,below:0pt)
  if ok(f("subtitle")){title(f("subtitle"),14pt,zh-serif,above:9pt)}

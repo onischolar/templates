@@ -1,0 +1,90 @@
+{
+  "id": "ieee-comsoc-magazine-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "IEEE 通信学会杂志投稿稿",
+    "en": "IEEE Communications Society Magazine Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Communications Magazine、IEEE Wireless Communications、IEEE Network、IEEE Internet of Things Magazine 和 IEEE Communications Standards Magazine 的常规杂志文章投稿。",
+    "en": "Regular magazine submissions for IEEE Communications Magazine, IEEE Wireless Communications, IEEE Network, IEEE Internet of Things Magazine and IEEE Communications Standards Magazine."
+  },
+  "reference": {
+    "label": "IEEE Communications Society Magazine Author Guidelines and Publications Department Style Guide",
+    "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/policies-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-comsoc-magazine-manuscript/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "ComMag不超过5500词，其他四刊正文不超过4500词；图表共6、文献15、作者简介各150词。",
+        "en": "ComMag: up to 5,500 words; others: up to 4,500 body words. Up to six figures/tables, 15 references, 150 words per biography."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "biography",
+    "author-biographies",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "biography",
+      "author-biographies"
+    ]
+  }
+}

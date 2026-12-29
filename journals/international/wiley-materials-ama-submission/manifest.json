@@ -1,0 +1,155 @@
+{
+  "id": "wiley-materials-ama-submission",
+  "name": {
+    "zh": "Wiley 材料能源类 AMA 投稿稿",
+    "en": "Wiley Materials and Energy AMA Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 AMA 上标数字引文格式的能源与材料科学研究论文、综述投稿稿，支持独立目录图和补充材料。",
+    "en": "For energy and materials science research and review manuscripts using AMA superscript numerical citations, with separate TOC artwork and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Carbon Energy — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/26379368/homepage/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "experimental-methods",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "supporting-note",
+    "author-contributions",
+    "acknowledgements",
+    "conflict-of-interest",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "author-biographies",
+    "toc-text",
+    "toc-graphic",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "supporting-information",
+    "author-addresses",
+    "dedication"
+  ],
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "article",
+        "supporting",
+        "complete",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文主稿",
+          "en": "Research manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "Separate TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "目录图、支持材料独立提交；完整核对稿保留所有内容。",
+        "en": "TOC artwork and supporting information are submitted separately; the complete review copy retains all content."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding organization and grant number."
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "图文摘要文字",
+        "en": "Graphical abstract text"
+      },
+      "description": {
+        "zh": "50–60 个英文单词；在目录图栏目提供图片。",
+        "en": "50–60 words for non-specialists, with the image in the TOC graphic section."
+      }
+    },
+    "toc_shape": {
+      "type": "string",
+      "label": {
+        "zh": "目录图尺寸",
+        "en": "TOC artwork size"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "wide"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "55 × 50 mm",
+          "en": "55 × 50 mm"
+        },
+        "wide": {
+          "zh": "110 × 20 mm",
+          "en": "110 × 20 mm"
+        }
+      },
+      "description": "Supply artwork with the selected 55 × 50 mm or 110 × 20 mm aspect ratio. Images are contained without stretching or cropping."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short running title"
+      },
+      "description": {
+        "zh": "少于40个字符。",
+        "en": "Fewer than 40 characters."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "acknowledgements",
+      "biography",
+      "dedication",
+      "author-note",
+      "declaration",
+      "publications",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics-statement",
+      "author-biographies",
+      "author-contributions"
+    ]
+  }
+}

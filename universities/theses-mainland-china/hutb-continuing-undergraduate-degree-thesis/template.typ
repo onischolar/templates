@@ -30,7 +30,7 @@
   leaf({
     v(23pt);ce([湖南工商大学],n:42pt,f:kai,w:"bold",l:50pt)
     v(7pt);ce([高等学历继续教育本科毕业生学士学位论文],n:20pt,f:hei,w:"bold",l:29pt)
-    v(26pt);align(center,image("school-emblem.png",width:49mm));v(35pt)
+    v(26pt);align(center,image("school-emblem.png",alt:"湖南工商大学校徽",width:49mm));v(35pt)
     form-fields((([论文题目],meta.title),([姓　　名],names.join("、")),([学号（考籍号）],p("student_id")),
       ([专　　业],g("major")),([通讯地址],p("postal")),([邮　　箱],p("email")),([联系电话],p("mobile")),([教 学 点],p("campus"))),
       w:97mm,gap:7pt)
@@ -101,15 +101,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)},inset:(x:3pt,y:4pt))
+  show table:set text(size:10.5pt)
   slots.body
   let chapter(c)={np();heading(c,numbering:none)}
   let refs()=if q("bibliography") not in ([],none){

@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  show:oni-figures.with(layout:p=>{
+    let titles={p.words;p.captions}
+    let note=if p.note!=none{block(above:.35em,align(left,text(size:.85em,p.note)))}
+    if p.kind==image{p.body;note;titles}
+    else if p.above{block(sticky:true,breakable:false,titles);p.body;note}
+    else{p.body;titles;note}
+    p.footnotes
+  })
   let named=not meta.is_blind
   let authors=if named {meta.authors}else{()}
   let value(k)=meta.at(k,default:none)

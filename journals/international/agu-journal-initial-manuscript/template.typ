@@ -61,6 +61,7 @@
   show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,weight:"bold",style:"italic")
   let plain=get("plain_language_summary")
   if plain!=""{heading(numbering:none)[Plain Language Summary];plain}
+  if meta.keywords_list.len()>0 {front([#strong([Keywords:]) #meta.keywords_list.join(", ")],10pt,6pt,alignment:left)}
   set figure.caption(separator:[: ])
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -75,22 +76,7 @@
   set table(inset:3pt)
   set math.equation(numbering:"(1)",number-align:right)
   slots.body
-  let open-data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
-  let open-code=if meta.is_blind{get("anonymous_software_availability")}else{get("software_availability")}
-  if open-data!="" or open-code!=""{heading(numbering:none)[Open Research Section];open-data;if open-data!="" and open-code!=""{parbreak()};open-code}
-  let global=if meta.is_blind{get("anonymous_global_research")}else{get("global_research")}
-  if global!=""{heading(numbering:none)[Inclusion in Global Research Statement];global}
-  let disclosures=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
-  if disclosures!=""{heading(numbering:none)[Conflict of Interest Declaration];disclosures}
-  if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
-    heading(numbering:none)[Acknowledgments]
-    if "acknowledgements" in slots{slots.acknowledgements}
-    if get("funding")!=""{parbreak();get("funding")}
-  }
-  if slots.bibliography!=none and slots.bibliography!=[]{
-    heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
-  }
+  {
   if "appendix" in slots{
     counter(heading).update(0)
     set heading(numbering:"A.1", supplement: [Appendix])
@@ -110,4 +96,22 @@
       node
     }
   }
+  }
+  if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
+    heading(numbering:none)[Acknowledgments]
+    if "acknowledgements" in slots{slots.acknowledgements}
+    if get("funding")!=""{parbreak();get("funding")}
+  }
+  let open-data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
+  let open-code=if meta.is_blind{get("anonymous_software_availability")}else{get("software_availability")}
+  if open-data!="" or open-code!=""{heading(numbering:none)[Open Research Section];open-data;if open-data!="" and open-code!=""{parbreak()};open-code}
+  let global=if meta.is_blind{get("anonymous_global_research")}else{get("global_research")}
+  if global!=""{heading(numbering:none)[Inclusion in Global Research Statement];global}
+  let disclosures=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
+  if disclosures!=""{heading(numbering:none)[Conflict of Interest Declaration];disclosures}
+  if slots.bibliography!=none and slots.bibliography!=[]{
+    heading(numbering:none)[References]
+    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
+  }
+
 }

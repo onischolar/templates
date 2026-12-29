@@ -31,8 +31,8 @@
   set text(font:face,size:10.5pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:22pt - 10.5pt,spacing:22pt - 10.5pt,justify:true)
   leaf({
-    v(65pt);align(center,image("school-emblem.jpg",width:78pt));v(6pt)
-    align(center,image("school-wordmark.jpg",width:184pt));v(23pt)
+    v(65pt);align(center,image("school-emblem.jpg",alt:"上海商学院校徽",width:78pt));v(6pt)
+    align(center,image("school-wordmark.jpg",alt:"上海商学院",width:184pt));v(23pt)
     ce([高等学历继续教育],n:26pt,f:hei,l:33pt);v(10pt)
     ce([本科毕业论文],n:26pt,f:hei,l:33pt)
     v(53pt)
@@ -124,15 +124,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)},inset:(x:3pt,y:4pt))
+  show table:set text(size:10.5pt)
   for c in body{
     if c.func()==heading and c.depth==1 and c.body in ([引言],[绪论],[结论]){
       labeled(heading(c.body,numbering:none),target:c.at("label",default:none))
@@ -185,8 +178,8 @@
   let appendix()=if q("appendix")not in (none,[],[ ]){pagebreak(weak:true);render-appendix(q("appendix"), bare:{chapter([附录])})}
   refs();appendix();acknowledgements()
   if not blind{leaf({
-    v(169mm);align(center,image("school-back-emblem.jpg",width:63pt));v(7pt)
-    align(center,image("school-wordmark.jpg",width:171pt));v(7pt)
+    v(169mm);align(center,image("school-back-emblem.jpg",alt:"上海商学院校徽",width:63pt));v(7pt)
+    align(center,image("school-wordmark.jpg",alt:"上海商学院",width:171pt));v(7pt)
     ce([SHANGHAI BUSINESS SCHOOL],n:15pt,f:latin-serif,l:21pt)
   })}
 

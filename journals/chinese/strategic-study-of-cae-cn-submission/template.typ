@@ -97,12 +97,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.5pt))
  show table.cell:set text(size:9pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
  let front={
  {
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)

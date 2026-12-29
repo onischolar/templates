@@ -71,7 +71,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is presented after the reference list.]}else if mode=="complete"{[is presented with the figures after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -131,12 +131,12 @@
   if mode=="title-page"{title-page()}
   else if mode=="supplement"{title();supplement();field([Supplementary appendix],s("appendix"));refs()}
   else if mode in ("tables","figures","legends"){
-    capture(combined(),source-only:true)
+    capture({abstract-page();combined()},source-only:true)
     if mode=="tables"{replay(table)}
     else{replay(image,legends:mode=="legends");field([Additional figure captions],s("figure-legends"))}
   }else{
     title-page()
-    abstract-page()
+    if mode=="complete"{abstract-page()}else{capture(abstract-page())}
     capture(combined())
     refs()
     field([Highlighted references],s("highlighted-references"))
@@ -153,7 +153,7 @@
     }
     field([Boxes],s("boxes"))
     if mode=="complete"{supplement();field([Supplementary appendix],s("appendix"))}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supplementary information is submitted separately. Choose Export file → Supplementary material.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supplementary information is supplied separately.];parbreak()}
     }
   }
 }

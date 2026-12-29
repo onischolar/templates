@@ -90,12 +90,7 @@
  show figure.caption.where(kind:table):set text(font:hei,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show figure.caption.where(position:top):p=>block(sticky:true,p)
  set table(stroke:none,inset:(x:3.5pt,y:2.5pt))
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(e=>e.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:1pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.4pt)})
  show table:set text(font:sng,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show table:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt)
  {

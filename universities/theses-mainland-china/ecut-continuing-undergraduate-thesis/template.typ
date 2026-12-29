@@ -34,7 +34,7 @@
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:18pt - 12pt,spacing:18pt - 12pt,justify:true)
   leaf({
-    v(78pt);align(center,image("school-emblem.png",width:90mm));v(49pt)
+    v(78pt);align(center,image("school-emblem.png",alt:"东华理工大学校标",width:90mm));v(49pt)
     ce(if g("document_type")=="毕业设计"{[继续教育毕业设计]}else{[继续教育毕业论文]},n:29pt,f:hei,w:"bold",l:35pt)
     v(41pt)
     form-fields((([题　　目],meta.title),([英文题目],g("title_en"))),w:115mm,gap:23pt)
@@ -128,15 +128,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)},inset:(x:3pt,y:4pt))
+  show table:set text(size:10.5pt)
   let ch=0
   for c in body{
     if c.func()==heading and c.depth==1{

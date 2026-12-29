@@ -233,7 +233,7 @@
     let main-content=("abbreviations","body","abstract","introduction","methods","results","discussion","conclusion").any(k=>has(s(k))) or abstract-rows.any(x=>has(s(x.first())))
     if named and main-content{pagebreak(weak:true)}
     if not named{title()}
-    if mode=="complete"{abstract-page()}else if has(s("abstract")) or abstract-rows.any(x=>has(s(x.first()))){[Text abstract is submitted separately. Choose Export file → Text abstract.];parbreak()}
+    if mode=="complete"{abstract-page()}else if has(s("abstract")) or abstract-rows.any(x=>has(s(x.first()))){[Text abstract is submitted separately.];parbreak()}
     capture({show footnote:f=>context{pdf.artifact([#metadata(f.location())<inline-note>]);[(#f.body)]};combined()})
     declarations()
     refs()
@@ -245,7 +245,7 @@
     }
     context if query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}
     if mode=="complete"{appendices();graphical();supplement()}
-    else if has(s("appendix")) or has(s("graphical-abstract")){if has(s("appendix")){[Supplementary appendices: choose Export file → Supplementary material.];parbreak()};if has(s("graphical-abstract")){[Graphical abstract: choose Export file → Graphical abstract.];parbreak()}}
-    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("appendix")) or has(s("graphical-abstract")){if has(s("appendix")){[Supplementary appendices are supplied separately.];parbreak()};if has(s("graphical-abstract")){[Graphical abstract is supplied separately.];parbreak()}}
+    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

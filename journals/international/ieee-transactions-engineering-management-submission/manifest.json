@@ -1,0 +1,51 @@
+{
+  "id": "ieee-transactions-engineering-management-submission",
+  "name": {
+    "zh": "IEEE 工程管理汇刊投稿稿",
+    "en": "IEEE Transactions on Engineering Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Transactions on Engineering Management 研究论文、综述和研究短文的单栏或双栏审稿稿件。",
+    "en": "For single- or double-column review manuscripts submitted to IEEE Transactions on Engineering Management, including research articles, reviews and notes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IEEE Transactions on Engineering Management Submission Guidelines",
+    "url": "https://www.ieee-tems.org/ieee-transactions-on-engineering-management/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {"zh":"导出文件","en":"Export file"},
+      "default": "main",
+      "setup": true,
+      "options": ["main","title","online-appendix","complete"],
+      "optionLabels": {
+        "main":{"zh":"主稿","en":"Main manuscript"},
+        "title":{"zh":"具名题页","en":"Title page"},
+        "online-appendix":{"zh":"在线补充附录","en":"Online appendix"},
+        "complete":{"zh":"完整核对稿","en":"Complete check copy"}
+      },
+      "description":{"zh":"额外内容填补充材料栏目，并单独导出在线附录；完整稿供核对。","en":"Enter extra material in Supplementary material. Export the online appendix separately; Complete is for checking."}
+    },
+    "layout": {
+      "type":"string",
+      "label":{"zh":"审稿版式","en":"Review layout"},
+      "default":"single-column",
+      "setup":true,
+      "options":["single-column","two-column"],
+      "optionLabels":{
+        "single-column":{"zh":"单栏双倍行距","en":"Single-column, double-spaced"},
+        "two-column":{"zh":"IEEE 双栏","en":"IEEE two-column"}
+      },
+      "description":{"zh":"通常采用单栏审稿稿；确有必要时可选 IEEE 双栏。","en":"Single-column review is preferred; IEEE double-column formatting is accepted if necessary."}
+    }
+  },
+  "slotOrder": ["abstract","managerial-relevance-statement","body","figures","tables","appendix","acknowledgements","funding","conflicts","bibliography","supplement","vitae"],
+  "review": {
+    "privateSlots":["acknowledgements","funding","conflicts","vitae"]
+  }
+}

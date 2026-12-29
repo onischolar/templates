@@ -13,6 +13,7 @@
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "review-copy")
+  let abstract-parts = (("abstract-background", [Background]), ("abstract-scope-approach", [Scope and approach]), ("abstract-key-findings-conclusions", [Key findings and conclusions]))
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" {
@@ -115,7 +116,7 @@
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
       show selector(list).or(enum).or(parbreak):none
       pdf.artifact({
-        for k in ("abstract", "introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") {if has(k){slot(k)}}
+        for k in (("abstract",) + abstract-parts.map(p=>p.first()) + ("introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures")) {if has(k){slot(k)}}
       })
     }
     context {
@@ -174,9 +175,16 @@
       if has("correspondence") {slot("correspondence");parbreak()}
     }
     if mode != "title-page" {
-      if has("abstract") {
+      if has("abstract") or abstract-parts.any(p=>has(p.first())) {
         heading(numbering: none)[Abstract]
-        if has("abstract") {slot("abstract"); parbreak()}
+        if has("abstract") {slot("abstract");parbreak()}
+        for (k, label) in abstract-parts {
+          if has(k) {
+            block(width: 100%, above: 5pt, below: 2pt, sticky: true, strong(label))
+            slot(k)
+            parbreak()
+          }
+        }
       }
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("introduction", "Introduction")
@@ -222,7 +230,7 @@
       }
       if mode == "review-copy" {part("highlights","Highlights")} else if mode == "manuscript" {
         if slots.at("highlights", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.", "研究亮点需另交。请在“导出文件”中选择“研究亮点”生成文件。", "研究亮點須另行提交。請在「匯出檔案」中選擇「研究亮點」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Highlights are supplied separately.", "研究亮点另行提交。", "研究亮點另行提交。")))
     }
       }
       if mode == "review-copy" {
@@ -232,12 +240,12 @@
         }
       } else if mode == "manuscript" {
         if slots.at("graphical-abstract", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("The graphical abstract is supplied separately.", "图文摘要另行提交。", "圖文摘要另行提交。")))
     }
       }
       if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "manuscript" {
         if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information is supplied separately.", "支持材料另行提交。", "支援材料另行提交。")))
     }
       }
     }

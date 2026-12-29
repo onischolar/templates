@@ -1,0 +1,215 @@
+{
+  "id": "experimental-and-molecular-medicine-article-submission",
+  "name": {
+    "en": "Experimental & Molecular Medicine Article Submission",
+    "zh": "实验与分子医学研究论文投稿稿"
+  },
+  "description": {
+    "en": "For original research Articles submitted to Experimental & Molecular Medicine.",
+    "zh": "适用于 Experimental & Molecular Medicine 原创研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "nature",
+  "reference": {
+    "label": "Experimental & Molecular Medicine Guide to Authors",
+    "url": "https://www.nature.com/documents/EMM_GTA.pdf"
+  },
+  "params": {
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "最多6000词。",
+        "en": "Maximum 6,000 words, excluding abstract, references, figures and tables."
+      },
+      "default": ""
+    },
+    "joint_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal-contribution authors"
+      },
+      "description": {
+        "zh": "用分号分隔作者全名。",
+        "en": "Full names as shown in the author list, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者详细邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": {
+        "zh": "无利益冲突时选择无。",
+        "en": "Select None only if the authors have no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿含正文和图题；完整稿另含图表及补材。表格以可编辑文件提交。",
+        "en": "Main text includes legends. Complete copy adds artwork, tables and supplements. Submit source figures and editable tables."
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格核对稿",
+          "en": "Table review file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "previous-reviews",
+    "correspondence",
+    "author-note",
+    "abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "anonymous-ethics",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "credit",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "supporting-information",
+    "supplementary-references",
+    "graphical-abstract",
+    "graphical-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "joint_authors",
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "suggested-reviewers",
+      "excluded-reviewers",
+      "previous-reviews",
+      "correspondence",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "consent"
+    ]
+  },
+  "requires": "0.19.0"
+}

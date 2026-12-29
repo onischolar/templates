@@ -28,7 +28,7 @@
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:20pt - 12pt,spacing:20pt - 12pt,justify:true)
   page(..sheet,header:block(width:100%,{ce([高等学历继续教育专升本毕业论文],n:10.5pt,l:15pt);v(3pt);line(length:100%,stroke:1.3pt)}),header-ascent:8mm,{
-    v(19pt);align(center,image("school-emblem.png",width:95mm))
+    v(19pt);align(center,image("school-emblem.png",alt:"成都文理学院校标",width:95mm))
     v(43pt);ce([本科毕业论文（高等学历继续教育）],n:22pt,f:kai,w:"bold",l:28pt)
     v(34pt);ce(meta.title,n:22pt,f:hei,w:"bold",l:26pt)
     if g("subtitle")!=""{ce([——#g("subtitle")],n:18pt,f:hei,w:"bold",l:22pt)}
@@ -120,15 +120,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)},inset:(x:3pt,y:4pt))
+  show table:set text(size:10.5pt)
   let ch=0
   for c in body{
     if c.func()==heading and c.depth==1{

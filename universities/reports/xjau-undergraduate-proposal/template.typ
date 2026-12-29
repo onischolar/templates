@@ -36,13 +36,7 @@
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show figure.where(kind:table):f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(v=>v.func()==table.hline){
-        table(columns:it.columns,align:it.align,inset:(x:3pt,y:4pt),stroke:none,
-          table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.75pt)),..it.children.slice(1),table.hline(stroke:1pt))
-      }else{it}
-    }
+    show table:set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.75pt)},inset:(x:3pt,y:4pt))
     f
   }
   framed([一、选题的背景和意义],if x("rationale")==[]{v(10mm)}else{x("rationale")})

@@ -5,8 +5,8 @@
     "en": "FEMS Microbiology Ecology Research Submission"
   },
   "description": {
-    "zh": "适用于《FEMS Microbiology Ecology》研究论文。",
-    "en": "For FEMS Microbiology Ecology research articles."
+    "zh": "适用于 FEMS Microbiology Ecology 研究论文及同版 FEMS Microbiology Reviews 综述。",
+    "en": "Research and review manuscripts using the FEMS Microbiology Ecology and FEMS Microbiology Reviews submission format."
   },
   "class": "article",
   "lang": "en-GB",
@@ -47,12 +47,16 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Complete review copy includes all content. Separate display exports automatically collect figures and tables from the manuscript.",
+      "description": {
+        "zh": "修回正文的图表、图注和附录分别另交。完整审阅稿保留全部内容。",
+        "en": "The revised text excludes separately filed figures, legends, tables and appendix. The review copy includes all content."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
+        "revision-main",
         "supplement",
         "figures-file",
         "tables-file",
@@ -82,6 +86,10 @@
         "manuscript": {
           "zh": "投稿正文（图表另交）",
           "en": "Main text (separate displays)"
+        },
+        "revision-main": {
+          "zh": "修回正文（图表图注另交）",
+          "en": "Revised main manuscript"
         }
       }
     },

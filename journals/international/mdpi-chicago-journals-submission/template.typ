@@ -105,24 +105,26 @@
     line(length: 100%, stroke: 0.35pt)
     set heading(numbering: "1.1.")
     slots.body
-    let statement(label, val) = if val != "" {
+    let writing = slots.at("body", default: none) not in (none, [], [ ]) or slots.at("abstract", default: none) not in (none, [], [ ])
+    let research = lower(shown) not in ("book review", "editorial", "obituary", "correction", "retraction", "expression of concern")
+    let statement(label, val, required: false) = if val not in (none, "") or (required and writing) {
       block[
         #set par(first-line-indent: 0pt)
         #strong(label) #val
       ]
     }
     if not meta.is_blind {
-      statement([Author Contributions:], value("contributions"))
-      statement([Funding:], value("funding"))
+      statement([Author Contributions:], value("contributions"), required: research)
+      statement([Funding:], value("funding"), required: research)
       statement([Institutional Review Board Statement:], value("ethics"))
       statement([Informed Consent Statement:], value("consent"))
     }
-    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }))
+    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }), required: research)
     if not meta.is_blind and "acknowledgements" in slots {
       heading(numbering: none)[Acknowledgments]
       slots.acknowledgements
     }
-    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }))
+    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }), required: true)
     if "appendix" in slots {
       counter(heading).update(0)
       set heading(numbering: (..n) => "Appendix " + numbering("A.1", ..n))

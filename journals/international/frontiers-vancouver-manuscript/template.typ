@@ -68,6 +68,18 @@
   }
   show figure: set par.line(numbering:none)
   show figure: it=>{show regex("\\([a-z]\\)"): t=>upper(t.text); it}
+  // The supplied LaTeX/PDF manuscript includes the image in place, with its
+  // numbered caption and accompanying explanatory material in the final legends.
+  show figure.where(kind:image): it=>context {
+    let parts=oni-parts(it)
+    if parts==none {it}
+    else {
+      let image-body=block(width:100%,align(center,parts.body))
+      if it.placement==none {image-body}
+      else {place(it.placement,scope:it.scope,float:true,image-body)}
+      parts.footnotes
+    }
+  }
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image): set figure(numbering:"S1") if supp
   show figure.where(kind:table): set figure(numbering:"S1") if supp
@@ -177,7 +189,26 @@
     render-bib(slots.bibliography,size:12pt,leading:5.4pt,entry-spacing:5pt)
   }
   if "tables" in slots {slots.at("tables")}
-  if "figure-captions" in slots {heading(numbering:none)[Figure captions]; slots.at("figure-captions")}
+  context {
+    let figures=query(figure.where(kind:image)).map(f=>(figure:f,parts:oni-parts(f))).filter(x=>x.parts!=none and (x.parts.title!=none or x.parts.translated!=none or x.parts.note!=none))
+    if figures.len()>0 or "figure-captions" in slots {
+      heading(numbering:none)[Figure captions]
+      for item in figures {
+        let f=item.figure; let p=item.parts
+        set text(size:12pt)
+        set par(first-line-indent:0pt,justify:false)
+        if p.title!=none {
+          block(width:100%,[
+            #if f.numbering!=none {strong([#f.supplement #numbering(f.numbering,..f.counter.at(f.location())). ])}
+            #p.title
+          ])
+        }
+        if p.translated!=none {block(above:.35em,p.translated)}
+        if p.note!=none {block(above:.35em,text(size:.85em,p.note))}
+      }
+      if "figure-captions" in slots {slots.at("figure-captions")}
+    }
+  }
   if "appendix" in slots {
     counter(heading).update(0)
     set heading(numbering:"A.1", supplement: [Appendix])

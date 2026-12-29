@@ -77,13 +77,13 @@
   let private() = {
     section("Acknowledgments","acknowledgements")
     section("Author contributions","author-contributions")
-    if true and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
+    if true and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("conflicts-blind") or available("funding") or available("data-availability")) {
       heading(numbering:none)[Statements and Declarations]
     }
     section("Ethical considerations","ethics")
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
-    section("Declaration of conflicting interest","conflicts")
+    section("Declaration of conflicting interest",if available("conflicts"){"conflicts"}else{"conflicts-blind"})
     section("Funding","funding")
     section("Data availability","data-availability")
     section("AI use statement","ai-declaration")
@@ -119,7 +119,7 @@
     if named{ident()}
     abstract()
       flow(s("body"))
-    if named{private()}
+    if named{private()}else{section("Declaration of competing interests","conflicts-blind")}
     refs()
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement")} else if mode == "manuscript" {

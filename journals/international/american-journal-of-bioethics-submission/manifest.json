@@ -1,0 +1,96 @@
+{
+  "id": "american-journal-of-bioethics-submission",
+  "name": {
+    "zh": "美国生物伦理学杂志投稿稿",
+    "en": "The American Journal of Bioethics Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国生物伦理学杂志》的目标论文及开放同行评论投稿。",
+    "en": "For Target Articles and Open Peer Commentaries in The American Journal of Bioethics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-bioethics-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AJOB Standards for Manuscript Submission",
+    "url": "https://bioethicstoday.org/wp-content/uploads/2012/02/Standards-for-Manuscript-Submission.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿时具名题名页与匿名主稿分别导出；作者简介及致谢随题名页。",
+        "en": "Export a named title page and blinded main manuscript separately; author biographies and acknowledgments appear on the title page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "contact-details",
+    "author-note",
+    "biography",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-note",
+      "biography",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

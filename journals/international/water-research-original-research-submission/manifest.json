@@ -1,0 +1,247 @@
+{
+  "id": "water-research-original-research-submission",
+  "name": {
+    "zh": "《水研究》研究论文投稿稿",
+    "en": "Water Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Water Research 研究论文及综述投稿，支持独立图件、研究亮点、补充材料。",
+    "en": "Research and review submissions to Water Research with separate figures, highlights and supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/water-research-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Water Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/water-research/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文、表格和图题；原图、亮点、补材按须知另交。",
+        "en": "Main includes text, tables and legends. Original figures, highlights and supplements are separate uploads."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "tables",
+        "highlights",
+        "graphical",
+        "conflict",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "合作研究组全名。",
+        "en": "Full name of the collaborative author group, if applicable."
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现通讯地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "地址变更时填写作者现地址。",
+        "en": "Current address if an author has changed institution."
+      }
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "变更地址作者",
+        "en": "Author with present address"
+      },
+      "description": {
+        "zh": "填写对应作者全名，以便添加地址脚注。",
+        "en": "Full name of the author to whom the present-address footnote applies."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funder-role",
+    "funder-role-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "group-members",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "group_name",
+      "present_address",
+      "present_address_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "funder-role",
+      "group-members",
+      "cover-letter"
+    ]
+  }
+}

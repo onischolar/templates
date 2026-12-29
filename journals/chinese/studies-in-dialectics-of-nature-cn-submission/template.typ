@@ -99,12 +99,7 @@
  show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
  show figure.caption.where(position:top):c=>block(sticky:true,c)
  set table(stroke:none,inset:(x:4pt,y:3pt))
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(e=>e.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
  let note=if a.len()>0 and (present(f("funding")) or present(f("bio")) or present(s("acknowledgements"))){
   (("基金项目：",f("funding")),("作者简介：",f("bio")),("致谢：",s("acknowledgements")))
    .filter(x=>present(x.last())).map(x=>[#strong(x.first())#x.last()]).join(linebreak())

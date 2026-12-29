@@ -121,15 +121,8 @@
   show figure.where(kind:image): set block(above:14.35pt,below:14.35pt)
   show figure.where(kind:image): set place(clearance:14.35pt)
   set table(stroke:none,inset:(x:3.5pt,y:3pt),align:center+horizon)
-  show table:t=>{
-    let head=t.children.first(default:none)
-    if head!=none and head.func()==table.header and not t.children.any(c=>c.func() in (table.hline,table.vline)) {
-      let args=t.fields()
-      let rest=args.remove("children")
-      table(..args,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt),
-        repeat:head.at("repeat",default:true)),..rest.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.8pt),it)
   show table:set text(font:cn,size:note,top-edge:note,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:pitch - note,spacing:pitch - note,justify:false)
   show footnote.entry:set text(font:cn,size:note,top-edge:note,bottom-edge:0pt)

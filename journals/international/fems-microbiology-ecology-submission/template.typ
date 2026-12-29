@@ -25,7 +25,8 @@
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let named = not meta.is_blind
-  let is-main = mode in ("manuscript", "anonymous-main")
+  let is-revision = mode == "revision-main"
+  let is-main = mode in ("manuscript", "anonymous-main", "revision-main")
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -78,7 +79,7 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
-  let display-destination(kind)=[is supplied separately. Choose Export file → #if kind==table {[Separate tables]} else {[Separate figures]}.]
+  let display-destination(kind)=[is supplied separately.]
   let art-data(f,source-only:false)=context {
     let p=oni-parts(f)
     if p==none {if not source-only {f};return}
@@ -219,13 +220,13 @@
           slot("tables")
         } else {slot("tables")}
       }
-      part("figure-legends","Additional figure legends")
+      if not is-revision {part("figure-legends","Additional figure legends")}
       part("figures", "Figures")
-      part("appendix", "Appendix")
+      if not is-revision {part("appendix", "Appendix")} else if has("appendix") {oni-export-notice("The appendix is supplied as separate supporting material.", "附录作为补充材料另行提交。", "附錄作為補充材料另行提交。");parbreak()}
       if not is-main {part("supporting-information", "Supporting information")} else if has("supporting-information") {
-        oni-export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")
+        oni-export-notice("Supporting information is supplied separately.", "补充材料另行提交。", "補充材料另行提交。");parbreak()
       }
     }
   }
-  if is-main {display-output(image,legend:true,fresh:true)}
+  if is-main and not is-revision {display-output(image,legend:true,fresh:true)}
 }

@@ -137,15 +137,8 @@
     caption-run([#k#n#h(.65em)#cap.body],table:cap.kind==table)
   }
   set table(stroke:none,inset:(x:3pt,y:2.5pt),align:center)
-  show table:t=>{
-    let top=t.children.first(default:none)
-    if top!=none and top.func()==table.header and not t.children.any(x=>x.func() in (table.vline,table.hline)){
-      let opts=t.fields()
-      let cs=opts.remove("children")
-      table(..opts,table.header(table.hline(stroke:.8pt),..top.children,
-        table.hline(stroke:.45pt),repeat:top.at("repeat",default:true)),..cs.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.8pt),it)
   show table:set text(font:zh-serif,size:small,top-edge:small,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)")

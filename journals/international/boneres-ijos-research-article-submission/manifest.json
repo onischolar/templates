@@ -1,0 +1,316 @@
+{
+  "id": "boneres-ijos-research-article-submission",
+  "name": {
+    "zh": "Bone Research 与《国际口腔科学杂志》原创研究投稿稿",
+    "en": "Bone Research and International Journal of Oral Science Research Article"
+  },
+  "description": {
+    "zh": "适用于 Bone Research 和 International Journal of Oral Science 原创研究论文。",
+    "en": "Original research articles for Bone Research and International Journal of Oral Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "nature",
+  "reference": {
+    "label": "Bone Research Guide for Authors",
+    "url": "https://www.nature.com/documents/boneres-gta.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿主稿含文末图题和表格；另导图件、补材、题名页及投稿信。完整稿印全部。",
+        "en": "Manuscript has figure legends and tables after references. Export figures, supplement, title or cover separately; complete has all."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址，每人用分号隔开。",
+        "en": "Author full name | current address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "建议正文4000–6000词，不含摘要、参考文献、图表。",
+        "en": "Suggested main text 4,000–6,000 words, excluding abstract, references and display items."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册编号。",
+        "en": "Clinical trial registration identifier."
+      },
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "研究协作组",
+        "en": "Collaborating group"
+      },
+      "description": {
+        "zh": "研究协作组名称。",
+        "en": "Study group or consortium name."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "无专项资助时选择无；如有请填写资助声明。",
+        "en": "Select none only if no specific funding was received; otherwise fill the funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无专项资助",
+          "en": "No specific funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认没有利益冲突时选择无；如有请填写声明。",
+        "en": "Select none only when no competing interests exist; otherwise fill the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Journal"
+      },
+      "description": {
+        "zh": "选择对应期刊以正确安排贡献声明。",
+        "en": "Select the journal to place author contributions on the title page where required."
+      },
+      "default": "bone",
+      "options": [
+        "bone",
+        "ijos"
+      ],
+      "optionLabels": {
+        "bone": {
+          "zh": "Bone Research",
+          "en": "Bone Research"
+        },
+        "ijos": {
+          "zh": "International Journal of Oral Science",
+          "en": "International Journal of Oral Science"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最长50字符。",
+        "en": "Running title (normally at most 50 characters)."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax of the corresponding authors."
+      },
+      "default": ""
+    },
+    "cofirst_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": {
+        "zh": "作者全名，用分号分隔。Bone最多3名，IJOS最多2名。",
+        "en": "Semicolon-separated full author names; up to three for Bone Research or two for IJOS."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "code-availability",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "credit",
+    "patient-consent",
+    "patient-consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "correspondence_phone",
+      "correspondence_address",
+      "group_author",
+      "correspondence_fax",
+      "cofirst_authors"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "funding",
+      "competing-interests",
+      "patient-consent",
+      "data-availability"
+    ]
+  }
+}

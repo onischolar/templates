@@ -173,16 +173,8 @@
   }
   show figure.caption:set par(first-line-indent:0pt,leading:line - note,spacing:line - note,justify:false)
   set table(stroke:none,inset:(x:5pt,y:3pt))
-  show table:t=>{
-    let head=t.children.first(default:none)
-    if head!=none and head.func()==table.header and not t.children.any(c=>c.func() in (table.hline,table.vline)) {
-      let args=t.fields()
-      let children=args.remove("children")
-      table(..args,table.header(table.hline(stroke:.75pt),..head.children,
-        table.hline(stroke:.42pt),repeat:head.at("repeat",default:true)),
-        ..children.slice(1),table.hline(stroke:.75pt))
-    } else {t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.42pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show table:set text(font:cn,size:note,top-edge:note)
   show table:set par(first-line-indent:0pt,leading:line - note,spacing:line - note,justify:false)
   counter(footnote).update(0)

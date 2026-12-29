@@ -83,14 +83,7 @@
   show figure.where(kind:table):f=>context{
     let c=f.body.at("children",default:())
     let n=if f.caption==none{[]}else{f.caption.counter.display(f.numbering)}
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not t.children.any(e=>e.func()==table.hline){
-        block(breakable:true,table(columns:t.columns,align:t.align,
-          table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),
-          ..t.children.slice(1),table.hline(stroke:.8pt)))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
     block(breakable:true,above:8pt,below:8pt,if f.caption!=none and c.len()==2 and c.first().func()==table{
       f.caption
       {set figure.caption(position:top);show block.where(above:.35em):b=>if b.body.func()!=align{

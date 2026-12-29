@@ -87,14 +87,7 @@
   show table:set text(size:10.5pt,font:face)
   show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show tabs: f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-        table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
-          table.header(table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
-          ..it.children.slice(1),table.hline(stroke:1.35pt))
-      }else{it}
-    }
+    show table:set table(stroke:(_,y)=>if y==0{(top:1.35pt,bottom:.65pt)},inset:(x:3pt,y:4pt))
     f
   }
   set footnote(numbering:i=>if i<=20{str.from-unicode(0x245f+i)}else{str(i)})

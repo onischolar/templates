@@ -131,15 +131,8 @@
     if it.placement!=none {set place(clearance:calc.max(pitch.to-absolute(),place.clearance.to-absolute()));it}else{it}
   }
   set table(stroke:none,inset:(x:3.5pt,y:2.7pt),align:center+horizon)
-  show table:it=>{
-    let first=it.children.first(default:none)
-    if first!=none and first.func()==table.header and not it.children.any(c=>c.func() in (table.hline,table.vline)){
-      let args=it.fields()
-      let body=args.remove("children")
-      table(..args,table.header(table.hline(stroke:.75pt),..first.children,table.hline(stroke:.45pt),
-        repeat:first.at("repeat",default:true)),..body.slice(1),table.hline(stroke:.75pt))
-    }else{it}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show table:set text(font:cn,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   let first-note()={

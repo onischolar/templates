@@ -1,0 +1,140 @@
+{
+  "id": "nano-research-energy-submission",
+  "name": {
+    "zh": "《纳米研究能源》英文投稿稿",
+    "en": "Nano Research Energy Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Nano Research Energy 研究论文和综述的双栏投稿稿，含作者简介、图文摘要和独立补充材料。",
+    "en": "Two-column submission manuscripts for Nano Research Energy research and review articles, including author biographies, graphical abstract and separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nano-research-energy-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Nano Research Energy — Instructions for Authors",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1500711144522428418&issn=2791-0091"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "电子补充材料",
+          "en": "Electronic supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿含内嵌图表、作者简介与图文摘要；电子补充材料另交。",
+        "en": "The main manuscript includes figures, biographies and the graphical abstract. Submit electronic supplementary material separately."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "not-filled",
+      "options": [
+        "not-filled",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "not-filled": {
+          "zh": "未填写",
+          "en": "Not filled"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Statement supplied"
+        }
+      },
+      "description": {
+        "zh": "选择无利益冲突，或在声明栏目填写相关利益。",
+        "en": "Confirm that there are no competing interests or describe the interests in the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "abstract",
+    "body",
+    "experimental-methods",
+    "conclusion",
+    "schemes",
+    "figures",
+    "tables",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "ai-declaration",
+    "supporting-note",
+    "bibliography",
+    "appendix",
+    "author-biography",
+    "graphical-abstract",
+    "graphical-summary",
+    "supplementary-information",
+    "supplementary-caption",
+    "author-note",
+    "equal-contribution"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-note",
+      "equal-contribution",
+      "data-availability",
+      "ethics-approval",
+      "cover-letter",
+      "author-biography"
+    ]
+  }
+}

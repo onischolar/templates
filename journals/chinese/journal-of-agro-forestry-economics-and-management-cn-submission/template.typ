@@ -126,15 +126,8 @@
     }))
   }
   set table(stroke:none,inset:(x:3pt,y:3pt),align:center)
-  show table:t=>{
-    let top=t.children.first(default:none)
-    if top!=none and top.func()==table.header and not t.children.any(x=>x.func() in (table.vline,table.hline)){
-      let opts=t.fields()
-      let cs=opts.remove("children")
-      table(..opts,table.header(table.hline(stroke:.5pt),..top.children,
-        table.hline(stroke:.5pt),repeat:top.at("repeat",default:true)),..cs.slice(1),table.hline(stroke:.5pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.5pt,bottom:.5pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set text(font:zh-serif,size:small,top-edge:small,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
   show table:it=>block(width:100%,breakable:true,align(center,it))
