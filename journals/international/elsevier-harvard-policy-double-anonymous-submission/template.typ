@@ -13,8 +13,8 @@
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
   let all-aff = authors.map(affiliations).flatten().dedup()
-  set document(title: if has(title) {title} else {"Untitled manuscript"}, author: if mode in ("title","review-copy","biography","manuscript"){authors.map(a => a.name)}else{()})
-  set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
+  set document(title: if has(title) {title} else {"Untitled manuscript"}, author: if mode in ("title","review-copy","biography","manuscript","cover"){authors.map(a => a.name)}else{()})
+  set page(paper:"a4",margin:if g("page_margin",d:"inch")=="25mm"{25mm}else{1in},numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
@@ -45,6 +45,7 @@
   let abstract() = {
     section("Abstract","abstract")
     if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+    if has(g("jel_codes")){block([#emph[JEL classification:] #g("jel_codes")])}
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
@@ -174,6 +175,13 @@
     }
     body
   }
+  let cover-fields() = {
+    let pairs=(("Word count (excluding references)","cover_word_count"),("Number of figures","cover_figure_count"),("Number of tables","cover_table_count"),("Number of references","cover_reference_count"))
+    set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
+    let selected=if g("cover_count_style",d:"four")=="word-only"{pairs.slice(0,1)}else{pairs}
+    for (name,key) in selected {block([#strong[#name:] #g(key)])}
+  }
+  let has-cover=available("cover-letter") or ("cover_word_count","cover_figure_count","cover_table_count","cover_reference_count").any(k=>has(g(k)))
   if mode=="title" {first-title(); if named {ident();private()}}
   else if mode in ("figures","captions"){
     set footnote.entry(separator:none)
@@ -181,6 +189,11 @@
     if mode=="captions"{section("Additional figure captions","figure-legends")}
     capture({s("body");s("tables");s("figures");appendix()})
     artwork(legends:mode=="captions")
+  }
+  else if mode=="cover" {
+    first-title(t:[Cover letter])
+    first-title()
+    if named{ident();cover-fields();s("cover-letter")}
   }
   else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
@@ -197,7 +210,7 @@
     if named{private()}
     ai-statement()
     refs()
-    if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
+    if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract");if named and has-cover{heading(numbering:none)[Cover letter];cover-fields();s("cover-letter")}}
   }
 
   // Non-empty sections left out of a submission variant must remain findable.
@@ -209,6 +222,7 @@
     if omitted-slot("supplement") {omission-notice(localized("Supplementary material is submitted separately.","补充材料另行提交。","補充資料另行提交。"))}
     if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately.","研究亮点另行提交。","研究亮點另行提交。"))}
     if omitted-slot("graphical-abstract"){omission-notice(localized("The graphical abstract is submitted separately.","图形摘要另行提交。","圖形摘要另行提交。"))}
+    if named and has-cover{omission-notice([The cover letter is submitted separately.])}
     if named and omitted-slot("biography"){omission-notice([Author biographies are supplied as a separate file.])}
     if omitted-slot("supplementary-caption"){omission-notice([Supplementary file captions are supplied with the separate supplement.])}
   }

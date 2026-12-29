@@ -34,7 +34,14 @@
     "data-availability-blind",
     "supporting-information",
     "author-addresses",
-    "dedication"
+    "dedication",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics-statement-blind"
   ],
   "params": {
     "output_part": {
@@ -104,6 +111,32 @@
         }
       },
       "description": "Supply artwork with the selected 55 × 50 mm or 110 × 20 mm aspect ratio. Images are contained without stretching or cropping."
+    },
+    "submission_profile": {
+      "type": "string",
+      "label": {
+        "zh": "投稿规范",
+        "en": "Submission format"
+      },
+      "description": {
+        "zh": "LPR选择光学综述格式：小写罗马数字表注、可选题页声明。",
+        "en": "For Laser & Photonics Reviews use Photonics: lowercase Roman table notes and title-page statements if applicable."
+      },
+      "options": [
+        "advanced",
+        "photonics"
+      ],
+      "default": "advanced",
+      "optionLabels": {
+        "advanced": {
+          "zh": "Advanced 标准",
+          "en": "Advanced standard"
+        },
+        "photonics": {
+          "zh": "光学综述（LPR）",
+          "en": "Photonics (LPR)"
+        }
+      }
     }
   },
   "review": {
@@ -121,7 +154,10 @@
       "conflict-of-interest",
       "data-availability",
       "ethics-statement",
-      "author-biographies"
+      "author-biographies",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration"
     ]
   }
 }

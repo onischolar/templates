@@ -60,7 +60,7 @@
     let mark(a) = a.at("affiliation_list",default:()).map(uname).filter(u=>u in units).dedup().map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
     for a in people {
       block(width: 100%, sticky: true, [*#a.name*#if has(mark(a)){super(mark(a))}])
-      for v in (a.at("email",default:""), a.at("address",default:""), a.at("orcid",default:"")) {
+      for v in (a.at("email",default:""), a.at("address",default:""), a.at("phone",default:""), a.at("orcid",default:"")) {
         if has(v) {block(v)}
       }
       if a.at("corresponding",default:false) {block([Corresponding author])}
@@ -73,7 +73,9 @@
   }
   let declarations() = {
     section("Acknowledgments","acknowledgements")
-    section("Author contributions","author-contributions")
+    heading(numbering:none)[Author Contributions]
+    s("author-contributions")
+    parbreak()
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
       heading(level:2,numbering:none,label)
@@ -86,10 +88,13 @@
   }
   let main-body() = {
     section("Abstract","abstract")
+    section("Trial registration","trial-registration")
     if meta.keywords_list.len()>0 {
       block(width: 100%, above: lead, below: lead, [*Keywords:* #meta.keywords_list.join("; ")])
     }
     s("body")
+    s("figures")
+    s("tables")
   }
   let appendix() = {
     let material = s("appendix")
@@ -123,9 +128,11 @@
     main-body()
       appendix()
       if named {declarations()}
-    section("Data availability (anonymized)","data-availability-blind")
-    section("AI use declaration (anonymized)","ai-declaration-blind")
+    if not named{
+      section("Data availability (anonymized)","data-availability-blind")
+      section("AI use declaration (anonymized)","ai-declaration-blind")
+    }
       refs()
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Supplementary material is submitted separately.","补充材料另行提交。","補充資料另行提交。")}}
     }
 }

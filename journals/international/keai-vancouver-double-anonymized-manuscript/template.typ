@@ -59,14 +59,14 @@
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
   show figure.where(kind:table): set figure.caption(position:top)
-  show figure.caption: set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+  show figure.caption: set par(first-line-indent:0pt,leading:if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if g("double_spacing",d:false){11.7pt}else{3pt},justify:false)
   show figure.caption: set text(size:9pt)
   show figure.caption.where(position:top): set block(sticky:true)
   show table: set text(size:9pt)
-  show table.cell: set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
+  show table.cell: set par(leading:if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if g("double_spacing",d:false){11.7pt}else{3pt},first-line-indent:0pt)
   set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:8pt)
-  show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
+  show footnote.entry: set par(first-line-indent:0pt,leading:if g("double_spacing",d:false){10.4pt}else{2pt})
 
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.

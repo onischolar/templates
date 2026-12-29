@@ -7,7 +7,7 @@
     else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
     else { text(en) }
   }
-  let s(k)=slots.at(if meta.is_blind and k in ("consent","data-availability","competing-interests") {k+"-blind"} else {k},default:none)
+  let s(k)=slots.at(if meta.is_blind and k in ("consent","data-availability","competing-interests","ai-declaration") {k+"-blind"} else {k},default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ],())
   let mode=g("document_part",d:"main")
@@ -126,31 +126,17 @@
     if terms.len()>0{block(width:100%,[#strong[Keywords:] #terms.join(", ")])}
   }
 
-  let separate-figures = false
-  let capture-art(content, source-only:false, markers:true) = {
-    show figure.where(kind:image):set figure(alt:"Figure is collected for its designated output.") if not source-only
-    show figure.where(kind:table):set figure(alt:"Table is collected for its designated output.") if not source-only
-    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
+  let capture-art(content) = {
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
       let p=oni-parts(f)
-      if p==none{if not source-only{f};return}
+      if p==none{return}
       let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
-      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<submission-collected>])
-      if markers and not source-only{
-        block(width:100%,above:6pt,below:6pt)[
-          #if f.kind==image and mode=="main" and separate-figures{
-            [#f.supplement #n: #oni-export-notice("Figure artwork is submitted separately.", "图件另行提交。", "圖件另行提交。")]
-          }else{[Insert #f.supplement #n here.]}
-        ]
-      }
+      if f.kind==image{pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<submission-collected>])}
     }
-    show table:t=>{
-      pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<submission-collected>#if markers and not source-only{block(width:100%,above:6pt,below:6pt,[Insert unnumbered table here.])}])
-    }
-    if source-only{
-      show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
-      show footnote:f=>context {pdf.artifact([#metadata(f.location())<journal-hidden-note>])}
-      pdf.artifact(content)
-    }else{content}
+    show table:none
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context {pdf.artifact([#metadata(f.location())<journal-hidden-note>])}
+    pdf.artifact(content)
   }
   let deferred(k, legends:false, picture-only:false)=context {
     let items=query(<submission-collected>).map(m=>m.value).filter(x=>x.kind==k)
@@ -165,7 +151,7 @@
         }else{
           if not legends{align(center,x.body)}
           if not picture-only and caption!=none{block(width:100%,above:6pt,caption)}
-          else if picture-only and not separate-figures and x.n!=none{block(width:100%,above:6pt,[#x.supplement #x.n])}
+          else if picture-only and x.n!=none{block(width:100%,above:6pt,[#x.supplement #x.n])}
         }
         if not picture-only{
           if x.translated!=none{block(x.translated)}
@@ -182,18 +168,18 @@
     set image(width:4in,height:3in,fit:"contain")
     s("graphical-abstract")
   }
-  let cover-items=(("cover-qualifications","Author’s qualifications"),("cover-novelty","Novelty"),("cover-justifications","Justifications"),("cover-author-papers","Five relevant articles by senior or corresponding authors"),("cover-recent-reviews","Five relevant reviews from the past five years"),("cover-word-count","Word counts for text, tables and figures"),("cover-reference-count","Total number of references"))
+  let cover-items=((("cover-qualifications","cover-author-papers"),"Author’s qualifications"),(("cover-novelty","cover-justifications","cover-recent-reviews"),"Novelty"),(("cover-word-count",),"Word counts for text, tables and figures"),(("cover-reference-count",),"Total number of references"))
   let cover()={
     set heading(numbering:"1.")
     counter(heading).update(0)
     if has(s("cover-letter")){s("cover-letter")}
-    for (k,t) in cover-items{
+    for (keys,t) in cover-items{
       heading(outlined:false,t)
-      if has(s(k)){s(k);parbreak()}
+      for k in keys{if has(s(k)){s(k);parbreak()}}
     }
   }
   if mode=="title"{title()}
-  if mode=="cover-letter"{title();cover()}
+  if mode=="cover-letter" and named{title();cover()}
   if mode=="graphical"{
     set page(width:4in,height:3in,margin:0pt,numbering:none)
     graphical()
@@ -201,12 +187,14 @@
   if mode in ("complete","main"){
     title()
     if has(s("body")) or has(s("abstract")){if named and has(meta.title){pagebreak(weak:true)}}
-    capture-art(summary())
+    summary()
     if has(s("graphical-abstract")){heading(numbering:none,outlined:false)[Graphical abstract];graphical()}
     if has(s("body")){outline(title:[Table of contents],depth:3,indent:1.5em)}
     if has(s("body")){
-      capture-art(s("body"));parbreak()
+      s("body");parbreak()
     }
+    if has(s("tables")){s("tables");parbreak()}
+    if has(s("figures")){s("figures");parbreak()}
     if named{
       section("author-contributions","Author contributions")
       section("funding","Funding")
@@ -219,13 +207,9 @@
     section("consent","Consent")
     section("ai-declaration","AI disclosure")
     bib()
-    if has(s("appendix")){capture-art(appendix())}
-    if has(s("tables")){capture-art(s("tables"),markers:false)}
-    if has(s("figures")){capture-art(s("figures"),markers:false)}
-    deferred(table)
+    if has(s("appendix")){appendix()}
     section("figure-legends","Figure legends")
-    deferred(image)
-    if named and (has(s("cover-letter")) or cover-items.any(p=>has(s(p.first())))){
+    if named and (has(s("cover-letter")) or cover-items.any(p=>p.first().any(k=>has(s(k))))){
       if mode=="complete"{pagebreak(weak:true);cover()}else{block(width:100%)[Cover letter is supplied separately.]}
     }
     if has(s("supporting-information")){
@@ -236,11 +220,11 @@
   if mode=="figures"{
     set page(numbering:none)
     set footnote.entry(separator:none)
-    capture-art(s("abstract"),source-only:true)
-    capture-art(s("body"),source-only:true)
-    if has(s("appendix")){capture-art(appendix(),source-only:true)}
-    capture-art(s("figures"),source-only:true)
-    capture-art(s("tables"),source-only:true)
+    capture-art(s("abstract"))
+    capture-art(s("body"))
+    if has(s("appendix")){capture-art(appendix())}
+    capture-art(s("figures"))
+    capture-art(s("tables"))
     deferred(image,picture-only:true)
   }
   if mode=="supplement"{

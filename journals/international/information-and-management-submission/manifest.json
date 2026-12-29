@@ -24,8 +24,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "题名页、亮点、图形摘要和补充材料单独导出；完整稿用于核对。",
-        "en": "Title page, highlights, graphical abstract and supplement export separately. Complete manuscript is for checking."
+        "zh": "双盲：关闭匿名导题页，开启匿名导主稿与补材。选项另行导出图、图题、亮点、图形摘要及作者简介。",
+        "en": "Named title includes acknowledgements and conflicts. Choose inline or separate artwork; export highlights, graphics and supplement."
       },
       "default": "main",
       "setup": true,
@@ -35,7 +35,10 @@
         "complete",
         "highlights",
         "graphical-abstract",
-        "supplement"
+        "supplement",
+        "figures",
+        "captions",
+        "biography"
       ],
       "optionLabels": {
         "main": {
@@ -61,6 +64,18 @@
         "supplement": {
           "zh": "补充材料",
           "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "biography": {
+          "zh": "作者简介",
+          "en": "Author biographies"
         }
       }
     },
@@ -94,6 +109,55 @@
           "en": "Declaration provided"
         }
       }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "正文图件",
+        "en": "Artwork in main manuscript"
+      },
+      "options": [
+        "embedded",
+        "separate"
+      ],
+      "default": "embedded",
+      "optionLabels": {
+        "embedded": {
+          "zh": "图文同排",
+          "en": "Embedded figures"
+        },
+        "separate": {
+          "zh": "原图另交（正文保留图题）",
+          "en": "Separate artwork (captions in text)"
+        }
+      },
+      "description": {
+        "zh": "按投稿要求选择，原图可独立导出核对。",
+        "en": "Choose the layout requested by the journal; original artwork remains available separately."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification codes"
+      },
+      "default": "",
+      "description": {
+        "zh": "经济金融期刊的 JEL 分类号，例如 G15；G32。",
+        "en": "Enter JEL classification codes for economics or finance journals, e.g. G15; G32."
+      }
     }
   },
   "slotOrder": [
@@ -118,7 +182,10 @@
     "ai-declaration-blind",
     "highlights",
     "graphical-abstract",
-    "supplement"
+    "supplement",
+    "figure-legends",
+    "supplementary-caption",
+    "biography"
   ],
   "review": {
     "privateSlots": [
@@ -130,7 +197,12 @@
       "conflicts",
       "data-availability",
       "ai-declaration",
-      "ethics"
+      "ethics",
+      "biography"
+    ],
+    "privateFields": [
+      "correspondence_address"
     ]
-  }
+  },
+  "requires": "0.18.4"
 }

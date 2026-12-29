@@ -17,6 +17,7 @@
   let is-title = false
   let is-main = mode == "manuscript"
   let named = not meta.is_blind
+  let article-appendix = get("appendix_usage",default:"supplement")=="article"
   let lead=if get("line_spacing",default:"one-and-half")=="double"{15.6pt}else{8.7pt}
 
   let authors = if named { meta.authors } else { () }
@@ -55,6 +56,8 @@
   show heading.where(level:5): set text(weight:"regular",style:"italic")
   show heading.where(level:6): set text(weight:"regular")
   set figure(numbering:"1",gap:5pt)
+  show figure.where(kind:image):set figure(supplement:[Fig.]) if article-appendix
+  set math.equation(supplement:[Eqn]) if article-appendix
   set figure.caption(separator:[. ])
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image): set figure.caption(position:bottom)
@@ -62,7 +65,7 @@
   show figure: set block(above:18pt,below:18pt)
   set table(align:left+top,inset:(x:4pt,y:5pt))
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
-  set math.equation(numbering:"(1)")
+  set math.equation(numbering:if article-appendix{"1"}else{"(1)"})
   show math.equation.where(block:true): set block(above:16pt,below:16pt)
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -72,7 +75,7 @@
     if p!=none {
       let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}
       pdf.artifact([#metadata((n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<cob-artwork>])
-      if where=="main" {block(width:100%,above:4pt,below:4pt,text(style:"italic",[Figure #n artwork is supplied separately. The legend appears at the end of the manuscript.]))}
+      if where=="main" {block(width:100%,above:4pt,below:4pt,text(style:"italic",[#if article-appendix{[Fig.]}else{[Figure]} #n artwork is supplied separately. The legend appears at the end of the manuscript.]))}
     }
   }
   let artwork-body(x,where)={
@@ -98,18 +101,35 @@
       x.footnotes
     }
   }
+  let numbered-piece(k,prefix,title) = if has(k) {
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:n=>prefix+str(n))
+    set math.equation(numbering:n=>prefix+str(n))
+    set heading(numbering:none)
+    part(k,title)
+  }
+  let app()=numbered-piece("appendix","A","Appendix")
+  let supp()=if article-appendix{numbered-piece("supplementary-material","S","Supplementary material")}else{
+    part("appendix","Supplementary material")
+    part("supplementary-material","Supplementary material")
+  }
   if mode=="figures" {
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<cob-hidden-source-note>).any(m=>m.value==e.note.location()){e}}
     capture({slot("introduction");slot("results");slot("body");slot("discussion");slot("methods");slot("tables");slot("figures")})
+    if article-appendix{capture(app())}
     artwork()
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
-    part("appendix","Supplementary material")
-    if has("appendix") and has("bibliography") {
+    supp()
+    let has-supp=if article-appendix{has("supplementary-material")}else{has("appendix") or has("supplementary-material")}
+    if has-supp and has("bibliography") {
       heading(numbering:none)[Supplementary References]
       render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:lead)
-    } else if has("appendix") and has("bib_manual") {
+    } else if has-supp and has("bib_manual") {
       heading(numbering:none)[Supplementary References]
       slots.at("bib_manual",default:none)
     }
@@ -169,6 +189,7 @@
   }
   part("additional-language-abstract","Additional language abstract")
   part("summary-statement","Summary statement")
+  part("symbols-abbreviations","List of Symbols and Abbreviations")
   let main-body()={
     part("introduction","Introduction")
     part("results","Results")
@@ -194,17 +215,18 @@
     render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:lead)
   }
   if is-main{
-    artwork-body({part("tables","Tables");slot("figures")},"main")
+    artwork-body({part("tables","Tables");slot("figures");if article-appendix{app()}},"main")
     if has("figure-legends"){part("figure-legends","Figure legends")}else{context{if query(<cob-artwork>).len()>0{heading(numbering:none)[Figure legends]}}}
     artwork(legends:true)
   }else{
     part("tables","Tables")
     part("figure-legends","Figure legends")
     part("figures","Figures")
+    if article-appendix{app()}
   }
-  if not is-main { part("appendix","Supplementary material") } else if mode == "manuscript" {
-    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")))
+  if not is-main { supp() } else if mode == "manuscript" {
+    if has("supplementary-material") or (not article-appendix and has("appendix")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material is supplied as a separate file.", "补充材料作为独立文件提交。", "補充材料須另行提交。")))
     }
   }
   }

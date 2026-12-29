@@ -1,0 +1,224 @@
+{
+  "id": "journal-of-advanced-ceramics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Advanced Ceramics（先进陶瓷）投稿稿",
+    "en": "Journal of Advanced Ceramics manuscript"
+  },
+  "description": {
+    "zh": "适用于先进陶瓷研究论文和综述，支持独立具名题页、匿名主稿、投稿信、图形摘要及电子补充材料。",
+    "en": "For Journal of Advanced Ceramics research articles and reviews, with separate title page, manuscript, cover letter, graphical abstract and electronic supplementary material."
+  },
+  "reference": {
+    "label": "Journal of Advanced Ceramics 2026 Instructions for Authors",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1396776045425197058&issn=2226-4108"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-advanced-ceramics-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Export anonymous main manuscript, named title page, cover letter, graphical abstract, supplement or complete review copy.",
+        "zh": "导出匿名主稿、具名题名页、投稿信、图形摘要、电子补充材料或完整核对稿。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "投稿须知明确要求分段结构摘要时选结构摘要，否则使用普通摘要。",
+        "en": "Choose structured abstract only when the journal explicitly requires it; use standard abstract otherwise."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "rapid",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "rapid": {
+          "en": "Rapid communication",
+          "zh": "快报"
+        },
+        "comment": {
+          "en": "Comment or reply",
+          "zh": "评论或回复"
+        }
+      },
+      "default": "research",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-statement",
+    "bibliography",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  }
+}

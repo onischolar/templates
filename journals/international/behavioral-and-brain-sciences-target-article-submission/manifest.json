@@ -1,0 +1,212 @@
+{
+  "id": "behavioral-and-brain-sciences-target-article-submission",
+  "name": {
+    "zh": "《行为与脑科学》目标文章投稿",
+    "en": "Behavioral and Brain Sciences (Target article)"
+  },
+  "description": {
+    "zh": "适用于 Behavioral and Brain Sciences 目标文章投稿。",
+    "en": "Target article manuscript for Behavioral and Brain Sciences."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Behavioral and Brain Sciences — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "目标文章主稿、建议评论者名单和邀评理由分别导出；匿名开关独立。表格在正文引用，文末逐页列出。",
+        "en": "Choose main manuscript, complete review copy, separate figures/tables, commentary nominees, rationale or supplementary material."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "commentators",
+        "rationale"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "commentators": {
+          "zh": "建议评论者名单",
+          "en": "Suggested commentators"
+        },
+        "rationale": {
+          "zh": "邀评理由",
+          "en": "Rationale for commentary"
+        }
+      },
+      "setup": true
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "该部分词数。",
+        "en": "Word count for this part."
+      }
+    },
+    "main_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "该部分词数。",
+        "en": "Word count for this part."
+      }
+    },
+    "references_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献词数",
+        "en": "References word count"
+      },
+      "description": {
+        "zh": "该部分词数。",
+        "en": "Word count for this part."
+      }
+    },
+    "total_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文词数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "该部分词数。",
+        "en": "Word count for this part."
+      }
+    },
+    "author_homepages": {
+      "type": "string",
+      "label": {
+        "zh": "作者个人主页",
+        "en": "Author homepages"
+      },
+      "description": {
+        "zh": "按作者顺序填个人主页网址；用分号分隔。",
+        "en": "Homepage URLs in author order; separate with semicolons."
+      }
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件排法",
+        "en": "Figures in main manuscript"
+      },
+      "options": [
+        "embedded",
+        "separate"
+      ],
+      "default": "embedded",
+      "optionLabels": {
+        "embedded": {
+          "zh": "图文同排",
+          "en": "Embedded figures"
+        },
+        "separate": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "not-declared",
+        "none",
+        "declared"
+      ],
+      "default": "not-declared",
+      "optionLabels": {
+        "not-declared": {
+          "zh": "尚未声明",
+          "en": "Not declared"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有",
+          "en": "Declared"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-short",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "suggested-commentators",
+    "commentary-rationale"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "ai-disclosure",
+      "suggested-commentators",
+      "commentary-rationale"
+    ],
+    "privateFields": [
+      "author_homepages"
+    ]
+  },
+  "class": "article"
+}

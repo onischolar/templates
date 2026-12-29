@@ -94,7 +94,8 @@
       "options": [
         "main",
         "preview",
-        "supplement"
+        "supplement",
+        "graphical-abstract"
       ],
       "setup": true,
       "label": {
@@ -113,6 +114,10 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Supporting material"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Separate graphical abstract"
         }
       },
       "description": {
@@ -138,6 +143,68 @@
         "en": "Caption lists"
       },
       "description": "Include the figure and table caption lists from the original ASME manuscript template if requested."
+    },
+    "submission_profile": {
+      "type": "string",
+      "label": {
+        "zh": "投稿规范",
+        "en": "Submission format"
+      },
+      "description": {
+        "zh": "AMR采用Wiley现行规范：题名页声明、ORCID、符号表注及独立补材附录。",
+        "en": "For AMR choose the Wiley format: title-page statements, submitting ORCID, symbolic table notes and separate appendices."
+      },
+      "options": [
+        "asme",
+        "wiley"
+      ],
+      "default": "asme",
+      "optionLabels": {
+        "asme": {
+          "zh": "ASME 学会作者稿",
+          "en": "ASME society manuscript"
+        },
+        "wiley": {
+          "zh": "Wiley 投稿格式（AMR）",
+          "en": "Wiley submission format (AMR)"
+        }
+      }
+    },
+    "submitting_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "投稿作者 ORCID",
+        "en": "Submitting author ORCID"
+      },
+      "description": {
+        "zh": "投稿作者ORCID，例如0000-0002-1825-0097。",
+        "en": "Submitting author ORCID, e.g. 0000-0002-1825-0097."
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "仅在作者确认时选择。",
+        "en": "Select when all authors confirm no specific funding."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在作者确认时选择。",
+        "en": "Select when all authors confirm no conflicts of interest."
+      }
     }
   },
   "review": {
@@ -145,7 +212,8 @@
       "corresponding_author",
       "funding",
       "disclosures",
-      "data_availability"
+      "data_availability",
+      "submitting_orcid"
     ],
     "privateSlots": [
       "acknowledgements",
@@ -158,7 +226,8 @@
       "competing-interests",
       "author-contributions",
       "data-availability",
-      "ethics-statement"
+      "ethics-statement",
+      "permission-to-reproduce"
     ]
   },
   "slotOrder": [
@@ -178,6 +247,10 @@
     "figures",
     "figure-legends",
     "supporting-information",
-    "supplementary"
-  ]
+    "supplementary",
+    "permission-to-reproduce",
+    "graphical-abstract",
+    "permission-to-reproduce-blind"
+  ],
+  "requires": "0.18.4"
 }

@@ -45,6 +45,8 @@
   let abstract() = {
     section("Abstract","abstract")
     if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+    if has(g("jel_codes")){block([#emph[JEL classification:] #g("jel_codes")])}
+    section("Management implications","management-implications")
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
@@ -101,7 +103,7 @@
   }
 
 
-  set heading(numbering:"1.1")
+  set heading(numbering:if g("section_numbers",d:true){"1.1"}else{none})
 
   let appendix() = {
     let material=s("appendix")
@@ -185,18 +187,20 @@
   else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
+  else if mode=="graphical-abstract"{set page(width:13cm,height:5cm,margin:0pt,numbering:none);show image:set image(width:100%,height:100%,fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
+  else if mode=="cover"{first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else {
-    first-title()
+    if available("abbreviations"){first-title(t:[#title#footnote(s("abbreviations"))])}else{first-title()}
     if named{ident()}
     abstract()
     let manuscript()={flow(s("body"));s("tables");s("figures");appendix()}
-    if mode=="manuscript"{figures-only(manuscript())}else{manuscript()}
+    if mode=="manuscript" and g("figures_placement",d:"separate")=="separate"{figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
     ai-statement()
     refs()
-    if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights")}
+    if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract");if named{section("Cover letter","cover-letter")}}
   }
 
   // Non-empty sections left out of a submission variant must remain findable.
@@ -207,6 +211,8 @@
     let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
     if omitted-slot("supplement") {omission-notice(localized("Supplementary material is submitted separately.","补充材料另行提交。","補充資料另行提交。"))}
     if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately.","研究亮点另行提交。","研究亮點另行提交。"))}
+    if omitted-slot("graphical-abstract"){omission-notice(localized("The graphical abstract is submitted separately.","图形摘要另行提交。","圖形摘要另行提交。"))}
+    if named and omitted-slot("cover-letter"){omission-notice(localized("The cover letter is submitted separately.","投稿信另行提交。","投稿信另行提交。"))}
     if named and omitted-slot("biography"){omission-notice([Author biographies are supplied as a separate file.])}
     if omitted-slot("supplementary-caption"){omission-notice([Supplementary file captions are supplied with the separate supplement.])}
   }

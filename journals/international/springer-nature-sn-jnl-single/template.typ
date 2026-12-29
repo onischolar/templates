@@ -152,6 +152,7 @@
           }
         }))
       }
+      for a in authors{let orcid=a.at("orcid",default:"");if orcid not in ("",none){align(center,text(size:10pt,[#a.name: ORCID #orcid]))}}
       if "present-address" in slots { align(center, text(size: 10pt, slots.at("present-address"))) }
     }
     if ack-front and named and "acknowledgements" in slots {

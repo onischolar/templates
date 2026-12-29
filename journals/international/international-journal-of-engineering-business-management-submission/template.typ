@@ -8,6 +8,7 @@
   let has(v) = v not in (none, "", [], [ ], ())
   let present(k) = has(s(k))
   let mode = g("document_part", d: "manuscript")
+  let imr = g("submission_profile")=="materials-review"
   let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "manuscript")
   let people = if named {meta.authors} else {()}
   let lead = 8.7pt
@@ -73,11 +74,11 @@
   }
   let declarations() = {
     section("Acknowledgments","acknowledgements")
-    section("Author contributions","author-contributions")
+    if imr{heading(numbering:none)[Author Contributions];if present("author-contributions"){s("author-contributions");parbreak()}}else{section("Author contributions","author-contributions")}
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
       heading(level:2,numbering:none,label)
-      if present(k){s(k)}else{
+      if present(k){s(k)}else if imr and k=="conflicts" and g("no_conflicts",d:false){[The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]}else if imr and k=="funding" and g("no_funding",d:false){[The authors received no financial support for the research, authorship, and/or publication of this article.]}else{
         [Not applicable]
       }
       parbreak()
@@ -93,6 +94,7 @@
     s("body")
     s("figures")
     s("tables")
+    if imr{section("Figure legends","figure-legends")}
   }
   let appendix() = {
     let material = s("appendix")
@@ -117,7 +119,45 @@
       }
     }
   }
-  if mode == "title" {title(); identity(); if named {declarations()}}
+  let figures-file()={
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context{if not query(<imr-hidden-note>).any(m=>m.value==e.note.location()){e}}
+    {
+      show figure.where(kind:image): f=>context{
+        let p=oni-parts(f)
+        if p!=none{
+          let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}
+          pdf.artifact([#metadata((n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<imr-artwork>])
+        }
+      }
+      show figure.where(kind:table):none
+      show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<imr-hidden-note>])}
+      pdf.artifact({s("abstract");s("body");s("figures");s("tables");appendix()})
+    }
+    context for (i,x) in query(<imr-artwork>).map(m=>m.value).enumerate(){
+      if i>0{pagebreak(weak:true)}
+      align(center,x.body)
+      if x.n!=none or x.title!=none{block(width:100%,above:6pt,[#strong[#x.supplement #x.n.] #if x.title!=none{x.title}])}
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      x.footnotes
+    }
+    if present("figure-legends"){section("Figure legends","figure-legends")}
+  }
+  let anonymous-declarations()={
+    heading(numbering:none)[Author Contributions]
+    heading(numbering:none)[Statements and Declarations]
+    for (lab,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")){
+      heading(numbering:none,level:2,lab)
+      let safe=k+"-blind"
+      if present(safe){s(safe)}else if k=="conflicts" and g("no_conflicts",d:false){[The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]}else if k=="funding" and g("no_funding",d:false){[The authors received no financial support for the research, authorship, and/or publication of this article.]}else if k in ("ethics","consent-participate","consent-publication"){[Not applicable]}
+      parbreak()
+    }
+    section("AI use declaration","ai-declaration-blind")
+  }
+  if mode=="figures-file"{figures-file()}
+  else if mode == "title" {title(); identity(); if named {declarations()}}
   else if mode == "cover" {title(t:[Cover letter]);title();identity();if named{s("cover-letter")}}
   else if mode == "supplement" {title(t:[Supplementary material]); title(); s("supplement"); appendix(); if present("supplement") or present("appendix"){refs()}}
   else {
@@ -125,9 +165,8 @@
     if named {identity()}
     main-body()
       appendix()
-      if named {declarations()}
-    section("Data availability (anonymized)","data-availability-blind")
-    section("AI use declaration (anonymized)","ai-declaration-blind")
+      if named {declarations()}else if imr{anonymous-declarations()}
+    if not imr{section("Data availability (anonymized)","data-availability-blind");section("AI use declaration (anonymized)","ai-declaration-blind")}
       refs()
       if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Supplementary material is submitted separately.","补充材料需另行提交。","補充資料須另行提交。")}}
     }

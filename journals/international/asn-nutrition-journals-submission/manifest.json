@@ -1,20 +1,20 @@
 {
   "id": "asn-nutrition-journals-submission",
   "name": {
-    "zh": "The American Journal of Clinical Nutrition, The Journal of Nutrition, Current Developments in Nutrition 投稿稿",
-    "en": "The American Journal of Clinical Nutrition, The Journal of Nutrition, Current Developments in Nutrition Submission Manuscript"
+    "zh": "美国营养学会四刊研究与综述投稿稿",
+    "en": "ASN Nutrition Journals Research and Review Manuscript"
   },
   "description": {
-    "zh": "适用于 The American Journal of Clinical Nutrition, The Journal of Nutrition, Current Developments in Nutrition 的研究论文投稿稿件。",
-    "en": "Research submission manuscript for The American Journal of Clinical Nutrition, The Journal of Nutrition, Current Developments in Nutrition."
+    "zh": "适用于 AJCN、The Journal of Nutrition、Advances in Nutrition 和 Current Developments in Nutrition 的研究与综述投稿。",
+    "en": "Research and review submissions to the four American Society for Nutrition journals."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "the-american-journal-of-clinical-nutrition",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asn-nutrition-journals-submission/references.csl",
   "reference": {
-    "label": "The American Journal of Clinical Nutrition, The Journal of Nutrition, Current Developments in Nutrition – official author instructions",
-    "url": "https://nutrition.org/publications/ajcn-revision-checklist/"
+    "label": "American Society for Nutrition Guide for Authors",
+    "url": "https://legacyfileshare.elsevier.com/promis_misc/asn-guide-for-authors.pdf"
   },
   "params": {
     "short_title": {
@@ -62,7 +62,9 @@
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "legends-file"
       ],
       "default": "review-copy",
       "setup": true,
@@ -70,7 +72,10 @@
         "zh": "稿件模式",
         "en": "Manuscript mode"
       },
-      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "description": {
+        "en": "Submission includes referenced tables and figure legends; original artwork and supplementary data are separate.",
+        "zh": "主稿包含文末表格及图题，原图和补材另交。"
+      },
       "optionLabels": {
         "review-copy": {
           "zh": "完整核查稿",
@@ -83,6 +88,63 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends-file": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Manuscript line numbers",
+        "zh": "主稿行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Required in submission from the abstract to before references; checking copies do not use line numbers.",
+        "zh": "投稿正文从摘要至参考文献前需连续行号；完整核查稿不排行号。"
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者邮箱",
+        "en": "Corresponding email"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding telephone"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "确认未使用",
+          "en": "Confirmed no use"
         }
       }
     }
@@ -90,6 +152,8 @@
   "slotOrder": [
     "correspondence",
     "abbreviations",
+    "disclaimers",
+    "disclaimers-blind",
     "abstract",
     "abstract-background",
     "abstract-objective",
@@ -97,6 +161,7 @@
     "abstract-results",
     "abstract-conclusions",
     "trial-registration",
+    "statement-of-significance",
     "toc-summary",
     "introduction",
     "methods",
@@ -104,10 +169,17 @@
     "body",
     "discussion",
     "author-contributions",
+    "author-contributions-blind",
     "funding",
+    "funding-blind",
     "competing-interests",
+    "competing-interests-blind",
     "acknowledgements",
+    "acknowledgements-blind",
     "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -117,7 +189,19 @@
   "review": {
     "privateFields": [
       "author_degrees",
-      "correspondence_address"
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "disclaimers",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure"
     ]
   },
   "requires": "0.18.4"

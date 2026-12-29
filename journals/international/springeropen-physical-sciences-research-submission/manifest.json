@@ -1,0 +1,155 @@
+{
+  "id": "springeropen-physical-sciences-research-submission",
+  "name": {
+    "zh": "SpringerOpen 理工研究论文投稿稿",
+    "en": "SpringerOpen Physical Sciences Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 PhotoniX 等采用 SpringerOpen Vancouver 引文规范的理工研究论文，双倍行距、连续行页码、完整声明及独立支持材料。",
+    "en": "For PhotoniX physical sciences research submissions with SpringerOpen Vancouver references, double spacing, consecutive line and page numbers, required declarations and separate supporting files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springeropen-physical-sciences-research-submission/citation.csl",
+  "reference": {
+    "label": "PhotoniX Research Submission Guidelines",
+    "url": "https://link.springer.com/journal/43074/submission-guidelines/research"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "正文须带双倍行距与连续行号；附加文件放附录栏后选择独立补材导出。",
+        "en": "Keep double spacing and continuous line numbering in the main manuscript. The Appendix slot contains separately exported additional files."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    },
+    "methods_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法位置",
+        "en": "Methods placement"
+      },
+      "options": [
+        "early",
+        "late"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "引言后",
+          "en": "After Introduction"
+        },
+        "late": {
+          "zh": "结论后",
+          "en": "After Conclusions"
+        }
+      },
+      "default": "early",
+      "description": {
+        "zh": "方法或实验可位于引言后或结论后。",
+        "en": "Place Methods/Experimental after the Introduction or after the Conclusions."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information"
+    ]
+  },
+  "requires": "0.18.4"
+}

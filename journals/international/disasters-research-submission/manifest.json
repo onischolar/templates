@@ -1,0 +1,110 @@
+{
+  "id": "disasters-research-submission",
+  "name": {
+    "zh": "《灾害》研究论文投稿稿",
+    "en": "Disasters Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于灾害研究期刊《Disasters》英文投稿论文。",
+    "en": "Research submissions to Disasters."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/disasters-research-submission/disasters.csl",
+  "reference": {
+    "label": "Disasters Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14677717/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "双匿名投稿另交具名题页；正文随文图表，原图另交。",
+        "en": "Submit the named title page separately. Main manuscript includes inline figures and tables; submit original artwork separately."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "正文含尾注和附录、不含摘要和文献，≤8000词。",
+        "en": "Up to 8,000 words including endnotes and appendices, excluding abstract and references."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-motivation",
+    "abstract-purpose",
+    "abstract-approach-methods",
+    "abstract-findings",
+    "abstract-policy-implications",
+    "practitioner-points",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-writing",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-methods",
+      "ai-writing",
+      "data-availability",
+      "ethics",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address",
+      "phone_fax",
+      "short_title"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  },
+  "id": "journal-of-advanced-research-submission",
+  "name": {
+    "zh": "Journal of Advanced Research 研究论文与综述",
+    "en": "Journal of Advanced Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Advanced Research 研究论文和综述，分段摘要、连续行号、双倍行距、独立具名题页，文末集中表格、图及图题。",
+    "en": "For Journal of Advanced Research articles and reviews, with structured abstracts, double spacing, continuous line numbers, separate named title page and end displays."
+  },
+  "reference": {
+    "label": "Journal of Advanced Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-advanced-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-advanced-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双盲投稿先具名导题页，再开启匿名导主稿。图形摘要、亮点及补材另交。",
+        "en": "Export named title and anonymous main separately. Graphical abstract, highlights and supplementary files are separate."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "title-page",
+        "highlights",
+        "graphical-abstract",
+        "biographies",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address if different from the research affiliation."
+    },
+    "phone_fax": {
+      "type": "string",
+      "label": {
+        "zh": "电话及传真",
+        "en": "Phone and fax"
+      },
+      "description": "Corresponding author phone and fax with country and area codes."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "研究论文五段摘要，综述三段摘要；均≤300词、关键词4–6。",
+        "en": "Original: five-part abstract; review: three-part abstract. Both ≤300 words and 4–6 keywords."
+      },
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "default": "12",
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12pt",
+          "en": "12pt"
+        },
+        "14": {
+          "zh": "14pt",
+          "en": "14pt"
+        }
+      },
+      "description": {
+        "zh": "投稿须知允许12或14磅。",
+        "en": "Choose 12 or 14 points as permitted."
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "description": {
+        "zh": "选择须知允许的字体。",
+        "en": "Choose the required body font."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "投稿主稿须保留连续行号。",
+        "en": "Keep continuous line numbering for the submission manuscript."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "至多80字符。",
+        "en": "Running title, maximum 80 characters."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验在摘要末填写注册号。",
+        "en": "Trial registration identifier for clinical trial, shown at abstract end."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-key-concepts",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "author-biographies",
+    "graphical-abstract",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "cover-letter"
+  ]
+}

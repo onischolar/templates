@@ -1,0 +1,178 @@
+{
+  "id": "information-systems-journal-research-submission",
+  "name": {
+    "zh": "《信息系统杂志》研究论文投稿稿",
+    "en": "Information Systems Journal Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Information Systems Journal 英文研究论文投稿及修回。",
+    "en": "Research article submissions and revision manuscripts for Information Systems Journal."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Information Systems Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652575/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "双匿名题页另交，主稿带图题清单；投稿信填写学术贡献、AI使用与编辑建议。",
+        "en": "Separate named title page and main manuscript with a full legend list; cover letter covers contributions, AI and suggested editors."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-figures",
+        "separate-all"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        }
+      },
+      "description": {
+        "zh": "初投稿图表随文；修回稿图表均另交。",
+        "en": "Initial manuscript: inline artwork. Revision: separate figures and tables."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-summary",
+    "supplement",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

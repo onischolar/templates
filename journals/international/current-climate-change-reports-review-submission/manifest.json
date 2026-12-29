@@ -1,0 +1,214 @@
+{
+  "id": "current-climate-change-reports-review-submission",
+  "name": {
+    "zh": "《当前气候变化报告》综述投稿稿",
+    "en": "Current Climate Change Reports — Review manuscript"
+  },
+  "description": {
+    "zh": "适用于 Current Climate Change Reports 综述及特邀评论，采用现行投稿须知的 Springer Basic 数字引文。",
+    "en": "Review Articles and Invited Commentaries for Current Climate Change Reports, using the official Springer Basic numbered reference format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-climate-change-reports-review-submission/citation.csl",
+  "reference": {
+    "label": "Current Climate Change Reports Submission Guidelines",
+    "url": "https://www.springer.com/journal/40641/submission-guidelines"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Show line numbers for review.",
+      "default": false
+    },
+    "na_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "资助不适用",
+        "en": "Funding not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "利益冲突不适用",
+        "en": "Competing interests not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_ethics": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理不适用",
+        "en": "Ethics approval not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_consent_publication": {
+      "type": "boolean",
+      "label": {
+        "zh": "出版同意不适用",
+        "en": "Consent for publication not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_data_availability": {
+      "type": "boolean",
+      "label": {
+        "zh": "数据不适用",
+        "en": "Data availability not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_materials_availability": {
+      "type": "boolean",
+      "label": {
+        "zh": "材料不适用",
+        "en": "Materials availability not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_code_availability": {
+      "type": "boolean",
+      "label": {
+        "zh": "代码不适用",
+        "en": "Code availability not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "na_author_contribution": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者贡献不适用",
+        "en": "Author contributions not applicable"
+      },
+      "description": "Select only if this declaration does not apply to the manuscript.",
+      "default": false
+    },
+    "equal_contribution_text": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献说明",
+        "en": "Equal contribution note"
+      },
+      "description": "Wording for the authors marked as equal contributors.",
+      "default": "These authors contributed equally to this work."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle of the manuscript.",
+      "default": ""
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行距",
+        "en": "Review spacing"
+      },
+      "description": "Use the manuscript review spacing.",
+      "default": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "综述或特邀评论。",
+        "en": "Review Article or Invited Commentary."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文附录保留在主稿；独立补充材料填写补材栏并单独导出。",
+        "en": "Article appendices stay in the manuscript. Enter supporting material in its slot and export it separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "abstract",
+    "abstract-purpose-review",
+    "abstract-recent-findings",
+    "abstract-summary",
+    "body",
+    "supplementary-information",
+    "declarations",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "consent-publication",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "supporting-information",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "declarations",
+      "author-contributions"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "nature-cities-article-initial-submission",
+  "name": {
+    "zh": "Nature Cities（原创研究初投稿）",
+    "en": "Nature Cities (Article initial submission)"
+  },
+  "description": {
+    "zh": "适用于 Nature Cities 原创研究 Article 初次投稿。",
+    "en": "Initial original research Article manuscript for Nature Cities."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Nature Cities · Preparing your material",
+    "url": "https://www.nature.com/natcities/submission-guidelines/preparing-your-submission"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nature-cities-article-initial-submission/citation-locator.csl",
+  "review": {
+    "privateFields": [
+      "funding",
+      "contributions",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "correspondence",
+      "present-addresses",
+      "data-availability",
+      "ai-declaration",
+      "code-availability",
+      "additional-information",
+      "cover-letter",
+      "related-manuscripts",
+      "prior-editor-discussions",
+      "reviewer-suggestions"
+    ]
+  },
+  "slotOrder": [
+    "present-addresses",
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "anonymous-data-availability",
+    "code-availability",
+    "code-availability-blind",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "additional-information",
+    "correspondence",
+    "extended-data",
+    "appendix",
+    "supplementary-information",
+    "cover-letter",
+    "related-manuscripts",
+    "prior-editor-discussions",
+    "reviewer-suggestions"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含方法与扩展数据；投稿信和补充资料另交。投稿信请关闭匿名。",
+        "en": "Main includes Methods and Extended Data. Export cover letter and supplementary information separately; turn anonymity off for the letter."
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  }
+}

@@ -33,7 +33,8 @@
         "biography",
         "figures",
         "captions",
-        "graphical-abstract"
+        "graphical-abstract",
+        "cover"
       ],
       "optionLabels": {
         "manuscript": {
@@ -71,11 +72,15 @@
         "graphical-abstract": {
           "zh": "图形摘要",
           "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       },
       "description": {
-        "zh": "双盲：关闭匿名导题页，开启匿名导主稿与补材。亮点、图形摘要、原图及作者简介分别提交。",
-        "en": "Export named title page and anonymous main separately. Supply highlights, graphical abstract, artwork and author biographies separately."
+        "zh": "题页和主稿分别导出；图件、亮点、图摘、作者简介及投稿信另交。",
+        "en": "Export named title and anonymous main separately; supply artwork, highlights, graphical abstract, biographies and cover letter as needed."
       },
       "setup": true
     },
@@ -136,6 +141,117 @@
         "zh": "无利益冲突时选择无，否则在声明栏目填写。",
         "en": "Select none only if no conflicts exist; otherwise supply the declaration."
       }
+    },
+    "cover_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数（不含文献）",
+        "en": "Word count excluding references"
+      },
+      "description": {
+        "zh": "投稿信中填写不含参考文献的稿件总词数。",
+        "en": "Total manuscript words excluding references, for the cover letter."
+      }
+    },
+    "cover_figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "description": {
+        "zh": "填写稿件图的数量（没有则填0）。",
+        "en": "Number of figures in the manuscript; enter 0 if none."
+      }
+    },
+    "cover_table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "description": {
+        "zh": "填写稿件表格数量（没有则填0）。",
+        "en": "Number of tables in the manuscript; enter 0 if none."
+      }
+    },
+    "cover_reference_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文献数",
+        "en": "Number of references"
+      },
+      "description": {
+        "zh": "填写参考文献条目总数（没有则填0）。",
+        "en": "Total reference-list entries; enter 0 if none."
+      }
+    },
+    "page_margin": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Page margins"
+      },
+      "options": [
+        "inch",
+        "25mm"
+      ],
+      "default": "inch",
+      "optionLabels": {
+        "inch": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "25mm": {
+          "zh": "25 毫米",
+          "en": "25 mm"
+        }
+      },
+      "description": {
+        "zh": "IJPM 选择25毫米，其他期刊按须知。",
+        "en": "Choose 25 mm for IJPM; follow the target journal's guide."
+      }
+    },
+    "cover_count_style": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信计数",
+        "en": "Cover letter counts"
+      },
+      "options": [
+        "four",
+        "word-only"
+      ],
+      "default": "four",
+      "optionLabels": {
+        "four": {
+          "zh": "字数、图、表、文献数",
+          "en": "Word, figure, table and reference counts"
+        },
+        "word-only": {
+          "zh": "仅字数",
+          "en": "Word count only"
+        }
+      },
+      "description": {
+        "zh": "IJPM 仅印字数，GFS 印四项。",
+        "en": "Word count only for IJPM; four counts for GFS."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": {
+        "zh": "JEL 分类代码，例如 D12、I21。",
+        "en": "JEL classification codes, e.g. D12, I21."
+      }
     }
   },
   "slotOrder": [
@@ -164,7 +280,8 @@
     "ai-declaration-blind",
     "data-availability-blind",
     "biography",
-    "graphical-abstract"
+    "graphical-abstract",
+    "cover-letter"
   ],
   "review": {
     "privateSlots": [
@@ -179,10 +296,15 @@
       "funding",
       "data-availability",
       "biography",
-      "ai-declaration"
+      "ai-declaration",
+      "cover-letter"
     ],
     "privateFields": [
-      "correspondence_address"
+      "correspondence_address",
+      "cover_word_count",
+      "cover_figure_count",
+      "cover_table_count",
+      "cover_reference_count"
     ]
   },
   "requires": "0.18.4"

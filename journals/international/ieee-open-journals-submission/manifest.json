@@ -1,0 +1,152 @@
+{
+  "id": "ieee-open-journals-submission",
+  "name": {
+    "en": "IEEE Open Journals Manuscript",
+    "zh": "IEEE 开放获取期刊投稿稿"
+  },
+  "description": {
+    "zh": "适用于采用 IEEE Open Journals 统一格式的开放获取期刊研究论文与综述投稿。",
+    "en": "For research and review submissions using the IEEE Open Journals article format."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Open Journal of the Communications Society – Policies and Guidelines",
+    "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/policies-guidelines"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "response",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "独立审稿回复",
+          "en": "Separate response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main, complete proof, response or separate files. OJ-COMS: explain individual author contributions and justify more than ten authors.",
+        "zh": "选择主稿或分件。OJ-COMS 须说明作者贡献，超过10位作者说明理由。"
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "en": "First-page funding or author note",
+        "zh": "首页资助或作者说明"
+      },
+      "description": "Additional first-page note, if applicable."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "survey"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "研究论文"
+        },
+        "survey": {
+          "en": "Survey paper",
+          "zh": "综述论文"
+        }
+      },
+      "description": {
+        "zh": "研究论文或综述。",
+        "en": "Original research or survey and review."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

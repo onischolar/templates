@@ -1,0 +1,128 @@
+{
+  "id": "acs-catalysis-submission",
+  "name": {
+    "zh": "ACS Catalysis 投稿稿",
+    "en": "ACS Catalysis manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Catalysis 的研究论文和综述投稿稿，包括独立支持材料与目录图。",
+    "en": "For ACS Catalysis articles and reviews, with separate supporting information, cover letter and TOC graphic."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-catalysis-submission/citation-locator.csl",
+  "reference": {
+    "label": "ACS Catalysis Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=accacs"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Export main, supporting information, TOC graphic, cover letter, or complete review copy.",
+        "zh": "导出主稿、补充信息、目录图、投稿信或完整核对稿。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "number_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Number headings",
+        "zh": "标题编号"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "methods_before_results": {
+      "type": "boolean",
+      "label": {
+        "en": "Methods before main text",
+        "zh": "方法在正文前"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "data-availability",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "abbreviations",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

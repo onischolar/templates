@@ -1,0 +1,164 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  },
+  "id": "interdisciplinary-materials-submission",
+  "name": {
+    "zh": "Interdisciplinary Materials 期刊投稿稿",
+    "en": "Interdisciplinary Materials Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Interdisciplinary Materials 研究论文、综述与短篇稿件，AMA 上标引文、统计分析，文末表格和图说明，以及独立投稿信、目录图和支持材料。",
+    "en": "For Interdisciplinary Materials research articles, reviews and short communications, with AMA superscript references, statistical analysis, end tables and figure legends, separate cover letter, TOC artwork and supporting information."
+  },
+  "reference": {
+    "label": "Interdisciplinary Materials Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2767441x/homepage/author-guidelines"
+  },
+  "citationStyle": "american-medical-association-10th-edition",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题页及文末表格、图说明和图件；投稿信、目录图和支持材料独立导出。普通研究、综述摘要不超过260词，关键词3–6个。",
+        "en": "Main includes tables, legends and artwork. Export cover letter, TOC artwork and supporting information separately. Abstract ≤260 words."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "figures",
+        "tables",
+        "cover-letter",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "Table of contents graphic"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "填写有当前地址变动的作者姓名及其邮政地址。",
+        "en": "Author name and current postal address if different from the original affiliation."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于40字符的短题，印在题页。",
+        "en": "Running title of fewer than 40 characters, printed on the title page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "contact-details",
+    "anonymous-competing-interests",
+    "anonymous-ai-declaration",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "experimental-methods",
+    "statistical-analysis",
+    "toc-graphic",
+    "cover-letter",
+    "author-biographies"
+  ]
+}

@@ -126,12 +126,66 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   part("trial-registration","Trial registration")
-  part("introduction","Introduction")
-  part("methods","Methods")
-  part("results","Results")
-  if has("body") { slot("body"); parbreak() }
-  part("discussion","Discussion")
-  part("conclusions","Conclusions")
+  let early = true
+  let ordered = (("introduction","Introduction"),)
+  if early {ordered.push(("methods","Methods"))}
+  ordered += (("results","Results"),("discussion","Discussion"),("conclusions","Conclusions"))
+  if not early {ordered.push(("methods","Methods"))}
+  let keys=ordered.map(x=>x.first())
+  let match-head(h)={
+    if h==none{return ()}
+    let label=lower(h.body.at("text",default:""))
+    if label in ("results and discussion","results & discussion","results/discussion"){return ("results","discussion")}
+    let aliases=(background:"introduction","materials and methods":"methods","experimental":"methods","experimental section":"methods","methods/experimental":"methods","methodology":"methods",conclusion:"conclusions","discussion and conclusions":"discussion")
+    if label in ("discussion and conclusion","discussion and conclusions"){return ("discussion","conclusions")}
+    let k=aliases.at(label,default:label)
+    if k in keys{(k,)}else{()}
+  }
+  let doc=slot("body")
+  let groups=()
+  let group=(head:none,items:())
+  for n in if has("body"){doc.at("children",default:(doc,))}else{()}{
+    if n.func()==heading and n.depth==1{
+      if group.head!=none or group.items.len()>0{groups.push(group)}
+      group=(head:n,items:())
+    }else{group.items.push(n)}
+  }
+  if group.head!=none or group.items.len()>0{groups.push(group)}
+  let represented=groups.map(g=>match-head(g.head)).flatten()
+  if represented.len()==0 {
+    part("introduction","Introduction")
+    if early {part("methods","Methods")}
+    part("results","Results")
+    if has("body"){doc;parbreak()}
+    part("discussion","Discussion")
+    part("conclusions","Conclusions")
+    if not early{part("methods","Methods")}
+  }else{
+    let known=groups.filter(g=>match-head(g.head).len()>0).sorted(key:g=>calc.min(..match-head(g.head).map(k=>keys.position(x=>x==k))))
+    let cursor=0
+    let rebuilt=()
+    for g in groups{
+      if match-head(g.head).len()>0{rebuilt.push(known.at(cursor));cursor+=1}else{rebuilt.push(g)}
+    }
+    let emitted=()
+    for g in rebuilt{
+      let matched=match-head(g.head)
+      if matched.len()>0{
+        let at=calc.min(..matched.map(k=>keys.position(x=>x==k)))
+        for (k,t) in ordered.slice(0,at){
+          if k not in represented and k not in emitted and has(k){part(k,t);emitted.push(k)}
+        }
+      }
+      if g.head!=none{g.head}
+      for k in matched{
+        if k not in emitted and has(k){slot(k);parbreak()}
+      }
+      g.items.join()
+      emitted+=matched
+      parbreak()
+    }
+    for (k,t) in ordered{if k not in emitted and has(k){part(k,t)}}
+  }
   part("abbreviations","Abbreviations")
   let decls = (
     ("ethics", "Ethics approval and consent to participate", false),

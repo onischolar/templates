@@ -3,11 +3,14 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let photonics=get("submission_profile")=="photonics"
   let people=if meta.is_blind{()}else{meta.authors}
   let support=get("output_part")=="supporting"
   let complete=get("output_part")=="complete"
   let has(k)=slots.at(k,default:none) not in (none,[],[ ])
-  let is-cor(a)=a.at("corresponding",default:a.at("email",default:"")!="")
+  let explicit=people.filter(a=>a.at("corresponding",default:false))
+  let eligible=people.filter(a=>a.at("email",default:"")!="")
+  let is-cor(a)=if photonics{if explicit.len()>0{a in explicit}else{eligible.len()>0 and a==eligible.first()}}else{a.at("corresponding",default:a.at("email",default:"")!="")}
   let initialed(n)={
     let words=n.split(" ").filter(s=>s!="")
     if words.len()<=1{n}
@@ -36,12 +39,21 @@
       else{
         for u in ua{
           let p=people.filter(a=>u in membership(a))
-          let emails=p.filter(a=>is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+          let emails=p.filter(a=>photonics or is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
           block(width:100%,below:4pt,text(size:10pt,[#p.map(a=>initialed(a.name)).join(", ")#linebreak()#u#if emails.len()>0{[#linebreak()E-mail: #emails.map(e=>link("mailto:"+e,e)).join([; ])]}]))
         }
-        let other=people.filter(a=>membership(a).len()==0 and is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+        let other=people.filter(a=>membership(a).len()==0 and (photonics or is-cor(a))).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
         if other.len()>0{block(width:100%,below:4pt,text(size:10pt,[E-mail: #other.map(e=>link("mailto:"+e,e)).join([; ])]))}
       }
+    }
+  }
+  if photonics and not support {
+    for a in people{let o=a.at("orcid",default:"");if o not in ("",none){block(width:100%,text(size:10pt,[#a.name: ORCID #o]))}}
+    if not meta.is_blind and get("funding")!=""{block(width:100%,[*Funding statement:* #get("funding")])}
+    for (label,k) in (([Data Availability Statement],"data-availability"),([Conflict of Interest],"conflict-of-interest"),([Ethics Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){
+      let key=if meta.is_blind{k+"-blind"}else{k}
+      let v=slots.at(key,default:none)
+      if v not in (none,[],[ ]){block(width:100%,[#strong(label) #v])}
     }
   }
   if not support{
@@ -72,7 +84,7 @@
         let prior=counter(footnote).get().first()
         let prior-table=table-notes.get().first()
         counter(footnote).update(prior-table)
-        {set footnote(numbering:"a)");t}
+        {set footnote(numbering:if photonics{"i)"}else{"a)"});t}
         table-notes.update(prior-table+n)
         counter(footnote).update(prior)
       }
@@ -92,18 +104,17 @@
   else{slots.body}
   if not support{
     section([Experimental Section],"experimental-methods")
-    section([Ethics Statement],"ethics-statement")
+    if not photonics{section([Ethics Statement],"ethics-statement")}
     section([Supporting Information],"supporting-note")
     if not complete and has("supporting-information"){
-      block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information: Export separately using Export file → Separate supporting information.]))
+      block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information is supplied separately.]))
     }
-    if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
+    if not meta.is_blind and ("acknowledgements" in slots or (not photonics and get("funding")!="")){
       heading[Acknowledgements]
       if "acknowledgements" in slots{slots.acknowledgements}
-      if get("funding")!=""{parbreak();get("funding")}
+      if not photonics and get("funding")!=""{parbreak();get("funding")}
     }
-    section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"})
-    section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})
+    if not photonics{section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"});section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})}
   }
   if "appendix" in slots and (not support or "supporting-information" not in slots){slots.appendix}
   if slots.bibliography!=none and slots.bibliography!=[]{

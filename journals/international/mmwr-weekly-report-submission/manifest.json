@@ -1,0 +1,205 @@
+{
+  "id": "mmwr-weekly-report-submission",
+  "name": {
+    "zh": "CDC《发病率与死亡率周报》投稿稿",
+    "en": "Morbidity and Mortality Weekly Report (MMWR Weekly) Manuscript"
+  },
+  "description": {
+    "zh": "适用于 MMWR Weekly 完整报告、暴发调查、政策说明和现场报告投稿。",
+    "en": "Full reports, outbreak reports, policy notes and Notes from the Field for MMWR Weekly."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mmwr-weekly-report-submission/references.csl",
+  "reference": {
+    "label": "MMWR Weekly Instructions for Authors",
+    "url": "https://www.cdc.gov/mmwr/author_guide.html"
+  },
+  "params": {
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Text file contains author details, references, footnotes and summary. Tables, figures, boxes and supporting files are separate.",
+        "zh": "正文含署名、文献、注释及摘要框；表格、图件、框文及补材分别另交。"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "tables",
+        "boxes",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "boxes": {
+          "en": "Separate boxes",
+          "zh": "独立框文"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按署名顺序用分号隔开，例如 MD; PhD。",
+        "en": "Separate academic degrees in byline order, e.g., MD; PhD."
+      }
+    },
+    "report_type": {
+      "type": "string",
+      "default": "full",
+      "setup": true,
+      "label": {
+        "en": "Report type",
+        "zh": "报告类型"
+      },
+      "description": {
+        "en": "Full, outbreak and policy reports have an unstructured abstract; Notes from the Field omit it.",
+        "zh": "完整、暴发与政策报告采用非结构摘要，现场报告无需摘要。"
+      },
+      "options": [
+        "full",
+        "outbreak",
+        "policy",
+        "field"
+      ],
+      "optionLabels": {
+        "full": {
+          "en": "Full Report",
+          "zh": "完整报告"
+        },
+        "outbreak": {
+          "en": "Outbreak Report",
+          "zh": "暴发调查"
+        },
+        "policy": {
+          "en": "Policy Note",
+          "zh": "政策说明"
+        },
+        "field": {
+          "en": "Notes from the Field",
+          "zh": "现场报告"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "group-members",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "bibliography",
+    "summary-box",
+    "summary-known",
+    "summary-added",
+    "summary-implications",
+    "figures",
+    "figure-legends",
+    "tables",
+    "boxes",
+    "cover-letter",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "group-members",
+      "cover-letter"
+    ]
+  }
+}

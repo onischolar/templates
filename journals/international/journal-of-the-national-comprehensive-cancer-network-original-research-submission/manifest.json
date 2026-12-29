@@ -1,0 +1,205 @@
+{
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "id": "journal-of-the-national-comprehensive-cancer-network-original-research-submission",
+  "name": {
+    "zh": "《美国国家综合癌症网络杂志》原创研究投稿稿",
+    "en": "Journal of the National Comprehensive Cancer Network Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of the National Comprehensive Cancer Network 原创卫生服务研究投稿。",
+    "en": "For Original Health Services Research submitted to the Journal of the National Comprehensive Cancer Network."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-national-comprehensive-cancer-network-original-research-submission/citation.csl",
+  "reference": {
+    "label": "JNCCN Instructions for Authors",
+    "url": "https://www.editorialmanager.com/jnccn/account/Au%20instructions%202017.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿。题页、摘要、正文、图表、致谢、声明与补材可分件；作者协议须在期刊系统填写。",
+        "en": "Complete review copy by default. Separately export title, abstract, manuscript, figures, tables, acknowledgments, agreement and supplement."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "abstract",
+        "figures",
+        "tables",
+        "acknowledgements-file",
+        "agreement",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "agreement": {
+          "zh": "作者声明",
+          "en": "Author declaration notes"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "acknowledgements-file": {
+          "zh": "致谢",
+          "en": "Acknowledgments"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址，每人用分号隔开。",
+        "en": "Author full name | current address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "原著正文最多2750词。",
+        "en": "Original Research manuscript word count (maximum 2,750 words)."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册编号。",
+        "en": "Clinical trial registration identifier."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "用于页眉的简短题名，不超过40字符。",
+        "en": "Brief running title, maximum 40 characters."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "author-contributions",
+    "credit",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "disclaimer",
+    "previous-presentation",
+    "author-agreement",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "disclaimer",
+      "previous-presentation",
+      "author-agreement"
+    ]
+  }
+}

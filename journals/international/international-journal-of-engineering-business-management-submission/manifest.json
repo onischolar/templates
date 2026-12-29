@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "sage-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-engineering-business-management-submission/citation.csl",
   "reference": {
     "label": "International Journal of Engineering Business Management Submission Guidelines",
     "url": "https://journals.sagepub.com/author-instructions/ENB"
@@ -29,7 +29,8 @@
         "title",
         "review-copy",
         "supplement",
-        "cover"
+        "cover",
+        "figures-file"
       ],
       "optionLabels": {
         "manuscript": {
@@ -51,13 +52,67 @@
         "cover": {
           "zh": "投稿信",
           "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure review file"
         }
       },
       "setup": true,
       "description": {
-        "zh": "选择导出主稿或题名页；独立补充材料另交。",
-        "en": "Choose the manuscript or a separate title page. Use Separate supplementary material for supplements."
+        "zh": "主稿保正文；题页、图件、补材和投稿信可分别导出。",
+        "en": "Export main manuscript, title page, figure review copy, supplement or cover letter separately."
       }
+    },
+    "submission_profile": {
+      "type": "string",
+      "label": {
+        "zh": "投稿规范",
+        "en": "Submission format"
+      },
+      "description": {
+        "zh": "IMR特邀综述选材料综述格式，匿名正文保留声明标题。",
+        "en": "For commissioned IMR reviews, choose Materials Review to retain required anonymous-safe declaration headings."
+      },
+      "options": [
+        "standard",
+        "materials-review"
+      ],
+      "default": "standard",
+      "optionLabels": {
+        "standard": {
+          "zh": "标准投稿",
+          "en": "Standard submission"
+        },
+        "materials-review": {
+          "zh": "材料综述（IMR）",
+          "en": "Materials review (IMR)"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅在作者确认时选择。",
+        "en": "Select only when the authors confirm this statement."
+      },
+      "default": false
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在作者确认时选择。",
+        "en": "Select only when the authors confirm this statement."
+      },
+      "default": false
     }
   },
   "slotOrder": [
@@ -82,7 +137,13 @@
     "data-availability-blind",
     "ai-declaration-blind",
     "supplement",
-    "cover-letter"
+    "cover-letter",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "figure-legends"
   ],
   "review": {
     "privateSlots": [

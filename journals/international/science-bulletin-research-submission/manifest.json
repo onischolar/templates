@@ -1,0 +1,200 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address",
+      "phone_fax"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "ethics-statement"
+    ]
+  },
+  "id": "science-bulletin-research-submission",
+  "name": {
+    "zh": "Science Bulletin（科学通报英文版）投稿稿",
+    "en": "Science Bulletin Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Science Bulletin 研究论文、综述及短报，支持具名主稿、集中图题与表格、独立原图、投稿信、补充材料及返修说明。",
+    "en": "For Science Bulletin articles, reviews and short communications, with grouped figure captions and tables, separate artwork, cover letter, supplementary files and revision response."
+  },
+  "reference": {
+    "label": "Science Bulletin Guide for Authors (2025)",
+    "url": "https://files.sciengine.com/gridfs/1872575225690849280/ScienceBulletin-GuideforAuthors-2025.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-bulletin-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿将图题与表格集中于文末，原图、补材、投稿信及返修说明可独立导出。",
+        "en": "Main groups captions and tables at the end; export artwork, supplement, cover letter and reviewer response separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "captions",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "返修说明",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address if different from the research affiliation."
+    },
+    "phone_fax": {
+      "type": "string",
+      "label": {
+        "zh": "电话及传真",
+        "en": "Phone and fax"
+      },
+      "description": "Corresponding author phone and fax with country and area codes."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论文和综述摘要≤250词、关键词4–6个。短报无需摘要与关键词。",
+        "en": "Articles and reviews: abstract ≤250 words, 4–6 keywords. Short communications do not require either."
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短报",
+          "en": "Short communication"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "用于投稿信的稿件总词数。",
+        "en": "Enter the total manuscript word count for the cover letter."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "data-availability",
+    "anonymous-data-availability",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ]
+}

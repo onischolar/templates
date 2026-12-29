@@ -1,0 +1,129 @@
+{
+  "id": "acs-nano-submission",
+  "name": {
+    "zh": "ACS Nano 投稿稿",
+    "en": "ACS Nano manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Nano 的研究论文和综述投稿稿，包括独立支持材料与目录图。",
+    "en": "For ACS Nano articles and reviews, with separate supporting information, cover letter and TOC graphic."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-nano-submission/citation-locator.csl",
+  "reference": {
+    "label": "ACS Nano Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=ancac3"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Export main, supporting information, TOC graphic, cover letter, or complete review copy.",
+        "zh": "导出主稿、补充信息、目录图、投稿信或完整核对稿。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "toc_width_in": {
+      "type": "number",
+      "label": {
+        "en": "TOC graphic width",
+        "zh": "目录图宽（英寸）"
+      },
+      "default": 3.25
+    },
+    "toc_height_in": {
+      "type": "number",
+      "label": {
+        "en": "TOC graphic height",
+        "zh": "目录图高（英寸）"
+      },
+      "default": 1.75
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "data-availability",
+    "vocabulary",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "abbreviations",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

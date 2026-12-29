@@ -1,0 +1,75 @@
+{
+  "id": "transactions-association-computational-linguistics-submission",
+  "name": {
+    "zh": "《计算语言学协会会刊》投稿稿",
+    "en": "Transactions of the Association for Computational Linguistics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 TACL 匿名审稿、具名终稿及双倍行距校编辑稿。",
+    "en": "For TACL research submissions, camera-ready manuscripts and double-spaced copyediting versions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/transactions-association-computational-linguistics-submission/references.csl",
+  "reference": {
+    "label": "TACL Author Guidelines and Formatting Instructions",
+    "url": "https://transacl.org/index.php/tacl/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "description": {
+        "zh": "投稿稿每张图表须有题名，首页不排图表。另可导出终稿、双倍行距校编辑稿和独立附录。",
+        "en": "Caption every figure/table; none on page 1. Choose submission, camera-ready, double-spaced copyediting, or appendix."
+      },
+      "default": "submission",
+      "setup": true,
+      "options": [
+        "submission",
+        "final",
+        "copyedit",
+        "appendix"
+      ],
+      "optionLabels": {
+        "submission": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "final": {
+          "en": "Camera-ready manuscript",
+          "zh": "终稿"
+        },
+        "copyedit": {
+          "en": "Double-spaced copyediting",
+          "zh": "双倍行距校编辑稿"
+        },
+        "appendix": {
+          "en": "Appendix for separate publication",
+          "zh": "独立出版附录"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-considerations",
+    "ethics-considerations-blind",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics-considerations"
+    ]
+  },
+  "requires": "0.19.0"
+}

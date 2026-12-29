@@ -1,0 +1,138 @@
+{
+  "id": "accounts-of-chemical-research-submission",
+  "name": {
+    "zh": "ACS 研究述评（Accounts）投稿稿",
+    "en": "ACS Accounts manuscript with illustrated Conspectus"
+  },
+  "description": {
+    "zh": "适用于 Accounts of Chemical Research 和 Accounts of Materials Research 的受邀研究述评全文，包括概要及作者简介。",
+    "en": "For invited full Accounts in Accounts of Chemical Research and Accounts of Materials Research, with illustrated Conspectus and author biographies."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/accounts-of-chemical-research-submission/citation-locator.csl",
+  "reference": {
+    "label": "Accounts of Chemical Research Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=achre4"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Conspectus 400–500 words + graphic. ACR: 5,000 words, 2–4 Key References. AMR: 6,000 words, no Key References. Cover/word count separate.",
+        "zh": "概要400–500词附图；ACR限5000词、关键文献2–4篇；AMR限6000词、无需关键文献。投稿信和字数声明另交。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        },
+        "cover-letter": {
+          "en": "Cover letter and word count",
+          "zh": "投稿信及字数声明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "number_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Number headings",
+        "zh": "标题编号"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "conspectus-graphic",
+    "key-references",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "author-biographies",
+    "data-availability",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "appendix",
+    "tables",
+    "figures",
+    "supporting-information",
+    "ai-declaration-blind",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "abbreviations",
+    "author-note",
+    "cover-letter",
+    "word-count-statement"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-biographies",
+      "cover-letter",
+      "word-count-statement",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "corresponding_postal_address",
+      "corresponding_phone"
+    ]
+  }
+}

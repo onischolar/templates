@@ -1,0 +1,104 @@
+{
+  "id": "ieee-vehicular-technology-magazine-submission",
+  "name": {
+    "zh": "IEEE 车辆技术杂志投稿稿",
+    "en": "IEEE Vehicular Technology Magazine Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Vehicular Technology Magazine 的技术文章、教程和综述投稿。",
+    "en": "For technical features, tutorials and review submissions to IEEE Vehicular Technology Magazine."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Vehicular Technology Magazine – Submission Guidelines and Word Template",
+    "url": "https://vtsociety.org/publication/vtmagazine/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Choose manuscript, complete review copy, supplement, or cover letter.",
+        "zh": "选择投稿主稿、完整核对稿、补充材料或投稿信。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": {
+        "zh": "论文副题名，与主标题共同构成题名。",
+        "en": "Article subtitle, published alongside the title."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "biography",
+    "author-biographies",
+    "author-note",
+    "contact-details",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-biographies",
+      "author-note",
+      "contact-details",
+      "data-availability"
+    ]
+  }
+}
