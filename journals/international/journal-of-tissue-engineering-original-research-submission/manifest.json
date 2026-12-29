@@ -1,0 +1,169 @@
+{
+  "id": "journal-of-tissue-engineering-original-research-submission",
+  "name": {
+    "zh": "《组织工程杂志》原创研究投稿稿",
+    "en": "Journal of Tissue Engineering Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Tissue Engineering 原创研究论文投稿。",
+    "en": "For original research articles submitted to Journal of Tissue Engineering."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "sage-vancouver",
+  "reference": {
+    "label": "Journal of Tissue Engineering Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/TEJ"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "完整核对稿默认保留图表；补材另交。各声明须填写具体情况或不适用的理由。",
+        "en": "Complete proof includes inline artwork. Supplements are separate. Provide a reason for any inapplicable statement."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-rights",
+    "human-rights-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "human-rights",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

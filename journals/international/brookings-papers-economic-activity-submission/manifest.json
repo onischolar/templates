@@ -1,0 +1,95 @@
+{
+  "id": "brookings-papers-economic-activity-submission",
+  "name": {
+    "zh": "《布鲁金斯经济活动论文集》论文稿",
+    "en": "Brookings Papers on Economic Activity Manuscript"
+  },
+  "description": {
+    "zh": "适用于 BPEA 已接受研究论文及专题短论文。",
+    "en": "For accepted BPEA research papers and thematic short papers."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brookings-papers-economic-activity-submission/references.csl",
+  "reference": {
+    "label": "BPEA Style Guide and Manuscript Template",
+    "url": "https://www.brookings.edu/bpea-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "appendix",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "论文稿"
+        },
+        "appendix": {
+          "en": "Online appendix",
+          "zh": "网络附录"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Paper ≤45 pages, thematic short paper ≤15 pages. The online appendix is separate.",
+        "zh": "研究论文最多45页，专题短文最多15页。附录独立在线出版。"
+      },
+      "setup": true
+    },
+    "conference_season": {
+      "type": "string",
+      "label": {
+        "en": "Conference season",
+        "zh": "会议季次"
+      },
+      "description": {
+        "en": "Header season and year, e.g. SP26.",
+        "zh": "页眉季次与年份，如 SP26。"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Author surnames",
+        "zh": "作者姓氏"
+      },
+      "description": {
+        "en": "Surnames for the running header.",
+        "zh": "页眉显示的作者姓氏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "disclosure",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "disclosure"
+    ]
+  }
+}

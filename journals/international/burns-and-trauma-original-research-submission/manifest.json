@@ -1,0 +1,144 @@
+{
+  "id": "burns-and-trauma-original-research-submission",
+  "name": {
+    "zh": "《Burns & Trauma》烧伤与创伤原创研究投稿稿",
+    "en": "Burns & Trauma Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Burns & Trauma 原创研究论文投稿。",
+    "en": "For original research submitted to Burns & Trauma."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-with-titles",
+  "reference": {
+    "label": "Burns & Trauma Instructions to Authors",
+    "url": "https://academic.oup.com/burnstrauma/pages/General_Instructions"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿；投稿正文含图题和替代文字，原图、题页、亮点及补材分别导出。",
+        "en": "Complete proof default. Main text includes figure legends and alt text. Title page, artwork, highlights and supplements export separately."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "highlights",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作组名",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "合作作者组正式名称。",
+        "en": "Name of a collaborative author group."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "author-information",
+    "group-members",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "highlights",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "group_name"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "author-information",
+      "group-members",
+      "ai-declaration"
+    ]
+  },
+  "class": "article"
+}

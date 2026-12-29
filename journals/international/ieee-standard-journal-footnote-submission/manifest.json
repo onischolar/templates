@@ -29,7 +29,8 @@
         "preview",
         "graphical-abstract",
         "supplement",
-        "cover-letter"
+        "cover-letter",
+        "response-to-reviewers"
       ],
       "default": "main",
       "optionLabels": {
@@ -52,12 +53,16 @@
         "cover-letter": {
           "zh": "投稿信",
           "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
         }
       },
       "setup": true,
       "description": {
-        "zh": "需另交的内容从导出选项选择对应文件查看。",
-        "en": "Main paper, complete proof, cover letter, graphical abstract or supplement. TNSM: mention prior work and extensions in the cover letter."
+        "zh": "分别导出主稿及附件；投稿信说明已有相关工作，修回意见另交。",
+        "en": "Export the main manuscript, cover letter, response or supplement separately. TNSM cover letters should explain prior work and extensions."
       }
     },
     "member_grade": {
@@ -127,13 +132,14 @@
         "en": "IEEE Transactions style"
       },
       "description": {
-        "zh": "TNSRE可采用官方彩色 Alternate Transactions。",
-        "en": "TNSRE provides the colored Alternate Transactions manuscript template."
+        "zh": "TAES 版式采用 1 英寸上下边距、0.7 英寸左右边距；TNSRE 另有 Alternate 版式。",
+        "en": "TAES uses 1-inch top and bottom, 0.7-inch side margins; TNSRE offers Alternate Transactions."
       },
       "default": "standard",
       "options": [
         "standard",
-        "alternate"
+        "alternate",
+        "taes"
       ],
       "optionLabels": {
         "standard": {
@@ -143,6 +149,10 @@
         "alternate": {
           "zh": "彩色Alternate",
           "en": "Alternate Transactions"
+        },
+        "taes": {
+          "zh": "TAES 指定双栏",
+          "en": "TAES specified margins"
         }
       },
       "setup": true
@@ -180,7 +190,8 @@
     "contact-details",
     "biography",
     "author-biographies",
-    "cover-letter"
+    "cover-letter",
+    "response-to-reviewers"
   ],
   "review": {
     "privateFields": [
@@ -197,7 +208,8 @@
       "contact-details",
       "author-biographies",
       "data-availability",
-      "cover-letter"
+      "cover-letter",
+      "response-to-reviewers"
     ]
   }
 }

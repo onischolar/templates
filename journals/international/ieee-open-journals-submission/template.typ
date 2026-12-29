@@ -200,8 +200,8 @@
     if named and has(s("cover-letter")){pagebreak(weak:true);section("cover-letter",[Cover Letter])}
   }else{
     if has(s("reviewer-response")){notice([Response to reviewers is supplied separately.])}
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission.])}
-    if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript.])}
+    if has(s("graphical-abstract")){notice([Graphical abstract is supplied as a separate submission file for peer review.])}
+    if has(s("supplementary")){notice([Supplementary material is supplied as a separate submission file.])}
     if named and has(s("cover-letter")){notice([Cover letter is a separate submission item.])}
   }
 }

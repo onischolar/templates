@@ -44,7 +44,6 @@
     if p.note!=none{p.note}
     p.footnotes
   })
-  show par: p=>{p;[#metadata(none)<tacl-par-end>]}
   show figure: it=>{
     let graphics=query(selector(figure.where(kind:image)).or(figure.where(kind:table)))
     if mode!="appendix" and graphics.len()>0 and graphics.first().location()==it.location(){
@@ -120,7 +119,12 @@
   if meta.keywords_list.len()>0{
     block(above:5pt,text(size:9pt,style:"italic")[Keywords are entered separately in the submission system.])
   }
-  s("body")
+  let body=s("body")
+  let parts=if body.has("children"){body.children}else{(body,)}
+  for part in parts {
+    if part.func()==parbreak {[#metadata(none)<tacl-par-end>]}
+    part
+  }
   let ethics=s(if blind{"ethics-considerations-blind"}else{"ethics-considerations"})
   if has(ethics){heading(numbering:none,[Ethical Considerations]);ethics}
   if not blind and has(s("acknowledgements")){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}

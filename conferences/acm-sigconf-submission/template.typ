@@ -35,23 +35,22 @@
   let isca-mode=venue=="isca" or isca!=""
   let isca-label=if g("isca_year")==""{[ISCA]}else{[ISCA #g("isca_year")]}
   let review=b or g("review_copy")==true
-  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva","chiir")
+  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva","chiir","iticse")
   let pts=if not spaa and (sigmobile or hotnets or sac or venue=="hotos" or ((venue=="ewsn") and b) or (not (venue=="ewsn") and g("body_10pt")==true)){10pt}else{9pt}
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
   let units=authors.map(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")).dedup()
   let aif=if b{[Anonymous Author(s)]}else if g("running_authors")!=""{g("running_authors")}else if names.len()>2{[#names.first() et al.]}else{names.join(", ")}
-  let tif=if g("running_title")==""{paper-title}else{g("running_title")}
   let hline=context if here().page()>1{
     set text(font:if nime{("Linux Biolinum O",)+latin-sans}else if isca-mode{("Linux Libertine O",)+latin-serif}else{latin-sans},size:7pt)
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
     let meeting=if g("meeting_line")!=""{g("meeting_line")}else if isca!=""{isca-label}else{""}
     grid(columns:(1fr,1fr),align:(left,right),column-gutter:14pt,
-      if calc.odd(here().page()){tif}else{meeting},
+      if calc.odd(here().page()){if g("running_title")==""{paper-title}else{g("running_title")}}else{meeting},
       if calc.odd(here().page()){meeting}else if isca!=""{[#isca-label Submission \##isca]}else{aif})
   }
-  let fol=context if (review and not hri and venue not in ("iswc","iva")) or sigmobile or hotnets or spaa or venue in ("ewsn","hotos"){align(center,text(counter(page).display("1"),size:if sigmobile{10pt}else if hotnets{8pt}else{7pt}))}
-  let face=if sac {("Times New Roman",)+latin-serif} else if venue in ("cidr","gecco","icail","hotos") or sigmobile or sigcse or asiaccs or chiir or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode {("Linux Libertine O",)+latin-serif} else {latin-serif.slice(3)}
+  let fol=context if (review and not hri and venue not in ("iswc","iva","iticse")) or sigmobile or hotnets or spaa or venue in ("ewsn","hotos"){align(center,text(counter(page).display("1"),size:if sigmobile{10pt}else if hotnets{8pt}else{7pt}))}
+  let face=if sac {("Times New Roman",)+latin-serif} else if venue in ("cidr","gecco","icail","hotos") or sigmobile or sigcse or asiaccs or chiir or venue in ("icer","iticse") or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode {("Linux Libertine O",)+latin-serif} else {latin-serif.slice(3)}
   set document(title:paper-title,author:if supplement{()}else{names})
   set page(paper:if nime{"a4"}else{"us-letter"},margin:if nime{(x:53.8pt,top:82pt,bottom:76pt)}else if hotnets{(x:53.8pt,top:56.8pt,bottom:72.7pt)}else if sigmobile{(x:54pt,top:63pt,bottom:63pt)}else if venue=="hotos"{(x:54pt,top:54pt,bottom:54pt)}else if sac or (venue=="ewsn") {(x:54pt,top:72pt,bottom:72pt)}else{(x:54pt,top:82pt,bottom:74pt)},columns:2,header:if sigmobile or hotnets or venue=="hotos" or supplement{none}else{hline},header-ascent:15pt,footer:fol,footer-descent:if hotnets{-12pt}else{6pt},background:if venue=="icdcn" and b and not supplement{pdf.artifact(align(center+horizon,rotate(-45deg,text(size:36pt,fill:luma(90%),align(center,[Unpublished working draft. #linebreak() Not for distribution.])))))}else{none},numbering:none)
   set columns(gutter:if (venue=="ewsn"){18pt}else if venue=="hotos"{.33in}else if hotnets or nime{23.9pt}else{24pt})
@@ -61,7 +60,7 @@
   let front={
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
     if hotnets {v(23pt)}
-    align(center,text(paper-title,size:if hotnets{20.66pt}else{17.2pt},font:if sac{face}else if venue in ("cidr","icail","hotos") or sigmobile or sigcse or asiaccs or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode{("Linux Biolinum O",)+latin-sans}else{latin-sans},weight:"bold",hyphenate:venue!="ewsn"))
+    align(center,text(paper-title,size:if hotnets{20.66pt}else{17.2pt},font:if sac{face}else if venue in ("cidr","icail","hotos") or sigmobile or sigcse or asiaccs or venue=="icer" or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode{("Linux Biolinum O",)+latin-sans}else{latin-sans},weight:"bold",hyphenate:venue!="ewsn"))
     if hpdc {
       align(center,text(size:17.2pt,font:latin-sans,weight:"bold",if g("hpdc_paper_type")=="tools"{[Paper Type: Tools, Data, and Operational Experience Paper]}else{[Paper Type: Regular]}))
     }
@@ -174,7 +173,7 @@
     }))
   } else if g("reference_format")!="" and not b and not hotnets and not nime and not (venue=="ewsn") {section([ACM Reference Format:],g("reference_format"))}
   else if chiir and not b {section([ACM Reference Format:],text(size:9pt)[#if names.len()>0 { [#names.join(", "). ] }#paper-title. ACM publication details to be supplied.])}
-  if not b and not hotnets and not (venue=="ewsn") and (g("publication_footer")!="" or asiaccs or nime or chiir){
+  if not b and not hotnets and not (venue=="ewsn") and (venue!="cidr" or cidr-final) and (g("publication_footer")!="" or asiaccs or nime or chiir){
     place(bottom+left,scope:"column",float:true,clearance:4pt,block(width:100%,{
       set text(size:if sigmobile{10pt}else{7pt})
       set par(first-line-indent:0pt,justify:false,leading:1.5pt,spacing:1.5pt)
@@ -200,16 +199,17 @@
     }
   }
   run(slots.body)
-  if not (asiaccs or codaspy) and slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"}, default: []) != [] { if nime {heading[Ethical Standards];slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"})}else{section([Ethical Considerations], slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"}))} }
+  let ethics=slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"},default:[])
   let ai=slots.at("ai-use",default:[])
-  if not (secdev or spaa or venue=="cf") and ai != [] { section([AI Use],ai) }
+  if nime {heading[Ethical Standards];ethics;if ai!=[]{if ethics!=[]{parbreak()};ai}}else if not (asiaccs or codaspy) and ethics!=[]{section([Ethical Considerations],ethics)}
+  if not (secdev or spaa or nime or venue=="cf") and ai != [] { section([AI Use],ai) }
   let data=slots.at(if b {"data-availability-blind"}else{"data-availability"},default:[])
   if not asiaccs and data != [] { section([Data Availability],data) }
   if b and sigcse and meta.at("acknowledgment_lines", default: 0)>0 {
     heading(numbering: none)[Acknowledgments]
     v(calc.max(0, int(meta.at("acknowledgment_lines", default: 0))) * (pts + 2pt))
   } else {
-    let anon-ack=if (hscc or venue in ("pads","websci","icail","hotos","iswc")) and b{none}else{slots.at("anonymous-acknowledgements",default:none)}
+    let anon-ack=if (hscc or nime or venue in ("pads","websci","icail","hotos","iswc")) and b{none}else{slots.at("anonymous-acknowledgements",default:none)}
     if (not b and "acknowledgements" in slots) or anon-ack not in (none,[],[ ]) or ((secdev or spaa or venue=="cf") and ai != []) {
       heading(numbering:none)[Acknowledgments]
       if not b and "acknowledgements" in slots {slots.acknowledgements;parbreak()}
@@ -217,13 +217,14 @@
       if (secdev or spaa or venue=="cf") and ai != [] {parbreak();ai}
     }
   }
-  if (sigcse or sac) and "appendix" in slots {
+  let science=slots.at("open-science",default:[])
+  if venue in ("icer","iticse") and science not in (none,[],[ ]) {section([Open Science],science)}
+  if (sigcse or sac or venue in ("icer","iticse")) and "appendix" in slots {
     set heading(numbering: "A.1", supplement: [Appendix])
     counter(heading).update(0)
     slots.appendix
   }
   if slots.bibliography not in (none,[],[ ]){section([References],render-bib(slots.bibliography,size:if sigmobile{10pt}else{8pt},leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
-  let science=slots.at("open-science",default:[])
   if asiaccs {
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
@@ -237,8 +238,8 @@
     if slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"},default:[])!=[]{section([Ethics Statement],slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"}))}
     if science not in (none,[],[ ]) {section([Open Science Statement],science)}
   }
-  else if science not in (none,[],[ ]) {section([Open Science],science)}
-  if include-appendix and "appendix" in slots and not (sigcse or sac or asiaccs){
+  else if venue not in ("icer","iticse") and science not in (none,[],[ ]) {section([Open Science],science)}
+  if include-appendix and "appendix" in slots and not (sigcse or sac or asiaccs or venue in ("icer","iticse")){
     if sigmobile or hscc {pagebreak(weak:true)}
     if hscc {heading(numbering:none)[Appendix]}
     set heading(numbering:"A.1",supplement:[Appendix]);counter(heading).update(0)

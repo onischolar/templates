@@ -18,6 +18,7 @@
   let authors=if named{meta.authors}else{()}
   let mode=g("document_part",d:"main")
   let alternate=g("transactions_style",d:"standard")=="alternate"
+  let taes=g("transactions_style",d:"standard")=="taes"
   let front-font=if alternate{latin-sans}else{latin-serif}
   let accent=if alternate{rgb("#004393")}else{black}
   let allow-bios=g("include_biographies",d:true)
@@ -43,8 +44,8 @@
   }
   let notice(t)=block(width:100%,above:5pt,below:4pt,text(style:"italic",t))
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
-  set page(paper:"us-letter",margin:if alternate{(x:49pt,top:54pt,bottom:54pt)}else{48pt},columns:2,numbering:"1",number-align:top+right)
-  set columns(gutter:12pt)
+  set page(paper:"us-letter",margin:if taes{(x:.7in,y:1in)}else if alternate{(x:49pt,top:54pt,bottom:54pt)}else{48pt},columns:2,numbering:"1",number-align:top+right)
+  set columns(gutter:if taes{.2in}else{12pt})
   set text(font:latin-serif,size:10pt,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:2pt,spacing:2pt,justify:true,first-line-indent:(amount:4.2mm,all:true))
   set heading(numbering:nums)
@@ -94,6 +95,15 @@
     set par(first-line-indent:0pt,leading:4pt,spacing:6pt,justify:false)
     if has(meta.title){block(width:100%,below:12pt,text(size:14pt,weight:"bold",meta.title))}
     if named and has(s("cover-letter")){s("cover-letter")}
+    return
+  }
+  if mode=="response-to-reviewers"{
+    set page(columns:1,margin:1in,numbering:"1")
+    set text(size:11pt)
+    set par(first-line-indent:0pt,leading:4pt,spacing:6pt,justify:false)
+    heading(numbering:none)[Response to Reviewers]
+    if has(meta.title){block(width:100%,below:12pt,text(weight:"bold",meta.title))}
+    if has(s("response-to-reviewers")){s("response-to-reviewers");refs()}
     return
   }
   if mode=="supplement"{
@@ -199,9 +209,11 @@
     }
     if has(s("supplementary")){pagebreak(weak:true);section("supplementary",[Supplementary Material])}
     if named and has(s("cover-letter")){pagebreak(weak:true);section("cover-letter",[Cover Letter])}
+    if has(s("response-to-reviewers")){pagebreak(weak:true);section("response-to-reviewers",[Response to Reviewers])}
   }else{
     if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission.])}
     if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript.])}
     if named and has(s("cover-letter")){notice([Cover letter is a separate submission item.])}
+    if has(s("response-to-reviewers")){notice([Response to Reviewers is a separate submission file.])}
   }
 }

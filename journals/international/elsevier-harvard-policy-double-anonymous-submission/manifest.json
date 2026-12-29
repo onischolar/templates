@@ -278,10 +278,46 @@
         "zh": "单盲期刊选具名主稿，致谢在参考文献前，利益声明随主稿。",
         "en": "For single-anonymous use, acknowledgments precede references; interests appear in named main."
       }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Enable continuous line numbers when the journal requires them.",
+        "zh": "期刊要求时开启连续行号。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Telephone number including the international code.",
+        "zh": "包含国际区号的号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Fax number including the international code.",
+        "zh": "包含国际区号的号码。"
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abbreviations",
+    "nomenclature",
     "body",
     "policy-implications",
     "appendix",
@@ -330,7 +366,9 @@
       "cover_word_count",
       "cover_figure_count",
       "cover_table_count",
-      "cover_reference_count"
+      "cover_reference_count",
+      "correspondence_phone",
+      "correspondence_fax"
     ]
   },
   "requires": "0.18.4"

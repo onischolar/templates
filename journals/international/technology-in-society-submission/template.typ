@@ -61,9 +61,11 @@
     if authors.len()>0 {
       block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if has(a.at("note",default:"")){footnote(a.note)}]).join([, ]))
       for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
-      for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false)) {
+      let print-orcid=g("print_author_orcids",d:false)
+      for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false) or (print-orcid and has(a.at("orcid",default:"")))) {
         block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if has(a.at("email",default:"")){[: #a.email]}])
         if has(a.at("address",default:"")){block(a.address)}
+        if print-orcid and has(a.at("orcid",default:"")){block([ORCID: #a.orcid])}
       }
     }
     if has(g("correspondence_address")){block([Correspondence address: #g("correspondence_address")])}

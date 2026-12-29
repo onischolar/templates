@@ -10,7 +10,7 @@
   let named=not meta.is_blind and mode in ("manuscript","title","review-copy","cover")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
-  set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
+  set page(paper:"a4",margin:if g("wide_review_margins",d:false){(left:30mm,right:30mm,top:50mm,bottom:50mm)}else{1in},numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
@@ -58,6 +58,7 @@
   let abstract()={
     section("Abstract","abstract")
     if present("trial-registration"){block([*Trial registration:* #s("trial-registration")])}
+    section("Translated abstract","translated-abstract")
     keywords()
     section("Highlights","highlights")
   }

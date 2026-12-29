@@ -36,8 +36,8 @@
   show table:set text(size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:3pt)
   show: oni-figures
-  show footnote.entry:set text(size:8pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
+  show footnote.entry:set text(size:8pt,top-edge:1em,bottom-edge:0pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:10.4pt,spacing:10.4pt)
   show raw: set text(font:mono-stack,size:9pt)
   show raw.where(block:true): oni-raw-block
   if part=="cover-letter" {
@@ -65,8 +65,8 @@
     }
     if slots.bibliography!=none and slots.bibliography!=[] {
       heading[References]
-      render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)
-    }else if slots.at("bib_manual",default:none)!=none{heading[References];slots.at("bib_manual")}
+      render-bib(slots.bibliography,size:10pt,leading:13pt,entry-spacing:13pt)
+    }else if slots.at("bib_manual",default:none)!=none{heading[References];{set par(leading:13pt,spacing:13pt,first-line-indent:0pt);slots.at("bib_manual")}}
   } else if part=="toc-graphic" {
     set page(width:3.25in,height:1.75in,margin:0pt,footer:none,header:none,numbering:none)
     show figure: f=>f.body
@@ -213,8 +213,8 @@
   if part=="preview" and "supplementary-information" in slots {heading[Supporting information];slots.at("supplementary-information")}
   if slots.bibliography!=none and slots.bibliography!=[] {
     heading[References]
-    render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)
-  }else if has(s("bib_manual")){heading[References];s("bib_manual")}
+    render-bib(slots.bibliography,size:10pt,leading:13pt,entry-spacing:13pt)
+  }else if has(s("bib_manual")){heading[References];{set par(leading:13pt,spacing:13pt,first-line-indent:0pt);s("bib_manual")}}
   if "appendix" in slots {heading[Appendix];slots.appendix}
   if part=="preview" and "supporting-information" in slots {pagebreak(weak:true);heading[Supporting Information];slots.at("supporting-information")}
   if named and part=="preview" and (has(s("cover-letter")) or has(s("word-count-statement"))) {

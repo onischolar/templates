@@ -90,6 +90,9 @@
           let markers = units(a).map(u => numbering("a", all-units.position(x => x == u)+1))
           if markers.len() > 0 {super(markers.join(","))}
           if a in contacts {super("*")}
+          if filled(a.at("note",default:"")) or filled(a.at("present_address",default:"")) {
+            footnote([#a.at("note",default:"")#if filled(a.at("present_address",default:"")){[ Present address: #a.present_address]}])
+          }
         }
       })
       for (i, u) in all-units.enumerate() {
@@ -226,8 +229,7 @@
         set figure(numbering: appendix-number)
         set math.equation(numbering: n => [(#appendix-number(n))])
         let content = slot("appendix")
-        let nodes = content.fields().at("children",default:(content,))
-        if not nodes.any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
+        if not content.fields().at("children",default:(content,)).any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
           heading[Appendix]
         }
         content

@@ -18,6 +18,7 @@
   set page(paper:"a4",margin:if g("page_margin",d:"inch")=="25mm"{25mm}else{1in},numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
+  set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if g("line_numbers",d:false) and mode in ("manuscript","review-copy")
   set heading(numbering:none)
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
   show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
@@ -60,6 +61,8 @@
       }
     }
     if has(g("correspondence_address")){block([Correspondence address: #g("correspondence_address")])}
+    if has(g("correspondence_phone")){block([Telephone: #g("correspondence_phone")])}
+    if has(g("correspondence_fax")){block([Fax: #g("correspondence_fax")])}
     if has(g("word_count")) { block([Word count: #g("word_count")]) }
     if has(g("short_title")) { block([Short title: #g("short_title")]) }
     section("Contact details","contact-details")
@@ -203,9 +206,10 @@
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract"{set page(width:13cm,height:5cm,margin:0pt,numbering:none);show image:set image(width:100%,height:100%,fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
   else {
-    first-title()
+    first-title(t:if available("abbreviations"){[#title#footnote(s("abbreviations"))]}else{title})
     if named{ident()}
     abstract()
+    if available("nomenclature"){pagebreak(weak:true);section("Nomenclature","nomenclature");pagebreak(weak:true)}
     let manuscript()={flow(s("body"));if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()};s("tables");s("figures");appendix()}
     if mode=="manuscript"{figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
