@@ -161,7 +161,7 @@
         let anchor=prefix.last(default:none)
         let anchored=anchor!=none and anchor.func()==(context {}).func()
         if anchored{anchor}
-        keep-label(xs.at(k),sec([附录#n#h(1em)#xs.at(k).body]))
+        keep-label(xs.at(k),sec([附录#n#h(1em)#text(size:0pt)[ ]#xs.at(k).body]))
         for q in (if anchored{prefix.slice(0,-1)}else{prefix}){q}
         render(xs.slice(k + 1,ix.at(i + 1,default:xs.len())),n)
       }

@@ -92,6 +92,10 @@
             g.units.join(linebreak())
           }
           if g.loc not in ("",none) {linebreak();g.loc}
+          for a in g.members {
+            let details=("address","present_address","note","orcid").map(k=>a.at(k,default:"")).filter(v=>v not in ("",none))
+            if details.len()>0{linebreak();text(size:9pt,[#a.name: #details.join("; ")])}
+          }
         })
         grid(columns: range(calc.min(groups.len(), 3)).map(_ => 1fr), column-gutter: 12pt, row-gutter: 12pt, ..groups.map(author-block))
       }

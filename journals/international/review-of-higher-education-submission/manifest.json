@@ -1,0 +1,97 @@
+{
+  "id": "review-of-higher-education-submission",
+  "name": {
+    "zh": "《高等教育评论》投稿稿",
+    "en": "The Review of Higher Education manuscript"
+  },
+  "description": {
+    "zh": "适用于《高等教育评论》APA7投稿，摘要首页、双倍行距、独立作者封面及修订答复。",
+    "en": "APA 7 research manuscript for The Review of Higher Education, with an abstract first page, double spacing, cover page and revision response."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "The Review of Higher Education – Author Guidelines",
+    "url": "https://www.press.jhu.edu/journals/review-higher-education"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "artwork",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "作者封面",
+          "en": "Cover page"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Tables and figures"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "主稿包含图表和附录，作者封面以及图表也可单独导出。",
+        "en": "The manuscript includes figures, tables and appendices. Export the author cover page or artwork separately when needed."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "至多50字符（含空格），大写显示。",
+        "en": "Up to 50 characters including spaces; displayed in uppercase."
+      }
+    }
+  },
+  "slotOrder": [
+    "reviewer-response",
+    "reviewer-response-blind",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-biography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "reviewer-response",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-biography"
+    ]
+  }
+}

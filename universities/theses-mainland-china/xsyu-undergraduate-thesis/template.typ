@@ -176,7 +176,7 @@
     let content=nodes(slots.appendix)
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
-      if is-root(t){a+=1;new();rehead(t,[附#numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;new();rehead(t,[附#numbering("A",a)#h(.6em)#text(size:0pt)[ ]#t.body]);reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f.#i])

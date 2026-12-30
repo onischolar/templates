@@ -10,12 +10,11 @@
   let pam = mode == "pam"
   let recomb = mode in ("recomb", "recomb-seq")
   let seq-track = meta.at("recomb_seq_track", default: "proceedings")
-  let title-suffix = if seq-track == "overlay" { " [Overlay]" } else { " [Proceedings]" }
   let title = if seq and meta.title not in (none,"") {
     let clean = if meta.title.ends-with(" [Overlay]") {meta.title.slice(0,meta.title.len() - " [Overlay]".len())}
       else if meta.title.ends-with(" [Proceedings]") {meta.title.slice(0,meta.title.len() - " [Proceedings]".len())}
       else {meta.title}
-    clean + title-suffix
+    clean + (if seq-track == "overlay" { " [Overlay]" } else { " [Proceedings]" })
   } else {meta.title}
   let cover-mode = meta.at("recomb_cover",default:"default")
   let recomb-cover = recomb and (cover-mode == "yes" or (cover-mode == "default" and seq and seq-track != "overlay"))
@@ -128,6 +127,7 @@
       }
     })
   }
+  for a in authors {let details=("address","present_address","note").map(k=>a.at(k,default:"")).filter(v=>v not in ("",none));if details.len()>0{align(center,text(size:small-size,[#a.name: #details.join("; ")]))}}
   if miccai or "abstract" in slots or meta.keywords.len() > 0 {
     v(26pt)
     pad(x: 28.35pt, {

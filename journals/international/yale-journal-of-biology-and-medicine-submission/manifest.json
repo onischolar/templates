@@ -1,0 +1,187 @@
+{
+  "id": "yale-journal-of-biology-and-medicine-submission",
+  "name": {
+    "en": "Yale Journal of Biology and Medicine submission",
+    "zh": "《耶鲁生物与医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "YJBM original research and review submissions with dedicated title, abstract, endnotes, figure legends and end-table pages.",
+    "zh": "适用于《耶鲁生物与医学杂志》原著及综述，含独立首页、摘要、尾注、图题及文末表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "YJBM Manuscript Submission Guidelines",
+    "url": "https://medicine.yale.edu/yjbm/authorguidelines/manuscriptguidelines/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/yale-journal-of-biology-and-medicine-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main (figures separate)",
+          "zh": "主稿（图件另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes endnotes, legends and tables. Submit original TIFF/JPEG figures and cover letter separately. Word required for submission.",
+        "zh": "主稿含尾注、图题与文末表格；图件上传原TIFF/JPEG，投稿信另交。正式投稿须Word文件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Include subheadings; exclude abstract, figure/table legends and references.",
+        "zh": "包含小标题，不含摘要、图表题及文献。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Maximum 60 characters; no abbreviations.",
+        "zh": "最多60字符，不用缩写。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figure count",
+        "zh": "图件数量"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数量"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Reference count",
+        "zh": "参考文献数量"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "data-availability",
+      "competing-interests",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "contact-details",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

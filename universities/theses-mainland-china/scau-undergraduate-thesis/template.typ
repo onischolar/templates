@@ -178,7 +178,7 @@
         idx+=1;new();[#metadata(none)<scau-app>]
         let prefix=if i==first{app.slice(0,i)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        keep-label(x,title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true))
+        keep-label(x,title([附录 #numbering("A",idx)#h(1em)#text(size:0pt)[ ]#x.body],listed:true))
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         prefix.join()
       }else{x}

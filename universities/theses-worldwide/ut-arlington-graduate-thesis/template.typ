@@ -202,7 +202,7 @@
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
-   if h!=none{keep-label(h,head([CHAPTER #str(i+1)#linebreak()#upper(h.body)]))}
+   if h!=none{keep-label(h,head([CHAPTER #str(i+1) #linebreak()#upper(h.body)]))}
    (if anchor {c.slice(1)}else{c}).join()
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
@@ -215,7 +215,7 @@
      let tag=[APPENDIX #numbering("1",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     keep-label(h,head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]}))
+     keep-label(h,head(if h==none{tag}else{[#tag #linebreak()#upper(h.body)]}))
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

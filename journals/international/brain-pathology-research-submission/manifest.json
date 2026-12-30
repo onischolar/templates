@@ -1,0 +1,149 @@
+{
+  "id": "brain-pathology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Brain Pathology 投稿稿",
+    "en": "Brain Pathology Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著及综述，无结构摘要、字母排序的圆括数字引文、独立目录图。",
+    "en": "Research and review manuscript with unstructured abstract, alphabetically numbered references, round citations and graphical TOC."
+  },
+  "reference": {
+    "label": "Brain Pathology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17503639/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brain-pathology-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-toc-summary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "permissions",
+      "acknowledgements",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-toc"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "graphical-toc": {
+          "zh": "图文目录",
+          "en": "Graphical table of contents"
+        }
+      },
+      "description": {
+        "zh": "完整含图表与补材；主稿含尾表及图题，独立图、补材和图文目录另交。",
+        "en": "Complete includes figures and supplements. Main has end tables and legends; separate figures, supplements and graphical TOC are available."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    }
+  }
+}

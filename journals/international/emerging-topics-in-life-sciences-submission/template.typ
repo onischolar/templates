@@ -50,7 +50,12 @@
     if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:8.7pt,entry-spacing:4pt,hanging-indent:18pt)}else{s("bib_manual")}
   }
   let declarations()={
-    if named{section("author-contributions",[Author contributions]);section("acknowledgements",[Acknowledgements])}
+    if named{section("author-contributions",[Author contributions])}
+    if has(safe("ai-declaration")) or g("no_ai",d:false){
+      heading(numbering:none,outlined:false)[AI Disclosure Statement]
+      if has(safe("ai-declaration")){safe("ai-declaration")}else{[The authors confirm that no AI was used in authoring this article.]}
+    }
+    if named{section("acknowledgements",[Acknowledgements])}
     if has(safe("competing-interests")) or g("article_type",d:"review")=="perspective" or g("no_conflicts",d:false){
       heading(numbering:none,outlined:false)[Competing interests]
       if has(safe("competing-interests")){safe("competing-interests")}

@@ -1,0 +1,273 @@
+{
+  "id": "european-stroke-journal-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "European Stroke Journal 投稿稿",
+    "en": "European Stroke Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述及研究方案，随文图表及替代文字，AMA圆括数字引文。",
+    "en": "Original research, reviews and trial protocols with inline artwork and alt text, and AMA references with round numeric citations."
+  },
+  "reference": {
+    "label": "European Stroke Journal Author Guidelines",
+    "url": "https://academic.oup.com/esj/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-stroke-journal-original-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "abstract-background",
+    "abstract-study-design",
+    "abstract-study-endpoints",
+    "abstract-summary",
+    "abstract-trial-registration",
+    "abstract-trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "acknowledgements",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "abstract-trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "correspondence_degree",
+      "author_degrees",
+      "dual_lead",
+      "dual_senior"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "visual-preview"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "visual-preview": {
+          "zh": "视觉摘要预览",
+          "en": "Visual abstract preview"
+        }
+      },
+      "description": {
+        "zh": "主稿含随文图表；独立图、表及补材另交。修回视觉摘要须提交官方PowerPoint。",
+        "en": "Main includes inline artwork. Figures, tables and supplements may export separately. Revision visual abstract must use official PowerPoint."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": "Author names and their highest degrees."
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding author degree"
+      },
+      "default": "",
+      "description": "Highest-held degree of corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "default": "",
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author fax."
+    },
+    "dual_lead": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Dual lead authors"
+      },
+      "default": "",
+      "description": "Names of dual lead authors if applicable."
+    },
+    "dual_senior": {
+      "type": "string",
+      "label": {
+        "zh": "共同资深作者",
+        "en": "Dual senior authors"
+      },
+      "default": "",
+      "description": "Names of dual senior authors if applicable."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": "Main text word count, excluding references."
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无资助时勾选。",
+        "en": "Select only if the authors confirm there was no funding."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无利益冲突时勾选。",
+        "en": "Select only if the authors confirm no conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "protocol"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "protocol": {
+          "zh": "研究方案",
+          "en": "Protocol"
+        }
+      },
+      "description": {
+        "zh": "原著、综述和方案均为250词五段摘要，各稿型标题按须知。",
+        "en": "Original research, reviews and protocols have distinct five-part abstracts of up to 250 words."
+      },
+      "setup": true
+    }
+  }
+}

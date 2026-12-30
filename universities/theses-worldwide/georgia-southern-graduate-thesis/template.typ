@@ -101,7 +101,7 @@
    front-head([TABLE OF CONTENTS],listed:false)
    v(12pt)
    context {
-     let plain(c)=if c.has("children"){c.children.map(plain).join()}else if c.func()==linebreak or c==[ ] {" "}else if c.has("child"){plain(c.child)}else{c.fields().at("text",default:"")}
+     let plain(c)=if c.has("children"){c.children.enumerate().filter(((i,x))=>not (x==[ ] and c.children.at(i+1,default:none)!=none and c.children.at(i+1).func()==linebreak)).map(((i,x))=>plain(x)).join()}else if c.func()==linebreak or c==[ ] {" "}else if c.has("child"){plain(c.child)}else{c.fields().at("text",default:"")}
      let first=true
      let in-chapter=false
      for e in query(heading.where(outlined:true)).filter(e=>e.level<=3){
@@ -189,7 +189,7 @@
  for (i,(h,anchor,body)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    anchor.join()
-   if h!=none{front-head([CHAPTER #(i+1)#linebreak()#upper(h.body)],target:h.at("label",default:none))}
+   if h!=none{front-head([CHAPTER #(i+1) #linebreak()#upper(h.body)],target:h.at("label",default:none))}
    body.join()
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
@@ -203,7 +203,7 @@
      anchor.join()
      let prefix=[APPENDIX #numbering("A",i+1)]
      let title=if h==none {prefix}else{
-       if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){h.body}else{[#prefix#linebreak()#upper(h.body)]}
+       if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){h.body}else{[#prefix #linebreak()#upper(h.body)]}
      }
      front-head(title,target:if h==none{none}else{h.at("label",default:none)})
      body.join()

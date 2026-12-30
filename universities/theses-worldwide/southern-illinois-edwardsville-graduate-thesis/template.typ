@@ -104,7 +104,7 @@
      let kids=raw.fields().at("children",default:(raw,))
      let b=kids.position(q=>q.func()==linebreak)
      if b!=none and h.level==1{
-       row(kids.slice(0,b).join(),h.location())
+       row(kids.slice(0,if kids.at(b - 1,default:none)==[ ]{b - 1}else{b}).join(),h.location())
        row(kids.slice(b+1).join(),h.location())
      }else{
        row(raw,h.location(),depth:h.level - 1)
@@ -180,7 +180,7 @@
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if h!=none{
      if anchor {c.first()}
-     keep-label(h,head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)]))
+     keep-label(h,head([CHAPTER #numbering("I",i+1) #linebreak()#upper(h.body)]))
    }
    (if anchor {c.slice(1)}else{c}).join()
    }
@@ -204,7 +204,7 @@
      let tag=if groups.len()==1{[APPENDIX]}else{[APPENDIX #numbering("A",i+1)]}
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     keep-label(h,head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]}))
+     keep-label(h,head(if h==none{tag}else{[#tag #linebreak()#upper(h.body)]}))
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

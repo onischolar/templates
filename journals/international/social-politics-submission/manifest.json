@@ -1,0 +1,154 @@
+{
+  "id": "social-politics-submission",
+  "name": {
+    "en": "Social Politics manuscript",
+    "zh": "《社会政治》投稿稿"
+  },
+  "description": {
+    "en": "Social Politics: International Studies in Gender, State & Society articles with double spacing, notes and Chicago author–date references.",
+    "zh": "适用于《社会政治》研究稿，双倍行距、文末注释和芝加哥著者年份制参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-politics-submission/citation.csl",
+  "reference": {
+    "label": "Social Politics manuscript preparation",
+    "url": "https://academic.oup.com/sp/pages/Manuscript_Preparation"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Articles 8,000–10,000 words, abstract 100–150 words, up to six keywords in alphabetical order.",
+        "zh": "论文8000–10000词，摘要100–150词；关键词≤6，按字母排序。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notes",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-note",
+    "disclaimers",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "author-biography",
+    "figure-legends",
+    "supplementary-caption",
+    "data-references",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclaimers",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -174,7 +174,7 @@
         new();n+=1
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         if appendix{
-          let h=heading([附录 #numbering("A",n)#h(.5em)#x.body],numbering:none)
+          let h=heading([附录 #numbering("A",n)#h(.5em)#text(size:0pt)[ ]#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
           counter(heading).update((n,0))

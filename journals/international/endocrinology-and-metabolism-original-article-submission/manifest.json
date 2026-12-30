@@ -1,0 +1,222 @@
+{
+  "id": "endocrinology-and-metabolism-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Endocrinology and Metabolism 投稿稿",
+    "en": "Endocrinology and Metabolism Manuscript"
+  },
+  "description": {
+    "zh": "适用于韩国学会原著、特邀综述及短篇研究，双倍行距、尾表及图题。",
+    "en": "Korean Endocrine Society original research, invited review and brief report manuscripts with double spacing and separate artwork."
+  },
+  "reference": {
+    "label": "Endocrinology and Metabolism Submission Guidelines",
+    "url": "https://www.e-enm.org/authors/authors.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/endocrinology-and-metabolism-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "preprint-disclosure",
+    "preprint-disclosure-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "preprint-disclosure",
+      "ai-disclosure",
+      "author-contributions",
+      "conflict-of-interest",
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "完整核对稿含题页与正文；主稿按须知含摘要、正文、尾表图题，图件和补材另交。",
+        "en": "Complete includes title and text. Main has abstract, text, end tables and figure legends; figures and supplements are separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多50字符。",
+        "en": "At most 50 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原著正文不超过4000词。",
+        "en": "Original research: no more than 4,000 words of main text."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "特邀综述",
+          "en": "Commissioned review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        }
+      },
+      "description": {
+        "zh": "原著四段摘要≤250词；特邀综述无结构≤200，简报无结构≤150。",
+        "en": "Original: 4-part abstract ≤250 words; commissioned review unstructured ≤200; brief unstructured ≤150."
+      },
+      "setup": true
+    }
+  }
+}

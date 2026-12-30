@@ -148,14 +148,14 @@
  if s("appendix")!=[]{
   let a=seq(s("appendix"));let n=0
   if not a.any(top){
-   flip();[#metadata([A. SUPPLEMENTAL MATERIAL])#app-label];phead([APPENDIX A#linebreak()SUPPLEMENTAL MATERIAL]);flip();s("appendix")
+   flip();[#metadata([A. SUPPLEMENTAL MATERIAL])#app-label];phead([APPENDIX A #linebreak()SUPPLEMENTAL MATERIAL]);flip();s("appendix")
   }else{
    let first=a.position(top)
    let prefix=a.slice(0,first)
    let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
    for x in a.slice(first) {
     if top(x){
-     n+=1;flip();if n==1{anchor};[#metadata([#numbering("A",n). #upper(x.body)])#app-label];phead([APPENDIX #numbering("A",n)#linebreak()#upper(x.body)],target:x.at("label",default:none))
+     n+=1;flip();if n==1{anchor};[#metadata([#numbering("A",n). #upper(x.body)])#app-label];phead([APPENDIX #numbering("A",n) #linebreak()#upper(x.body)],target:x.at("label",default:none))
      v(0pt);flip();if n==1{prefix.join()}
     }else{x}
    }

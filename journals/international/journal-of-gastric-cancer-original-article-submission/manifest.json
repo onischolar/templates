@@ -1,0 +1,238 @@
+{
+  "id": "journal-of-gastric-cancer-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Gastric Cancer 投稿稿",
+    "en": "Journal of Gastric Cancer Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述及病例报告，A4双倍行距、指定页边距，文末表格和图题。",
+    "en": "Research, review and case reports with double-spaced A4 manuscript, specified margins, end tables and separate figure files."
+  },
+  "reference": {
+    "label": "Journal of Gastric Cancer Instructions to Authors",
+    "url": "https://jgc-online.org/index.php?body=instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-gastric-cancer-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "cover-letter",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "reprint_address",
+      "presentation"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿含题页、正文、尾表、图题和附录；图件、图形摘要与补材另交。",
+        "en": "Main includes title, text, tables, captions and appendix. Figures, graphical abstract and supporting files are separate."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "正文词数。",
+        "en": "Main text word count."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "technique"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "technique": {
+          "zh": "技术短文",
+          "en": "How I do it"
+        }
+      },
+      "description": {
+        "zh": "原著结构摘要≤250词；综述无结构250词，病例及技术150词。",
+        "en": "Original structured abstract ≤250 words; reviews unstructured ≤250, case reports and technique articles ≤150."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多40字符，供短题和页眉。",
+        "en": "At most 40 characters for running head."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author fax."
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印联系地址",
+        "en": "Reprints address"
+      },
+      "default": "",
+      "description": "Postal address for requests for reprints."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "会议报告",
+        "en": "Prior presentation"
+      },
+      "default": "",
+      "description": "Name of prior scientific meeting and city, if applicable."
+    }
+  }
+}

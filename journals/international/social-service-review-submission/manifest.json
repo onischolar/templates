@@ -1,0 +1,84 @@
+{
+  "id": "social-service-review-submission",
+  "name": {
+    "zh": "《社会服务评论》投稿稿",
+    "en": "Social Service Review manuscript"
+  },
+  "description": {
+    "zh": "《社会服务评论》普通研究稿，采用本刊Chicago作者年份引文、四级标题、文末表格及独立作者信息。",
+    "en": "Social Service Review research manuscript with Chicago author-date references, four heading levels, end tables and author details."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Social Service Review: Information for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/ssr/instruct"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-service-review-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "setup": true,
+      "options": [
+        "submission",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "作者信息",
+          "en": "Author details"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "投稿稿包含正文及文末表格；作者信息可单独导出，双盲请开启匿名。",
+        "en": "The manuscript includes text and end tables. Author details can be exported separately. Use anonymous review for double-blind submission."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "confidentiality",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "author-details",
+    "correspondence"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-disclosure",
+      "author-details",
+      "correspondence"
+    ]
+  },
+  "requires": "0.19.0"
+}

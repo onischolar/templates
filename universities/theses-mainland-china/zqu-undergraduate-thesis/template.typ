@@ -145,7 +145,7 @@
     if first==none{headline([附录 A]);a+=1;reset()}
     else if first>0{let intro=content.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};content=anchor+(content.at(first),)+intro+content.slice(first + 1)}
     for t in content{
-      if is-root(t){a+=1;new();rehead(t,[附录 #numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;new();rehead(t,[附录 #numbering("A",a)#h(.6em)#text(size:0pt)[ ]#t.body]);reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f#i])

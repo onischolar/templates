@@ -1,0 +1,177 @@
+{
+  "id": "journal-of-human-rights-practice-submission",
+  "name": {
+    "en": "Journal of Human Rights Practice manuscript",
+    "zh": "《人权实践杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Human Rights Practice articles and policy and practice notes, with practitioner points and separate tables and figures.",
+    "zh": "适用于《人权实践杂志》研究稿及政策与实践札记，独立题页、实践要点和图表分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-human-rights-practice-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Human Rights Practice author instructions",
+    "url": "https://academic.oup.com/jhrp/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "tables",
+        "figures",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格分件"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图件核对稿"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Articles 5,000–10,000 words; policy/practice notes 800–5,000. Abstract ≤250 words. Anonymize identifying citations.",
+        "zh": "研究稿5000–10000词，实践札记800–5000词；摘要≤250词；匿名稿引文去身份。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "numbered_headings": {
+      "type": "boolean",
+      "label": {
+        "en": "Numbered headings",
+        "zh": "标题编号"
+      },
+      "default": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-points",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "notes",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "permissions",
+    "supplement",
+    "cover-letter",
+    "data-references",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

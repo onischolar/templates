@@ -284,7 +284,7 @@
         let n=numbering("A",i + 1)
         let prefix=if i==0{xs.slice(0,k)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        keep-label(xs.at(k),sec([附录#n#h(1em)#xs.at(k).body]));render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
+        keep-label(xs.at(k),sec([附录#n#h(1em)#text(size:0pt)[ ]#xs.at(k).body]));render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
       }
     }
   }

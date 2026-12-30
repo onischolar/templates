@@ -269,7 +269,7 @@
         anchor+(xs.at(k),)+pre+xs.slice(k+1)
       }else{xs}
       for x in xs{
-        if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));keep-label(x,heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none))}
+        if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));keep-label(x,heading([附录#numbering("A",i)#h(1em)#text(size:0pt)[ ]#x.body],numbering:none))}
         else if x.func()==heading{keep-label(x,heading(x.body,level:x.at("depth",default:x.at("level",default:1)),numbering:"A.1"))}
         else{x}
       }

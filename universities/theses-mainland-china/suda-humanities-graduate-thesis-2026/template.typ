@@ -201,7 +201,7 @@
       if root(x){
         new();reset();n+=1
         if appendix{
-          let h=heading([附录 #numbering("A",n)#linebreak()#x.body],numbering:none)
+          let h=heading([附录 #numbering("A",n) #linebreak()#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

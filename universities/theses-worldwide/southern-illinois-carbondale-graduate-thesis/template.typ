@@ -181,7 +181,7 @@
    if i>0{flip()}
    binding
    if h!=none{
-     let printed=heading([CHAPTER #str(i+1)#linebreak()#h.body],level:1,outlined:false,numbering:none)
+     let printed=heading([CHAPTER #str(i+1) #linebreak()#h.body],level:1,outlined:false,numbering:none)
      [#metadata([CHAPTER #str(i+1) – #h.body]) <siuc-toc-chapter>]
      tagged-h(h,printed)
    }
@@ -198,7 +198,7 @@
      binding
      let letter=numbering("A",i+1)
      [#metadata(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter – #h.body]}) <siuc-toc-appendix>]
-     tagged-h(h,heading(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter#linebreak()#upper(h.body)]},level:1,outlined:false,numbering:none))
+     tagged-h(h,heading(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter #linebreak()#upper(h.body)]},level:1,outlined:false,numbering:none))
      section(letter,c.join())
    }
  }

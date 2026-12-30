@@ -201,14 +201,14 @@
      {
        show heading:set text(size:22pt,top-edge:1em)
        show heading:set par(leading:51pt)
-       titled([#prefix#linebreak()#t])
+       titled([#prefix #linebreak()#t])
      }
      v(43pt,weak:false)
    }else{
      v(if apa{13.2pt}else{17pt},weak:false)
-     if apa{align(center,titled([#prefix#linebreak()#t]))}
+     if apa{align(center,titled([#prefix #linebreak()#t]))}
      else {
-       {show heading:set par(leading:19.6pt);align(center,titled([#prefix#linebreak()#t]))}
+       {show heading:set par(leading:19.6pt);align(center,titled([#prefix #linebreak()#t]))}
        v(15.3pt,weak:false)
      }
    }

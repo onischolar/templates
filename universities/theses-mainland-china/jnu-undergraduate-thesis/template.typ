@@ -179,7 +179,7 @@
         new();j+=1
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         if app{
-          let h=heading([附录 #numbering("A",j)#h(1em)#x.body],numbering:none)
+          let h=heading([附录 #numbering("A",j)#h(1em)#text(size:0pt)[ ]#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((j,0))

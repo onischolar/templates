@@ -1,0 +1,122 @@
+{
+  "id": "annals-of-animal-science-submission",
+  "name": {
+    "en": "Annals of Animal Science manuscript",
+    "zh": "《动物科学年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Annals of Animal Science research articles and reviews with double-spaced, line-numbered manuscript and separate author declarations.",
+    "zh": "适用于《动物科学年鉴》原著与综述，双倍行距、连续行号，作者声明另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Annals of Animal Science — Instructions to Authors",
+    "url": "https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/AOAS/Instruction_to_Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-animal-science-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "author-declarations",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "author-declarations": {
+          "zh": "作者声明文字",
+          "en": "Author declarations text"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Use the journal’s original signed submission and GenAI forms. Author declarations text is separate from the manuscript.",
+        "zh": "使用期刊原版表格并签署。作者声明内容与主稿分开导出。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disable only for an accessibility proof.",
+        "zh": "投稿须连续行号，仅无障碍核对稿可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

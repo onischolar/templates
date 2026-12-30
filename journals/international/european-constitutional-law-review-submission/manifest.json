@@ -1,0 +1,166 @@
+{
+  "id": "european-constitutional-law-review-submission",
+  "name": {
+    "en": "European Constitutional Law Review manuscript",
+    "zh": "《欧洲宪法评论》投稿稿"
+  },
+  "description": {
+    "en": "European Constitutional Law Review articles, case notes and review essays, with two heading levels and journal-specific footnotes.",
+    "zh": "适用于《欧洲宪法评论》研究稿、案例评注与书评，双层标题及本刊法学脚注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-constitutional-law-review-submission/citation.csl",
+  "reference": {
+    "label": "European Constitutional Law Review Style Sheet",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5cf8d95975cc39c008dab93b/2023-EuConst-style-sheet.pdf"
+  },
+  "params": {
+    "leading_case": {
+      "type": "string",
+      "label": {
+        "en": "Leading case",
+        "zh": "主要案例"
+      },
+      "default": "",
+      "description": {
+        "en": "Court, case name, application number, decision date and decision type.",
+        "zh": "法院、案例名、申请编号、裁判日期和裁判类型。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Articles ≤10,000 words, case notes ≤8,000, review essays ≤5,000, including footnotes. Short abstract in house style.",
+        "zh": "研究稿≤10000词，案例评注≤8000词，书评论文≤5000词（含脚注）；摘要为短句式。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "books-reviewed",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-note",
+    "disclaimers",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "author-biography",
+    "figure-legends",
+    "supplementary-caption",
+    "data-references",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclaimers",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": []
+  }
+}

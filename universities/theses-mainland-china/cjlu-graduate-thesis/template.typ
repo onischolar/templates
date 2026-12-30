@@ -240,7 +240,7 @@
         let n=j + 1;reset();counter(heading).update((n,0))
         let prefix=if j==0{ax.slice(0,k)}else{()}
         let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
-        next();v(24pt);anchor;original-heading(ax.at(k),[附录 #numbering("A",n)#h(2em)#ax.at(k).body])
+        next();v(24pt);anchor;original-heading(ax.at(k),[附录 #numbering("A",n)#h(2em)#text(size:0pt)[ ]#ax.at(k).body])
         bodyrun((prefix + ax.slice(k + 1,cuts.at(j + 1,default:ax.len()))).map(sub),n,appendix:true)
       }
     }

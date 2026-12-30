@@ -16,6 +16,7 @@
   let has(x) = x not in (none, "", [], [ ])
   let mode = g("document_part",d:"manuscript")
   let cllt=g("journal_profile",d:"standard")=="corpus-linguistics-and-linguistic-theory"
+  let ijld=g("journal_profile",d:"standard")=="international-journal-of-legal-discourse"
   let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "manuscript", "declarations", "biography")
   let authors = if named { g("authors",d:()) } else { () }
   let title = g("title")
@@ -117,7 +118,7 @@
   let public() = {
     if has(s("data-availability")){section("Data availability","data-availability")}
     else if named and has(s("data-availability-blind")){section("Data availability","data-availability-blind")}
-    else if g("data_required",d:true) and not cllt{heading(numbering:none)[Data availability];[Data availability statement not provided.]}
+    else if g("data_required",d:true) and not cllt and not ijld{heading(numbering:none)[Data availability];[Data availability statement not provided.]}
     if not cllt and named and has(s("ai-declaration")){section("Declaration of generative AI use","ai-declaration")}else if not cllt or not named{section("Declaration of generative AI use","ai-declaration-blind")}
   }
   let legal()=if named{

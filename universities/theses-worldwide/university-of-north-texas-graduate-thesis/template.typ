@@ -210,7 +210,7 @@
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
-   if h!=none{head([CHAPTER #str(i+1)#linebreak()#upper(h.body)],target:h.at("label",default:none))}
+   if h!=none{head([CHAPTER #str(i+1) #linebreak()#upper(h.body)],target:h.at("label",default:none))}
    oni-run-in-headings((if anchor {c.slice(1)}else{c}).join(),levels:(5,6))
  }
  if has("appendix"){
@@ -220,7 +220,7 @@
      let tag=[APPENDIX #numbering("A",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},target:if h==none{none}else{h.at("label",default:none)})
+     head(if h==none{tag}else{[#tag #linebreak()#upper(h.body)]},target:if h==none{none}else{h.at("label",default:none)})
      let body=if anchor {c.slice(1)}else{c}
      if body.any(y=>y.func() not in (parbreak,metadata,(context []).func()) and y not in ([],[ ])){flip();oni-run-in-headings(body.join(),levels:(5,6))}
    }

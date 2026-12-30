@@ -178,7 +178,7 @@
   listing("List of Figures",figsel)
   let hn(..ns)={
     let n=ns.pos()
-    if n.len()==1{[Chapter #n.first()#linebreak()#n.first().]}
+    if n.len()==1{[Chapter #n.first() #linebreak()#n.first().]}
     else{numbering("1.1.",..n)}
   }
   pagebreak(weak:true)

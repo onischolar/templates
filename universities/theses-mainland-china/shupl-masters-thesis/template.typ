@@ -270,7 +270,7 @@
     for item in items{
       if is-major(item) {
         i+=1
-        let titled=heading-tail([附录 #numbering("A",i)#h(1em)#item.body])
+        let titled=heading-tail([附录 #numbering("A",i)#h(1em)#text(size:0pt)[ ]#item.body])
         let label-id=item.at("label",default:none)
         if label-id==none{titled}else{[#titled#label-id]}
         enter()

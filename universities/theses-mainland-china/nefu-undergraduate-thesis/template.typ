@@ -210,7 +210,7 @@
         for (j,k) in i.enumerate(){
           if j>0{new()}
           let n=numbering("A",j + 1)
-          let prefix=if j==0{s.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};labelled-heading(s.at(k),heading([附录#n#h(1em)#s.at(k).body],numbering:none));chapter(prefix+s.slice(k + 1,i.at(j + 1,default:s.len())),n)
+          let prefix=if j==0{s.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};labelled-heading(s.at(k),heading([附录#n#h(1em)#text(size:0pt)[ ]#s.at(k).body],numbering:none));chapter(prefix+s.slice(k + 1,i.at(j + 1,default:s.len())),n)
         }
       }
     }

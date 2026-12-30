@@ -93,8 +93,8 @@
     }
   }
   if blind and has(s("conflict-of-interest")){field("Conflict of Interest:",s("conflict-of-interest"))}
-  let keys=("abstract-background","abstract-methods","abstract-results","abstract-conclusions")
-  let labels=("Background:","Methods:","Results:","Conclusions:")
+  let keys=("abstract-background","abstract-methods","abstract-results","abstract-conclusions","abstract-impact")
+  let labels=("Background:","Methods:","Results:","Conclusions:","Impact:")
   let abs=has(s("abstract")) or keys.any(k=>has(s(k)))
   let kw=m("keywords_list",default:())
   if (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or has(s("body"))){pagebreak(weak:true)}

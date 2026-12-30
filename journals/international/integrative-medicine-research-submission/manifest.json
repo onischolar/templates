@@ -1,0 +1,307 @@
+{
+  "id": "integrative-medicine-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Integrative Medicine Research 投稿稿",
+    "en": "Integrative Medicine Research Manuscript"
+  },
+  "description": {
+    "zh": "本刊原著、综述、短通讯投稿，四段摘要、试验注册、必需声明、文末表格和图题、独立补材。",
+    "en": "Original articles, reviews and short communications with structured abstract, disclosures, tail tables, figure legends and supplement."
+  },
+  "reference": {
+    "label": "Integrative Medicine Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/integrative-medicine-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/integrative-medicine-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "单匿名关闭匿名导出主稿，含题页及文末表、图题；原图逐件与补材、投稿信另交。",
+        "en": "Single-anonymized: named main with title page, tail tables and legends. Submit original figures, supplement and cover separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简明页首短题。",
+        "en": "Concise running title."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿型",
+        "en": "Article category"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Short Communication"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Short Communication": {
+          "zh": "短通讯",
+          "en": "Short Communication"
+        }
+      },
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "默认12磅、1.5倍；本刊也允许双倍。",
+        "en": "Default 12 pt and 1.5 spacing; the journal also allows double spacing."
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Use statement"
+        },
+        "not-required": {
+          "zh": "确认不需要",
+          "en": "Confirm not required"
+        }
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "request",
+        "confidential"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Use statement"
+        },
+        "request": {
+          "zh": "确认按需提供",
+          "en": "Confirm available on request"
+        },
+        "confidential": {
+          "zh": "确认数据保密",
+          "en": "Confirm confidential"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplementary-caption",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent"
+    ]
+  }
+}

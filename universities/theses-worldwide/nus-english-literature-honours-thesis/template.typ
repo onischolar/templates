@@ -134,7 +134,7 @@
     }
     if not xs.any(root){front([Appendix A]);i+=1}
     for x in xs{
-      if root(x){i+=1;next();original-heading(x,[Appendix #numbering("A",i)#h(.5em)#x.body])}else{x}
+      if root(x){i+=1;next();original-heading(x,[Appendix #numbering("A",i)#h(.5em)#text(size:0pt)[ ]#x.body])}else{x}
     }
   }
 }

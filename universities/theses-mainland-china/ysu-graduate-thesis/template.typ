@@ -257,7 +257,7 @@
         next();v(22pt);ap.update(a);restart();counter(heading).update((a,0))
         let prefix=if j==0{ax.slice(0,k)}else{()}
 
-        original-heading(ax.at(k),[附录 #numbering("A",a)#h(1em)#ax.at(k).body])
+        original-heading(ax.at(k),[附录 #numbering("A",a)#h(1em)#text(size:0pt)[ ]#ax.at(k).body])
         render((prefix+ax.slice(k + 1,indexes.at(j + 1,default:ax.len()))).map(sub),a,app:true)
       }
     }

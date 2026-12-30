@@ -5,8 +5,8 @@
     "zh": "《生命科学新论题》投稿稿"
   },
   "description": {
-    "en": "Emerging Topics in Life Sciences mini-reviews and perspectives for themed issues, with numeric Vancouver references and summary points.",
-    "zh": "适用《生命科学新论题》专题综述与观点稿，数字引文、要点列表及声明。"
+    "zh": "适用于 Emerging Topics in Life Sciences 与 Essays in Biochemistry 普通短综述及 ETLS 观点稿，数字引文、要点与声明。",
+    "en": "Mini-reviews for Emerging Topics in Life Sciences and Essays in Biochemistry; ETLS perspectives; numbered citations and summary points."
   },
   "category": "journal",
   "class": "article",
@@ -110,8 +110,20 @@
         "zh": "稿型"
       },
       "description": {
-        "en": "Mini-reviews include 3–5 summary points; perspectives require a competing interests statement.",
-        "zh": "综述列3至5条要点；观点稿须声明利益冲突。"
+        "zh": "ETLS综述3至5条要点，Essays in Biochemistry普通短综述3条；观点稿须申报利益冲突。",
+        "en": "ETLS reviews: 3–5 summary points. Essays in Biochemistry mini-reviews: 3 points. ETLS perspectives require competing interests."
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "未使用AI",
+        "en": "No AI used"
+      },
+      "description": {
+        "zh": "仅在确认写作过程中没有使用AI时选择；使用过则填写真实披露。",
+        "en": "Select only if no AI was used in authoring; otherwise provide the actual disclosure."
       }
     }
   },
@@ -123,13 +135,16 @@
       "competing-interests",
       "data-availability",
       "cover-letter",
-      "reviewer-response"
+      "reviewer-response",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
     "abstract",
     "body",
     "summary-points",
+    "ai-declaration",
+    "ai-declaration-blind",
     "abbreviations",
     "glossary",
     "acknowledgements",

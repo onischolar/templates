@@ -215,7 +215,7 @@
      let tag=[APPENDIX #numbering("A",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
+     head(if h==none{tag}else{[#tag #linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

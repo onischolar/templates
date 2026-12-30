@@ -159,7 +159,7 @@
     if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
     if k==none{front([Appendix A]);a+=1;reset()}
     for x in items.slice(if k==none{0}else{k}){
-      if root(x){a+=1;next();original-heading(x,[Appendix #numbering("A",a)#h(.5em)#x.body]);reset()
+      if root(x){a+=1;next();original-heading(x,[Appendix #numbering("A",a)#h(.5em)#text(size:0pt)[ ]#x.body]);reset()
         if a==1{
           let key=numbering("A",a)
           set figure(numbering:k=>[#key.#k])

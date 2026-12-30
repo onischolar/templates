@@ -97,7 +97,7 @@
   }
   let section(t,c,track:true)={new();heading(t,outlined:track,numbering:none);c}
   let keys(t,x)=if x.len()>0{v(7pt);block({set par(first-line-indent:0pt);[ #t #x.join(", ") ]})}
-  let ap-title(letter,c)=[附录#letter#h(1em)#c]
+  let ap-title(letter,c)=[附录#letter#h(1em)#text(size:0pt)[ ]#c]
   let chapters=nodes(slots.body)
   set page(..sheet,footer:foot,footer-descent:9mm,numbering:none)
   counter(page).update(1)

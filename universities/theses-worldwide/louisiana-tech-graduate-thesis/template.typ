@@ -224,7 +224,7 @@
    let n=str(i+1)
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   if h!=none{top-section([CHAPTER #n#linebreak()#upper(h.body)],old:h)}
+   if h!=none{top-section([CHAPTER #n #linebreak()#upper(h.body)],old:h)}
    else if i==0{[#metadata(none)<lt-first>]}
    counter(heading).update((i + 1,0))
    scope(n,if anchor {a.slice(1)}else{a})
@@ -236,7 +236,7 @@
    flip()
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   top-section(if h==none{[APPENDIX #n]}else{[APPENDIX #n#linebreak()#upper(h.body)]},old:h)
+   top-section(if h==none{[APPENDIX #n]}else{[APPENDIX #n #linebreak()#upper(h.body)]},old:h)
    let body=if anchor{a.slice(1)}else{a}
    if body.any(x=>x.func() not in (parbreak,metadata,(context []).func()) and x not in ([],[ ])){flip();counter(heading).update((i + 1,0));scope(n,body)}
  }

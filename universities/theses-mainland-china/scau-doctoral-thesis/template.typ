@@ -237,7 +237,7 @@
     for x in app{
       if x.func()==heading and x.depth==1{
         idx+=1;new();[#metadata(none)<scau-app>]
-        tagged-h(x,title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true))
+        tagged-h(x,title([附录 #numbering("A",idx)#h(1em)#text(size:0pt)[ ]#x.body],listed:true))
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       }else{x}
     }

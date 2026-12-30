@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Animal Bioscience — NLM brackets</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-bioscience-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-bioscience-submission/citation.csl" rel="self"/>
+    <link href="https://www.animbiosci.org/authors/authors.php" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <issn>2765-0189</issn><eissn>2765-0235</eissn>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+  </info>
+  <macro name="author"><names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="date"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><text variable="publisher"/></macro>
+  <macro name="journal"><choose><if variable="container-title-short"><text variable="container-title-short" strip-periods="true"/></if><else><text variable="container-title" form="short" strip-periods="true"/></else></choose></macro>
+  <macro name="volume"><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/><text variable="page" prefix=":"/></group></macro>
+  <macro name="access"><group delimiter=" "><text term="cited"/><date variable="accessed" delimiter=" "><date-part name="year"/><date-part name="month" form="short" strip-periods="true"/><date-part name="day"/></date></group></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=","><group delimiter=":"><text variable="citation-number"/><text variable="locator"/></group></layout></citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
+    <layout><text variable="citation-number" suffix=". "/><group delimiter=". "><text macro="author"/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any"><text variable="title"/><text macro="journal"/><group delimiter=";"><text macro="date"/><text macro="volume"/></group></if>
+        <else-if type="book"><text variable="title"/><number variable="edition" form="ordinal" suffix=" ed."/><group delimiter="; "><text macro="publisher"/><text macro="date"/></group><text variable="page" prefix="p. "/></else-if>
+        <else-if type="chapter paper-conference" match="any"><text variable="title"/><group delimiter=", " prefix="In: "><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" "/><label form="short" prefix=", "/></names><text variable="container-title"/></group><group delimiter="; "><text macro="publisher"/><text macro="date"/></group><text variable="page" prefix="p. "/></else-if>
+        <else-if type="webpage post post-weblog report" match="any"><text variable="title" suffix=" [Internet]"/><text macro="date"/><choose><if variable="accessed"><text macro="access"/></if></choose><text variable="URL" prefix="Available from: "/></else-if>
+        <else><text variable="title"/><text variable="container-title"/><text macro="publisher"/><text macro="date"/><text variable="URL"/></else>
+      </choose>
+    </group><choose><if variable="DOI"><text variable="DOI" prefix=". https://doi.org/"/></if><else><text value="."/></else></choose></layout>
+  </bibliography>
+</style>

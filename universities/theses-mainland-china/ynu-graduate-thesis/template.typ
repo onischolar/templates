@@ -250,7 +250,7 @@
     for x in (if k!=none{values.slice(k)}else{values}){
       if ch1(x){
         new();i+=1
-        let h=sec([附录 #numbering("A",i)#h(.5em)#x.body])
+        let h=sec([附录 #numbering("A",i)#h(.5em)#text(size:0pt)[ ]#x.body])
         let tag=x.at("label",default:none)
         if tag==none{h}else{[#h#tag]}
         counter(heading).update((i,0))

@@ -257,7 +257,7 @@
   v(220.8pt,weak:false)
   if anchor!=none{anchor}
   show heading:set par(leading:25.8pt,first-line-indent:0pt)
-  heading-line(if subtitle!=none{[#t#linebreak()#subtitle]}else{t},original:original)
+  heading-line(if subtitle!=none{[#t #linebreak()#subtitle]}else{t},original:original)
   flip()
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){

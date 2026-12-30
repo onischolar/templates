@@ -237,7 +237,7 @@
     for x in xs{
       if root(x){
         a+=1;br();let n=numbering("A",a);reset()
-        let title=[附录 #n#linebreak()#x.body];mark(title,[Appendix #n])
+        let title=[附录 #n #linebreak()#x.body];mark(title,[Appendix #n])
         let h=heading(title,numbering:none);let tag=x.at("label",default:none)
         if tag==none{h}else{[#h#tag]}
       }else{emit(numbering("A",calc.max(1,a)),x)}

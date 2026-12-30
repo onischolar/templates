@@ -236,7 +236,7 @@
           new();ix+=1
           counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
           if ug{counter(math.equation).update(0)}
-          let h=heading([附录 #numbering("A",ix)#h(.5em)#e.body],numbering:none)
+          let h=heading([附录 #numbering("A",ix)#h(.5em)#text(size:0pt)[ ]#e.body],numbering:none)
           let tag=e.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((ix,0))

@@ -224,7 +224,7 @@
           i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0))
           let prefix=if idx==first{xs.slice(0,idx)}else{()}
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          let h=heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none)
+          let h=heading([附录#numbering("A",i)#h(1em)#text(size:0pt)[ ]#x.body],numbering:none)
           let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}
           prefix.join()
         }

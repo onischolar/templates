@@ -253,7 +253,7 @@
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   rehead(x,if level==2{[#number.#h(26pt)#x.body]}else{[#number. #x.body]},level:level)
+   rehead(x,if level==2{[#number.#h(26pt)#text(size:0pt)[ ]#x.body]}else{[#number. #x.body]},level:level)
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){

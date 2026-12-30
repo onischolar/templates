@@ -106,7 +106,7 @@
    if top(x){
     ch+=1;flip()
     let tag=if not app{[Chapter #ch]}else if count==1{[Appendix]}else{[Appendix #numbering("A",ch)]}
-    if app {section([#tag: #x.body],source:x)} else {section([#upper(tag)#linebreak()#upper(x.body)],source:x)}
+    if app {section([#tag: #x.body],source:x)} else {section([#upper(tag) #linebreak()#upper(x.body)],source:x)}
    }else{
     x
    }

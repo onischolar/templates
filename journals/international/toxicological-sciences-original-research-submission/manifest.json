@@ -1,0 +1,146 @@
+{
+  "id": "toxicological-sciences-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Toxicological Sciences 投稿稿",
+    "en": "Toxicological Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著和综述，摘要末附研究影响陈述、文末表格及图形替代文字。",
+    "en": "Original research and reviews with an abstract impact statement, end tables, figure alt text and CSE author-date references."
+  },
+  "reference": {
+    "label": "Toxicological Sciences Manuscript Preparation Guidelines",
+    "url": "https://academic.oup.com/toxsci/pages/Manuscript_Preparation_Guidelines"
+  },
+  "citationStyle": "cse-name-year-8th-edition",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "impact-statement",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "conflict-of-interest",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "equal_authors"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "完整含主文图及补材；正式主稿含尾表与图题，图件和补材另交。",
+        "en": "Complete includes art and supplements; main contains end tables and legends. Figures and supplements are separate files."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多60字符。",
+        "en": "No more than 60 characters including spaces."
+      }
+    },
+    "equal_authors": {
+      "type": "string",
+      "label": {
+        "zh": "同等贡献作者",
+        "en": "Co-first authors"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写同等第一作者姓名。",
+        "en": "Names of co-first authors, if any."
+      }
+    }
+  }
+}

@@ -248,7 +248,7 @@
     if st.len()==0{sec([附录 A],render(xs,1,app:true))}
     else{
       for (i,j) in st.enumerate(){
-        let subsection(x)=if chapter(x){labeled(heading([附录#numbering("A",i+1)#h(1em)#x.body],numbering:none),target:x.at("label",default:none))}
+        let subsection(x)=if chapter(x){labeled(heading([附录#numbering("A",i+1)#h(1em)#text(size:0pt)[ ]#x.body],numbering:none),target:x.at("label",default:none))}
           else if x.func()==heading{labeled(heading(x.body,level:x.depth,outlined:false,numbering:none),target:x.at("label",default:none))}else{x}
         let prefix=if i==0{xs.slice(0,j)}else{()}
         new();if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}

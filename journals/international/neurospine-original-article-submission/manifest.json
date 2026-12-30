@@ -1,0 +1,241 @@
+{
+  "id": "neurospine-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Neurospine 投稿稿",
+    "en": "Neurospine Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述，双题页、12磅双倍行距、独立图表及上标数字引文。",
+    "en": "Original research and review manuscripts with external/internal title pages, 12pt double spacing, separate artwork and superscript citations."
+  },
+  "reference": {
+    "label": "Neurospine Instructions for Authors",
+    "url": "https://www.e-neurospine.org/authors/authors.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neurospine-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "conflict-of-interest",
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "prior_presentation"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "主稿含内题页、摘要、正文、图题；外题页、独立表图另交。完整稿保留所有内容。",
+        "en": "Main includes internal title, abstract, text and legends. External title and artwork export separately; complete includes all material."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多65字符，含空格。",
+        "en": "At most 65 characters including spaces."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "perspective",
+        "commentary",
+        "editorial",
+        "letter",
+        "reply"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "commentary": {
+          "zh": "特邀评论",
+          "en": "Invited commentary"
+        },
+        "editorial": {
+          "zh": "特邀社论",
+          "en": "Invited editorial"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the editor"
+        },
+        "reply": {
+          "zh": "特邀回复",
+          "en": "Invited reply"
+        }
+      },
+      "description": {
+        "zh": "临床原著四段摘要≤250词，综述≤250词；观点、社论、来信通常无摘要。",
+        "en": "Clinical original article: four-part abstract ≤250 words; reviews ≤250. Perspective, editorial and letters normally have no abstract."
+      },
+      "setup": true
+    },
+    "prior_presentation": {
+      "type": "string",
+      "label": {
+        "zh": "既往会议报告",
+        "en": "Previous presentation"
+      },
+      "default": "",
+      "description": {
+        "zh": "曾报告该研究的会议信息。",
+        "en": "Previous presentation at a conference, if any."
+      }
+    }
+  }
+}

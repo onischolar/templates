@@ -246,7 +246,7 @@
     for x in app{
       if root(x){
         idx+=1;new();[#metadata(none)<scau-app>]
-        rehead(x,[附录 #numbering("A",idx)#h(1em)#x.body])
+        rehead(x,[附录 #numbering("A",idx)#h(1em)#text(size:0pt)[ ]#x.body])
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       }else{x}
     }

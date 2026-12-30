@@ -206,7 +206,7 @@
         if n>0 or appendix{new()};reset();n+=1
         if appendix{
           [#metadata(n)<njust-app>]
-          let h=heading([附录 #numbering("A",n)#linebreak()#x.body],numbering:none)
+          let h=heading([附录 #numbering("A",n) #linebreak()#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

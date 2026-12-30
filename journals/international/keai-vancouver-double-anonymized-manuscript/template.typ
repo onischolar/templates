@@ -6,8 +6,7 @@
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let a = if meta.is_blind { () } else { meta.authors }
-  let title = if has(meta.title) { meta.title } else { "Manuscript" }
-  set document(title: title, author: a.map(x => x.name))
+  set document(title: if has(meta.title) { meta.title } else { "Manuscript" }, author: a.map(x => x.name))
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let author-notes=a.filter(x=>has(x.at("note",default:"")))
@@ -79,9 +78,10 @@
       }
     }
     show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<export-art>])
+    show heading: set heading(bookmarked:false,outlined:false)
     show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
     show footnote:f=>context {pdf.artifact([#metadata(f.location())<export-hidden-note>])}
-    pdf.artifact(content)
+    content
   }
   show footnote.entry:f=>context {if not query(<export-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<export-hidden-note>).any(m=>m.value==f.note.location()){f}}
   let table-body(body,after:[])=context {
@@ -91,7 +91,7 @@
       show footnote:f=>{
         counter("export-table-note").step()
         context{
-          let mark=str(counter("export-table-note").get().first())
+          let mark=numbering(if g("table_note_style",d:"number")=="letter"{"a"}else{"1"},counter("export-table-note").get().first())
           [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
         }
       }

@@ -258,7 +258,7 @@
         new();let n=numbering("A",v + 1)
         let intro=if v==0{s.slice(0,k)}else{()}
 
-        tagged-h(s.at(k),sec([附录 #n#h(1em)#s.at(k).body]))
+        tagged-h(s.at(k),sec([附录 #n#h(1em)#text(size:0pt)[ ]#s.at(k).body]))
         counter(heading).update((v + 1,0))
         set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
         group(intro+s.slice(k + 1,i.at(v + 1,default:s.len())),n)

@@ -188,7 +188,7 @@ let title=m("title")
    if h!=none{
      v(31.1pt,weak:false)
      if c.len()>0 and c.first().func()==(context []).func(){c.first()}
-     head([Chapter #str(i+1)#linebreak()#h.body],target:h.at("label",default:none))
+     head([Chapter #str(i+1) #linebreak()#h.body],target:h.at("label",default:none))
    }
    (if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.slice(1)}else{c}).join()
  }
@@ -210,7 +210,7 @@ let title=m("title")
      v(31.1pt,weak:false)
      let tag=if app-parts.len()==1{[Appendix]}else{[Appendix #numbering("A",i+1)]}
      if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
+     head(if h==none{tag}else{[#tag #linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
      (if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.slice(1)}else{c}).join()
    }
  }

@@ -132,7 +132,7 @@
       let letter=numbering("A",i+1)
       if grp.title!=none{
         let old=grp.title
-        let new=heading(numbering:none,[#prefix#if groups.len()>1{[ #letter]}#linebreak()#old.body])
+        let new=heading(numbering:none,[#prefix#if groups.len()>1{[ #letter]} #linebreak()#old.body])
         let tag=old.at("label",default:none)
         if tag==none{new}else{[#new#tag]}
       }else{heading(numbering:none,[#prefix#if groups.len()>1{[ #letter]}])}

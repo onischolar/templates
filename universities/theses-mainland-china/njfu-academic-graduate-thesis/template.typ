@@ -249,7 +249,7 @@
       let anchor=intro.last(default:none)
       let anchored=anchor!=none and anchor.func()==(context {}).func()
       if anchored{anchor}
-      rehead(s.at(k),[附录 #n#h(1em)#s.at(k).body])
+      rehead(s.at(k),[附录 #n#h(1em)#text(size:0pt)[ ]#s.at(k).body])
       for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))

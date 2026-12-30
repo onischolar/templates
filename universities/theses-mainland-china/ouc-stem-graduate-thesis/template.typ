@@ -126,7 +126,7 @@
   }
   let cn-short=[摘 #h(4*.25em) 要]
   let results=[攻读#degree 学位期间取得的研究成果]
-  let ap-title(letter,c)=[附录 #letter#h(.5em)#c]
+  let ap-title(letter,c)=[附录 #letter#h(.5em)#text(size:0pt)[ ]#c]
   set page(..sheet,footer:foot,footer-descent:14.3mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{

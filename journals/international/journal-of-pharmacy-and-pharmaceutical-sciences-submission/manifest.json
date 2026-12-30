@@ -1,0 +1,218 @@
+{
+  "id": "journal-of-pharmacy-and-pharmaceutical-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Pharmacy & Pharmaceutical Sciences 投稿稿",
+    "en": "Journal of Pharmacy & Pharmaceutical Sciences Manuscript"
+  },
+  "description": {
+    "zh": "本刊原著、综述投稿，单倍连续行号、文末表图、独立学科贡献与补材。",
+    "en": "Research and reviews with single spacing, continuous line numbers, end artwork, separate Contribution to the Field and supplements."
+  },
+  "reference": {
+    "label": "Journal of Pharmacy & Pharmaceutical Sciences Author Guidelines",
+    "url": "https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/for-authors/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pharmacy-and-pharmaceutical-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末表图；原图按要求另交。200词学科贡献另导出，非投稿信。",
+        "en": "Main includes end artwork; submit original figures separately. Export the 200-word Contribution to the Field, not a cover letter."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "contribution",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "contribution": {
+          "zh": "独立学科贡献声明",
+          "en": "Contribution to the Field"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题最多5个词。",
+        "en": "Running title: at most five words."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "按官网口径填写首面正文字数。",
+        "en": "First-page main text word count, using the journal’s counting rules."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式主稿须开启；无行号仅供核对。",
+        "en": "Enable for submission. Disable for accessible proof only."
+      }
+    },
+    "consortium_role": {
+      "type": "string",
+      "label": {
+        "zh": "团体署名",
+        "en": "Group authorship"
+      },
+      "default": "author",
+      "options": [
+        "author",
+        "on-behalf"
+      ],
+      "optionLabels": {
+        "author": {
+          "zh": "团体作者",
+          "en": "Group author"
+        },
+        "on-behalf": {
+          "zh": "代表团体",
+          "en": "On behalf of group"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "abbreviations",
+    "life-science-identifiers",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "contact-details",
+    "reviewer-response",
+    "contribution-to-field",
+    "supplementary-information",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "credit",
+      "contribution-to-field"
+    ]
+  }
+}

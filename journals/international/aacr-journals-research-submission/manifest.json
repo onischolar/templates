@@ -8,8 +8,8 @@
     "en": "AACR Cancer Research Journals Submission"
   },
   "description": {
-    "zh": "适用于AACR共享格式的英文科研投稿：Cancer Research, Cancer Research Communications, Molecular Cancer Research, Molecular Cancer Therapeutics, Cancer Prevention Research, Cancer Immunology Research。",
-    "en": "For research submissions to AACR journals sharing the manuscript format: Cancer Research, Cancer Research Communications, Molecular Cancer Research, Molecular Cancer Therapeutics, Cancer Prevention Research, Cancer Immunology Research."
+    "en": "Research manuscripts for AACR journals using the shared submission format, with optional structured abstracts and separate supplements.",
+    "zh": "适用于采用AACR共享格式的英文科研投稿稿件，支持结构摘要及独立补充材料。"
   },
   "reference": {
     "label": "AACR Article Style and Formats, current December 2026",
@@ -23,6 +23,7 @@
     "abstract-methods",
     "abstract-results",
     "abstract-conclusions",
+    "abstract-impact",
     "significance",
     "implications",
     "graphical-abstract",
@@ -56,7 +57,10 @@
         "zh": "期刊",
         "en": "Journal"
       },
-      "description": "Select the target journal. Cancer Research uses 32-word Significance; CRC 50 words; MCR uses one-sentence Implications.",
+      "description": {
+        "en": "Select target. Cancer Research: 32-word Significance; CRC: 50 words; MCR: Implications; CEBP: five-part abstract including Impact.",
+        "zh": "选择目标期刊。CR/CRC为Significance，MCR为Implications，CEBP摘要含Impact。"
+      },
       "setup": true,
       "default": "Cancer Research",
       "options": [
@@ -65,7 +69,8 @@
         "Molecular Cancer Research",
         "Molecular Cancer Therapeutics",
         "Cancer Prevention Research",
-        "Cancer Immunology Research"
+        "Cancer Immunology Research",
+        "Cancer Epidemiology, Biomarkers & Prevention"
       ],
       "optionLabels": {
         "Cancer Research": {
@@ -91,6 +96,10 @@
         "Cancer Immunology Research": {
           "zh": "Cancer Immunology Research",
           "en": "Cancer Immunology Research"
+        },
+        "Cancer Epidemiology, Biomarkers & Prevention": {
+          "en": "Cancer Epidemiology, Biomarkers & Prevention",
+          "zh": "Cancer Epidemiology, Biomarkers & Prevention"
         }
       }
     },
@@ -113,7 +122,10 @@
         "Minireview",
         "Perspective",
         "Letter to the Editor",
-        "First Disclosure"
+        "First Disclosure",
+        "Resource Report",
+        "Null Results in Brief",
+        "Commentary"
       ],
       "optionLabels": {
         "Research Article": {
@@ -155,6 +167,18 @@
         "First Disclosure": {
           "zh": "首次披露",
           "en": "First Disclosure"
+        },
+        "Resource Report": {
+          "en": "Resource Report",
+          "zh": "资源报告"
+        },
+        "Null Results in Brief": {
+          "en": "Null Results in Brief",
+          "zh": "阴性结果简报"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评论"
         }
       }
     },

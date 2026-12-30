@@ -270,7 +270,7 @@
         if name.func()==text and name.has("text"){
           name=text(name.text.replace(regex("^附[录錄]\s*[A-ZＡ-Ｚ0-9一二三四五六七八九十]+[：:、.．\s　]*"),""))
         }
-        let title=[附录 #n#linebreak()#name];mark(title,[Appendix #n]); let h=heading(title,numbering:none);let tag=x.at("label",default:none)
+        let title=[附录 #n #linebreak()#name];mark(title,[Appendix #n]); let h=heading(title,numbering:none);let tag=x.at("label",default:none)
         if tag==none{h}else{[#h#tag]};for y in prefix{emit(n,y)}
       }else{emit(numbering("A",calc.max(1,a)),x)}
     }

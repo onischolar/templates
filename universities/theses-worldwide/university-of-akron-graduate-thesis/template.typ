@@ -138,7 +138,7 @@
        chapter-index+=1
        row([#numbering("I",chapter-index). #kids.slice(cut+1).join()],h.location())
      }else{
-       let b=if cut==none{raw}else{[#kids.slice(0,cut).join(). #kids.slice(cut+1).join()]}
+       let b=if cut==none{raw}else{[#kids.slice(0,if kids.at(cut - 1,default:none)==[ ]{cut - 1}else{cut}).join(). #kids.slice(cut+1).join()]}
        row(b,h.location(),depth:h.level - 1)
      }
    }
@@ -199,7 +199,7 @@
 
    if h!=none{
 
-     major([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)],source:h)
+     major([CHAPTER #numbering("I",i+1) #linebreak()#upper(h.body)],source:h)
    }
    c.join()
  }
@@ -216,7 +216,7 @@
      flip()
      let tag=if aps.len()==1{[APPENDIX]}else{[APPENDIX #numbering("A",i+1)]}
 
-     major(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},source:h)
+     major(if h==none{tag}else{[#tag #linebreak()#upper(h.body)]},source:h)
      c.join()
    }
  }

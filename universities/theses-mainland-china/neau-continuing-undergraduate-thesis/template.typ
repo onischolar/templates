@@ -100,7 +100,7 @@
         if k>0 or app{next()}
         reset()
         k+=1;run=()
-        if app{front-title([附录#numbering("A",k)#h(2em)#z.body],source:z)}else{z}
+        if app{front-title([附录#numbering("A",k)#h(2em)#text(size:0pt)[ ]#z.body],source:z)}else{z}
       }else{run.push(z)}
     }
     if app and k==0{reset();front-title([附录A]);chapter(1,run,appendix:true)}

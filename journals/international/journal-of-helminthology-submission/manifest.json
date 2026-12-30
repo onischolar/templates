@@ -1,0 +1,187 @@
+{
+  "id": "journal-of-helminthology-submission",
+  "name": {
+    "en": "Journal of Helminthology manuscript",
+    "zh": "《蠕虫学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Helminthology research, review and short communication manuscripts, with separate summary page and end tables.",
+    "zh": "适用于《蠕虫学杂志》原著、综述及简报，摘要独立页及文末表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Journal of Helminthology — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-helminthology/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-helminthology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (figures separate)",
+          "zh": "主稿（图件另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript has end tables and figure legends; original figures are separate. Supplement and cover letter are separate.",
+        "zh": "主稿文末表格和图题，图原件、补材和投稿信另交。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review",
+        "Short communication",
+        "Commentary"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Count text excluding tables, figures and references.",
+        "zh": "统计正文文字，不含表、图与参考文献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disable only for an accessibility proof.",
+        "zh": "投稿须连续行号，仅无障碍核对稿可关闭。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Confirm no specific funding",
+        "zh": "确认无专项资助"
+      },
+      "description": {
+        "en": "Enable only if this was true for the research.",
+        "zh": "仅在研究确实无专项资助时开启。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter",
+      "methods-ai"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "methods-ai",
+    "methods-ai-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

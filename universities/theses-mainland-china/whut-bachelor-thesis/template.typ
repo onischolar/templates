@@ -137,7 +137,7 @@
         if appendix{
           let prefix=if idx==first{items.slice(0,idx)}else{()}
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          let h=heading([附录 #numbering("A",i)#h(.5em)#x.body],numbering:none)
+          let h=heading([附录 #numbering("A",i)#h(.5em)#text(size:0pt)[ ]#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
           counter(heading).update((i,0))

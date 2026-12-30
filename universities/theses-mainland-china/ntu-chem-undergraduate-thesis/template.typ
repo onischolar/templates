@@ -179,7 +179,7 @@
     else{for (v,k) in ii.enumerate(){
       new();let n=numbering("A",v + 1);let prefix=if v==0{s.slice(0,k)}else{()}
       if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-      labelled-heading(s.at(k),heading([附录 #n#h(1em)#s.at(k).body],numbering:none))
+      labelled-heading(s.at(k),heading([附录 #n#h(1em)#text(size:0pt)[ ]#s.at(k).body],numbering:none))
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
       group(prefix + s.slice(k + 1,ii.at(v + 1,default:s.len())),n)

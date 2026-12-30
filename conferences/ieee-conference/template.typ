@@ -100,7 +100,7 @@
     set par(justify:false,first-line-indent:0pt,leading:if biocas{1.35pt}else{2pt},spacing:2pt)
     set text(size:9pt) if biocas
     text(size:if biocas{9pt}else{11pt},a.name + if fmt=="models" and a.at("orcid",default:"")!="" { [ #link("https://orcid.org/"+a.orcid.replace("https://orcid.org/",""),a.orcid)] } else { [] })
-    for key in ("department","affiliation","location","email","orcid").filter(x=>fmt!="models" or x!="orcid"){
+    for key in (("department","affiliation","location","email","orcid") + (if fmt=="standard"{("address","present_address","note")}else{()})).filter(x=>fmt!="models" or x!="orcid"){
       let v=if key=="affiliation"{a.at("affiliation_list",default:()).map(u=>{let n=u.at("name_en",default:"");if n in (none,""){u.name}else{n}}).join("; ")}else{a.at(key,default:"")}
       if v!=""{
         linebreak()

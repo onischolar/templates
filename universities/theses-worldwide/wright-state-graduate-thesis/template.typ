@@ -226,7 +226,7 @@
      flip()
      a
      let tag=[APPENDIX #numbering("A",i+1)]
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},original:h)
+     head(if h==none{tag}else{[#tag #linebreak()#upper(h.body)]},original:h)
      c.join()
    }
  }

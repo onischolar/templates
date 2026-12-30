@@ -203,7 +203,7 @@
   if "appendix" in slots{
     let seq=kids(slots.appendix)
     let jj=ix(seq)
-    let title(a,c)=[#choose([附录],[Appendix ])#a#h(.8em)#c]
+    let title(a,c)=[#choose([附录],[Appendix ])#a#h(.8em)#text(size:0pt)[ ]#c]
     if jj.len()==0{section(title("A",[]),numbered(seq,"A"))}
     else{
       let anchor(j)={

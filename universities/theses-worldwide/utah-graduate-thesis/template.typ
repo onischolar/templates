@@ -208,7 +208,7 @@
     next();mark();[#metadata((short:short,title:t,group:group)) #anchors];v(68.8pt)
     {
       show heading: set par(leading:43.2pt)
-      align(center,rehead(source,[#p#linebreak()#upper(t)]))
+      align(center,rehead(source,[#p #linebreak()#upper(t)]))
     }
     v(28pt)
   }

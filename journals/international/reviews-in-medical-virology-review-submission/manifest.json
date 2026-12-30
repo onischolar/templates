@@ -1,0 +1,140 @@
+{
+  "id": "reviews-in-medical-virology-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Reviews in Medical Virology 综述投稿",
+    "en": "Reviews in Medical Virology Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于已获邀或编辑认可的综述投稿，双倍行距、AMA上标及分件图表。",
+    "en": "Invited or editor-approved reviews, double spaced, with AMA superscript citations and separate artwork options."
+  },
+  "reference": {
+    "label": "Reviews in Medical Virology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991654/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "permissions",
+      "acknowledgements",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        }
+      },
+      "description": {
+        "zh": "完整核对稿含图表与补材；分件主稿含尾表图题，另有独立图、表、补材。",
+        "en": "Complete includes art and supplements. Main has end tables and legends; figures, tables and supplements can export separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多50字符，含空格。",
+        "en": "Maximum 50 characters including spaces."
+      }
+    }
+  }
+}

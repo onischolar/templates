@@ -181,7 +181,7 @@
         let anchor=intro.last(default:none)
         let anchored=anchor!=none and anchor.func()==(context {}).func()
         if anchored{anchor}
-        sec([附录 #prefix#h(.5em)#cs.at(i).body],source:cs.at(i))
+        sec([附录 #prefix#h(.5em)#text(size:0pt)[ ]#cs.at(i).body],source:cs.at(i))
         for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
         counter(heading).update((a+1,0))
         set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()))

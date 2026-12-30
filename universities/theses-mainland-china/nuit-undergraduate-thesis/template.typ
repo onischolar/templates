@@ -147,7 +147,7 @@
       content=a+(content.at(k),)+intro+content.slice(k+1)}
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
-      if is-root(t){a+=1;new();labelled-heading(t,heading([附#numbering("A",a)#h(.6em)#t.body],numbering:none,outlined:true));reset()}
+      if is-root(t){a+=1;new();labelled-heading(t,heading([附#numbering("A",a)#h(.6em)#text(size:0pt)[ ]#t.body],numbering:none,outlined:true));reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f.#i])
