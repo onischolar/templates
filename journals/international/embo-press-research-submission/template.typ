@@ -50,7 +50,8 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  let ej=get("journal_profile",default:"common")=="embo-journal"
+  let er=get("journal_profile",default:"common")=="embo-reports"
+  let ej=get("journal_profile",default:"common")=="embo-journal" or er
   let note(msg)=block(width:100%,above:8pt,below:8pt,text(size:10pt,style:"italic",msg))
   let cap-art(c,ev:false,source-only:false)={
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
@@ -128,7 +129,7 @@
       let rows=grouped.at(k,default:())
       if has(k) or rows.len()>0 or (k=="methods" and (has("reagents-tools") or has("methods-protocols"))){
         heading(numbering:none,if k=="results" and rows.any(x=>x.head!=none and lower(number-text(x.head.body)).contains("results and discussion")){[Results and Discussion]}else{label})
-        if k=="methods"{if has("reagents-tools"){heading(level:2,numbering:none)[Reagents and tools table];slot("reagents-tools");parbreak()}}
+        if k=="methods"{if has("reagents-tools"){if er and mode=="manuscript"{note([Reagents and Tools Table is supplied separately.])}else{heading(level:2,numbering:none)[Reagents and tools table];slot("reagents-tools");parbreak()}}}
         if has(k){cap-art(slot(k));parbreak()}
         for (i,r) in rows.enumerate(){if i>0 and r.head!=none{r.head};cap-art(r.items.join());parbreak()}
         if k=="methods" and has("methods-protocols"){heading(level:2,numbering:none)[Methods and Protocols];cap-art(slot("methods-protocols"))}
@@ -177,7 +178,8 @@
     cap-art({slot("abstract");slot("introduction");slot("results");slot("body");slot("discussion");slot("methods");slot("methods-protocols");slot("figures")},source-only:true)
     art-list(image,body-only:true)
     ev-content(source-only:true);art-list(image,ev:true,body-only:true);art-list(table,ev:true)
-  } else if mode=="synopsis"{synopsis()}
+  } else if mode=="reagents"{part("reagents-tools","Reagents and Tools Table")}
+  else if mode=="synopsis"{synopsis()}
   else if mode=="contributions"{if named{part("author-contributions","Author Contributions for submission system")}}
   else if mode=="response"{if named{part("response-to-reviewers","Response to reviewers")}}
   else if mode == "supplement" and ej{appendix-body()}

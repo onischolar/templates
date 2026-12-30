@@ -119,11 +119,11 @@
     }
     for x in items{
       if k==table or images {pagebreak(weak:true)}
-      let cap=[#strong[#x.supplement #numbering(x.numbering,x.n).] #if x.title!=none{x.title}]
-      pdf.artifact([#metadata(none)#dest(k,x.n)])
+      let cap=if x.n==none {none}else{[#strong[#x.supplement #numbering(x.numbering,x.n).] #if x.title!=none{x.title}]}
+      if x.n!=none{pdf.artifact([#metadata(none)#dest(k,x.n)])}
       if k==table{
         set par.line(numbering:none)
-        block(width:100%,below:6pt,sticky:true,cap)
+        if cap!=none{block(width:100%,below:6pt,sticky:true,cap)}
         x.body
       }else{
         if images{align(center,x.body)}
@@ -142,6 +142,7 @@
         #if a in contacts{super[\*]}
       ]).join([, ]))
       for (i,u) in units.enumerate(){block([#super(str(i+1))#u])}
+      for a in authors{field([Present address (#a.name):],a.at("present_address",default:""))}
       for a in contacts{
         if not filled(a.at("email",default:"")) {field([Correspondence should be addressed to],a.name)}
         let email=a.at("email",default:"")
@@ -159,7 +160,7 @@
   }
   let abstract()={
     if has("abstract"){section("Abstract","abstract")}
-    // Journal guidelines do not require a printed keyword line.
+    if meta.keywords_list.len()>0 {field([Keywords:],meta.keywords_list.join("; "))}
     
   }
   let print-references()={
@@ -189,6 +190,7 @@
       show figure:f=>f.body
       s("graphical-abstract")
     }
+    section("Graphical summary","graphical-summary")
   }else{
     title-page()
     if filled(meta.title) and (has("abstract") or has("body")){pagebreak(weak:true)}
@@ -199,6 +201,7 @@
       show figure.where(kind:table):set figure(alt:"Table after the references.") if main
       show figure.where(kind:image):it=>if main{record(it)}else{it}
       show figure.where(kind:table):it=>if main{record(it)}else{it}
+      show table:it=>if main{pdf.artifact([#metadata((origin:none,kind:table,n:none,numbering:none,supplement:[Table],body:it,title:none,translated:none,note:none,footnotes:none))<journal-deferred>])}else{it}
       body-section("Introduction","introduction")
       body-section("Results","results")
       print-body()
@@ -216,16 +219,18 @@
       if not main and has("figure-legends"){section("Figure legends","figure-legends")}
       if has("figures"){s("figures")}
     }
-    if main{deferred(image)}
     if main{deferred(table)}
+    if main{deferred(image)}
     if not main{section("Supplementary material","appendix");section("Supporting information","supporting-information")} else if mode == "submission" {
       if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material is supplied separately.", "补充材料另行提交。", "補充材料另行提交。")))
     }
       if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information is supplied separately.", "支持材料另行提交。", "支援材料另行提交。")))
     }
     }
+    if main and (has("graphical-summary") or has("graphical-abstract")){block(text(style:"italic")[Graphical summary is supplied separately.])}
+    if main and has("etoc-synopsis"){block(text(style:"italic")[eTOC synopsis is supplied separately.])}
     if not main{section("Graphical summary","graphical-summary");if has("graphical-abstract"){s("graphical-abstract")}}
     if not main and named and has("cover-letter"){pagebreak(weak:true);section("Cover letter","cover-letter")}
     if not main and has("etoc-synopsis"){pagebreak(weak:true);section("eTOC synopsis","etoc-synopsis")}

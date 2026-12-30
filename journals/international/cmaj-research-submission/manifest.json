@@ -1,0 +1,152 @@
+{
+  "id": "cmaj-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "CMAJ (Canadian Medical Association Journal) Research",
+    "zh": "CMAJ 加拿大医学会杂志研究论文"
+  },
+  "description": {
+    "en": "CMAJ research manuscripts with structured abstract, interpretation section, author declarations and separate artwork proofs.",
+    "zh": "适用于CMAJ研究论文，含结构摘要、Interpretation讨论及作者声明、独立图件。"
+  },
+  "reference": {
+    "label": "CMAJ 2023 submission guidance (archived copy) and 2026 published research",
+    "url": "https://www.scribd.com/document/667693199/Submission-guidelines-CMAJ"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cmaj-research-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "interpretation",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "disclaimer",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response",
+      "disclaimer"
+    ],
+    "privateFields": [
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "first-page",
+        "figures",
+        "tables",
+        "figure-legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "first-page": {
+          "en": "Front sheet / cover",
+          "zh": "独立首页及附信"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figure-legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Main includes the title page and complete research text. Cover letter, source figure files and appendices may also be submitted separately.",
+        "zh": "主稿含题页及完整研究正文，附信、原始图件及附录可另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "default": "",
+      "description": {
+        "en": "List degrees by author name; exclude fellowships.",
+        "zh": "按作者姓名列学位，不含会士头衔。"
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "wiley-philosophy-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Wiley Philosophy Manuscript",
+    "zh": "Wiley 哲学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Wiley philosophy journals requiring APA author-date references and anonymous review.",
+    "zh": "适用于采用APA作者年引文及匿名审稿的Wiley哲学期刊论文和综述。"
+  },
+  "reference": {
+    "label": "Noûs Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680068/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "For initial submission, enable anonymous review. Endnotes are preferred for Noûs. Identity details are entered separately.",
+        "zh": "初投启用匿名；Noûs优先尾注，作者身份另填。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "No more than 15,000 words, all words included.",
+        "zh": "全文不超过15000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": {
+        "en": "All words included. In reference records, retain issue numbers only for journals paginated independently by issue.",
+        "zh": "含全部词数；仅分期期刊各期独立编页时在参考条目保留期号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "endnotes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

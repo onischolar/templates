@@ -1,0 +1,170 @@
+{
+  "id": "philosophical-quarterly-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "The Philosophical Quarterly Submission",
+    "zh": "The Philosophical Quarterly 投稿稿"
+  },
+  "description": {
+    "en": "Initial articles and discussions for The Philosophical Quarterly; double spacing, separate author details and full-name references.",
+    "zh": "适用于 The Philosophical Quarterly 论文与讨论稿初投，双倍行距、独立作者信息页及全名参考文献。"
+  },
+  "reference": {
+    "label": "The Philosophical Quarterly Instructions to Authors",
+    "url": "https://academic.oup.com/Pq/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/philosophical-quarterly-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Prefer PDF by email, anonymous manuscript plus separate author details. Use New Submission as the subject. Accepted style is separate.",
+        "zh": "优先PDF邮件投稿，匿名主稿及独立作者信息。邮件主题 New Submission。录用稿另遵样式。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "discussion"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "discussion": {
+          "en": "Discussion",
+          "zh": "讨论"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Article ≤10,000 words; discussion ≤4,000 including notes and references. Abstract ≤150 words; 5–8 keywords.",
+        "zh": "论文≤10000词，讨论≤4000词（含注和文献）；摘要≤150词，关键词5–8个。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": "Include abstract, keywords, references and all other text."
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "US Letter"
+        }
+      },
+      "default": "a4",
+      "setup": true
+    },
+    "monitoring_gender": {
+      "type": "string",
+      "label": {
+        "zh": "平等机会监测",
+        "en": "Equality monitoring"
+      },
+      "description": {
+        "zh": "仅具名信息页；请自愿填写期刊要求的性别信息或不愿提供。",
+        "en": "Author details only: optionally specify gender or prefer not to disclose, for the journal's private equality monitoring."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "monitoring_gender"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -15,7 +15,7 @@
     "label": "SPIE official journal manuscript template",
     "url": "https://www.overleaf.com/latex/templates/spie-journal-papers-sample-manuscript-showing-style-and-formatting-specifications/vdydzwfvfvqg"
   },
-  "citationStyle": "spie-journals",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/spie-journals-submission/citation.csl",
   "params": {
     "corresponding_author": {
       "type": "string",
@@ -94,6 +94,100 @@
         "zh": "文末列图题和表题",
         "en": "List figure and table captions at the end"
       }
+    },
+    "journal_format": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "options": [
+        "standard",
+        "advanced-photonics"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "SPIE standard",
+          "zh": "SPIE 通用"
+        },
+        "advanced-photonics": {
+          "en": "Advanced Photonics",
+          "zh": "Advanced Photonics"
+        }
+      },
+      "default": "standard",
+      "setup": true,
+      "description": {
+        "en": "Advanced Photonics initial research manuscript: abstract ≤200 words, 3–6 keywords; optional plain-language summary ≤200 words.",
+        "zh": "Advanced Photonics 初投原著：摘要≤200词，3–6关键词；可选通俗摘要≤200词。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Advanced Photonics requires a separate cover letter explaining novelty, significance, problem and journal fit; use your own statements.",
+        "zh": "Advanced Photonics 需独立投稿信，说明创新、意义、问题及与期刊的契合。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Number review manuscript lines; separate files need no line numbers.",
+        "zh": "正文审稿行号；单独附件无需行号。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only after all authors confirm this. Entered disclosures take precedence.",
+        "zh": "仅所有作者确认无利益冲突后勾选；已填声明优先。"
+      }
     }
   },
   "review": {
@@ -109,14 +203,35 @@
       "author-note",
       "author-contact",
       "declaration",
-      "publications"
+      "publications",
+      "disclosures",
+      "data-availability",
+      "funding",
+      "cover-letter",
+      "reviewer-response",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
     "abstract",
+    "plain-language-summary",
     "body",
+    "figures",
+    "tables",
+    "ai-methods",
     "appendix",
+    "disclosures",
+    "anonymous-disclosures",
+    "data-availability",
+    "anonymous-data-availability",
     "acknowledgements",
-    "bibliography"
+    "funding",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "bibliography",
+    "biography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
   ]
 }

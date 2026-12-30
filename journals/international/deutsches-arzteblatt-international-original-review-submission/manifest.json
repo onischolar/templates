@@ -1,0 +1,193 @@
+{
+  "id": "deutsches-arzteblatt-international-original-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Deutsches Ärzteblatt International Original and Review Articles",
+    "zh": "Deutsches Ärzteblatt International 原著与综述稿"
+  },
+  "description": {
+    "en": "English original research and review manuscripts for Deutsches Ärzteblatt International, with separate tables, artwork and legends.",
+    "zh": "适用于Deutsches Ärzteblatt International英文原著和综述稿，含独立表、图及图题。"
+  },
+  "reference": {
+    "label": "Instructions for authors (January 2025)",
+    "url": "https://di.aerzteblatt.de/int/for-authors/instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/deutsches-arzteblatt-international-original-review-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "electronic-references",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "phone"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Both: 2300 text words, 200-word structured abstract, up to 5 figures/tables and 40 print references. Review articles: at most six authors.",
+        "zh": "两类正文2300词、结构摘要200词、图表共5件、印刷参考文献40条；综述最多6名作者。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "first-page",
+        "figures",
+        "tables",
+        "figure-legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "first-page": {
+          "en": "Front sheet / cover",
+          "zh": "独立首页及附信"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figure-legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Select main manuscript, title sheet, tables, figures, legends or complete copy. Submit original editable artwork files separately.",
+        "zh": "主稿含首页和正文；表及图题独立提交，图件上传原始文件；完整稿保留全部内容。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence phone",
+        "zh": "通讯电话"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for the submitted manuscript.",
+        "zh": "投稿主稿须有连续行号。"
+      }
+    }
+  }
+}

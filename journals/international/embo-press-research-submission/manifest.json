@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "the-embo-journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/embo-press-research-submission/citation.csl",
   "reference": {
     "label": "The EMBO Journal 2026 editorial revision instructions",
     "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs44318-026-00884-z/MediaObjects/44318_2026_884_MOESM2_ESM.pdf"
@@ -64,8 +64,8 @@
         "en": "Export file"
       },
       "description": {
-        "en": "Choose formal manuscript for caption-only artwork or complete review copy. The EMBO Journal Appendix and synopsis are separate.",
-        "zh": "投稿稿只印图题，核对稿保全图件；The EMBO Journal 附录和概要另交。"
+        "en": "Main has legends; complete has figures. EMBO Reports and Molecular Systems Biology submit the Reagents and Tools Table separately.",
+        "zh": "正文含图题，完整稿含图件；EMBO Reports/MSB 另交试剂工具表。"
       },
       "setup": true,
       "options": [
@@ -75,7 +75,8 @@
         "artwork",
         "synopsis",
         "contributions",
-        "response"
+        "response",
+        "reagents"
       ],
       "optionLabels": {
         "manuscript": {
@@ -105,6 +106,10 @@
         "response": {
           "en": "Response to reviewers",
           "zh": "返修回复"
+        },
+        "reagents": {
+          "en": "Separate Reagents and Tools Table",
+          "zh": "独立试剂与工具表"
         }
       },
       "default": "review-copy"
@@ -118,7 +123,8 @@
       },
       "options": [
         "common",
-        "embo-journal"
+        "embo-journal",
+        "embo-reports"
       ],
       "optionLabels": {
         "common": {
@@ -128,11 +134,15 @@
         "embo-journal": {
           "en": "The EMBO Journal",
           "zh": "The EMBO Journal"
+        },
+        "embo-reports": {
+          "en": "EMBO Reports / Molecular Systems Biology",
+          "zh": "EMBO Reports / Molecular Systems Biology"
         }
       },
       "description": {
-        "en": "The EMBO Journal uses its revised-manuscript order and separate Appendix, synopsis, declarations and artwork.",
-        "zh": "The EMBO Journal 按返修须知排列正文，独立附录、概要及图件。"
+        "en": "Full revised Articles use separate Appendix, synopsis and artwork; EMBO Reports and Molecular Systems Biology also separate reagent tables.",
+        "zh": "返修原著另交附录、概要和图件；EMBO Reports/MSB 另交试剂工具表。"
       },
       "setup": true
     }

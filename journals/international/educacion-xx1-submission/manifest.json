@@ -1,0 +1,134 @@
+{
+  "id": "educacion-xx1-submission",
+  "name": {
+    "en": "Educación XX1 manuscript",
+    "zh": "Educación XX1 投稿稿"
+  },
+  "description": {
+    "en": "Initial manuscripts for Educación XX1, with bilingual title and abstract and anonymous review.",
+    "zh": "教育学期刊 Educación XX1 双语题名摘要及匿名初稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Educación XX1 — directrices para autores",
+    "url": "https://revistas.uned.es/index.php/educacionXX1/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        }
+      },
+      "description": {
+        "en": "5,500–7,000 words excluding bilingual title, abstract and keywords. Anonymous review; CRediT after acceptance.",
+        "zh": "5500–7000词，不计双语题名摘要关键词；双盲评审，录用后填写CRediT。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Translation of the Spanish title.",
+        "zh": "西班牙文题名的英文译名。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Five to eight keywords; use a recognized education thesaurus where possible.",
+        "zh": "5–8个英文关键词，尽可能来自教育主题词表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "biography",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

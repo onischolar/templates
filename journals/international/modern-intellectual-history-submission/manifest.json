@@ -1,0 +1,125 @@
+{
+  "id": "modern-intellectual-history-submission",
+  "name": {
+    "en": "Modern Intellectual History Research Manuscript",
+    "zh": "《现代思想史》研究论文投稿"
+  },
+  "description": {
+    "en": "Modern Intellectual History research manuscript with a separate cover sheet and abstract, footnote citations and end artwork.",
+    "zh": "适用于《现代思想史》研究稿，独立封面、摘要、脚注引文及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/modern-intellectual-history-submission/citation.csl",
+  "reference": {
+    "label": "Modern Intellectual History Instructions",
+    "url": "https://www.cambridge.org/core/journals/modern-intellectual-history/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Articles 10,000–12,000 words including notes; abstract 100–150 words on a separate sheet; separate named cover sheet.",
+        "zh": "研究论文约10000–12000词（含注），100–150词摘要独立一页；另具名封面。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words, including notes, references and tables.",
+        "zh": "合计字数，含脚注、文献及表格。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-degree",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "figure-legends",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "contact-details"
+    ],
+    "privateFields": []
+  }
+}

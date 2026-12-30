@@ -3,6 +3,7 @@
 #let oni-template(meta: (:), slots: (:))={
   let named=not meta.is_blind
   let part=meta.at("document_part",default:"manuscript")
+  let molecular=meta.at("molecular_cell",default:false)
   let separate=part=="final" or (part=="manuscript" and meta.at("cell_final_files",default:false))
   let has(x)=x not in (none,"",[],(),[ ])
   let s(k)=slots.at(k,default:[])
@@ -161,7 +162,7 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
     if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:3.5pt,entry-spacing:9.5pt,hanging-indent:13.5pt)}else{s("bib_manual")}
   }
   let graphic()=if has(s("graphical-abstract")){set figure(numbering:none);s("graphical-abstract")}
-  let highlights()={sub("highlights",[HIGHLIGHTS]);sub("in-brief",[IN BRIEF])}
+  let highlights()={sub("highlights",[HIGHLIGHTS]);sub("in-brief",if molecular{[eTOC BLURB]}else{[IN BRIEF]})}
   let supp()=sub("supplementary",[SUPPLEMENTAL INFORMATION])
   if part in ("figures","tables","captions"){
     set page(numbering:none)
@@ -227,23 +228,23 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   if named and has(s("competing-interests")){sub("competing-interests",[DECLARATION OF INTERESTS])}else if named and meta.at("no_competing_interests",default:false){heading[DECLARATION OF INTERESTS];[The authors declare no competing interests.]}
   sub("ai-declaration",[DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES IN THE WRITING PROCESS])
   if separate{
-    sub("supplementary-information",[SUPPLEMENTAL INFORMATION]);sub("supplement-legend",[SUPPLEMENTAL ITEM TITLES AND LEGENDS])
+    if not molecular{sub("supplementary-information",[SUPPLEMENTAL INFORMATION]);sub("supplement-legend",[SUPPLEMENTAL ITEM TITLES AND LEGENDS])}
     context if query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends")){heading[FIGURE TITLES AND LEGENDS];separate-art(image,legends:true);s("figure-legends")}
     context if query(<export-art>).any(x=>x.value.kind==table){heading[TABLES AND TEXT BOXES];separate-art(table)}
   }else{sub("figure-legends",[FIGURE TITLES AND LEGENDS])}
   let split-methods=part=="final" and meta.at("separate_methods",default:false)
-  let split-krt=part=="final" and meta.at("separate_krt",default:false)
+  let split-krt=part=="final" and (molecular or meta.at("separate_krt",default:false))
   if split-methods{
     if methods.any(x=>has(s(x.first()))) or has(s("star-methods")){block([STAR Methods are supplied separately.])}
     if not split-krt{krt()}
   }else{star(include-krt:not split-krt)}
   if split-krt and has(s("key-resources-table")){block([The key resources table is supplied separately.])}
-  if not separate{sub("supplementary-information",[SUPPLEMENTAL INFORMATION]);sub("supplement-legend",[SUPPLEMENTAL ITEM TITLES AND LEGENDS])}
+  if not separate or molecular{sub("supplementary-information",[SUPPLEMENTAL INFORMATION]);sub("supplement-legend",[SUPPLEMENTAL ITEM TITLES AND LEGENDS])}
   if part!="complete" and named and has(s("cover-letter")){block([The cover letter is supplied separately.])}
   if part!="complete" and named and has(s("reviewer-response")){block([The response to reviewers is supplied separately.])}
   if separate{
     if has(s("supplementary")){block([Supplemental information is supplied separately.])}
-    if has(s("highlights")) or has(s("in-brief")){block([Highlights and In Brief are supplied separately.])}
+    if has(s("highlights")) or has(s("in-brief")){block(if molecular{[Highlights and the eTOC blurb are supplied separately.]}else{[Highlights and In Brief are supplied separately.]})}
     if has(s("graphical-abstract")){block([The graphical abstract is supplied separately.])}
   }
   bib()

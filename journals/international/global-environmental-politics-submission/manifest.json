@@ -1,0 +1,115 @@
+{
+  "id": "global-environmental-politics-submission",
+  "name": {
+    "en": "Global Environmental Politics Manuscript",
+    "zh": "全球环境政治投稿稿"
+  },
+  "description": {
+    "en": "Research articles, research notes and forums for Global Environmental Politics, with author-date citations and review-file exports.",
+    "zh": "适用于《Global Environmental Politics》研究论文、研究札记和论坛稿，支持匿名主稿及独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Global Environmental Politics — For Authors",
+    "url": "https://gep.scholasticahq.com/for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-environmental-politics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": "Research articles and research notes use double-blind review. The anonymity switch controls author identity."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total including notes and refs: research ≤8,000; research notes 3,000–5,000; forums 2,000–3,000.",
+        "zh": "总词数含注释及文献：研究≤8000，札记3000–5000，论坛2000–3000。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-biography",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-biography",
+      "author-note",
+      "contact-details",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}

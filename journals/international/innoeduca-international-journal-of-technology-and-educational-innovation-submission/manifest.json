@@ -1,0 +1,233 @@
+{
+  "id": "innoeduca-international-journal-of-technology-and-educational-innovation-submission",
+  "name": {
+    "en": "Innoeduca research article",
+    "zh": "Innoeduca 教育技术研究稿"
+  },
+  "description": {
+    "en": "Research articles for Innoeduca with bilingual title, structured abstracts, embedded figures and tables, APA 7, and declarations.",
+    "zh": "适用于 Innoeduca 教育技术研究稿，双语题名及结构式摘要、文内图表、APA7和声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Innoeduca — Directrices para autores/as",
+    "url": "https://revistas.uma.es/index.php/innoeduca/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main, title details, proof or supplement. Submission requires editable DOC and a signed publisher copyright assignment.",
+        "zh": "主稿、题名信息、完整稿或补材。投稿须提供可编辑DOC与全体作者签署的版权表。"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title details",
+          "zh": "题名信息"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        }
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English-language manuscript.",
+        "zh": "英文稿填写西语题名。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English title for a Spanish-language manuscript.",
+        "zh": "西语稿填写英文题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "3–10 Spanish descriptors, separated by commas.",
+        "zh": "3–10个西班牙语关键词，以逗号分隔。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "description": {
+        "en": "3–10 English descriptors, separated by commas.",
+        "zh": "3–10个英文关键词，以逗号分隔。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "statement",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "en": "Choose no conflicts only when confirmed; otherwise provide the statement.",
+        "zh": "确无利益冲突时选择无，否则填写声明。"
+      },
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "en": "Statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No conflicts of interest",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "default": "statement",
+      "label": {
+        "en": "Use of AI",
+        "zh": "人工智能使用"
+      },
+      "description": {
+        "en": "Choose no AI only if none was used. Otherwise identify the writing/language/stylistic software used.",
+        "zh": "未使用AI才选无，否则声明写作、语言或风格软件。"
+      },
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "en": "Statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No AI used",
+          "zh": "未使用AI"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "statement",
+      "label": {
+        "en": "Funding",
+        "zh": "经费支持"
+      },
+      "description": {
+        "en": "Choose no funding only when confirmed; otherwise provide funder and project codes.",
+        "zh": "确无资助才选无，否则填写资助方及项目号。"
+      },
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "en": "Statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-es-introduction",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-discussion",
+    "abstract-en",
+    "abstract-en-introduction",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-discussion",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-biography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-biography",
+      "author-note",
+      "ethics",
+      "competing-interests",
+      "ai-declaration",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "acknowledgements"
+    ]
+  }
+}

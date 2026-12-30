@@ -1,0 +1,151 @@
+{
+  "id": "semantics-and-pragmatics-submission",
+  "name": {
+    "en": "Semantics & Pragmatics manuscript",
+    "zh": "Semantics & Pragmatics 投稿稿"
+  },
+  "description": {
+    "en": "Semantics & Pragmatics research manuscripts and short contributions, with the journal's recommended house format.",
+    "zh": "适用于 Semantics & Pragmatics 正文与短文稿，采用期刊推荐版式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/semantics-and-pragmatics-submission/citation.csl",
+  "reference": {
+    "label": "S&P – Guidelines for authors",
+    "url": "https://info.semprag.org/author"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Double-anonymous initial review; embed figures and tables. References start a new page. Supplementary data separately.",
+        "zh": "初审双盲；图表内嵌；文献另起页，补材另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Main ≤17,000, remarks and replies ≤8,000, squibs/commentaries ≤4,000 words including abstract, notes and appendix but excluding references.",
+        "zh": "正文≤17000词，回复≤8000词，短文/评论≤4000词，含摘要脚注附录，不含文献。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "A short title for the running head; leave blank to omit it.",
+        "zh": "供页眉使用，留空不印。"
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "label": {
+        "en": "Running author names",
+        "zh": "页眉作者"
+      },
+      "default": "",
+      "description": {
+        "en": "Abbreviated author names; leave blank to omit it.",
+        "zh": "作者简称，留空不印。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_author"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "biography",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

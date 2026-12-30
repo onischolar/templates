@@ -1,0 +1,168 @@
+{
+  "id": "art-and-perception-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Art & Perception manuscript",
+    "zh": "Art & Perception 投稿稿"
+  },
+  "description": {
+    "en": "Research and artwork manuscripts for Art & Perception, Harvard references, numbered headings, and separate original figure files.",
+    "zh": "适用于 Art & Perception 研究及艺术稿，Harvard引文、编号标题、独立图件。"
+  },
+  "reference": {
+    "label": "Art & Perception — Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/ARTP.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/art-and-perception-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main includes table contents, figure positions and final captions. Original figure source files are submitted separately.",
+        "zh": "主稿含表格、原位图提示与文末图题。原始图件另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "one-and-half",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "The author guidelines permit 1.5 or double spacing throughout.",
+        "zh": "投稿须全稿1.5倍或双倍行距。"
+      },
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double spacing",
+          "zh": "双倍"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "abstract_translation_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated abstract heading",
+        "zh": "译文摘要标题"
+      },
+      "description": {
+        "en": "For an optional second-language abstract, e.g. Résumé.",
+        "zh": "可选其他语种摘要标题，例如 Résumé。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "author-note",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

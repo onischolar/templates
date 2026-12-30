@@ -1,0 +1,213 @@
+{
+  "id": "springer-basic-numbered-research-submission",
+  "name": {
+    "en": "Springer Basic Numbered Research Manuscript",
+    "zh": "Springer Basic 顺序编码研究论文"
+  },
+  "description": {
+    "en": "Initial research manuscript using Springer Basic numbered citations, numbered headings, declarations and separate supporting material.",
+    "zh": "Springer Basic 顺序编码研究初稿，含编号标题、声明及独立补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-basic-numbered-research-submission/citation.csl",
+  "reference": {
+    "label": "Springer Nature journal authoring template (December 2024)",
+    "url": "https://www.springernature.com/gp/authors/campaigns/latex-author-support/see-where-our-services-will-take-you/18782940"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": false,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Choose the main manuscript, complete review copy, supplementary material, or author-supplied graphical abstract for separate export.",
+        "zh": "选择投稿主稿、完整核对稿、独立补充材料或图形摘要。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    },
+    "methods_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法位置",
+        "en": "Methods placement"
+      },
+      "options": [
+        "early",
+        "late"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "引言后",
+          "en": "After Introduction"
+        },
+        "late": {
+          "zh": "结论后",
+          "en": "After Conclusions"
+        }
+      },
+      "default": "early",
+      "description": {
+        "zh": "方法或实验可位于引言后或结论后。",
+        "en": "Place Methods/Experimental after the Introduction or after the Conclusions."
+      },
+      "setup": true
+    },
+    "heading_numbering": {
+      "type": "boolean",
+      "label": {
+        "en": "Numbered headings",
+        "zh": "标题编号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Use numbered headings where appropriate to the manuscript.",
+        "zh": "按论文体例选择是否编号。"
+      }
+    },
+    "appendix_location": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "supplement"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿内"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        }
+      },
+      "description": {
+        "en": "Keep a genuine appendix in the main manuscript unless an individual journal requires it separately.",
+        "zh": "真实附录默认随主稿；按期刊要求可改为独立补充材料。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "graphical-abstract",
+    "supplementary-material",
+    "code-availability",
+    "anonymous-code-availability",
+    "materials-availability",
+    "anonymous-materials-availability",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "present-address"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "code-availability",
+      "materials-availability",
+      "declaration-of-generative-ai",
+      "present-address"
+    ]
+  },
+  "requires": "0.18.4"
+}

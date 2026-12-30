@@ -1,0 +1,189 @@
+{
+  "id": "dance-research-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Dance Research Journal Manuscript",
+    "zh": "Dance Research Journal 投稿稿"
+  },
+  "description": {
+    "en": "Dance Research Journal research manuscripts, with Chicago author-date citations, endnotes, separate title page, artwork and captions.",
+    "zh": "适用于 Dance Research Journal 原创稿，Chicago作者年引文、尾注、独立题页与图件及图题。"
+  },
+  "reference": {
+    "label": "Dance Research Journal Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/dance-research-journal/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dance-research-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "response",
+        "figures",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "figures": {
+          "en": "Artwork copy",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Captions and permissions",
+          "zh": "图题及许可"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Anonymous main plus named title page; photos are original separate files, and captions/permissions also separate. Complete is for review.",
+        "zh": "匿名主稿及具名题页，照片原件另交，图题和许可另有列表，完整稿供核对。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "artist-speaks"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Research article",
+          "zh": "学术论文"
+        },
+        "artist-speaks": {
+          "en": "Artist Speaks",
+          "zh": "艺术家发言"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Research articles 6,000–9,000 words excluding endnotes and Works Cited; Artist Speaks has flexible genre/length.",
+        "zh": "原创论文6000–9000词（不含尾注及文献）；Artist Speaks文体与长度灵活。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": {
+        "en": "Exclude endnotes and Works Cited from the research article word count.",
+        "zh": "原创论文词数不含尾注及文献。"
+      }
+    },
+    "image_label": {
+      "type": "string",
+      "label": {
+        "en": "Illustration label",
+        "zh": "插图名称"
+      },
+      "options": [
+        "photo",
+        "figure"
+      ],
+      "optionLabels": {
+        "photo": {
+          "en": "Photo",
+          "zh": "照片"
+        },
+        "figure": {
+          "en": "Figure",
+          "zh": "图"
+        }
+      },
+      "default": "photo",
+      "description": {
+        "en": "Choose Photo for photographs or Figure for illustrations; original artwork files remain separate.",
+        "zh": "照片选Photo，示意图选Figure；原图文件始终另交。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only once all authors confirm. Entered disclosures take precedence.",
+        "zh": "仅全部作者确认后勾选；已填真实声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "endnotes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "figure-legends",
+    "permissions",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response",
+      "biography"
+    ]
+  }
+}

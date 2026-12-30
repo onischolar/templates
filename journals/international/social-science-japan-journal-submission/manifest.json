@@ -1,0 +1,133 @@
+{
+  "id": "social-science-japan-journal-submission",
+  "name": {
+    "en": "Social Science Japan Journal manuscript",
+    "zh": "《日本社会科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "General, survey and research-note manuscripts for Social Science Japan Journal, with Oxford HUMSOC references and visible figure alt text.",
+    "zh": "适用于 Social Science Japan Journal 普通论文、调查综述和研究简报，含Oxford HUMSOC及可见图替代文字。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-science-japan-journal-submission/citation.csl",
+  "reference": {
+    "label": "Social Science Japan Journal – Information for Authors",
+    "url": "https://academic.oup.com/ssjj/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Enable anonymous review for the main document; include author names, funding and acknowledgments in the separate title page.",
+        "zh": "投稿主稿启用匿名；作者、资助及致谢随独立具名题名页。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "General ≤10,000; survey ≤6,000; research notes 4,000–6,000 words, including tables, notes and references.",
+        "zh": "普通论文≤1万、调查综述≤6000、研究简报4000–6000词，含图表注及文献。"
+      }
+    },
+    "number_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Number sections",
+        "zh": "章节编号"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "biography",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

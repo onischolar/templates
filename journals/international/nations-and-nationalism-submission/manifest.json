@@ -1,0 +1,178 @@
+{
+  "id": "nations-and-nationalism-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Nations and Nationalism manuscript",
+    "zh": "Nations and Nationalism 投稿稿"
+  },
+  "description": {
+    "en": "For Nations and Nationalism articles and research notes, with double spacing, endnotes and separate title, figure and appendix files.",
+    "zh": "适用于 Nations and Nationalism 研究论文及短文，全稿双倍、尾注及独立题页、插图和附录。"
+  },
+  "reference": {
+    "label": "Nations and Nationalism — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14698129/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nations-and-nationalism-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Export the title page with names and the main and separate files with anonymity enabled. Original figures are separate.",
+        "zh": "具名导出题页，开启匿名后导出主稿和其他分件；原始图件另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Total word count, including references and endnotes.",
+        "zh": "总词数，含参考文献及尾注。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "AI use",
+        "zh": "AI使用"
+      },
+      "description": {
+        "en": "If AI was used, describe tools and usage in AI declaration; choose None only if no such tools were used.",
+        "zh": "用过AI请在声明栏写明工具和用途；未用时选择无。"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not entered",
+          "zh": "未填"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "used": {
+          "en": "Used; declaration provided",
+          "zh": "使用并声明"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "author-biography",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "author-note",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "ai_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biography"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "canadian-journal-of-philosophy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Canadian Journal of Philosophy Manuscript",
+    "zh": "Canadian Journal of Philosophy 投稿稿"
+  },
+  "description": {
+    "en": "Canadian Journal of Philosophy initial PDF and accepted manuscript, with author-date references and separate accepted artwork.",
+    "zh": "适用于 Canadian Journal of Philosophy 初投单一匿名PDF及录用稿，作者年引文与独立录用图件。"
+  },
+  "reference": {
+    "label": "Canadian Journal of Philosophy Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/canadian-journal-of-philosophy/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "accepted",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        },
+        "figures": {
+          "en": "Accepted artwork",
+          "zh": "录用图件核对"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Initial: one anonymous PDF, no title page. Accepted: one editable named manuscript and separate original graphics; no title page.",
+        "zh": "初投单一匿名PDF，无题页。录用稿为具名可编辑文档并另交原图，仍无题页。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "discussion"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Original article",
+          "zh": "论文"
+        },
+        "discussion": {
+          "en": "Discussion note",
+          "zh": "讨论短文"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Articles normally <10,000 words including notes and references; discussion notes ≤3,000. Corresponding ORCID entered on the portal.",
+        "zh": "论文通常少于10000词（含注和文献），讨论短文≤3000；通讯ORCID在投稿系统填。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": "Include abstract, keywords, references and all other text."
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors confirm no competing interests. An entered declaration takes precedence.",
+        "zh": "仅全部作者确认无冲突后勾选；已填声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "anonymous-ai-declaration",
+    "ai-methods",
+    "anonymous-ai-methods",
+    "biography",
+    "figure-legends",
+    "data-availability",
+    "anonymous-data-availability"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response",
+      "biography",
+      "data-availability",
+      "ai-methods"
+    ]
+  }
+}

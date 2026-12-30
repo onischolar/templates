@@ -1,0 +1,137 @@
+{
+  "id": "history-and-theory-submission",
+  "name": {
+    "en": "History and Theory Manuscript",
+    "zh": "History and Theory 投稿稿"
+  },
+  "description": {
+    "en": "History and Theory articles and review essays, with inline figures and tables and Chicago footnotes.",
+    "zh": "适用于 History and Theory 论文和书评论文，图表原位、Chicago脚注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "History and Theory Author Guidelines",
+    "url": "https://historyandtheory.org/articles"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover email",
+          "zh": "投稿邮件"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Send the manuscript with inline figures/tables; cover correspondence in the email body.",
+        "zh": "图表原位；投稿信作为邮件正文。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "review-essay"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "review-essay": {
+          "en": "Review essay",
+          "zh": "书评论文"
+        }
+      },
+      "description": {
+        "en": "For a review essay enter the reviewed book details in Reviewed works; its authors' names and affiliation appear at the end.",
+        "zh": "书评论文填写评述书目信息；作者与单位列于文末。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Typical 8,000–10,000 words including notes; 200–300 word abstract and 6–8 keywords.",
+        "zh": "通常8000–10000词含注，摘要200–300词，关键词6–8个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "reviewed-works",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "author-note",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

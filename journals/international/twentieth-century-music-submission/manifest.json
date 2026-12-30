@@ -1,0 +1,129 @@
+{
+  "id": "twentieth-century-music-submission",
+  "name": {
+    "zh": "Twentieth-Century Music 投稿稿",
+    "en": "Twentieth-Century Music Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Twentieth-Century Music 期刊投稿，含匿名正文、注释书目、独立题页、摘要与图表乐谱。",
+    "en": "Twentieth-Century Music manuscript with native notes and bibliography, separate title sheet, abstract, biography and illustrative materials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/twentieth-century-music-submission/citation.csl",
+  "reference": {
+    "label": "Twentieth-Century Music Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/twentieth-century-music/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "abstract-bio",
+        "artwork",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "独立题页",
+          "en": "Title sheet"
+        },
+        "abstract-bio": {
+          "zh": "摘要与简介",
+          "en": "Abstract and biography"
+        },
+        "artwork": {
+          "zh": "图表与乐谱",
+          "en": "Illustrative materials"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "en": "Submit anonymised main text, named title sheet, separate abstract/biography and artwork; upload original high-resolution artwork.",
+        "zh": "匿名正文、具名题页、摘要简介、图表乐谱分别提交；高分辨率原图另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Main text normally 6,000–12,000 words; abstract 120–150; biography 100–150.",
+        "zh": "正文通常6000–12000词，摘要120–150词，简介100–150词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "music-examples",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "example-legends",
+    "biography",
+    "contact-details",
+    "present-address",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "biography",
+      "contact-details",
+      "present-address",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "ai-use",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "american-journal-of-chinese-medicine-submission",
+  "name": {
+    "zh": "美洲中国医学杂志投稿稿",
+    "en": "The American Journal of Chinese Medicine Manuscript"
+  },
+  "description": {
+    "zh": "适用于美洲中国医学杂志的普通研究及综述稿件投稿，含文末表格、图题与脚注。",
+    "en": "For ordinary research and review manuscripts submitted to The American Journal of Chinese Medicine."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-chinese-medicine-submission/references.csl",
+  "reference": {
+    "label": "AJCM Submission Guidelines (archived 2021)",
+    "url": "https://eshukan.com/bd_show.aspx?cid=1&id=17936"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿表格移至文末，图题和脚注独立页；原图另交。完整稿保留原图与补材。",
+        "en": "Manuscript moves tables to the end; legends and footnotes on separate sheets. Supply original figures separately."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短的稿件标题。",
+        "en": "Enter a concise running title."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Academic degrees"
+      },
+      "description": {
+        "zh": "按署名次序用分号分隔各作者学位，如 PhD; MD。",
+        "en": "Enter academic degrees in author order, separated by semicolons, e.g., PhD; MD."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Enter the corresponding author’s fax number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "author-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics",
+    "anonymous-ethics",
+    "author-contributions",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "bibliography",
+    "appendix",
+    "footnotes",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics",
+      "author-contributions",
+      "declaration-of-generative-ai",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "author_degrees",
+      "correspondence_fax"
+    ]
+  }
+}

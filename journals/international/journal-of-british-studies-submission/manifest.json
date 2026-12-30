@@ -1,0 +1,145 @@
+{
+  "id": "journal-of-british-studies-submission",
+  "name": {
+    "en": "Journal of British Studies Manuscript",
+    "zh": "Journal of British Studies 投稿稿"
+  },
+  "description": {
+    "en": "Journal of British Studies research manuscript, native footnotes, word counts, separate artwork and abstract.",
+    "zh": "适用于 Journal of British Studies 原创稿，正文脚注、字数及独立图表摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-british-studies-submission/citation.csl",
+  "reference": {
+    "label": "Journal of British Studies Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-british-studies/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "abstract",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "独立摘要"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Enable blind review for main submission. Upload abstract separately, original TIFF/EPS artwork and editable tables.",
+        "zh": "匿名正文；摘要录入网站，原始TIFF/EPS及可编辑表格另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Words including notes",
+        "zh": "含注词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including footnotes; normally 8,000–12,000.",
+        "zh": "含脚注总词数，通常8000–12000。"
+      }
+    },
+    "word_count_text": {
+      "type": "string",
+      "label": {
+        "en": "Words excluding notes",
+        "zh": "正文词数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

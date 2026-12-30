@@ -1,0 +1,135 @@
+{
+  "id": "progress-in-orthodontics-review-submission",
+  "name": {
+    "zh": "正畸学进展 综述稿",
+    "en": "Progress in Orthodontics Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于正畸学进展的综述论文和系统综述，支持主稿及独立图件、补材。",
+    "en": "For Review Articles and systematic reviews submitted to Progress in Orthodontics, with separate figures and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/progress-in-orthodontics-review-submission/citation.csl",
+  "reference": {
+    "label": "Progress in Orthodontics Review Article Instructions",
+    "url": "https://repositorio.ufc.br/bitstream/riufc/66967/3/2022_tese_albmonteiro.pdf#page=71"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿（原图另交）",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿含全部表格与图题，原图另交；完整稿保留原图和补材。",
+        "en": "Manuscript contains all tables and figure legends; supply original figures separately. Complete proof includes figures and supplements."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿须知要求连续行号；可关闭用于阅读。",
+        "en": "Use line numbers for submission; turn off for a reading copy."
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明",
+        "en": "Inapplicable declarations"
+      },
+      "default": "",
+      "description": {
+        "zh": "不适用的声明栏目名，以分号分隔，如 Consent for publication。",
+        "en": "List declaration headings that truly do not apply, separated by semicolons, e.g., Consent for publication."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-main-text",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "tables",
+    "figures",
+    "figure-legends",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "declaration-of-generative-ai",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

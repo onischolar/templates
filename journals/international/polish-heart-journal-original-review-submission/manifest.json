@@ -1,0 +1,221 @@
+{
+  "id": "polish-heart-journal-original-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Polish Heart Journal Original and Review Articles",
+    "zh": "Polish Heart Journal 原著与综述投稿稿"
+  },
+  "description": {
+    "en": "Original research and review manuscripts for Polish Heart Journal, with mandatory original-article graphical abstract and separate artwork.",
+    "zh": "适用于Polish Heart Journal原著与综述，含原著必需图形摘要与独立图件。"
+  },
+  "reference": {
+    "label": "Current Polish Heart Journal author guidelines",
+    "url": "https://journals.viamedica.pl/polish_heart_journal/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-heart-journal-original-review-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "statistical-analysis",
+    "results",
+    "discussion",
+    "conclusions",
+    "graphical-abstract",
+    "graphical-abstract-legend",
+    "body",
+    "acknowledgements",
+    "equal-contribution",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response",
+      "equal-contribution"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "phone",
+      "author_degrees",
+      "trial_registry_url"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Original: 4000 words incl. references/tables/legends, 250-word structured abstract; review: 5000 words, 250-word unstructured abstract.",
+        "zh": "原著4000词含书目及图表，结构摘要250词；综述5000词、非结构摘要250词。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "first-page",
+        "figures",
+        "tables",
+        "figure-legends",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "first-page": {
+          "en": "Front sheet / cover",
+          "zh": "独立首页及附信"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figure-legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract proof",
+          "zh": "图形摘要核对稿"
+        }
+      },
+      "description": {
+        "en": "Main contains title, text, references, end tables and legends. Upload original figures separately. Appendices are supplementary files.",
+        "zh": "主稿含题页、正文、书目及末尾表和图题；图上传原文件，附录作独立补材。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence phone",
+        "zh": "通讯电话"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 70 characters, including spaces.",
+        "zh": "最多70字符（含空格）。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author degrees",
+        "zh": "通讯作者学位"
+      },
+      "default": ""
+    },
+    "trial_registry_url": {
+      "type": "string",
+      "label": {
+        "en": "Trial registry URL",
+        "zh": "试验注册网址"
+      },
+      "default": ""
+    }
+  }
+}

@@ -105,16 +105,18 @@
           }
         })
         for (i,u) in all-units.enumerate() { [#super(str(i+1)) #u]; parbreak() }
-        if bmc-med or ch {
-          for a in authors {
-            let id=a.at("orcid",default:"")
-            let addr=a.at("present_address",default:"")
-            if id not in ("",none){block([#a.name, ORCID: #id])}
-            if addr not in ("",none){block([#a.name, Present address: #addr])}
+        for a in authors {
+          for (label,key) in (("ORCID","orcid"),("Present address","present_address"),("Department","department"),("Location","location"),("Address","address"),("Telephone","phone"),("Author note","note")){
+            let value=a.at(key,default:"")
+            if value not in ("",none,[],[ ]){block([#a.name, #label: #value])}
           }
         }
         let contacts=authors.filter(a=>a.at("corresponding",default:false))
         if contacts.len()==0 { let eligible=authors.filter(a=>a.at("email",default:"") not in ("",none)); contacts=if eligible.len()>0 {(eligible.first(),)}else{()} }
+        for a in authors.filter(a=>a not in contacts) {
+          let email=a.at("email",default:"")
+          if email not in ("",none){block([#a.name, #link("mailto:"+email,email)])}
+        }
         for a in contacts {
           [*Corresponding author:* #a.name]
           let email=a.at("email",default:"")
