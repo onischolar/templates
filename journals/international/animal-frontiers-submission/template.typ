@@ -166,13 +166,13 @@
     }
   }
   let acknowledgement()={
-    if named and (has(s("acknowledgements")) or has(s("funding")) or has(m("inviting_society")) or has(s("ai-disclosure"))){
+    if named and (has(s("acknowledgements")) or has(m("inviting_society")) or has(s("ai-disclosure"))){
       heading[Acknowledgements]
       s("acknowledgements");parbreak()
-      s("funding");parbreak()
       if has(m("inviting_society")){[This manuscript was invited by #m("inviting_society"). The views expressed are those of the authors and not necessarily those of the inviting society, journal or publisher.];parbreak()}
       if has(s("ai-disclosure")){pair([AI disclosure],s("ai-disclosure"))}
     }
+    if named{field([Funding],s("funding"))}
   }
   let appendices()={
     if has(s("appendix")){

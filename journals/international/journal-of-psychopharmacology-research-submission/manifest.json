@@ -1,0 +1,195 @@
+{
+  "id": "journal-of-psychopharmacology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of Psychopharmacology 投稿稿",
+    "en": "Journal of Psychopharmacology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述与简报，含结构式摘要、六项声明与独立图及补材。",
+    "en": "Research papers, reviews and brief reports with structured abstract, six declaration fields and separate artwork."
+  },
+  "reference": {
+    "label": "Journal of Psychopharmacology Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jop"
+  },
+  "citationStyle": "sage-harvard",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "review-response",
+      "trial-registration",
+      "consent-to-participate",
+      "consent-for-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "description": {
+        "zh": "完整核对稿含全部内容；投稿主稿含文末表和图题，图件补材另交。",
+        "en": "Complete working copy includes all material. Main has tables and captions, with artwork and supplementary material separate."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "正文词数。",
+        "en": "Main text word count."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "null"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "null": {
+          "zh": "阴性结果简报",
+          "en": "Null Results in Brief"
+        }
+      },
+      "description": {
+        "zh": "普通结构摘要≤250词；阴性结果简报摘要100词、正文800词、文献8条、图表2项。",
+        "en": "Abstract ≤250 words. Null Results in Brief: 100-word abstract, 800 words, up to 8 references and 2 figures/tables."
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "african-affairs-submission",
+  "name": {
+    "en": "African Affairs manuscript",
+    "zh": "《非洲事务》投稿稿"
+  },
+  "description": {
+    "en": "African Affairs articles with double spacing, separate abstract and the journal's full and shortened reference footnotes.",
+    "zh": "适用于《非洲事务》研究稿，双倍行距、独立摘要及本刊脚注文献格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/african-affairs-submission/citation.csl",
+  "reference": {
+    "label": "African Affairs Style Sheet",
+    "url": "https://academic.oup.com/DocumentLibrary/afraf/african_affairs_style_sheet_updated_january_2014.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Articles ≤8,000 words excluding footnotes; abstract ≤200 words. Enable anonymous review for submission.",
+        "zh": "正文≤8000词不含脚注，摘要≤200词；投稿时开启匿名审稿。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "author-biography",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": []
+  }
+}

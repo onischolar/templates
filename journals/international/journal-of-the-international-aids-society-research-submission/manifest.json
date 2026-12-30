@@ -1,0 +1,208 @@
+{
+  "id": "journal-of-the-international-aids-society-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of the International AIDS Society 投稿稿",
+    "en": "Journal of the International AIDS Society Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、简报及综述，含标题信息、结构式摘要、原位图表及独立补材。",
+    "en": "Research, short reports and reviews with structured abstract, manuscript figures and tables, and separate supporting files."
+  },
+  "reference": {
+    "label": "JIAS Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17582652/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-international-aids-society-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "study_group",
+      "equal_contributors",
+      "deceased_authors"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        }
+      },
+      "description": {
+        "zh": "默认完整核对稿。投稿主稿含图表，附录补材另交；简报不收附加文件。",
+        "en": "Default is a complete working copy. Main includes artwork; appendices/supporting files are separate. Short reports accept no extra files."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Short report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "原著3500词（含大量引语定性研究5000词），简报2000词，综述5000词。",
+        "en": "Research 3,500 words (qualitative with extensive quotes 5,000), short reports 2,000, reviews 5,000."
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "study_group": {
+      "type": "string",
+      "label": {
+        "zh": "研究组",
+        "en": "Study group"
+      },
+      "default": "",
+      "description": "Group name, if applicable."
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献作者",
+        "en": "Equal contributors"
+      },
+      "default": "",
+      "description": "Full author names separated by semicolons without extra spaces, exactly as listed."
+    },
+    "deceased_authors": {
+      "type": "string",
+      "label": {
+        "zh": "已故作者",
+        "en": "Deceased authors"
+      },
+      "default": "",
+      "description": "Full author names separated by semicolons without extra spaces, exactly as listed."
+    }
+  }
+}

@@ -20,7 +20,7 @@
     }
   },footer:context{if counter(page).get().first()==1{pdf.artifact(align(center,text(size:9pt,"1")))}})
   set text(font:("Latin Modern Roman",)+latin-serif,size:11.3pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:12pt,leading:2.7pt,spacing:0pt,justify:true)
+  set par(first-line-indent:12pt,leading:2.7pt,spacing:2.7pt,justify:true)
   set heading(numbering:(..n)=>if n.pos().len()<=3{numbering("1.1.",..n)}else{[]})
   show heading.where(level:1):set text(weight:"bold")
   show heading.where(level:1):set align(center)

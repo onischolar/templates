@@ -1,0 +1,167 @@
+{
+  "id": "zoological-journal-of-the-linnean-society-submission",
+  "name": {
+    "en": "Zoological Journal of the Linnean Society manuscript",
+    "zh": "《林奈学会动物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Zoological Journal of the Linnean Society original articles and reviews, with cover/acknowledgments and separate figure legends.",
+    "zh": "适用《林奈学会动物学杂志》研究论文及综述，具名封面与致谢、文末图题及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Zoological Journal of the Linnean Society — General Instructions",
+    "url": "https://academic.oup.com/zoolinnean/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zoological-journal-of-the-linnean-society-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript (separate figures)",
+          "zh": "投稿主稿（图件另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Submit a named cover and acknowledgements, anonymous manuscript and separate figures. Supporting information is separate.",
+        "zh": "具名封面及致谢、匿名主稿和原图分别导出，支持信息另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title for the separate cover page.",
+        "zh": "封面的短标题。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      }
+    },
+    "zoobank_lsid": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "ZooBank LSID",
+        "zh": "ZooBank LSID"
+      },
+      "description": {
+        "en": "Life Science Identifier for nomenclatural work, if applicable.",
+        "zh": "新分类名称等命名工作适用的生命科学标识符。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_title",
+      "correspondence_fax",
+      "zoobank_lsid"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other-language",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

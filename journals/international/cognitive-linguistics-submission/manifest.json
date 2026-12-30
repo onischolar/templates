@@ -30,7 +30,9 @@
         "title",
         "review-copy",
         "supplement",
-        "cover"
+        "cover",
+        "declarations",
+        "biography"
       ],
       "optionLabels": {
         "manuscript": {
@@ -52,6 +54,14 @@
         "cover": {
           "zh": "投稿信",
           "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "独立伦理法律声明",
+          "en": "Ethical and legal declarations"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Author biographies"
         }
       },
       "description": {
@@ -81,6 +91,45 @@
       "description": {
         "en": "When required, include a data availability statement. Use the anonymized field for an anonymous manuscript.",
         "zh": "须知要求时保留数据可用性声明；匿名稿用匿名声明栏。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊版式",
+        "en": "Journal profile"
+      },
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "corpus-linguistics-and-linguistic-theory"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准版式",
+          "en": "Standard layout"
+        },
+        "corpus-linguistics-and-linguistic-theory": {
+          "zh": "Corpus Linguistics and Linguistic Theory",
+          "en": "Corpus Linguistics and Linguistic Theory"
+        }
+      },
+      "description": {
+        "zh": "CLLT使用独立伦理声明与作者简介，表格原位标记。",
+        "en": "CLLT uses independent ethical declarations and biographies, with table placement markers."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "default": "",
+      "description": {
+        "zh": "CLLT不超过50字符。",
+        "en": "CLLT running title, at most 50 characters."
       }
     }
   },

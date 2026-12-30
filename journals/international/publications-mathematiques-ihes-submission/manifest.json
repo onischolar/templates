@@ -1,0 +1,186 @@
+{
+  "id": "publications-mathematiques-ihes-submission",
+  "name": {
+    "zh": "IHÉS 数学出版物投稿",
+    "en": "Publications Mathématiques de l’IHÉS Manuscript"
+  },
+  "description": {
+    "zh": "IHÉS 数学出版物稿件，依据 Centre Mersenne 正式作者类，双语摘要、分节定理号和数字参考文献。",
+    "en": "PMIHÉS manuscripts using the current Centre Mersenne author model, with bilingual abstracts, sectional theorem numbering and numeric references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/publications-mathematiques-ihes-submission/references.csl",
+  "reference": {
+    "label": "PMIHÉS submission instructions and author class",
+    "url": "https://pmihes.centre-mersenne.org/page/submit-article/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿含图表附录；也可导出完整稿、独立补材或投稿信。",
+        "en": "Manuscript includes figures, tables and appendices. Choose a complete copy, supplementary file or cover letter as needed."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写主要 AMS (MOS) 数学分类号。",
+        "en": "Primary AMS (MOS) mathematics subject classification."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写次要 AMS (MOS) 数学分类号。",
+        "en": "Secondary AMS (MOS) mathematics subject classifications."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "用于奇数页页眉的短题名。",
+        "en": "Short title used in odd-page running heads."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      },
+      "description": {
+        "zh": "用于偶数页页眉的作者短名。",
+        "en": "Short author names used in even-page running heads."
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": {
+        "zh": "可选副题名。",
+        "en": "Optional subtitle."
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题名",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "法文稿填英文译题，英文稿填法文译题。",
+        "en": "English translated title for French papers, French translated title for English papers."
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "法文稿填英文关键词，英文稿填法文关键词。",
+        "en": "Keywords in the other publication language."
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      },
+      "description": {
+        "zh": "可选题献，匿名稿隐藏。",
+        "en": "Optional dedication, withheld from anonymous manuscripts."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "abstract",
+    "abstract-translation",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "title-note",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -34,8 +34,15 @@
   let signatures()=if named{
     if authors.len()>0{authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(x=>x==u)+1)).join(","))}]).join([, ]);parbreak()}
     for (i,u) in orgs.enumerate(){[#super(str(i+1)) #u];parbreak()}
-    for a in authors.filter(a=>a.at("corresponding",default:false)){field([Correspondence],a.name);field([Email],a.at("email",default:""))}
-    field([Address],m("correspondence_address"))
+  }
+  let correspondence()=if named{
+    for a in authors.filter(a=>a.at("corresponding",default:false)){
+      let affiliation=units(a).join("; ")
+      field([Correspondence],a.name)
+      field([Affiliation],affiliation)
+      field([Email],a.at("email",default:""))
+    }
+    field([Correspondence address],m("correspondence_address"))
   }
   let abstract()={
     let pairs=(("abstract-aims",[Aims]),("abstract-results",[Results]),("abstract-innovation",[Innovation]),("abstract-conclusions",[Conclusion]))
@@ -177,6 +184,7 @@
     declarations()
     capture({s("tables");s("figures")},markers:false)
     refs()
+    correspondence()
     if mode=="complete"{
       context if query(<ars-art>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);set par(leading:1.8pt,spacing:3pt);replay(table)}
       context if query(<ars-art>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figures]);replay(image,graphics:true);s("figure-legends")}

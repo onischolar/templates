@@ -88,6 +88,7 @@
   <bibliography entry-spacing="0" et-al-min="4" et-al-use-first="3">
     <sort><key macro="author"/><key macro="year-date"/></sort>
     <layout suffix=".">
+      <choose><if type="dataset"><text value="[dataset]" suffix=" "/></if></choose>
       <text macro="author" suffix=". "/>
       <text macro="year-date" suffix=". "/>
       <choose>
@@ -95,6 +96,7 @@
           <text variable="title" suffix=". "/>
           <group delimiter=". "><text variable="container-title" form="short"/><group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group>
         </if>
+        <else-if type="dataset"><group delimiter=". "><text variable="title"/><choose><if variable="publisher"><text variable="publisher" prefix="(" suffix=")"/></if><else><text variable="container-title" prefix="(" suffix=")"/></else></choose></group></else-if>
         <else-if type="book report" match="any"><group delimiter=". "><text variable="title"/><text macro="edition"/><text variable="publisher"/></group></else-if>
         <else-if type="chapter" match="any"><group delimiter=". "><text variable="title"/><text macro="editor" prefix="In: "/><text variable="container-title"/><text macro="edition"/><text variable="publisher"/><text variable="page" prefix="pp. "/></group></else-if>
         <else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group delimiter="; "><text variable="event" prefix="Paper presented at: "/><date variable="event-date"><date-part name="year"/></date><text variable="event-place"/></group><text variable="publisher"/></group></else-if>

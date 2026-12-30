@@ -29,6 +29,9 @@
  let get(k,default:"")=meta.at(k,default:default)
  let has(k)=slots.at(k,default:none) not in (none,[],[ ],"")
  let chapter=get("manuscript_type",default:"journal")=="chapter"
+ let lead=if chapter{12pt}else{15.6pt}
+ let safe(k)=if meta.is_blind{slots.at(k+"-blind",default:none)}else{slots.at(k,default:none)}
+ let present(v)=v not in (none,[],[ ],"")
  let authors=if meta.is_blind{()}else{meta.authors}
  let author-name(a)={let en=a.at("name_en",default:"");if en not in ("",none){en}else{a.name}}
  let unit-name(u)={let en=u.at("name_en",default:"");if en not in ("",none){en}else{u.name}}
@@ -44,7 +47,7 @@
    grid(columns:(1fr,auto),gutter:12pt,align:(left,right),short,counter(page).display("1"))
   })
  set text(font:latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:"en")
- set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+ set par(first-line-indent:(amount:.5in,all:true),leading:lead,spacing:lead,justify:false)
  set heading(numbering:none)
  show heading:set text(size:12pt,weight:"bold")
  show heading:set block(above:12pt,below:12pt,sticky:true)
@@ -62,7 +65,7 @@
  set figure(numbering:"1",gap:12pt)
  set figure.caption(position:top)
  show figure.caption:c=>block(width:100%,sticky:true,align(left,{
-  set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+  set par(first-line-indent:0pt,leading:lead,spacing:lead)
   strong[#c.supplement #c.counter.display(c.numbering)]
   linebreak()
   emph(c.body)
@@ -89,7 +92,7 @@
  })
  v(72pt)
  {
-  set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+  set par(first-line-indent:0pt,leading:lead,spacing:lead)
   block(width:100%,align(center,strong(title)))
   if authors.len()>0{
    v(24pt)
@@ -103,13 +106,18 @@
    }))
    for (i,u) in units.enumerate(){block(width:100%,align(center,[#if units.len()>1{super(str(i+1))} #u]))}
    let idx=get("corresponding_index",default:none)
-   if has("author-note") or idx!=none{
+   let ca=if idx!=none and idx>=1 and idx<=authors.len(){authors.at(int(idx)-1)}else{none}
+   let native=a=> (a.at("email",default:""),a.at("address",default:""),a.at("present_address",default:""),a.at("orcid",default:""),a.at("note",default:"")).filter(present)
+   if has("author-note") or ca!=none or authors.any(a=>native(a).len()>0){
     v(24pt)
     major[Author Note]
     if has("author-note"){slots.at("author-note");parbreak()}
-    if idx!=none and idx>=1 and idx<=authors.len(){
-     let a=authors.at(int(idx)-1)
-     [Correspondence concerning this manuscript: #author-name(a)#if a.at("email",default:"") not in ("",none){[, #a.email]}]
+    for a in authors{
+     let details=native(a)
+     let corr=a==ca or a.at("corresponding",default:false)
+     if details.len()>0 or corr{
+      block([#if corr{[Correspondence concerning this manuscript: ]}#author-name(a)#if details.len()>0{[: #details.join("; ")]}])
+     }
     }
    }
   }
@@ -122,24 +130,30 @@
    set par(first-line-indent:0pt)
    slots.abstract
   })
-  if get("keywords") not in ("",none){parbreak();[#emph[Keywords:] #get("keywords")]}
+  if meta.keywords_list.len()>0{parbreak();[#emph[Keywords:] #meta.keywords_list.join(", ")]}
  }
  if hasmain{
   pagebreak(weak:true)
   if has("body"){major(title);oni-run-in-headings(slots.body)}
   for (label,k) in (([Ethics],"ethics"),([Consent],"consent"),([Data Availability],"data-availability"),([Code Availability],"code-availability")){
-   if has(k){major(label);slots.at(k)}
+   let v=safe(k)
+   if present(v){major(label);v}
   }
   if not meta.is_blind{
-   for (label,k) in (([Author Contributions],"author-contributions"),([Acknowledgments],"acknowledgements"),([Competing Interests],"competing-interests"),([Funding],"funding")){
+   for (label,k) in (([Author Contributions],"author-contributions"),([Acknowledgments],"acknowledgements")){
     if has(k){major(label);slots.at(k)}
    }
   }
-  if has("ai-declaration"){major[AI Disclosure];slots.at("ai-declaration")}
+  for (label,k) in (([Competing Interests],"competing-interests"),([Funding],"funding")){
+   let v=safe(k)
+   if not chapter or present(v){major(label);v}
+  }
+  let ai=safe("ai-declaration")
+  if present(ai){major[AI Disclosure];ai}
   if has("bibliography") or slots.at("bib_entries",default:()).len()>0{
    pagebreak(weak:true)
    major[References]
-   render-bib(slots.at("bibliography",default:[]),size:12pt,hanging-indent:.5in,leading:12pt,entry-spacing:12pt)
+   render-bib(slots.at("bibliography",default:[]),size:12pt,hanging-indent:.5in,leading:lead,entry-spacing:lead)
   }
   if chapter{
    if has("additional-reading"){major[Additional Reading];slots.at("additional-reading")}
@@ -147,5 +161,5 @@
   }
   if has("appendix"){pagebreak(weak:true);major[Appendix];oni-run-in-headings(slots.appendix)}
  }
-  if not chapter and (has("additional-reading") or has("key-terms")) {block(width:100%,oni-export-notice("Additional Reading and Key Terms belong to book chapters. Select “Book chapter (key terms)” to export these sections.","扩展阅读和术语表用于书章，请选择“书章（含术语定义）”导出。","延伸閱讀和術語表用於書章，請選擇「書章（含術語定義）」匯出。"))}
+  if not chapter and (has("additional-reading") or has("key-terms")) {block(width:100%,oni-export-notice("Additional Reading and Key Terms belong to book chapters. These sections are supplied in the book chapter manuscript.","扩展阅读和术语表属于书章稿件。","延伸閱讀與術語表屬於書章稿件。"))}
 }

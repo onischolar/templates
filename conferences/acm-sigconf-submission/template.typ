@@ -121,6 +121,7 @@
       })))
       for row in cards.chunks(3){grid(columns:row.map(_=>1fr),column-gutter:11pt,..row);v(8pt)}
     }
+    if not b{for a in authors{let extra=(a.at("address",default:""),a.at("present_address",default:""),a.at("orcid",default:""),a.at("note",default:"")).filter(v=>v not in ("",none));if extra.len()>0{align(center,text(size:9pt,[#a.name: #extra.join("; ")]))}}}
     if not b and "teaser" in slots{slots.at("teaser")}
     if b and "teaser-blind" in slots{slots.at("teaser-blind")}
   }

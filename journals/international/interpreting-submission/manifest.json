@@ -1,0 +1,91 @@
+{
+  "id": "interpreting-submission",
+  "name": {
+    "zh": "《口译研究》投稿稿",
+    "en": "Interpreting manuscript"
+  },
+  "description": {
+    "zh": "适用于Interpreting研究论文，A4、12pt 1.5倍行距、编号章节、本刊作者年份引文、独立首页。",
+    "en": "Interpreting research manuscripts: A4, 12pt 1.5 spacing, numbered sections, journal-specific author-date references and title page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Interpreting Stylesheet",
+    "url": "https://benjamins.com/catalog/intp/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/interpreting-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名首页",
+          "en": "Named first page"
+        }
+      },
+      "description": {
+        "zh": "具名首页包含作者、摘要、关键词和简介；匿名控制身份，主稿保留正文。",
+        "en": "The named first page includes authors, abstract, keywords and biographies. The main manuscript retains the text in either review mode."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-biography",
+    "body",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "correspondence",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "funding",
+      "acknowledgements",
+      "ai-disclosure",
+      "correspondence"
+    ]
+  },
+  "requires": "0.19.0"
+}

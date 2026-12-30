@@ -91,11 +91,17 @@
       }
     }
     if named{
-      sect("Competing interests","conflicts")
       for (lab,k) in (("Author note","author-note"),("Data availability","data-availability"),("Acknowledgments","acknowledgements"),("Funding","funding"),("Ethics approval","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Permissions","permissions"),("Author contributions","author-contributions"),("AI use disclosure","ai-disclosure"),("Present address details","present-address")){
         sect(lab,k)
       }
     }
+  }
+  let cover-conflicts()=if named and g("conflicts_location")=="cover"{sect("Competing interests","conflicts")}
+  let body-conflicts()={
+    if named and available("conflicts") and g("conflicts_location")!="cover"{sect("Competing interests","conflicts")}
+    else if available("conflicts-blind"){sect("Competing interests","conflicts-blind")}
+    else if g("conflict_status")=="none" and not (named and available("conflicts")){block([Competing interests: The author(s) declare none.])}
+    if named and available("conflicts") and g("conflicts_location")=="cover" and mode!="complete"{notice([Identifying competing interests are disclosed in the cover letter.])}
   }
   let fnum(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
   let record(f,marker:false)=context{
@@ -192,7 +198,7 @@
     }
   }
   if mode=="title"{titlepage()}
-  else if mode=="cover"{titlepage();if named{sect("Cover letter","cover-letter")}}
+  else if mode=="cover"{titlepage();if named{sect("Cover letter","cover-letter");cover-conflicts()}}
   else if mode=="references"{heading(numbering:none)[Reference checking copy];refs()}
   else if mode=="supplement"{
     title(t:[Supporting information])
@@ -228,12 +234,6 @@
         s("figures")
       }
       render-displays(image,legends:true)
-      context{
-        if query(<ejrr-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript.])}
-        if query(<ejrr-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this revised manuscript.])
-        }
-      }
     }else{
       body-flow()
       s("tables")
@@ -241,16 +241,17 @@
     }
     sect("Figure legends","figure-legends")
     if not named{for (lab,k) in (("Ethics approval","ethics-blind"),("Data availability","data-availability-blind"),("AI disclosure","ai-disclosure-blind")){sect(lab,k)}}
-    if available("conflicts-blind"){sect("Competing interests","conflicts-blind")}else if g("conflict_status")=="none"{block([Competing interests: The author(s) declare none.])}
     if mode=="complete"{
       appendix()
+      body-conflicts()
       if available("bibliography") or available("bib_manual"){refs()}
-      if named{sect("Cover letter","cover-letter")}
+      if named{sect("Cover letter","cover-letter");cover-conflicts()}
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
       appendix()
-      if available("bib_manual"){notice([Manual reference entries are retained in the separate reference checking copy. Citations belong in footnotes.])}
+      if available("bib_manual"){s("bib_manual");parbreak()}
       if available("supplement"){notice([Supporting information is not included in this manuscript.])}
+      body-conflicts()
     }
   }
 }

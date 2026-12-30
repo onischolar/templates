@@ -7,6 +7,7 @@
   let has(x)=x not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"manuscript")
   let jfr=g("journal_profile",d:"jiel")=="jfr"
+  let jel=g("journal_profile",d:"jiel")=="jel"
   let tail-tables=jfr and mode in ("manuscript","revision")
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
@@ -66,6 +67,15 @@
     field([Present address details],"present-address")
   }
   let title-info()=if named{
+    if jel{
+      title()
+      if people.len()>0 or has(s("author-details")) or has(s("contact-details")) or ("correspondence_address","telephone","fax","joint_authorship").any(k=>has(g(k))){
+        block(width:100%,align(center,[#people.map(a=>a.name).join(", ")#footnote(numbering:"*",{set text(size:10pt);set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt);identity(compact:true); for (k,label) in (("correspondence_address","Postal address"),("telephone","Telephone"),("fax","Fax"),("joint_authorship","Joint authorship")){if has(g(k)){block([#label: #g(k)])}}})]))
+        counter(footnote).update(0)
+      }
+      field([Competing interests],"conflict-of-interest")
+      return
+    }
     title()
     if has(g("word_count")){block([Word count: #g("word_count")])}
     if has(g("jel_codes")){block([JEL classifications: #g("jel_codes")])}
@@ -76,6 +86,7 @@
     if has(g("joint_authorship")){block([Joint authorship#footnote(g("joint_authorship"))])}
   }
   let cover()=if named{
+    if jel{title-info();field([Cover letter],"cover-letter");field([AI use disclosure],"ai-declaration");return}
     if jfr{
       title-info()
       field([Acknowledgements],"acknowledgements")
@@ -195,8 +206,7 @@
     deferred(if mode=="tables"{table}else{image})
     return
   }
-  title()
-  identity()
+  if jel and named{title-info();if has(s("body")) or has(s("abstract")) or meta.keywords_list.len()>0{pagebreak(weak:true)};title()}else{title();identity()}
   field([Abstract],"abstract")
   if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
   if has(g("word_count")) and not jfr{block(width:100%,[Word count: #g("word_count")])}
@@ -211,13 +221,21 @@
       if items.any(p=>p.kind==image){flow([Artwork is supplied separately.])}
     }
   }
-  if named and not jfr{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
+  if named and not jfr{
+    if jel{
+      if has(s("acknowledgements")) or has(s("ai-declaration")){heading(numbering:none)[Acknowledgements];flow(s("acknowledgements"));flow(s("ai-declaration"))}
+      field([Funding],"funding")
+    }else{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
+  }
+  if jel and not named{
+    if has(s("ai-declaration-blind")){field([Acknowledgements],"ai-declaration-blind")}
+  }
   if named{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
   field([Ethical statement],if named{"ethics"}else{"ethics-blind"})
   field([Figure legends],"figure-legends")
-  field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})
+  if not jel or not named{field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})}
   field([Data availability],if named{"data-availability"}else{"data-availability-blind"})
-  if named{field([AI use disclosure],"ai-declaration")}else{field([AI use disclosure],"ai-declaration-blind")}
+  if not jel{if named{field([AI use disclosure],"ai-declaration")}else{field([AI use disclosure],"ai-declaration-blind")}}
   field([Data and software references],"data-references")
   if mode=="complete"{refs()}else if has(s("bib_manual")){s("bib_manual");parbreak()}
   if mode=="complete"{

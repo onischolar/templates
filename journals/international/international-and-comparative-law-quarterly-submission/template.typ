@@ -112,7 +112,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
       if named{sect("Cover letter","cover-letter")}
     }else{
-      if available("bib_manual"){notice([Manually entered references are in the separate reference checking copy. This journal uses footnote citations.])}
+      if available("bib_manual"){s("bib_manual");parbreak()}
       if available("supplement"){notice([Supporting information is supplied separately.])}
       if named and available("cover-letter"){notice([The cover letter is supplied separately.])}
     }

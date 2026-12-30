@@ -118,7 +118,7 @@
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
     if named and (has(s("cover-letter")) or has(s("author-biography"))){pagebreak(weak:true);cover()}
   }else{
-    if has(s("bib_manual")){block(width:100%,[Manually entered reference entries are retained in the separate reference checking copy; bibliographic citations belong in the footnotes.])}
+    if has(s("bib_manual")){s("bib_manual");parbreak()}
     if has(s("supplement")) or has(s("supplementary-caption")){block(width:100%,[Supplementary material is supplied as a separate file.])}
     if named and (has(s("cover-letter")) or has(s("author-biography"))){block(width:100%,[The cover letter and any author biography are supplied as a separate file.])}
   }

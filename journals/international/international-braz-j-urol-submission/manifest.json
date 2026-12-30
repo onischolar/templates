@@ -1,0 +1,419 @@
+{
+  "id": "international-braz-j-urol-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "International Brazilian Journal of Urology 投稿稿",
+    "en": "International Brazilian Journal of Urology Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究论文及综述投稿，含独立分页各章节、末尾表格和图说明、具名投稿信及作者贡献。",
+    "en": "For research and review manuscripts with separate section pages, tail tables and legends, cover letter and author contributions."
+  },
+  "reference": {
+    "label": "International Brazilian Journal of Urology Information for Authors",
+    "url": "https://intbrazjurol.com.br/journal-information/information-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-braz-j-urol-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "具名主稿供编辑部匿名；各图原件、签署投稿信、利益、贡献及AI声明另交。",
+        "en": "Named main for editorial anonymization. Submit original figures and signed cover, conflict, contribution and AI declarations separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "contributions",
+        "ai-disclosure",
+        "conflict-disclosure"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "contributions": {
+          "zh": "作者贡献声明",
+          "en": "Author contributions"
+        },
+        "ai-disclosure": {
+          "zh": "AI使用声明",
+          "en": "AI disclosure"
+        },
+        "conflict-disclosure": {
+          "zh": "利益冲突声明",
+          "en": "Conflict disclosure"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著及综述四段，250词以内。普通摘要用于编辑部允许的稿件。",
+        "en": "Four headings for research and review, up to 250 words; unstructured only when permitted by the editor."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "最多50字符。",
+        "en": "Maximum 50 characters."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      }
+    },
+    "cover_date_location": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期地点",
+        "en": "Date and location"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "no": {
+          "zh": "确认未使用",
+          "en": "Confirm not used"
+        },
+        "yes": {
+          "zh": "确认使用",
+          "en": "Confirm used"
+        }
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究数据",
+        "en": "Research data status"
+      },
+      "options": [
+        "unspecified",
+        "in-manuscript",
+        "available-now",
+        "at-publication",
+        "reviewers-request",
+        "authors-request",
+        "not-public"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "in-manuscript": {
+          "zh": "稿内",
+          "en": "In manuscript"
+        },
+        "available-now": {
+          "zh": "已公开",
+          "en": "Available now"
+        },
+        "at-publication": {
+          "zh": "发表时公开",
+          "en": "Available at publication"
+        },
+        "reviewers-request": {
+          "zh": "审稿人可索取",
+          "en": "Available to reviewers on request"
+        },
+        "authors-request": {
+          "zh": "发表后向作者索取",
+          "en": "Available from authors on request after publication"
+        },
+        "not-public": {
+          "zh": "不能公开",
+          "en": "Cannot be made public"
+        }
+      }
+    },
+    "contribution_author": {
+      "type": "string",
+      "label": {
+        "zh": "贡献声明作者",
+        "en": "Contribution author"
+      },
+      "options": [
+        "all",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "default": "all",
+      "optionLabels": {
+        "all": {
+          "zh": "全部作者",
+          "en": "All authors"
+        },
+        "1": {
+          "zh": "作者 1",
+          "en": "Author 1"
+        },
+        "2": {
+          "zh": "作者 2",
+          "en": "Author 2"
+        },
+        "3": {
+          "zh": "作者 3",
+          "en": "Author 3"
+        },
+        "4": {
+          "zh": "作者 4",
+          "en": "Author 4"
+        },
+        "5": {
+          "zh": "作者 5",
+          "en": "Author 5"
+        },
+        "6": {
+          "zh": "作者 6",
+          "en": "Author 6"
+        }
+      },
+      "description": {
+        "zh": "分别填写各作者贡献，再选择对应作者导出。",
+        "en": "Fill each author contribution, then select the corresponding author for export."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "author-contribution-1",
+    "author-contribution-2",
+    "author-contribution-3",
+    "author-contribution-4",
+    "author-contribution-5",
+    "author-contribution-6",
+    "cover-ethics-date",
+    "cover-nonplagiarism",
+    "cover-originality",
+    "cover-author-approval",
+    "cover-funding",
+    "cover-trial",
+    "cover-incentives"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "cover_date_location",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consent",
+      "author-contribution-1",
+      "author-contribution-2",
+      "author-contribution-3",
+      "author-contribution-4",
+      "author-contribution-5",
+      "author-contribution-6",
+      "cover-ethics-date",
+      "cover-nonplagiarism",
+      "cover-originality",
+      "cover-author-approval",
+      "cover-funding",
+      "cover-trial",
+      "cover-incentives"
+    ]
+  }
+}

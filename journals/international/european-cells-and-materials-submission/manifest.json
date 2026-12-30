@@ -1,0 +1,252 @@
+{
+  "id": "european-cells-and-materials-submission",
+  "name": {
+    "zh": "欧洲细胞与材料投稿",
+    "en": "European Cells & Materials Manuscript"
+  },
+  "description": {
+    "zh": "eCM 研究与综述稿，按编辑部 Word 模板设置独立题页、结构摘要、图表与数字文献。",
+    "en": "eCM research and review manuscripts following the official Word model, with a separate title page, structured abstract, figures, tables and numeric references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-cells-and-materials-submission/references.csl",
+  "reference": {
+    "label": "eCM author guidelines and Word template",
+    "url": "https://www.ecmjournal.org/journal/ECM/page/Author_Guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿正文随文图表；返修图原件另交、表格独立；完整稿保留全部材料。",
+        "en": "Initial manuscript embeds figures and tables; revision uses separate artwork and tables. Complete proof retains all material."
+      },
+      "options": [
+        "manuscript",
+        "revision",
+        "title-page",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "返修稿",
+          "en": "Revision"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究、系统综述及Meta分析采用四段摘要，不缩删摘要。",
+        "en": "Original research, systematic review and meta-analysis use a four-part abstract."
+      },
+      "options": [
+        "Original Research",
+        "Review",
+        "Systematic Review",
+        "Meta-Analysis"
+      ],
+      "default": "Original Research",
+      "setup": true,
+      "optionLabels": {
+        "Original Research": {
+          "zh": "原创研究",
+          "en": "Original Research"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Systematic Review": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "Meta-Analysis": {
+          "zh": "Meta分析",
+          "en": "Meta-Analysis"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Use no more than 50 characters."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "填写通讯作者完整邮寄地址。",
+        "en": "Complete mailing address for correspondence."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "选填国际区号及电话号码。",
+        "en": "Optional full international telephone number."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "选填传真。",
+        "en": "Optional fax number."
+      }
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献",
+        "en": "Equal contribution"
+      },
+      "description": {
+        "zh": "填写确实共同贡献的作者及说明。",
+        "en": "Identify equal contributors, if applicable."
+      }
+    },
+    "us_english": {
+      "type": "string",
+      "label": {
+        "zh": "英语拼写",
+        "en": "English spelling"
+      },
+      "description": {
+        "zh": "如需美式英语，题名下按须知显示指明。",
+        "en": "The journal requires an explicit US English request if preferred."
+      },
+      "options": [
+        "uk",
+        "us"
+      ],
+      "default": "uk",
+      "setup": true,
+      "optionLabels": {
+        "uk": {
+          "zh": "英式",
+          "en": "UK English"
+        },
+        "us": {
+          "zh": "美式",
+          "en": "US English"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "abbreviations",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "graphical-abstract",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "equal_contribution"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

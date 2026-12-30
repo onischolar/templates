@@ -1,0 +1,271 @@
+{
+  "id": "journal-of-periodontal-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Periodontal Research 投稿稿",
+    "en": "Journal of Periodontal Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊原著、系统及叙述综述，含临床相关性框、实践要点及初稿或返修分件。",
+    "en": "For original research and reviews, with a clinical relevance box, practitioner points and separate files at revision."
+  },
+  "reference": {
+    "label": "Journal of Periodontal Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000765/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-periodontal-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿含原位图表，返修主稿图表分开、图说明保留。原图和可编辑表格须另交。",
+        "en": "Initial main retains inline figures and tables. Revised main supplies legends only; upload original figures and editable tables separately."
+      },
+      "options": [
+        "main",
+        "revision-main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "revision-main": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著及系统综述使用Aim、Methods、Results、Conclusion；叙述综述选普通摘要。",
+        "en": "Original and systematic reviews use Aim, Methods, Results, Conclusion; narrative reviews use unstructured."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "systematic-review",
+        "narrative-review"
+      ],
+      "default": "original",
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "narrative-review": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "abbreviations",
+    "clinical-relevance",
+    "clinical-background",
+    "clinical-added-value",
+    "clinical-implications",
+    "practitioner-points",
+    "body",
+    "implications-clinical-practice",
+    "implications-research",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent"
+    ]
+  }
+}

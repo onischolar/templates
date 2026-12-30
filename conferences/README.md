@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-393 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+394 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -236,6 +236,7 @@
 | [IEEE Photovoltaic Specialists Conference (PVSC) Paper](ieee-pvsc-conference-paper) | IEEE 光伏技术专家会议论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-pvsc-conference-paper/references.csl) | [IEEE PVSC Evaluation Abstract and Manuscript Template](https://ieee-pvsc.org/web/present-manuscripts.php) |
 | [IEEE RFID One-Page Poster Paper](ieee-rfid-poster-abstract) | IEEE RFID 会议单页海报摘要 | `ieee` | [IEEE RFID 2027 Poster Abstract Template and Author Instructions](https://2027.ieee-rfid.org/authors/) |
 | [IEEE SENSORS Conference Paper](ieee-sensors-conference-paper) | IEEE SENSORS 国际传感器会议论文 | `ieee` | [IEEE SENSORS 2026 Author Instructions](https://2026.ieee-sensorsconference.org/authors/initial-author-instructions) |
+| [IEEE SİU Conference Paper](ieee-siu-conference-paper) | IEEE SİU 信号处理与通信会议论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-siu-conference-paper/references.csl) | [SİU 2027 Yazar Kılavuzu](https://siu2027.medipol.edu.tr/yazarlar) |
 | [IEEE SPS Conference Manuscript (ICME, ICIP)](ieee-sps-ieeeconf-icme) | IEEE SPS 新版双栏会议论文（ICME、ICIP） | `ieee` | [IEEE SPS Conference & Workshop Template v1.1 (2026-11-02)](https://signalprocessingsociety.org/events/conference-workshop-author-resources) |
 | [IEEE Transportation Electrification Conference and Expo (ITEC) Review Digest](ieee-itec-review-digest) | IEEE 交通电气化会议（ITEC）评审摘要 | `ieee` | [ITEC 2027 Digest Submission Guidelines](https://itec-conf.com/authors/call-for-papers/) |
 | [IEEE VGTC Conference Style Paper](ieee-vis-vgtc-short) | IEEE VGTC 双栏会议论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-vis-vgtc-short/references.csl) | [IEEE VGTC Conference Style](https://tc.computer.org/vgtc/publications/conference/) |

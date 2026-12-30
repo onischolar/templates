@@ -1,0 +1,119 @@
+{
+  "id": "politics-and-society-submission",
+  "name": {
+    "en": "Politics & Society manuscript",
+    "zh": "《政治与社会》投稿稿"
+  },
+  "description": {
+    "en": "Politics & Society manuscripts with a complete title page and double-spaced Chicago 17 endnotes.",
+    "zh": "适用于《政治与社会》论文，完整题名页及双倍行距芝加哥17版尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/politics-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Politics & Society Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/pas"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Main text ≤12,000 words, excluding notes, references and appendices; double-spaced Chicago 17 endnotes.",
+        "zh": "正文≤12000词，不含尾注、文献、附录；芝加哥17版尾注双倍行距。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-biography",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

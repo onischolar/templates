@@ -1,0 +1,206 @@
+{
+  "id": "journal-of-pathology-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "The Journal of Pathology 投稿稿",
+    "en": "The Journal of Pathology Manuscript"
+  },
+  "description": {
+    "zh": "适用于病理学两刊原著及综述，A4双倍行距，独立图件与补材。",
+    "en": "Research and review manuscripts for the Journal of Pathology and Clinical Research companion, with double-spaced A4 and separate artwork."
+  },
+  "reference": {
+    "label": "The Journal of Pathology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969896/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pathology-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "abbreviations",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "table-legends",
+    "figure-legends",
+    "supplementary-list",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "review-response",
+      "review-only"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "review-only"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-only": {
+          "zh": "仅供审稿的附件",
+          "en": "Additional review-only files"
+        }
+      },
+      "description": {
+        "zh": "主稿含题页、正文、尾表、图题；图件与补材另交。",
+        "en": "Main includes title, text, tables and legends. Artwork and supporting information are separate files."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "引言至讨论末尾的词数。",
+        "en": "Words from Introduction through Discussion."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief definitive report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "原著4000词、简报1500词；引言至讨论为计数范围。",
+        "en": "Original: 4,000 words; brief report: 1,500. Count from the introduction to the end of discussion."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "含空格最多75字符。",
+        "en": "Up to 75 characters, including spaces."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    }
+  }
+}

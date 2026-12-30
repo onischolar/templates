@@ -15,7 +15,8 @@
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, "", [], [ ])
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "manuscript",)
+  let cllt=g("journal_profile",d:"standard")=="corpus-linguistics-and-linguistic-theory"
+  let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "manuscript", "declarations", "biography")
   let authors = if named { g("authors",d:()) } else { () }
   let title = g("title")
   let aff(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else {u.at("name",default:"")}).filter(has).dedup()
@@ -29,6 +30,7 @@
   show heading.where(level:1): set text(size:14pt)
   show heading.where(level:3): set text(weight:"regular",style:"italic")
   show heading.where(level:4): set text(weight:"regular",style:"italic")
+  show heading.where(level:5).or(heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): h=>if cllt{block(width:100%,sticky:true,emph(h.body))}else{h}
   show heading: set par(first-line-indent:0pt,leading:8.7pt,spacing:12pt)
   show heading: set block(width:100%,above:20pt,below:8.7pt,sticky:true)
   show figure.caption: set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
@@ -43,6 +45,34 @@
   show footnote.entry: set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
   set math.equation(numbering:"(1)",number-align:right)
   show raw.where(block:true): oni-raw-block
+  let cllt-table(body)=context{
+    let start=here()
+    counter("cllt-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("cllt-table-note").step()
+        context{
+          let mark=numbering("a",counter("cllt-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<cllt-table-note>]
+        }
+      }
+      body
+    }
+    context{
+      for m in query(selector(<cllt-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  show footnote.entry:f=>context{if not cllt or not query(<cllt-table-note>).any(m=>m.value.loc==f.note.location()){f}}
+  show: if cllt {oni-figures.with(layout:p=>{
+    if p.kind==table{
+      if p.number!=none{block(width:100%,sticky:true,[\[Place #p.number near here\]])}
+      p.words;p.captions;cllt-table(p.body)
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+      p.footnotes
+    }else{oni-figure-layout(p)}
+  })}else{body=>body}
   let section(t,k) = {
     if has(s(k)) {
       heading(numbering:none,t)
@@ -55,7 +85,7 @@
     set par(first-line-indent:0pt)
     for a in authors {
       let ids = aff(a).map(u=>str(units.position(v=>v==u)+1))
-      block(width:100%,sticky:true,[#a.name#if ids.len()>0 {super(ids.join(","))}])
+      block(width:100%,sticky:true,[#a.name#if cllt and a.at("corresponding",default:false){text("*")}#if ids.len()>0 {super(ids.join(","))}])
       if has(a.at("present_address",default:"")) {block([Present address: #a.present_address])}
       if a.at("corresponding",default:false) {block([Corresponding author])}
       for field in (a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:""),a.at("phone",default:"")) {
@@ -68,12 +98,13 @@
   let keywords() = {
     if meta.keywords_list.len()>0 {block(width:100%,above:8.7pt,[Keywords: #meta.keywords_list.join("; ")])}
   }
+  let short-title()=if has(g("short_title")){block([Short title: #g("short_title")])}
   let abstract-block() = {
     section("Abstract","abstract")
     keywords()
   }
   let private() = {
-    section("Acknowledgements","acknowledgements")
+    if cllt and has(s("ai-declaration")){heading(numbering:none)[Acknowledgements];s("acknowledgements");parbreak();s("ai-declaration");parbreak()}else{section("Acknowledgements","acknowledgements")}
     section("Author contributions","author-contributions")
     section("Funding","funding")
     section("Declaration of competing interests","conflicts")
@@ -81,13 +112,19 @@
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
     section("Author note","author-note")
-    section("Author biography","author-biography")
+    if not cllt or mode=="review-copy" {section("Author biography","author-biography")}
   }
   let public() = {
     if has(s("data-availability")){section("Data availability","data-availability")}
     else if named and has(s("data-availability-blind")){section("Data availability","data-availability-blind")}
-    else if g("data_required",d:true){heading(numbering:none)[Data availability];[Data availability statement not provided.]}
-    if named and has(s("ai-declaration")){section("Declaration of generative AI use","ai-declaration")}else{section("Declaration of generative AI use","ai-declaration-blind")}
+    else if g("data_required",d:true) and not cllt{heading(numbering:none)[Data availability];[Data availability statement not provided.]}
+    if not cllt and named and has(s("ai-declaration")){section("Declaration of generative AI use","ai-declaration")}else if not cllt or not named{section("Declaration of generative AI use","ai-declaration-blind")}
+  }
+  let legal()=if named{
+    section("Acknowledgements","acknowledgements")
+    for (label,k) in (("Research ethics","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Author contributions","author-contributions"),("Research funding","funding"),("Conflict of interest","conflicts"),("Data availability","data-availability"),("Declaration of generative AI use","ai-declaration")){
+      if has(s(k)) or k in ("author-contributions","funding","conflicts","data-availability"){heading(numbering:none,label);s(k);parbreak()}
+    }
   }
   let refs() = if has(s("bibliography")) or has(s("bib_manual")) {
     
@@ -124,10 +161,13 @@
     set par(spacing:8pt,leading:6pt)
     show heading: set block(above:12pt,below:6pt)
     front-title()
+    short-title()
     if named {authors-block()}
     if has(g("word_count")) {block([Word count: #g("word_count")])}
-    if named {private();section("Data availability","data-availability");section("Declaration of generative AI use","ai-declaration")}
+    if named {if cllt{section("Author note","author-note")}else{private();section("Data availability","data-availability");section("Declaration of generative AI use","ai-declaration")}}
   }
+  else if mode=="declarations"{front-title(t:[Ethical and legal declarations]);front-title();if named{authors-block();legal()}}
+  else if mode=="biography"{front-title(t:[Author biographies]);front-title();if named{authors-block();section("Author biography","author-biography")}}
   else if mode=="cover" {front-title(t:[Cover letter]);front-title();if named {authors-block();s("cover-letter")}}
   else if mode=="supplement" {front-title(t:[Supplementary material]);front-title();s("supplement");s("supplementary");section("Supplementary captions","supplementary-caption");if has(s("supplement")) or has(s("supplementary")){refs()}}
   else {
@@ -147,6 +187,7 @@
     } else {
       if ("supplement","supplementary","supplementary-caption").any(k=>has(s(k))){block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic")[Supplementary material is submitted separately.])}
       notice("cover-letter",[The cover letter is a separate file.])
+      if cllt and named{notice("author-biography",[Author biographies are supplied separately.])}
     }
   }
 }

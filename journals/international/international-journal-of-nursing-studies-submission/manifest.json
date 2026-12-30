@@ -5,15 +5,15 @@
     "zh": "International Journal of Nursing Studies 投稿稿"
   },
   "description": {
-    "en": "Original research submission manuscript for International Journal of Nursing Studies. Includes separate title page and main manuscript.",
-    "zh": "适用于 International Journal of Nursing Studies 的研究论文投稿稿件。"
+    "zh": "适用于IJNS及IJNS Advances研究投稿，双倍行距，独立题页、图件与补材。",
+    "en": "Research manuscripts for IJNS and IJNS Advances, with double spacing and separate title page, figures and supplemental files."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
   "citationStyle": "elsevier-harvard",
   "reference": {
-    "label": "IJNS official guide, reproduced in 2025 University of Hull thesis appendix",
+    "label": "International Journal of Nursing Studies Guide for Authors",
     "url": "https://www.sciencedirect.com/journal/international-journal-of-nursing-studies/publish/guide-for-authors"
   },
   "params": {
@@ -64,8 +64,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
-        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+        "zh": "完整核对稿含所有内容；投稿主稿含表及图题，图件和补材另交。",
+        "en": "Complete working copy includes all content. Main includes tables and figure captions; artwork and supplementary material are separate."
       },
       "setup": true,
       "default": "review-copy",
@@ -74,7 +74,9 @@
         "manuscript",
         "title-page",
         "supplement",
-        "highlights-file"
+        "highlights-file",
+        "figures-file",
+        "tables-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -96,8 +98,25 @@
         "highlights-file": {
           "en": "Separate highlights",
           "zh": "独立亮点"
+        },
+        "figures-file": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表格",
+          "en": "Separate tables"
         }
       }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Collaborative author group",
+        "zh": "合作研究组"
+      },
+      "default": "",
+      "description": "Name of the author group, if applicable."
     }
   },
   "slotOrder": [
@@ -132,15 +151,27 @@
     "figures",
     "appendix",
     "what-is-already-known",
-    "what-this-paper-adds"
+    "what-this-paper-adds",
+    "group-members",
+    "anonymous-data-availability",
+    "anonymous-ai-disclosure"
   ],
   "review": {
     "privateFields": [
       "author_degrees",
-      "correspondence_address"
+      "correspondence_address",
+      "group_name"
     ],
     "privateSlots": [
-      "ethics-statement"
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure",
+      "group-members",
+      "correspondence",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions"
     ]
   },
   "requires": "0.18.4"

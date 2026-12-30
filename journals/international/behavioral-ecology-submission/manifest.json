@@ -1,0 +1,160 @@
+{
+  "id": "behavioral-ecology-submission",
+  "name": {
+    "en": "Behavioral Ecology manuscript",
+    "zh": "《行为生态学》投稿稿"
+  },
+  "description": {
+    "en": "Behavioral Ecology original articles and reviews, with cover and acknowledgments, lay summary, and end artwork for revision.",
+    "zh": "适用于《行为生态学》原著及综述，支持通俗摘要、独立标题页和文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Behavioral Ecology — Instructions to Authors",
+    "url": "https://academic.oup.com/beheco/pages/information_for_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/behavioral-ecology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript (inline figures and tables)",
+          "zh": "初投稿（随文图表）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "revision": {
+          "en": "Revised manuscript (end artwork)",
+          "zh": "返修稿（文末图表）"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial inline or revised end artwork. For review select anonymity; export the cover and supplement separately.",
+        "zh": "可选初稿随文图表或返修文末图表。送审请启用匿名，标题页和补充材料另交。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required by the journal; disable only for an accessibility proof.",
+        "zh": "期刊要求连续行号，仅无障碍核对稿可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "lay-summary",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

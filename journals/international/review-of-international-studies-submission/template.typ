@@ -76,18 +76,7 @@
       if has(slot("bibliography")) { render-bib(slot("bibliography"), size:12pt, leading:lead, entry-spacing:lead, hanging-indent:.5in) }
       else { manual }
     } else if not other-style and has(manual) {
-      let lang = meta.at("lang", default: "en-GB")
-      let code = meta.at("lang_code", default: "en")
-      let checking=mode=="complete"
-      let notice=if lang in ("zh-TW","zh-HK","zh-Hant") {
-        if checking{[手錄參考文獻（僅供核對，不屬於投稿稿）]}else{[本刊採用註釋，不列文末參考文獻表。選擇「核對稿」查看手錄書目，將引用放在相應註釋中。]}
-      }else if code=="zh"{
-        if checking{[手录参考文献（仅供核对，不属于投稿稿）]}else{[本刊采用注释，不列文末参考文献表。选择「核对稿」查看手录书目，将引用放在相应注释中。]}
-      }else{
-        if checking{[Manual references — checking copy only; not part of the submission]}else{[This journal uses footnotes, not a reference list. Select Checking copy to view manually entered references and cite the relevant sources in their notes.]}
-      }
-      block(width:100%,above:8pt,below:8pt,text(style:"italic",notice))
-      if checking{manual}
+      manual
     }
   }
   let appendix() = if has(slot("appendix")) {

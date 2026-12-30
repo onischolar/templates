@@ -64,7 +64,9 @@
         text(size:11pt,font:("Linux Biolinum O",)+latin-sans,upper(a.name))
         let u=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
         if u not in ("",none){[, #u]}
-        if demo and a.at("email",default:"")!="" {[, #a.email]}
+        if a.at("email",default:"")!="" {[, #a.email]}
+        let extra=(a.at("address",default:""),a.at("present_address",default:""),a.at("orcid",default:""),a.at("note",default:"")).filter(v=>v not in ("",none))
+        if extra.len()>0{linebreak();extra.join("; ")}
       })
     }
   }

@@ -1,0 +1,88 @@
+{
+  "id": "ieee-siu-conference-paper",
+  "name": {
+    "zh": "IEEE SİU 信号处理与通信会议论文",
+    "en": "IEEE SİU Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 SİU 双语题名和摘要、双栏 A4 会议论文，包括匿名初稿和具名终稿。",
+    "en": "For IEEE SİU conference papers with bilingual titles and abstracts in the two-column A4 format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "tr-TR",
+  "reference": {
+    "label": "SİU 2027 Yazar Kılavuzu",
+    "url": "https://siu2027.medipol.edu.tr/yazarlar"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-siu-conference-paper/references.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "正文稿件题名填写土耳其语题名；此处填写对应英文题名。",
+        "en": "Enter the English equivalent of the Turkish manuscript title."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "英文关键词以分号间隔；稿件原关键词填土耳其语。",
+        "en": "Separate English keywords with semicolons. Use Turkish keywords in the primary keyword field."
+      },
+      "default": ""
+    },
+    "paper_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "tr",
+        "en"
+      ],
+      "optionLabels": {
+        "tr": {
+          "zh": "土耳其语",
+          "en": "Turkish"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "tr",
+      "setup": true,
+      "description": {
+        "zh": "通常为土耳其语，非土耳其语母语作者可提交英文正文。最多4页。",
+        "en": "Turkish is standard; English is permitted for non-native Turkish authors. Maximum four pages."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "title-note"
+    ]
+  }
+}

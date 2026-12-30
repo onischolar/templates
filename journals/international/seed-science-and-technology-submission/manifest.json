@@ -1,0 +1,138 @@
+{
+  "id": "seed-science-and-technology-submission",
+  "name": {
+    "en": "Seed Science and Technology manuscript",
+    "zh": "《种子科学与技术》投稿稿"
+  },
+  "description": {
+    "en": "Seed Science and Technology full-length papers, research notes and reviews, with separately supplied tables, figures and captions.",
+    "zh": "适用《种子科学与技术》全文、研究札记和综述，图表及图题另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "SST Instructions to Contributors",
+    "url": "https://www.seedtest.org/en/publications/seed-science-technology/sst-instructions-contributors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/seed-science-and-technology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (separate artwork)",
+          "zh": "投稿主稿（图表另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main text and references; figures, tables and captions separately. Complete proof includes all content.",
+        "zh": "主稿含正文和参考文献；图、表及图题分开导出，完整核对稿保留全部正文及图表。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Full-length paper",
+      "options": [
+        "Full-length paper",
+        "Research Note",
+        "Review"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "description": {
+        "en": "Research Note combines the experimental content into one Experimental and Discussion section.",
+        "zh": "研究札记的正文合并为实验与讨论一节。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title in the top-right corner of the first page.",
+        "zh": "首页右上角的短标题。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; turn off only for an accessible reading proof.",
+        "zh": "投稿需连续行号；无障碍阅读核对时可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "experimental-discussion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.19.0"
+}

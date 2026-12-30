@@ -1,0 +1,190 @@
+{
+  "id": "algae-submission",
+  "name": {
+    "en": "Algae (Korean Society of Phycology)",
+    "zh": "《藻类》韩国藻类学会投稿稿"
+  },
+  "description": {
+    "en": "Algae research articles, reviews and research notes with numbered abstract pages, end tables and separate figures.",
+    "zh": "适用于《Algae》原著、综述及研究简报，摘要起编页码，表格文末、图件另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Algae — Instructions for Authors",
+    "url": "https://www.e-algae.org/file/algae_Instructions_for_authors_2410.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/algae-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (figures separate)",
+          "zh": "主稿（图件另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript has end tables and figure legends; submit original figure files separately. Complete proof includes all figures.",
+        "zh": "主稿包含文末表格和图题，图件原文件另交；完整核对稿包含所有图件。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review",
+        "Research note",
+        "Correspondence"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "US Letter"
+        }
+      },
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter",
+      "presentation"
+    ]
+  },
+  "slotOrder": [
+    "presentation",
+    "abstract",
+    "abbreviations",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

@@ -1,0 +1,273 @@
+{
+  "id": "american-journal-of-geriatric-psychiatry-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "The American Journal of Geriatric Psychiatry 投稿稿",
+    "en": "The American Journal of Geriatric Psychiatry Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究论文、简报与临床综述投稿，含双倍行距、独立题页、分式摘要及三项Highlights。",
+    "en": "For research, brief reports and reviews, with double spacing, title page, structured abstract and three-point Highlights."
+  },
+  "reference": {
+    "label": "The American Journal of Geriatric Psychiatry Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-american-journal-of-geriatric-psychiatry/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-geriatric-psychiatry-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿分节分页并含图说明；表格、原图、Highlights及投稿简述另交。",
+        "en": "Main includes separate section pages and figure legends; upload tables, original figures, Highlights and article summary separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover",
+        "response",
+        "article-summary"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Separate highlights"
+        },
+        "article-summary": {
+          "zh": "文章简述",
+          "en": "Article summary"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "brief",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "研究论文八段",
+          "en": "Research article"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        },
+        "brief": {
+          "zh": "简报四段",
+          "en": "Brief report"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著250词内八段，简报150词内四段，临床综述普通摘要。结构摘要在同一段。",
+        "en": "Research: eight headings, 250 words; brief: four headings, 150 words; review: unstructured. Structured abstract is one paragraph."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者次序以分号分隔。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      }
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印通信地址",
+        "en": "Reprint address"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-intervention",
+    "abstract-measurements",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "highlights",
+    "cover-letter",
+    "reviewer-response",
+    "previous-presentation",
+    "article-summary",
+    "highlight-question",
+    "highlight-finding",
+    "highlight-meaning",
+    "supplement-list"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "reprint_address"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consent",
+      "previous-presentation"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "leiden-journal-of-international-law-submission",
+  "name": {
+    "en": "Leiden Journal of International Law manuscript",
+    "zh": "《莱顿国际法杂志》投稿稿"
+  },
+  "description": {
+    "en": "Leiden Journal of International Law research articles with double spacing, three-level headings and LJIL legal footnotes.",
+    "zh": "适用于《莱顿国际法杂志》研究稿，双倍行距、三级编号和本刊法学页下注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/leiden-journal-of-international-law-submission/citation.csl",
+  "reference": {
+    "label": "Leiden Journal of International Law Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/leiden-journal-of-international-law/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Usually 8,000–12,000 words; abstract ≤250 words; five keywords. Double-anonymous peer review, LJIL footnotes.",
+        "zh": "通常8000–12000词，摘要≤250词、5关键词；双盲，本刊法学脚注。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "figure_colour": {
+      "type": "string",
+      "label": {
+        "en": "Colour figures",
+        "zh": "彩图出版方式"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "online",
+        "both"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        },
+        "online": {
+          "en": "Colour online only",
+          "zh": "仅网络版彩色"
+        },
+        "both": {
+          "en": "Colour online and in print",
+          "zh": "网络及纸版彩色"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "present-address",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": []
+  }
+}

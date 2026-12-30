@@ -1,0 +1,301 @@
+{
+  "id": "journal-of-the-academy-of-nutrition-and-dietetics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of the Academy of Nutrition and Dietetics 投稿稿",
+    "en": "Journal of the Academy of Nutrition and Dietetics Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究论文、研究简报及综述的双匿名投稿，含研究概要、结构摘要、独立题页与图表。",
+    "en": "For double-anonymous submissions of research papers, briefs and reviews, with Research Snapshot, structured abstract and separate artwork."
+  },
+  "reference": {
+    "label": "Journal of the Academy of Nutrition and Dietetics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-the-academy-of-nutrition-and-dietetics/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-academy-of-nutrition-and-dietetics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "匿名主稿与具名题页分别导出。图表、实践意义及摘要译文另交；返修图摘用官方原件。",
+        "en": "Select main or title page, separate artwork or tables, implications and translation. Use the official graphical abstract form on revision."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response",
+        "practice-implications",
+        "abstract-translation"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "practice-implications": {
+          "zh": "实践意义",
+          "en": "Practice implications"
+        },
+        "abstract-translation": {
+          "zh": "摘要译文",
+          "en": "Abstract translation"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "review",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        },
+        "review": {
+          "zh": "系统或范围综述五段",
+          "en": "Systematic or scoping review"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著或简报九段，系统或范围综述五段，均限300词；叙述综述和个案普通摘要250词。",
+        "en": "Research/brief: nine headings; systematic/scoping review: five headings, both 300 words. Narrative review/case: unstructured, 250 words."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿须从研究概要连续编号至文献。",
+        "en": "Required from Research Snapshot through References."
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位及资质",
+        "en": "Author degrees and credentials"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔学位和专业资质。",
+        "en": "Degrees and credentials in author order, separated by semicolons."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      }
+    },
+    "reprint_contact": {
+      "type": "string",
+      "label": {
+        "zh": "重印联系人",
+        "en": "Reprint contact"
+      }
+    }
+  },
+  "slotOrder": [
+    "research-question",
+    "key-findings",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-participants",
+    "abstract-intervention",
+    "abstract-statistics",
+    "abstract-methods",
+    "abstract-measurements",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response",
+    "practice-current",
+    "practice-adds",
+    "practice-impact",
+    "abstract-translation",
+    "acknowledgement-permission",
+    "trial-registration-title",
+    "author-contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_credentials",
+      "reprint_contact"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consent",
+      "acknowledgement-permission",
+      "trial-registration-title",
+      "author-contact-details"
+    ]
+  }
+}

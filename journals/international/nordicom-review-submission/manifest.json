@@ -1,0 +1,140 @@
+{
+  "id": "nordicom-review-submission",
+  "name": {
+    "zh": "《北欧传播评论》投稿稿",
+    "en": "Nordicom Review manuscript"
+  },
+  "description": {
+    "zh": "该刊投稿稿，12pt双倍行距、APA7冒号定位、独立尾注、投稿信与图件。",
+    "en": "Nordicom Review manuscripts: 12pt double spacing, APA 7 with colon locators, endnotes, separate cover letter and figures."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Nordicom Review submission instructions",
+    "url": "https://www.nordicom.gu.se/en/publications/nordicom-review/submit-an-article"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nordicom-review-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿标记独立图件位置；完整核对稿保留原图与投稿信。",
+        "en": "Main manuscript marks separate figure positions; the checking copy retains original artwork and cover letter."
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Manuscript stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初稿",
+          "en": "Initial submission"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Body word count, excluding abstract, references and supplements."
+      }
+    },
+    "policy_confirmation": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认编辑政策",
+        "en": "Confirm editorial policies"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only after reading and understanding the journal’s editorial policies."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "notes",
+    "motivation",
+    "prior-posting",
+    "author-details",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "motivation",
+      "prior-posting",
+      "author-details"
+    ]
+  },
+  "requires": "0.19.0"
+}

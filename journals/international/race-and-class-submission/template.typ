@@ -155,7 +155,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
       if named and available("cover-letter"){pagebreak(weak:true);sect("Cover letter","cover-letter")}
     }else{
-      if available("bib_manual"){notice([Manual reference entries are retained in the separate reference checking copy. Citations belong in the endnotes.])}
+      if available("bib_manual"){s("bib_manual");parbreak()}
       if available("supplement"){notice([Supplementary material is supplied as a separate supporting file.])}
     }
   }

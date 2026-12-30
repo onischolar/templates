@@ -143,13 +143,7 @@
   if emit-auto{parbreak();slots.at("bibliography",default:none)}
   else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
     parbreak()
-    if meta.at("output_part", default: "complete") == "complete" {
-      [手录文献核对（不属于投稿正文；请选「投稿正文」导出正式稿）：]
-      parbreak()
-      slots.at("bib_manual", default: none)
-    } else {
-      [本刊采用脚注引文。手录文献未列入投稿正文，请选「完整核对稿」或「参考文献核对稿」查看全文。]
-    }
+    slots.at("bib_manual", default: none)
   }
   if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")],above:pitch/2)}
   if has(g("title_en")){row(g("title_en"),size:14pt,p:19pt,font:latin-serif,weight:"bold",pos:center,above:pitch/2,below:pitch/2,sticky:true)}

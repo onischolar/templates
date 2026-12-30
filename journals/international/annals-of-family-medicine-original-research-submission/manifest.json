@@ -1,0 +1,252 @@
+{
+  "id": "annals-of-family-medicine-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Annals of Family Medicine 投稿稿",
+    "en": "Annals of Family Medicine Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于原创研究、研究简报及系统综述，12磅双倍行距，图表和附录集中在文末。",
+    "en": "Research, briefs and systematic reviews with a complete title page, double-spaced text, and tables, figures and appendices at the end."
+  },
+  "reference": {
+    "label": "Annals of Family Medicine Information for Authors (2023)",
+    "url": "https://www.annfammed.org/sites/default/files/additional_assets/PDF%20Documents/PDF/InstructionsForAuthors.pdf"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "prior-presentation",
+    "acknowledgements",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response",
+    "guideline-checklist",
+    "related-paper"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "cover-letter",
+      "review-response",
+      "prior-presentation",
+      "related-paper"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "cover",
+        "background",
+        "checklist",
+        "related"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "background": {
+          "zh": "背景资料",
+          "en": "Background file"
+        },
+        "checklist": {
+          "zh": "报告规范清单",
+          "en": "Guideline checklist"
+        },
+        "related": {
+          "zh": "相关论文",
+          "en": "Related paper"
+        }
+      },
+      "description": {
+        "zh": "主稿含题页、全文及尾表图附录，背景资料、规范清单和相关论文另交。",
+        "en": "Main contains title, text, and artwork with appendices at the end. Background, checklist and related papers are separate."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "正文字数，不计题页摘要参考文献图表。",
+        "en": "Excludes title page, abstract, references, tables and figures."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "研究简报",
+          "en": "Research brief"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        }
+      },
+      "description": {
+        "zh": "原著通常≤2700词、摘要250词；简报600–900词、摘要100词。",
+        "en": "Research generally ≤2,700 words and abstract 250; brief 600–900 words and unstructured abstract 100."
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": "Names and degrees, e.g. Jane Smith: MD; John Doe: PhD."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author fax number."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "description": "Total tables in main document."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "插图数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "description": "Total figures in main document."
+    },
+    "appendix_count": {
+      "type": "string",
+      "label": {
+        "zh": "附录数",
+        "en": "Number of appendices"
+      },
+      "default": "",
+      "description": "Total appendices."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": "Registry name/identifier printed at the end of the abstract."
+    }
+  }
+}

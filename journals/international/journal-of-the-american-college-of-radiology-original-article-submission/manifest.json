@@ -1,0 +1,247 @@
+{
+  "id": "journal-of-the-american-college-of-radiology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of the American College of Radiology 投稿稿",
+    "en": "Journal of the American College of Radiology Original Article"
+  },
+  "description": {
+    "zh": "适用于原创研究与系统综述初稿或返修，含独立题页和主要结论要点。",
+    "en": "Original research and systematic review manuscripts for initial EZ Submit or revision, with title page, limitations and Take Home Points."
+  },
+  "reference": {
+    "label": "JACR Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-the-american-college-of-radiology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-american-college-of-radiology-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "limitations",
+    "take-home-points",
+    "summary-sentence",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "leadership-roles",
+    "social-media-handles",
+    "data-responsibility",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "review-response",
+      "leadership-roles",
+      "social-media-handles",
+      "data-responsibility"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "data_statement_confirmed"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "summary-sentence",
+        "take-home-points",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "summary-sentence": {
+          "zh": "摘要句",
+          "en": "Summary sentence"
+        },
+        "take-home-points": {
+          "zh": "主要结论要点",
+          "en": "Take home points"
+        },
+        "declaration": {
+          "zh": "利益声明核对",
+          "en": "Declaration review copy"
+        }
+      },
+      "description": {
+        "zh": "初稿关匿名导具名题页、开匿名导主稿。正式利益声明必须使用Elsevier声明工具。",
+        "en": "For initial submission, export a named title page and anonymized main manuscript. The official COI is generated in Elsevier Declarations."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "文稿字数，不计参考文献。",
+        "en": "Manuscript word count excluding references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        }
+      },
+      "description": {
+        "zh": "原著和系统综述正文均少于3000词，不计文献。",
+        "en": "Under 3,000 words excluding references, for original research or systematic review."
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "data_statement_confirmed": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认数据责任",
+        "en": "Confirm data responsibility"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者均同意须知所列数据访问与责任声明时选中。",
+        "en": "Select only when all authors agree to the required full data access and responsibility statement."
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初稿",
+          "en": "Initial EZ Submit"
+        },
+        "revision": {
+          "zh": "返修",
+          "en": "Revision"
+        }
+      },
+      "description": {
+        "zh": "初稿含全部图表；返修图件单独导出，并填写摘要句与结论要点。",
+        "en": "Initial includes all artwork. Revision has separate figures, Summary Sentence and Take Home Points."
+      },
+      "setup": true
+    }
+  }
+}

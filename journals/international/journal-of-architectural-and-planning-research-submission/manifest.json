@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-architectural-and-planning-research-submission",
+  "name": {
+    "zh": "建筑与规划研究投稿",
+    "en": "Journal of Architectural and Planning Research"
+  },
+  "description": {
+    "zh": "JAPR 投稿稿件，题页与摘要分开，双倍行距，采用顺序数字 APA 参考文献。",
+    "en": "JAPR submission manuscript with separate first-page title details, second-page abstract, double spacing and numbered APA bibliography."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-architectural-and-planning-research-submission/references.csl",
+  "reference": {
+    "label": "JAPR current manuscript submission checklist",
+    "url": "https://lockescience.org/japr/submission-checklist/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿件",
+          "en": "Submission manuscript"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "投稿稿件含题页及正文；补充材料和投稿信另交。",
+        "en": "The submission includes the title and abstract pages; supplement and cover letter are separate."
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "default": "us-letter",
+      "setup": true,
+      "optionLabels": {
+        "us-letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过45字符，含空格。",
+        "en": "At most 45 characters, including spaces."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮址",
+        "en": "Corresponding postal address"
+      },
+      "description": {
+        "zh": "填写通讯作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "author-positions",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-biography",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "author-positions",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "author-biography",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

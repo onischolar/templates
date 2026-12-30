@@ -1,0 +1,94 @@
+{
+  "id": "rsf-journal-of-the-social-sciences-submission",
+  "name": {
+    "zh": "《罗素·塞奇基金会社会科学学刊》投稿稿",
+    "en": "RSF: The Russell Sage Foundation Journal of the Social Sciences manuscript"
+  },
+  "description": {
+    "zh": "适用于RSF专题论文完整稿，11pt双倍行距、Chicago作者-年份全名书目，支持录用稿图表及在线附录。",
+    "en": "RSF full papers: 11pt double spacing, Chicago author-date with full names, separate copyediting artwork and online appendix."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "RSF Journal Submission Guidelines",
+    "url": "https://www.russellsage.org/sites/default/files/2025-08/RSF-submission-guidelines-style-journal_05162024.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rsf-journal-of-the-social-sciences-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "setup": true,
+      "options": [
+        "submission",
+        "copyediting-text",
+        "artwork",
+        "online-appendix",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "初投及外审稿",
+          "en": "Initial and peer review manuscript"
+        },
+        "copyediting-text": {
+          "zh": "录用文字稿",
+          "en": "Copyediting text"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Tables and figures"
+        },
+        "online-appendix": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "初投稿含全部内容；录用后可独立导出文字、图表和在线附录。",
+        "en": "Initial manuscript includes all content. Copyediting text, artwork and online appendix can be exported separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-details",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "correspondence",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-details",
+      "acknowledgements",
+      "ai-disclosure",
+      "correspondence"
+    ]
+  },
+  "requires": "0.19.0"
+}

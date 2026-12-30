@@ -1,0 +1,190 @@
+{
+  "id": "linguistic-approaches-to-bilingualism-submission",
+  "name": {
+    "zh": "《双语研究的语言学方法》投稿稿",
+    "en": "Linguistic Approaches to Bilingualism manuscript"
+  },
+  "description": {
+    "zh": "适用于LAB研究论文，12pt双倍行距、编号标题、APA7引文，含独立投稿信。",
+    "en": "LAB research manuscripts with 12pt double spacing, numbered headings, APA 7 references and a separate cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Linguistic Approaches to Bilingualism Style Sheet",
+    "url": "https://benjamins.com/series/lab/lab_style_sheet.pdf"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文和短附录；投稿信与补充材料可独立导出。",
+        "en": "The main manuscript includes text and short appendices. Cover letter and supplementary material are separate outputs."
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Manuscript stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      }
+    },
+    "competing_interests": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "description": {
+        "en": "Declare all authors’ interests, or explicitly state that none exist."
+      },
+      "default": ""
+    },
+    "review_competing_interests": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益声明",
+        "en": "Blind competing interests"
+      },
+      "description": {
+        "en": "Non-identifying interests declaration for review. Identifiable interests belong in the cover letter."
+      },
+      "default": ""
+    },
+    "preregistration": {
+      "type": "string",
+      "label": {
+        "zh": "预注册",
+        "en": "Pre-registration"
+      },
+      "description": {
+        "en": "Location of study preregistration."
+      },
+      "default": ""
+    },
+    "review_preregistration": {
+      "type": "string",
+      "label": {
+        "zh": "匿名预注册",
+        "en": "Blind pre-registration"
+      },
+      "description": {
+        "en": "Anonymized preregistration link."
+      },
+      "default": ""
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据与代码",
+        "en": "Data and code availability"
+      },
+      "description": {
+        "en": "Public repository or reason why sharing is not possible."
+      },
+      "default": ""
+    },
+    "review_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据链接",
+        "en": "Blind data availability"
+      },
+      "description": {
+        "en": "Anonymized public repository or non-identifying reason for restricted access."
+      },
+      "default": ""
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI声明",
+        "en": "Generative AI disclosure"
+      },
+      "description": {
+        "en": "If used, specify the tool, version, access, dates, purposes and author modifications."
+      },
+      "default": ""
+    },
+    "review_ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "匿名AI声明",
+        "en": "Blind AI disclosure"
+      },
+      "description": {
+        "en": "Non-identifying disclosure for review, if applicable."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "highlights",
+    "research-standards",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "research-standards",
+      "highlights"
+    ]
+  },
+  "requires": "0.19.0"
+}
