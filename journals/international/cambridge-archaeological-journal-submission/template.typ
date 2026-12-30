@@ -109,10 +109,11 @@
     section("Abstract","abstract")
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
   }
+  let title-coi()=if named{heading(numbering:none)[Competing interests];if present("conflicts"){s("conflicts");parbreak()}}
   let declarations()={
     if named{
       section("Acknowledgements","acknowledgements")
-      for (k,t) in (("funding","Funding"),("permit","Permits"),("conflicts","Competing interests"),("ai-use","AI declaration")){
+      for (k,t) in (("funding","Funding"),("permit","Permits"),("ai-use","AI declaration")){
         section(t,k)
       }
     }else{
@@ -192,12 +193,13 @@
     title(t:[Figures])
     capture({s("abstract");main-text();appendix()},source-only:true,tables:false,images:true)
     deferred(image,artwork:true)
-  }else if mode=="title"{title();identity()}
+  }else if mode=="title"{title();identity();title-coi()}
   else if mode=="cover"{title(t:[Cover letter]);identity();s("cover-letter");section("Response to reviewers","response-to-reviewers")}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");appendix();notes();refs()}
   else{
     title()
     identity()
+    title-coi()
     if named{pagebreak(weak:true)}
     abstract()
     if mode=="accepted"{capture(main-text(),tables:true)}else{main-text()}

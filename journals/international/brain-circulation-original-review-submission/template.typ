@@ -56,7 +56,7 @@
     let p=(("abstract-background",[Background:]),("abstract-objective",[Objective:]),("abstract-methods",[Materials and Methods:]),("abstract-results",[Results:]),("abstract-conclusions",[Conclusions:]))
     if has(s("abstract")) or p.any(x=>has(s(x.first()))){
       heading(numbering:none,[Abstract]);if has(s("abstract")){s("abstract");parbreak()}
-      for (k,l) in p{if kind=="review"{if has(s(k)){s(k);parbreak()}}else{field(l,s(k))}}
+      for (k,l) in p{field(l,s(k))}
     }
     if meta.keywords_list.len()>0{field([Keywords:],meta.keywords_list.join("; "))}
   }

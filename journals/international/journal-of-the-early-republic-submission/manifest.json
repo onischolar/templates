@@ -1,0 +1,115 @@
+{
+  "id": "journal-of-the-early-republic-submission",
+  "name": {
+    "en": "Journal of the Early Republic Manuscript",
+    "zh": "Journal of the Early Republic 投稿稿"
+  },
+  "description": {
+    "en": "The Journal of the Early Republic manuscript, Chicago omnibus endnotes and separate author and abstract file.",
+    "zh": "适用于 Journal of the Early Republic 研究稿，芝加哥合并尾注与独立作者摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Journal of the Early Republic Author Guidelines",
+    "url": "https://uncpress.org/journals/journal-of-the-early-republic/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author and abstract file",
+          "zh": "作者摘要文件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for main submission. Group all citations in each paragraph into one omnibus endnote; author and abstract separate.",
+        "zh": "主稿启用匿名；每段引用归入一个尾注，作者及摘要另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to 10,000 words including notes; separate one-paragraph abstract ≤250 words.",
+        "zh": "正文含尾注≤10000词；独立单段摘要≤250词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "author-note",
+    "endnotes",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

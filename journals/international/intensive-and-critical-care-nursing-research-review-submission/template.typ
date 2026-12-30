@@ -44,7 +44,7 @@
     }
   }
   let conflict()=if has(safe("conflict-of-interest")){safe("conflict-of-interest")}else if named and m("no_conflict",default:false){[The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.]}else if not named{[Withheld for anonymous review.]}else{[Not provided.]}
-  let details()={title();signatures();field([Word count:],m("word_count"));field([Article type:],(quantitative:[Quantitative research],qualitative:[Qualitative research],systematic-review:[Systematic review],other-review:[Review]).at(m("article_type",default:"quantitative")))}
+  let details()={title();signatures();field([Manuscript word count:],m("word_count"));field([Abstract word count:],m("abstract_word_count"));field([Article type:],(quantitative:[Quantitative research],qualitative:[Qualitative research],systematic-review:[Systematic review],other-review:[Review]).at(m("article_type",default:"quantitative")))}
   let abstract()={
     let p=(("abstract-objectives",[Objectives:]),("abstract-design",[Design:]),("abstract-setting",[Setting:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-conclusions",[Conclusions:]),("abstract-implications",[Implications for clinical practice:]))
     if has(s("abstract")) or p.any(x=>has(s(x.first()))) or has(safe("trial-registration")){
@@ -159,7 +159,7 @@
   else if mode=="supplement"{supp()}
   else if mode=="cover"{cover()}
   else{
-    title();signatures();field([Word count:],m("word_count"))
+    title();signatures();field([Manuscript word count:],m("word_count"));field([Abstract word count:],m("abstract_word_count"))
     abstract()
     capture(body())
     capture({s("tables");s("figures")},markers:false)

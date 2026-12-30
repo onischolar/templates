@@ -1,0 +1,135 @@
+{
+  "id": "oral-history-review-submission",
+  "name": {
+    "en": "The Oral History Review Manuscript",
+    "zh": "The Oral History Review 投稿稿"
+  },
+  "description": {
+    "en": "The Oral History Review research and practice articles with Chicago 18 endnotes, inline captions, and separate artwork.",
+    "zh": "适用于 The Oral History Review 研究及实践论文，Chicago18尾注、原位图题与独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Oral History Association Article Submission Guidelines",
+    "url": "https://oralhistory.org/publications/oral-history-review/the-oral-history-review-submission/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Enable blind review for main submission. Captions stay below in-text placeholders; original figures and multimedia separate.",
+        "zh": "匿名主稿；图题排在正文位置提示下，原图及多媒体另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles normally no more than 10,000 words; full text, abstract, notes and quotations double spaced.",
+        "zh": "通常不超过10000词；正文、摘要、注释、长引均双倍。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

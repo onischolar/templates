@@ -16,16 +16,16 @@
   let senior=authors.filter(a=>a.at("senior_author",default:false))
   let moves=authors.filter(a=>has(a.at("present_address",default:"")))
   let lead=authors.filter(a=>a.at("lead_contact",default:false))
-  let eq-n=places.len()+moves.len()+1
+  let eq-n=places.len()+1
   let senior-n=eq-n+if equal.len()>0{1}else{0}
   let lead-n=senior-n+if senior.len()>0{1}else{0}
-  let addr(a)=places.len()+moves.position(b=>a==b)+1
+  let addr(a)=lead-n+(if lead.len()>0{1}else{0})+moves.position(b=>a==b)
   let marks(a)={
     let m=aff(a).map(u=>str(places.position(v=>u==v)+1))
-    if a in moves{m.push(str(addr(a)))}
     if a in equal{m.push(str(eq-n))}
     if a in senior{m.push(str(senior-n))}
     if a in lead{m.push(str(lead-n))}
+    if a in moves{m.push(str(addr(a)))}
     m.join(",")
   }
   set document(title:meta.title, author:if supplement-only{()}else{authors.map(a=>a.name)})
@@ -56,10 +56,10 @@
     if authors.len()>0{
       block(authors.map(a=>[#a.name#if marks(a)!=""{[,];super(marks(a))}#if a in corr{[ #("*"*(corr.position(b=>a==b)+1))]}]).join(", "))
       for (i,u) in places.enumerate(){block([#super(str(i+1)) #u])}
-      for a in moves{block([#super(str(addr(a))) Present address: #a.present_address])}
       if equal.len()>0{block([#super(str(eq-n)) These authors contributed equally.])}
       if senior.len()>0{block([#super(str(senior-n)) Senior author#(if senior.len()>1{"s"}else{""}).])}
       if lead.len()>0{block([#super(str(lead-n)) Lead contact#(if lead.len()>1{"s"}else{""}): #lead.map(a=>a.name).join(", ")])}
+      for a in moves{block([#super(str(addr(a))) Present address: #a.present_address])}
       for (i,a) in corr.enumerate(){block([#("*"*(i+1)) Correspondence: #a.name#if has(a.at("email",default:"")){[ (#a.email)]}])}
     }
     section("author-note",[Author notes])

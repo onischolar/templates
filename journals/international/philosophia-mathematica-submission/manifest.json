@@ -1,0 +1,165 @@
+{
+  "id": "philosophia-mathematica-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Philosophia Mathematica manuscript",
+    "zh": "《数学哲学》投稿稿"
+  },
+  "description": {
+    "en": "For Philosophia Mathematica papers and notes, with square-bracket author–year citations, a reference list and visible figure Alt text.",
+    "zh": "适用于《数学哲学》论文及讨论札记，方括号作者年引文、文献表与可见图替代文字。"
+  },
+  "reference": {
+    "label": "Philosophia Mathematica — Instructions to Authors",
+    "url": "https://academic.oup.com/philmat/pages/general_instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/philosophia-mathematica-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main PDF is the initial manuscript; title/contact details may go in the submission email. Accepted papers use the editor’s TeX template.",
+        "zh": "主稿PDF用于初投，题名页联系人供投稿邮件；录用后使用编辑提供的TeX模板。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "one-and-half",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "The initial manuscript has no specified numerical line spacing.",
+        "zh": "初稿未规定行距数值。"
+      },
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double spacing",
+          "zh": "双倍"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

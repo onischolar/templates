@@ -10,7 +10,7 @@
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default); let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ]); let cell-bio = get("research_format",default:"bmc")=="cell-bioscience"
-  let bmc-med = get("research_format",default:"bmc")=="bmc-medicine"; let ch = get("research_format",default:"bmc")=="clinical-hypertension"
+  let bmc-med = get("research_format",default:"bmc")=="bmc-medicine"; let bmc-intro = get("research_format",default:"bmc")=="bmc-introduction"; let ch = get("research_format",default:"bmc")=="clinical-hypertension"
   let letter-notes = cell-bio or bmc-med or ch; let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"; let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }; let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
@@ -145,9 +145,9 @@
       } else {for (key,title) in abs-parts {if has(key) { [#strong(title) #slot(key)]; parbreak() }}}
     }
   }
-  if bmc-med or ch {part("trial-registration","Trial registration")}
+  if bmc-intro and has("trial-registration") {{set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt);[#strong[Trial registration] #slot("trial-registration")];parbreak()}} else if bmc-med or ch {part("trial-registration","Trial registration")}
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
-  if not (bmc-med or ch) {part("trial-registration","Trial registration")}
+  if not (bmc-med or bmc-intro or ch) {part("trial-registration","Trial registration")}
   {
   show figure.where(kind:image): f=>if ch-capture{ch-image(f)}else{f}
   let ordered = (("introduction",if cell-bio or bmc-med or ch{"Background"}else{"Introduction"}),)

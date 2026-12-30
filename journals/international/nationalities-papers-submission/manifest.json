@@ -1,0 +1,154 @@
+{
+  "id": "nationalities-papers-submission",
+  "name": {
+    "en": "Nationalities Papers Manuscript",
+    "zh": "Nationalities Papers 投稿稿"
+  },
+  "description": {
+    "en": "Nationalities Papers research manuscripts with Chicago 17 author-date citations, endnotes and separate title, figures, tables.",
+    "zh": "适用于 Nationalities Papers 研究论文，Chicago17作者年引文、尾注及独立题页、图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nationalities-papers-submission/citation.csl",
+  "reference": {
+    "label": "Nationalities Papers Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/nationalities-papers/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "appendix": {
+          "en": "Appendix",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Enable blind review for submission text; supply title page, appendices, figures and tables as separate editable files.",
+        "zh": "匿名主稿；题页、附录、图表各自另交可编辑文件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles normally ≤12,000 words including notes, tables, captions and references; State of the Field ≤5,000.",
+        "zh": "研究论文通常≤12000词（含图表、注、文献），State of the Field≤5000。"
+      }
+    },
+    "discipline": {
+      "label": {
+        "en": "Discipline",
+        "zh": "学科"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "en": "Discipline or disciplines relevant to the paper.",
+        "zh": "稿件所属学科。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "biography",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

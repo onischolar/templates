@@ -1,0 +1,227 @@
+{
+  "id": "new-directions-for-child-and-adolescent-development-submission",
+  "name": {
+    "en": "New Directions for Child and Adolescent Development Manuscript",
+    "zh": "《儿童与青少年发展新方向》投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for New Directions for Child and Adolescent Development, with preregistration and separate supporting files.",
+    "zh": "适用于《儿童与青少年发展新方向》原著和综述，题页预注册及独立补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "New Directions for Child and Adolescent Development Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/cad/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "appendix",
+        "supplement",
+        "figures",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Main includes title page and manuscript; appendices and supporting materials are separate files.",
+        "zh": "主稿含题页与正文；附录、补充材料另交。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Research abstract ≤300 words; review abstract ≤250 words.",
+        "zh": "原著摘要300词以内；综述250词以内。"
+      },
+      "setup": true
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures in main",
+        "zh": "主稿图件"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures",
+          "zh": "随文图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Initial submission permits either embedded or separate artwork.",
+        "zh": "初投可随文或另交图件。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm none.",
+        "zh": "仅作者确认无冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no funding.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "preregistration",
+    "preregistration-blind",
+    "analysis-plan",
+    "analysis-plan-blind",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplement-description",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "permission",
+      "ai-declaration",
+      "trial-registration",
+      "preregistration",
+      "analysis-plan",
+      "reporting-guidelines",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "contact-details",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

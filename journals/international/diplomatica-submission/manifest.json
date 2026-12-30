@@ -1,0 +1,194 @@
+{
+  "id": "diplomatica-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Diplomatica manuscript",
+    "zh": "Diplomatica 投稿稿"
+  },
+  "description": {
+    "en": "For Diplomatica research articles, with Brill-style numbered footnotes, a separate title page and optional illustration or table files.",
+    "zh": "适用于 Diplomatica 投稿论文，Brill专属脚注、独立题页及可选图表分件。"
+  },
+  "reference": {
+    "label": "Diplomatica — Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/DIPL.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/diplomatica-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "working",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Working copy retains manual references for checking; main uses footnotes. Export title page named and other files anonymously.",
+        "zh": "核对稿保手录文献，正式主稿使用脚注；具名题页、其他稿件匿名。"
+      },
+      "options": [
+        "working",
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "working": {
+          "en": "Manuscript working copy",
+          "zh": "主稿核对稿"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "one-and-half",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "Double and 1.5 spacing are available; the journal specifies no numerical line-spacing requirement.",
+        "zh": "可选双倍或1.5倍；本刊未规定具体行距。"
+      },
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double spacing",
+          "zh": "双倍"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "tables_separate": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Tables as separate files",
+        "zh": "表格分件"
+      },
+      "description": {
+        "en": "Keep tables in the main text or supply a separately exported table file.",
+        "zh": "选择正文表格或独立表文件。"
+      }
+    },
+    "figures_separate": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Illustrations as separate files",
+        "zh": "插图分件"
+      },
+      "description": {
+        "en": "Retain illustrations in the main text or supply original images as separate files.",
+        "zh": "正文保留插图，或选择原图独立文件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "author-note",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

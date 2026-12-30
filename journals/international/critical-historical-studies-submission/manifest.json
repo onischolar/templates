@@ -1,0 +1,149 @@
+{
+  "id": "critical-historical-studies-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Critical Historical Studies manuscript",
+    "zh": "《批判历史研究》投稿稿"
+  },
+  "description": {
+    "en": "For Critical Historical Studies articles, with double spacing, Chicago 16th footnotes and separate cover page, acknowledgements and figures.",
+    "zh": "适用于《批判历史研究》投稿论文，全文双倍行距、芝加哥16版脚注及独立题页、致谢和图件。"
+  },
+  "reference": {
+    "label": "Critical Historical Studies — Submission guidelines",
+    "url": "https://www.journals.uchicago.edu/journals/chs/instruct"
+  },
+  "citationStyle": "https://www.zotero.org/styles/chicago-notes-bibliography-16th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Named cover and acknowledgements are separate; main is anonymous for review. Final manuscript includes visible figure Alt text.",
+        "zh": "具名题页和致谢独立，审稿主稿匿名；终稿图题后含替代文字。"
+      },
+      "options": [
+        "main",
+        "final",
+        "preview",
+        "title",
+        "acknowledgements",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        },
+        "final": {
+          "en": "Final manuscript",
+          "zh": "终稿"
+        },
+        "acknowledgements": {
+          "en": "Acknowledgements sheet",
+          "zh": "致谢独立页"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

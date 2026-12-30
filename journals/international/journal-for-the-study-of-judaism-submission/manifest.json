@@ -1,0 +1,160 @@
+{
+  "id": "journal-for-the-study-of-judaism-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal for the Study of Judaism manuscript",
+    "zh": "《犹太研究期刊》投稿稿"
+  },
+  "description": {
+    "en": "For JSJ research articles, with short SBL footnotes, full bibliography, numbered headings and independently supplied figures and tables.",
+    "zh": "适用于《犹太研究期刊》研究论文，SBL短脚注、完整文献表、编号标题与独立图表。"
+  },
+  "reference": {
+    "label": "Journal for the Study of Judaism — Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JSJ.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-for-the-study-of-judaism-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Named title page and anonymous main are separate; original editable manuscript, tables and image files are submitted, not PDF.",
+        "zh": "具名题页、匿名主稿、独立图表；投稿需可编辑源文件及原图，不收PDF。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "one-and-half",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "Double and 1.5 spacing are available; the journal specifies no numerical line-spacing requirement.",
+        "zh": "可选双倍或1.5倍；本刊未规定具体行距。"
+      },
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double spacing",
+          "zh": "双倍"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "author-note",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "european-eating-disorders-review-manuscript-submission",
+  "name": {
+    "en": "European Eating Disorders Review Manuscript",
+    "zh": "《欧洲进食障碍评论》投稿稿"
+  },
+  "description": {
+    "en": "For European Eating Disorders Review research articles, reviews and brief reports, with structured abstract, highlights and graphical entry.",
+    "zh": "适用于《欧洲进食障碍评论》原著、综述及简报，结构式摘要、要点及图形目录。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "European Eating Disorders Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990968/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "appendix",
+        "supplement",
+        "toc",
+        "figures",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "toc": {
+          "en": "Graphical contents entry",
+          "zh": "图形目录"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Choose the required submission part; appendices, graphical entry and supporting information are separate files.",
+        "zh": "按投稿所需选择部分；附录、图形目录与补材另交。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Research/review normally ≤5,000 words; brief ≤2,500. Abstract ≤200 words.",
+        "zh": "原著/综述通常5000词以内，简报2500词，摘要200词。"
+      },
+      "setup": true
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures in main",
+        "zh": "主稿图件"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures",
+          "zh": "随文图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Initial submission permits either embedded or separate artwork.",
+        "zh": "初投可随文或另交图件。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm none.",
+        "zh": "仅作者确认无冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no funding.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "toc-text",
+    "toc-graphic",
+    "author-note",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

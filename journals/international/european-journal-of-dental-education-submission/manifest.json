@@ -1,0 +1,164 @@
+{
+  "id": "european-journal-of-dental-education-submission",
+  "name": {
+    "en": "European Journal of Dental Education Manuscript",
+    "zh": "《欧洲牙科教育杂志》投稿稿"
+  },
+  "description": {
+    "en": "For European Journal of Dental Education research articles, with AMA citations and separate title page, figures, and appendices.",
+    "zh": "适用于《欧洲牙科教育杂志》研究论文，AMA引文，独立题页、图件及附录。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "European Journal of Dental Education Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000579/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Main includes tables and legends after references. Original figures, appendices and supporting information are submitted separately.",
+        "zh": "主稿参考文献后排表格和图题；原图、附录及补材另交。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 50 characters.",
+        "zh": "少于50字符。"
+      }
+    },
+    "ethical_clearance_number": {
+      "type": "string",
+      "label": {
+        "en": "Ethical clearance number",
+        "zh": "伦理批准号"
+      },
+      "default": "",
+      "description": {
+        "en": "If ethical approval was sought, enter the committee clearance number for the cover letter.",
+        "zh": "申请伦理批准时，填写伦理委员会批准号，用于投稿信。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors confirm no conflict of interest.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-use",
+    "ai-use-blind",
+    "permissions",
+    "permissions-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-use",
+      "permissions",
+      "contact-details",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "ethical_clearance_number"
+    ]
+  },
+  "class": "article"
+}

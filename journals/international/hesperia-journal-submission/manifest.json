@@ -1,0 +1,188 @@
+{
+  "id": "hesperia-journal-submission",
+  "name": {
+    "en": "Hesperia Manuscript",
+    "zh": "Hesperia 投稿稿"
+  },
+  "description": {
+    "en": "Hesperia research manuscripts with ASCSA author-date footnotes, integrated review copy and separate final components.",
+    "zh": "适用于 Hesperia 研究论文，ASCSA作者年脚注、整篇初投稿及终稿各分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hesperia-journal-submission/citation.csl",
+  "reference": {
+    "label": "ASCSA Hesperia For Authors",
+    "url": "https://www.ascsa.edu.gr/publications/hesperia/hesperia-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "references",
+        "appendix",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Final text and notes",
+          "zh": "终稿正文与脚注"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "文献表"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial single PDF contains all items. Final text, references, captions, each table and appendix are separate.",
+        "zh": "初投单PDF齐全；终稿正文/文献/图题/各表与附录独立。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract ≤115 words; articles estimated above 76 published pages are not considered.",
+        "zh": "摘要≤115词；预计成刊超过76页不收。"
+      }
+    },
+    "previous_readers": {
+      "type": "string",
+      "label": {
+        "en": "Previous readers",
+        "zh": "已审阅学者"
+      },
+      "default": "",
+      "description": {
+        "en": "Other scholars who have read the manuscript, for the cover letter.",
+        "zh": "已读该稿的其他学者，供投稿信。"
+      }
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "en": "AI usage disclosure",
+        "zh": "AI使用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "State generative or assistive AI use in the manuscript and illustrations for the cover letter.",
+        "zh": "在投稿信中声明正文及插图的生成或辅助AI使用。"
+      }
+    },
+    "heading_codes": {
+      "type": "boolean",
+      "label": {
+        "en": "Heading-level codes",
+        "zh": "标题层级代码"
+      },
+      "default": true,
+      "description": {
+        "en": "Final manuscript should indicate heading levels A–E in braces.",
+        "zh": "终稿标题以花括号A–E标明层级。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "permissions-appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "previous_readers",
+      "ai_declaration"
+    ]
+  }
+}

@@ -92,7 +92,7 @@
     refs()
     if has(s("supplementary")) or has(s("supporting-information")){pagebreak(weak:true);supp()}
   }else{
-    if has(s("bib_manual")){block(emph[Additional reference-list material is supplied separately.])}
+    if has(s("bib_manual")){parbreak();s("bib_manual");parbreak()}
     if has(s("supplementary")) or has(s("supporting-information")){block(emph[Supplementary material is supplied separately.])}
   }
 }

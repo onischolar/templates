@@ -1,0 +1,165 @@
+{
+  "id": "contemporary-european-history-submission",
+  "name": {
+    "en": "Contemporary European History Research Manuscript",
+    "zh": "《当代欧洲史》研究论文投稿"
+  },
+  "description": {
+    "en": "Contemporary European History research manuscripts, double-spaced notes, and separate title, biography and artwork files.",
+    "zh": "适用于《当代欧洲史》研究稿，双倍行距尾注、独立题页、作者简介及图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contemporary-european-history-submission/citation.csl",
+  "reference": {
+    "label": "Contemporary European History author instructions",
+    "url": "https://www.cambridge.org/core/journals/contemporary-european-history/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research article about 8,000 words including notes, summary about 100 words in English, French or German.",
+        "zh": "研究论文约8000词（含注）；摘要约100词，可使用英语、法语或德语。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "abstract",
+        "biography",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "en": "Article summary",
+          "zh": "独立摘要"
+        },
+        "biography": {
+          "en": "Author biography",
+          "zh": "作者简介"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count including references, notes, figures and tables.",
+        "zh": "含文献、注释和图表的总字数。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": ""
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "en": "Figure or table number",
+        "zh": "图表序号"
+      },
+      "default": 0,
+      "description": {
+        "en": "0 exports all; select a positive number to export one numbered figure or table.",
+        "zh": "0为全部，正数则导出对应一份图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "contact-details",
+    "author-biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "contact-details",
+      "author-biography"
+    ],
+    "privateFields": []
+  }
+}

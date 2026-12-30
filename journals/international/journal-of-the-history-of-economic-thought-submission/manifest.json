@@ -1,0 +1,110 @@
+{
+  "id": "journal-of-the-history-of-economic-thought-submission",
+  "name": {
+    "en": "Journal of the History of Economic Thought Manuscript",
+    "zh": "《经济思想史杂志》投稿稿"
+  },
+  "description": {
+    "en": "For Journal of the History of Economic Thought articles, with author–date references and figures after tables.",
+    "zh": "适用于《经济思想史杂志》研究论文，作者－年份引文，表后集中图件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-history-of-economic-thought-submission/references.csl",
+  "reference": {
+    "label": "JHET Instructions for Authors",
+    "url": "https://www.cambridge.org/core/journals/journal-of-the-history-of-economic-thought/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Main includes tables followed by figures; original artwork is submitted separately. Supplement is independently exportable.",
+        "zh": "主稿依次含表格、图件；原始图另交，补材可独立导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles normally under 11,000 words including notes, references, figures, tables and appendices.",
+        "zh": "通常少于11000词，包括脚注、文献、图表和附录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "table-legends",
+    "figure-legends",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "author-note"
+    ]
+  },
+  "class": "article"
+}

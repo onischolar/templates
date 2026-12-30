@@ -1,0 +1,152 @@
+{
+  "id": "history-in-africa-submission",
+  "name": {
+    "en": "History in Africa Manuscript",
+    "zh": "History in Africa 投稿稿"
+  },
+  "description": {
+    "en": "History in Africa research and archival notes with house Chicago footnotes and reference list.",
+    "zh": "适用于 History in Africa 研究论文及档案短文，专刊Chicago脚注和参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/history-in-africa-submission/citation.csl",
+  "reference": {
+    "label": "History in Africa Style Guide",
+    "url": "https://www.cambridge.org/core/journals/history-in-africa/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Submit a named title page with declarations and a blind main text. Original graphics are supplied separately.",
+        "zh": "题页实名含声明；主稿匿名，图原件另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research ≤10,000 words, archival notes <5,000 including notes. Abstract ≤100 words; ≤5 keywords.",
+        "zh": "研究≤10000词，档案短文<5000词（含注）；摘要≤100词，关键词≤5个。"
+      }
+    },
+    "artwork_color": {
+      "type": "string",
+      "label": {
+        "en": "Colour publication",
+        "zh": "彩图发表方式"
+      },
+      "default": "",
+      "description": {
+        "en": "State whether colour illustrations are desired online only or both online and print.",
+        "zh": "说明彩图仅在线或在线及印刷均彩色。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "id": "inflammation-and-regeneration-research-submission",
+  "name": {
+    "zh": "Inflammation and Regeneration 研究论文投稿",
+    "en": "Inflammation and Regeneration research submission"
+  },
+  "description": {
+    "zh": "适用于 Inflammation and Regeneration 研究论文投稿；主稿含文末图题和表格，原图及补材独立。",
+    "en": "Research manuscripts for Inflammation and Regeneration, with legends and tables in the main file and separate figure artwork and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/inflammation-and-regeneration-research-submission/citation.csl",
+  "reference": {
+    "label": "Inflammation and Regeneration archived journal author instructions (2018)",
+    "url": "https://mol.medicalonline.jp/en/archive/toukoukitei?jo=cp3infre"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes endnotes, references, figure legends and tables; submit original figures and supplemental files separately.",
+        "zh": "投稿正文含尾注、文献、图题和末表；原图及补材另交。"
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "graphical-abstract-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "figures-file": {
+          "en": "Separate figure artwork",
+          "zh": "独立图件"
+        },
+        "graphical-abstract-file": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": "List only inapplicable declaration headings, separated by semicolons. E.g. Consent for publication; Acknowledgements.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "declaration-of-generative-ai"
+    ]
+  },
+  "requires": "0.18.4"
+}

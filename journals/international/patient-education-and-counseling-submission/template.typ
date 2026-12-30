@@ -63,7 +63,6 @@
   let abstract()=if abs-fields.any(k=>has(s(k))){
     if reflect{
       if part=="complete"{heading(numbering:none)[Abstract];abs-fields.map(s).filter(has).join([ ])}
-      else{block([The abstract is not part of a Reflective Practice submission.])}
     }else{
       heading(numbering:none)[Abstract]
       if has(s("abstract")){s("abstract");parbreak()}

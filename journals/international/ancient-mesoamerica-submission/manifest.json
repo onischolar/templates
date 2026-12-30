@@ -1,0 +1,153 @@
+{
+  "id": "ancient-mesoamerica-submission",
+  "name": {
+    "en": "Ancient Mesoamerica Manuscript",
+    "zh": "Ancient Mesoamerica 投稿稿"
+  },
+  "description": {
+    "en": "Ancient Mesoamerica research manuscripts with SAA references, Spanish summary and initial or final artwork placement.",
+    "zh": "适用于 Ancient Mesoamerica 研究论文，SAA引文、西语长摘要与初投/终稿图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ancient-mesoamerica-submission/citation.csl",
+  "reference": {
+    "label": "Ancient Mesoamerica Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/ancient-mesoamerica/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial figures and tables may be embedded; accepted manuscript places tables after references and artwork is supplied separately.",
+        "zh": "初投稿图表原位；接收稿文献后排表，图原件另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles 8,000–10,000 words excluding references, ≤20 figures, abstract ≤200 words.",
+        "zh": "研究论文8000–10000词（不含文献），至多20图，摘要≤200词。"
+      }
+    },
+    "allow_notes": {
+      "type": "boolean",
+      "label": {
+        "en": "Exceptional footnotes",
+        "zh": "例外脚注"
+      },
+      "default": false,
+      "description": {
+        "en": "Only if the editors permit exceptional notes; otherwise note text is included in the body.",
+        "zh": "获编辑准许的极少数脚注；默认将脚注文字纳入正文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "abstract-translated",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

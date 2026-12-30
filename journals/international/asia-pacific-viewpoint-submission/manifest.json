@@ -1,0 +1,148 @@
+{
+  "id": "asia-pacific-viewpoint-submission",
+  "name": {
+    "en": "Asia Pacific Viewpoint manuscript",
+    "zh": "《亚太观点》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and research notes for Asia Pacific Viewpoint, with Harvard references, sequential endnotes and revision artwork files.",
+    "zh": "适用于 Asia Pacific Viewpoint 研究论文及研究札记，含Harvard引文、顺序尾注和返修图表分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-viewpoint-submission/citation.csl",
+  "reference": {
+    "label": "Asia Pacific Viewpoint – Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678373/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "返修稿"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤200 words; at least five keywords. Keep artwork inline at initial submission; revision requires independent figures/tables.",
+        "zh": "摘要≤200词，至少5关键词。初投图表随文，返修独立图表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles ≤8,000 words; research notes ≤3,000 (including abstract).",
+        "zh": "研究论文≤8000词，研究札记≤3000词，均含摘要。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Less than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent"
+    ]
+  }
+}

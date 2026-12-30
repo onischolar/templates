@@ -231,7 +231,7 @@
       section("Supplementary material","supplement");section("Supplementary material","supplementary")
       if named{section("Cover letter","cover-letter");section("Response to reviewers","reviewer-response")}
     }else{
-      if present("bibliography") or present("bib_manual"){block([Works cited are supplied in a separate file.])}
+      if present("bib_manual"){parbreak();s("bib_manual");parbreak()}
       if present("figure-legends"){block([Figure captions are supplied separately.])}
       if present("table-legends"){block([Table notes accompany the separate tables.])}
       if present("supplement") or present("supplementary"){block([Supplementary material is supplied separately.])}

@@ -224,7 +224,7 @@
     if mode=="complete"{declarations();refs()}
     else{
       if present("author-note") or present("acknowledgements") or present("conflicts"){notice("Author note and declarations are supplied on the separate title page.","作者注及声明在独立题页。","作者註及聲明在獨立題頁。")}
-      if present("bibliography") or present("bib_manual"){notice("Citations are in the notes; the reference list is retained in the complete copy.","引文见尾注；文献表保留在完整稿。","引文見尾註；文獻表保留在完整稿。")}
+      if present("bib_manual"){parbreak();s("bib_manual");parbreak()}
       if present("figure-legends") or present("table-legends"){notice("Captions and table notes accompany the artwork file.","图表题注随图表另交。","圖表題註隨圖表另交。")}
       if not meta.is_blind{section("AI declaration","ai-use")}else{section("AI declaration","ai-use-blind");section("Data availability","data-availability-blind")}
     }

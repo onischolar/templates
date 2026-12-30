@@ -1,0 +1,139 @@
+{
+  "id": "renaissance-quarterly-submission",
+  "name": {
+    "en": "Renaissance Quarterly Initial Manuscript",
+    "zh": "Renaissance Quarterly 初投稿"
+  },
+  "description": {
+    "en": "Renaissance Quarterly initial research essays with notes, alphabetical bibliography and separate abstract and artwork.",
+    "zh": "适用于 Renaissance Quarterly 初投研究论文，尾注、字母序书目、独立摘要与插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/renaissance-quarterly-submission/citation.csl",
+  "reference": {
+    "label": "Renaissance Quarterly Submission Guidelines",
+    "url": "https://www.rsa.org/general/custom.asp?page=rq_style_sheet"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "abstract",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "独立摘要"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial manuscript: separate abstract and artwork; notes and bibliography in main. Use complete to review all supplied content.",
+        "zh": "匿名正文，摘要和原图另交；录用后需核同作者年份省略规则。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 15,000 words including notes, bibliography and appendices; separate 100-word abstract.",
+        "zh": "含注、书目、附录总计≤15000词，独立摘要100词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "archival-sources",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

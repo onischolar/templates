@@ -182,7 +182,7 @@
     if named{pagebreak(weak:true);title-page();if has(s("cover-letter")) or has(s("writing-assistance")){pagebreak(weak:true);cover()}}
     sec("supplement",[Supplementary material])
   }else{
-    if has(s("bib_manual")){block([This journal requires footnote citations without a separate bibliography. Manually entered references remain in the complete and reference checking copies.])}
+    if has(s("bib_manual")){parbreak();s("bib_manual");parbreak()}
     if has(s("supplement")){block([Supplementary material is supplied separately.])}
   }
 }

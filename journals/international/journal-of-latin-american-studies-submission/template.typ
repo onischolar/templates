@@ -228,7 +228,7 @@
     else if present("acknowledgements") or present("conflicts") or present("funding"){notice("Author acknowledgements and declarations are supplied on the separate title page.","Los agradecimientos y las declaraciones se adjuntan en la portada separada.","Os agradecimentos e as declarações são apresentados na folha de rosto separada.")}
     if named{section(tr("Data availability","Disponibilidad de datos","Disponibilidade de dados"),"data-availability");section(tr("AI declaration","Declaración de IA","Declaração de IA"),"ai-use")}
     else{section(tr("Data availability","Disponibilidad de datos","Disponibilidade de dados"),"data-availability-blind");section(tr("AI declaration","Declaración de IA","Declaração de IA"),"ai-use-blind")}
-    if mode=="complete"{refs()}else if present("bibliography") or present("bib_manual"){notice("References are in the notes; the reference list is retained in the complete copy.","Las referencias están en las notas; la lista bibliográfica se conserva en la copia completa.","As referências estão nas notas; a lista bibliográfica permanece na cópia completa.")}
+    if mode=="complete"{refs()}else if present("bib_manual"){parbreak();s("bib_manual");parbreak()}
     if mode=="accepted"{deferred(table);deferred(image,artwork:true)}
     section(tr("Figure sources","Fuentes de las figuras","Fontes das figuras"),"figure-legends")
     section(tr("Table sources","Fuentes de las tablas","Fontes das tabelas"),"table-legends")

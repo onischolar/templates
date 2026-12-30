@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" page-range-format="chicago" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Environmental History (Chicago 17 notes)</title>
+    <title-short>EH</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-history-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-history-submission/references.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/art-history" rel="template"/>
+    <link href="https://authornet.cambridge.org/information/academic/guidelines_for_authors.asp" rel="documentation"/>
+    <link href="https://authornet.cambridge.org/information/academic/downloads/Style%20Guide.pdf" rel="documentation"/>
+    <author>
+      <name>Patrick O'Brien</name>
+      <email>obrienpat86@gmail.com</email>
+    </author>
+    <category citation-format="note"/>
+    <updated>2026-02-16T15:16:39+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <link href="https://www.journals.uchicago.edu/journals/eh/style-guide" rel="documentation"/></info>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" initialize="false"/>
+      <label form="short" strip-periods="false" prefix=" (" suffix=")"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <label form="short" prefix=", " strip-periods="true"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-bibliography">
+    <names variable="author">
+      <name and="text" initialize-with=". " name-as-sort-order="first"/>
+      <label form="short" strip-periods="false" prefix=" (" suffix=")"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title-short">
+    <choose>
+      <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <text variable="title" form="short" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" form="short" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <group delimiter=", " prefix="(" suffix=")">
+          <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+          <text macro="date"/>
+        </group>
+      </if>
+      <else-if type="book report" match="any">
+        <group delimiter=", " prefix="(" suffix=")">
+          <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+          <text macro="date"/>
+        </group>
+      </else-if>
+      <else-if type="thesis" match="any">
+        <text variable="publisher"/>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="date">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="volume">
+    <group delimiter=" ">
+      <label variable="volume" form="short"/>
+      <number variable="volume"/>
+    </group>
+  </macro>
+  <macro name="pageno">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <text variable="page"/>
+      </if>
+      <else>
+        <text variable="page"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="pageref">
+    <group delimiter=" ">
+      <choose>
+        <if match="none" locator="page">
+          <label variable="locator" form="short"/>
+        </if>
+      </choose>
+      <text variable="locator"/>
+    </group>
+  </macro>
+  <macro name="volref">
+    <group delimiter=" ">
+      <text variable="volume"/><group prefix="(" suffix=")" delimiter=", "><date variable="issued"><date-part name="month" form="long" suffix=" "/><date-part name="year"/></date></group>
+    </group>
+  </macro>
+  <macro name="container">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <group delimiter=" "><text term="in"/><text variable="container-title" font-style="italic"/></group><names variable="editor" prefix="ed. "><name initialize="false" and="text"/></names>
+        </group>
+      </if>
+      <else>
+        <text variable="container-title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="editor">
+    <names variable="editor translator">
+      <name initialize="false" and="text"/>
+      <label form="short" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="volumes">
+    <group delimiter=" ">
+      <number variable="number-of-volumes"/>
+      <label variable="number-of-volumes" form="short"/>
+    </group>
+  </macro>
+  <macro name="edition">
+    <group delimiter=" ">
+      <text variable="edition"/>
+      <label variable="edition" form="short"/>
+    </group>
+  </macro>
+  <citation et-al-min="4" et-al-use-first="1">
+    <layout suffix="." delimiter="; ">
+      <choose>
+        <if position="subsequent"><group delimiter=", "><text macro="author-short"/><text macro="title-short"/><text macro="pageref"/></group></if>
+        <else>
+          <choose>
+            <if type="article-journal">
+              <group delimiter=", ">
+                <text macro="author"/><text macro="title"/>
+                <group delimiter=": ">
+                  <group delimiter=" "><text macro="container"/><text macro="volref"/></group>
+                  <choose><if variable="locator"><text macro="pageref"/></if><else><text variable="page"/></else></choose>
+                </group>
+              </group>
+            </if>
+            <else-if type="book report">
+              <group delimiter=", ">
+                <text macro="author"/>
+                <group delimiter=" "><group delimiter=", "><text macro="title"/><text macro="volumes"/><text macro="edition"/></group><text macro="publisher"/></group>
+                <group delimiter=":"><text variable="volume"/><text macro="pageref"/></group>
+              </group>
+            </else-if>
+            <else-if type="chapter">
+              <group delimiter=", ">
+                <text macro="author"/><text macro="title"/><group delimiter=" "><text macro="container"/><text macro="publisher"/></group>
+                <choose><if variable="locator"><text macro="pageref"/></if><else><text variable="page"/></else></choose>
+              </group>
+            </else-if>
+            <else-if type="paper-conference">
+              <group delimiter=", "><text macro="author"/><text macro="title"/>
+                <group delimiter=", " prefix="(" suffix=")">
+                  <group delimiter=" "><text value="paper presented at"/><text variable="event-title"/></group>
+                  <text variable="event-place"/>
+                  <date variable="event-date" form="text"/>
+                  <choose><if variable="event-date"/><else><date variable="issued" form="text"/></else></choose>
+                </group>
+                <choose><if variable="locator"><text macro="pageref"/></if><else><text variable="page"/></else></choose>
+              </group>
+            </else-if>
+            <else-if type="thesis">
+              <group delimiter=", "><text macro="author"/><text macro="title"/><group delimiter=", " prefix="(" suffix=")"><text variable="genre"/><text variable="publisher"/><text macro="date"/></group><text macro="pageref"/></group>
+            </else-if>
+            <else-if type="article-newspaper article-magazine" match="any">
+              <group delimiter=", "><text macro="author"/><text macro="title"/><text variable="container-title" font-style="italic"/><date variable="issued" form="text"/><choose><if variable="locator"><text macro="pageref"/></if><else><text variable="page"/></else></choose></group>
+            </else-if>
+            <else-if type="webpage post-weblog" match="any">
+              <group delimiter=", "><text macro="author"/><text macro="title"/><text variable="container-title" font-style="italic"/><date variable="issued" form="text"/><text variable="URL"/><date variable="accessed" form="text" prefix="accessed "/><text macro="pageref"/></group>
+            </else-if>
+            <else>
+              <group delimiter=", "><text macro="author"/><text macro="title"/><date variable="issued" form="text"/><text variable="collection-title"/><text variable="archive_location"/><text variable="archive"/><text variable="archive-place"/><text variable="publisher-place"/><text variable="publisher"/><text macro="pageref"/><text variable="URL"/></group>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout>
+      <group delimiter=", ">
+        <text macro="author-bibliography"/>
+        <text macro="title"/>
+        <group>
+          <choose>
+            <if type="article-journal" match="any">
+              <group delimiter=", ">
+                <text macro="container"/>
+                <text macro="volref"/>
+                <choose><if variable="locator"/><else><text macro="pageno"/></else></choose>
+              </group>
+            </if>
+            <else-if type="chapter paper-conference" match="any">
+              <group delimiter=", " prefix=" ">
+                <text macro="container"/>
+                <text macro="publisher"/>
+                <choose><if variable="locator"/><else><text macro="pageno"/></else></choose>
+              </group>
+            </else-if>
+            <else-if type="book" match="any">
+              <group delimiter=" ">
+                <group delimiter=", ">
+                  <text macro="volumes"/>
+                  <text macro="edition"/>
+                </group>
+                <group delimiter=", ">
+                  <text macro="publisher"/>
+                  <text macro="volume"/>
+                </group>
+              </group>
+            </else-if>
+            <else-if type="thesis" match="any">
+              <group delimiter=", ">
+                <text variable="container-title"/>
+                <text variable="genre"/>
+                <group delimiter=" ">
+                  <text macro="publisher"/>
+                  <date form="text" date-parts="year-month-day" variable="issued"/>
+                </group>
+              </group>
+            </else-if>
+            <else>
+              <text macro="publisher"/>
+              <text macro="date" prefix="(" suffix=")"/>
+            </else>
+          </choose>
+        </group>
+        <text macro="pageref"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

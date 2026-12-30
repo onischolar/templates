@@ -213,7 +213,7 @@
     capture(main-text(),tables:true)
     if named{section("Acknowledgements","acknowledgements")}
     declarations()
-    if mode=="complete"{refs()}else if present("bibliography") or present("bib_manual"){notice("Works cited is supplied separately.","作品引文表另交。","作品引文表另交。")}
+    if mode=="complete"{refs()}else if present("bib_manual"){parbreak();s("bib_manual");parbreak()}
     if mode=="complete"{deferred(image,artwork:true);deferred(table);section("Figure and example captions","figure-legends");section("Table captions","table-legends")}
     else if present("figure-legends") or present("table-legends"){notice("Captions are supplied separately.","题注另交。","題註另交。")}
     if present("supplement"){

@@ -1,0 +1,210 @@
+{
+  "id": "international-review-of-social-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "International Review of Social History manuscript",
+    "zh": "International Review of Social History 投稿稿"
+  },
+  "description": {
+    "en": "For IRSH research articles, surveys and review essays, with numbered footnotes, separate illustrations and tables at the end.",
+    "zh": "适用于 IRSH 研究论文、综述与评论，专属脚注引文、独立图件与文末表格。"
+  },
+  "reference": {
+    "label": "International Review of Social History — Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/international-review-of-social-history/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-social-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "working",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Working copy retains manual references for checking; main is the submission file with footnotes. Original figures are separate.",
+        "zh": "核对稿保手录文献；正式主稿使用脚注。原始图件单独提交。"
+      },
+      "options": [
+        "working",
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        },
+        "working": {
+          "en": "Manuscript working copy",
+          "zh": "主稿核对稿"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "one-and-half",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "Double and 1.5 spacing are available; the journal specifies no numerical line-spacing requirement.",
+        "zh": "可选双倍或1.5倍；本刊未规定具体行距。"
+      },
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double spacing",
+          "zh": "双倍"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "en": "Select none only when the authors have declared no competing interests; otherwise enter the actual declaration.",
+        "zh": "确无利益冲突才选无，否则填写真实声明。"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not entered",
+          "zh": "未填"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "appendix_separate": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Appendices in supplementary material",
+        "zh": "附录作为补材"
+      },
+      "description": {
+        "en": "Keep appendices in the main article or supply them with supplementary material.",
+        "zh": "选择主稿内附录或作为独立补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "epigraph",
+    "ai-methods",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "author-note",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

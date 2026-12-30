@@ -1,0 +1,175 @@
+{
+  "id": "assessment-evaluation-higher-education-submission",
+  "name": {
+    "en": "Assessment & Evaluation in Higher Education Manuscript",
+    "zh": "高等教育评估与评价投稿稿"
+  },
+  "description": {
+    "en": "For original research manuscripts and separate submission files for Assessment & Evaluation in Higher Education.",
+    "zh": "适用于 Assessment & Evaluation in Higher Education 研究论文及独立投稿文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/assessment-evaluation-higher-education-submission/references.csl",
+  "reference": {
+    "label": "Assessment & Evaluation in Higher Education Author Guidelines (archived 2023)",
+    "url": "https://scholar.ufs.ac.za/server/api/core/bitstreams/fc7b349c-76dc-41fd-8046-e02302ee8791/content#page=186"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Separate tables, figures and captions from the main file; the complete copy retains all materials. Abstract 200 words; 3–4 keywords.",
+        "zh": "图表和图题可独立导出；完整核对稿保全内容。摘要200词，3–4关键词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Up to 7,000 words including tables, references, captions and notes.",
+        "zh": "不超过7000词，含表格、参考文献、题注和注释。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Confirm none only when true; disclose relevant competing interests in the statement.",
+        "zh": "确认无利益冲突后选择，否则如实填写声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "trial-registration",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "biography",
+    "author-note",
+    "present-address",
+    "contact-details",
+    "social-media",
+    "supplement",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "funding",
+      "trial-registration",
+      "author-contributions",
+      "ai-declaration",
+      "biography",
+      "author-note",
+      "present-address",
+      "contact-details",
+      "social-media",
+      "cover-letter"
+    ]
+  }
+}

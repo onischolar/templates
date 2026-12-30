@@ -77,6 +77,7 @@
     if meta.keywords_list.len()>0{block([#strong(L([Palabras clave:],[Keywords:])) #meta.keywords_list.join("; ")])}
     sec(L([Abreviaturas],[Abbreviations]),"abbreviations")
     sec(L([Conflicto de intereses],[Conflicts of interest]),safe("competing-interests"))
+    if named{sec(L([Contribuciones de los autores (CRediT)],[CRediT author contributions]),"author-contributions")}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,L([Bibliografía],[References]))
@@ -145,6 +146,7 @@
     if has(s("graphical-abstract")){s("graphical-abstract")}
     sec(L([Puntos destacados],[Key points]),"highlights")
   }
+  if mode=="title"{titlepage();return}
   if mode=="graphical-abstract"{ga();return}
   if mode=="lay-summary"{sec(L([Resumen profano],[Lay summary]),"lay-summary");return}
   if mode=="supplement"{title();identity();sec(L([Material suplementario],[Supplementary material]),"supplement");return}
@@ -160,6 +162,9 @@
   if has(s("abstract")) or has(s("abstract-en")) or has(s("body")){pagebreak(weak:true)}
   sec(L([Resumen],[Abstract]),"abstract")
   sec([Abstract],"abstract-en")
+  sec(L([Resumen profano],[Lay summary]),"lay-summary")
+  if named{sec(L([Contribuciones de los autores (CRediT)],[CRediT author contributions]),"author-contributions")}
+  if has(s("graphical-abstract")) or has(s("highlights")){if mode=="complete"{heading(numbering:none,L([Resumen gráfico],[Visual abstract]));ga()}else{block(L([Resumen gráfico en archivo separado.],[Visual abstract supplied separately.]))}}
   if has(s("key-points")){
     heading(numbering:none,L([Cuadro con puntos clave],[Key points]))
     block(width:100%,stroke:.5pt,inset:8pt,breakable:true,s("key-points"))
@@ -167,7 +172,6 @@
   sec(L([Declaración de inclusión y diversidad],[Inclusion and diversity]),"inclusion-diversity")
   sec(L([Declaración de uso de IA],[Declaration of AI use]),safe("ai-declaration"))
   capture({body();s("figures");s("tables");appendix()})
-  if named{sec(L([Contribuciones de los autores],[Author contributions]),"author-contributions")}
   refs()
   if named{sec(L([Agradecimientos],[Acknowledgements]),"acknowledgements");sec(L([Financiación],[Funding]),"funding")}
   context if query(<reed-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
@@ -179,12 +183,8 @@
   }
   if mode=="complete"{
     context if query(<reed-art>).any(m=>m.value.kind==image){pagebreak(weak:true);replay(image,images:true,captions:false)}
-    if has(s("graphical-abstract")) or has(s("highlights")){pagebreak(weak:true);heading(numbering:none,L([Resumen gráfico],[Visual abstract]));ga()}
-    if has(s("lay-summary")){pagebreak(weak:true);sec(L([Resumen profano],[Lay summary]),"lay-summary")}
     if has(s("supplement")){pagebreak(weak:true);sec(L([Material suplementario],[Supplementary material]),"supplement")}
   }else{
-    if has(s("graphical-abstract")) or has(s("highlights")){block(L([Resumen gráfico en archivo separado.],[Visual abstract supplied separately.]))}
-    if has(s("lay-summary")){block(L([Resumen profano en archivo separado.],[Lay summary supplied separately.]))}
     if has(s("supplement")){block(L([Material suplementario en archivo separado.],[Supplementary material supplied separately.]))}
   }
 }

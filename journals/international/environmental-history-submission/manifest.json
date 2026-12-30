@@ -1,0 +1,122 @@
+{
+  "id": "environmental-history-submission",
+  "name": {
+    "en": "Environmental History Research Manuscript",
+    "zh": "《环境史》研究论文投稿稿"
+  },
+  "description": {
+    "en": "For Environmental History research articles and Gallery essays, with Chicago endnotes and independent images.",
+    "zh": "适用于《环境史》研究论文和Gallery短文，芝加哥尾注及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-history-submission/references.csl",
+  "reference": {
+    "label": "Environmental History Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/eh/instruct"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "references",
+        "cover",
+        "supplement"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Main manuscript uses endnotes and separate images; use the complete copy to check all materials.",
+        "zh": "主稿采用尾注，图片独立导出；完整核对稿保全各部分。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Research articles preferably 8,000–9,000, maximum 9,500 words including notes. Gallery essays normally 1,800–3,800 words.",
+        "zh": "研究论文建议8000–9000词，含注最多9500词；Gallery通常1800–3800词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "permissions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability-blind",
+    "biography",
+    "ai-declaration",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "permissions",
+      "conflicts",
+      "biography",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}
