@@ -6,7 +6,9 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"manuscript")
+  let hcr=g("hcr_initial",d:false)
   let named=not meta.is_blind
+  let separate-private=hcr and mode=="complete" and named
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
@@ -49,6 +51,16 @@
     identity()
     field([Cover letter],"cover-letter")
     field([AI use disclosure],"ai-declaration")
+    if hcr{
+      field([Author biography],"author-biography")
+      field([Acknowledgments],"acknowledgements")
+      field([Competing interests],"conflict-of-interest")
+      field([Funding],"funding")
+      field([Author contributions],"author-contributions")
+      field([Ethical statement],"ethics")
+      field([Data availability],"data-availability")
+      field([Correspondence],"correspondence")
+    }
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
@@ -94,13 +106,13 @@
   if mode=="references"{title(t:[Reference checking copy]);refs();return}
   if mode=="supplement"{title(t:[Supplementary material]);flow(s("supplement"));field([Supplementary captions],"supplementary-caption");refs();return}
   title()
-  identity()
+  if not separate-private{identity()}
   {
   show footnote:it=>context{
     endnote-counter.step()
     context{let i=endnote-counter.get().first();[#metadata((index:i,body:it.body,origin:it.location()))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]}
   }
-  if named{field([Author biography],"author-biography")}
+  if named and not separate-private{field([Author biography],"author-biography")}
   field([Abstract],"abstract")
   if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
   if has(g("word_count")){block(width:100%,[Word count: #g("word_count")])}
@@ -118,19 +130,19 @@
     flow((s("conclusion"),s("conclusions")).filter(has).join(parbreak()))
   }
   flow(s("tables"));flow(s("figures"));appendix()
-  if named{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
-  if named{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
-  field([Ethical statement],if named{"ethics"}else{"ethics-blind"})
+  if named and not separate-private{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
+  if named and not separate-private{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
+  if not separate-private{field([Ethical statement],if named{"ethics"}else{"ethics-blind"})}
   field([Figure legends],"figure-legends")
-  field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})
-  field([Data availability],if named{"data-availability"}else{"data-availability-blind"})
-  if not named{field([AI use disclosure],"ai-declaration-blind")}
+  if not separate-private{field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})}
+  if not separate-private{field([Data availability],if named{"data-availability"}else{"data-availability-blind"})}
+  if not named{field([AI use disclosure],"ai-declaration-blind")}else if hcr{field([AI use disclosure],"ai-declaration")}
   }
   endnotes()
   if mode=="complete"{refs()}else if has(s("bib_manual")){s("bib_manual");parbreak()}
   if mode=="complete"{
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
-    if named and (has(s("cover-letter")) or has(s("ai-declaration"))){pagebreak(weak:true);cover()}
+    if named and (hcr or has(s("cover-letter")) or has(s("ai-declaration"))){pagebreak(weak:true);cover()}
   }else{
     if has(s("supplement")) or has(s("supplementary-caption")){block(width:100%,[Supplementary material is supplied as a separate file.])}
     if named and (has(s("cover-letter")) or has(s("author-biography"))){block(width:100%,[The cover letter and AI disclosure are supplied to the editors separately.])}

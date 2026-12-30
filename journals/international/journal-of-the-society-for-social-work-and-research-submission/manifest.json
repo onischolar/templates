@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-the-society-for-social-work-and-research-submission",
+  "name": {
+    "en": "Journal of the Society for Social Work and Research manuscript",
+    "zh": "《社会工作与研究学会杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of the Society for Social Work and Research manuscripts, APA 7, masked title page, structured abstract and end artwork.",
+    "zh": "适用于《社会工作与研究学会杂志》投稿，APA7、匿名题页、结构摘要及文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JSSWR Author Guidelines and Submission Instructions",
+    "url": "https://www.journals.uchicago.edu/journals/jsswr/instruct"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Identifying title page",
+          "zh": "独立具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "tables": {
+          "en": "All tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "All figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material and selected tables",
+          "zh": "独立补材与选中表格"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "参考文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤200 words, no citations, five keywords. Masked main, identifying files, selected supplemental tables, complete checking copy.",
+        "zh": "匿名评审主稿、具名伴随文件、选中的补充表格及完整核对稿。"
+      },
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running head for the masked manuscript.",
+        "zh": "匿名主稿的短题。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      },
+      "default": ""
+    },
+    "supplementary_tables": {
+      "type": "string",
+      "label": {
+        "en": "Supplemental table numbers",
+        "zh": "补充表格序号"
+      },
+      "default": "",
+      "description": {
+        "en": "Select original numbered table positions (e.g. 2;5) for tables spanning over two pages. Selected tables receive S numbers.",
+        "zh": "选择原始编号表的顺序号，例如2;5，用于超过两页的表；所选表改用S编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-objectives",
+    "abstract-background",
+    "abstract-method",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "notes",
+    "author-information",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "permissions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-information",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "permissions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

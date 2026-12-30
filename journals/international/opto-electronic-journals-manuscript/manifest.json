@@ -1,0 +1,189 @@
+{
+  "id": "opto-electronic-journals-manuscript",
+  "name": {
+    "zh": "OEJ 光电期刊投稿",
+    "en": "Opto-Electronic Journals manuscript"
+  },
+  "description": {
+    "zh": "适用于 OEJ 光电期刊研究、综述和其他常见稿件，支持主稿、图文目录及补材。",
+    "en": "Opto-Electronic Journals manuscript for research, reviews and other article types, with separate TOC and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/opto-electronic-journals-manuscript/citation.csl",
+  "reference": {
+    "label": "OEJ official author guideline and Word manuscript template",
+    "url": "https://www.oejournal.org/news/9200"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "toc",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修订稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "toc": {
+          "zh": "图文目录",
+          "en": "TOC proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response"
+        }
+      },
+      "description": {
+        "zh": "初稿可合图表；修订稿图表仍随文，另交原图、TOC和补充材料。",
+        "en": "Initial and revised manuscripts include figures and tables. Submit original image files, TOC and supplements separately."
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "perspective",
+        "tutorial",
+        "roadmap",
+        "letter",
+        "news-views",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "tutorial": {
+          "zh": "教程",
+          "en": "Tutorial"
+        },
+        "roadmap": {
+          "zh": "路线图",
+          "en": "Roadmap"
+        },
+        "letter": {
+          "zh": "快报",
+          "en": "Letter"
+        },
+        "news-views": {
+          "zh": "新闻与观点（约稿）",
+          "en": "News & Views (invited)"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "description": {
+        "zh": "综述类须有展望/挑战；社论不需摘要，新闻观点为约稿。",
+        "en": "Review-type papers require an outlook section. Editorials need no abstract; News & Views is invited."
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题名说明",
+        "en": "Title note"
+      },
+      "default": "",
+      "description": {
+        "zh": "如同等贡献等题名/作者说明，只在具名稿末尾。",
+        "en": "Title or author annotation, printed in the named author-information section."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-methods",
+    "outlook",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-information",
+    "author-note",
+    "contact-details",
+    "biography",
+    "graphical-abstract",
+    "toc-caption",
+    "ai-toc",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "title_note"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "author-note",
+      "contact-details",
+      "biography",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

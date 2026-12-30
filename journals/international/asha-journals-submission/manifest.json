@@ -1,0 +1,155 @@
+{
+  "id": "asha-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "ASHA Journals Submission",
+    "zh": "ASHA 言语与听力学期刊投稿稿"
+  },
+  "description": {
+    "en": "For ASHA research and review manuscripts in audiology, speech-language pathology, and school communication sciences.",
+    "zh": "适用于 ASHA 听力、言语语言病理学及学校言语听力服务期刊的原著与综述投稿。"
+  },
+  "reference": {
+    "label": "ASHA Journals Academy — Writing and Formatting",
+    "url": "https://academy.pubs.asha.org/asha-journals-author-resource-center/manuscript-preparation/writing-and-formatting-your-manuscript/"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "disclosures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题文件"
+        },
+        "supplement": {
+          "en": "Supplemental material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "disclosures": {
+          "en": "Disclosure information",
+          "zh": "声明核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Submit individual original figures and editable table files separately. Main includes captions; complete proof includes all artwork.",
+        "zh": "原图、可编辑表件另交；主稿含图题，完整核对稿保留全部图表。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "ASHA requires continuous line numbers in submitted manuscripts. Disable only for proof reading.",
+        "zh": "ASHA 投稿主稿须连续行号，仅核对阅读时关闭。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author contact",
+        "zh": "通讯联系"
+      },
+      "description": "Provide corresponding author mailing address, telephone and email."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "financial-disclosure",
+    "nonfinancial-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement-description",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "financial-disclosure",
+      "nonfinancial-disclosure",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

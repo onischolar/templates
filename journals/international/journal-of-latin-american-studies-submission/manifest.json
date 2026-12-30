@@ -1,0 +1,122 @@
+{
+  "id": "journal-of-latin-american-studies-submission",
+  "name": {
+    "zh": "Journal of Latin American Studies 投稿稿",
+    "en": "Journal of Latin American Studies Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Latin American Studies 英语、西语、葡语初投及录用稿，含脚注与独立题页。",
+    "en": "English, Spanish and Portuguese manuscripts for Journal of Latin American Studies, with notes and separate title page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-latin-american-studies-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Latin American Studies Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "title",
+        "cover",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover note"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "匿名正文启用匿名，题页具名；录用稿图表文末，原图及表格源件另交；引文在脚注。",
+        "en": "Enable blind review for text, named title page separate. Accepted copy moves artwork to end; original artwork separate."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "10000–12000词含脚注图表；摘要≤100词。",
+        "en": "10,000–12,000 words including footnotes and tables; abstract ≤100 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "academic-post",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "academic-post",
+      "cover-letter"
+    ]
+  }
+}

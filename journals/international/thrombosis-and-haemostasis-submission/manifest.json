@@ -1,0 +1,209 @@
+{
+  "id": "thrombosis-and-haemostasis-submission",
+  "name": {
+    "zh": "Thrombosis and Haemostasis 原著与综述投稿",
+    "en": "Thrombosis and Haemostasis — Original Article and Review"
+  },
+  "description": {
+    "zh": "适用于 Thrombosis and Haemostasis 原著与综述，含要点、独立图表和图示摘要。",
+    "en": "Original articles and reviews for Thrombosis and Haemostasis, with key points, separate figures, tables and graphical abstract."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/thrombosis-and-haemostasis-submission/citation.csl",
+  "reference": {
+    "label": "Thrombosis and Haemostasis Author Guidelines",
+    "url": "https://connect.thieme.com/en/journals/thrombosis-and-haemostasis/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "description": {
+        "zh": "主稿含题页、文末图题和表；原图、表、图示摘要和补材可独立导出。",
+        "en": "Main manuscript includes title page, end legends and tables. Separate figures, tables, graphical abstract and supporting files."
+      },
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables"
+        },
+        "graphical-abstract": {
+          "zh": "图示摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "适用时填写注册机构、编号及链接。",
+        "en": "Registry, identifier and URL if applicable."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在全体作者确认没有利益冲突时勾选。",
+        "en": "Select only if all authors confirm they have no conflicts to declare."
+      }
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding author degree"
+      }
+    },
+    "correspondence_position": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者职务",
+        "en": "Corresponding author position"
+      }
+    },
+    "correspondence_department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者部门",
+        "en": "Corresponding author department"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "what-is-known",
+    "what-this-paper-adds",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "video-legends",
+    "tables",
+    "figures",
+    "graphical-abstract",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_degree",
+      "correspondence_position",
+      "correspondence_department",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

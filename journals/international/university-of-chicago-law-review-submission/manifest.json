@@ -1,0 +1,125 @@
+{
+  "id": "university-of-chicago-law-review-submission",
+  "name": {
+    "en": "The University of Chicago Law Review manuscript",
+    "zh": "《芝加哥大学法律评论》投稿稿"
+  },
+  "description": {
+    "en": "Chicago Law Review articles and essays, anonymous manuscript or signed cover page, with Maroonbook legal footnote citations.",
+    "zh": "适用《芝加哥大学法律评论》论文与论说，匿名主稿或具名单独封面，Maroonbook脚注引文。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "University of Chicago Law Review — Submission Guidelines",
+    "url": "https://lawreview.uchicago.edu/submissions-law-review"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/university-of-chicago-law-review-submission/maroonbook.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover",
+        "complete",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "cover": {
+          "en": "Identifying cover page",
+          "zh": "具名封面"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补材"
+        },
+        "references": {
+          "en": "Reference list for checking",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Use an anonymous manuscript or a signed version with all identifying information confined to the cover page.",
+        "zh": "投稿可用匿名主稿，或具名版本且个人信息仅在封面。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Including footnotes; articles preferably under 30,000 words, essays under 20,000.",
+        "zh": "含脚注；论文建议少于三万词，论说少于两万词。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": false,
+      "description": {
+        "en": "Include an outline of the manuscript headings.",
+        "zh": "需要目录时开启。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "author-note",
+      "contact-details",
+      "biography",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "author-note",
+    "contact-details",
+    "biography",
+    "cover-letter",
+    "bibliography",
+    "supplementary",
+    "supporting-information"
+  ],
+  "requires": "0.19.0",
+  "class": "article"
+}

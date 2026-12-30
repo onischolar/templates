@@ -153,10 +153,10 @@
         let descriptions=graphic-alt(original).filter(a=>has(a) and (legend==none or a.replace(regex("[[:space:]]+")," ")!=number-text(legend).replace(regex("[[:space:]]+")," "))).dedup()
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:original,caption:legend,translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:if descriptions.len()>0{descriptions.join("; ")}else{none}))<ajba-art>])
-        if not source-only{block(width:100%,above:6pt,below:6pt,align(center,if f.kind==table{[Table #n appears after the literature cited.]}else if mode=="complete"{[Figure #n appears after the literature cited.]}else{[Figure #n is supplied separately.]}))}
+        if not source-only{block(width:100%,above:6pt,below:6pt,align(center,if f.kind==table{if mode=="complete"{[Table #n appears after the literature cited.]}else{[Table #n is supplied separately.]}}else if mode=="complete"{[Figure #n appears after the literature cited.]}else{[Figure #n is supplied separately.]}))}
       }else if not source-only{f}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,n:none,body:t,caption:none,translated:none,note:none,footnotes:none,alt:none))<ajba-art>#if not source-only{block(width:100%,align(center,[Table appears after the literature cited.]))}])
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,body:t,caption:none,translated:none,note:none,footnotes:none,alt:none))<ajba-art>#if not source-only{block(width:100%,align(center,if mode=="complete"{[Table appears after the literature cited.]}else{[Table is supplied separately.]}))}])
     if source-only{
       set figure(alt:"Source element")
       show text:none
@@ -213,9 +213,9 @@
     if not named{
       for (lab,k) in (("Conflict of interest","conflicts-blind"),("Ethics approval","ethics-blind"),("Data availability","data-availability-blind"),("AI use disclosure","ai-declaration-blind")){sect(lab,k)}
     }
-    context if query(<ajba-art>).len()>0{block(width:100%,text(style:"italic",if mode=="complete"{[Tables and figures follow the literature cited.]}else{[Tables and figure legends follow the literature cited. Figures are supplied separately.]}))}
+    context if query(<ajba-art>).len()>0{block(width:100%,text(style:"italic",if mode=="complete"{[Tables and figures follow the literature cited.]}else{[Figure legends follow the literature cited. Tables and figures are supplied separately.]}))}
     refs()
-    art(table)
+    if mode=="complete"{art(table)}
     art(image,display:mode=="complete")
     if mode=="complete"{
       sect("Supplementary material","supplement");sect("Supplementary captions","supplementary-caption")

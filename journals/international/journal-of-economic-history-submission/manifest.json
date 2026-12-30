@@ -1,0 +1,116 @@
+{
+  "id": "journal-of-economic-history-submission",
+  "name": {
+    "zh": "经济史杂志 投稿稿",
+    "en": "The Journal of Economic History Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Journal of Economic History 英文研究论文投稿稿、题页及在线附录。",
+    "en": "For The Journal of Economic History research manuscripts, title pages and online appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-economic-history-submission/citation.csl",
+  "reference": {
+    "label": "JEH Style Sheet",
+    "url": "https://www.cambridge.org/core/journals/journal-of-economic-history/information/instructions-contributors/style-sheet"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        }
+      },
+      "description": {
+        "zh": "初投主稿须匿名，题页载利益声明；摘要最多99词；终稿须用Word。",
+        "en": "Initial main should be blinded; title page includes competing interests. Abstract limit 99 words; final manuscript must be Word."
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "default": "online",
+      "options": [
+        "online",
+        "main"
+      ],
+      "optionLabels": {
+        "online": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "main": {
+          "zh": "主稿附录",
+          "en": "Within main manuscript"
+        }
+      },
+      "description": {
+        "zh": "多数附录独立在线；如必须随主稿则选择主稿附录。",
+        "en": "Most appendices are online companions; choose within main only when necessary."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  },
+  "class": "article"
+}

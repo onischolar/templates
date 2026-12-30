@@ -1,0 +1,123 @@
+{
+  "id": "financial-history-review-submission",
+  "name": {
+    "zh": "Financial History Review 投稿稿",
+    "en": "Financial History Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Financial History Review 投稿正文、独立题页和合并图表PDF，含JEL及尾注。",
+    "en": "Financial History Review manuscript, separate cover page and combined artwork; includes JEL and endnotes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/financial-history-review-submission/citation.csl",
+  "reference": {
+    "label": "Financial History Review Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/financial-history-review/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "artwork": {
+          "zh": "合并图表PDF",
+          "en": "Combined artwork PDF"
+        }
+      },
+      "description": {
+        "zh": "正文启用匿名；题页具名，图表及地图为一份独立PDF，完整稿用于核对。",
+        "en": "Enable blind review for submission text; named cover; all figures, tables and maps in one separate PDF."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "通常约8000词含注、表、图及附录；摘要≤200词、关键词≤4。",
+        "en": "Normally 8,000 words including notes, tables and figures; abstract ≤200 words, ≤4 keywords."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL代码",
+        "en": "JEL codes"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写经济学文献分类代码。",
+        "en": "Supply Journal of Economic Literature classification codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "data-sources",
+    "endnotes",
+    "maps"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

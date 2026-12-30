@@ -1,0 +1,130 @@
+{
+  "id": "open-praxis-research-submission",
+  "name": {
+    "en": "Open Praxis manuscript",
+    "zh": "《开放实践》投稿稿"
+  },
+  "description": {
+    "en": "Research and innovative practice articles for Open Praxis, with separate title page and supplementary material.",
+    "zh": "适用 Open Praxis 研究论文和创新实践论文，可独立导出题页及补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Open Praxis — Submission guidelines",
+    "url": "https://www.openpraxis.org/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Submit the anonymized manuscript and named title page separately; the journal requests the original figures as separate files.",
+        "zh": "匿名主稿与具名题页分别投稿，原图另行上传。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Confirm only when all authors have no competing interests.",
+        "zh": "全部作者无利益冲突时才确认。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Confirm when not applicable.",
+        "zh": "不适用时确认。"
+      }
+    },
+    "no_acknowledgements": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No acknowledgements",
+        "zh": "无致谢"
+      },
+      "description": {
+        "en": "Confirm when not applicable.",
+        "zh": "不适用时确认。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-contributions",
+      "sustainable-development-goals",
+      "author-note",
+      "ai-declaration",
+      "data-availability",
+      "ethics",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "social-media"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "author-contributions",
+    "sustainable-development-goals",
+    "author-note",
+    "ai-declaration",
+    "data-availability",
+    "ethics",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "social-media",
+    "supplementary",
+    "supporting-information"
+  ],
+  "requires": "0.19.0"
+}

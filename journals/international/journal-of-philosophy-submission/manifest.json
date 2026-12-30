@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-philosophy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "The Journal of Philosophy Submission",
+    "zh": "The Journal of Philosophy 投稿稿"
+  },
+  "description": {
+    "en": "For initial submissions of research articles and Comments and Criticism to The Journal of Philosophy, with a separate title page.",
+    "zh": "适用于 The Journal of Philosophy 论文及评论初投，支持独立题名页与三匿名主稿。"
+  },
+  "reference": {
+    "label": "The Journal of Philosophy — Memo to Authors",
+    "url": "https://www.journalofphilosophy.org/memotoauthors.html"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Initial submission: anonymized PDF or Word manuscript and named title page. Accepted formatting is specified separately by the journal.",
+        "zh": "初投匿名PDF或Word主稿并另交具名题页；接受稿格式由期刊另行指定。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "comments"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Article"
+        },
+        "comments": {
+          "zh": "评论",
+          "en": "Comments and Criticism"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Article ≤12,000 words total; Comments and Criticism ≤5,000. Abstract ≤150 words and at least two keywords.",
+        "zh": "论文全文≤12000词，评论≤5000词；摘要≤150词，至少2关键词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": "Include abstract, keywords, references and all other text."
+    },
+    "bluesky_handle": {
+      "type": "string",
+      "label": {
+        "en": "Bluesky handle",
+        "zh": "Bluesky账号"
+      },
+      "description": "Optional account to tag in journal promotion if accepted."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "bluesky_handle"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

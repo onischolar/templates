@@ -5,8 +5,8 @@
     "en": "School Psychology Submission"
   },
   "description": {
-    "zh": "适用于《学校心理学》的实证研究与综述论文匿名投稿。",
-    "en": "For masked research and review submissions to School Psychology."
+    "zh": "适用于 School Psychology 与 Psychoanalytic Psychology 的APA第7版匿名投稿稿。",
+    "en": "APA 7 masked research and review submissions for School Psychology and Psychoanalytic Psychology."
   },
   "class": "article",
   "category": "journal",
@@ -94,6 +94,33 @@
         "zh": "期刊规定数据可用性声明放题名页作者注时开启。匿名稿仍仅印所填匿名数据声明。",
         "en": "Place the data statement in the title-page author note. Anonymous manuscripts use only the anonymized statement."
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "options": [
+        "school-psychology",
+        "psychoanalytic-psychology"
+      ],
+      "optionLabels": {
+        "school-psychology": {
+          "en": "School Psychology",
+          "zh": "School Psychology"
+        },
+        "psychoanalytic-psychology": {
+          "en": "Psychoanalytic Psychology",
+          "zh": "Psychoanalytic Psychology"
+        }
+      },
+      "default": "school-psychology",
+      "setup": true,
+      "description": {
+        "en": "Psychoanalytic Psychology: up to 25 double-spaced pages; separate abstract ≤250 words and up to 5 keywords. Brief reports about 2500 words.",
+        "zh": "Psychoanalytic Psychology：全文≤25双倍页，摘要≤250词、关键词≤5；短报约2500词。"
+      }
     }
   },
   "slotOrder": [
@@ -104,6 +131,7 @@
     "bibliography",
     "contact-details",
     "author-note",
+    "prior-dissemination",
     "acknowledgements",
     "author-contributions",
     "ethics",
@@ -113,6 +141,7 @@
     "funding",
     "data-availability",
     "ai-declaration",
+    "ai-declaration-blind",
     "supplement",
     "cover-letter",
     "tables",
@@ -134,7 +163,8 @@
       "funding",
       "ai-declaration",
       "data-availability",
-      "cover-letter"
+      "cover-letter",
+      "prior-dissemination"
     ]
   },
   "requires": "0.18.4"

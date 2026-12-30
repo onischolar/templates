@@ -7,9 +7,8 @@
   let authors = if meta.is_blind { () } else { meta.authors }
   let aff(a) = a.affiliation_list.map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).filter(x => x != "").dedup()
   let units = authors.map(aff).flatten().dedup()
-  let correspond = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
-  let emails = if correspond.len() > 0 { correspond } else { authors.filter(a => a.at("email", default: "") != "") }
-  let a4 = meta.at("paper", default: "us-letter") == "a4"
+  let optm = meta.at("optm_a4", default: false) == true
+  let a4 = optm or meta.at("paper", default: "us-letter") == "a4"
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: if a4 { "a4" } else { "us-letter" }, margin: if a4 {
     (top: 25.4mm, bottom: 49.4mm, left: 19.25mm, right: 19.25mm)
@@ -26,6 +25,7 @@
     block(width: 100%, align(center, if h.numbering == none { upper(h.body) } else { [#numbering(h.numbering, ..counter(heading).at(h.location())). #upper(h.body)] }))
   }
   show heading.where(level: 2): set block(above: 9pt, below: 6pt, sticky: true)
+  show heading.where(level: 2): set text(size: if optm { 10pt } else { 11pt })
   show heading.where(level: 3): set text(size: 10pt)
   show heading.where(level: 3): set block(above: 9pt, below: 6pt, sticky: true)
   show heading.where(level: 4): set text(size: 10pt)
@@ -45,7 +45,8 @@
     let label = if c.numbering == none { [] } else { strong[#c.supplement #c.counter.display(c.numbering).] }
     let cap = [#label #c.body]
     block(width: 100%, above: 0pt, below: if c.kind == table { 5pt } else { 0pt }, sticky: c.kind == table, {
-      layout(sz => if measure(box(cap)).width <= sz.width { align(center, cap) } else { set par(justify: true); cap })
+      if optm { align(left, block(width: 100%, inset: (left: 1.25em), { set par(justify: true); cap })) }
+      else { layout(sz => if measure(box(cap)).width <= sz.width { align(center, cap) } else { set par(justify: true); cap }) }
     })
   }
   set math.equation(numbering: "(1)")
@@ -53,8 +54,9 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.6pt, spacing: 3.6pt)
   let author(a) = {
+    let contact = ("department", "address", "location", "email", "phone", "fax", "present_address", "note", "orcid").map(k => a.at(k, default: "")).filter(v => v not in (none, ""))
     let ids = aff(a).map(x => numbering("a", units.position(y => y == x) + 1)).join(",")
-    [#a.name#if emails.any(e => e.name == a.name and e.email == a.at("email", default: "")) { footnote([#a.name: #a.email]) }#if ids != "" { super(ids) }]
+    [#a.name#if contact.len() > 0 { footnote([#a.name: #contact.join("; ")]) }#if ids != "" { super(ids) }]
   }
   block(width: 100%, sticky: true, {
     set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
@@ -88,6 +90,8 @@
       [*Keywords:* #meta.keywords_list.join(", ")]
     })
   }
+  if optm { counter(footnote).update(0) }
+  set footnote(numbering: if optm { "1" } else { "*" })
   slots.body
   if "appendix" in slots {
     counter(heading).update(0)

@@ -1,0 +1,123 @@
+{
+  "id": "the-innovation-research-submission",
+  "name": {
+    "en": "The Innovation manuscript",
+    "zh": "The Innovation 投稿稿"
+  },
+  "description": {
+    "en": "The Innovation Article, Report and Review manuscripts, with separate figures, supplemental information and cover letter.",
+    "zh": "适用 The Innovation 研究论文、报告及综述投稿，图件、补材和投稿信独立导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "The Innovation — Guide for authors",
+    "url": "https://www.the-innovation.org/the-innovation/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-innovation-research-submission/innovation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplemental information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Single-anonymous review uses named main manuscript. Upload original figures individually and supplemental information as one file.",
+        "zh": "单匿名投稿使用具名主稿。每张原图独立上传，补材合为一个文件。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Confirm only when all authors have no competing interests.",
+        "zh": "全部作者无利益冲突时才确认。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Number manuscript lines if using a Word-style review draft.",
+        "zh": "按编辑要求决定是否显示行号。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "consortia",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "lead-contact",
+      "author-note",
+      "competing-interests",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "consortia",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "lead-contact",
+    "author-note",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplemental-description",
+    "web-resources",
+    "figure-legends",
+    "supplementary",
+    "supplementary-notes",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

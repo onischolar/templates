@@ -4,16 +4,21 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let people=if meta.is_blind{()}else{meta.authors}
+  let smart=get("submission_profile") in ("smart-initial","smart-revised")
+  let initial=get("submission_profile")=="smart-initial"
   let support=get("output_part")=="supporting"
   let complete=get("output_part")=="complete"
   let has(k)=slots.at(k,default:none) not in (none,[],[ ])
-  let is-cor(a)=a.at("corresponding",default:a.at("email",default:"")!="")
+  let explicit=people.filter(a=>a.at("corresponding",default:false))
+  let is-cor(a)=if smart and explicit.len()>0{a in explicit}else{a.at("corresponding",default:a.at("email",default:"")!="")}
   let initialed(n)={
     let words=n.split(" ").filter(s=>s!="")
     if words.len()<=1{n}
     else{words.slice(0,-1).map(s=>s.split("-").map(k=>if k==""{""}else{k.clusters().first()+"."}).join("-")).join(" ")+" "+words.last()}
   }
   let byline=people.map(a=>[#a.name#if not support and is-cor(a){super([\*])}])
+  show footnote: f=>if smart and f.numbering!="i)"{counter(footnote).update(n=>calc.max(0,n - 1));[ (#f.body)]}else{f}
+  show footnote.entry: e=>if not smart or e.note.numbering=="i)"{e}
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:1in,header:none,footer:none,numbering:none)
   set text(font:latin-serif,size:11pt,lang:"en",top-edge:1em,bottom-edge:0pt)
@@ -36,18 +41,31 @@
       else{
         for u in ua{
           let p=people.filter(a=>u in membership(a))
-          let emails=p.filter(a=>is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+          let emails=p.filter(a=>initial or is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
           block(width:100%,below:4pt,text(size:10pt,[#p.map(a=>initialed(a.name)).join(", ")#linebreak()#u#if emails.len()>0{[#linebreak()E-mail: #emails.map(e=>link("mailto:"+e,e)).join([; ])]}]))
         }
-        let other=people.filter(a=>membership(a).len()==0 and is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+        let other=people.filter(a=>membership(a).len()==0 and (initial or is-cor(a))).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
         if other.len()>0{block(width:100%,below:4pt,text(size:10pt,[E-mail: #other.map(e=>link("mailto:"+e,e)).join([; ])]))}
       }
+    }
+  }
+  let visible(k)=slots.at(if meta.is_blind{k+"-blind"}else{k},default:[])
+  let title-statement(label,k)={let value=visible(k);if value not in (none,[],[ ]){block(width:100%,[#strong(label): #value])}}
+  if smart and not support {
+    for a in people{
+      let o=a.at("orcid",default:"");if o not in (none,""){block(width:100%,text(size:10pt,[#a.name: ORCID #o]))}
+      let addr=a.at("present_address",default:"");if addr not in (none,""){block(width:100%,text(size:10pt,[#a.name: Present address: #addr]))}
+    }
+    if initial {
+      if not meta.is_blind and get("funding")!=""{block(width:100%,[*Funding statement:* #get("funding")])}
+      for (label,k) in (([Conflict of Interest],"conflict-of-interest"),([Data Availability Statement],"data-availability"),([Ethical Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){title-statement(label,k)}
     }
   }
   if not support{
     let keys=meta.at("keywords_list",default:())
     if keys.len()>0{block(width:100%,above:7pt,below:8pt,[*Keywords:* #keys.join(", ")])}
     if "abstract" in slots{block(width:100%,above:8pt,below:10pt,[*Abstract:* #slots.abstract])}
+    if has("key-points"){heading[Key Points];slots.at("key-points")}
   }
   set figure.caption(separator:[. ])
   set figure(gap:5pt)
@@ -58,7 +76,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show figure.caption.where(position:top):set block(sticky:true)
   set table(stroke:(_,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none},inset:(x:5pt,y:3pt))
-  show table: set footnote(numbering:"a)")
+  show table: set footnote(numbering:if smart{"i)"}else{"a)"})
   show table:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   show table:set text(size:10pt)
   let eq(n)=strong[(#str(n))]
@@ -75,20 +93,30 @@
     section([Supporting information],"supporting-information")
   }else{slots.body;slots.at("tables",default:[]);slots.at("figures",default:[]);section([Additional figure legends],"figure-legends")}
   if not support{
-    section([Experimental Section],"experimental-methods")
-    section([Ethics Statement],if meta.is_blind{"ethics-statement-blind"}else{"ethics-statement"})
+    if smart and has("statistical-analysis") {
+      if has("experimental-methods"){heading[Experimental Section];slots.at("experimental-methods")}
+      heading(level:2)[Statistical Analysis]
+      slots.at("statistical-analysis")
+    } else {section([Experimental Section],"experimental-methods");section([Statistical Analysis],"statistical-analysis")}
+    if not smart{section([Ethics Statement],if meta.is_blind{"ethics-statement-blind"}else{"ethics-statement"})}
     if not meta.is_blind{section([Author Contributions],"author-contributions")}
     section([Supporting Information],"supporting-note")
     if not complete and has("supporting-information"){
       block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information is supplied in a separate file.]))
     }
-    if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
+    if not meta.is_blind and ("acknowledgements" in slots or (not initial and get("funding")!="")){
       heading[Acknowledgements]
       if "acknowledgements" in slots{slots.acknowledgements}
-      if get("funding")!=""{parbreak();get("funding")}
+      if not initial and get("funding")!=""{parbreak();get("funding")}
     }
-    section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"})
-    section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})
+    if not initial {
+      section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"})
+      section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})
+      if smart {section([Ethical Statement],if meta.is_blind{"ethics-statement-blind"}else{"ethics-statement"})}
+      section([Patient consent],if meta.is_blind{"consent-blind"}else{"consent"})
+      section([Permission to reproduce material],if meta.is_blind{"permission-to-reproduce-blind"}else{"permission-to-reproduce"})
+      section([Clinical trial registration],if meta.is_blind{"trial-registration-blind"}else{"trial-registration"})
+    }
   }
   if has("appendix") and not support{counter(heading).update(0);set heading(numbering:"A.1",supplement:[Appendix]);slots.appendix}
   if has("bibliography") or has("bib_manual"){

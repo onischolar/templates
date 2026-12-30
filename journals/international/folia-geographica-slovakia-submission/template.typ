@@ -23,13 +23,13 @@
   set figure(gap:4.8pt)
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set figure(supplement:[Tab.])
-  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure.caption(position:top)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:4.8pt,justify:false)
   show figure.caption:c=>block(width:100%,sticky:true,align(center,{
     if c.numbering!=none{c.supplement;[ ];context c.counter.display(c.numbering);[ ]}
-    c.body
+    if c.supplement==[Fig.]{text(weight:"regular",c.body)}else{c.body}
   }))
   set table(align:left+top,inset:(x:2pt,y:3pt))
   show table.cell:set text(size:8pt)
@@ -38,7 +38,7 @@
   show footnote.entry:set par(leading:4pt,spacing:3pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)")
   show:oni-figures.with(layout:p=>{
-    if p.kind==table{p.words;p.captions;p.body}else{p.body;p.captions}
+    if p.kind==table{p.words;p.captions;p.body}else{p.captions;p.body}
     if has(p.note){align(center,emph(p.note))}
     p.footnotes
   })

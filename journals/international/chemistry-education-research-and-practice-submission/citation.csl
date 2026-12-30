@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" demote-non-dropping-particle="sort-only">
+<info>
+<title>Chemistry Education Research and Practice (OniScholar)</title>
+<id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemistry-education-research-and-practice-submission/citation.csl</id>
+<link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemistry-education-research-and-practice-submission/citation.csl" rel="self"/>
+<link href="http://www.zotero.org/styles/chemistry-education-research-and-practice" rel="template"/>
+<link href="https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/chemistry-education-research-and-practice" rel="documentation"/>
+<author><name>Patrick O'Brien</name></author>
+<contributor><name>OniScholar</name></contributor>
+<category citation-format="author-date"/><category field="chemistry"/>
+<issn>1756-1108</issn><eissn>1109-4028</eissn><updated>2026-12-30T00:00:00+00:00</updated>
+<rights license="http://creativecommons.org/licenses/by-sa/3.0/">Adapted from Patrick O'Brien's CERP CSL under CC BY-SA 3.0.</rights>
+</info>
+<macro name="author"><names variable="author"><name and="text" initialize-with=". " name-as-sort-order="all" sort-separator=" "/><label form="short" prefix=" "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+<macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", " initialize-with=". "/><et-al font-style="italic"/><substitute><names variable="editor"/><names variable="translator"/><text variable="title"/></substitute></names></macro>
+<macro name="editor"><names variable="editor" delimiter=", "><name and="text" initialize-with=". " name-as-sort-order="all" sort-separator=" "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="DOI: "/></if><else-if variable="URL"><group delimiter=", "><text variable="URL"/><date variable="accessed" form="text" prefix="accessed "/></group></else-if></choose></macro>
+<citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" collapse="year">
+<sort><key macro="year"/><key macro="author"/></sort>
+<layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="author-short"/><text macro="year"/><text variable="locator"/></group></layout>
+</citation>
+<bibliography hanging-indent="true" entry-spacing="0">
+<sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+<layout suffix=".">
+<group delimiter=", ">
+<text macro="author"/>
+<text macro="year" prefix="(" suffix=")"/>
+<choose>
+<if type="book report thesis" match="any"><group delimiter=", "><text variable="title" font-style="italic"/><number variable="edition" form="ordinal" suffix=" ed."/><text variable="publisher-place"/><text variable="publisher"/></group></if>
+<else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="title"/><group delimiter=" "><text term="in"/><text macro="editor"/><text variable="container-title" font-style="italic"/></group><text variable="event"/><text variable="publisher-place"/><text variable="publisher"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group></else-if>
+<else-if type="patent" match="any"><group delimiter=", "><text variable="title"/><text variable="authority"/><text variable="number"/></group></else-if>
+<else><group delimiter=", "><text variable="title"/><text variable="container-title" form="short" font-style="italic"/><group><text variable="volume" font-weight="bold"/><text variable="issue" prefix="(" suffix=")"/></group><choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose></group></else>
+</choose>
+<text macro="access"/>
+</group>
+</layout>
+</bibliography>
+</style>

@@ -1,0 +1,120 @@
+{
+  "id": "european-review-of-economic-history-submission",
+  "name": {
+    "zh": "European Review of Economic History 投稿稿",
+    "en": "European Review of Economic History Manuscript"
+  },
+  "description": {
+    "zh": "适用于 European Review of Economic History 初投稿和录用稿，含尾注、图表及数据可用性声明。",
+    "en": "Initial and accepted manuscripts for the European Review of Economic History, with endnotes, artwork and data statements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-review-of-economic-history-submission/citation.csl",
+  "reference": {
+    "label": "European Review of Economic History General Instructions",
+    "url": "https://academic.oup.com/ereh/pages/general_instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "description": {
+        "zh": "初投合并正文图表文献；录用稿图表文末、尾注后致谢及参考文献。",
+        "en": "Initial PDF includes figures, tables and references. Accepted copy moves artwork to the end, after notes and references."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "普通稿正文≤10000词，评论≤5000词（不含附录参考文献），摘要100词。",
+        "en": "Articles ≤10,000 words excluding appendices/references; comments under 5,000; abstract 100 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "data-sources",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

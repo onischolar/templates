@@ -13,8 +13,8 @@
   "lang": "en-GB",
   "citationStyle": "the-embo-journal",
   "reference": {
-    "label": "EMBO Press 2025 official editorial revision instructions for structured Methods (four journals, see source list)",
-    "url": "https://www.embopress.org/action/downloadSupplement?doi=10.1038%2Fs44318-025-00484-3&file=44318_2025_484_MOESM2_ESM.pdf"
+    "label": "The EMBO Journal 2026 editorial revision instructions",
+    "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs44318-026-00884-z/MediaObjects/44318_2026_884_MOESM2_ESM.pdf"
   },
   "params": {
     "short_title": {
@@ -64,14 +64,18 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "需另交的内容从导出选项选择对应文件查看。",
-        "en": "Review copy includes supplementary materials. Select Supplementary materials to export the separate supporting file."
+        "en": "Choose formal manuscript for caption-only artwork or complete review copy. The EMBO Journal Appendix and synopsis are separate.",
+        "zh": "投稿稿只印图题，核对稿保全图件；The EMBO Journal 附录和概要另交。"
       },
       "setup": true,
       "options": [
         "manuscript",
         "review-copy",
-        "supplement"
+        "supplement",
+        "artwork",
+        "synopsis",
+        "contributions",
+        "response"
       ],
       "optionLabels": {
         "manuscript": {
@@ -85,9 +89,52 @@
         "supplement": {
           "en": "Supplementary materials (separate file)",
           "zh": "补充材料（单独文件）"
+        },
+        "artwork": {
+          "en": "Separate main and EV figures",
+          "zh": "独立正文和EV图件"
+        },
+        "synopsis": {
+          "en": "Synopsis and model figure",
+          "zh": "概要和模型图"
+        },
+        "contributions": {
+          "en": "Author contributions for submission system",
+          "zh": "在线录入贡献核对"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "返修回复"
         }
       },
       "default": "review-copy"
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "common",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "options": [
+        "common",
+        "embo-journal"
+      ],
+      "optionLabels": {
+        "common": {
+          "en": "Other EMBO Press research journals",
+          "zh": "其他EMBO Press研究期刊"
+        },
+        "embo-journal": {
+          "en": "The EMBO Journal",
+          "zh": "The EMBO Journal"
+        }
+      },
+      "description": {
+        "en": "The EMBO Journal uses its revised-manuscript order and separate Appendix, synopsis, declarations and artwork.",
+        "zh": "The EMBO Journal 按返修须知排列正文，独立附录、概要及图件。"
+      },
+      "setup": true
     }
   },
   "slotOrder": [
@@ -111,7 +158,16 @@
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "synopsis-blurb",
+    "synopsis-points",
+    "synopsis-image",
+    "ev-figures",
+    "ev-figure-legends",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests-blind",
+    "response-to-reviewers"
   ],
   "review": {
     "privateFields": [
@@ -119,7 +175,11 @@
       "correspondence_address"
     ],
     "privateSlots": [
-      "data-availability"
+      "data-availability",
+      "competing-interests",
+      "ai-declaration",
+      "author-contributions",
+      "response-to-reviewers"
     ]
   },
   "requires": "0.18.4"

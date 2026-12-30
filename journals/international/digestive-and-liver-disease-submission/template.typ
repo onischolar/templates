@@ -216,7 +216,6 @@
       pieces.slice(0,split).join()
       sec("ethics-statement",[Ethics statement])
       sec("consent",[Consent])
-      sec("ai-declaration",[AI technologies])
       pieces.slice(split).join()
     }
     if part=="main"{source-art(body-content(),main:true);source-art({s("tables");s("figures")},main:true);source-art(render-appendix(),main:true)}else{body-content();sec("tables",[Tables]);sec("figures",[Figures]);render-appendix()}
@@ -228,6 +227,7 @@
     if part=="main" and has(s("supplementary")){block([Supplementary information is supplied separately.])}
     if part=="main" and has(s("graphical-abstract")){block([The graphical abstract is supplied separately.])}
     sec("supplement-summary",[Supplementary information])
+    sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
     if not meta.is_blind and (has(s("acknowledgements")) or has(s("consortium-members"))){heading(numbering:none)[Acknowledgements];s("acknowledgements");s("consortium-members")}
     bib([References],12pt,15.6pt)
     if part=="main"{

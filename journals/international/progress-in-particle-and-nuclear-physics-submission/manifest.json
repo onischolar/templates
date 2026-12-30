@@ -1,0 +1,127 @@
+{
+  "id": "progress-in-particle-and-nuclear-physics-submission",
+  "name": {
+    "zh": "Progress in Particle and Nuclear Physics 综述稿",
+    "en": "Progress in Particle and Nuclear Physics Review"
+  },
+  "description": {
+    "zh": "适用于该刊受邀综述初投稿，支持独立补充材料。",
+    "en": "For invited first-submission reviews and separate supplementary material for Progress in Particle and Nuclear Physics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/progress-in-particle-and-nuclear-physics-submission/citation.csl",
+  "reference": {
+    "label": "Progress in Particle and Nuclear Physics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/progress-in-particle-and-nuclear-physics/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿内嵌图表，原图及补充材料另交。完整稿含补材。",
+        "en": "The manuscript includes inline artwork; submit original images and supplemental files separately. Complete copy includes supplements."
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "paper_style": {
+      "type": "string",
+      "default": "a4-single",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript layout"
+      },
+      "description": {
+        "zh": "A4 单倍或 Letter 1.5 倍行距；两种均见作者公开投稿稿。",
+        "en": "A4 single spacing or US Letter with 1.5 spacing; both occur in submitted author manuscripts."
+      },
+      "options": [
+        "a4-single",
+        "letter-review"
+      ],
+      "optionLabels": {
+        "a4-single": {
+          "zh": "A4 单倍",
+          "en": "A4 single-spaced"
+        },
+        "letter-review": {
+          "zh": "Letter 1.5 倍",
+          "en": "Letter review spacing"
+        }
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": {
+        "zh": "长篇综述目录。",
+        "en": "Include a contents list for a long review."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "supplement-description",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "group-authorship"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "acknowledgements",
+      "contact-details",
+      "present-address",
+      "group-authorship"
+    ]
+  }
+}

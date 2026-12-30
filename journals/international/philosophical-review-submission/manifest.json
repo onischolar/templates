@@ -1,0 +1,122 @@
+{
+  "id": "philosophical-review-submission",
+  "name": {
+    "en": "The Philosophical Review manuscript",
+    "zh": "《哲学评论》投稿稿"
+  },
+  "description": {
+    "en": "The Philosophical Review research manuscripts with double-spaced text and notes, anonymous review and a Chicago-style works-cited list.",
+    "zh": "适用于《哲学评论》研究稿，全文双倍行距、匿名审阅、芝加哥著者年代制文献表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "The Philosophical Review – Submission Guidelines",
+    "url": "https://read.dukeupress.edu/the-philosophical-review/pages/Submission_Guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover": {
+          "en": "Editorial correspondence",
+          "zh": "编辑部通信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Anonymous PDF submission. Include a roughly 150-word abstract; the journal discourages manuscripts longer than 15,000 words.",
+        "zh": "匿名PDF投稿，摘要约150词；不建议全文超过15000词。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "全文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Include the abstract, references and footnotes.",
+        "zh": "含摘要、参考文献和脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-objectives",
+    "abstract-background",
+    "abstract-method",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "notes",
+    "author-information",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "permissions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-information",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "permissions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

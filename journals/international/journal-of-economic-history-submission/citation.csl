@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal-two">
+  <info>
+    <title>The Journal of Economic History</title>
+    <id>https://onischolar.com/styles/journal-of-economic-history</id>
+    <link href="https://onischolar.com/styles/journal-of-economic-history" rel="self"/>
+    <link href="https://www.cambridge.org/core/journals/journal-of-economic-history/information/instructions-contributors/style-sheet" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+  </info>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author-full"><names variable="author"><name name-as-sort-order="first" sort-separator=", " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"><name name-as-sort-order="first" and="text" delimiter=", "/><label form="short" prefix=", "/></names><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="title"><choose><if type="article-journal article-magazine article-newspaper chapter paper-conference thesis report manuscript entry-encyclopedia" match="any"><text variable="title" quotes="true"/></if><else><text variable="title" font-style="italic"/></else></choose></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="editors"><names variable="editor"><label form="verb" suffix=" " text-case="lowercase"/><name and="text" delimiter=", "/></names></macro>
+  <macro name="publication">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=": "><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=", "><text variable="volume"/><group delimiter=" "><label variable="issue" form="short"/><text variable="issue"/></group></group><text macro="year" prefix="(" suffix=")"/></group><text variable="page"/></group>
+      </if>
+      <else-if type="chapter paper-conference entry-encyclopedia" match="any">
+        <group delimiter=". "><group delimiter=", "><text variable="container-title" prefix="In " font-style="italic"/><text macro="editors"/><text variable="page"/></group><group delimiter=", "><text macro="publisher"/><text macro="year"/></group></group>
+      </else-if>
+      <else-if type="thesis report manuscript" match="any"><group delimiter=", "><text variable="genre"/><text variable="number"/><text macro="publisher"/><text macro="year"/></group></else-if>
+      <else><group delimiter=". "><group delimiter=", "><text variable="edition"/><group delimiter=" "><label variable="volume" form="short"/><text variable="volume"/></group><text macro="editors"/></group><group delimiter=", "><text macro="publisher"/><text macro="year"/></group></group></else>
+    </choose>
+  </macro>
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography hanging-indent="true" subsequent-author-substitute="———" subsequent-author-substitute-rule="complete-all">
+    <sort><key macro="author-full"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=". "><text macro="author-full"/><text macro="title"/><text macro="publication"/><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></group></layout>
+  </bibliography>
+</style>

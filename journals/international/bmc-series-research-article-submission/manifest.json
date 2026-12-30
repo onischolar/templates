@@ -1,12 +1,12 @@
 {
   "id": "bmc-series-research-article-submission",
   "name": {
-    "zh": "BMC Medicine 与 BMC Public Health 研究论文投稿稿",
-    "en": "BMC Medicine and BMC Public Health Manuscript"
+    "en": "BMC Research Article Manuscript",
+    "zh": "BMC 研究论文投稿稿"
   },
   "description": {
-    "zh": "适用于 BMC Medicine 和 BMC Public Health 的研究论文投稿稿。另适用于BMC Medical Education、BMC Nursing 的相同类型稿件。",
-    "en": "Research submission manuscript for BMC Medicine and BMC Public Health. Also applicable to BMC Medical Education, BMC Nursing."
+    "en": "Research manuscripts for individually verified BMC journals. Select the applicable medical research or journal format.",
+    "zh": "适用于已核实共版的 BMC 研究论文；请选择医学研究或本刊格式。"
   },
   "class": "article",
   "category": "journal",
@@ -74,15 +74,17 @@
         "zh": "导出文件"
       },
       "description": {
-        "zh": "需另交的内容从导出选项选择对应文件查看。",
-        "en": "Complete proof, main manuscript, or separate supplementary material. Put supplementary text and tables in Appendix."
+        "zh": "完整稿、主稿、补材；Clinical Hypertension另有独立图件及图摘。",
+        "en": "Complete, main, or supplement. Clinical Hypertension also offers separate graphic and figure exports."
       },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "graphical-abstract-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -96,6 +98,14 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "figures-file": {
+          "en": "Separate figure artwork (Clinical Hypertension)",
+          "zh": "独立图件（Clinical Hypertension）"
+        },
+        "graphical-abstract-file": {
+          "en": "Graphic Abstract (Clinical Hypertension)",
+          "zh": "图形摘要（Clinical Hypertension）"
         }
       }
     },
@@ -117,7 +127,9 @@
       "default": "bmc",
       "options": [
         "bmc",
-        "cell-bioscience"
+        "cell-bioscience",
+        "bmc-medicine",
+        "clinical-hypertension"
       ],
       "optionLabels": {
         "bmc": {
@@ -127,11 +139,19 @@
         "cell-bioscience": {
           "zh": "Cell & Bioscience",
           "en": "Cell & Bioscience"
+        },
+        "bmc-medicine": {
+          "en": "BMC medical and life sciences research",
+          "zh": "BMC 医学与生命科学研究"
+        },
+        "clinical-hypertension": {
+          "en": "Clinical Hypertension",
+          "zh": "Clinical Hypertension"
         }
       },
       "description": {
-        "zh": "Cell & Bioscience 用三段摘要及 Background 标题。带题名表格按字母排表注。",
-        "en": "Cell & Bioscience: three-part abstract, Background heading and lettered notes below captioned tables."
+        "en": "Use medical research for verified BMC medical and life sciences journals. Select Clinical Hypertension or Cell & Bioscience as needed.",
+        "zh": "共版医学和生命科学期刊选医学研究；另有临床高血压、细胞与生物科学格式。"
       },
       "setup": true
     }
@@ -158,6 +178,7 @@
     "data-availability",
     "anonymous-data-availability",
     "competing-interests",
+    "anonymous-competing-interests",
     "funding",
     "author-contributions",
     "acknowledgements",
@@ -166,7 +187,10 @@
     "figure-legends",
     "tables",
     "figures",
-    "appendix"
+    "appendix",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "graphical-abstract"
   ],
   "review": {
     "privateFields": [

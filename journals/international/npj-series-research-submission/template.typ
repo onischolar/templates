@@ -87,6 +87,10 @@
       for a in contacts {
         if has(a.at("email", default: "")) {block(below: 3pt, [*Correspondence:* #a.name; #a.email])}
       }
+      for a in authors {
+        let address = a.at("present_address", default: "")
+        if has(address) {block(width: 100%, below: 3pt, [*Present address (#a.name):* #address])}
+      }
       if has(s("present-addresses")) {s("present-addresses");parbreak()}
     }
   }

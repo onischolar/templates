@@ -1,0 +1,288 @@
+{
+  "id": "molecular-plant-communications-initial-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Molecular Plant / Plant Communications 初投稿",
+    "en": "Molecular Plant / Plant Communications Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Molecular Plant、Plant Communications 原著和综述初投，支持合并补材。",
+    "en": "Initial research and reviews for Molecular Plant and Plant Communications, with combined figures, tables and supplemental material."
+  },
+  "reference": {
+    "label": "Molecular Plant / Plant Communications scientific editor — initial submission guidance",
+    "url": "https://wbg.cas.cn/xwdt/kydt/yjjz/202605/t20260522_8208590.html"
+  },
+  "citationStyle": "molecular-plant",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投PDF默认合并文字图表与补材；投稿信另交，终稿按编辑部要求。",
+        "en": "Initial PDF combines text, figures, tables and supplemental material. Submit cover separately; follow the editor’s final file instructions."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "highlights",
+        "editor-comments",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "初投主稿",
+          "en": "Initial manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "zh": "独立利益声明核对",
+          "en": "Conflict disclosure proof"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
+        },
+        "editor-comments": {
+          "en": "Comments to the Editor",
+          "zh": "致编辑说明"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "en": "Confirm no funding only if accurate. Describe the sponsor role in the funding statement.",
+        "zh": "仅实际无资助时确认；资助声明含资助方角色。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "仅初投格式。终稿与字数依编辑部最新个别要求。",
+        "en": "Initial submission only; follow the editorial office requirements for the final manuscript."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Exclude abstract, references, tables and figures."
+    },
+    "include_supplement": {
+      "type": "boolean",
+      "label": {
+        "zh": "合并补充材料",
+        "en": "Include supplemental material"
+      },
+      "default": true,
+      "description": {
+        "zh": "初投稿合并补材，或关闭后单独输出。",
+        "en": "Combine supplemental material in the initial PDF, or supply it separately."
+      }
+    }
+  },
+  "slotOrder": [
+    "significance",
+    "abstract",
+    "abstract-objective",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-background",
+    "abstract-methods",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "accession-numbers",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "code-availability",
+    "code-availability-blind",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "highlights",
+    "graphical-abstract",
+    "editor-comments",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "editor-comments",
+      "reviewer-suggestions",
+      "code-availability"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "journal-of-the-american-musicological-society-submission",
+  "name": {
+    "zh": "Journal of the American Musicological Society 投稿稿",
+    "en": "Journal of the American Musicological Society Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JAMS 文章投稿，含 Chicago18 短注、独立作品引文表、摘要、图例与投稿信。",
+    "en": "JAMS manuscript submission, with Chicago 18 short notes, separate works cited, abstract, examples and cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-american-musicological-society-submission/citation.csl",
+  "reference": {
+    "label": "JAMS Author Submission Guidelines",
+    "url": "https://online.ucpress.edu/jams/article/79/3/754/219976/Author-Submission-Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "abstract",
+        "works-cited",
+        "figures",
+        "tables",
+        "captions",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
+        "works-cited": {
+          "zh": "作品引文表",
+          "en": "Works cited"
+        },
+        "figures": {
+          "zh": "图与谱例",
+          "en": "Examples and figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿正文启用匿名；具名投稿信、作品引文表、摘要、图表与题注分件提交。",
+        "en": "Enable blind review for main text; submit named cover, works cited, abstract, artwork, tables and captions separately."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "正文含脚注8000–15000词；录用稿含引文表≤16000词，摘要单段≤250词。",
+        "en": "Text and notes 8,000–15,000 words; accepted total ≤16,000 with bibliography; one-paragraph abstract ≤250."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "music-examples",
+    "cover-letter",
+    "suggested-readers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "suggested-readers"
+    ]
+  }
+}

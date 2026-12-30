@@ -1,0 +1,137 @@
+{
+  "id": "british-journal-for-philosophy-of-science-submission",
+  "name": {
+    "en": "The British Journal for the Philosophy of Science manuscript",
+    "zh": "《英国科学哲学杂志》投稿稿"
+  },
+  "description": {
+    "en": "BJPS initial manuscripts, triple-anonymous review, 12 pt and 1.5 spacing, AI statement after the abstract, with separate supplements.",
+    "zh": "适用 BJPS 三重匿名初投稿，12磅、1.5倍行距、摘要后AI声明，可独立导出补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "The British Journal for the Philosophy of Science — Author FAQ",
+    "url": "https://www.thebsps.org/faq/faq-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-for-philosophy-of-science-submission/bjps.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "初投稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Triple-anonymous main manuscript: 24 pages maximum for body, footnotes and appendix, excluding title, abstract and references.",
+        "zh": "三重匿名初投使用匿名主稿。正文、脚注及附录不超24页，不计题名摘要页和书目。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Confirm only when all authors have no competing interests.",
+        "zh": "全部作者无利益冲突时才确认。"
+      }
+    },
+    "no_ai_used": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No AI tools used",
+        "zh": "未使用AI"
+      },
+      "description": {
+        "en": "Confirm only if no AI was used in any capacity. Otherwise supply the required statement after the abstract.",
+        "zh": "仅完全未使用AI才确认，否则填写摘要后的AI声明。"
+      }
+    },
+    "ai_details_location": {
+      "type": "string",
+      "default": "appendix",
+      "label": {
+        "en": "AI documentation location",
+        "zh": "AI详情位置"
+      },
+      "options": [
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "appendix": {
+          "en": "Appendix",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Place detailed AI documentation in the appendix or online-only supplement. Keep the short statement in the manuscript.",
+        "zh": "详细AI记录放附录或补材，主稿仍保留简短声明。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "ai-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplementary",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

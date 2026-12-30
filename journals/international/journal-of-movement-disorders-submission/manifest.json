@@ -1,0 +1,399 @@
+{
+  "id": "journal-of-movement-disorders-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Movement Disorders 投稿稿",
+    "en": "Journal of Movement Disorders Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Movement Disorders 原著、短文、综述、观点及来信，支持独立作者信息页。",
+    "en": "Original articles, brief communications, reviews, viewpoints and letters for JMD, with an independent author information page."
+  },
+  "reference": {
+    "label": "Journal of Movement Disorders — Instructions for Authors",
+    "url": "https://www.e-jmd.org/file/jmd_instructions_for_authors.pdf#page=3"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-movement-disorders-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双盲主稿开启匿名，具名作者信息与声明页、Word表和原图另交；完整稿供核对。",
+        "en": "Blind main: title/counts and abstract on page 2. Supply named author page, disclosures, Word tables and original figures separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "editor-comments"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名作者信息页",
+          "en": "Author information page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "zh": "独立伦理与声明页",
+          "en": "Ethics and disclosures"
+        },
+        "editor-comments": {
+          "en": "Comments to the Editor",
+          "zh": "致编辑说明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "en": "Confirm no funding only if accurate. Describe the sponsor role in the funding statement.",
+        "zh": "仅实际无资助时确认；资助声明含资助方角色。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "article-type",
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        },
+        "article-type": {
+          "en": "By article type",
+          "zh": "按稿型"
+        }
+      },
+      "default": "article-type",
+      "setup": true,
+      "description": {
+        "zh": "原著250词、短文150词，四标签；综述250词可单段，先联系编辑部；观点和来信无摘要。3–6关键词。",
+        "en": "Original ≤250 words, brief ≤150; four labels. Review ≤250, contact editor first. Viewpoint/letter no abstract; 3–6 keywords."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "brief",
+        "review",
+        "viewpoint",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "短篇通讯",
+          "en": "Brief communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "选择稿型；原著与简报为结构式摘要，综述可用普通摘要，来信不排摘要。",
+        "en": "Original 4000 words/40 refs/7 exhibits; brief 1500/20/2; review recommended 7000/200/7; viewpoint 2000/40/3; letter 1000/7/1."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "zh": "正文词数，不含文献及图说明。",
+        "en": "Exclude references and figure legends."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于50字符（含空格）。",
+        "en": "Fewer than 50 characters including spaces."
+      }
+    },
+    "title_char_count": {
+      "type": "string",
+      "label": {
+        "zh": "题名字符数",
+        "en": "Title character count"
+      },
+      "description": {
+        "zh": "题名字符数。",
+        "en": "Number of title characters."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要的词数。",
+        "en": "Number of abstract words."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "description": {
+        "zh": "表格数量。",
+        "en": "Number of tables."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "description": {
+        "zh": "图片数量。",
+        "en": "Number of figures."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Highest degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      }
+    },
+    "has_video": {
+      "type": "boolean",
+      "label": {
+        "zh": "附视频",
+        "en": "Includes video"
+      },
+      "default": false,
+      "description": {
+        "zh": "有随稿视频时勾选，标题页标注。",
+        "en": "Select when the article includes a video."
+      }
+    },
+    "irb_number": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批号",
+        "en": "IRB study number"
+      },
+      "description": {
+        "zh": "原著及短文需伦理审批号，匿名稿不写机构名称；其他稿型适用时填写。",
+        "en": "Enter study approval number for original/brief where applicable; do not include the institution name in blind copies."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "abstract-objective",
+    "editor-comments",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "editor-comments",
+      "reviewer-suggestions"
+    ]
+  }
+}

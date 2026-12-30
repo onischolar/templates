@@ -1,0 +1,139 @@
+{
+  "id": "british-journal-of-aesthetics-submission",
+  "name": {
+    "zh": "The British Journal of Aesthetics 投稿稿",
+    "en": "The British Journal of Aesthetics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The British Journal of Aesthetics 初投和录用稿，含现行HUMSOC作者年、独立图表及题页。",
+    "en": "Submission and accepted manuscript for The British Journal of Aesthetics; current HUMSOC author-date, separate artwork and title page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-aesthetics-submission/citation.csl",
+  "reference": {
+    "label": "BJA Instructions to Authors",
+    "url": "https://academic.oup.com/bjaesthetics/pages/general_instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "匿名正文启用匿名；图表另交，题页具名，完整稿保留图表。",
+        "en": "Enable blind review for manuscript; separate tables and artwork; named title page. Complete copy includes artwork."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "研究/综述通常≤8500词（不含题名摘要书目）；摘要≤150词；评论≤6000词。",
+        "en": "Research/surveys normally ≤8,500 words excluding title, abstract and references; abstract ≤150; critical notices ≤6,000."
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "default": "arabic",
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "多级阿拉伯",
+          "en": "Arabic levels"
+        },
+        "roman": {
+          "zh": "单级罗马",
+          "en": "Roman sections"
+        }
+      },
+      "description": {
+        "zh": "有编号小标题选阿拉伯；仅一级编号选罗马。",
+        "en": "Arabic when there are numbered subsections; Roman for single-level sections."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

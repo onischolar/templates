@@ -1,0 +1,124 @@
+{
+  "id": "methodology-psychopen-submission",
+  "name": {
+    "en": "Methodology (PsychOpen GOLD) manuscript",
+    "zh": "《方法学》投稿稿"
+  },
+  "description": {
+    "en": "Methodology research manuscripts: APA 7, anonymous PDF with line numbers, inline figures and tables, and separate identifying title page.",
+    "zh": "适用《方法学》研究稿，APA第7版，匿名行号主稿、文内图表和独立具名题页。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Methodology — Author Guidelines",
+    "url": "https://meth.psychopen.eu/index.php/meth/for-authors-guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "For review, use an anonymous main manuscript and a separately signed title page.",
+        "zh": "双盲审稿提交匿名主稿和独立具名题页。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title, at most 50 characters including spaces.",
+        "zh": "短题名不超过50字符（含空格）。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for the review PDF. Turn off for a line-number-free proof.",
+        "zh": "审稿PDF须连续行号。无行号核对稿可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "reviewer-suggestions",
+      "author-note",
+      "contact-details",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "ethics-blind",
+    "data-availability-blind",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics",
+    "reviewer-suggestions",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "class": "article"
+}

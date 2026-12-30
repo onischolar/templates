@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="chicago-16" initialize-with=". ">
+  <info>
+    <title>Music Theory Spectrum</title>
+    <id>https://onischolar.com/styles/music-theory-spectrum</id>
+    <link href="https://onischolar.com/styles/music-theory-spectrum" rel="self"/>
+    <link href="https://academic.oup.com/mts/pages/General_Instructions" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+  </info>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name name-as-sort-order="first" sort-separator=", " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"><name name-as-sort-order="all" and="text"/><label form="short" prefix=" (" suffix=")"/></names><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="editor"><names variable="editor"><name and="text" delimiter=", " delimiter-precedes-last="never"/><label form="short" prefix=" (" suffix=")"/></names></macro>
+  <macro name="title"><choose><if type="article-journal article-magazine chapter paper-conference thesis report manuscript entry-encyclopedia webpage post-weblog" match="any"><text variable="title" quotes="true" text-case="title"/></if><else><group delimiter=", "><text variable="title" font-style="italic" text-case="title"/><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="ed."/></group></if><else><text variable="edition"/></else></choose><names variable="translator" prefix="translated by "><name and="text" delimiter=", "/></names></group></else></choose></macro>
+  <macro name="source"><choose>
+    <if type="article-journal article-magazine"><group delimiter=": "><group delimiter=" "><text variable="container-title" font-style="italic"/><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></if>
+    <else-if type="chapter paper-conference entry-encyclopedia" match="any"><group delimiter=". "><group delimiter=", " prefix="In "><text variable="container-title" font-style="italic" text-case="title"/><names variable="editor" prefix="edited by "><name and="text" delimiter=", "/></names><text variable="page"/></group><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></group></else-if>
+    <else-if type="webpage post-weblog"><group delimiter=". "><text variable="container-title"/><text variable="publisher"/></group></else-if><else-if type="thesis report manuscript" match="any"><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/></group></else-if>
+    <else><group delimiter=", "><text variable="collection-title"/><text variable="collection-number"/><text variable="volume"/><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></group></else>
+  </choose></macro>
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-givenname="true" disambiguate-add-year-suffix="true" collapse="year" cite-group-delimiter=", "><sort><key macro="author"/><key variable="issued"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><group delimiter=" "><choose><if locator="page"/><else><label variable="locator" form="short"/></else></choose><text variable="locator"/></group></group></layout></citation>
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="7"><sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=" "><group delimiter=" "><text macro="author"/><text macro="year" suffix="."/></group><group delimiter=". "><choose><if type="dataset"><group delimiter=". "><text variable="title" prefix="[dataset] " font-style="italic"/><text variable="publisher"/></group></if><else><text macro="title"/><text macro="source"/></else></choose><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/><choose><if variable="issued" match="none"><date variable="accessed" prefix=" (accessed " suffix=")"><date-part name="month" suffix=" "/><date-part name="day" suffix=", "/><date-part name="year"/></date></if></choose></else></choose></group></group></layout>
+  </bibliography>
+</style>

@@ -57,6 +57,7 @@
   }
   let abs-parts=(("abstract-introduction","Introduction","Introduction"),("abstract-methods","Methods","Méthodes"),("abstract-results","Results","Résultats"),("abstract-discussion","Discussion","Discussion"))
   let abstract-block()=if has(s("abstract")) or abs-parts.any(x=>has(s(x.first()))) or meta.keywords_list.len()>0{
+    pagebreak(weak:true)
     sec("abstract",t([Abstract],[Résumé]))
     if not has(s("abstract")) and abs-parts.any(x=>has(s(x.first()))){heading(numbering:none,outlined:false,t([Abstract],[Résumé]))}
     for (k,en,f) in abs-parts{if has(s(k)){block(width:100%,[ #strong(t(en,f)): #s(k)])}}

@@ -1,0 +1,141 @@
+{
+  "id": "philosophy-compass-submission",
+  "name": {
+    "en": "Philosophy Compass manuscript",
+    "zh": "《哲学指南》投稿稿"
+  },
+  "description": {
+    "en": "Commissioned Philosophy Compass reviews in APA 6, with separate title page, figures, appendices and supporting information.",
+    "zh": "适用 Philosophy Compass 获准综述，APA 6 引文，题页、图件、附录及补材独立导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Philosophy Compass — Author Guidelines",
+    "url": "https://compass.onlinelibrary.wiley.com/hub/journal/17479991/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "For commissioned reviews. Submit named title page and anonymized manuscript separately, with figure originals and separate appendices.",
+        "zh": "仅获准综述。具名题页与匿名主稿分别准备，原图、附录另交。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Confirm only when all authors have no competing interests.",
+        "zh": "全部作者无利益冲突时才确认。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "A shortened title of fewer than 40 characters.",
+        "zh": "少于40个字符的短题。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_title"
+    ],
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

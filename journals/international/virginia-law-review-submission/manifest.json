@@ -1,0 +1,175 @@
+{
+  "id": "virginia-law-review-submission",
+  "name": {
+    "en": "Virginia Law Review article manuscript",
+    "zh": "《弗吉尼亚法律评论》投稿稿"
+  },
+  "description": {
+    "en": "Virginia Law Review articles: separate abstract page and cover letter, double-spaced body and single-spaced Bluebook/Slatebook footnotes.",
+    "zh": "适用《弗吉尼亚法律评论》普通论文，独立摘要页和投稿信，正文双倍、Bluebook脚注单倍。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Virginia Law Review — Articles Submission Guidelines",
+    "url": "https://virginialawreview.org/submissions/articles-essays/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/virginia-law-review-submission/slatebook.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover",
+        "abstract",
+        "complete",
+        "ai",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Article manuscript",
+          "zh": "论文主稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Abstract page",
+          "zh": "独立摘要页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "ai": {
+          "en": "AI-use disclosure",
+          "zh": "AI声明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "references": {
+          "en": "Reference list for checking",
+          "zh": "参考文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Submit the cover letter, separate abstract page and article. AI-use details are entered on the journal’s disclosure form.",
+        "zh": "投稿信、摘要页和论文按须知提交。AI使用详情填写至期刊指定表格。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": false,
+      "description": {
+        "en": "Include an outline of the manuscript headings.",
+        "zh": "需要目录时开启。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Mailing address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Full postal mailing address.",
+        "zh": "完整邮寄地址。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Daytime telephone",
+        "zh": "日间电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Daytime telephone number including area code.",
+        "zh": "日间电话号码（含区号）。"
+      }
+    },
+    "word_count_including": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "总词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Article word count including footnotes.",
+        "zh": "包含脚注的总词数。"
+      }
+    },
+    "footnote_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Footnote word count",
+        "zh": "脚注词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Separate count of words in footnotes.",
+        "zh": "仅脚注词数。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "contact-details",
+      "biography",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability-blind",
+    "ethics-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "author-note",
+    "contact-details",
+    "biography",
+    "cover-letter",
+    "ai-declaration",
+    "ai-disclosure",
+    "bibliography",
+    "supplementary",
+    "supporting-information"
+  ],
+  "requires": "0.19.0",
+  "class": "article"
+}

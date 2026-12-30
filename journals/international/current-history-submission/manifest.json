@@ -1,0 +1,94 @@
+{
+  "id": "current-history-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Current History Essay Submission",
+    "zh": "Current History 文论投稿稿"
+  },
+  "description": {
+    "en": "For Current History intellectual essays, dispatches and exchanges, with footnote-free manuscript and separate editorial materials.",
+    "zh": "适用于 Current History 的思想文论、通讯和讨论稿，支持无脚注投稿稿及独立编辑材料。"
+  },
+  "reference": {
+    "label": "Current History — Submit",
+    "url": "https://online.ucpress.edu/currenthistory/pages/submit"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "cv",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Essay manuscript",
+          "zh": "文论投稿稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Editorial cover letter",
+          "zh": "编辑投稿信"
+        },
+        "cv": {
+          "en": "Author-supplied CV",
+          "zh": "作者简历核对稿"
+        },
+        "response": {
+          "en": "Response to editors",
+          "zh": "编辑回复"
+        }
+      },
+      "setup": true,
+      "default": "main",
+      "description": {
+        "en": "Essay manuscript without footnotes; complete copy retains original notes. Submit a Word manuscript and your own CV separately.",
+        "zh": "请另交Word正文及本人真实简历；主稿脚注转原位文字，完整核对稿保留原注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Essay word count",
+        "zh": "文论词数"
+      },
+      "description": "Essays generally should not exceed 4,000 words."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "ai-declaration",
+    "cover-letter",
+    "cv",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "ai-declaration",
+      "cover-letter",
+      "cv",
+      "reviewer-response"
+    ]
+  }
+}

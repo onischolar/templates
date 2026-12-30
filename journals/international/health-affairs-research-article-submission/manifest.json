@@ -1,0 +1,201 @@
+{
+  "id": "health-affairs-research-article-submission",
+  "name": {
+    "zh": "Health Affairs 研究论文投稿稿",
+    "en": "Health Affairs Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Health Affairs 研究论文投稿，支持匿名主稿、尾注、展项清单及独立图件与附录。",
+    "en": "For Health Affairs research submissions, with endnotes, a numbered exhibit list, separate artwork and appendix."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Health Affairs – Requirements: New Journal Article",
+    "url": "https://www.healthaffairs.org/help-for-authors/journal/new-article-requirements"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-affairs-research-article-submission/citation.csl",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "default": "complete",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "appendix",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate exhibits"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "正式投稿请开启匿名后导主稿、独立图件和附录；完整稿可具名核对。",
+        "en": "For submission enable anonymous review and export main, exhibits and appendix separately. Complete includes all content."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "analysis",
+        "review",
+        "datawatch"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "analysis": {
+          "zh": "分析",
+          "en": "Analysis"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "datawatch": {
+          "zh": "数据观察",
+          "en": "DataWatch"
+        }
+      },
+      "description": {
+        "zh": "研究正文+摘要3250词；分析/综述≤5000（含尾注），DataWatch≤2000词。",
+        "en": "Research: 3250 words excluding endnotes; Analysis/Review ≤5000 including endnotes, DataWatch ≤2000."
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "词数",
+        "en": "Word count"
+      },
+      "description": "Research count includes abstract and main text only; other types include endnotes."
+    },
+    "exhibit_count": {
+      "type": "string",
+      "label": {
+        "zh": "展项数",
+        "en": "Exhibit count"
+      },
+      "description": "Normally up to 4; DataWatch up to 5. Initial submissions may include more."
+    },
+    "exhibit_1_long_description": {
+      "type": "string",
+      "label": {
+        "zh": "展项1长描述",
+        "en": "Exhibit 1 long description"
+      },
+      "description": {
+        "zh": "可选，图形的详细描述最多150词。",
+        "en": "Optional detailed figure description (up to 150 words)."
+      }
+    },
+    "exhibit_2_long_description": {
+      "type": "string",
+      "label": {
+        "zh": "展项2长描述",
+        "en": "Exhibit 2 long description"
+      },
+      "description": {
+        "zh": "可选，图形的详细描述最多150词。",
+        "en": "Optional detailed figure description (up to 150 words)."
+      }
+    },
+    "exhibit_3_long_description": {
+      "type": "string",
+      "label": {
+        "zh": "展项3长描述",
+        "en": "Exhibit 3 long description"
+      },
+      "description": {
+        "zh": "可选，图形的详细描述最多150词。",
+        "en": "Optional detailed figure description (up to 150 words)."
+      }
+    },
+    "exhibit_4_long_description": {
+      "type": "string",
+      "label": {
+        "zh": "展项4长描述",
+        "en": "Exhibit 4 long description"
+      },
+      "description": {
+        "zh": "可选，图形的详细描述最多150词。",
+        "en": "Optional detailed figure description (up to 150 words)."
+      }
+    },
+    "exhibit_5_long_description": {
+      "type": "string",
+      "label": {
+        "zh": "展项5长描述",
+        "en": "Exhibit 5 long description"
+      },
+      "description": {
+        "zh": "可选，图形的详细描述最多150词。",
+        "en": "Optional detailed figure description (up to 150 words)."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "ethics",
+    "ethics-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "disclaimers",
+    "disclosure",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "exhibit-notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "disclaimers",
+      "disclosure",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

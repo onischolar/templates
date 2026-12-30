@@ -1,0 +1,160 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "id": "cardiovascular-diabetology-review-submission",
+  "name": {
+    "zh": "Cardiovascular Diabetology 综述投稿稿",
+    "en": "Cardiovascular Diabetology — Review"
+  },
+  "description": {
+    "zh": "适用于 Cardiovascular Diabetology 综述稿，含研究要点和补材分件。",
+    "en": "Review manuscripts for Cardiovascular Diabetology, with research insights and separate supplementary material."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiovascular-diabetology-review-submission/citation.csl",
+  "reference": {
+    "label": "Cardiovascular Diabetology Review Instructions",
+    "url": "https://link.springer.com/journal/12933/submission-guidelines/review"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": false,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "主稿含摘要、研究要点、声明及图表；补材另交，完整稿核对所有内容。",
+        "en": "Main manuscript includes insights, declarations and artwork. Supplementary material can be exported separately."
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": "List only inapplicable declaration headings, separated by semicolons. E.g. Consent for publication; Acknowledgements.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "graphical-abstract",
+    "insights-known",
+    "insights-question",
+    "insights-new",
+    "insights-practice",
+    "body",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "short_title",
+      "word_count",
+      "abstract_word_count"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "cover-letter"
+    ]
+  }
+}

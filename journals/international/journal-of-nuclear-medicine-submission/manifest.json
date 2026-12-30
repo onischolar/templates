@@ -1,0 +1,280 @@
+{
+  "id": "journal-of-nuclear-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Nuclear Medicine Submission",
+    "zh": "Journal of Nuclear Medicine 投稿稿"
+  },
+  "description": {
+    "en": "JNM research, methodology, brief communications and related submissions, with required title, key points and graphical abstract.",
+    "zh": "适用于 JNM 原著、方法论文和短报等，支持题名页、三项要点、文末图表与图文摘要。"
+  },
+  "reference": {
+    "label": "JNM Instructions for Authors",
+    "url": "https://jnm.snmjournals.org/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nuclear-medicine-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables (proof only)"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplemental data"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript includes end figures, tables and graphical abstract; upload original artwork and supplemental files separately.",
+        "zh": "主稿含题页及全部图表；原图和原始补材另交，表格勿单独提交。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "插图位置",
+        "en": "Figure placement"
+      },
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末图及图题",
+          "en": "End figures with legends"
+        },
+        "inline": {
+          "zh": "正文内图及图题",
+          "en": "Figures within text"
+        }
+      },
+      "default": "end",
+      "setup": true,
+      "description": {
+        "en": "JNM permits embedded figures and specifies end figures with legends. Each original figure must also be uploaded individually.",
+        "zh": "官规同时允许正文内嵌图和文末图题；每张原图仍应单独上传。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "methodology",
+        "brief",
+        "protocol",
+        "continuing-education",
+        "review",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "methodology": {
+          "zh": "方法论文",
+          "en": "Methodology"
+        },
+        "brief": {
+          "zh": "短报",
+          "en": "Brief communication"
+        },
+        "protocol": {
+          "zh": "临床试验方案",
+          "en": "Clinical trial protocol"
+        },
+        "continuing-education": {
+          "zh": "继续教育",
+          "en": "Continuing education"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original/methodology abstract ≤350 words, brief ≤150; letter has no abstract. See official limits for other article types.",
+        "zh": "原著及方法摘要≤350词，短报≤150词；来信无摘要。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "At most 40 characters, including spaces.",
+        "zh": "最多40字符（含空格）。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Manuscript word count"
+      },
+      "description": "Enter total word count according to the journal's article type."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯联系",
+        "en": "Corresponding author contact"
+      },
+      "description": "Full name, address, telephone, fax, email and reprint information."
+    },
+    "first_author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系",
+        "en": "First author contact"
+      },
+      "description": "Full name, postal address, telephone, fax and email."
+    },
+    "first_author_training": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者在训状态",
+        "en": "First author training"
+      },
+      "description": "State current training status if applicable, such as fellow, resident or student."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use disclosure"
+        },
+        "none": {
+          "zh": "确认无冲突",
+          "en": "Confirm none"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Confirm no conflicts only if accurate; otherwise supply the financial disclosure."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-rationale",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "disclaimer",
+    "acknowledgements",
+    "author-contributions",
+    "question",
+    "pertinent-findings",
+    "implications-patient-care",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "first_author_contact",
+      "first_author_training"
+    ],
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "disclaimer",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "economic-history-review-submission",
+  "name": {
+    "zh": "经济史评论 投稿稿",
+    "en": "The Economic History Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Economic History Review 初稿、录用稿、独立题页与文献图表补材。",
+    "en": "For The Economic History Review initial and accepted manuscripts, separate title pages, references, figures, tables and supporting material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economic-history-review-submission/citation.csl",
+  "reference": {
+    "label": "Notes for Contributors (April 2026)",
+    "url": "https://files.ehs.org.uk/wp-content/uploads/2026/04/28155458/EcHR-notes_2026-v2.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "accepted",
+        "title",
+        "review-copy",
+        "cover",
+        "summary",
+        "references",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初稿",
+          "en": "Initial manuscript"
+        },
+        "accepted": {
+          "zh": "录用主稿",
+          "en": "Accepted manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "summary": {
+          "zh": "提交摘要",
+          "en": "Submission statements"
+        },
+        "references": {
+          "zh": "脚注文献表",
+          "en": "Footnote References"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "附录补材",
+          "en": "Appendices / supplement"
+        }
+      },
+      "description": {
+        "zh": "初稿匿名；录用稿分别交正文、题页、表、图、文献、附录。官方须Word或LaTeX。",
+        "en": "Initial manuscript is anonymous; accepted text, title, tables, figures, bibliography and appendices are separate. Word or LaTeX required."
+      }
+    },
+    "membership_number": {
+      "type": "string",
+      "label": {
+        "zh": "学会会员号",
+        "en": "EHS membership number"
+      },
+      "description": {
+        "zh": "至少一名作者为学会会员，会员号印在具名投稿信。",
+        "en": "At least one author must be a member; the number appears in the named cover letter."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "含脚注，不含图表、文献表及附录；文章通常≤10000词。",
+        "en": "Include footnotes, exclude tables, figures, bibliography and appendices; articles normally ≤10,000 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "replication-citation",
+    "official-publications",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "cover-letter",
+    "summary-two-sentences",
+    "social-media"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "replication-citation"
+    ]
+  },
+  "class": "article"
+}

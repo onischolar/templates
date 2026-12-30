@@ -39,7 +39,15 @@
     "data-availability-blind",
     "supporting-information",
     "author-addresses",
-    "dedication"
+    "dedication",
+    "key-points",
+    "statistical-analysis",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind"
   ],
   "params": {
     "output_part": {
@@ -115,6 +123,37 @@
         }
       },
       "description": "Supply artwork with the selected 55 × 50 mm or 110 × 20 mm aspect ratio. Images are contained without stretching or cropping."
+    },
+    "submission_profile": {
+      "type": "string",
+      "default": "standard",
+      "label": {
+        "zh": "投稿规范",
+        "en": "Submission format"
+      },
+      "description": {
+        "zh": "Smart Medicine 初投题页声明、修回文末声明；摘要≤200词，关键词3–7，目录图文50–60词。",
+        "en": "Smart Medicine: title-page declarations initially, end statements at revision; abstract ≤200 words, 3–7 keywords, 50–60-word TOC text."
+      },
+      "options": [
+        "standard",
+        "smart-initial",
+        "smart-revised"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准",
+          "en": "Standard"
+        },
+        "smart-initial": {
+          "zh": "Smart Medicine 初投",
+          "en": "Smart Medicine initial"
+        },
+        "smart-revised": {
+          "zh": "Smart Medicine 修回",
+          "en": "Smart Medicine revision"
+        }
+      }
     }
   },
   "review": {
@@ -133,7 +172,10 @@
       "data-availability",
       "ethics-statement",
       "author-biographies",
-      "author-contributions"
+      "author-contributions",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration"
     ]
   }
 }

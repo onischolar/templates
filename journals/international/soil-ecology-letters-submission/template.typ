@@ -33,7 +33,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show figure.caption:set align(left)
   show figure.caption.where(position:top):set block(sticky:true)
-  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},inset:(x:4pt,y:4pt),align:left+top)
+  set table(inset:(x:4pt,y:4pt),align:left+top)
   show table:set par.line(numbering:none)
   show table.cell:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   let section(k,title)=if has(s(k)){

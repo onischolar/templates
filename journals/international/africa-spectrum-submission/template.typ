@@ -118,7 +118,7 @@
     heading(numbering:none)[Statements and Declarations]
     for (lab,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interests","conflicts"),("Funding","funding"),("Data availability","data-availability")){
       heading(level:2,numbering:none,lab)
-      if available(k){s(k)}else if k=="conflicts" and g("conflict_status")=="none"{[The author(s) declare no competing interests.]}else if k=="funding" and g("funding_status")=="none"{[The author(s) received no financial support for the research, authorship, and/or publication of this article.]}else{[Not applicable]}
+      if available(k){s(k)}else if k=="conflicts" and g("conflict_status")=="none"{[The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]}else if k=="funding" and g("funding_status")=="none"{[The author(s) received no financial support for the research, authorship, and/or publication of this article.]}else{[Not applicable]}
       parbreak()
     }
   }

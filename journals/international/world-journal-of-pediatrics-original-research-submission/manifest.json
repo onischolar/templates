@@ -1,0 +1,167 @@
+{
+  "id": "world-journal-of-pediatrics-original-research-submission",
+  "name": {
+    "en": "World Journal of Pediatrics Original Article",
+    "zh": "《世界儿科杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions to World Journal of Pediatrics, with structured abstracts and separate tables and figures.",
+    "zh": "适用于 World Journal of Pediatrics 原著，含结构式摘要及独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/world-journal-of-pediatrics-original-research-submission/citation.csl",
+  "reference": {
+    "label": "World Journal of Pediatrics Instructions for Authors (current platform PDF)",
+    "url": "https://cdn.academax.com/gridfs/1901525766059851776/InstructionsforAuthors-updated2025.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Running title, fewer than 40 characters."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Complete includes all content; main has figure legends, tables and artwork separate. Title page separately for blind review.",
+        "zh": "完整稿含所有内容；主稿保留图题、图表独件；匿名审稿另交具名题页。"
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "独立标题页"
+        },
+        "tables-file": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "figures-file": {
+          "en": "Figure artwork",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": "Enter the corresponding author’s phone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "guarantor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "保证人",
+        "en": "Guarantor"
+      },
+      "description": "Name of the author who accepts responsibility for the integrity of the work."
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者学位及职称",
+        "en": "Degrees and designations"
+      },
+      "description": "Enter initials/surname, highest degrees and designations for each author; preserve the author list."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "disclosure",
+    "disclosure-blind",
+    "author-contributions",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "declaration-of-generative-ai",
+    "declaration-of-generative-ai-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "guarantor",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "ethics",
+      "consent",
+      "disclosure",
+      "author-contributions",
+      "declaration-of-generative-ai",
+      "data-availability",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

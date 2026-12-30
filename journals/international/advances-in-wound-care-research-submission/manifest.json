@@ -1,0 +1,231 @@
+{
+  "id": "advances-in-wound-care-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Advances in Wound Care Discovery Express and Technology Advances",
+    "zh": "Advances in Wound Care 原著与技术进展投稿稿"
+  },
+  "description": {
+    "en": "Discovery Express and Technology Advances manuscripts for Advances in Wound Care, with innovation summary, required statements and separate figures.",
+    "zh": "适用于 Advances in Wound Care 的Discovery Express和Technology Advances稿件，含创新图、必需声明及独立图件。"
+  },
+  "reference": {
+    "label": "Advances in Wound Care current Sage submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/WND"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-wound-care-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-approach",
+    "abstract-results",
+    "abstract-innovation",
+    "abstract-conclusions",
+    "trial-registration",
+    "introduction",
+    "innovation",
+    "innovation-figure",
+    "clinical-problem",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "key-findings",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "eln-statement",
+    "eln-statement-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-confirmation",
+    "author-confirmation-blind",
+    "ghostwriting",
+    "ghostwriting-blind",
+    "funding",
+    "funding-blind",
+    "about-authors",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateFields": [
+      "first_author_surname",
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "eln-statement",
+      "acknowledgements",
+      "author-contributions",
+      "author-confirmation",
+      "ghostwriting",
+      "funding",
+      "about-authors",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "review-response"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "figure-legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题页"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图件"
+        },
+        "figure-legends": {
+          "en": "Separate figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover and response",
+          "zh": "附信与返修回信"
+        }
+      },
+      "description": {
+        "en": "Main excludes artwork, retains tables and legends. Complete includes artwork; independent figures, legends and other parts available.",
+        "zh": "主稿图件另交，保留表及图题；完整稿含图件，支持各独立材料。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "en": "Discovery Express 3000 words excluding Methods and front/back matter; Technology Advances 4000 words.",
+        "zh": "Discovery Express正文3000词（不含方法等）；Technology Advances 4000词。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整电话号码。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "artwork_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figures and tables",
+        "zh": "图表数量"
+      },
+      "description": {
+        "en": "Discovery Express up to 6 combined tables and figures; Technology Advances up to 10.",
+        "zh": "Discovery Express图表合计最多6；Technology Advances最多10。"
+      }
+    },
+    "first_author_surname": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "First author surname",
+        "zh": "首作者姓氏"
+      },
+      "description": "Enter the first author’s family name for the running header."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "discovery",
+      "setup": true,
+      "options": [
+        "discovery",
+        "technology"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "optionLabels": {
+        "discovery": {
+          "en": "Discovery Express",
+          "zh": "Discovery Express"
+        },
+        "technology": {
+          "en": "Technology Advances",
+          "zh": "Technology Advances"
+        }
+      }
+    }
+  }
+}

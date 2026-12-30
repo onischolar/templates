@@ -1,0 +1,152 @@
+{
+  "id": "taylor-francis-education-apa-submission",
+  "name": {
+    "en": "Taylor & Francis education manuscript",
+    "zh": "Taylor & Francis 教育学期刊投稿稿"
+  },
+  "description": {
+    "en": "Initial manuscripts for Educational Psychologist, Studies in Science Education and Computer Assisted Language Learning.",
+    "zh": "适用于 Educational Psychologist、Studies in Science Education 与 Computer Assisted Language Learning 初稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Educational Psychologist – Instructions for authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=hedp20"
+  },
+  "params": {
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "default": "general",
+      "setup": true,
+      "description": {
+        "en": "Educational Psychologist: APA 7 layout and 200-word abstract. Other journals accept format-free initial manuscripts.",
+        "zh": "Educational Psychologist需APA7及200词摘要，其余两刊接受自由初稿。"
+      },
+      "options": [
+        "general",
+        "educational-psychologist"
+      ],
+      "optionLabels": {
+        "general": {
+          "en": "Format-free initial manuscript",
+          "zh": "自由版初稿"
+        },
+        "educational-psychologist": {
+          "en": "Educational Psychologist (APA 7)",
+          "zh": "Educational Psychologist（APA7）"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "SSE: abstract 200 words, up to five keywords; CALL: 250 words and four to five keywords. Declare whether AI was used.",
+        "zh": "SSE摘要200词，最多5关键词；CALL摘要250词、4–5关键词。请如实声明AI使用。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Educational Psychologist: normally 12,000–16,000 words; CALL: typically no more than 8,000, including listed manuscript material.",
+        "zh": "Educational Psychologist通常1.2–1.6万词，CALL通常不超8000词，含官规列明内容。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "biography",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

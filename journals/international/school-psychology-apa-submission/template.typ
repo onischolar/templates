@@ -7,6 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
+  let pap=g("journal_profile",d:"school-psychology")=="psychoanalytic-psychology"
   let named = not meta.is_blind and mode in ("title","review-copy","cover","biography","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -76,13 +77,14 @@
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
     for a in authors {
       block(width:100%,sticky:true,strong(a.name))
-      for field in (affiliations(a).join("; "),a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:"")) {
+      for field in (affiliations(a).join("; "),a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:""),if pap{a.at("present_address",default:"")}else{""},if pap{a.at("note",default:"")}else{""}) {
         if has(field) { block(field) }
       }
       if a.at("corresponding",default:false) { block([Corresponding author]) }
     }
     section("Contact details","contact-details")
     section("Author note","author-note")
+    section("Prior dissemination","prior-dissemination")
   }
   let data-note=g("data_statement_on_author_note",d:false)
   let data-for-note()=if available("data-availability"){s("data-availability")}else{s("data-availability-blind")}
@@ -97,14 +99,17 @@
         block(width:100%,align(center,[#if distinct{super(str(i+1))}#u]))
       }
     }
-    if available("author-note") or available("contact-details") or (data-note and has(data-for-note())) or authors.any(a=>("email","orcid","phone","address").any(k=>has(a.at(k,default:"")))) {
+    if available("author-note") or available("contact-details") or available("prior-dissemination") or (pap and authors.any(a=>("present_address","note").any(k=>has(a.at(k,default:""))))) or (data-note and has(data-for-note())) or authors.any(a=>("email","orcid","phone","address").any(k=>has(a.at(k,default:"")))) {
         v(24pt)
         heading(numbering:none)[Author Note]
         s("author-note")
+        if available("prior-dissemination"){block([#strong[Prior dissemination:] #s("prior-dissemination")]);parbreak()}
         if data-note and has(data-for-note()){block([#strong[Data Availability Statement:] #data-for-note()]);parbreak()}
         s("contact-details")
         for a in authors {
           let fields=("orcid","address","email","phone").map(k=>a.at(k,default:"")).filter(has)
+          if pap and has(a.at("present_address",default:"")){block([#a.name — Present address: #a.present_address])}
+          if pap and has(a.at("note",default:"")){block([#a.name — #a.note])}
           if fields.len()>0 {
             block(width:100%,[#a.name: #fields.join("; ")])
           }
@@ -132,7 +137,7 @@
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
     if not data-note or mode=="cover"{section("Data availability","data-availability")}
-    section("AI use statement","ai-declaration")
+    if not pap or mode in ("title","cover"){section("AI use statement","ai-declaration")}
   }
   let suppl() = {
     first-title(t:[Supplementary material])
@@ -186,13 +191,15 @@
       show heading.where(level:1): it=>if intro and it.body in ([Introduction],[INTRODUCTION]) {first-title()}else{it}
     let material=s("body")
     let bits=if has(material) and material.has("children"){material.children}else{(material,)}
-    let pos=bits.position(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Method],[Methods],[METHOD],[METHODS]))
+    let pos=bits.position(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1 and (x.body in ([Method],[Methods],[METHOD],[METHODS]) or (pap and x.body in ([Materials and Methods],[Materials and methods],[Methodology],[MATERIALS AND METHODS],[METHODOLOGY]))))
+    let ai-key=if named{"ai-declaration"}else{"ai-declaration-blind"}
     let statements()={
+      if pap and available(ai-key){block([#strong[AI use:] #s(ai-key)]);parbreak()}
       section("Ethics approval","ethics-blind")
       section("Informed consent","consent-blind")
       if not data-note or not named{section("Data availability","data-availability-blind")}
     }
-    if pos!=none and (available("ethics-blind") or available("consent-blind") or available("data-availability-blind")){
+    if pos!=none and ((pap and available(ai-key)) or available("ethics-blind") or available("consent-blind") or available("data-availability-blind")){
       let next=range(pos+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).depth==1)
       let at=if next==none{bits.len()}else{next}
       flow(bits.slice(0,at).join(),levels:(4,5))
@@ -202,6 +209,7 @@
     }
 
     if named{private()}
+    if not pap and available("ai-declaration-blind") and not named{section("AI use statement","ai-declaration-blind")}
     refs()
     if available("tables"){pagebreak(weak:true);s("tables")}
     if available("figures"){pagebreak(weak:true);s("figures")}

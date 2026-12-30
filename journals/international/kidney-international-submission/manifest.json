@@ -5,16 +5,16 @@
     "zh": "《国际肾脏杂志》原创研究投稿稿"
   },
   "description": {
-    "en": "Original research submission manuscript for Kidney International.",
-    "zh": "适用于《国际肾脏杂志》原创研究投稿。"
+    "en": "Research manuscripts for Kidney International and approved invited research manuscripts for Kidney International Supplements.",
+    "zh": "适用于 Kidney International 原著及 Kidney International Supplements 获批专题研究稿。"
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "kidney-international",
   "reference": {
-    "label": "Kidney International – Author Information Pack, 23 October 2022 and 2026 article layout",
-    "url": "https://s3-us-west-2.amazonaws.com/clarivate-scholarone-prod-us-west-2-s1m-public/wwwRoot/prod1/societyimages/ki/KI_GFA_10-24-22.pdf"
+    "label": "Kidney International – current Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/kidney-international/publish/guide-for-authors"
   },
   "params": {
     "correspondence_address": {
@@ -56,8 +56,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
-        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+        "zh": "正式主稿图题与表文末、图件另交，完整核对稿含图与补材；独立编号补材请另建稿。",
+        "en": "Main has tables and legends after references; artwork and supplements separate. Complete retains all. New file for separate refs."
       },
       "setup": true,
       "default": "review-copy",
@@ -65,7 +65,8 @@
         "review-copy",
         "manuscript",
         "supplement",
-        "message-file"
+        "message-file",
+        "figures-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -83,6 +84,10 @@
         "message-file": {
           "en": "Graphical abstract",
           "zh": "独立图形摘要文件"
+        },
+        "figures-file": {
+          "en": "Separate figure artwork",
+          "zh": "独立图件"
         }
       }
     },
@@ -93,6 +98,32 @@
         "zh": "联系电话"
       },
       "description": "Enter the corresponding author’s phone number."
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "ki",
+      "options": [
+        "ki",
+        "supplements"
+      ],
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "optionLabels": {
+        "ki": {
+          "zh": "Kidney International",
+          "en": "Kidney International"
+        },
+        "supplements": {
+          "zh": "Kidney International Supplements",
+          "en": "Kidney International Supplements"
+        }
+      },
+      "description": {
+        "zh": "补编仅适用于已由编辑批准的专题约稿。",
+        "en": "Supplements: invited research manuscripts within an approved special supplement only."
+      }
     }
   },
   "slotOrder": [
@@ -120,7 +151,16 @@
     "figures",
     "appendix",
     "graphical-abstract",
-    "acknowledgements"
+    "acknowledgements",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "supplement-sponsor",
+    "medical-writing-support",
+    "supplement-sponsor-blind",
+    "medical-writing-support-blind",
+    "declaration-of-generative-ai-blind"
   ],
   "review": {
     "privateFields": [
@@ -136,7 +176,11 @@
       "funding",
       "competing-interests",
       "data-availability",
-      "disclosure"
+      "disclosure",
+      "supplement-sponsor",
+      "medical-writing-support",
+      "sources-of-support",
+      "declaration-of-generative-ai"
     ]
   },
   "requires": "0.18.4"

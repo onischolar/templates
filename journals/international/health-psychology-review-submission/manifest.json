@@ -1,0 +1,156 @@
+{
+  "id": "health-psychology-review-submission",
+  "name": {
+    "en": "Health Psychology Review initial manuscript",
+    "zh": "《健康心理学评论》初投稿"
+  },
+  "description": {
+    "en": "Initial-format review manuscripts for Health Psychology Review, with independent title page, preregistration and reporting checklist.",
+    "zh": "适用于《健康心理学评论》综述初稿，独立题名页、预注册及报告清单。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Health Psychology Review – Instructions for authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=rhpr20"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Review abstract: up to 250 words and up to six keywords. Empirical reviews require preregistration and a reporting checklist.",
+        "zh": "综述摘要最多250词、最多6关键词；实证综述须预注册并另交清单。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "checklist",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "checklist": {
+          "en": "Reporting checklist",
+          "zh": "报告规范清单"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "preregistration",
+    "preregistration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "reporting-checklist",
+    "prisma-checklist",
+    "data-files",
+    "analysis-code",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "permissions"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "preregistration",
+      "author-note",
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "permissions"
+    ]
+  }
+}

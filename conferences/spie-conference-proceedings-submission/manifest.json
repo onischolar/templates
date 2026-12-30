@@ -1,16 +1,70 @@
 {
-  "id":"spie-conference-proceedings-submission",
-  "name":{"zh":"SPIE 会议论文集稿件","en":"SPIE Proceedings Manuscript"},
-  "description":{"zh":"适用于 Proceedings of SPIE 的会议论文稿。支持 US Letter 和 A4 两种官方版式。","en":"For conference papers in the Proceedings of SPIE, with the official US Letter and A4 paper sizes."},
-  "lang":"en-US",
-  "class":"article",
-  "category":"journal",
-  "citationStyle":"spie-proceedings",
-  "requires":"0.18.4",
-  "reference":{"label":"SPIE Proceedings author-published sample (v3.4) and current 2024 Letter/A4 Word sample instructions","url":"https://www.overleaf.com/latex/templates/spie-proceedings-style-template-and-guidelines-for-authors/qpkhfttzvnhz"},
-  "params":{
-    "paper":{"type":"string","default":"us-letter","label":{"zh":"纸张","en":"Paper size"},"options":["us-letter","a4"],"optionLabels":{"us-letter":{"zh":"US Letter","en":"US Letter"},"a4":{"zh":"A4","en":"A4"}},"setup":true}
+  "id": "spie-conference-proceedings-submission",
+  "name": {
+    "zh": "SPIE 会议论文集稿件",
+    "en": "SPIE Proceedings Manuscript"
   },
-  "slotOrder":["abstract","body","appendix","acknowledgements","bibliography"],
-  "review":{"privateSlots":["acknowledgements"]}
+  "description": {
+    "zh": "适用于 Proceedings of SPIE 的会议论文稿。支持 US Letter 和 A4 两种官方版式。",
+    "en": "For conference papers in the Proceedings of SPIE, with the official US Letter and A4 paper sizes."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "spie-proceedings",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "SPIE Proceedings author-published sample (v3.4) and current 2024 Letter/A4 Word sample instructions",
+    "url": "https://www.overleaf.com/latex/templates/spie-proceedings-style-template-and-guidelines-for-authors/qpkhfttzvnhz"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "default": "us-letter",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    },
+    "optm_a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "OPTM A4",
+        "en": "OPTM A4"
+      },
+      "description": {
+        "zh": "OPTM 专用 A4 会议稿；含作者联系注、二级标题及图表题。",
+        "en": "OPTM A4 proceedings layout with author contact notes, second-level headings, and caption alignment."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
 }

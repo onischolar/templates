@@ -1,0 +1,185 @@
+{
+  "id": "emergencias-original-article-submission",
+  "name": {
+    "en": "Emergencias Original Article",
+    "zh": "Emergencias 原著投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Emergencias (Spanish Journal of Acute and Emergency Care), in Spanish or English with bilingual abstracts.",
+    "zh": "适用于 Emergencias 原著投稿，支持西班牙语或英语及双语摘要。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/emergencias-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Emergencias Instructions to Authors (February 2026)",
+    "url": "https://revistaemergencias.org/wp-content/uploads/2026/02/NORMAS_DE_PUBLICACION_EMERGENCIAS_INGLES_2026.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Full manuscript includes tables and figures after references; separate title, table and artwork exports are also available.",
+        "zh": "完整稿图表置于参考文献后，也可独立导出题页、表件和图件。"
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "独立标题页"
+        },
+        "tables-file": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "figures-file": {
+          "en": "Figure artwork",
+          "zh": "独立图件"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": "Enter the corresponding author’s phone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者学位及职称",
+        "en": "Degrees and designations"
+      },
+      "description": "Enter initials/surname, highest degrees and designations for each author; preserve the author list."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "default": "",
+      "description": "English translation when manuscript language is Spanish."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西班牙文题名",
+        "en": "Spanish title"
+      },
+      "default": "",
+      "description": "Spanish translation when manuscript language is English."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "default": "",
+      "description": "3–8 translated MeSH keywords in the other manuscript language."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": "Exclude titles, abstracts, keywords and references."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "disclosure",
+    "disclosure-blind",
+    "funding",
+    "prior-presentation",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "translated-abstract",
+    "translated-abstract-objective",
+    "translated-abstract-methods",
+    "translated-abstract-results",
+    "translated-abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "declaration-of-generative-ai",
+    "declaration-of-generative-ai-blind",
+    "acknowledgements",
+    "ai-writing",
+    "funding-detail",
+    "redundant-publication",
+    "collective-contributors",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "disclosure",
+      "funding",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "declaration-of-generative-ai",
+      "acknowledgements",
+      "ai-writing",
+      "funding-detail",
+      "redundant-publication",
+      "collective-contributors"
+    ]
+  },
+  "requires": "0.18.4"
+}

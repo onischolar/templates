@@ -1,0 +1,137 @@
+{
+  "id": "episteme-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Episteme Submission",
+    "zh": "Episteme 投稿稿"
+  },
+  "description": {
+    "en": "For Episteme research articles with double-spaced text, independent anonymous abstract and named title page.",
+    "zh": "适用于 Episteme 研究论文投稿，支持双倍正文、独立匿名摘要及具名题页。"
+  },
+  "reference": {
+    "label": "Episteme — Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/episteme/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/episteme-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "title",
+        "abstract",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Anonymous main and abstract; named title page with competing interests. Submit editable Word or LaTeX files.",
+        "zh": "匿名主稿与独立匿名摘要，另交具名题页及利益声明；期刊要求Word或LaTeX源文件。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无冲突",
+          "en": "Confirm none"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Confirm none only if true for all authors; otherwise supply competing-interests disclosure."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": "Include abstract, keywords, references and all other text."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "conflicts",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "ai-methods",
+      "conflicts",
+      "author-note",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

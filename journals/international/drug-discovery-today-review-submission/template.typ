@@ -219,7 +219,7 @@
       pieces.slice(split).join()
     }
     if part=="main"{source-art({body-content();sec("text-boxes",[Boxes]);sec("glossary",[Glossary]);s("tables");s("figures");render-appendix()},main:true,tables:false)}else{body-content();sec("text-boxes",[Boxes]);sec("glossary",[Glossary]);sec("tables",[Tables]);sec("figures",[Figures]);render-appendix()}
-    if has(s("funding")){sec("funding",[Funding])}else if g("funding_status")=="none"{block([Funding: None.])}
+    if has(s("funding")){sec("funding",[Funding])}else if g("funding_status")=="none"{block([This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.])}
     sec("data-availability",[Data availability])
     if not meta.is_blind{sec("author-contributions",[CRediT authorship contribution statement])}
     competing()

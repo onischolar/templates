@@ -1,0 +1,93 @@
+{
+  "id": "journal-of-economic-perspectives-submission",
+  "name": {
+    "zh": "《经济展望杂志》投稿稿",
+    "en": "Journal of Economic Perspectives Submission"
+  },
+  "description": {
+    "zh": "适用于 JEP 论文提案、完整论文和独立披露及补充材料；采用作者-年份文献格式。",
+    "en": "For Journal of Economic Perspectives article proposals, manuscripts, disclosures and supplemental material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-economic-perspectives-submission/aea-author-date.csl",
+  "reference": {
+    "label": "JEP Guidelines for Proposals",
+    "url": "https://topcat.aeaweb.org/journals/jep/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "proposal",
+        "manuscript",
+        "disclosure",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "proposal": {
+          "zh": "论文提案",
+          "en": "Article proposal"
+        },
+        "manuscript": {
+          "zh": "具名论文",
+          "en": "Manuscript"
+        },
+        "disclosure": {
+          "zh": "披露声明",
+          "en": "Disclosure statement"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        }
+      },
+      "description": {
+        "zh": "提案通常为2–5页。完整论文可直接提交；每位作者须提供利益与伦理披露。",
+        "en": "Proposals are normally 2–5 pages. Each author must supply disclosure and IRB information."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "ethics",
+    "trial-registration",
+    "ai-declaration",
+    "data-availability",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "trial-registration"
+    ]
+  }
+}

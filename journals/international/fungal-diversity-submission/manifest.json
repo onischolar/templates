@@ -1,0 +1,91 @@
+{
+  "id": "fungal-diversity-submission",
+  "name": {
+    "zh": "Fungal Diversity 投稿稿",
+    "en": "Fungal Diversity Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Fungal Diversity 的初投稿及独立电子补充材料。",
+    "en": "For initial manuscripts and separate electronic supplementary information for Fungal Diversity."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fungal-diversity-submission/citation.csl",
+  "reference": {
+    "label": "Fungal Diversity Instructions for Authors",
+    "url": "https://www.bioacad.com/fd/author#overview"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "图表随文、原图及补材另交；完整稿保留补材。初投限定。",
+        "en": "Figures and tables stay in the text; originals and supplementary material are separate. The complete copy includes supplements."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "电子补充材料",
+          "en": "Electronic supplementary information"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-use",
+    "ai-use-blind",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "supplement-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

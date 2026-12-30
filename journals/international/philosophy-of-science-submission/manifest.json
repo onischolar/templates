@@ -1,0 +1,215 @@
+{
+  "id": "philosophy-of-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Philosophy of Science Submission",
+    "zh": "Philosophy of Science 投稿稿"
+  },
+  "description": {
+    "en": "For Philosophy of Science articles and discussion notes, with initial and accepted-manuscript formats and separate supplemental material.",
+    "zh": "适用于 Philosophy of Science 论文及讨论札记，支持初投和接受稿版式、独立补材。"
+  },
+  "reference": {
+    "label": "Philosophy of Science — Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/philosophy-of-science/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/philosophy-of-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Upload the anonymized initial PDF with artwork. Accepted manuscripts require editable files and individual artwork; this is a PDF proof.",
+        "zh": "初投匿名PDF内嵌图表；接受稿需可编辑原文及独立原图表，本模板用于PDF核对。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投",
+          "en": "Initial submission"
+        },
+        "accepted": {
+          "zh": "接受稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "initial",
+      "setup": true,
+      "description": {
+        "en": "Initial: title, abstract and text on the first page. Accepted: abstract on its own page, 12-pt double-spaced copy.",
+        "zh": "初投首面题名摘要正文连续；接受稿摘要单页，12磅全文双倍。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "note"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Article"
+        },
+        "note": {
+          "zh": "讨论札记",
+          "en": "Discussion note"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Abstract up to 100 words; article 9000 words, discussion note 4000 including notes and figures/tables, excluding references.",
+        "zh": "摘要100词；论文9000、札记4000词（含注及图表，不含参考文献）。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the word count according to the article type."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm none"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Confirm only if no funding needs to be declared."
+    },
+    "declaration_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益声明",
+        "en": "Declarations"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无声明",
+          "en": "Confirm none"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Confirm only if no competing interests or other declarations are required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "declarations",
+    "declarations-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "declarations",
+      "ai-writing",
+      "ai-methods",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

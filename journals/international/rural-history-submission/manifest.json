@@ -1,0 +1,114 @@
+{
+  "id": "rural-history-submission",
+  "name": {
+    "zh": "Rural History 投稿稿",
+    "en": "Rural History Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Rural History 作者－年份引文投稿稿、题页与独立图表。",
+    "en": "For Rural History author–date article submissions, title page and separate illustrations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rural-history-submission/citation.csl",
+  "reference": {
+    "label": "Rural History Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/rural-history/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "匿名投稿启用匿名开关；图表另交，完整稿可保图表。采用作者－年份引文。",
+        "en": "Enable blind review for submission; tables and artwork are separate; complete copy retains both. Author–date convention."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "普通稿通常不超过一万词，受邀专题通常不超过八千词。",
+        "en": "Standard articles normally up to 10,000 words; commissioned types normally up to 8,000."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "colour-reproduction"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

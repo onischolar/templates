@@ -1,0 +1,143 @@
+{
+  "id": "acta-numerica-submission",
+  "name": {
+    "zh": "Acta Numerica 综述稿",
+    "en": "Acta Numerica Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Numerica 受邀综述稿及独立补充材料。",
+    "en": "For invited survey and review manuscripts and separate supplementary material for Acta Numerica."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-numerica-submission/citation.csl",
+  "reference": {
+    "label": "Acta Numerica Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/acta-numerica/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "综述主稿及独立补充材料；完整稿附补材。",
+        "en": "Review manuscript, separate supplementary material, or a complete copy."
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": {
+        "zh": "长篇综述目录。",
+        "en": "Include the contents for a long review."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短页眉题名。",
+        "en": "Concise title for the running head."
+      }
+    },
+    "running_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者页眉",
+        "en": "Running author"
+      },
+      "description": {
+        "zh": "页眉用作者简名，匿名时不显示。",
+        "en": "Short author names for the running head, hidden in blind review."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "2020 数学主题分类主要代码。",
+        "en": "Primary 2020 Mathematics Subject Classification codes."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "2020 数学主题分类次要代码。",
+        "en": "Secondary 2020 Mathematics Subject Classification codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement-description",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

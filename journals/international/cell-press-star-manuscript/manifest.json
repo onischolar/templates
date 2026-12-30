@@ -5,16 +5,16 @@
     "en": "Cell Press STAR Methods final manuscript"
   },
   "description": {
-    "zh": "适用于 iScience、Cell Reports（Cell Rep.）、Molecular Cell（Mol. Cell）、Neuron、Current Biology（Curr. Biol.）等采用 STAR Methods 格式的 Cell Press 作者终稿。",
-    "en": "For final STAR Methods author manuscripts in iScience, Cell Reports (Cell Rep.), Molecular Cell (Mol. Cell), Neuron, Current Biology (Curr. Biol.) and other Cell Press journals."
+    "zh": "适用于采用 STAR Methods 的 Cell Press 科研稿，支持初投、终稿、独立图件和关键资源表。",
+    "en": "Cell Press research manuscripts using STAR Methods, with initial, final, complete and separate-file outputs."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "cell",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cell-press-star-manuscript/citation.csl",
   "reference": {
-    "label": "Cell Press article templates and STAR Methods author guide",
-    "url": "https://www.cell.com/information-for-authors/article-templates"
+    "label": "Cell Press research manuscript author instructions",
+    "url": "https://www.cell.com/cell/information-for-authors"
   },
   "params": {
     "line_numbers": {
@@ -33,7 +33,7 @@
         "zh": "图件另交",
         "en": "Separate figure files"
       },
-      "description": "Print figure legends only; submit original figure files separately.",
+      "description": "Applies to Manuscript output; separate original figures and retain their legends.",
       "default": false
     },
     "med_abstract": {
@@ -44,6 +44,211 @@
       },
       "description": "Use Abstract rather than Summary when required by the journal.",
       "default": false
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "initial",
+        "final",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "methods",
+        "key-resources",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿（沿用旧图件设置）",
+          "en": "Manuscript"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "final": {
+          "zh": "正式稿（原图另交）",
+          "en": "Final manuscript"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Figure legends"
+        },
+        "methods": {
+          "zh": "独立STAR方法",
+          "en": "STAR Methods"
+        },
+        "key-resources": {
+          "zh": "独立关键资源表",
+          "en": "Key resources table"
+        },
+        "highlights": {
+          "zh": "亮点与简介",
+          "en": "Highlights and In Brief"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "初投可合并；修回/终稿图题和主表随稿，原图、亮点、图摘另交，正式材料按要求提供可编辑文件。",
+        "en": "Initial: combined PDF allowed. Revision/final: legends and tables in text; figures, highlights and GA separate. Editable final files."
+      }
+    },
+    "separate_krt": {
+      "type": "boolean",
+      "label": {
+        "zh": "关键资源表另交",
+        "en": "Separate KRT"
+      },
+      "default": false,
+      "description": {
+        "zh": "正式稿可不含KRT原表，独立输出；其引文仍须列于主参考文献。",
+        "en": "Final manuscript can omit the KRT for separate editable submission; its cited works remain in the main references."
+      }
+    },
+    "separate_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "STAR方法另交",
+        "en": "Separate STAR Methods"
+      },
+      "default": false,
+      "description": {
+        "zh": "正式稿可另交STAR方法；其引文仍须列于主参考文献。",
+        "en": "Final manuscript can supply STAR Methods separately; its citations remain in the main reference list."
+      }
+    },
+    "med_summary": {
+      "type": "boolean",
+      "label": {
+        "zh": "Med结构摘要",
+        "en": "Med structured summary"
+      },
+      "description": {
+        "zh": "Med初投稿：Context and Significance及五段摘要；Results与Findings同栏保留。",
+        "en": "Med initial submission: Context and Significance and five summary sections. Results and Findings share one label."
+      },
+      "default": false
+    },
+    "limitations_before_discussion": {
+      "type": "boolean",
+      "label": {
+        "zh": "局限性在讨论前",
+        "en": "Limitations before discussion"
+      },
+      "default": false,
+      "description": {
+        "zh": "Cell、Immunity修回稿：局限性置于结果和讨论之间。",
+        "en": "Cell and Immunity revised research manuscripts place Limitations of the study between Results and Discussion."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅全部作者已确认无冲突时勾选；已填真实声明优先。",
+        "en": "Select only after all authors confirm no competing interests; an entered declaration takes precedence."
+      }
     }
+  },
+  "slotOrder": [
+    "author-note",
+    "motivation",
+    "significance",
+    "context-and-significance",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-funding",
+    "body",
+    "limitations",
+    "resource-availability",
+    "lead-contact",
+    "materials-availability",
+    "data-availability",
+    "acknowledgements",
+    "credit",
+    "author-contributions",
+    "competing-interests",
+    "ai-declaration",
+    "figure-legends",
+    "tables",
+    "figures",
+    "key-resources-table",
+    "star-methods",
+    "model-details",
+    "method-details",
+    "statistics",
+    "additional-resources",
+    "supplementary-information",
+    "supplement-legend",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "in-brief",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "resource-availability",
+      "lead-contact",
+      "acknowledgements",
+      "credit",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "reviewer-response",
+      "abstract-funding"
+    ],
+    "privateFields": []
   }
 }

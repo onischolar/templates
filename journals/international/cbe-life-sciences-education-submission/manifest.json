@@ -1,0 +1,187 @@
+{
+  "id": "cbe-life-sciences-education-submission",
+  "name": {
+    "zh": "CBE-Life Sciences Education 投稿稿",
+    "en": "CBE—Life Sciences Education Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究论文与综述，APA 引文、连续行号、图题及独立图表材料。",
+    "en": "Research and review submissions with APA references, continuous lines, figure captions and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASCB CBE—LSE Author Instructions",
+    "url": "https://www.cellbiologyeducation.org/cgi-bin/main.plex?form_type=display_auth_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "正文仅含图题；图表原件、补材、审稿材料另交。匿名由软件开关控制。",
+        "en": "Main file retains figure captions; original artwork, supplements and review-only material are separate."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "review-only",
+        "cover",
+        "response",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "review-only": {
+          "zh": "仅审稿材料",
+          "en": "Review-only materials"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "按投稿系统长度限制填写。",
+        "en": "Follow the submission-system length limit."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "摘要不超过200词；正文按稿种须知。",
+        "en": "Abstract at most 200 words; follow the limit for the selected article type."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "期刊要求页码和行号；默认打印。",
+        "en": "The journal requires page and line numbers."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement",
+    "review-only-material",
+    "author-job-titles",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "acknowledgements-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-job-titles",
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reviewer-response"
+    ]
+  }
+}

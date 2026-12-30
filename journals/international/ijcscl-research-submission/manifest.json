@@ -1,0 +1,134 @@
+{
+  "id": "ijcscl-research-submission",
+  "name": {
+    "en": "International Journal of Computer-Supported Collaborative Learning manuscript",
+    "zh": "《国际计算机支持协作学习杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for ijCSCL, with separate title page, figure and table files, and endnotes. Use editable files for submission.",
+    "zh": "适用 ijCSCL 研究论文，题页、图件和表格独立，正文使用尾注；正式投稿需可编辑文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "ijCSCL — Instructions for Authors",
+    "url": "https://www.isls.org/journals/ijcscl/instructions-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ijcscl-research-submission/ijcscl.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Prepare named title page and anonymized manuscript separately; use editable text and original artwork for submission.",
+        "zh": "具名题页与匿名主稿分别准备，投稿请使用可编辑正文和原图。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "A shortened title, up to 50 characters.",
+        "zh": "不超过50个字符的短题。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "running_title"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "supplementary",
+    "notes",
+    "tables",
+    "figures",
+    "bibliography",
+    "figure-legends",
+    "table-captions",
+    "title-note",
+    "title-note-blind",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "requires": "0.19.0"
+}

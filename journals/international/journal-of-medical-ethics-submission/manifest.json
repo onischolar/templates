@@ -1,0 +1,148 @@
+{
+  "id": "journal-of-medical-ethics-submission",
+  "name": {
+    "zh": "Journal of Medical Ethics 投稿稿",
+    "en": "Journal of Medical Ethics Submission"
+  },
+  "description": {
+    "zh": "适用于医学伦理学期刊的研究论文、争议文章和长篇论文，支持匿名正文及具名编辑稿。",
+    "en": "For JME research articles, controversies and essays, with anonymous review and named editor manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-medical-ethics-submission/locator.csl",
+  "reference": {
+    "label": "JME author instructions",
+    "url": "https://jme.bmj.com/pages/authors/"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "匿名投稿稿与具名编辑稿使用同一正文，匿名状态分别控制；完整核对稿保留插图。",
+        "en": "Use manuscript export for both versions, switching anonymity off for the editor's named copy. Supply original artwork separately."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement",
+        "response",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿（含图题）",
+          "en": "Submission manuscript (figure legends)"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "manuscript"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "results",
+    "body",
+    "discussion",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "reviewer-response",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "reviewer-response",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

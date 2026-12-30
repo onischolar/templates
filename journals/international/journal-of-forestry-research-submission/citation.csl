@@ -27,7 +27,7 @@
     <text variable="year-suffix"/>
   </macro>
   <macro name="pub">
-    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group>
   </macro>
   <macro name="editors">
     <names variable="editor">
@@ -64,14 +64,14 @@
           <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
             <group delimiter=". ">
               <text variable="title"/>
-              <group delimiter=" " prefix="In "><text macro="editors"/><text variable="container-title" font-style="italic"/></group>
-              <group delimiter=", "><text macro="pub"/><text variable="page" prefix="pp. "/></group>
+              <group delimiter=" " prefix="In: "><text macro="editors"/><text variable="container-title"/></group>
+              <group delimiter=", "><text macro="pub"/><text variable="page" prefix="pp "/></group>
             </group>
           </else-if>
           <else>
             <group delimiter=". ">
-              <text variable="title" font-style="italic"/>
-              <group delimiter=", "><text variable="edition"/><text variable="page" prefix="p. "/><text macro="pub"/><text variable="genre"/><text variable="number"/></group>
+              <text variable="title"/>
+              <group delimiter=", "><text variable="edition"/><text macro="pub"/><text variable="page" prefix="p "/><text variable="genre"/><text variable="number"/></group>
             </group>
           </else>
         </choose>

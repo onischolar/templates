@@ -1,0 +1,177 @@
+{
+  "id": "protection-and-control-of-modern-power-systems-submission",
+  "name": {
+    "zh": "现代电力系统保护与控制投稿",
+    "en": "Protection and Control of Modern Power Systems Submission"
+  },
+  "description": {
+    "zh": "PCMP现行双栏投稿，支持独立具名题页及完整核对。",
+    "en": "PCMP two-column research and review manuscripts with a separate title page and complete proof."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/protection-and-control-of-modern-power-systems-submission/citation.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "PCMP official Word (May 2026), LaTeX and title page templates",
+    "url": "https://www.pcmp.info/pcmp/ch/first_menu.aspx?parent_id=20161102101222226"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲主稿请开启匿名；具名题页请关闭匿名。原图另交。",
+        "en": "For double-blind review, anonymize the main manuscript; use a named title page. Submit original graphics separately."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": {
+        "en": "Optional membership grades as written in the author byline, such as Fellow, IEEE or Member, CSEE.",
+        "zh": "作者署名中的会员称号，如 Fellow, IEEE 或 Member, CSEE。"
+      }
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional first-page note or actual editorial history; no invented dates."
+    },
+    "layout": {
+      "type": "string",
+      "default": "word",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "options": [
+        "word",
+        "latex"
+      ],
+      "optionLabels": {
+        "word": {
+          "zh": "2026 Word",
+          "en": "2026 Word"
+        },
+        "latex": {
+          "zh": "LaTeX",
+          "en": "LaTeX"
+        }
+      },
+      "description": {
+        "zh": "最新Word约原著10页、综述20页；LaTeX原件为Letter双栏。",
+        "en": "Latest Word: about 10 pages for original papers, 20 for reviews. LaTeX layout follows the original letter-size sample."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "Optional short title for the odd-page header."
+    },
+    "manuscript_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Manuscript ID"
+      },
+      "default": "",
+      "description": "Include the assigned manuscript ID, if available."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "biography",
+    "author-biographies",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note",
+      "manuscript_id"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

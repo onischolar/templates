@@ -1,0 +1,157 @@
+{
+  "id": "survey-of-ophthalmology-review-submission",
+  "name": {
+    "zh": "Survey of Ophthalmology 综述投稿",
+    "en": "Survey of Ophthalmology — Review Article"
+  },
+  "description": {
+    "zh": "适用于 Survey of Ophthalmology 综述投稿，含检索方法、重点文献评述。",
+    "en": "Review article manuscript for Survey of Ophthalmology, with literature search, key-reference commentary and separate figures."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/survey-of-ophthalmology-review-submission/citation.csl",
+  "reference": {
+    "label": "Survey of Ophthalmology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/survey-of-ophthalmology/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "description": {
+        "zh": "主稿含题页、文末图题和表；亮点、原图、补材另交。",
+        "en": "Main includes title page, legends and tables. Submit highlights, original figures and supplementary material separately."
+      },
+      "options": [
+        "main",
+        "figures",
+        "highlights",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在全体作者确认没有利益冲突时勾选。",
+        "en": "Select only if all authors confirm they have no conflicts to declare."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须使用连续行号。",
+        "en": "Continuous line numbering is required for manuscript submission."
+      }
+    },
+    "key_references": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "重点文献评述",
+        "en": "Key reference commentary"
+      },
+      "description": {
+        "zh": "最多五条，每行引用键和评述：smith2025 | 评述（不含@）。",
+        "en": "Up to five cited keys and rationales, one per line: smith2025 | Rationale. Omit @."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "literature-search",
+    "key-references",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "other-cited-material",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "highlights",
+    "supplement",
+    "author-degrees"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "author-degrees"
+    ]
+  }
+}

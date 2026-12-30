@@ -7,6 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
+  let required-ai=g("required_ai_statement",d:false)
   let named=not meta.is_blind and mode in ("manuscript","title","review-copy","cover","biography")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -107,10 +108,10 @@
       if present(key){s(key)}else{decl-empty(key)}
       parbreak()
     }
-    section("AI use disclosure","ai-declaration")
+    if not required-ai{section("AI use disclosure","ai-declaration")}
   }
   let safe-statements()={
-    for (label,key) in (("Ethical considerations","anonymous-ethics"),("Consent to participate","anonymous-consent"),("Consent for publication","anonymous-consent-publication"),("Data availability","anonymous-data-availability"),("AI use disclosure","anonymous-ai-declaration")){section(label,key)}
+    for (label,key) in (("Ethical considerations","anonymous-ethics"),("Consent to participate","anonymous-consent"),("Consent for publication","anonymous-consent-publication"),("Data availability","anonymous-data-availability"),("AI use disclosure","anonymous-ai-declaration")){if key!="anonymous-ai-declaration" or not required-ai{section(label,key)}}
   }
   let appendix()={
     let material=s("appendix")
@@ -222,10 +223,16 @@
       context{if query(<submission-art>).len()>0{notice("Figures and tables indicated above are supplied in separate artwork and table files.", "上述图表按投稿要求分别另交。", "上述圖表依投稿要求分別另交。")}}
     }else{main-text()}
     if not named{safe-statements()}
-    if mode=="manuscript" and named{section("AI use disclosure","ai-declaration")}
+    if not required-ai and mode=="manuscript" and named{section("AI use disclosure","ai-declaration")}
     if mode=="review-copy" and named{declarations();section("Author biography","author-biography")}
     if mode=="manuscript" and named and ("acknowledgements","author-contributions","ethics","consent-participate","consent-publication","conflicts","funding","data-availability","author-biography").any(present){
       notice("Author declarations and acknowledgments are provided on the separate title page.","声明和致谢另交。","聲明與致謝另交。")
+    }
+    if required-ai{
+      heading(numbering:none)[AI Statement]
+      let key=if named{"ai-declaration"}else{"anonymous-ai-declaration"}
+      if present(key){s(key)}else if g("no_ai_used",d:false){[No AI was used in the preparation of this manuscript.]}
+      parbreak()
     }
     refs()
     section("Figure legends","figure-legends")

@@ -20,8 +20,9 @@
   show heading:set block(width:100%,above:15.6pt,below:15.6pt,sticky:true)
   show heading.where(level:1):set text(weight:"regular")
   show heading.where(level:1):h=>smallcaps(h)
-  show heading.where(level:2):set align(left)
-  show heading.where(level:2):set text(style:"italic")
+  show heading.where(level:2):set align(center)
+  show heading.where(level:3):set align(left)
+  show heading.where(level:2):set text(weight:"regular",style:"italic")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show quote.where(block:true):set text(size:11pt)
   show quote.where(block:true):set par(first-line-indent:0pt,leading:14.3pt,spacing:14.3pt)
@@ -35,7 +36,7 @@
   set math.equation(numbering:"(1)",number-align:right)
   show: oni-figures
   let sect(l,k)=if available(k){heading(numbering:none,l);s(k);parbreak()}
-  let title()=if has(meta.title){block(width:100%,sticky:true,below:15.6pt,align(center,strong(meta.title)))}
+  let title()=if has(meta.title){block(width:100%,sticky:true,below:15.6pt,align(center,text(size:14pt,weight:"bold",meta.title)))}
   let ident()=if named{
     set par(first-line-indent:0pt,justify:false)
     set align(center)
@@ -81,15 +82,16 @@
   }
   let refs()=if available("bibliography") or available("bib_manual") or available("newspapers") or available("interviews"){
     heading(numbering:none)[References]
+    set text(size:11pt)
     let entries=s("bib_entries")
     let ordinary=entries.filter(e=>e.type not in ("interview","article-newspaper"))
     if available("bib_manual"){s("bib_manual")}
-    if ordinary.len()>0{oni-bib-default(mode:"hanging",entries:ordinary,hanging-indent:1em,leading:15.6pt,entry-spacing:15.6pt)}
+    if ordinary.len()>0{oni-bib-default(mode:"hanging",entries:ordinary,hanging-indent:0.5cm,leading:14.3pt,entry-spacing:14.3pt)}
     for (lab,kinds,slot) in (("Newspapers and magazines",("article-newspaper",),"newspapers"),("Interviews",("interview",),"interviews")){
       let group=entries.filter(e=>e.type in kinds)
       if group.len()>0 or available(slot){
         heading(level:2,numbering:none,lab)
-        if group.len()>0{oni-bib-default(mode:"hanging",entries:group,hanging-indent:1em,leading:15.6pt,entry-spacing:15.6pt)}
+        if group.len()>0{oni-bib-default(mode:"hanging",entries:group,hanging-indent:0.5cm,leading:14.3pt,entry-spacing:14.3pt)}
         if available(slot){s(slot)}
       }
     }

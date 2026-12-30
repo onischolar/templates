@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-aesthetics-and-art-criticism-submission",
+  "name": {
+    "zh": "The Journal of Aesthetics and Art Criticism 投稿稿",
+    "en": "The Journal of Aesthetics and Art Criticism Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Journal of Aesthetics and Art Criticism 投稿，含独立题页、文末表格和图题 Alt text。",
+    "en": "Manuscript and title page for The Journal of Aesthetics and Art Criticism, including end tables and figure alt text."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-aesthetics-and-art-criticism-submission/citation.csl",
+  "reference": {
+    "label": "JAAC General Instructions",
+    "url": "https://academic.oup.com/jaac/pages/general-instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "匿名审稿启用匿名开关。表格文末，原图另交；完整稿含图。摘要不含引文或缩写。",
+        "en": "Enable blind review. Tables at end; originals separate. Complete copy includes art. Abstract excludes citations and abbreviations."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原创研究≤7500词，讨论≤2500词；摘要≤250词、关键词≤3，文献≤50。",
+        "en": "Original articles ≤7,500 words, discussions ≤2,500; abstract ≤250 words, ≤3 keywords and ≤50 references."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页短题名最多50字符。",
+        "en": "Short running head, at most 50 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

@@ -21,6 +21,7 @@
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false)
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set block(width:100%,above:8.7pt,below:8.7pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)):set block(below:29.4pt)
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):h=>context{

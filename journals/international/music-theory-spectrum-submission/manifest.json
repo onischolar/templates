@@ -1,0 +1,164 @@
+{
+  "id": "music-theory-spectrum-submission",
+  "name": {
+    "zh": "Music Theory Spectrum 投稿稿",
+    "en": "Music Theory Spectrum Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Music Theory Spectrum 初投稿合并PDF，含谱例图件、Chicago16作者年及独立投稿信。",
+    "en": "Single-PDF submissions to Music Theory Spectrum, with examples, Chicago 16 author-date, and separate cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/music-theory-spectrum-submission/citation.csl",
+  "reference": {
+    "label": "Music Theory Spectrum Instructions to Authors",
+    "url": "https://academic.oup.com/mts/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "匿名正文启用匿名，投稿信具名；正文单PDF含图表与谱例，媒体原件并交。",
+        "en": "Enable blind review for submission PDF with all examples and artwork. Named cover letter separate; supply media originals."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "通常5000–10000词，摘要25–100词。",
+        "en": "Normally 5,000–10,000 words; abstract 25–100 words."
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "artwork_position": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork position"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文中",
+          "en": "In text"
+        },
+        "end": {
+          "zh": "文末",
+          "en": "At end"
+        }
+      },
+      "description": {
+        "zh": "两种均为单份合并PDF，包含全部图表和例图。",
+        "en": "Both produce one PDF with all figures, tables and examples."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "music-examples",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}
