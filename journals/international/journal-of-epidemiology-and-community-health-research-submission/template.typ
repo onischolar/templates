@@ -37,7 +37,7 @@
       if p==none{return f}
       let n=counter(figure.where(kind:image)).at(f.location()).first()
       pdf.artifact([#metadata((title:p.title,translated:p.translated,note:p.note,n:n,numbering:f.numbering,supplement:f.supplement,footnotes:p.footnotes))<submission-art>])
-      [Figure #numbering(f.numbering,n) is submitted separately. Select Export mode → Separate artwork.]
+      [Figure #numbering(f.numbering,n) is submitted separately.]
     }
     body
   }
@@ -243,7 +243,7 @@
     refs()
     if mode in ("manuscript","revision") {replay-art()}
     if has(s("figures")) {
-      if mode in ("manuscript","revision") { block(above:8pt)[Figures are submitted separately. Select Export mode → Separate artwork.] }
+      if mode in ("manuscript","revision") { block(above:8pt)[Figures are submitted separately.] }
       else { s("figures"); parbreak() }
     }
     field([Figure legends],s("figure-legends"))
@@ -252,8 +252,8 @@
       if mode=="complete" {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

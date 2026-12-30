@@ -63,7 +63,9 @@
     if has(g("word_count")) { block([Word count: #g("word_count")]) }
     if has(g("short_title")) { block([Short title: #g("short_title")]) }
     section("Contact details","contact-details")
-    section("Author note","author-note")
+    let moved=authors.filter(a=>has(a.at("present_address",default:"")))
+    if moved.len()>0 {heading(numbering:none)[Author note]; for a in moved {block([#a.name is now at #a.present_address.])}; if available("author-note"){s("author-note")}}
+    else {section("Author note","author-note")}
   }
   let refs() = {
     if available("bibliography") or available("bib_manual") {
@@ -159,6 +161,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
   }
 }

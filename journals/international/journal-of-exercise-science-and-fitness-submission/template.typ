@@ -125,7 +125,7 @@
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has(s("supporting-information")){
       if mode=="complete"{pagebreak(weak:true);section("supporting-information","Supplementary material")}
-      else{part-label(oni-export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{part-label(oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}
     }
   }
   if mode=="supplement"{

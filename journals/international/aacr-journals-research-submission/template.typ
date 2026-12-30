@@ -9,6 +9,7 @@
     if x==none{default}else{x}
   }
   let journal=m("journal",default:"Cancer Research")
+  let output=m("document_part",default:"main")
   let blind=m("is_blind",default:false)
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
@@ -25,7 +26,7 @@
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:2):set text(style:"italic")
   show heading:set block(sticky:true,above:15.6pt,below:15.6pt)
-  set par.line(numbering:"1",numbering-scope:"document",number-clearance:8pt)
+  set par.line(numbering:if m("line_numbers",default:true) and output!="supplement"{"1"}else{none},numbering-scope:"document",number-clearance:8pt)
   set figure(gap:6pt)
   show figure.where(kind:image):set figure(supplement:[Fig.],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
@@ -38,6 +39,25 @@
   show footnote.entry:set par.line(numbering:none)
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
+  let supp()={
+    heading(numbering:none,[Supplementary Material])
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    show figure.where(kind:image):set figure(supplement:[Supplementary Fig.],numbering:n=>[S#n])
+    show figure.where(kind:table):set figure(supplement:[Supplementary Table],numbering:n=>[S#n])
+    s("supplementary")
+  }
+  if output=="supplement"{
+    if has(m("title")){block(width:100%,below:15.6pt,strong(m("title")))}
+    if not blind and authors.len()>0{block(width:100%,authors.map(a=>a.at("name",default:"")).join(", "))}
+    supp()
+    if has(s("bibliography")){
+      heading(numbering:none,[References])
+      render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
+    }
+    return
+  }
+
   if has(m("title")) or authors.len()>0{
     if has(m("title")){block(width:100%,below:15.6pt,strong(m("title")))}
     field("Article type:",m("article_type"))
@@ -50,7 +70,15 @@
       }
       for (i,u) in orgs.enumerate(){block(width:100%,[#super(str(i+1))#u])}
       field("Running title:",m("running_title"))
+      for a in authors{
+        if has(a.at("present_address",default:"")){field("Present address:",[#a.name: #a.present_address])}
+        if has(a.at("note",default:"")){field("Author note:",[#a.name: #a.note])}
+      }
       if has(s("equal-contribution")){s("equal-contribution")}
+      else{
+        let equal=authors.filter(a=>a.at("equal_contribution",default:false))
+        if equal.len()>1{field("Equal contribution:",[#equal.map(a=>a.name).join(", ") contributed equally.])}
+      }
       for a in contacts{
         let i=authors.position(x=>x==a)
         let addr=m("correspondence_address")
@@ -145,12 +173,13 @@
     s("appendix")
   }
   if has(s("supplementary")){
-    pagebreak(weak:true)
-    heading(numbering:none,[Supplementary Material])
-    counter(figure.where(kind:image)).update(0)
-    counter(figure.where(kind:table)).update(0)
-    show figure.where(kind:image):set figure(supplement:[Supplementary Fig.],numbering:n=>[S#n])
-    show figure.where(kind:table):set figure(supplement:[Supplementary Table],numbering:n=>[S#n])
-    s("supplementary")
+    if output=="complete"{
+      pagebreak(weak:true)
+      supp()
+    }else{
+      let lang=meta.at("lang",default:"en")
+      let notice=if lang in ("zh-TW","zh-HK","zh-Hant"){[補充材料另交。]}else if meta.at("lang_code",default:"en")=="zh"{[补充材料另交。]}else{[Supplementary material is supplied separately.]}
+      block(width:100%,above:6pt,text(style:"italic",notice))
+    }
   }
 }

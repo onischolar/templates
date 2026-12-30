@@ -1,0 +1,87 @@
+{
+  "id": "brodogradnja-submission",
+  "name": {
+    "zh": "《造船》投稿稿",
+    "en": "Brodogradnja Submission"
+  },
+  "description": {
+    "zh": "英文研究论文投稿稿，按期刊现行 Word 版式，图表正文内排，另有投稿信。",
+    "en": "English research manuscript with journal layout, inline figures and tables, and a separate cover letter."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brodogradnja-submission/citation.csl",
+  "reference": {
+    "label": "Brodogradnja Article Template",
+    "url": "https://hrcak.srce.hr/upute/obrazac_clanak_en_Brodogradnja.docx"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "cover",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "正文、图表、参考文献和附录合为主稿；投稿信另交。",
+        "en": "Main manuscript includes figures, tables, references and appendices. Export the cover letter separately."
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 分类号",
+        "en": "UDC code"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "contact-details",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

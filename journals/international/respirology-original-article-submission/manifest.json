@@ -1,0 +1,278 @@
+{
+  "id": "respirology-original-article-submission",
+  "name": {
+    "zh": "《呼吸病学》原创研究投稿",
+    "en": "Respirology Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Respirology 原创及综述，含摘要前要点、文末原生表图与图题、支持材料。",
+    "en": "Original articles and reviews for Respirology, with a pre-abstract summary, end tables and figures, and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/14401843/homepage/forauthors.html",
+    "label": "Respirology Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末自动排表、图及图题；支持材料和图摘独立，完整核对稿保全部。",
+        "en": "Main manuscript contains end tables and figures with legends. Supporting information and graphical abstract are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures with legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "default": ""
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "default": ""
+    },
+    "registration_site": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册机构",
+        "en": "Clinical trial registry"
+      },
+      "default": ""
+    },
+    "registration_id": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration number"
+      },
+      "default": ""
+    },
+    "registration_date": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册日期",
+        "en": "Trial registration date"
+      },
+      "default": ""
+    },
+    "prospero_id": {
+      "type": "string",
+      "label": {
+        "zh": "PROSPERO 注册号",
+        "en": "PROSPERO registration"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        }
+      },
+      "description": {
+        "zh": "原创摘要≤250词四段、要点<50词；综述及系统综述摘要≤250词非结构。",
+        "en": "Original: structured abstract up to 250 words and summary under 50. Reviews: unstructured abstract up to 250 words."
+      }
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Study type"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "clinical-trial"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "其他",
+          "en": "Other study"
+        },
+        "clinical-trial": {
+          "zh": "临床试验",
+          "en": "Clinical trial"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无冲突",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "已确认所有作者均无利益冲突时选择无；否则填写利益冲突声明。",
+        "en": "Select None declared only if all authors have confirmed no conflicts; otherwise enter the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "summary",
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "preprint-presentation",
+    "collaborators",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "rich-media-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "coi_status",
+      "registration_site",
+      "registration_id",
+      "registration_date",
+      "prospero_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "preprint-presentation",
+      "collaborators"
+    ]
+  }
+}

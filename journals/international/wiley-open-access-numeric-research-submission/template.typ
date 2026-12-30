@@ -65,7 +65,11 @@
       for u in units(a) {u;parbreak()}
       if has(a.at("email",default:"")) {pair(if a.at("corresponding",default:false) {[Correspondence]}else{[Email]},a.email)}
       if has(a.at("orcid",default:"")) {pair([ORCID],a.orcid)}
+      if has(a.at("present_address",default:"")) {pair([Present address],a.present_address)}
+      if has(a.at("note",default:"")) {pair([Author note],a.note)}
     }
+    let equal=authors.filter(a=>a.at("equal_contribution",default:false))
+    if equal.len()>1{pair([Equal contribution],[#equal.map(a=>a.name).join(", ") contributed equally.])}
   }
   let appendix() = context {
     if has(s("appendix")) {
@@ -119,17 +123,18 @@
       field([CRediT],s("credit"))
     }
     field([Declaration of AI use],s("ai-disclosure"))
-    if named {field([Acknowledgments],s("acknowledgements"))}
+    if named and not meta.at("ack_after_displays",default:false){field([Acknowledgments],s("acknowledgements"))}
     field([Tables],s("tables"))
     field([Figures],s("figures"))
     field([Figure legends],s("figure-legends"))
     appendix()
+    if named and meta.at("ack_after_displays",default:false){field([Acknowledgments],s("acknowledgements"))}
     let extra=has(s("supplementary")) or has(s("supplementary-references"))
     if has(s("supplementary-description")) or extra {
       heading(numbering:none)[Supplementary material]
       if has(s("supplementary-description")) {s("supplementary-description");parbreak()}
       if extra and mode!="complete" {
-        [Export the supplementary material separately using Export mode → Separate supplement, then upload the resulting file.]
+        [Supplementary material is supplied separately.]
         parbreak()
       }
     }

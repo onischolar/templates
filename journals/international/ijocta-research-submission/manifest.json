@@ -1,0 +1,255 @@
+{
+  "id": "ijocta-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《优化与控制国际期刊》投稿稿",
+    "en": "IJOCTA Research Submission"
+  },
+  "description": {
+    "zh": "IJOCTA双栏研究投稿稿，AMA上标引用，另导出题名页及后置声明、投稿信、补充材料。",
+    "en": "IJOCTA two-column research manuscript with AMA superscript citations, separate title and declarations, cover letter and supplement."
+  },
+  "reference": {
+    "label": "IJOCTA Instructions for Authors",
+    "url": "https://accscience.com/journal/IJOCTA/instructions"
+  },
+  "citationStyle": "american-medical-association",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title and back matter"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "题名页及后置声明、投稿信、补充材料按所选文件单独导出。",
+        "en": "Export the title and back matter, cover letter or supporting materials as separate documents."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review",
+        "Perspective",
+        "Letter to Editor",
+        "Editorial"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Perspective": {
+          "zh": "视角",
+          "en": "Perspective"
+        },
+        "Letter to Editor": {
+          "zh": "致编辑信",
+          "en": "Letter to Editor"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过50字符，含空格。",
+        "en": "Up to 50 characters including spaces."
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "zh": "数学分类号",
+        "en": "AMS classification"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写适用的AMS分类号。",
+        "en": "Enter applicable AMS subject classification codes."
+      }
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献作者",
+        "en": "Equal contributors"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写确属共同等量贡献的作者姓名。",
+        "en": "Names of authors who contributed equally."
+      }
+    },
+    "funding_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    },
+    "conflicts_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理审批不适用",
+        "en": "Ethics approval not applicable"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    },
+    "consent_na": {
+      "type": "boolean",
+      "label": {
+        "zh": "发表同意不适用",
+        "en": "Consent not applicable"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "label": {
+        "zh": "数据声明不适用",
+        "en": "Data not applicable"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    },
+    "ai_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "未使用人工智能工具",
+        "en": "No AI tools used"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在该陈述符合实际时勾选。",
+        "en": "Select only if this statement is true."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "further-disclosure",
+    "further-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "equal_contributors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "further-disclosure",
+      "author-biographies",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

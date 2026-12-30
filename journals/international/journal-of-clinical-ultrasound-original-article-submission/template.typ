@@ -226,7 +226,7 @@
     if not named or main-content{title()}
     abstract-page()
     if mode=="complete"{graphical()}
-    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately.];parbreak()}
     capture(combined())
     declarations()
     refs()
@@ -239,6 +239,6 @@
       field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement()}
-    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("supplementary")) or has(s("supplementary-caption")){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

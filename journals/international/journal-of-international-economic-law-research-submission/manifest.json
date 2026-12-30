@@ -25,6 +25,7 @@
       },
       "options": [
         "manuscript",
+        "title",
         "revision",
         "tables",
         "figures",
@@ -65,13 +66,17 @@
         "figures": {
           "en": "Separate artwork",
           "zh": "图片分件"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Author title page"
         }
       },
       "default": "manuscript",
       "setup": true,
       "description": {
-        "en": "Initial manuscript permits inline artwork; revision uses separate tables and figures. Abstract under 200 words.",
-        "zh": "初稿正文含图表；复审主稿的图表另件。摘要少于200词。"
+        "zh": "JIEL初稿正文含图表、复审另件；JFR主稿表在文末，附录另交。摘要少于200词。",
+        "en": "JIEL initial manuscript embeds artwork; revision uses separate art. JFR keeps final tables and separate appendices."
       }
     },
     "word_count": {
@@ -101,6 +106,53 @@
         "en": "Postal address",
         "zh": "通信地址"
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "适用期刊",
+        "en": "Journal format"
+      },
+      "options": [
+        "jiel",
+        "jfr"
+      ],
+      "optionLabels": {
+        "jiel": {
+          "zh": "国际经济法学刊（JIEL）",
+          "en": "Journal of International Economic Law"
+        },
+        "jfr": {
+          "zh": "金融监管学刊（JFR）",
+          "en": "Journal of Financial Regulation"
+        }
+      },
+      "default": "jiel",
+      "setup": true,
+      "description": {
+        "zh": "JFR主稿各表文末另页、图原位、附录并入独立补材；JIEL保原版。",
+        "en": "JFR places each table on a final page, artwork inline and appendices in the supplement; JIEL retains its original format."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classifications"
+      },
+      "default": ""
+    },
+    "joint_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者声明",
+        "en": "Joint authorship statement"
+      },
+      "description": {
+        "zh": "如需说明共同第一作者，填写实际声明。",
+        "en": "Enter the joint first-author statement if applicable."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -150,7 +202,8 @@
     "privateFields": [
       "telephone",
       "fax",
-      "correspondence_address"
+      "correspondence_address",
+      "joint_authorship"
     ]
   }
 }

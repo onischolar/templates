@@ -1,0 +1,179 @@
+{
+  "id": "obesity-reviews-review-submission",
+  "name": {
+    "zh": "《肥胖评论》综述投稿",
+    "en": "Obesity Reviews Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Obesity Reviews 综述，双倍行距、正式返修图表独立、实践要点与图形摘要。",
+    "en": "Review manuscripts for Obesity Reviews, double spaced with practitioner points, separate revision artwork and graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/1467789x/homepage/forauthors.html",
+    "label": "Obesity Reviews Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿含文末图表及图表题，返修图表独交；补材、图摘另交。",
+        "en": "Initial manuscript contains end figures/tables and legends; revision artwork and tables, supporting information, and graphic are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revision manuscript"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "practitioner-points",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "permissions"
+    ]
+  }
+}

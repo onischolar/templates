@@ -1,0 +1,137 @@
+{
+  "id": "polyoxometalates-research-submission",
+  "name": {
+    "zh": "Polyoxometalates 研究论文投稿",
+    "en": "Polyoxometalates research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Polyoxometalates 研究论文投稿，双栏正文、作者简介、图文摘要、独立补充材料和投稿信。",
+    "en": "For Polyoxometalates research articles with two-column text, biographies, graphical summary, separate supplement and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polyoxometalates-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Polyoxometalates Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1556556375104610305&issn=2957-9821"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "电子补充材料",
+          "en": "Electronic supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿含内嵌图表、作者简介与图文摘要；电子补充材料和投稿信另交。",
+        "en": "Main includes figures, biographies and graphical abstract. Submit the cover letter and electronic supplement separately."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "not-filled",
+      "options": [
+        "not-filled",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "not-filled": {
+          "zh": "未填写",
+          "en": "Not filled"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Statement supplied"
+        }
+      },
+      "description": {
+        "zh": "所有稿件须声明利益冲突；无利益冲突时选择无，否则填写相关声明。",
+        "en": "A declaration is required. Select none only when no competing interests exist; otherwise supply the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "abstract",
+    "body",
+    "experimental-methods",
+    "notation",
+    "conclusion",
+    "schemes",
+    "figures",
+    "tables",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "supporting-note",
+    "bibliography",
+    "appendix",
+    "author-biography",
+    "graphical-abstract",
+    "graphical-summary",
+    "supplementary-information",
+    "supplementary-caption",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "cover-letter",
+      "author-biography"
+    ],
+    "privateFields": []
+  }
+}

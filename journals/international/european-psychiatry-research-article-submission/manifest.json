@@ -1,0 +1,270 @@
+{
+  "id": "european-psychiatry-research-article-submission",
+  "name": {
+    "zh": "《欧洲精神病学》研究论文投稿",
+    "en": "European Psychiatry Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 European Psychiatry 研究及综述、观点稿，双倍行距与行号、图表独立。",
+    "en": "Research articles, reviews and viewpoints for European Psychiatry, double spaced and line numbered, with separate figures and tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-psychiatry-research-article-submission/citation.csl",
+  "reference": {
+    "url": "https://www.cambridge.org/core/journals/european-psychiatry/information/author-instructions/preparing-your-materials",
+    "label": "European Psychiatry Preparing your Materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正式主稿图、表、补材另交，完整核对稿保全部；可独立题页。",
+        "en": "Formal main manuscript has separate figures, tables and supplement. Complete copy contains all; title page can be exported independently."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures with legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "viewpoint",
+        "policy",
+        "guidance"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述/荟萃分析",
+          "en": "Review / meta-analysis"
+        },
+        "viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        },
+        "policy": {
+          "zh": "EPA政策论文（获准）",
+          "en": "EPA Policy Paper (authorized)"
+        },
+        "guidance": {
+          "zh": "EPA指南论文（获准）",
+          "en": "EPA Guidance Paper (authorized)"
+        }
+      },
+      "description": {
+        "zh": "研究/综述250词四段；EPA政策/指南250词非结构，限获准作者。",
+        "en": "Research/review: structured 250-word abstract; EPA policy/guidance: unstructured 250-word abstract, authorized authors only."
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无冲突",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "已确认所有作者均无利益冲突时选择无；否则填写利益冲突声明。",
+        "en": "Select None declared only if all authors have confirmed no conflicts; otherwise enter the statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "确认无资助才选择无；否则填写资助声明。",
+        "en": "Select No funding only if confirmed; otherwise provide the funding statement."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "现行须知要求短题名不少于45字符（含空格）。",
+        "en": "Current guidelines specify at least 45 characters including spaces."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿须保留行号；关掉仅用于完整核对及严格无障碍导出。",
+        "en": "Line numbering is required for submission; turn off only for complete or strict-accessibility checks."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "coi_status",
+      "funding_status"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "ai-methods",
+      "cover-letter"
+    ]
+  }
+}

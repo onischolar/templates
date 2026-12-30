@@ -1,0 +1,139 @@
+{
+  "id": "light-advanced-manufacturing-research-submission",
+  "name": {
+    "zh": "Light: Advanced Manufacturing 论文投稿稿",
+    "en": "Light: Advanced Manufacturing Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Light: Advanced Manufacturing 研究论文及综述，支持初投原位图表、修订稿及独立投稿信与补充材料。",
+    "en": "For Light: Advanced Manufacturing articles and reviews, with inline initial submission, revision and separate cover letter and supplement."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Light: Advanced Manufacturing Instructions for Authors",
+    "url": "https://www.light-am.com/news/guidance.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/light-advanced-manufacturing-research-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投图表原位；修订稿图件另交，文末附图说明与表格。",
+        "en": "Initial submission: inline artwork. Revision: original figures separately; figure legends and tables at the end."
+      },
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "cover",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修订稿",
+          "en": "Revision manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": "Telephone number including the country code, e.g. +1 555 0100."
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者地址",
+        "en": "Corresponding author address"
+      },
+      "description": "Full correspondence address including postal code."
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Normally no more than 50 characters."
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信作者传真",
+        "en": "Corresponding author fax"
+      },
+      "description": "Fax with country code."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_phone",
+      "corresponding_address",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "methods",
+    "code-availability",
+    "data-availability",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplementary-information",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "supplement-summary"
+  ]
+}

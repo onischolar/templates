@@ -1,0 +1,147 @@
+{
+  "id": "risk-analysis-submission",
+  "name": {
+    "zh": "《风险分析》投稿稿",
+    "en": "Risk Analysis Submission"
+  },
+  "description": {
+    "zh": "双盲研究投稿稿，Letter纸、双倍行距、一英寸边距、独立题名页及摘要页，APA引文。",
+    "en": "Double-blind manuscript with US Letter, double spacing, one-inch margins, separate title and abstract pages, and APA references."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Risk Analysis Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15396924/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "主稿的题名、摘要和正文分开起页；另可导出具名题名页或补充材料。",
+        "en": "Title, abstract and main text begin on separate pages. Export author title pages or supporting material independently."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认没有利益冲突",
+          "en": "Confirm none"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无专项资助",
+          "en": "Confirm no specific funding"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

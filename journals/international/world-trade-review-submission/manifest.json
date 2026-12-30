@@ -1,0 +1,147 @@
+{
+  "id": "world-trade-review-submission",
+  "name": {
+    "zh": "《世界贸易评论》投稿稿",
+    "en": "World Trade Review Submission"
+  },
+  "description": {
+    "zh": "芝加哥著者—出版年制投稿稿，具名题名页、三级标题编号，正文内排图表及独立在线补充材料。",
+    "en": "Chicago author–date manuscript with a separate author title page, numbered headings, inline artwork and online supplements."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "World Trade Review Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/world-trade-review/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "主稿含正文、图表及印刷附录；另可导出题名页和在线补充材料。",
+        "en": "Main manuscript includes inline artwork and print appendices. Export the author title page and online supplement separately."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认没有利益冲突",
+          "en": "Confirm none"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无专项资助",
+          "en": "Confirm no specific funding"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

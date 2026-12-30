@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let s(k) = slots.at(if (meta.is_blind) and k in ("data-availability",) {k+"-blind"} else {k}, default: [])
+  let s(k) = slots.at(if (meta.is_blind) and k in ("data-availability","ai-declaration","competing-interests") {k+"-blind"} else {k}, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let a = if meta.is_blind { () } else { meta.authors }
@@ -32,7 +32,7 @@
       if has(s("contact-details")) { s("contact-details");parbreak() }
       for x in a {
         if has(x.at("email", default:"")) {
-          block(width:100%,x.email)
+          block(width:100%,if x.at("corresponding",default:false){[Corresponding author: #x.name, #x.email]}else{x.email})
         }
       }
     }
@@ -68,7 +68,7 @@
   if part in ("preview","main") {
     if has(meta.title) {block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0 {
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}#if g("corresponding_mark",d:false) and x.at("corresponding",default:false){super("*")}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}#if g("corresponding_mark",d:false) and x.at("corresponding",default:false){super("*")}#if has(x.at("note",default:"")) or has(x.at("present_address",default:"")){footnote([#x.at("note",default:"")#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     if not meta.is_blind{contact()}
@@ -107,13 +107,13 @@
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})
     if part == "main" {
       if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Supplied separately.]))
       }
       if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission — export Document output → Graphical abstract.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Supplied separately.]))
       }
       if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Supplied separately.]))
       }
     }
   }

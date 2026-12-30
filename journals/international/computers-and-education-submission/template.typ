@@ -47,13 +47,14 @@
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
 
     if authors.len()>0 {
-      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}]).join([, ]))
+      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]).join([, ]))
       for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
       for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false)) {
         block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if has(a.at("email",default:"")){[: #a.email]}])
         if has(a.at("address",default:"")){block(a.address)}
       }
     }
+    if has(g("correspondence_address")){block([Correspondence address: #g("correspondence_address")])}
     if has(g("word_count")) { block([Word count: #g("word_count")]) }
     if has(g("short_title")) { block([Short title: #g("short_title")]) }
     section("Contact details","contact-details")
@@ -126,27 +127,73 @@
     first-title(t:[Supplementary material])
     first-title()
     s("supplement")
+    section("Supplementary file captions","supplementary-caption")
     appendix()
   }
 
+  let capture(body)={
+    show figure.where(kind:image): f=>context{
+      let p=oni-parts(f)
+      if p!=none {
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}
+        pdf.artifact([#metadata((n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<artwork-export>])
+      }
+    }
+    show table:t=>none
+    show figure.where(kind:table):none
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<hidden-source-note>])}
+    pdf.artifact(body)
+  }
+  let artwork(legends:false)=context{
+    for (i,x) in query(<artwork-export>).map(m=>m.value).enumerate(){
+      if not legends and i>0{pagebreak(weak:true)}
+      if not legends{align(center,x.body)}
+      if x.n!=none or x.title!=none{block(width:100%,above:6pt,sticky:true,[#x.supplement #x.n. #if x.title!=none{x.title}])}
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      if not legends{x.footnotes}
+    }
+  }
+  let figures-only(body)={
+    show figure.where(kind:image):set figure(alt:"Figure supplied separately")
+    show figure.where(kind:image):f=>context{
+      let p=oni-parts(f)
+      block(width:100%,breakable:true,{
+        if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
+        else if f.caption!=none{block(width:100%,sticky:true,f.caption)}
+        parbreak()
+        text(style:"italic",[Figure supplied as a separate artwork file.])
+      })
+    }
+    body
+  }
   if mode=="title" {first-title(); if named {ident();private()}}
+  else if mode in ("figures","captions"){
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context{if not query(<hidden-source-note>).any(m=>m.value==e.note.location()){e}}
+    if mode=="captions"{section("Additional figure captions","figure-legends")}
+    capture({s("body");s("tables");s("figures");appendix()})
+    artwork(legends:mode=="captions")
+  }
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
-  else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
+  else if mode=="graphical-abstract"{set page(width:13cm,height:5cm,margin:0pt,numbering:none);show image:set image(width:100%,height:100%,fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
   else {
     if mode!="manuscript" or g("manuscript_title",d:"show")!="omit" {first-title()}
     if named{ident()}
     abstract()
     section("Educational relevance and implications statement","educational-relevance")
-      flow(s("body"))
-      appendix()
+    let manuscript()={flow(s("body"));s("tables");s("figures");appendix()}
+    if mode=="manuscript" and g("figures_placement",d:"embedded")=="separate"{figures-only(manuscript())}else{manuscript()}
+    section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
     ai-statement()
     refs()
-    if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
+    if mode=="review-copy" {section("Supplementary material","supplement");section("Supplementary file captions","supplementary-caption");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
   }
 
   // Non-empty sections left out of a submission variant must remain findable.
@@ -155,6 +202,7 @@
   if meta.at("document_part",default:"manuscript")=="manuscript" {
     let lang=meta.at("lang",default:"en-US")
     let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
+    if omitted-slot("supplementary-caption"){omission-notice([Supplementary file captions are supplied with the separate supplement.])}
     if omitted-slot("supplement") {omission-notice(localized("Supplementary material is not included in this manuscript.","本稿件不包含补充材料。","本稿件不包含補充資料。"))}
     if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately.","研究亮点需单独提交。","研究亮點需獨立提交。"))}
     if omitted-slot("graphical-abstract") {omission-notice(localized("The graphical abstract is submitted separately.","图形摘要需单独提交。","圖形摘要需獨立提交。"))}

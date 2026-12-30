@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-zhejiang-university-science-b-en-initial-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《浙江大学学报（英文版）B辑》初投稿",
+    "en": "Journal of Zhejiang University–SCIENCE B Initial Submission"
+  },
+  "description": {
+    "zh": "适用于浙江大学学报英文B辑初投稿，含独立题页、双盲主稿及结构摘要。",
+    "en": "JZUS-B initial research submissions with separate title page, double-blind main file and structured abstract."
+  },
+  "reference": {
+    "label": "JZUS-B Author Guidelines for Submission",
+    "url": "https://jzus.zju.edu.cn/manuscript.php?journal=jzus-b"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-zhejiang-university-science-b-en-initial-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "题页附已填写的官方披露表，主稿具名或匿名由匿名开关决定。",
+        "en": "Attach the completed official disclosure to the title page. The anonymity switch controls identity in the main manuscript."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Corresponding author’s full postal address."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "disclosure_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "披露表 PDF",
+        "en": "Disclosure form PDF"
+      },
+      "description": {
+        "zh": "官方披露表填妥后另存为 PDF，附在题页末。",
+        "en": "Completed official Disclosure Form, saved as PDF and appended to the title page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics",
+    "competing-interests",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "disclosure_pdf"
+    ]
+  }
+}

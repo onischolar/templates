@@ -5,8 +5,8 @@
     "en": "Optica Universal Journal Manuscript"
   },
   "description": {
-    "zh": "适用于 Optica、Optics Express、Applied Optics、JOSA A/B 等采用 Optica 通用模板的期刊投稿。",
-    "en": "For submissions to Optica, Optics Express, Applied Optics, JOSA A/B, and other journals using the Optica Universal Template."
+    "zh": "适用于 Optica、Optics Express、Applied Optics、JOSA A/B 等采用 Optica 通用模板的期刊投稿，含 AOP 作者简介。",
+    "en": "Submissions using the Optica Universal Template, including author biographies for Advances in Optics and Photonics."
   },
   "class": "article",
   "category": "journal",
@@ -44,6 +44,10 @@
       "label": {
         "zh": "如实填写具名稿的利益冲突声明",
         "en": "disclosures for the named manuscript"
+      },
+      "description": {
+        "zh": "利益冲突声明；无冲突时填写相应声明。",
+        "en": "Enter the conflict of interest statement. State no conflicts if applicable."
       }
     },
     "anonymous_disclosures": {
@@ -60,7 +64,10 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "Data availability statement for the named manuscript, with links if applicable"
+      "description": {
+        "zh": "数据可用性声明及相应链接。",
+        "en": "Enter the data availability statement, with links if applicable."
+      }
     },
     "anonymous_data_availability": {
       "type": "string",
@@ -84,6 +91,38 @@
       "label": {
         "zh": "显示审稿用连续行号",
         "en": "Show continuous manuscript line numbers"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "aop",
+        "jocn"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "其他 Optica 期刊",
+          "en": "Other Optica journals"
+        },
+        "aop": {
+          "zh": "Advances in Optics and Photonics",
+          "en": "Advances in Optics and Photonics (AOP)"
+        },
+        "jocn": {
+          "zh": "Journal of Optical Communications and Networking",
+          "en": "Journal of Optical Communications and Networking (JOCN)"
+        }
+      },
+      "description": {
+        "zh": "AOP须附作者简介和照片。JOCN的声明与简介可选。",
+        "en": "AOP requires author biographies and portraits. JOCN permits optional disclosures, data statement and biographies."
       }
     }
   },
@@ -109,7 +148,8 @@
     "body",
     "appendix",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "biography"
   ],
   "requires": "0.18.4"
 }

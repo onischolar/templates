@@ -1,0 +1,141 @@
+{
+  "id": "sociological-theory-research-submission",
+  "name": {
+    "en": "Sociological Theory Research Manuscript",
+    "zh": "《社会学理论》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Sociological Theory, ASA 7 references, separate abstract, endnotes and end-matter displays.",
+    "zh": "适用于《社会学理论》研究论文，ASA 7 引文格式，含独立摘要页、尾注及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "Sociological Theory Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/STX"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research manuscript ≤14,500 words inclusive; abstract <150 words. Anonymous setting controls author identity, not export part.",
+        "zh": "全文不超过14500词，摘要少于150词。匿名开关只控制身份，导出部分另选。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过60个字符。",
+        "en": "Short running title, up to 60 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count including notes, references, appendices, figures and tables.",
+        "zh": "全文字数，含注释、书目、附录及图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address"
+    ]
+  }
+}

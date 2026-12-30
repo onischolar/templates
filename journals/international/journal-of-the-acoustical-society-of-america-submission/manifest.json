@@ -1,0 +1,178 @@
+{
+  "id": "journal-of-the-acoustical-society-of-america-submission",
+  "name": {
+    "zh": "《美国声学学会会刊》论文投稿稿",
+    "en": "Journal of the Acoustical Society of America Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JASA 研究论文的作者—年份参考文献稿，含双倍行距、连续行号及独立补材和投稿信。",
+    "en": "JASA research manuscripts in the permitted bibliographic author–year style, with double spacing, line numbering and separate supplementary material or cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-acoustical-society-of-america-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "JASA Information for Contributors",
+    "url": "https://pubs.aip.org/asa/jasa/pages/manuscript"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "返修信",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "初投PDF可用正文，返修须提供编辑源文件及原图、补材。",
+        "en": "Initial PDF includes art. Revisions require editable source files, original artwork and supplements."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "正式投稿必须有行号。",
+        "en": "Line numbers are required in the submission."
+      }
+    },
+    "special_issue": {
+      "type": "string",
+      "label": {
+        "zh": "专刊题名",
+        "en": "Special issue title"
+      },
+      "description": {
+        "zh": "如稿件属于专刊，填专刊正式题名。",
+        "en": "Enter the special issue title if applicable."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "letter",
+        "review",
+        "tutorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "letter": {
+          "zh": "致编者短文",
+          "en": "Letter to editor"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "tutorial": {
+          "zh": "教程",
+          "en": "Tutorial"
+        }
+      },
+      "description": {
+        "zh": "研究、综述和教程摘要≤200词，短文≤100词。",
+        "en": "Abstract limit: 200 words for research, review and tutorial; 100 for letters."
+      }
+    },
+    "include_contents": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": {
+        "zh": "仅长综述或教程可加入目录。",
+        "en": "For longer reviews and tutorials."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "conclusion",
+    "supplementary-material",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "notes",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-approval",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "response-to-reviewers"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "earthquake-science-submission",
+  "name": {
+    "zh": "《地震科学》投稿稿",
+    "en": "Earthquake Science Submission"
+  },
+  "description": {
+    "zh": "研究论文投稿稿，12点正文、摘要前关键点、独立具名题页及补材，著者年引文。",
+    "en": "Research manuscript with 12-point text, key points before the abstract, a separate author title page and author–year citations."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/earthquake-science-submission/citation.csl",
+  "reference": {
+    "label": "Earthquake Science Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/earthquake-science/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "双盲投稿用匿名主稿和具名题页；图表在正文，补充信息另交。",
+        "en": "For double-anonymized review, export the anonymous main and named title page. Figures and tables stay in the main file."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充信息",
+          "en": "Supplementary information"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认没有利益冲突",
+          "en": "Confirm none"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "key-points",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

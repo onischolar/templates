@@ -194,11 +194,11 @@
     context{if query(<submission-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){heading(numbering:none)[Figure captions]}}
     if has(s("figure-legends")){s("figure-legends");parbreak()}
     if mode in ("complete","submission"){replay(image);field([Figures],s("figures"))}
-    else if has(s("figures")){[Figures are submitted separately. Select Export mode → Separate figures.]}
+    else if has(s("figures")){[Figures are submitted separately.]}
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{[Supplementary material is submitted separately.]}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }

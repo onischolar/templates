@@ -1,0 +1,159 @@
+{
+  "id": "admet-and-dmpk-research-submission",
+  "name": {
+    "zh": "ADMET and DMPK 研究论文投稿稿",
+    "en": "ADMET and DMPK Research Article"
+  },
+  "description": {
+    "zh": "适用于 ADMET and DMPK 原创研究论文投稿，含结构摘要、声明、图形摘要及独立投稿信。",
+    "en": "For ADMET and DMPK research submissions with structured abstract, declarations, graphical abstract and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "ADMET and DMPK Author Guidelines",
+    "url": "https://pub.iapchem.org/ojs/index.php/admet/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/admet-and-dmpk-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "图形摘要另交 16:9、至少 800 × 450 像素、300 dpi 的 PNG 或 JPG 原图。",
+        "en": "Submit the original 16:9 graphical abstract separately as PNG/JPG, at least 800 × 450 pixels and 300 dpi."
+      },
+      "options": [
+        "main",
+        "preview",
+        "cover",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多五个英文单词。",
+        "en": "At most five words."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Original scientific paper",
+      "options": [
+        "Original scientific paper",
+        "Review",
+        "Feature article",
+        "Short communication",
+        "Note"
+      ]
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding phone"
+      },
+      "description": {
+        "zh": "含国家或地区代码，例如 +1 555 0188。",
+        "en": "Include country or region code, e.g., +1 555 0188."
+      },
+      "default": ""
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者传真",
+        "en": "Corresponding fax"
+      },
+      "description": {
+        "zh": "含国家或地区代码。",
+        "en": "Include country or region code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "conclusion",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "appendix",
+    "bibliography",
+    "cover-letter",
+    "reviewer-suggestions",
+    "graphical-abstract",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "informed-consent",
+      "consent-for-publication",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

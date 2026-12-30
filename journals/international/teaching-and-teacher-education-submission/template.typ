@@ -52,7 +52,7 @@
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
 
     if authors.len()>0 {
-      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}]).join([, ]))
+      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]).join([, ]))
       for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
       for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false)) {
         block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if has(a.at("email",default:"")){[: #a.email]}])

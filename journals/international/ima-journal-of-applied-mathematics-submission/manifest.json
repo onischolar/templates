@@ -1,0 +1,112 @@
+{
+  "id": "ima-journal-of-applied-mathematics-submission",
+  "name": {
+    "zh": "《IMA 应用数学杂志》论文投稿稿",
+    "en": "IMA Journal of Applied Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "适用于《IMA 应用数学杂志》的研究论文及独立补材、投稿信。正文版心 126 × 195 mm，篇末附图表题名。",
+    "en": "Research manuscripts for IMA Journal of Applied Mathematics, with 126 × 195 mm text area, appended caption lists and separate supplementary material and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ima-journal-of-applied-mathematics-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IMA Journal of Applied Mathematics: Instructions to Authors",
+    "url": "https://academic.oup.com/imamat/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "投稿正文、完整核对稿、独立补充材料或投稿信。",
+        "en": "Main manuscript, complete proof, separate supplementary material or cover letter."
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short article title for the running head."
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running author names"
+      },
+      "description": "Initials and surnames, e.g. M. E. Smith et al."
+    }
+  },
+  "slotOrder": [
+    "present-address",
+    "author-note",
+    "contact-details",
+    "dedication",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "dedication",
+      "competing-interests",
+      "author-note",
+      "contact-details",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  }
+}

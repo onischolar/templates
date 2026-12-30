@@ -1,0 +1,126 @@
+{
+  "id": "applied-economic-perspectives-and-policy-submission",
+  "name": {
+    "zh": "《应用经济展望与政策》投稿稿",
+    "en": "Applied Economic Perspectives and Policy Submission"
+  },
+  "description": {
+    "zh": "研究投稿稿，Letter纸、双倍行距、一英寸边距，无编号标题、尾注及文末逐页图表。",
+    "en": "Research manuscript with Letter paper, double spacing, one-inch margins, unnumbered headings, endnotes and end-of-manuscript artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-economic-perspectives-and-policy-submission/citation.csl",
+  "reference": {
+    "label": "Applied Economic Perspectives and Policy Instructions to Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20405804/homepage/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿的图表自动移至文末，各自另起页；可单独导出具名题名页、投稿信与补充材料。",
+        "en": "Tables and figures each start on a new page at the end. The author title page, cover letter and supplement export separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Author title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting material"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "JEL codes, e.g. D12; Q12."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "acknowledgements",
+    "ethics",
+    "data-availability",
+    "conflicts",
+    "funding",
+    "prepublication-statement",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "prepublication-statement",
+      "conflicts",
+      "funding",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "submission_date"
+    ]
+  }
+}

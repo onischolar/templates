@@ -131,7 +131,7 @@
       if full{portal()}
       else{
         if has(s("acknowledgements")) or has(s("author-contributions")){
-          notice("Acknowledgments and author contributions are in the separate cover page. Select “Separate title page” to export them.","致谢和作者贡献在独立封面，请选择“独立题名页”导出。","致謝和作者貢獻在獨立封面，請選擇「獨立題名頁」匯出。")
+          notice("Acknowledgments and author contributions are in the separate cover page.","致谢和作者贡献在独立封面。","致謝和作者貢獻在獨立封面。")
         }
         if has(s("conflicts")) or has(s("funding")) or g("conflict_status",d:"unspecified")=="none" or g("funding_status",d:"unspecified")=="none"{
           notice("Enter funding and competing interests in the submission form. Select “Portal declarations” to view them.","资助和利益声明须填写投稿系统，请选择“投稿系统声明”查看。","資助和利益聲明須填入投稿系統，請選擇「投稿系統聲明」查看。")
@@ -143,10 +143,10 @@
     appendix()
     if has(s("supplement")){
       if full{sec("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充材料」匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}
     }
     if named and has(s("cover-letter")){
-      if full{sec("Cover letter","cover-letter")}else{notice("Select “Cover letter” to export the separate cover letter.","请选择“投稿信”单独导出。","請選擇「投稿信」單獨匯出。")}
+      if full{sec("Cover letter","cover-letter")}else{notice("The cover letter is supplied separately.","投稿信另行提交。","投稿信另行提交。")}
     }
   }
 }

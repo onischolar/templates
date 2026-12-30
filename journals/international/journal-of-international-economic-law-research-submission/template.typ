@@ -6,16 +6,19 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"manuscript")
+  let jfr=g("journal_profile",d:"jiel")=="jfr"
+  let tail-tables=jfr and mode in ("manuscript","revision")
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
-  set heading(numbering:none)
+  set heading(numbering:if jfr{(..n)=>if n.pos().len()==1{numbering("I.",n.pos().first())}else if n.pos().len()==2{numbering("1.",n.pos().last())}else{numbering("(a)",n.pos().last())}}else{none})
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:23.6pt,below:15.6pt,sticky:true)
   show heading:set par(first-line-indent:0pt)
+  show heading.where(level:1):h=>if jfr and h.numbering!=none{context{block(width:100%,above:23.6pt,below:15.6pt,sticky:true,strong([#numbering(h.numbering,..counter(heading).at(h.location())) #upper(h.body)]))}}else{h}
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):set text(style:"italic",weight:"regular")
   set figure(gap:6pt)
@@ -48,12 +51,12 @@
   let field(label,k)=if has(s(k)){heading(numbering:none,label);s(k);parbreak()}
   let flow(x)=if has(x){x;parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:15.6pt,sticky:true,align(center,strong(t)))}
-  let identity()=if named{
+  let identity(compact:false)=if named{
     set par(first-line-indent:0pt)
     for a in people{
       let units=a.at("affiliation_list",default:()).map(x=>x.name).filter(has).dedup()
-      block(width:100%,sticky:true,strong(a.name))
-      if units.len()>0{block(width:100%,units.join("; "))}
+      if compact{block(width:100%,[#strong(a.name)#if units.len()>0{[: #units.join("; ")]}])}
+      else{block(width:100%,sticky:true,strong(a.name));if units.len()>0{block(width:100%,units.join("; "))}}
       if has(a.at("present_address",default:"")){block(width:100%,[Present address: #a.present_address])}
       if a.at("corresponding",default:false){block(width:100%,[Corresponding author])}
       for k in ("address","email","phone","fax","orcid"){if has(a.at(k,default:"")){block(width:100%,a.at(k))}}
@@ -61,12 +64,32 @@
     field([Contact details],"contact-details")
     field([Present address details],"present-address")
   }
-  let cover()=if named{
+  let title-info()=if named{
     title()
+    if has(g("word_count")){block([Word count: #g("word_count")])}
+    if has(g("jel_codes")){block([JEL classifications: #g("jel_codes")])}
+    if has(g("correspondence_address")){block([Postal address: #g("correspondence_address")])}
+    if has(g("telephone")){block([Telephone: #g("telephone")])}
+    if has(g("fax")){block([Fax: #g("fax")])}
+    identity(compact:jfr)
+    if has(g("joint_authorship")){block([Joint authorship#footnote(g("joint_authorship"))])}
+  }
+  let cover()=if named{
+    if jfr{
+      title-info()
+      field([Acknowledgements],"acknowledgements")
+      field([Funding],"funding")
+      if has(s("cover-letter")){pagebreak(weak:true);field([Cover letter],"cover-letter")}
+      field([AI use disclosure],"ai-declaration")
+      return
+    }
+    title()
+    if has(g("word_count")){block([Word count: #g("word_count")])}
     identity()
     field([Cover letter],"cover-letter")
     field([AI use disclosure],"ai-declaration")
-    
+    if has(g("jel_codes")){block([JEL classifications: #g("jel_codes")])}
+    if has(g("joint_authorship")){block([Joint authorship#footnote(g("joint_authorship"))])}
     if has(g("telephone")){block([Telephone: #g("telephone")])}
     if has(g("fax")){block([Fax: #g("fax")])}
     if has(g("correspondence_address")){block([Postal address: #g("correspondence_address")])}
@@ -99,7 +122,7 @@
       }
     }
   }
-  let material()={
+  let material(include-appendix:true)={
     let body=s("body")
     let pieces=if not has(body){()}else if body.has("children"){body.children}else{(body,)}
     if has(s("introduction")){
@@ -113,7 +136,7 @@
       heading[Conclusion]
       flow((s("conclusion"),s("conclusions")).filter(has).join(parbreak()))
     }
-    flow(s("tables"));flow(s("figures"));appendix()
+    flow(s("tables"));flow(s("figures"));if include-appendix{appendix()}
   
   }
   let record(f)=context{
@@ -122,7 +145,8 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     let alt=meaningful-alt(graphic-alt(p.body),p.title)
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<submission-art>])
-    if mode=="revision"{
+    if tail-tables{block(width:100%,[Table #n about here; printed at the end of the manuscript.])}
+    else if mode=="revision"{
       block(width:100%,[#if f.kind==table{[Table #n is supplied separately.]}else{[Figure #n is supplied separately.]}])
       if f.kind==image{
         block(width:100%,[#strong[Figure #n.] #p.title])
@@ -131,7 +155,7 @@
       }
     }
   }
-  let bare(t)=pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<submission-art> #if mode=="revision"{[An unnumbered table is supplied separately.]}])
+  let bare(t)=pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<submission-art> #if tail-tables{[Table about here; printed at the end of the manuscript.]}else if mode=="revision"{[An unnumbered table is supplied separately.]}])
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):record
     show table:bare
@@ -142,25 +166,31 @@
       pdf.artifact(nodes.filter(n=>n.func()!=footnote).join())
     }else{content}
   }
+  let capture-tables(content)={
+    show figure.where(kind:table):record
+    show table:bare
+    content
+  }
   let deferred(kind)=context{
     let items=query(<submission-art>).map(x=>x.value).filter(p=>p.kind==kind)
     for (i,p) in items.enumerate(){
       if i>0{pagebreak(weak:true)}
       if p.n!=none{block(width:100%,sticky:true,strong([#p.supplement #p.n]))}
       if p.title!=none{block(width:100%,sticky:true,p.title)}
-      align(center,p.body)
+      if tail-tables and kind==table{p.body}else{align(center,p.body)}
       if p.translated!=none{block(p.translated)}
       if p.note!=none{block(p.note)}
       if p.footnotes!=none{p.footnotes}
     }
   }
+  if mode=="title"{if named{title-info()}else{title(t:[Title page])};return}
   if mode=="cover"{if named{cover()}else{title(t:[Title page])};return}
   if mode=="references"{title(t:[Reference checking copy]);refs();return}
-  if mode=="supplement"{title(t:[Supplementary material]);flow(s("supplement"));field([Supplementary captions],"supplementary-caption");refs();return}
+  if mode=="supplement"{title(t:[Supplementary material]);if jfr{appendix()};flow(s("supplement"));field([Supplementary captions],"supplementary-caption");refs();return}
   if mode in ("tables","figures"){
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<hidden-note>).any(m=>m.value==e.note.location()){e}}
-    capture(material(),source-only:true)
+    capture(material(include-appendix:not jfr),source-only:true)
     deferred(if mode=="tables"{table}else{image})
     return
   }
@@ -168,16 +198,19 @@
   identity()
   field([Abstract],"abstract")
   if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
-  if has(g("word_count")){block(width:100%,[Word count: #g("word_count")])}
-  if mode=="revision"{capture(material())}else{material()}
-  if mode=="revision"{
+  if has(g("word_count")) and not jfr{block(width:100%,[Word count: #g("word_count")])}
+  if has(g("jel_codes")){block(width:100%,[JEL classifications: #g("jel_codes")])}
+  if named and jfr{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
+  if tail-tables{capture-tables(material(include-appendix:false))}
+  else if mode=="revision"{capture(material())}else{material()}
+  if mode=="revision" and not jfr{
     context{
       let items=query(<submission-art>).map(x=>x.value)
       if items.any(p=>p.kind==table){flow([Tables are supplied separately.])}
       if items.any(p=>p.kind==image){flow([Artwork is supplied separately.])}
     }
   }
-  if named{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
+  if named and not jfr{field([Acknowledgements],"acknowledgements");field([Funding],"funding")}
   if named{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
   field([Ethical statement],if named{"ethics"}else{"ethics-blind"})
   field([Figure legends],"figure-legends")
@@ -190,7 +223,8 @@
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
     if named and (has(s("cover-letter")) ){pagebreak(weak:true);cover()}
   }else{
-    if has(s("supplement")) or has(s("supplementary-caption")){block(width:100%,[Supplementary material is supplied as a separate file.])}
+    if has(s("supplement")) or has(s("supplementary-caption")) or (jfr and has(s("appendix"))){block(width:100%,[Supplementary material#if jfr and has(s("appendix")){[ (including appendices)]} is supplied as a separate file.])}
     if named and (has(s("cover-letter")) ){block(width:100%,[The cover letter is supplied as a separate file.])}
   }
+  if tail-tables{context{if query(<submission-art>).any(m=>m.value.kind==table){pagebreak(weak:true);deferred(table)}}}
 }

@@ -58,7 +58,6 @@
   show footnote.entry: set text(size:12pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show raw.where(block:true): oni-raw-block
-
   let first-title(t:title) = {
     if has(t) { block(width:100%,below:15.6pt,sticky:true,align(center,strong(t))) }
   }
@@ -71,9 +70,8 @@
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
-
     if authors.len()>0 {
-      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}]).join([, ]))
+      block(width:100%,authors.map(a => [#a.name#if affiliations(a).len()>0 {super(affiliations(a).map(u=>numbering("a",all-aff.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]).join([, ]))
       for (i,a) in all-aff.enumerate() {block([#super(numbering("a",i+1)) #a])}
       for a in authors.filter(a=>has(a.at("email",default:"")) or a.at("corresponding",default:false)) {
         block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if has(a.at("email",default:"")){[: #a.email]}])
@@ -112,18 +110,19 @@
     first-title(t:[Supplementary material])
     first-title()
     s("supplement")
-    
   }
-
   let endnote-counter = counter("submission-endnote")
-  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-  show footnote.entry: it=>[]
+  set footnote.entry(separator:none)
+  show footnote.entry:e=>context{if not query(<submission-endnote>).any(m=>m.value.origin==e.note.location()){e}}
+  let note-flow(body)={
   show footnote: it => context {
     endnote-counter.step()
     context {
       let i = endnote-counter.get().first()
-      [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
+      [#metadata((index:i,body:it.body,origin:it.location()))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
+  }
+  body
   }
   let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
@@ -136,7 +135,6 @@
       if include-manual and available("notes") {s("notes")}
     }
   }
-
   let fnum(f) = counter(figure.where(kind:f.kind)).at(f.location()).first()
   let dest(k,n) = label("submission-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
   show ref: r => context {
@@ -178,13 +176,11 @@
         }
       }
       if k==table {caption()}
-      item.body
-      
+      if k==table {set footnote(numbering:"a");counter(footnote).update(0);item.body}else{item.body}
       if item.translated!=none {block(above:6pt,item.translated)}
       if item.note!=none {block(above:5pt,item.note)}
     }
   }
-
   let figure-captions() = context {
     let figures=query(<submission-deferred>).map(x=>x.value).filter(x=>x.kind==image)
     if figures.len()>0 {
@@ -219,7 +215,6 @@
       }
     }
   }
-
   if mode=="title" {first-title(); if named {ident();private()}}
   else if mode=="supplement" {suppl()}
   else if mode=="highlights" {first-title(t:[Highlights]);s("highlights")}
@@ -231,7 +226,7 @@
     {
       show figure.where(kind:image): mark
       show figure.where(kind:table): mark
-      flow(s("body"),levels:(3,4,5))
+      note-flow(flow(s("body"),levels:(3,4,5)))
     }
     if named{private()}
     refs()
@@ -239,7 +234,7 @@
     deferred(table)
     figure-captions()
     deferred(image)
-    appendix()
+    note-flow(appendix())
     if available("methodological-detail") {
       pagebreak(weak:true)
       section("Methodological Detail Appendix","methodological-detail")
@@ -248,11 +243,10 @@
   }
   if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
   if mode=="supplement" and (available("supplement")){refs()}
-
   // Non-empty sections left out of a submission variant must remain findable.
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice(locale-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.","补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。","補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))}
+    if omitted-slot("supplement") {omission-notice(locale-notice("Supplementary material: Submit this separately.","补充材料需另交。","補充材料須另行提交。"))}
   }
 }

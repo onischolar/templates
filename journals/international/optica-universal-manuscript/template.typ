@@ -3,6 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let profile=get("journal_profile")
   let authors=if meta.is_blind{()}else{meta.authors}
   let au(a)={let raw=authors.map(b=>b.at("affiliation_list",default:())).flatten();a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
   let units=authors.map(au).flatten().dedup()
@@ -142,11 +143,26 @@
   }
   let disclosures=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
   let data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
-  if disclosures!=""{note([Disclosures.],disclosures)}
-  if data!=""{note([Data availability.],data)}
+  if disclosures!="" or profile!="jocn"{note([Disclosures.],disclosures)}
+  if data!="" or profile!="jocn"{note([Data availability.],data)}
   if get("supplemental_document")!=""{note([Supplemental document.],get("supplemental_document"))}
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)
+  }else if slots.at("bib_manual",default:none) not in (none,[],[ ]){
+    heading(numbering:none)[References]
+    slots.bib_manual
+  }
+  if not meta.is_blind {
+    let bio=slots.at("biography",default:none)
+    if bio not in (none,[],[ ]) or profile=="aop"{
+      heading(numbering:none)[Author biographies]
+      if bio not in (none,[],[ ]){
+        set text(size:9pt)
+        set figure(numbering:none,supplement:[],placement:none)
+        set figure.caption(separator:[])
+        bio
+      }
+    }
   }
 }

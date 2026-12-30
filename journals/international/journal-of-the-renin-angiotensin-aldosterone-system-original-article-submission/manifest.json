@@ -1,0 +1,258 @@
+{
+  "id": "journal-of-the-renin-angiotensin-aldosterone-system-original-article-submission",
+  "name": {
+    "zh": "《肾素–血管紧张素–醛固酮系统杂志》原创投稿",
+    "en": "Journal of the Renin-Angiotensin-Aldosterone System Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于肾素–血管紧张素–醛固酮系统杂志原创、简报及综述投稿，含四段摘要、题页及完整声明。",
+    "en": "Original articles, short communications and reviews for the Journal of the Renin-Angiotensin-Aldosterone System."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "sage-vancouver",
+  "reference": {
+    "url": "https://journals.sagepub.com/author-instructions/JRA",
+    "label": "Journal of the Renin-Angiotensin-Aldosterone System Submission Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "完整稿含全部；主稿图件与补材独立，题页及冲突声明可单独导出。",
+        "en": "Complete manuscript includes all; main has separate figures and supplement. Title page and conflict statement can be exported independently."
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "conflict"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures with legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Conflict of interest"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short",
+        "review",
+        "case"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创",
+          "en": "Original article"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "description": {
+        "zh": "原创/简报摘要150–200词四段，综述150–200词，病例≤250词。",
+        "en": "Original/short: 150–200-word four-part abstract; review 150–200; case up to 250 words."
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无冲突",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "已确认所有作者均无利益冲突时选择无；否则填写利益冲突声明。",
+        "en": "Select None declared only if all authors have confirmed no conflicts; otherwise enter the statement."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "确认无资助才选择无；否则填写资助声明。",
+        "en": "Select No funding only if confirmed; otherwise provide the funding statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "coi_status",
+      "funding_status"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-for-publication",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "writing-assistance"
+    ]
+  }
+}

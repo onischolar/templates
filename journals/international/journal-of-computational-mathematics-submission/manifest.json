@@ -1,0 +1,130 @@
+{
+  "id": "journal-of-computational-mathematics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《计算数学（英文）》投稿稿",
+    "en": "Journal of Computational Mathematics"
+  },
+  "description": {
+    "zh": "适用于 Journal of Computational Mathematics 研究论文，含数学学科分类号、章节图表公式编号与独立补充材料。",
+    "en": "Research manuscripts for Journal of Computational Mathematics, with MSC codes, section-based numbering and separate supplementary material."
+  },
+  "reference": {
+    "label": "JCM Guide for Authors and jcmlatex author package",
+    "url": "https://www.global-sci.com/JCM/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-computational-mathematics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "数学学科分类号",
+        "en": "MSC codes"
+      },
+      "description": {
+        "zh": "例如 65N06, 65B99。",
+        "en": "For example, 65N06, 65B99."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "例如 F. NG AND J. SMITH。",
+        "en": "For example, F. NG AND J. SMITH."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running title"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址、电邮或传真。",
+        "en": "Postal address, email or fax for manuscript correspondence."
+      }
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题名脚注",
+        "en": "Title footnote"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "correspondence",
+      "title_note"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

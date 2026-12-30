@@ -128,7 +128,7 @@
     section("Data availability (anonymized)","data-availability-blind")
     section("AI use declaration (anonymized)","ai-declaration-blind")
       refs()
-      if mode=="review-copy" {if has(g("plain_title")){title(t:g("plain_title"))};section("Plain language summary","plain-language-summary")} else if has(g("plain_title")) or present("plain-language-summary"){notice("The plain-language title and summary belong in the online submission fields. Select Plain language summary to view or copy them.","通俗题名和摘要需填写在投稿系统中。请选择通俗摘要查看或复制。","通俗題名與摘要須填寫於投稿系統。請選擇通俗摘要查看或複製。")}
-      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript. Select Separate supplementary material to view or export it.","本稿件不包含独立补充材料。请选择“独立补充材料”查看或导出。","本稿件不包含獨立補充材料。請選擇「獨立補充材料」查看或匯出。")}}
+      if mode=="review-copy" {if has(g("plain_title")){title(t:g("plain_title"))};section("Plain language summary","plain-language-summary")} else if has(g("plain_title")) or present("plain-language-summary"){notice("The plain-language title and summary belong in the online submission fields. Select Plain language summary to view or copy them.","通俗题名和摘要需填写在投稿系统中。","通俗題名與摘要須填寫於投稿系統。")}
+      if mode=="review-copy" {section("Supplementary material","supplement")} else {if present("supplement") {notice("Separate supplementary material is not included in this manuscript.","本稿件不包含独立补充材料。","本稿件不包含獨立補充材料。")}}
     }
 }

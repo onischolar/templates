@@ -1,0 +1,135 @@
+{
+  "id": "biofuel-research-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Biofuel Research Journal 生物燃料研究投稿稿",
+    "en": "Biofuel Research Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Biofuel Research Journal 论文，含图文摘要、亮点、缩略语表与独立补材。",
+    "en": "Biofuel Research Journal manuscript with graphical abstract, highlights, abbreviations, inline figures and tables, and supplements."
+  },
+  "reference": {
+    "label": "Biofuel Research Journal Guide for Authors",
+    "url": "https://www.biofueljournal.com/journal/authors.note"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biofuel-research-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿内含图文摘要、亮点和原位图表，图文摘要、亮点及补材也可单独导出。",
+        "en": "Main manuscript retains graphical abstract, highlights and inline figures/tables; separate files are also available."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "graphical-abstract",
+        "highlights",
+        "figures",
+        "tables",
+        "legends",
+        "cover-letter",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "graphical-abstract",
+    "highlights",
+    "abstract",
+    "abbreviations",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  }
+}

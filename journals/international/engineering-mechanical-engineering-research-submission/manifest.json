@@ -1,0 +1,169 @@
+{
+  "id": "engineering-mechanical-engineering-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《机械工程》（原 Frontiers of Mechanical Engineering）研究论文",
+    "en": "ENGINEERING Mechanical Engineering Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ENGINEERING Mechanical Engineering（原 Frontiers of Mechanical Engineering），含随文图表、三线表与附录。",
+    "en": "For ENGINEERING Mechanical Engineering (formerly Frontiers of Mechanical Engineering), with inline figures, tables and appendices."
+  },
+  "reference": {
+    "label": "ENGINEERING Mechanical Engineering Author Guidelines",
+    "url": "https://journal.hep.com.cn/fme/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineering-mechanical-engineering-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正文随文图表和附录。原图另外上传，可导出图件核对稿及投稿信。",
+        "en": "Main manuscript includes inline figures, tables and appendices; figures, tables and cover letter can also be exported separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "期刊建议审稿稿件显示连续行号。",
+        "en": "Continuous line numbers are preferred for review."
+      }
+    },
+    "contact_telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "所有作者确认无竞争利益时勾选。",
+        "en": "Select only if all authors confirm no competing interests."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过80字符，含空格。",
+        "en": "Short title up to 80 characters including spaces."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "RESEARCH ARTICLE",
+        "FEATURE ARTICLE",
+        "REVIEW"
+      ],
+      "default": "RESEARCH ARTICLE",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "contact_telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

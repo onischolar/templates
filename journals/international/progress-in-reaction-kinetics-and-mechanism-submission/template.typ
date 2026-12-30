@@ -25,7 +25,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:if word{(x:90pt,y:72pt)}else{(x:72pt,y:72pt)},numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
+  set par(first-line-indent:(amount:if word{10.1pt}else{15pt},all:false),justify:false,leading:lead,spacing:lead)
   set heading(numbering:"1.1")
   show heading:set text(size:14pt,weight:"bold")
   show heading:set block(width:100%,above:14pt,below:7pt,sticky:true)

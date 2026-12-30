@@ -1,0 +1,108 @@
+{
+  "id": "astrodynamics-submission",
+  "name": {
+    "zh": "《航天动力学》（Astrodynamics）投稿稿",
+    "en": "Astrodynamics Manuscript"
+  },
+  "description": {
+    "zh": "按 Astrodynamics 官方单栏初投稿要求排版，含作者简介、图形目录和独立补充材料。",
+    "en": "Single-column Astrodynamics submission format with author biographies, graphical contents and separate supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/astrodynamics-submission/references.csl",
+  "requires": "0.19.10",
+  "reference": {
+    "label": "Astrodynamics Instructions for Authors and Manuscript Template",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1424923732016201729&issn=2522-008X"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "图形目录",
+          "en": "Graphical table of contents"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "正文单栏双倍行距；摘要120–250词、关键词4–6个。补材合成独立PDF。",
+        "en": "Single column, double spacing. Abstract 120–250 words, 4–6 keywords. Supplementary material is a separate PDF."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "官样初稿带连续行号；关闭可生成核对稿。",
+        "en": "The official submission sample uses continuous line numbering; disable for a proof."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "supplementary-material-description",
+    "bibliography",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}

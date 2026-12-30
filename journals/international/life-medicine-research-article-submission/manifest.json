@@ -1,0 +1,200 @@
+{
+  "id": "life-medicine-research-article-submission",
+  "name": {
+    "zh": "《生命医学》研究论文投稿",
+    "en": "Life Medicine Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Life Medicine 研究论文及综述；含研究局限栏目、文末表及图题替代文字。",
+    "en": "Research articles and reviews for Life Medicine, including Research limitations, end tables and figure legends with alt text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "url": "https://academic.oup.com/lifemedi/pages/general-instructions",
+    "label": "Life Medicine Instructions to Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末表、图题与Alt text；原图、补材独立，完整核对稿保全部。",
+        "en": "Main contains end tables, figure legends and alt text. Original images and supplement are separate; complete copy includes all."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立原图预览",
+          "en": "Separate artwork preview"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "resource",
+        "review",
+        "letter",
+        "preview",
+        "highlight",
+        "news",
+        "forum"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "resource": {
+          "zh": "资源论文",
+          "en": "Resource"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "preview": {
+          "zh": "预览",
+          "en": "Preview"
+        },
+        "highlight": {
+          "zh": "研究亮点",
+          "en": "Research Highlight"
+        },
+        "news": {
+          "zh": "新闻与观点",
+          "en": "News & Opinions"
+        },
+        "forum": {
+          "zh": "论坛",
+          "en": "Forum"
+        }
+      },
+      "description": {
+        "zh": "研究及资源须局限、方法居后，摘要≤200词；短文为导语无摘要。",
+        "en": "Articles/Resources include Research limitations and late Methods; abstract up to 200 words. Brief items have a standfirst."
+      }
+    }
+  },
+  "slotOrder": [
+    "stand-first",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "results",
+    "discussion",
+    "research-limitations",
+    "methods",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

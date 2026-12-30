@@ -1,0 +1,150 @@
+{
+  "id": "communications-on-pure-and-applied-mathematics-submission",
+  "name": {
+    "zh": "《纯粹与应用数学通讯》投稿稿",
+    "en": "Communications on Pure and Applied Mathematics Submission"
+  },
+  "description": {
+    "zh": "数学投稿稿，数字引文按参考文献字母序编号，文末表格与图题、独立图件和附录/补材。",
+    "en": "Mathematics manuscript with alphabetically numbered references, end-of-text tables and captions, and separate artwork and appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-on-pure-and-applied-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Communications on Pure and Applied Mathematics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10970312/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保文末表与图题；图件、附录及补充材料各另交。",
+        "en": "Main manuscript retains end tables and figure captions. Export figures, appendices and supplements separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "appendix",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40字符。",
+        "en": "Under 40 characters."
+      },
+      "default": ""
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献作者",
+        "en": "Joint authorship"
+      },
+      "description": {
+        "zh": "填写共同第一作者或共同资深作者的真实声明。",
+        "en": "Joint first- or senior-author contribution statement."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "equal_contributors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "contact-details",
+      "ai-declaration"
+    ]
+  },
+  "class": "article"
+}

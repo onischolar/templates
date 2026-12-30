@@ -1,0 +1,117 @@
+{
+  "id": "communications-in-computational-physics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《计算物理通讯》投稿稿",
+    "en": "Communications in Computational Physics"
+  },
+  "description": {
+    "zh": "适用于 Communications in Computational Physics 的研究论文和综述，含 MSC2020、PACS、分类声明和独立补充材料。",
+    "en": "Research and review manuscripts for Communications in Computational Physics with MSC2020, optional PACS, declarations and supplementary material."
+  },
+  "reference": {
+    "label": "CiCP Guide for Authors and official LaTeX template",
+    "url": "https://www.global-sci.com/cicp/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-in-computational-physics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "短作者名",
+        "en": "Running author names"
+      },
+      "description": {
+        "zh": "填写缩写姓名；如超过三位作者，用第一作者姓名及 et al.。",
+        "en": "Enter initials and surnames; use the first author and et al. for more than three authors."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 分类号",
+        "en": "MSC2020 codes"
+      },
+      "description": {
+        "zh": "例如 65M50, 65M60。",
+        "en": "For example, 65M50, 65M60."
+      }
+    },
+    "pacs": {
+      "type": "string",
+      "label": {
+        "zh": "PACS 分类号",
+        "en": "PACS codes"
+      },
+      "description": {
+        "zh": "选填，例如 02.60.Cb。",
+        "en": "Optional, e.g. 02.60.Cb."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿保留正文所有图表与附录；补充材料可以独立导出。",
+        "en": "Main manuscript keeps all text, artwork and appendices; supplementary material can be exported separately."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "code-availability",
+      "ai-declaration"
+    ]
+  }
+}

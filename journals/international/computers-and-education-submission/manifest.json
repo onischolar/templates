@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "apa",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computers-and-education-submission/apa7-website-access.csl",
   "reference": {
     "label": "Computers & Education Guide for Authors",
     "url": "https://www.sciencedirect.com/journal/computers-and-education/publish/guide-for-authors"
@@ -32,7 +32,9 @@
         "highlights",
         "graphical-abstract",
         "cover",
-        "biography"
+        "biography",
+        "figures",
+        "captions"
       ],
       "optionLabels": {
         "manuscript": {
@@ -66,11 +68,19 @@
         "title": {
           "zh": "独立题名页",
           "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
         }
       },
       "description": {
-        "zh": "匿名仅控制身份；补材、亮点、图形摘要、题名页、投稿信与简介可独立导出。",
-        "en": "Anonymity controls identity only. Separate files include supplement, Highlights, graphical abstract, title page, letter and biographies."
+        "zh": "匿名仅控制身份；题页、补材、研究亮点、图形摘要、投稿信、简介和图件可独立导出。",
+        "en": "Anonymity controls identity only. Separate files: title, highlights, supplement, figures, captions, graphical abstract, letter, biographies."
       },
       "setup": true
     },
@@ -113,11 +123,51 @@
       },
       "description": "Omit when the anonymous manuscript starts with the abstract (Learning and Individual Differences: 150 words, 1–5 keywords).",
       "setup": true
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "正文图件",
+        "en": "Artwork in main manuscript"
+      },
+      "options": [
+        "separate",
+        "embedded"
+      ],
+      "default": "embedded",
+      "optionLabels": {
+        "separate": {
+          "zh": "原图另交（正文保留图题）",
+          "en": "Separate artwork (captions in text)"
+        },
+        "embedded": {
+          "zh": "图文同排（原图仍可另交）",
+          "en": "Embedded figures (originals separate if required)"
+        }
+      },
+      "description": {
+        "zh": "按目标期刊要求选择。",
+        "en": "Choose the layout requested by the target journal."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
     }
   },
   "slotOrder": [
     "abstract",
     "body",
+    "tables",
+    "figures",
+    "figure-legends",
     "appendix",
     "bibliography",
     "contact-details",
@@ -132,6 +182,7 @@
     "data-availability",
     "ai-declaration",
     "supplement",
+    "supplementary-caption",
     "highlights",
     "graphical-abstract",
     "ai-declaration-blind",
@@ -164,6 +215,9 @@
       "cover-fit",
       "cover-ai",
       "apa-confirmation"
+    ],
+    "privateFields": [
+      "correspondence_address"
     ]
   },
   "requires": "0.18.4"

@@ -207,6 +207,51 @@
       "description": "Enter other manuscript notes, if applicable.",
       "setup": false,
       "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿与补充材料分别导出上传；完整核对稿保留全部内容。",
+        "en": "Submit the main manuscript and supplementary files separately. Complete proof includes all content."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "按期刊须知保留连续行号；关闭可生成无障碍核对稿。",
+        "en": "Keep line numbering for review; disable for an accessible proof."
+      },
+      "default": true,
+      "setup": false
     }
   },
   "review": {

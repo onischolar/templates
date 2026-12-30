@@ -1,0 +1,153 @@
+{
+  "id": "marine-life-science-and-technology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "海洋生命科学与技术研究论文投稿稿",
+    "en": "Marine Life Science & Technology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Marine Life Science & Technology 研究论文，1.5 倍行距、文末图表题和独立补材。",
+    "en": "Marine Life Science & Technology research manuscript with 1.5 spacing, end legends and separate supplements."
+  },
+  "reference": {
+    "label": "Marine Life Science & Technology Author Guidelines",
+    "url": "https://journal.hep.com.cn/mlst/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/marine-life-science-and-technology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿文末有表与图题；返修表格另交。图原件、补材独立提交。",
+        "en": "Initial manuscript includes end tables and figure legends; revised tables, original images and supplements are separate."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "revision",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "revision": {
+          "zh": "返修主稿（表另交）",
+          "en": "Revised manuscript (tables separate)"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过60字符，含空格。",
+        "en": "Short title up to 60 characters including spaces."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿保留连续行号。",
+        "en": "Keep continuous line numbering for submission."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "declarations",
+    "declarations-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "declarations"
+    ]
+  }
+}

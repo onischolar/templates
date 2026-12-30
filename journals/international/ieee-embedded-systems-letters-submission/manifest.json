@@ -1,0 +1,129 @@
+{
+  "id": "ieee-embedded-systems-letters-submission",
+  "name": {
+    "zh": "IEEE 嵌入式系统快报投稿稿",
+    "en": "IEEE Embedded Systems Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Embedded Systems Letters 的短篇研究及综述式教程论文，以及 ESWEEK Late Breaking 稿件。",
+    "en": "For IEEE Embedded Systems Letters research and tutorial papers and ESWEEK late-breaking manuscripts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.10",
+  "reference": {
+    "label": "IEEE Embedded Systems Letters Author Instructions",
+    "url": "https://ieee-ceda.org/publication/esl/esl-author-instructions"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘说明和封面图",
+          "en": "Graphical abstract caption and overlay image"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿限4页（含图表及文献）、关键词至多5个；视频图摘及封面图在小修时另交。",
+        "en": "Main paper: up to 4 pages including art/references and 5 keywords. Video abstract and overlay image are separate files at minor revision."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional first-page author note. Funding is supplied in the Funding section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "graphical-abstract",
+    "graphical-abstract-caption",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}
