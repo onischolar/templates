@@ -1,0 +1,316 @@
+{
+  "id": "digestive-and-liver-disease-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Digestive and Liver Disease Manuscript",
+    "zh": "Digestive and Liver Disease 投稿稿"
+  },
+  "description": {
+    "en": "Original articles, approved reviews and other text submissions for Digestive and Liver Disease, with separate artwork and declarations.",
+    "zh": "适用于 Digestive and Liver Disease 原著、已批准综述等文字投稿，支持独立图表与声明。"
+  },
+  "reference": {
+    "label": "Digestive and Liver Disease Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/digestive-and-liver-disease/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/digestive-and-liver-disease-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named main, double-spaced, with figure legends. Submit table files, original images, cover and conflict declaration separately.",
+        "zh": "单匿名具名主稿双倍行距，末尾图题；表、原图、投稿信与利益声明独立提交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "graphical-abstract",
+        "declaration"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        },
+        "declaration": {
+          "en": "Conflict declaration",
+          "zh": "独立利益声明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "article-type",
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        },
+        "article-type": {
+          "en": "By article type",
+          "zh": "按稿型"
+        }
+      },
+      "default": "article-type",
+      "setup": true,
+      "description": {
+        "en": "Original structured ≤200 words. Review/position plain ≤200. Letter no abstract. Supply 2–4 English keywords.",
+        "zh": "原著结构摘要最多200词；综述/立场普通摘要最多200词；来信无需；2–4英文关键词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "letter",
+        "position"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original paper",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Approved review",
+          "zh": "已批准综述"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "编辑来信"
+        },
+        "position": {
+          "en": "Approved society position paper",
+          "zh": "已批准学会立场文章"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original ≤3500 words/18 authors; review ≤5000/6; letter ≤1500/6/10 refs; position ≤6000 words.",
+        "zh": "原著3500词/18人，综述5000词/6人，来信1500词/6人/10文献，立场文章6000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Exclude abstract, references, tables and figures."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通信电话"
+      },
+      "description": "Include country and area code."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "通信传真"
+      },
+      "description": "Include country and area code."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "graphical-abstract",
+    "financial-disclosure",
+    "financial-disclosure-blind",
+    "cover-conflict"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "financial-disclosure",
+      "cover-conflict"
+    ]
+  }
+}

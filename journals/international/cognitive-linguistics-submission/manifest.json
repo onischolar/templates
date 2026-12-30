@@ -104,7 +104,8 @@
       "options": [
         "standard",
         "corpus-linguistics-and-linguistic-theory",
-        "international-journal-of-legal-discourse"
+        "international-journal-of-legal-discourse",
+        "intercultural-pragmatics"
       ],
       "optionLabels": {
         "standard": {
@@ -118,11 +119,15 @@
         "international-journal-of-legal-discourse": {
           "zh": "国际法律话语学刊",
           "en": "International Journal of Legal Discourse"
+        },
+        "intercultural-pragmatics": {
+          "zh": "跨文化语用学",
+          "en": "Intercultural Pragmatics"
         }
       },
       "description": {
-        "zh": "CLLT含独立声明、作者简介及表格原位标记；IJLD不强制数据声明。",
-        "en": "CLLT uses independent declarations, bios and table markers. IJLD does not mandate a data statement."
+        "zh": "CLLT含表格原位标记；IJLD不强制数据声明；InPra含专用题页及伦理声明。",
+        "en": "CLLT includes table markers; IJLD need not require data statements; InPra has its own title page and declarations."
       }
     },
     "short_title": {
@@ -133,8 +138,90 @@
       },
       "default": "",
       "description": {
-        "zh": "CLLT不超过50字符。",
-        "en": "CLLT running title, at most 50 characters."
+        "zh": "CLLT、InPra不超过50字符。",
+        "en": "CLLT and InPra running title: at most 50 characters."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "InPra题页填写稿件总数。",
+        "en": "Total count for the InPra title page."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "InPra题页填写稿件总数。",
+        "en": "Total count for the InPra title page."
+      }
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "zh": "补材状态",
+        "en": "Supplementary material"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "yes": {
+          "zh": "有",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "无",
+          "en": "No"
+        }
+      }
+    },
+    "authorship_responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "作者责任确认",
+        "en": "Authorship responsibility"
+      },
+      "default": "unconfirmed",
+      "options": [
+        "unconfirmed",
+        "single",
+        "multiple"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "single": {
+          "zh": "单作者已确认",
+          "en": "Sole author confirmed"
+        },
+        "multiple": {
+          "zh": "全体作者已确认",
+          "en": "All authors confirmed"
+        }
+      },
+      "description": {
+        "zh": "InPra作者确认全部内容责任及批准投稿后选择人数。",
+        "en": "For InPra declarations, select the applicable wording after all authors accept responsibility and approve submission."
       }
     }
   },
@@ -162,7 +249,15 @@
     "present-address",
     "ai-declaration-blind",
     "supplementary",
-    "supplementary-caption"
+    "supplementary-caption",
+    "consultant-role",
+    "sponsor-role",
+    "employment-leadership",
+    "honorarium",
+    "patents",
+    "other-remuneration",
+    "software-availability",
+    "trial-registration"
   ],
   "review": {
     "privateSlots": [
@@ -178,7 +273,15 @@
       "data-availability",
       "author-biography",
       "present-address",
-      "ai-declaration"
+      "ai-declaration",
+      "consultant-role",
+      "sponsor-role",
+      "employment-leadership",
+      "honorarium",
+      "patents",
+      "other-remuneration",
+      "software-availability",
+      "trial-registration"
     ]
   }
 }

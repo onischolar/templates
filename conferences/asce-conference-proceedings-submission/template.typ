@@ -11,10 +11,10 @@
   let pipelines=venue=="pipelines"
   let cictp=venue=="cictp"
   let info(a)={
-    let values=(a.at("role",default:""),a.at("department",default:""),..affiliations(a),a.at("location",default:"")).filter(x=>has(x)).dedup()
+    let values=(a.at("role",default:""),a.at("department",default:""),..affiliations(a),a.at("location",default:""),a.at("address",default:""),a.at("present_address",default:""),a.at("note",default:"")).filter(x=>has(x)).dedup()
     if values.len()==0{""}else{values.join(", ")}
   }
-  let affiliated=authors.enumerate().filter(((i,a))=>has(info(a)) or has(a.at("email",default:"")) or has(a.at("orcid",default:"")))
+  let affiliated=authors.enumerate().filter(((i,a))=>has(info(a)) or has(a.at("email",default:"")) or has(a.at("orcid",default:"")) or a.at("corresponding",default:false))
   let names = authors.map(a=>a.name)
   let contact(a) = a.at("email",default:"")
   set document(title:meta.title,author:names)
@@ -76,7 +76,7 @@
       let addr=info(a)
       let email=contact(a)
       let oid=a.at("orcid",default:"")
-      let cor=a.name==g("corresponding_author")
+      let cor=a.name==g("corresponding_author") or a.at("corresponding",default:false)
       block(width:100%,compact([#super(str(j+1))#addr#if cor{if has(addr){[ ]};[(corresponding author)]}#if has(oid){if has(addr) or cor{[. ]};[ORCID: #link(if oid.starts-with("http"){oid}else{"https://orcid.org/"+oid},oid)]}#if has(email){if has(addr) or cor or has(oid){[. ]};[Email: #link("mailto:"+email,email)]}]))
     }
   }

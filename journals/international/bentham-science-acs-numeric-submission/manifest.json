@@ -1,0 +1,204 @@
+{
+  "id": "bentham-science-acs-numeric-submission",
+  "name": {
+    "en": "Bentham Science research manuscript (ACS numbered)",
+    "zh": "Bentham Science 研究论文投稿稿（ACS 顺序编码）"
+  },
+  "description": {
+    "en": "Research and review submissions to Bentham journals using the numbered ACS option, with a structured abstract and inline figures and tables.",
+    "zh": "适用于采用 ACS 顺序编码格式的 Bentham 期刊研究与综述，结构式摘要及图表随文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bentham-science-acs-numeric-submission/citation.csl",
+  "reference": {
+    "label": "Bentham Science manuscript guidelines (Current Molecular Pharmacology)",
+    "url": "https://www.benthamscience.com/journal/98/ifa"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main includes inline art; submit editable text and source files separately. GA 17 × 5 cm is required by Current Neuropharmacology.",
+        "zh": "主稿图表随文，另交可编辑原稿及原图。Current Neuropharmacology 须另交17×5厘米图文摘要。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research Article",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "Research Article",
+        "Review Article"
+      ],
+      "description": {
+        "en": "Research body: Introduction, Materials and Methods, Results, Discussion, Conclusion.",
+        "zh": "研究稿正文：引言、材料与方法、结果、讨论、结论。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only when there was no funding.",
+        "zh": "确认无资助时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "用于页眉的短题。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "contact_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "chemical-structures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "abbreviations",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "human-and-animal-rights",
+    "human-and-animal-rights-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone",
+      "contact_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "human-and-animal-rights",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

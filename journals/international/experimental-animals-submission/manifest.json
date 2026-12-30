@@ -1,0 +1,213 @@
+{
+  "id": "experimental-animals-submission",
+  "name": {
+    "en": "Experimental Animals manuscript",
+    "zh": "《实验动物》投稿稿"
+  },
+  "description": {
+    "en": "Experimental Animals original and review manuscripts with separate tables, figure files, cover letter and Japanese abstract.",
+    "zh": "适用于《实验动物》原著与综述，含独立表格、图件、投稿信及日文摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Experimental Animals Notes for Authors",
+    "url": "https://www.jalas.jp/files/english/expanim_notes_authors_20250401.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/experimental-animals-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "japanese-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "japanese-abstract": {
+          "en": "Japanese abstract",
+          "zh": "日文摘要"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes title, abstract, text and legends. Submit original figures and Excel tables separately. Japanese abstract is a separate PDF.",
+        "zh": "主稿含题页、摘要、正文、图题；原图与Excel表格另交，日文摘要独立PDF。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original paper",
+      "options": [
+        "Original paper",
+        "Review article"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "Original paper": {
+          "en": "Original paper",
+          "zh": "原著"
+        },
+        "Review article": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required in the submission, from the title onward; disable only for an accessibility proof.",
+        "zh": "投稿从标题页起连续行号；仅无障碍核对稿可关闭。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Confirm no conflicts of interest",
+        "zh": "确认无利益冲突"
+      },
+      "description": {
+        "en": "Enable only if this accurately describes your manuscript. A written statement takes precedence.",
+        "zh": "仅在该项符合稿件实际情况时选择；有填写的声明优先。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Up to 40 letters; printed in capitals.",
+        "zh": "限40字母，印为大写。"
+      }
+    },
+    "special_field": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Special field",
+        "zh": "所属领域"
+      },
+      "description": {
+        "en": "Use the journal field name, e.g. Anatomy, Animal welfare, or Ethology.",
+        "zh": "填写期刊规定的领域名称，如 Anatomy、Animal welfare 或 Ethology。"
+      }
+    },
+    "title_ja": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Japanese title",
+        "zh": "日文题名"
+      }
+    },
+    "authors_ja": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Japanese authors",
+        "zh": "日文作者名"
+      }
+    },
+    "affiliations_ja": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Japanese affiliations",
+        "zh": "日文机构"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数量"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Table count",
+        "zh": "表数量"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors_ja",
+      "affiliations_ja"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "competing-interests",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "contact-details",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "abstract-ja",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

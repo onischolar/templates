@@ -1,0 +1,82 @@
+{
+  "id": "ecio-conference-paper",
+  "name": {
+    "en": "European Conference on Integrated Optics Paper",
+    "zh": "欧洲集成光学会议 ECIO 论文"
+  },
+  "description": {
+    "en": "ECIO two-page full papers with one additional references and acknowledgements page, following the Optica meeting format.",
+    "zh": "适用于欧洲集成光学会议 ECIO 论文，正文2页，参考文献和致谢可另加1页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecio-conference-paper/references.csl",
+  "reference": {
+    "label": "ECIO Instructions for Authors",
+    "url": "https://ecio-conference.org/instructions-for-authors/"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "default": "a4",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "美式 Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "ECIO 选 A4，按本届须知提供版权文字。",
+        "en": "Use A4 for ECIO Word style; enter its current required copyright notice."
+      }
+    },
+    "copyright_notice": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Copyright notice",
+        "zh": "版权说明"
+      },
+      "description": {
+        "en": "Enter the current ECIO-required copyright statement after the abstract.",
+        "zh": "填写本届 ECIO 要求的版权声明（位于摘要之后）。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "author-contributions",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

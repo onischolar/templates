@@ -1,0 +1,186 @@
+{
+  "id": "novum-jus-submission",
+  "name": {
+    "en": "Novum Jus manuscript",
+    "zh": "《Novum Jus》投稿稿"
+  },
+  "description": {
+    "en": "Novum Jus research articles with Spanish, English and Portuguese abstracts and Chicago-style legal footnotes and bibliography.",
+    "zh": "适用于《Novum Jus》研究稿，西英葡三语摘要及芝加哥式法律脚注与文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/novum-jus-submission/citation.csl",
+  "reference": {
+    "label": "Novum Jus — Directrices para autores/as",
+    "url": "https://novumjus.ucatolica.edu.co/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title information",
+          "zh": "题名信息"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Publication request",
+          "zh": "发表申请"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Up to 8,000 words including notes, bibliography and appendices; bilingual titles and three abstracts ≤300 words, six keywords each.",
+        "zh": "全文≤8000词（含注、文献、附录），西英双题名及西英葡摘要≤300词，各6关键词。"
+      },
+      "setup": true
+    },
+    "body_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Body line spacing",
+        "zh": "正文行距"
+      },
+      "description": {
+        "en": "Research article body uses 1.5 spacing; the general submission checklist specifies single spacing.",
+        "zh": "研究稿正文规定1.5倍，通用投稿核对表规定单倍。"
+      },
+      "default": "one-and-half",
+      "options": [
+        "one-and-half",
+        "single"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 spacing",
+          "zh": "1.5倍"
+        },
+        "single": {
+          "en": "Single spacing",
+          "zh": "单倍"
+        }
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西班牙语题名"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西班牙语关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "default": ""
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡萄牙语题名"
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡萄牙语关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-biography",
+    "author-contributions",
+    "scopus-identifiers",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "author-contributions",
+      "scopus-identifiers",
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

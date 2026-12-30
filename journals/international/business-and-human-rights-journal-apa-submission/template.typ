@@ -45,7 +45,8 @@
       let units=a.affiliation_list.map(u=>u.at("name",default:"")).filter(has)
       if units.len()>0{block(units.join("; "))}
       if has(a.at("present_address",default:"")){block([Present address: #a.present_address])}
-      if not a.at("corresponding",default:false){for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:""))){if has(v){block([#label: #v])}}}
+      if a.at("corresponding",default:false){block([Corresponding author])}
+      for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:""))){if has(v){block([#label: #v])}}
       if has(a.at("orcid",default:"")){block([ORCID: #a.orcid])}
     }
   }

@@ -1,0 +1,352 @@
+{
+  "id": "international-dental-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "International Dental Journal Manuscript",
+    "zh": "International Dental Journal 投稿稿"
+  },
+  "description": {
+    "en": "Research reports, concise reviews and short manuscripts for International Dental Journal, with clinical relevance and separate figures.",
+    "zh": "适用于 International Dental Journal 原著、简短综述及短篇投稿，支持临床意义和独立图件。"
+  },
+  "reference": {
+    "label": "International Dental Journal Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-dental-journal/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-dental-journal-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named main for single-anonymous review; submit original artwork separately. The journal also requires a cover letter and a declaration form.",
+        "zh": "单匿名审稿关闭匿名导出主稿；原图、投稿信和利益声明表另交。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Short title at most 45 characters; full title at most 120 characters.",
+        "zh": "短题最多45字符，完整题名最多120字符。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "含国家及地区代码。",
+        "en": "Telephone, including country and area code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "含国家及地区代码。",
+        "en": "Fax, including country and area code."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "无冲突时选无；有冲突时填写利益冲突栏目。",
+        "en": "Select none only when all authors have no conflicts; otherwise enter the statement."
+      },
+      "options": [
+        "not-entered",
+        "none",
+        "provided"
+      ],
+      "default": "not-entered",
+      "optionLabels": {
+        "not-entered": {
+          "zh": "未填写",
+          "en": "Not entered"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "详见声明",
+          "en": "Statement provided"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "rapid",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Scientific Research Report",
+          "zh": "科研原著"
+        },
+        "review": {
+          "en": "Concise Review",
+          "zh": "简短综述"
+        },
+        "rapid": {
+          "en": "Succinct Rapid Communication",
+          "zh": "短篇快报"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": {
+        "en": "Research/review abstract ≤300 words; rapid ≤200; commentary no abstract. Reviews ≤3000 words, rapid/commentary ≤2500.",
+        "zh": "原著/综述摘要最多300词；快报200词；评论无需摘要。综述正文3000词；短篇/评论2500词。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要形式"
+      },
+      "options": [
+        "article-type",
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "article-type": {
+          "en": "By article type",
+          "zh": "按稿型"
+        },
+        "structured": {
+          "en": "Structured",
+          "zh": "结构摘要"
+        },
+        "standard": {
+          "en": "Unstructured",
+          "zh": "普通摘要"
+        }
+      },
+      "default": "article-type",
+      "setup": true,
+      "description": {
+        "en": "Research requires structured abstract ending with Clinical relevance; review is normally unstructured. 1–7 English keywords.",
+        "zh": "原著结构摘要最后为临床意义，综述通常普通摘要；英文关键词1–7。"
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "en": "Collaborative author group",
+        "zh": "团体作者"
+      },
+      "description": {
+        "en": "Group name declared on title page; enter members in Group members.",
+        "zh": "题页团体作者名称，成员写在团体成员栏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-clinical-relevance",
+    "trial-registration",
+    "body",
+    "informed-consent-blind",
+    "informed-consent",
+    "ethics-statement-blind",
+    "ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "funding-blind",
+    "consortium-members",
+    "reviewer-response",
+    "supplement-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "correspondence_phone",
+      "correspondence_fax",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "ethics-statement",
+      "informed-consent",
+      "reviewer-response",
+      "consortium-members"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "clinical-and-experimental-ophthalmology-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Clinical & Experimental Ophthalmology 投稿稿",
+    "en": "Clinical & Experimental Ophthalmology Manuscript"
+  },
+  "description": {
+    "zh": "适用于临床/实验原著和综述，随文图表、Vancouver数字引文及试验注册声明。",
+    "en": "Clinical and laboratory original articles and reviews, with inline figures and tables and Vancouver numbered submission references."
+  },
+  "reference": {
+    "label": "Clinical & Experimental Ophthalmology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14429071/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-and-experimental-ophthalmology-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "trial-registration",
+    "trial-registration-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "permissions",
+      "ai-disclosure",
+      "acknowledgements",
+      "trial-registration",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration_number",
+      "trial_registration_date",
+      "trial_registry"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        }
+      },
+      "description": {
+        "zh": "主稿含原位图表，附录补材另交；完整稿保留全部内容。",
+        "en": "Main includes inline figures and tables. Appendices and supporting information separate. Complete retains all content."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原著4000词以内；综述6000词以内。",
+        "en": "Original articles up to 4,000 words; reviews up to 6,000 words."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无资助时勾选。",
+        "en": "Select only if the authors confirm there was no funding."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无利益冲突时勾选。",
+        "en": "Select only if the authors confirm no conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "clinical",
+      "options": [
+        "clinical",
+        "laboratory",
+        "review"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "zh": "临床科学原著",
+          "en": "Original Article – Clinical Science"
+        },
+        "laboratory": {
+          "zh": "实验科学原著",
+          "en": "Original Article – Laboratory Science"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "原著四段摘要250词、正文4000词；综述150词非结构摘要、正文6000词。",
+        "en": "Original: 250-word structured abstract and 4,000 words. Review: 150-word prose abstract and 6,000 words."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Fewer than 40 characters; no abbreviations."
+    },
+    "trial_registration_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册号",
+        "en": "Trial registration number"
+      },
+      "description": "Public trial registration number, if applicable."
+    },
+    "trial_registration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册日期",
+        "en": "Trial registration date"
+      },
+      "description": "Date of registration, if applicable."
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册平台",
+        "en": "Trial registry"
+      },
+      "description": "Name of the public trials registry, if applicable."
+    }
+  }
+}

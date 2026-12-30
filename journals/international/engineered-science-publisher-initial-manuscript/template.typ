@@ -75,13 +75,7 @@
     s("title-note");s("author-note");s("present-address")
   }
   let declarations()={
-    if named and (has(s("acknowledgements")) or has(s("funding"))){
-      heading(numbering:none)[Acknowledgements]
-      s("acknowledgements")
-      if has(s("funding")){block([*Funding:* #s("funding")])}
-    }
-    heading(numbering:none)[Data availability statement]
-    safe("data-availability")
+    head([Data availability statement],safe("data-availability"))
     head([Ethics approval],safe("ethics"))
     head([Patient consent],safe("consent"))
     head([Clinical trial registration],safe("registration"))
@@ -92,6 +86,11 @@
     heading(numbering:none)[Conflicts of interest]
     let co=safe("competing-interests")
     if has(co){co}else{safe("conflicts")}
+    if named and (has(s("acknowledgements")) or has(s("funding"))){
+      heading(numbering:none)[Acknowledgements]
+      s("acknowledgements")
+      if has(s("funding")){block([*Funding:* #s("funding")])}
+    }
   }
   let appendix()=if has(s("appendix")){
     let pieces=s("appendix").at("children",default:(s("appendix"),))

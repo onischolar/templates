@@ -17,6 +17,7 @@
   let mode = g("document_part",d:"manuscript")
   let cllt=g("journal_profile",d:"standard")=="corpus-linguistics-and-linguistic-theory"
   let ijld=g("journal_profile",d:"standard")=="international-journal-of-legal-discourse"
+  let ipr=g("journal_profile",d:"standard")=="intercultural-pragmatics"
   let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "manuscript", "declarations", "biography")
   let authors = if named { g("authors",d:()) } else { () }
   let title = g("title")
@@ -65,8 +66,8 @@
       }
     }
   }
-  show footnote.entry:f=>context{if not cllt or not query(<cllt-table-note>).any(m=>m.value.loc==f.note.location()){f}}
-  show: if cllt {oni-figures.with(layout:p=>{
+  show footnote.entry:f=>context{if not (cllt or ipr) or not query(<cllt-table-note>).any(m=>m.value.loc==f.note.location()){f}}
+  show: if cllt or ipr {oni-figures.with(layout:p=>{
     if p.kind==table{
       if p.number!=none{block(width:100%,sticky:true,[\[Place #p.number near here\]])}
       p.words;p.captions;cllt-table(p.body)
@@ -86,10 +87,10 @@
     set par(first-line-indent:0pt)
     for a in authors {
       let ids = aff(a).map(u=>str(units.position(v=>v==u)+1))
-      block(width:100%,sticky:true,[#a.name#if cllt and a.at("corresponding",default:false){text("*")}#if ids.len()>0 {super(ids.join(","))}])
+      block(width:100%,sticky:true,[#a.name#if (cllt or ipr) and a.at("corresponding",default:false){text("*")}#if ids.len()>0 {super(ids.join(","))}])
       if has(a.at("present_address",default:"")) {block([Present address: #a.present_address])}
       if a.at("corresponding",default:false) {block([Corresponding author])}
-      for field in (a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:""),a.at("phone",default:"")) {
+      for field in (a.at("address",default:""),a.at("email",default:""),if ipr and has(a.at("orcid",default:"")){if a.orcid.starts-with("http"){a.orcid}else{"https://orcid.org/"+a.orcid}}else{a.at("orcid",default:"")},a.at("phone",default:"")) {
         if has(field) {block(field)}
       }
     }
@@ -104,6 +105,7 @@
     section("Abstract","abstract")
     keywords()
   }
+  let legal-extra=(("Consultant or advisory role","consultant-role"),("Role of sponsor","sponsor-role"),("Employment or leadership","employment-leadership"),("Honorarium","honorarium"),("Patents","patents"),("Other remuneration","other-remuneration"),("Software availability","software-availability"),("Clinical trial registration","trial-registration"))
   let private() = {
     if cllt and has(s("ai-declaration")){heading(numbering:none)[Acknowledgements];s("acknowledgements");parbreak();s("ai-declaration");parbreak()}else{section("Acknowledgements","acknowledgements")}
     section("Author contributions","author-contributions")
@@ -114,11 +116,12 @@
     section("Consent for publication","consent-publication")
     section("Author note","author-note")
     if not cllt or mode=="review-copy" {section("Author biography","author-biography")}
+    if not ipr{for (label,k) in legal-extra{section(label,k)}}
   }
   let public() = {
     if has(s("data-availability")){section("Data availability","data-availability")}
     else if named and has(s("data-availability-blind")){section("Data availability","data-availability-blind")}
-    else if g("data_required",d:true) and not cllt and not ijld{heading(numbering:none)[Data availability];[Data availability statement not provided.]}
+    else if g("data_required",d:true) and not cllt and not ijld and not ipr{heading(numbering:none)[Data availability];[Data availability statement not provided.]}
     if not cllt and named and has(s("ai-declaration")){section("Declaration of generative AI use","ai-declaration")}else if not cllt or not named{section("Declaration of generative AI use","ai-declaration-blind")}
   }
   let legal()=if named{
@@ -126,6 +129,7 @@
     for (label,k) in (("Research ethics","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Author contributions","author-contributions"),("Research funding","funding"),("Conflict of interest","conflicts"),("Data availability","data-availability"),("Declaration of generative AI use","ai-declaration")){
       if has(s(k)) or k in ("author-contributions","funding","conflicts","data-availability"){heading(numbering:none,label);s(k);parbreak()}
     }
+    for (label,k) in legal-extra{section(label,k)}
   }
   let refs() = if has(s("bibliography")) or has(s("bib_manual")) {
     
@@ -158,16 +162,32 @@
   let notice(k,t) = if has(s(k)) {
     block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic",t))
   }
+  let ipr-legal()={
+    let rows=(("Acknowledgments","acknowledgements"),("Research ethics","ethics"),("Informed consent","consent-participate"),("Author contributions (for double-anonymized journals: please use initials)","author-contributions"),("Use of Large Language Models, AI and Machine Learning Tools","ai-declaration"),("Conflict of interest","conflicts"),("Research funding","funding"),("Data availability","data-availability"),("Consultant or advisory role","consultant-role"),("Role of sponsor","sponsor-role"),("Employment or leadership","employment-leadership"),("Honorarium","honorarium"),("Patents","patents"),("Other remuneration","other-remuneration"),("Software availability","software-availability"),("Clinical trial registration","trial-registration"))
+    let value(k)=if k=="ai-declaration" and not named{s("ai-declaration-blind")}else if k=="consent-participate"{[ #s(k) #s("consent-publication") ]}else if k=="author-contributions" and named and g("authorship_responsibility") in ("single","multiple"){
+      if g("authorship_responsibility")=="single"{[The author has accepted responsibility for the entire content of this manuscript and approved its submission.]}else{[All authors have accepted responsibility for the entire content of this manuscript and approved its submission.]}
+      if has(s(k)){parbreak();s(k)}
+    }else{s(k)}
+    set page(numbering:none)
+    set text(font:("Arial",)+latin-sans,size:11pt)
+    set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
+    front-title(t:[Ethical and Legal Declarations]);front-title()
+    let selected=rows.enumerate().filter(((i,(label,k)))=>has(value(k)) or (i > 0 and i < 8))
+    table(columns:(28%,72%),stroke:.5pt,inset:5pt,align:top+left,table.header([*STATEMENT*],[*TEXT*]),..selected.map(((i,(label,k)))=>(strong(label),if has(value(k)){value(k)}else{[]})).flatten())
+  }
   if mode=="title" {
     set par(spacing:8pt,leading:6pt)
     show heading: set block(above:12pt,below:6pt)
     front-title()
     short-title()
     if named {authors-block()}
-    if has(g("word_count")) {block([Word count: #g("word_count")])}
-    if named {if cllt{section("Author note","author-note")}else{private();section("Data availability","data-availability");section("Declaration of generative AI use","ai-declaration")}}
+    if ipr or has(g("word_count")) {block([Word count: #g("word_count")])}
+    if ipr{
+      block([Number of tables: #g("table_count")]);block([Number of figures: #g("figure_count")]);block([Supplementary material: #if has(s("supplement")) or has(s("supplementary")){[Yes]}else if g("supplement_status")=="yes"{[Yes]}else if g("supplement_status")=="no"{[No]}])
+      if named{section("Author note","author-note");section("Author biography","author-biography");section("Acknowledgments","acknowledgements");section("Research funding","funding")}
+    }else if named {if cllt{section("Author note","author-note")}else{private();section("Data availability","data-availability");section("Declaration of generative AI use","ai-declaration")}}
   }
-  else if mode=="declarations"{front-title(t:[Ethical and legal declarations]);front-title();if named{authors-block();legal()}}
+  else if mode=="declarations"{if ipr{ipr-legal()}else{front-title(t:[Ethical and legal declarations]);front-title();if named{authors-block();legal()}}}
   else if mode=="biography"{front-title(t:[Author biographies]);front-title();if named{authors-block();section("Author biography","author-biography")}}
   else if mode=="cover" {front-title(t:[Cover letter]);front-title();if named {authors-block();s("cover-letter")}}
   else if mode=="supplement" {front-title(t:[Supplementary material]);front-title();s("supplement");s("supplementary");section("Supplementary captions","supplementary-caption");if has(s("supplement")) or has(s("supplementary")){refs()}}
@@ -184,7 +204,7 @@
 
     if mode=="review-copy" {
       section("Supplementary material","supplement");section("Supplementary material","supplementary");section("Supplementary captions","supplementary-caption")
-      if named {section("Cover letter","cover-letter")}
+      if named {section("Cover letter","cover-letter");if ipr{pagebreak(weak:true);ipr-legal()}}
     } else {
       if ("supplement","supplementary","supplementary-caption").any(k=>has(s(k))){block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic")[Supplementary material is submitted separately.])}
       notice("cover-letter",[The cover letter is a separate file.])

@@ -115,7 +115,7 @@
       let title=block(width:100%,above:8pt,below:5pt,sticky:kind==table,[
         #strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none { item.title }
       ])
-      if kind==table { if mode=="complete" { title; item.body } else { block(above:8pt)[#item.supplement #numbering(item.numbering,item.n): Upload the editable table separately.] } } else { if mode=="complete" { align(center,item.body) }; title }
+      if kind==table { if mode=="complete" { title; item.body } else { block(above:8pt)[#item.supplement #numbering(item.numbering,item.n): This table is supplied separately.] } } else { if mode=="complete" { align(center,item.body) }; title }
       if item.translated!=none { block(item.translated) }
       if item.note!=none { block(item.note) }
       item.footnotes
@@ -132,7 +132,7 @@
     field([Discussion],s("discussion"))
     field([Limitations],s("limitations"),level:2)
     field([Conclusion],s("conclusions"))
-    field([AI disclosure],s("ai-disclosure"))
+    field([AI disclosure],s(if meta.is_blind {"ai-disclosure-blind"} else {"ai-disclosure"}))
   }
   let supplements() = {
     if has(s("appendix")) { context {
@@ -157,6 +157,7 @@
     }
     {
       show:oni-figures
+      set heading(bookmarked:false,outlined:false)
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak): _=>[]
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<separate-artwork-note>])}
       show figure.where(kind:image):capture
@@ -222,15 +223,15 @@
     if has(s("figure-legends")) { s("figure-legends"); parbreak() }
     if main { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately.]
+        block(above:8pt)[Original figure files are supplied separately.]
       }
     } }
     deferred-art(table)
-    context for item in query(<submission-plain-table>) { if mode=="complete" { item.value } else { block(above:8pt)[Upload this uncaptioned table separately. Choose Export mode → Separate artwork; it is included automatically.] } }
+    context for item in query(<submission-plain-table>) { if mode=="complete" { item.value } else { block(above:8pt)[This uncaptioned table is supplied separately as artwork.] } }
     if has(s("tables")) { if mode=="complete" { s("tables"); parbreak() } else { block(above:8pt)[Tables are separate files.] } }
     if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately.] }
+      else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
   }
 }

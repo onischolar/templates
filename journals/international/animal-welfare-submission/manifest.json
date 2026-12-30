@@ -1,0 +1,137 @@
+{
+  "id": "animal-welfare-submission",
+  "name": {
+    "en": "Animal Welfare manuscript",
+    "zh": "《动物福利》投稿稿"
+  },
+  "description": {
+    "en": "Animal Welfare research, review and technical manuscripts with continuously numbered lines and animal welfare implications.",
+    "zh": "适用于《动物福利》原著、综述及技术论文，连续行号与动物福利影响栏目。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Animal Welfare — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/animal-welfare/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-welfare-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript keeps figures and tables in text; supplemental material is submitted separately.",
+        "zh": "主稿图表随文排版，补材另交。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no competing interests; this prints None.",
+        "zh": "仅全部作者无利益冲突时勾选，印为 None。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review",
+        "Technical contribution",
+        "Horizon topic",
+        "Opinion paper"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disable only for an accessibility proof.",
+        "zh": "投稿须连续行号，仅无障碍核对稿可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "methods-ai"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "methods-ai",
+    "methods-ai-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "animal-welfare-implications",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description"
+  ],
+  "requires": "0.19.0"
+}

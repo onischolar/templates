@@ -1,0 +1,230 @@
+{
+  "id": "cns-spectrums-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "CNS Spectrums 投稿稿",
+    "en": "CNS Spectrums Manuscript"
+  },
+  "description": {
+    "zh": "原著、综述等正式稿型，AMA上标引文、文末表和图题及独立图件。",
+    "en": "Original research, reviews and other eligible CNS Spectrums articles with AMA citations and separate figures."
+  },
+  "reference": {
+    "label": "CNS Spectrums Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/cns-spectrums/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-implications",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "ai-methods",
+    "ai-methods-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "ai-methods",
+      "writing-assistance",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_degree"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿文末表和图题、附录，图件及在线补材另交；核对稿保全部。",
+        "en": "Main includes appendices, end tables and legend list; figures and supplements separate. Complete retains all."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "systematic",
+        "case-review",
+        "perspective",
+        "guidelines",
+        "editorial",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述/Meta分析",
+          "en": "Systematic Review / Meta-analysis"
+        },
+        "case-review": {
+          "zh": "病例综述",
+          "en": "Case-based Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "guidelines": {
+          "zh": "指南",
+          "en": "Guidelines"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "letter": {
+          "zh": "致编辑信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著6000词、摘要250词；观点摘要150词；致编辑信1000词无摘要。",
+        "en": "Research ≤6000 words, abstract ≤250; perspective abstract ≤150; letter ≤1000 words, no abstract."
+      }
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding author degree"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者主要学位，如MD或PhD。",
+        "en": "Main academic degree of corresponding author, e.g., MD or PhD."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "仅在确认无专项资助时勾选，填写的资助声明优先。",
+        "en": "Select only after confirming no specific funding; authored funding text takes priority."
+      }
+    }
+  }
+}

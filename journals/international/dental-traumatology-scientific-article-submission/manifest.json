@@ -1,0 +1,199 @@
+{
+  "id": "dental-traumatology-scientific-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Dental Traumatology 投稿稿",
+    "en": "Dental Traumatology Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述、病例报告及简报，双匿名投稿、文末表和图题，上标引文。",
+    "en": "Scientific articles, reviews, case reports and short communications; double-anonymous submission, end tables and superscript citations."
+  },
+  "reference": {
+    "label": "Dental Traumatology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16009657/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dental-traumatology-scientific-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿含文末表与图题；题页、图件、补材另交。完整稿保留全部内容。",
+        "en": "Main includes end tables and legends. Title page, figures and supporting material are separate. Complete retains all content."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在确实无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflict of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "case",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original scientific article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short communication"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著四段摘要300词以内；综述、病例报告及简报使用非结构摘要。",
+        "en": "Original articles: four-part abstract, up to 300 words. Reviews, case reports and short communications use prose."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于60字符。",
+        "en": "Fewer than 60 characters."
+      }
+    }
+  }
+}

@@ -7,11 +7,14 @@
   let has(x)=x not in (none,[],[ ],"",())
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let units(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
+  let eu=g("meeting",d:"ims")=="eumw"
+  let units(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).map(u=>if eu{
+    let loc=a.at("location",default:"")
+    if has(loc){(name:u.name+", "+loc)}else{u}
+  }else{u})
   let orgs=authors.map(units).flatten().dedup(key:u=>u.name)
   set document(title:meta.title,author:authors.map(a=>a.name))
 
-  let eu=g("meeting",d:"ims")=="eumw"
   let face=("Times New Roman",)+latin-serif
   let markers=("#","$","*","^","†","‡","§","¶")
   let indices(a)=units(a).map(u=>orgs.position(x=>x.name==u.name)).map(j=>markers.at(j,default:str(j+1))).join("")
@@ -33,6 +36,7 @@
     else if a.len()==3{numbering("1)",a.last())}else{numbering("1.1",..a)}
   }
   set heading(numbering:nums)
+  show heading.where(depth:4):set heading(numbering:none) if eu
   show heading:set text(font:face,size:10pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:9pt,below:5pt,sticky:true)
@@ -64,14 +68,14 @@
       text(size:if eu{24pt}else{18pt},meta.title)
       if named and authors.len()>0{
         v(9pt)
-        text(size:12pt,authors.map(a=>box([#a.name#if orgs.len()>1 or has(author-mark(a)){super((if orgs.len()>1{indices(a)}else{""})+author-mark(a))}])).join([, ]))
+        text(size:if eu{11pt}else{12pt},authors.map(a=>box([#a.name#if orgs.len()>1 or has(author-mark(a)){super((if orgs.len()>1{indices(a)}else{""})+author-mark(a))}])).join([, ]))
         for (j,u) in orgs.enumerate(){
           parbreak()
-          text(size:12pt,[#if orgs.len()>1{super(markers.at(j,default:str(j+1)))}#u.name])
+          text(size:if eu{10pt}else{12pt},[#if orgs.len()>1{super(markers.at(j,default:str(j+1)))}#u.name])
         }
         if emails.len()>0{
           parbreak()
-          text(size:12pt,emails.enumerate().map(((j,a))=>[#super(str(j+1))#a.email]).join([, ]))
+          text(size:if eu{10pt}else{12pt},emails.enumerate().map(((j,a))=>[#super(str(j+1))#a.email]).join([, ]))
         }
       }else if not named and not eu{
         // Official IMS/RFIC review copy reserves the author-block lines but contains no identifying text.

@@ -1,0 +1,269 @@
+{
+  "id": "international-forum-of-allergy-and-rhinology-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "International Forum of Allergy & Rhinology 投稿稿",
+    "en": "International Forum of Allergy & Rhinology Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述、Research Note、Viewpoint及Clinical Letter，AMA10引文、分件。",
+    "en": "Research articles, reviews, research notes, viewpoints and clinical letters, with AMA 10 citation style and separate artwork."
+  },
+  "reference": {
+    "label": "IFAR Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20426984/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-forum-of-allergy-and-rhinology-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-points",
+    "summary",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "video-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees",
+      "co_first_names",
+      "co_first_order"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿各段另页，文末表和图/视频题；图件、附录补材另交。完整稿保全部。",
+        "en": "Main starts major sections on new pages; end tables and legends. Figures, appendices and supplements separate. Complete retains all content."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "note",
+        "viewpoint",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "note": {
+          "zh": "研究简报",
+          "en": "Research Note"
+        },
+        "viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        },
+        "letter": {
+          "zh": "临床信",
+          "en": "Clinical Letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著/综述四段250词摘要；简报/临床信2–3条Key Points；观点200词Summary。",
+        "en": "Research/review: structured abstract 250 words. Note/Clinical Letter: 2–3 Key Points, ≤98 characters each. Viewpoint: 200-word Summary."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Author names and academic degrees."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符；完整题名不超过150字符。",
+        "en": "Maximum 50 characters; full title maximum 150 characters."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "与作者名单完全一致，以分号分隔。",
+        "en": "Exact author names from the author list, separated by semicolons."
+      }
+    },
+    "co_first_order": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同一作顺序说明",
+        "en": "Co-first order explanation"
+      },
+      "description": {
+        "zh": "填写共同一作贡献和决定作者顺序的实际方式。",
+        "en": "Explain equal contributions and how the co-first author order was determined."
+      }
+    },
+    "has_video": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "含视频",
+        "en": "Includes video"
+      },
+      "description": {
+        "zh": "确有随稿视频时勾选。",
+        "en": "Select only if the manuscript includes a video file."
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "target-international-journal-of-translation-studies-submission",
+  "name": {
+    "zh": "《目标：国际翻译研究期刊》投稿稿",
+    "en": "Target: International Journal of Translation Studies manuscript"
+  },
+  "description": {
+    "zh": "适用于Target研究论文：13×22厘米版心、全文双倍行距、芝加哥作者年份引文、文末图表。",
+    "en": "Target research manuscripts: 13 × 22 cm text block, double spacing throughout, Chicago author–date references and final artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Target Guidelines",
+    "url": "https://benjamins.com/catalog/target/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/target-international-journal-of-translation-studies-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名首页",
+          "en": "Named first page"
+        }
+      },
+      "description": {
+        "zh": "匿名开关控制身份，主稿中图表移至文末并标出原位。",
+        "en": "Anonymity controls author details. Tables and figures follow the manuscript with position markers in the text."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-biography",
+    "body",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "correspondence",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "funding",
+      "acknowledgements",
+      "ai-disclosure",
+      "correspondence"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,259 @@
+{
+  "id": "journal-of-esthetic-and-restorative-dentistry-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Esthetic and Restorative Dentistry 投稿稿",
+    "en": "Journal of Esthetic and Restorative Dentistry Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、临床技术、病例及综述，含临床意义、双匿名和修回分件。",
+    "en": "Original research, clinical techniques, case reports and reviews, with clinical significance and separate revision files."
+  },
+  "reference": {
+    "label": "Journal of Esthetic and Restorative Dentistry Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17088240/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-esthetic-and-restorative-dentistry-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-clinical-considerations",
+    "abstract-overview",
+    "abstract-conclusions",
+    "clinical-significance",
+    "body",
+    "research-hypotheses",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees",
+      "meeting_name",
+      "meeting_date",
+      "meeting_location"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title",
+        "revision"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "revision": {
+          "zh": "修回主稿",
+          "en": "Revised main manuscript"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初稿可合并图表，修回图表另交；题页独立。完整稿保留全部内容。",
+        "en": "Initial includes figures and tables; revision supplies them separately. Title page separate. Complete retains all content."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在作者确认与文内所用材料的公司无经济利益时勾选。",
+        "en": "Select only if the authors confirm no financial interest in the companies whose materials are included."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "systematic-review",
+        "general-review",
+        "case",
+        "technique"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "general-review": {
+          "zh": "一般综述",
+          "en": "General review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "technique": {
+          "zh": "临床技术",
+          "en": "Clinical technique"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "各稿型使用不同200词结构摘要，并填写临床意义。",
+        "en": "Article-specific structured abstracts up to 200 words. Clinical Significance is required for all types."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Author names and academic degrees."
+    },
+    "meeting_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "会议名称",
+        "en": "Meeting name"
+      },
+      "description": "If previously presented, provide meeting name."
+    },
+    "meeting_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "会议日期",
+        "en": "Meeting date"
+      },
+      "description": "Date of the previous presentation, if applicable."
+    },
+    "meeting_location": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "会议地点",
+        "en": "Meeting location"
+      },
+      "description": "Location of the previous presentation, if applicable."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    }
+  }
+}

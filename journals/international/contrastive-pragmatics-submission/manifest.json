@@ -1,0 +1,98 @@
+{
+  "id": "contrastive-pragmatics-submission",
+  "name": {
+    "zh": "《对比语用学》投稿稿",
+    "en": "Contrastive Pragmatics research manuscript"
+  },
+  "description": {
+    "zh": "适用于Contrastive Pragmatics研究论文：双倍行距、独立题页、正文表格和图件另交。",
+    "en": "Contrastive Pragmatics research manuscript: double-spaced text, separate title page, inline tables and separately supplied figures."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Contrastive Pragmatics Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JOCP.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contrastive-pragmatics-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "zh": "主稿保留表格和图题，图件另交；完整稿同时排出图件。",
+        "en": "The manuscript includes tables and figure captions; figures are supplied separately. Complete output includes figures."
+      },
+      "options": [
+        "submission",
+        "title",
+        "cover",
+        "artwork",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "图件文件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "author-details",
+    "author-note",
+    "author-biography",
+    "correspondence",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "author-details",
+      "author-note",
+      "author-biography",
+      "correspondence",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.19.0"
+}

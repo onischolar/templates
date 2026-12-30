@@ -11,6 +11,8 @@
   let describe-a(a)={
     strong(a.name)
     for field in (aff(a),a.at("address",default:""),a.at("email",default:"")){if has(field){linebreak();field}}
+    if has(a.at("present_address",default:"")){linebreak();[Present address: #a.present_address]}
+    if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}
   }
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}

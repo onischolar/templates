@@ -9,6 +9,7 @@
   let au=if named{meta.authors}else{()}
   let mode=g("document_part",d:"manuscript")
   let lead=15.6pt
+  let accepted=g("stage",d:"initial")=="accepted"
   set document(title:meta.title,author:au.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt,hyphenate:false)
@@ -22,7 +23,7 @@
   show quote.where(block:true):set block(above:13.8pt,below:13.8pt)
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure.caption(position:top)
+  show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   show figure.caption:c=>block(width:100%,sticky:true,{
     set par(justify:false,first-line-indent:0pt)
@@ -34,7 +35,37 @@
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   set math.equation(numbering:"(1)")
-  show:oni-figures
+  let plain(c)=if c==none{""}else if c.has("text"){c.text}else{c.at("children",default:()).map(plain).join("")+if c.has("body"){plain(c.body)}else{""}}
+  let graphic-alt(c, panel-caption:"")={
+    if c==none{return ()}
+    if c.func()==image{
+      let value=c.at("alt",default:none)
+      return (if value==panel-caption{none}else{value},)
+    }
+    let children=c.at("children",default:())
+    if c.has("body"){children.push(c.body)}
+    let local-caption=panel-caption
+    if c.func()==align and c.has("body"){
+      let values=c.body.at("children",default:())
+      if values.any(v=>v.func()==image){
+        let blocks=values.filter(v=>v.func()==block)
+        if blocks.len()>0{local-caption=plain(blocks.first().body).replace(regex("^\([a-z]\)\s*"),"")}
+      }
+    }
+    children.map(x=>graphic-alt(x,panel-caption:local-caption)).flatten()
+  }
+  let alt-line(body,caption)={
+    let values=graphic-alt(body)
+    let cap=if caption==none{""}else{plain(caption)}
+    let missing(x)=x==none or x=="" or x==cap
+    let supplied=values.filter(x=>not missing(x)).dedup()
+    if supplied.len()>0{block([\[#supplied.join("; ")\]])}
+    if values.len()==0 or values.any(missing){block([\[Add a description of this image for accessibility.\]])}
+  }
+  show:oni-figures.with(layout:p=>{
+    if p.kind==table{p.words;p.captions;p.body;p.note;p.footnotes}
+    else{p.body;p.captions;if accepted{alt-line(p.body,p.title)};p.note;p.footnotes}
+  })
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:0.5in)}else{s("bib_manual")}
@@ -65,9 +96,43 @@
       for (label,v) in (("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:"")),("Present address",a.at("present_address",default:""))){if has(v){align(center,[#label: #v])}}
     }
   }
+  let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
+  let contact(a)={
+    block(width:100%,{
+      set par(justify:false,first-line-indent:0pt)
+      strong(a.name);linebreak()
+      if units(a).len()>0{units(a).join("; ");linebreak()}
+      for (label,v) in (("Address",a.at("address",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:"")),("Present address",a.at("present_address",default:""))){if has(v){[#label: #v];linebreak()}}
+    })
+  }
+  let author-info()=if named and au.len()>0{
+    let corresponding=au.filter(a=>a.at("corresponding",default:false))
+    if corresponding.len()==0{
+      let email-authors=au.filter(a=>has(a.at("email",default:"")))
+      if email-authors.len()>0{corresponding=(email-authors.first(),)}
+    }
+    let others=au.filter(a=>a not in corresponding)
+    heading(numbering:none,outlined:false)[Address for correspondence]
+    for a in corresponding{contact(a)}
+    if others.len()>0{heading(numbering:none,outlined:false)[Co-author information];for a in others{contact(a)}}
+  }
   let disclosure(k,h,required:false)={
     let v=if named{g(k)}else{g("review_"+k)}
     if required or has(v){heading(numbering:none,outlined:false,h);if has(v){v;parbreak()}}
+  }
+  let coi()={
+    let v=if named{g("competing_interests")}else{g("review_competing_interests")}
+    if named and g("competing_interests_status")=="none" and not has(v){[The author(s) declare none.]}
+    else if has(v){v}
+  }
+  let interests-declared()={
+    let v=if named{g("competing_interests")}else{g("review_competing_interests")}
+    let no=lower(v) in ("the author(s) declare none.","the author(s) declare none","none","none.","no competing interests.","no competing interests","the authors declare none.","the author declares none.")
+    has(v) and g("competing_interests_status")!="none" and not no
+  }
+  let credit(required:false)=if named and (required or has(s("author-contributions"))){
+    heading(numbering:none,outlined:false)[CRediT author contributions]
+    if has(s("author-contributions")){s("author-contributions");parbreak()}
   }
   let cover()={
     title();identity()
@@ -75,24 +140,29 @@
     sec("cover-letter",[Scope and novelty])
     sec("highlights",[Highlights])
     sec("research-standards",[Research standards])
-    disclosure("data_availability",[Data and code availability],required:true)
-    disclosure("competing_interests",[Competing interests],required:true)
-    disclosure("ai_disclosure",[Generative AI disclosure])
+    sec("funding",[Funding])
+    credit(required:true)
+    disclosure("ai_disclosure",[Use of generative AI],required:true)
+    heading(numbering:none,outlined:false)[Competing interests]
+    coi()
   }
   if mode=="cover-letter"{if named{cover()};return}
   title()
   if mode=="supplement"{sec("supplement",[Supplementary material]);return}
-  identity()
+  if not accepted{identity()}
   sec("abstract",[Abstract])
   if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
   s("body");s("figures");s("tables")
-  disclosure("competing_interests",[Competing interests],required:true)
-  disclosure("preregistration",[Pre-registration])
-  disclosure("data_availability",[Data and code availability],required:true)
-  disclosure("ai_disclosure",[Generative AI disclosure])
-  if g("stage",d:"initial")=="accepted" or mode=="complete"{sec("acknowledgements",[Acknowledgements],allow:named)}
+  if accepted and named{sec("funding",[Funding])}
+  disclosure("data_availability",[Data availability],required:true)
+  disclosure("preregistration",[Preregistration])
+  if accepted{credit(required:true)}
+  disclosure("ai_disclosure",[Use of generative AI],required:true)
+  if accepted or mode=="complete"{sec("acknowledgements",[Acknowledgements],allow:named)}
   else if named and has(s("acknowledgements")){block([Acknowledgements are added after acceptance.])}
+  if accepted and interests-declared(){section([Competing interests],coi())}
   refs();appendix()
+  if accepted{author-info()}
   if mode=="complete"{
     if named{pagebreak(weak:true);cover()}
     sec("supplement",[Supplementary material])

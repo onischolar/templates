@@ -53,11 +53,16 @@
     }
     if has(safe("trial-registration")){field([Trial registration],safe("trial-registration"))}
   }
-  let conflict()=if has(safe("conflict-of-interest")){safe("conflict-of-interest")}else if named and m("no_conflict",d:false){[None declared.]}
+  let conflict()=if has(safe("conflict-of-interest")){safe("conflict-of-interest")}else if named and m("no_conflict",d:false){
+    field([1.1 Funding sources],if has(safe("funding")) or has(safe("primary-funding")){[ #safe("primary-funding") #safe("funding") ]}else{[None.]})
+    field([1.2 Constraints on publication],[None.])
+    field([2.1 Payments and financial support],[None.])
+    field([2.2 Other financial interests],[None.])
+  }
   let details()={
     title();signatures();field([Running title],m("short_title"));field([Text word count],m("word_count"))
     if named{part("acknowledgements",[Acknowledgments])}
-    heading(numbering:none,[Declarations of competing interest])
+    heading(numbering:none,[Declaration of Interests])
     if has(conflict()){conflict();parbreak()}
     field([Primary funding],safe("primary-funding"))
     registration()

@@ -208,7 +208,7 @@
   }
   for (key,label) in (("supplemental-statement",[Supplemental Material Statement]),("data-availability",if mode=="dimva"{[Artifact Availability]}else{[Data Availability]}),("ai-disclosure",if mode=="iswc-review"{[Declaration of use of Generative AI]}else{[AI Declaration]})) {
     let value = slots.at(if meta.is_blind and key=="data-availability"{key+"-blind"}else{key},default:none)
-    if (not etaps or key!="data-availability") and (mode!="eswc" or key!="supplemental-statement") and (not (seq or pam or mode in ("icwe","fm","eswc","dlt")) or key!="ai-disclosure") and value not in (none,[],[ ]) {
+    if (not etaps or key!="data-availability") and (mode!="eswc" or key!="supplemental-statement") and (not (seq or pam or mode in ("icwe","fm","eswc","dlt","ki")) or key!="ai-disclosure") and value not in (none,[],[ ]) {
       heading(numbering:none,label)
       value
     }
@@ -228,8 +228,8 @@
       [*Data Availability Statement.* #slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:[])]
     })
   }
-  if mode=="dlt" or (mode in ("icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ])) {
-    heading(numbering:none,if (mode=="eswc"){[Use of Generative AI]}else{[Declaration of use of Generative AI]})
+  if mode in ("dlt","ki") or (mode in ("icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ])) {
+    heading(numbering:none,if mode=="ki"{[AI declaration]}else if mode=="eswc"{[Use of Generative AI]}else{[Declaration of use of Generative AI]})
     slots.at("ai-disclosure",default:[])
   }
   if not vmcai and mode!="iswc-review" and not (mode=="dimva" and meta.is_blind) {

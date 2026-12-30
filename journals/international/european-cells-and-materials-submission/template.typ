@@ -135,6 +135,7 @@
     return
   }
   if named and (a.len()>0 or has(s("title-note")) or has(s("author-note")) or has(g("correspondence_address")) or has(g("telephone")) or has(g("fax")) or has(g("equal_contribution"))){title-page();if has(s("body")) or has(s("abstract")){pagebreak(weak:true)}}
+  set par.line(numbering:"1",numbering-scope:"document") if g("line_numbers",d:true)
   title()
   if revised{collect({abstract();main-body()})}else{abstract();main-body()}
   head([List of Abbreviations],s("abbreviations"))

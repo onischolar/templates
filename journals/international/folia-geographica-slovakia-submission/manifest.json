@@ -1,0 +1,131 @@
+{
+  "id": "folia-geographica-slovakia-submission",
+  "name": {
+    "zh": "《地理学报》（斯洛伐克）投稿稿",
+    "en": "Folia Geographica (Slovakia) research manuscript"
+  },
+  "description": {
+    "zh": "适用于斯洛伐克Folia Geographica研究论文：小开本、Harvard引文、独立作者信息页和署名声明。",
+    "en": "Folia Geographica (Slovakia) manuscript: compact pages, Harvard references, identification letter and unsigned authorship declaration."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Folia Geographica Instructions for Authors",
+    "url": "https://www.foliageographica.sk/unipo/instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/folia-geographica-slovakia-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "identification",
+        "declaration",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "identification": {
+          "zh": "作者信息函",
+          "en": "Letter of identification"
+        },
+        "declaration": {
+          "zh": "署名声明（待签）",
+          "en": "Authorship declaration (unsigned)"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "主稿含图表；作者信息函和待签署名声明独立导出。",
+        "en": "The manuscript includes figures and tables; export the identification letter and unsigned authorship declaration separately."
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle."
+      }
+    },
+    "declaration_place": {
+      "type": "string",
+      "label": {
+        "zh": "声明地点",
+        "en": "Declaration place"
+      },
+      "default": "",
+      "description": {
+        "en": "Place of signing the authorship declaration."
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": {
+        "en": "Date of signing the authorship declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-originality",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-details",
+    "author-contributions",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-disclosure",
+      "data-availability",
+      "conflicts",
+      "author-details"
+    ]
+  },
+  "requires": "0.19.0"
+}

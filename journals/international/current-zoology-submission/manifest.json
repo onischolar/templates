@@ -1,0 +1,133 @@
+{
+  "id": "current-zoology-submission",
+  "name": {
+    "en": "Current Zoology manuscript",
+    "zh": "Current Zoology（动物学报）投稿稿"
+  },
+  "description": {
+    "en": "Current Zoology research and review manuscripts with visible figure Alt text, revision artwork and optional graphical abstract.",
+    "zh": "适用于 Current Zoology 原著和综述，支持图注替代文字、返修图件及图形摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Current Zoology — Instructions to Authors",
+    "url": "https://academic.oup.com/CZ/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-zoology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "figures",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript (inline figures)",
+          "zh": "初投稿（随文图）"
+        },
+        "revision": {
+          "en": "Revised manuscript (figures separate)",
+          "zh": "返修主稿（图另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract and teaser",
+          "zh": "图形摘要及宣传短文"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial artwork inline; revised figures separate. Provide original graphical abstract as a 16:9 landscape image.",
+        "zh": "初稿图随文，返修图另交。图形摘要使用16:9横向原图。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select when all authors have no conflicts to declare.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "methods-ai",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "methods-ai",
+    "methods-ai-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "graphical-abstract",
+    "teaser-text",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

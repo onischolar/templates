@@ -83,7 +83,7 @@
         "en": "Competing interests"
       },
       "description": {
-        "en": "Declare all authors’ interests, or explicitly state that none exist."
+        "en": "Declare all authors’ interests, or explicitly state that none exist. Included in the cover letter."
       },
       "default": ""
     },
@@ -102,7 +102,7 @@
       "type": "string",
       "label": {
         "zh": "预注册",
-        "en": "Pre-registration"
+        "en": "Preregistration"
       },
       "description": {
         "en": "Location of study preregistration."
@@ -113,7 +113,7 @@
       "type": "string",
       "label": {
         "zh": "匿名预注册",
-        "en": "Blind pre-registration"
+        "en": "Blind preregistration"
       },
       "description": {
         "en": "Anonymized preregistration link."
@@ -124,7 +124,7 @@
       "type": "string",
       "label": {
         "zh": "数据与代码",
-        "en": "Data and code availability"
+        "en": "Data availability"
       },
       "description": {
         "en": "Public repository or reason why sharing is not possible."
@@ -149,7 +149,7 @@
         "en": "Generative AI disclosure"
       },
       "description": {
-        "en": "If used, specify the tool, version, access, dates, purposes and author modifications."
+        "en": "State whether AI was used, how and to what extent. If none, state that the authors declare none."
       },
       "default": ""
     },
@@ -160,9 +160,40 @@
         "en": "Blind AI disclosure"
       },
       "description": {
-        "en": "Non-identifying disclosure for review, if applicable."
+        "en": "Non-identifying required disclosure stating whether AI was used and, if so, how and to what extent."
       },
       "default": ""
+    },
+    "competing_interests_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Unconfirmed"
+        },
+        "none": {
+          "zh": "无竞争利益",
+          "en": "No competing interests"
+        },
+        "declared": {
+          "zh": "有竞争利益",
+          "en": "Interests declared"
+        }
+      },
+      "description": {
+        "zh": "仅确认无竞争利益时选择无，录用稿仅印有利益的声明。",
+        "en": "Select None only after confirming no competing interests. Only declared interests move into the accepted manuscript."
+      }
     }
   },
   "slotOrder": [
@@ -173,7 +204,9 @@
     "acknowledgements",
     "bibliography",
     "appendix",
+    "funding",
     "cover-letter",
+    "author-contributions",
     "highlights",
     "research-standards",
     "supplement"
@@ -183,7 +216,9 @@
       "acknowledgements",
       "cover-letter",
       "research-standards",
-      "highlights"
+      "highlights",
+      "funding",
+      "author-contributions"
     ]
   },
   "requires": "0.19.0"

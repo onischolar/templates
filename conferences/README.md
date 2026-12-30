@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-394 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+395 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -163,6 +163,7 @@
 | [European Conference on Educational Research (ECER) Paper and Research Proposal](ecer-annual-conference-paper) | 欧洲教育研究会议（ECER）论文与研究摘要 | `apa` | [ECER 2027 Formats of Presentation and Length of Presentations](https://eera-ecer.de/conferences/ecer-2027-debrecen/submission/formats-of-presentation-and-length-of-presentations) |
 | [European Conference on Information Systems (ECIS) Paper](ecis-conference-paper) | 欧洲信息系统会议论文 | `apa` | [ECIS 2026 Submission Template（05 August 2025）](https://ecis2026.it/wp-content/uploads/2025/08/Submission-Template_ECIS-2026.docx) |
 | [European Conference on Integrated Optics (ECIO) Paper](ecio-integrated-optics-conference-paper) | 欧洲集成光学大会（ECIO）论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecio-integrated-optics-conference-paper/references.csl) | [ECIO 2027 Instructions for Authors and Paper Template](https://ecio-conference.org/instructions-for-authors/) |
+| [European Conference on Integrated Optics Paper](ecio-conference-paper) | 欧洲集成光学会议 ECIO 论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecio-conference-paper/references.csl) | [ECIO Instructions for Authors](https://ecio-conference.org/instructions-for-authors/) |
 | [European Conference on Precision Agriculture (ECPA) Full Paper and Poster Document](ecpa-european-conference-precision-agriculture-paper) | 欧洲精准农业大会（ECPA）全文与海报摘要 | [ecpa-author-date.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecpa-european-conference-precision-agriculture-paper/ecpa-author-date.csl) | [16th ECPA Author Instructions for Paper Preparation](https://www.ispag.org/Events/ECPA/Abstract/Author_Instructions) |
 | [European Congress of Endocrinology (ECE) Research Abstract](ece-congress-research-abstract) | 欧洲内分泌学大会（ECE）研究摘要 | `apa` | [ECE 2027 Abstract Submission Guidelines](https://www.ese-hormones.org/education-and-training/european-congress-of-endocrinology/ece-2027/abstracts-and-posters/abstract-submission-guidelines/) |
 | [European Congress of Radiology (ECR) Research Abstract](ecr-european-congress-of-radiology-research-abstract) | 欧洲放射学大会（ECR）研究摘要 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecr-european-congress-of-radiology-research-abstract/references.csl) | [ECR 2027 Writing Tips and Abstract Guidelines](https://www.myesr.org/congress/submit/abstract-submission/writing-tips/) |

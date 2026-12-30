@@ -1,0 +1,251 @@
+{
+  "id": "africa-spectrum-submission",
+  "name": {
+    "en": "Africa Spectrum manuscript",
+    "zh": "《非洲纵览》投稿稿"
+  },
+  "description": {
+    "en": "Africa Spectrum research manuscripts with separate title page, biographies, translated abstracts and the journal’s Harvard references.",
+    "zh": "适用于《非洲纵览》研究稿，独立题页、简介、译文摘要及哈佛著者年份制。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/africa-spectrum-submission/citation.csl",
+  "reference": {
+    "label": "Africa Spectrum manuscript preparation",
+    "url": "https://journals.sagepub.com/author-instructions/AFR"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references",
+        "translations",
+        "biography"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        },
+        "translations": {
+          "en": "Translated abstracts",
+          "zh": "译文摘要"
+        },
+        "biography": {
+          "en": "Biographical note",
+          "zh": "作者简介"
+        }
+      },
+      "description": {
+        "en": "Articles Research articles ≤9,000 words including references; abstract 150 words, 5–7 keywords (country or region first).",
+        "zh": "研究稿≤9000词（含文献），摘要150词，关键词5–7个（国家或地区列首）。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "A competing interests statement is required on the separate title page. Confirm none only if true.",
+        "zh": "独立题页须有利益冲突声明；确实无冲突时选择无。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide funding statement",
+          "zh": "填写资助声明"
+        },
+        "none": {
+          "en": "No external funding",
+          "zh": "无资助"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "Registry name, URL and identifier if relevant.",
+        "zh": "适用时填写注册库名称、链接及编号。"
+      }
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration (anonymous)",
+        "zh": "试验注册（匿名）"
+      },
+      "default": "",
+      "description": {
+        "en": "Anonymised registry information for review.",
+        "zh": "匿名审稿所用的试验注册信息。"
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "en": "French keywords",
+        "zh": "法语关键词"
+      },
+      "default": ""
+    },
+    "keywords_translation": {
+      "type": "string",
+      "label": {
+        "en": "Other language keywords",
+        "zh": "另一语种关键词"
+      },
+      "default": ""
+    },
+    "translation_label": {
+      "type": "string",
+      "label": {
+        "en": "Translated abstract heading",
+        "zh": "译文摘要标题"
+      },
+      "default": "",
+      "description": {
+        "en": "The word Abstract in the language used for the additional translation.",
+        "zh": "填写另一语种的摘要标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-translation",
+    "consent-publication",
+    "notes",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-note",
+    "disclaimers",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "contact-details",
+    "author-biography",
+    "figure-legends",
+    "supplementary-caption",
+    "data-references",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclaimers",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "present-address",
+      "contact-details",
+      "author-biography",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": [
+      "trial_registration"
+    ]
+  }
+}

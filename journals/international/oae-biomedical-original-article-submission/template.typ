@@ -92,6 +92,7 @@
       set par(leading:8.2pt)
       text(size:17.28pt,meta.title)
     }))
+    if has(meta.at("short_title",default:"")){block(width:100%,align(center,text(size:11pt,[Short title: #meta.short_title])))}
     if named and authors.len()>0 {
       v(12pt)
       block(width:100%,align(center,text(size:12pt,authors.map(a=>{

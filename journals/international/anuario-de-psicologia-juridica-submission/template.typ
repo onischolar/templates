@@ -52,11 +52,16 @@
       block(width:100%,sticky:true,[#strong(a.name)#if has(a.at("present_address",default:"")){footnote([#t("Dirección actual","Present address"): #a.present_address])}])
       let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
       if units.len()>0{block(units.join("; "))}
-      for (lab,v) in ((t("Dirección","Address"),a.at("address",default:"")),(t("Correo electrónico","Email"),a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#lab: #v])}}
+      for (lab,v) in ((t("Correo electrónico","Email"),a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#lab: #v])}}
       if a.at("corresponding",default:false){block(t([Autor de correspondencia],[Corresponding author]))}
     }
     sect(t("Dirección actual (detalles)","Present address details"),"present-address")
-    sect(t("Correspondencia","Correspondence"),"contact-details")
+    let correspondents=people.filter(a=>a.at("corresponding",default:false) and has(a.at("address",default:"")))
+    if correspondents.len()>0 or available("contact-details"){
+      heading(numbering:none,t([Correspondencia],[Correspondence]))
+      for a in correspondents{block([#a.name: #a.address])}
+      if available("contact-details"){s("contact-details");parbreak()}
+    }
     sect(t("Agradecimientos","Acknowledgments"),"acknowledgements")
   }
   let keys(code,primary)={

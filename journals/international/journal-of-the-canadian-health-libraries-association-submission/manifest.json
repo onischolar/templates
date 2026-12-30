@@ -1,0 +1,95 @@
+{
+  "id": "journal-of-the-canadian-health-libraries-association-submission",
+  "name": {
+    "zh": "《加拿大健康图书馆协会期刊》投稿稿",
+    "en": "Journal of the Canadian Health Libraries Association research manuscript"
+  },
+  "description": {
+    "zh": "适用于JCHLA/JABSC英法语研究论文：双倍行距、NLM引文、独立作者页及文末图表。",
+    "en": "JCHLA/JABSC English or French research manuscript: double spacing, NLM references, separate title page and end artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-CA",
+  "reference": {
+    "label": "JCHLA/JABSC Author Guidelines",
+    "url": "https://journals.library.ualberta.ca/jchla/index.php/jchla/author_guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-canadian-health-libraries-association-submission/nlm-jchla.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "zh": "主稿在文末排全部图表；标题页和补材独立导出。",
+        "en": "The main manuscript includes all figures and tables at the end; title page and supplementary material are separate outputs."
+      },
+      "options": [
+        "submission",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "conflicts",
+      "ai-disclosure",
+      "author-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,170 @@
+{
+  "id": "social-policy-and-society-submission",
+  "name": {
+    "en": "Social Policy and Society manuscript",
+    "zh": "《社会政策与社会》投稿稿"
+  },
+  "description": {
+    "en": "Social Policy and Society research manuscripts with double spacing, continuous line numbering and Harvard references.",
+    "zh": "适用于《社会政策与社会》研究稿，双倍行距、连续行号、尾注及哈佛著者年份制。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-policy-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Social Policy and Society manuscript preparation",
+    "url": "https://www.cambridge.org/core/journals/social-policy-and-society/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover or revision letter",
+          "zh": "投稿或返修信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "description": {
+        "en": "Articles Up to 6,000 words including endnotes, excluding tables and references; abstract 100–150 words, up to five keywords.",
+        "zh": "论文6000词以内（含注，不含表及文献），摘要100–150词，关键词≤5。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "A competing interests statement is required on the separate title page. Confirm none only if true.",
+        "zh": "独立题页须有利益冲突声明；确实无冲突时选择无。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notes",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-note",
+    "disclaimers",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address",
+    "author-positions",
+    "contact-details",
+    "author-biography",
+    "figure-legends",
+    "supplementary-caption",
+    "data-references",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclaimers",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "present-address",
+      "author-positions",
+      "contact-details",
+      "author-biography",
+      "cover-letter",
+      "revision-letter"
+    ],
+    "privateFields": []
+  }
+}

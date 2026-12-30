@@ -80,6 +80,7 @@
       field("group_name", [Collaborative author group:])
       for (i,u) in all-units.enumerate() { [#super(aff-mark(i + 1)) #u]; parbreak() }
       let contacts = author-list.filter(a => a.at("corresponding", default: false))
+      if contacts.len() == 0 { contacts = (author-list.find(a => a.at("email", default: "") not in ("", none)),).filter(a => a != none) }
       for a in contacts {
         [*Corresponding author:* #a.name]
         let email = a.at("email", default: "")

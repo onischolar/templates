@@ -1,0 +1,200 @@
+{
+  "id": "acta-psychiatrica-scandinavica-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Acta Psychiatrica Scandinavica 投稿稿",
+    "en": "Acta Psychiatrica Scandinavica Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、系统综述及研究应用，含摘要后要点及局限表，AMA参考文献。",
+    "en": "Original articles, systematic reviews and research into practice, with post-abstract summary and limitations tables."
+  },
+  "reference": {
+    "label": "Acta Psychiatrica Scandinavica Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000447/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "significant-outcomes",
+    "summations",
+    "clinical-recommendations",
+    "limitations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "conflict-of-interest",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "revision",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "zh": "修回主稿",
+          "en": "Revised main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "完整核对稿保留所有内容；投稿主稿含文末图题及表；修回图表另交。",
+        "en": "Complete includes all content. Main has end tables and figure legends; revision supplies figures and tables separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在确实无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflict of interest."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总字数",
+        "en": "Total word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "原著3500词，系统综述5000词以内。",
+        "en": "Original articles up to 3,500 words; systematic reviews up to 5,000 words."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "practice"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "practice": {
+          "zh": "研究应用",
+          "en": "Research into practice"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "摘要300词；要点及局限各最多三条。",
+        "en": "Structured abstract up to 300 words; up to three items per summary table."
+      }
+    }
+  }
+}

@@ -22,17 +22,17 @@
   let pes=fmt=="pes"
   let wptce=fmt=="wptce"
   let biocas=fmt=="biocas"
-  let a4=biocas or fmt in ("ddecs","fie-review","fie-final","icce-asia","tale") or (not (infocom or re or services or fmt in ("models","oceans","itw") or haptics or edge or pes or fmt in ("dsaa","dyspan","cluster")) and meta.at("a4",default:false)==true)
+  let a4=biocas or fmt in ("word-a4","ddecs","fie-review","fie-final","icce-asia","tale") or (not (infocom or re or services or fmt in ("models","oceans","itw","word-letter") or haptics or edge or pes or fmt in ("dsaa","dyspan","cluster")) and meta.at("a4",default:false)==true)
   let anonymous-label=not (infocom or fmt=="fie-review") and meta.at("anonymous_label",default:"empty")=="anonymous"
   let funding-at-end=wptce or (not (haptics or pes) and meta.at("funding_location",default:"first-page")=="end")
   let sheet-width=if a4{210mm}else{8.5in}
   let sheet-height=if a4{297mm}else{11in}
-  let width=if fmt=="cluster"{522pt}else if pes{509.9pt}else if edge {6.5in}else if biocas{sheet-width - 90.7pt}else if compsoc { sheet-width - 1.5in } else {43*12*72/72.27*1pt}
-  let gutter=if fmt=="cluster"{18pt}else if pes{12.4pt}else if edge {18pt}else if biocas{18pt}else if compsoc { .25in } else {12*72/72.27*1pt}
-  let height=if fmt=="cluster"{sheet-height - 126pt}else if pes{674pt}else if edge {9in}else if biocas{sheet-height - 99pt}else if compsoc { sheet-height - 2in } else {56*12*72/72.27*1pt}
-  let top-margin=if fmt=="cluster"{54pt}else if pes{54pt}else if edge {1in}else if biocas{27pt}else if compsoc {1in} else {54pt+(9.25in - height)/2}
+  let width=if fmt=="cluster"{522pt}else if pes{509.9pt}else if edge {6.5in}else if fmt in ("word-a4","word-letter") or biocas{sheet-width - 90.7pt}else if compsoc { sheet-width - 1.5in } else {43*12*72/72.27*1pt}
+  let gutter=if fmt=="cluster"{18pt}else if pes{12.4pt}else if edge {18pt}else if fmt in ("word-a4","word-letter") or biocas{18pt}else if compsoc { .25in } else {12*72/72.27*1pt}
+  let height=if fmt=="cluster"{sheet-height - 126pt}else if pes{674pt}else if edge {9in}else if fmt in ("word-a4","word-letter"){sheet-height - 126pt}else if biocas{sheet-height - 99pt}else if compsoc { sheet-height - 2in } else {56*12*72/72.27*1pt}
+  let top-margin=if fmt=="cluster"{54pt}else if pes{54pt}else if edge {1in}else if fmt in ("word-a4","word-letter"){54pt}else if biocas{27pt}else if compsoc {1in} else {54pt+(9.25in - height)/2}
   let margins=(x:(sheet-width - width)/2,top:top-margin,bottom:sheet-height - height - top-margin)
-  let setup=(width:sheet-width,height:sheet-height,margin:margins,header:none,footer:if fmt in ("standard","host") and not blind and not supplement and meta.at("conference_copyright",default:"")!="" {
+  let setup=(width:sheet-width,height:sheet-height,margin:margins,header:none,footer:if fmt in ("standard","host","word-a4","word-letter") and not blind and not supplement and meta.at("conference_copyright",default:"")!="" {
     context if counter(page).get().first()==1 {align(left,text(font:latin-serif,size:8pt,meta.conference_copyright))}
   }else if edge or (fmt=="cluster" and blind) {context align(center,text(size:9pt,counter(page).display("1")))}else{none},numbering:none)
   let title=if fmt in ("fie-review","fie-final") and meta.at("fie_track",default:"full")=="wip" and meta.title!="" and not meta.title.starts-with("WIP:"){"WIP: "+meta.title}else if csf and meta.at("csf_sok",default:false) and meta.title!="" and not meta.title.starts-with("SoK:"){ "SoK: "+meta.title }else if fmt=="vnc" and meta.at("vnc_kind",default:"regular") in ("poster","demo") and not meta.title.starts-with(if meta.at("vnc_kind")=="poster"{"Poster:"}else{"Demo:"}){(if meta.at("vnc_kind")=="poster"{"Poster: "}else{"Demo: "})+meta.title}else{meta.title}
@@ -41,7 +41,7 @@
   set columns(gutter:gutter)
   set text(font:latin-serif,lang:"en",size:10pt,top-edge:.8em,bottom-edge:-.2em,hyphenate:true)
   set text(overhang:false) if edge
-  set par(justify:true,leading:if edge or wiopt or pes {1pt}else if biocas{1pt}else if compsoc{1.2pt}else{2pt},spacing:if edge or wiopt{1pt}else if biocas{7pt}else if compsoc{1.2pt}else{2pt},first-line-indent:(amount:if biocas or pes{14.4pt}else{10pt},all:true))
+  set par(justify:true,leading:if fmt in ("word-a4","word-letter"){1pt}else if edge or wiopt or pes {1pt}else if biocas{1pt}else if compsoc{1.2pt}else{2pt},spacing:if fmt in ("word-a4","word-letter"){6pt}else if edge or wiopt{1pt}else if biocas{7pt}else if compsoc{1.2pt}else{2pt},first-line-indent:(amount:if fmt in ("word-a4","word-letter") or biocas or pes{14.4pt}else{10pt},all:true))
   let nums=(..a)=>{
     let n=a.pos()
     if n.len()==1{numbering("I.",n.last())}
@@ -55,11 +55,11 @@
   let titled(h)=context{
     if h.numbering!=none{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}
   }
-  show heading.where(depth:1):h=>block(width:100%,sticky:true,above:if biocas{8pt}else if compsoc{11.2pt}else{7pt},below:if biocas{4pt}else if compsoc{11.2pt}else{3pt},{
+  show heading.where(depth:1):h=>block(width:100%,sticky:true,above:if fmt in ("word-a4","word-letter") or biocas{8pt}else if compsoc{11.2pt}else{7pt},below:if fmt in ("word-a4","word-letter") or biocas{4pt}else if compsoc{11.2pt}else{3pt},{
     set par(first-line-indent:0pt)
     if compsoc { align(left,text(size:12pt,weight:"bold",titled(h))) } else { align(center,text(size:10pt,weight:"regular",caps(titled(h)))) }
   })
-  show heading.where(depth:2):h=>block(sticky:true,above:if biocas{6pt}else if compsoc{11.2pt}else{7pt},below:if biocas{3pt}else if compsoc{11.2pt}else{3pt},{
+  show heading.where(depth:2):h=>block(sticky:true,above:if fmt in ("word-a4","word-letter") or biocas{6pt}else if compsoc{11.2pt}else{7pt},below:if fmt in ("word-a4","word-letter") or biocas{3pt}else if compsoc{11.2pt}else{3pt},{
     set par(first-line-indent:0pt)
     if compsoc { text(size:11pt,weight:"bold",titled(h)) } else { text(size:10pt,style:"italic",weight:"regular",titled(h)) }
   })
@@ -73,7 +73,7 @@
     if compsoc { text(size:10pt,weight:"regular",[#it.body. ]) } else { text(size:10pt,weight:"regular",style:"italic",[#numbering(it.numbering,..n) #it.body: ]) }
   }
   set math.equation(numbering:"(1)",number-align:end)
-  set figure.caption(separator:if pes{[. #h(.25em)]}else if compsoc{[. ]}else{h(.45em)})
+  set figure.caption(separator:if fmt in ("word-a4","word-letter"){[. ]}else if pes{[. #h(.25em)]}else if compsoc{[. ]}else{h(.45em)})
   show figure.where(kind:image):set figure(supplement:if compsoc{[Figure]}else{[Fig.]})
   show figure.where(kind:table):set figure(supplement:[TABLE],numbering:if compsoc{"1"}else{"I"})
   show figure.where(kind:table):set figure.caption(position:top)
@@ -81,7 +81,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,justify:false)
   show figure.caption.where(position:top):it=>context align(center,block(sticky:true,{
     set par(first-line-indent:0pt,leading:2pt)
-    if compsoc or pes { [#it.supplement #it.counter.display(it.numbering). #if pes{h(1.5em)}#caps(it.body)] } else { [#it.supplement #it.counter.display(it.numbering)];linebreak();caps(it.body) }
+    if compsoc or pes or fmt in ("word-a4","word-letter") { [#it.supplement #it.counter.display(it.numbering). #if pes or fmt in ("word-a4","word-letter"){h(1.5em)}#caps(it.body)] } else { [#it.supplement #it.counter.display(it.numbering)];linebreak();caps(it.body) }
   }))
   show table:set par(first-line-indent:0pt,leading:2pt)
   set table(inset:(x:2pt,y:2pt))
@@ -97,14 +97,14 @@
   let affiliations(a)=a.at("affiliation_list",default:()).map(u=>{let n=u.at("name_en",default:"");if n in (none,""){u.name}else{n}}).join("; ")
   let memberships=meta.at("haptics_memberships",default:"").split(regex("\\s*;\\s*"))
   let author-block(a)=align(center,block({
-    set par(justify:false,first-line-indent:0pt,leading:if biocas{1.35pt}else{2pt},spacing:2pt)
-    set text(size:9pt) if biocas
-    text(size:if biocas{9pt}else{11pt},a.name + if fmt=="models" and a.at("orcid",default:"")!="" { [ #link("https://orcid.org/"+a.orcid.replace("https://orcid.org/",""),a.orcid)] } else { [] })
-    for key in (("department","affiliation","location","email","orcid") + (if fmt=="standard"{("address","present_address","note")}else{()})).filter(x=>fmt!="models" or x!="orcid"){
+    set par(justify:false,first-line-indent:0pt,leading:if fmt in ("word-a4","word-letter") or biocas{1.35pt}else{2pt},spacing:2pt)
+    set text(size:9pt) if fmt in ("word-a4","word-letter") or biocas
+    text(size:if fmt in ("word-a4","word-letter") or biocas{9pt}else{11pt},a.name + if fmt=="models" and a.at("orcid",default:"")!="" { [ #link("https://orcid.org/"+a.orcid.replace("https://orcid.org/",""),a.orcid)] } else { [] })
+    for key in (("department","affiliation","location","email","orcid") + (if fmt in ("standard","word-a4","word-letter"){("address","present_address","note")}else{()})).filter(x=>fmt!="models" or x!="orcid"){
       let v=if key=="affiliation"{a.at("affiliation_list",default:()).map(u=>{let n=u.at("name_en",default:"");if n in (none,""){u.name}else{n}}).join("; ")}else{a.at(key,default:"")}
       if v!=""{
         linebreak()
-        if key=="department" or key=="affiliation"{if biocas{emph(v)}else{v}}
+        if key=="department" or key=="affiliation"{if fmt in ("word-a4","word-letter") or biocas{emph(v)}else{v}}
         else if key=="email"{link("mailto:"+v,v)}
         else{v}
       }
@@ -151,10 +151,10 @@
         v(6pt)
       }
     } else if authors.len()>0{
-      let limit=calc.min(3,authors.len())
+      let limit=calc.min(if fmt=="word-letter"{4}else{3},authors.len())
       for group in authors.chunks(limit){
         let layout-cols=group.map(_=>1fr)
-        grid(columns:layout-cols,column-gutter:8pt,row-gutter:5pt,..group.map(author-block))
+        grid(columns:layout-cols,column-gutter:if fmt=="word-letter"{10.8pt}else if fmt=="word-a4"{36pt}else{8pt},row-gutter:5pt,..group.map(author-block))
         v(3pt)
       }
     }
@@ -203,16 +203,16 @@
   show table:set par.line(numbering:none) if fmt=="csf-review"
   let abstracts=("abstract","abstract-en").map(k=>slots.at(k,default:none)).filter(x=>x!=none and x!=[])
   if abstracts.len()>0{
-    block({set text(size:if wiopt or isit or fmt=="host"{10pt}else{9pt},weight:"bold");set par(first-line-indent:0pt,leading:if biocas or pes{1.35pt}else if compsoc{2.5pt}else{2pt})
-      if biocas{h(13.6pt)}
+    block({set text(size:if wiopt or isit or fmt=="host"{10pt}else{9pt},weight:"bold");set par(first-line-indent:0pt,leading:if fmt in ("word-a4","word-letter") or biocas or pes{1.35pt}else if compsoc{2.5pt}else{2pt})
+      if fmt in ("word-a4","word-letter") or biocas{h(13.6pt)}
       [#emph[Abstract]—#if fmt=="isit-review" and meta.at("isit_student_award",default:false){[THIS PAPER IS ELIGIBLE FOR THE STUDENT PAPER AWARD. ];linebreak()}#abstracts.join(parbreak())]})
   }
   let terms=(meta.keywords_list+meta.keywords_en_list).dedup()
   if terms.len()>0{
     if compsoc and abstracts.len()>0 {v(5.6pt)}
-    block({set text(size:if wiopt or isit or fmt=="host"{10pt}else{9pt},weight:"bold");set par(first-line-indent:0pt,leading:if biocas or pes{1.35pt}else if compsoc{2.5pt}else{2pt})
-      if biocas{h(13.6pt)}
-    [#emph[Index Terms]—#terms.sorted(key:x=>lower(x)).join(", ")]})}
+    block({set text(size:if wiopt or isit or fmt=="host"{10pt}else{9pt},weight:"bold");set text(style:"italic") if fmt in ("word-a4","word-letter");set par(first-line-indent:0pt,leading:if fmt in ("word-a4","word-letter") or biocas or pes{1.35pt}else if compsoc{2.5pt}else{2pt})
+      if fmt in ("word-a4","word-letter") or biocas{h(13.6pt)}
+    [#if fmt in ("word-a4","word-letter"){[Keywords]}else{emph[Index Terms]}—#terms.sorted(key:x=>lower(x)).join(", ")]})}
   oni-run-in-headings(slots.body,levels:(3,4))
   let data=slots.at(if blind {"anonymous-data-availability"} else {"data-availability"},default:none)
   if saner and data not in (none,[],[ ]){heading(numbering:none)[Data Availability];data}
@@ -226,7 +226,7 @@
   if slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"},default:none) not in (none,[],[ ]) {heading(numbering:none)[Ethics Approval];slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"})}
   if re {heading(numbering:none)[Data Availability Statement];if data not in (none,[],[ ]){data}}
   let ai=slots.at("ai-use",default:none)
-  let ai-in-ack=(fmt in ("standard","oceans","fie-final","icce-asia","tale","dsaa","vnc","dyspan","cluster","models","host","ddecs","pcs","vlsi-dat") or (fmt in ("ifip","secon") and not blind) or re or saner or services or whc or haptics or pes or wptce or csf or isit) and ai not in (none,[],[ ])
+  let ai-in-ack=(fmt in ("standard","word-a4","word-letter","oceans","fie-final","icce-asia","tale","dsaa","vnc","dyspan","cluster","models","host","ddecs","pcs","vlsi-dat") or (fmt in ("ifip","secon") and not blind) or re or saner or services or whc or haptics or pes or wptce or csf or isit) and ai not in (none,[],[ ])
   let anonymous-ack=if fmt in ("isc","ifip","secon","vlsi-dat","ijcb","avss","rfid-review","fie-review") and blind{none}else{slots.at("anonymous-acknowledgements",default:none)}
   if (not blind and ("acknowledgements" in slots or (funding-at-end and fund!=""))) or anonymous-ack not in (none,[],[ ]) or ai-in-ack{
     heading(numbering:none)[Acknowledgment]
@@ -239,8 +239,8 @@
   }
   if re and blind {v(24pt)}
   if fmt=="itw" or ((infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review") or (fmt in ("ifip","secon") and blind)) and ai not in (none,[],[ ])) {heading(numbering:none,if fmt=="itw"{[AI Statement]}else if infocom or fmt=="noms"{[Use of AI Disclosure]}else{[AI Use]});if ai not in (none,[],[ ]){ai}}
-  if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:if wiopt or isit or fmt=="host"{10pt}else{8pt},leading:if biocas{1pt}else{2pt},entry-spacing:if compsoc{4.5pt}else{0pt})}
-  else if slots.at("bib_manual",default:none)!=none{heading(numbering:none)[References];slots.at("bib_manual")}
+  if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:if wiopt or isit or fmt=="host"{10pt}else{8pt},leading:if fmt in ("word-a4","word-letter") or biocas{1pt}else{2pt},entry-spacing:if fmt in ("word-a4","word-letter"){2.5pt}else if compsoc{4.5pt}else{0pt})}
+  else if slots.at("bib_manual",default:none)!=none{heading(numbering:none)[References];if fmt in ("word-a4","word-letter"){block({set text(size:8pt);set par(first-line-indent:0pt,leading:1pt,spacing:2.5pt);slots.bib_manual})}else{slots.at("bib_manual")}}
   if not (infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review","itw") or (fmt in ("ifip","secon") and blind)) and not ai-in-ack and ai not in (none,[],[ ]) {heading(numbering:none)[#if compsoc{[LLM Usage Statement]}else{[AI Use]}];ai}
   if post-bib and export-file=="complete" and slots.at("appendix",default:none) not in (none,[],[ ]) {
     heading(numbering:none)[Appendix]
@@ -254,6 +254,6 @@
       appendix-content()
     }
     if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:if wiopt or isit or fmt=="host"{10pt}else{8pt},leading:if biocas{1pt}else{2pt},entry-spacing:0pt)}
-    else if slots.at("bib_manual",default:none)!=none{heading(numbering:none)[References];slots.at("bib_manual")}
+    else if slots.at("bib_manual",default:none)!=none{heading(numbering:none)[References];if fmt in ("word-a4","word-letter"){block({set text(size:8pt);set par(first-line-indent:0pt,leading:1pt,spacing:2.5pt);slots.bib_manual})}else{slots.at("bib_manual")}}
   }
 }

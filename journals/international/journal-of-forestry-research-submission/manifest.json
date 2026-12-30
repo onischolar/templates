@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-forestry-research-submission",
+  "name": {
+    "en": "Journal of Forestry Research manuscript",
+    "zh": "《林业研究（英文）》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Forestry Research articles and reviews with line numbers, inline artwork and numbered alphabetical references.",
+    "zh": "适用于《林业研究（英文）》原著与综述，连续行号、随文图表及按字母序编号的文献表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Forestry Research — Instructions for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11676_Instructions%20for%20Authors_%2020250401.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-forestry-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Complete manuscript for review",
+          "zh": "完整审稿稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter and highlights",
+          "zh": "投稿信及研究要点"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Review manuscript includes inline artwork and supporting material. Cover letter and graphical abstract may also be exported separately.",
+        "zh": "审稿稿随文图表并含补材，投稿信和图形摘要亦可独立导出。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no competing interests; this prints None.",
+        "zh": "仅全部作者无利益冲突时勾选，印为 None。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disable only for an accessibility proof.",
+        "zh": "投稿须连续行号，仅无障碍核对稿可关闭。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the work received no specific funding.",
+        "zh": "仅研究无专项资助时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "methods-ai",
+      "cover-letter",
+      "highlights",
+      "suggested-reviewers"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "methods-ai",
+    "methods-ai-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter",
+    "highlights",
+    "suggested-reviewers"
+  ],
+  "requires": "0.19.0"
+}

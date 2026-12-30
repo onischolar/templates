@@ -160,7 +160,7 @@
   else if mode=="supplement"{title();supplement()}
   else{
     details();pagebreak(weak:true)
-    abstract();sections();capture({s("tables");s("figures")},markers:false);appendix();declarations()
+    {set par(spacing:lead+27.6pt);abstract();sections();capture({s("tables");s("figures")},markers:false);appendix();declarations()}
     refs()
     context if query(<jpath-art>).len()>0 or has(s("figure-legends")) or has(s("table-legends")){
       pagebreak(weak:true)

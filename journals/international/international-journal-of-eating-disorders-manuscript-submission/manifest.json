@@ -1,0 +1,267 @@
+{
+  "id": "international-journal-of-eating-disorders-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "International Journal of Eating Disorders 投稿稿",
+    "en": "International Journal of Eating Disorders Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、简报、Forum、系统综述及Spotlight，APA引文、生活经验参与声明及公众摘要。",
+    "en": "Original, brief, Forum, systematic review and Spotlight articles, with APA references, lived-experience disclosure and summary."
+  },
+  "reference": {
+    "label": "IJED Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1098108x/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "summary",
+    "body",
+    "lived-experience",
+    "lived-experience-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "preregistration",
+    "preregistration-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "lived-experience",
+      "ethics",
+      "consent",
+      "preregistration",
+      "permissions",
+      "ai-disclosure",
+      "acknowledgements",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "preregistration_number",
+      "preregistration_url",
+      "preprint_url"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        }
+      },
+      "description": {
+        "zh": "主稿含随文图表及声明，补材另交；完整稿保全部内容。",
+        "en": "Main includes inline artwork and declarations; supporting information is separate. Complete retains all content."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原著/Forum 4500词，简报/Spotlight 2000词，综述7500词；不计摘要、书目和图表。",
+        "en": "Original/Forum 4,500; Brief/Spotlight 2,000; Review 7,500 words, excluding abstract, references, tables and figures."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无资助时勾选。",
+        "en": "Select only if the authors confirm there was no funding."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在作者确认无利益冲突时勾选。",
+        "en": "Select only if the authors confirm no conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "forum",
+        "review",
+        "spotlight"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "forum": {
+          "zh": "论坛文章",
+          "en": "Forum"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "spotlight": {
+          "zh": "专题聚焦",
+          "en": "Spotlight"
+        }
+      },
+      "description": {
+        "zh": "均为250词四段摘要及2–4条公众摘要；不同稿型字数及图表上限见须知。",
+        "en": "All use a structured 250-word abstract and 2–4 plain-English summary bullets. Article-specific limits follow the guide."
+      },
+      "setup": true
+    },
+    "preprint_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint URL"
+      },
+      "description": "Link to the preprint server, if already published as a preprint."
+    },
+    "preregistration_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "预注册号",
+        "en": "Preregistration number"
+      },
+      "description": "If the study was preregistered, supply the number."
+    },
+    "preregistration_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "预注册链接",
+        "en": "Preregistration link"
+      },
+      "description": "Public link for preregistered studies, if applicable."
+    },
+    "search_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "末次检索日期",
+        "en": "Last search month/year"
+      },
+      "description": "For reviews, last literature-search month/year within six months before submission."
+    },
+    "no_lived_experience": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "未开展生活经验参与",
+        "en": "No lived-experience involvement"
+      },
+      "description": {
+        "zh": "仅在作者确认研究设计、实施和写作均未专门开展生活经验参与时勾选。",
+        "en": "Select only if no specific efforts involved persons with lived experience in study design, execution or manuscript preparation."
+      }
+    }
+  }
+}
