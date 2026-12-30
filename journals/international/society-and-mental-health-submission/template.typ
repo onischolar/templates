@@ -86,6 +86,7 @@
       for (lab,k) in (("Acknowledgments","acknowledgements"),("Credits","credits"),("Funding","funding")){if available(k){block([#lab: #s(k)])}}
     }
     declarations()
+    if named{sect("Author biographies","author-biography")}
   }
   let abs-keys=("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusions")
   let abs()={
@@ -213,7 +214,17 @@
     }
   }
   if mode=="title"{titlepage()}
-  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter")}}
+  else if mode=="cover"{if named{
+    title()
+    if g("cover_author_details",d:false){
+      author-block()
+      for a in authors.filter(x=>x.at("corresponding",default:false)){
+        block([#a.name #for (lab,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:""))){if has(v){[; #lab: #v]}}])
+      }
+    }
+    sect("Author biographies","author-biography")
+    sect("Cover letter","cover-letter")
+  }}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");if available("supplement"){refs()}}
   else if mode in ("figures","tables"){
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}

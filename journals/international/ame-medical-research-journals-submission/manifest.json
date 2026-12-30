@@ -168,13 +168,16 @@
         "zh": "文件类型",
         "en": "Document part"
       },
-      "description": "Select the full manuscript or export anonymous text and title page separately.",
+      "description": "Complete review copy, submission manuscript, title page, separate figures/tables or supplementary appendix. Anonymity is independent.",
       "setup": true,
       "default": "Complete manuscript",
       "options": [
         "Complete manuscript",
         "Anonymous manuscript",
-        "Title page"
+        "Title page",
+        "Tables file",
+        "Figures file",
+        "Supplementary appendix"
       ],
       "optionLabels": {
         "Complete manuscript": {
@@ -188,6 +191,18 @@
         "Title page": {
           "zh": "题名页",
           "en": "Title page"
+        },
+        "Tables file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "Figures file": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "Supplementary appendix": {
+          "zh": "补充附录",
+          "en": "Supplementary appendix"
         }
       }
     },
@@ -260,6 +275,19 @@
       "description": "Enter numbers of figures, videos and tables.",
       "setup": false,
       "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "连续行号，可按投稿要求关闭。",
+        "en": "Continuous line numbers; turn off if the journal does not request them."
+      },
+      "default": true,
+      "setup": false
     }
   }
 }

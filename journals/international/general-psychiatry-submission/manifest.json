@@ -1,0 +1,255 @@
+{
+  "id": "general-psychiatry-submission",
+  "name": {
+    "zh": "General Psychiatry 投稿稿",
+    "en": "General Psychiatry Manuscript"
+  },
+  "description": {
+    "zh": "适用于 General Psychiatry 的初投稿、独立题页及补充材料。",
+    "en": "For General Psychiatry initial submissions, separate title page and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/general-psychiatry-submission/citation.csl",
+  "reference": {
+    "label": "General Psychiatry Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2517729x/homepage/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "双匿名投稿另交具名题页；主稿表置文末，图随文或另交。附录与补材另交。",
+        "en": "Double-blind: submit a named title page, main with end tables, and separate appendices and supplements. Artwork may be inline or separate."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "text-only",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "appendix",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "text-only": {
+          "zh": "图件另交主稿",
+          "en": "Main with separate artwork"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名须少于40字符。",
+        "en": "Running title must contain fewer than 40 characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original-research",
+      "options": [
+        "original-research",
+        "review",
+        "systematic-review",
+        "meta-analysis",
+        "case-report",
+        "commentary",
+        "statistical-report",
+        "correspondence",
+        "editorial",
+        "letter",
+        "forum",
+        "methods-and-applications"
+      ],
+      "optionLabels": {
+        "original-research": {
+          "zh": "原始研究",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "meta-analysis": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "case-report": {
+          "zh": "病例",
+          "en": "Case Report"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "statistical-report": {
+          "zh": "统计报告",
+          "en": "Statistical Report"
+        },
+        "correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "forum": {
+          "zh": "论坛",
+          "en": "Forum"
+        },
+        "methods-and-applications": {
+          "zh": "方法与应用",
+          "en": "Methods and Applications"
+        }
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册库及注册号，临床试验须在摘要末标注。",
+        "en": "Registry and registration number, included at the end of the abstract."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no specific funding"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "learning-points",
+    "statistical-highlights",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplement-description",
+    "cover-letter",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "ethics",
+    "consent",
+    "data-availability",
+    "reproduction-permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "reproduction-permission",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "class": "article"
+}

@@ -103,8 +103,10 @@
     }else{field([Conflicts of Interest],s("competing-interests"))}
   }
   let method-disclosure()={
-    field([Ethics approval],s(if meta.is_blind {"ethics-blind"} else {"ethics"}),level:2)
-    field([Informed consent],s(if meta.is_blind {"consent-blind"} else {"consent"}),level:2)
+    if meta.is_blind{
+      field([Ethics approval],s("ethics-blind"),level:2)
+      field([Informed consent],s("consent-blind"),level:2)
+    }
     field([AI disclosure],s("ai-disclosure"),level:2)
   }
   let narrative()={

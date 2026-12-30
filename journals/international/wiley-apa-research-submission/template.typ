@@ -7,11 +7,12 @@
   let has(v)=v not in (none,"",[],[ ],())
   let mode=g("document_part",d:"manuscript")
   let food-format=g("layout_profile",d:"standard")=="food-wiley"
+  let biom-format=g("layout_profile",d:"standard")=="biometrical"
   let placement=if food-format{"tail-tables"}else{g("artwork_layout",d:"inline")}
-  let appendices-inline=not food-format and g("appendix_layout",d:"separate")=="inline"
-  let figure-list=food-format or g("legend_list",d:true)
-  let early=food-format or g("declarations_placement",d:"end")=="title-page"
-  let ack-placement=if food-format{"inline"}else{g("acknowledgments_placement",d:"inline")}
+  let appendices-inline=not food-format and not biom-format and g("appendix_layout",d:"separate")=="inline"
+  let figure-list=food-format or biom-format or g("legend_list",d:true)
+  let early=food-format or biom-format or g("declarations_placement",d:"end")=="title-page"
+  let ack-placement=if food-format or biom-format{"inline"}else{g("acknowledgments_placement",d:"inline")}
   let symbol-notes=g("table_note_style",d:"number")=="symbol"
   show: if (g("notes_placement")=="endnotes"){it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);it}}else{it=>it}
   let named=not meta.is_blind
@@ -25,11 +26,10 @@
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set block(width:100%,above:lead+8pt,below:lead,sticky:true)
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt)
-  show heading.where(level:1):set align(center)
-  show heading.where(level:2):set align(left)
+  show heading.where(level:1):set align(if biom-format{left}else{center})
   show heading.where(level:3):set text(style:"italic")
-  show heading.where(level:4):h=>strong([#h.body. ])
-  show heading.where(level:5):h=>strong(emph([#h.body. ]))
+  show heading.where(level:4):h=>if biom-format{h}else{strong([#h.body. ])}
+  show heading.where(level:5):h=>if biom-format{h}else{strong(emph([#h.body. ]))}
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:6pt)
   show figure.where(kind:image):set figure.caption(position:bottom)
@@ -92,7 +92,7 @@
     if has(s("acknowledgements")) or has(s("funding")) or has(s("ai-declaration")) or mode=="title"{
       if ack-placement=="inline"{heading(numbering:none)[Acknowledgments];s("acknowledgements")}else if ack-placement=="separate-file" and mode!="complete" and has(s("acknowledgements")){block([Acknowledgments are supplied separately.])}
       if has(s("funding")) or mode=="title"{heading(level:if ack-placement=="inline"{2}else{1},numbering:none)[Funding statement];s("funding");parbreak()}
-      section("ai-declaration",if early{[Disclosing the use of AIGC]}else{[AI use declaration]})
+      section("ai-declaration",if early and not biom-format{[Disclosing the use of AIGC]}else{[AI use declaration]})
     }
     section("author-contributions",[Author contributions (CRediT)])
     if has(s("conflicts")) or g("conflict_status")=="none" or mode=="title" or early{
@@ -115,7 +115,7 @@
     section("conflicts-blind",[Conflicts of interest])
     section("ethics-blind",[Ethics approval statement])
     section("data-availability-blind",[Data availability statement])
-    section("ai-declaration-blind",if early{[Disclosing the use of AIGC]}else{[AI use declaration]})
+    section("ai-declaration-blind",if early and not biom-format{[Disclosing the use of AIGC]}else{[AI use declaration]})
   }
   let abstract(include-points:true)={
     let parts=(("abstract-introduction","Introduction"),("abstract-background","Background"),("abstract-objective","Objective"),("abstract-methods","Methods"),("abstract-results","Results"),("abstract-conclusion","Conclusion"))
@@ -124,7 +124,7 @@
       if has(s("abstract")){s("abstract");parbreak()}
       for (k,label) in parts {if has(s(k)){block(width:100%,[*#label:* #s(k)]);parbreak()}}
     }
-    if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:lead,[*Keywords:* #meta.keywords_list.join("; ")])}
+    if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:lead,[*Keywords:* #(if biom-format{meta.keywords_list.sorted()}else{meta.keywords_list}).join("; ")])}
     if include-points{section("practitioner-points",[Practitioner Points]);section("key-points",[Key Points])}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
@@ -155,7 +155,7 @@
       }
     }
   }
-  let main-content(with-appendix:false)={if has(s("body")){oni-run-in-headings(s("body"),levels:(4,5))};s("figures");s("tables");if with-appendix and appendices-inline{appendix()}}
+  let main-content(with-appendix:false)={if has(s("body")){if biom-format{counter(heading).update(0);set heading(numbering:"1.1");s("body")}else{oni-run-in-headings(s("body"),levels:(4,5))}};s("figures");s("tables");if with-appendix and appendices-inline{appendix()}}
   let collect(content,images:true,tables:false,move:false,source-only:false,tail:false)={
     show figure:f=>context{
       if (f.kind!=image or not images) and (f.kind!=table or not tables){if not source-only{f};return}

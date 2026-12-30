@@ -1,0 +1,153 @@
+{
+  "id": "alcohol-research-current-reviews-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Alcohol Research: Current Reviews 综述投稿",
+    "en": "Alcohol Research: Current Reviews Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Alcohol Research: Current Reviews 的叙述性与范围综述投稿，含结构摘要、要点和图表分件。",
+    "en": "Narrative and scoping review manuscripts for Alcohol Research: Current Reviews, with structured abstracts and separate graphics."
+  },
+  "reference": {
+    "label": "ARCR Narrative and Scoping Reviews Instructions for Authors (October 2026)",
+    "url": "https://arcr.niaaa.nih.gov/sites/default/files/files/ARCR-Narrative-and-Scoping-Reviews-Instructions-for-Authors.pdf"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-search-methods",
+    "abstract-search-results",
+    "abstract-discussion-conclusions",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-eligibility",
+    "abstract-sources",
+    "abstract-charting",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-takeaways",
+    "body",
+    "ai-disclosure",
+    "acknowledgements",
+    "disclosures",
+    "bibliography",
+    "flow-diagram",
+    "tables",
+    "figures",
+    "figure-legends",
+    "boxes",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclosures"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "review_type": {
+      "type": "string",
+      "label": {
+        "zh": "综述类型",
+        "en": "Review type"
+      },
+      "default": "narrative",
+      "options": [
+        "narrative",
+        "scoping"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "叙述性综述",
+          "en": "Narrative review"
+        },
+        "scoping": {
+          "zh": "范围综述",
+          "en": "Scoping review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "范围综述按PRISMA组织摘要与正文。",
+        "en": "Scoping reviews follow PRISMA structure and include a flow diagram."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "submission",
+        "figures",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "submission": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿文末附表及图题，普通图文件另交。",
+        "en": "Submission includes end tables and legends; ordinary graphics are supplied separately. Complete includes all content."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "setup": false,
+      "description": {
+        "zh": "按投稿须知默认左侧连续行号。",
+        "en": "Continuous line numbers in the left margin for submission."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "通讯作者的完整邮寄地址。",
+        "en": "Complete mailing address of the corresponding author."
+      }
+    }
+  }
+}

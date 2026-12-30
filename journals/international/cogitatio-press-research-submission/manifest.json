@@ -1,0 +1,263 @@
+{
+  "id": "cogitatio-press-research-submission",
+  "name": {
+    "en": "Cogitatio Press Journal Submission",
+    "zh": "Cogitatio Press 期刊投稿稿"
+  },
+  "description": {
+    "en": "For Cogitatio Press thematic-issue research and review manuscripts, with numbered headings and APA 7 references.",
+    "zh": "适用于Cogitatio Press主题专刊研究和综述，标题编号及APA第7版引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Cogitatio Press Manuscript Template and Instructions",
+    "url": "https://www.cogitatiopress.com/mediaandcommunication/pages/view/forauthors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For open thematic calls. Use official Word/ODT; title ≤14 words, abstract ≤250, 4–10 keywords, articles/reviews ≤8,500 words.",
+        "zh": "面向开放主题征稿。Word/ODT投稿，标题14词、摘要250词、4–10关键词、论文/综述8500词以内。"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "投稿期刊"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "media-and-communication",
+        "politics-and-governance",
+        "social-inclusion",
+        "urban-planning",
+        "ocean-and-society"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not selected",
+          "zh": "未选择"
+        },
+        "media-and-communication": {
+          "en": "Media and Communication",
+          "zh": "Media and Communication"
+        },
+        "politics-and-governance": {
+          "en": "Politics and Governance",
+          "zh": "Politics and Governance"
+        },
+        "social-inclusion": {
+          "en": "Social Inclusion",
+          "zh": "Social Inclusion"
+        },
+        "urban-planning": {
+          "en": "Urban Planning",
+          "zh": "Urban Planning"
+        },
+        "ocean-and-society": {
+          "en": "Ocean and Society",
+          "zh": "Ocean and Society"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "论文类型"
+      },
+      "default": "Article",
+      "options": [
+        "Article",
+        "Review",
+        "Short Note",
+        "Commentary",
+        "Book Review",
+        "Editorial"
+      ],
+      "optionLabels": {
+        "Article": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Short Note": {
+          "en": "Short Note",
+          "zh": "简报"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "Book Review": {
+          "en": "Book Review",
+          "zh": "书评"
+        },
+        "Editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Research/reviews ≤8,500 words; other listed types ≤3,000 words. Match the current thematic call.",
+        "zh": "研究/综述8500词，其余3000词；按当期主题征稿。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Include title, abstract, keywords, text, tables, acknowledgments and references; exclude separate supplement and other declarations.",
+        "zh": "含题名、摘要、关键词、正文、表格、致谢、文献；不含另交补材及其他声明。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI disclosure",
+        "zh": "AI披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide actual disclosure",
+          "zh": "填写实际声明"
+        },
+        "none": {
+          "en": "Confirm no AI tools used",
+          "zh": "确认未用AI工具"
+        }
+      },
+      "description": {
+        "en": "Disclose tool/model, purpose and human validation. If AI was a research method, use the Methods AI section; for AI artwork use its notes.",
+        "zh": "填工具/模型、用途和人工复核；作为科研方法填Methods AI栏，AI生成图表写在图表注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "credits",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflict-of-interest",
+    "competing-interests",
+    "conflict-of-interest-blind",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "permissions",
+    "author-contributions",
+    "credit",
+    "author-note",
+    "author-biography",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "notes",
+    "epigraph",
+    "supplement",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "credits",
+      "funding",
+      "conflicts",
+      "conflict-of-interest",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "credit",
+      "author-note",
+      "author-biography",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "ai-declaration",
+      "ai-methods"
+    ],
+    "privateFields": []
+  }
+}

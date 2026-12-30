@@ -1,0 +1,150 @@
+{
+  "id": "physiologia-plantarum-submission",
+  "name": {
+    "en": "Physiologia Plantarum research manuscript",
+    "zh": "植物生理学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Physiologia Plantarum, with separate revised artwork, cover letter and article highlights.",
+    "zh": "Physiologia Plantarum研究与综述投稿，支持返修图表分件、投稿信及研究亮点。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Physiologia Plantarum — Author guidelines",
+    "url": "https://physiologiaplantarum.org/instructions-for-manuscrip/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/physiologia-plantarum-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript (inline artwork)",
+          "zh": "初投稿（随文图表）"
+        },
+        "revision": {
+          "en": "Revised manuscript (separate art)",
+          "zh": "返修主稿（图表另件）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Article highlights",
+          "zh": "独立亮点"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial combines text and art. Revised includes a list of figure legends, with figures and tables exported separately.",
+        "zh": "初投合并全文图表，返修列图题，图表独立导出。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when the authors have no conflicts to declare.",
+        "zh": "仅无利益冲突需要披露时勾选。"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "未使用生成式AI",
+        "en": "No generative AI"
+      },
+      "description": {
+        "en": "Select only when no generative AI was used in the manuscript preparation.",
+        "zh": "仅当本文未使用生成式 AI 时勾选。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "data-availability",
+      "ethics-statement",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "funding",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information-list",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

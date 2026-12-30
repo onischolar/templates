@@ -1,0 +1,196 @@
+{
+  "id": "comprehensive-physiology-submission",
+  "name": {
+    "en": "Comprehensive Physiology research manuscript",
+    "zh": "《综合生理学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Comprehensive Physiology research and review submissions, with structured abstracts, title-page statements and separate artwork.",
+    "zh": "适用《综合生理学》研究与综述投稿，结构摘要、标题页声明及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Comprehensive Physiology — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20404603/homepage/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "title-page",
+        "appendix",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (end tables and captions)",
+          "zh": "投稿主稿（文末表和图题）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendices"
+        },
+        "graphical-abstract": {
+          "zh": "图摘",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes end tables and figure legends; graphics, appendices, support and cover letter are separate.",
+        "zh": "主稿文末为表格与图题；原图、附录、补材及投稿信独立导出。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title shorter than 40 characters.",
+        "zh": "少于40字符的短题名。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "填写登记机构及编号；同时列于题页及摘要末。",
+        "en": "Registry name and number; printed on the title page and at the end of the abstract."
+      }
+    },
+    "abstract_word_limit": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "摘要字数上限",
+        "en": "Abstract word limit"
+      },
+      "description": {
+        "zh": "按稿型填写期刊的摘要字数限制。",
+        "en": "Enter the journal’s abstract word limit for your article type."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "permission",
+      "methods-consent",
+      "ai-declaration",
+      "suggested-reviewers",
+      "suggested-editor"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "methods-consent",
+    "methods-consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "graphical-abstract",
+    "suggested-reviewers",
+    "suggested-editor"
+  ],
+  "requires": "0.19.0"
+}

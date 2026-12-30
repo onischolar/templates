@@ -1,0 +1,193 @@
+{
+  "id": "maximum-academic-press-manuscript",
+  "name": {
+    "zh": "Maximum Academic Press 期刊投稿稿",
+    "en": "Maximum Academic Press Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Maximum Academic Press 统一格式期刊的初稿、修订稿和补充材料。",
+    "en": "For Maximum Academic Press journals using the shared manuscript format, including revisions and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/maximum-academic-press-manuscript/citation.csl",
+  "reference": {
+    "label": "Maximum Academic Press Manuscript Template",
+    "url": "https://www.maxapress.com/data/article/export-supplementary?id=15450"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿图表随文，补材在文末；修订稿图表与补材另交。",
+        "en": "Initial manuscript embeds artwork and appends supplements; revised manuscripts supply artwork and supplements separately."
+      },
+      "options": [
+        "manuscript",
+        "revision",
+        "review-copy",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "supplement",
+        "cover-letter",
+        "rebuttal-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "修订稿（正文独立）",
+          "en": "Revised manuscript (text only)"
+        },
+        "rebuttal-letter": {
+          "zh": "回复审稿意见",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "初稿和修订稿须连续行号；关闭用于无障碍核对。",
+        "en": "Continuous line numbers for submission; turn off for accessible checking."
+      },
+      "default": true,
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "专项资助状态",
+        "en": "Specific funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认没有",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflict status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认没有",
+          "en": "Confirm none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "body",
+    "statistical-analysis",
+    "figures",
+    "tables",
+    "supplement-description",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "cover-letter",
+    "highlights",
+    "rebuttal-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "rebuttal-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

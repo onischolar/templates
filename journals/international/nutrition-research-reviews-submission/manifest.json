@@ -1,0 +1,243 @@
+{
+  "id": "nutrition-research-reviews-submission",
+  "name": {
+    "zh": "Nutrition Research Reviews 综述投稿稿",
+    "en": "Nutrition Research Reviews Manuscript"
+  },
+  "description": {
+    "zh": "适用于预提案获准后的 Nutrition Research Reviews 正式综述投稿稿。",
+    "en": "For full Nutrition Research Reviews manuscripts after acceptance of the review proposal."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nutrition-research-reviews-submission/citation.csl",
+  "reference": {
+    "label": "Nutrition Research Reviews Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/nutrition-research-reviews/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "具名主稿含文末表及图题，原图、图形摘要及补材另交。",
+        "en": "Named main has end tables and figure legends. Original artwork, graphical abstract and supplementary material are separate."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical-abstract",
+        "title-page",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名最多45字符（含空格）。",
+        "en": "At most 45 characters including spaces."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式稿须连续行号；无障碍核对稿可关闭。",
+        "en": "Required on submission. Disable only for an accessible checking copy."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no specific funding"
+        }
+      }
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表下注符号",
+        "en": "Table note symbols"
+      },
+      "default": "symbols",
+      "options": [
+        "symbols",
+        "omit-star",
+        "omit-dagger",
+        "omit-star-dagger",
+        "letters"
+      ],
+      "optionLabels": {
+        "symbols": {
+          "zh": "星号、匕首、双匕首等",
+          "en": "*, †, ‡, §, ||, ¶"
+        },
+        "omit-star": {
+          "zh": "星号用于显著性",
+          "en": "Reserve * for significance"
+        },
+        "omit-dagger": {
+          "zh": "匕首用于显著性",
+          "en": "Reserve † for significance"
+        },
+        "omit-star-dagger": {
+          "zh": "星号与匕首用于显著性",
+          "en": "Reserve * and † for significance"
+        },
+        "letters": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Telephone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Fax"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplement-description",
+    "graphical-abstract",
+    "contact-details",
+    "present-address",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "class": "article"
+}

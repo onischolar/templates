@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info><title>Applicable Analysis and Discrete Mathematics</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applicable-analysis-and-discrete-mathematics-submission/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applicable-analysis-and-discrete-mathematics-submission/references.csl" rel="self"/><link href="https://pefmath.etf.bg.ac.rs/editorial.html" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-30T00:00:00+00:00</updated></info>
+  <macro name="names"><names variable="author"><name initialize-with=". " delimiter=", " font-variant="small-caps"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="journal"><choose><if variable="container-title-short"><text variable="container-title-short"/></if><else><text variable="container-title"/></else></choose></macro>
+  <macro name="publish"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number" font-weight="bold"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography second-field-align="flush" et-al-min="1000" et-al-use-first="999">
+    <sort><key macro="names"/><key variable="issued"/><key variable="title"/></sort>
+    <layout><text variable="citation-number" suffix="."/><group delimiter=" "><text macro="names" suffix=":"/><text variable="title" font-style="italic" suffix="."/><choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="journal"/><group delimiter=" "><text variable="volume" font-weight="bold"/><text macro="year" prefix="(" suffix=")"/></group><text variable="page"/></group></if><else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="container-title" font-style="italic"/><names variable="editor"><name initialize-with=". "/><label form="short" prefix=" (" suffix=")"/></names><text macro="publish"/><text variable="page"/></group></else-if><else><text macro="publish"/><text variable="page"/></else></choose><text macro="access"/></group></layout>
+  </bibliography>
+</style>

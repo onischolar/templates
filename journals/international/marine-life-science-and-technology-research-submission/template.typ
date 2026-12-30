@@ -126,7 +126,7 @@
     }
   }
   let declarations()={
-    if named{sect("acknowledgements",[Acknowledgements]);sect("author-contributions",[Authors’ Contributions])}
+    if named{sect("author-contributions",[Authors’ Contributions])}
     sect("data-availability",[Data Availability])
     heading(numbering:none)[Statements and Declarations]
     if present("declarations"){s("declarations");parbreak()}

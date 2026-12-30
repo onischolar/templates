@@ -1,0 +1,207 @@
+{
+  "id": "qualitative-inquiry-submission",
+  "name": {
+    "en": "Qualitative Inquiry Manuscript",
+    "zh": "《定性探究》投稿稿"
+  },
+  "description": {
+    "en": "Qualitative Inquiry research manuscripts with APA 7, anonymous main manuscript and separate named title declarations.",
+    "zh": "适用于《定性探究》研究论文，APA第7版，匿名主稿及具名题页声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Qualitative Inquiry Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/QIX"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research article ≤8,000 words including notes and references; unstructured abstract 100–150 words and 4–5 keywords. Double-anonymous.",
+        "zh": "研究论文8000词含注及书目，非结构摘要100–150词，4–5关键词。双盲。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Include notes and references.",
+        "zh": "含注文及文献。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom disclosure",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯邮址"
+      },
+      "default": ""
+    },
+    "supplementary_url": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary materials URL",
+        "zh": "补材网址"
+      },
+      "default": ""
+    },
+    "supplementary_url_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized supplementary URL",
+        "zh": "匿名补材网址"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "author-discipline",
+    "data-availability-blind",
+    "conflicts-blind",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "preregistration",
+    "preregistration-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "credit",
+    "figure-legends",
+    "consent-publication-blind",
+    "funding-blind",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "author-discipline",
+      "preregistration",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "ai-methods"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "supplementary_url"
+    ]
+  }
+}

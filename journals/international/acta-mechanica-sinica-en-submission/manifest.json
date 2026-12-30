@@ -1,0 +1,223 @@
+{
+  "id": "acta-mechanica-sinica-en-submission",
+  "name": {
+    "zh": "Acta Mechanica Sinica 力学学报英文投稿稿",
+    "en": "Acta Mechanica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于 Acta Mechanica Sinica 英文研究论文和快报投稿。",
+    "en": "English research manuscripts and rapid communications for Acta Mechanica Sinica."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-mechanica-sinica-en-submission/citation.csl",
+  "reference": {
+    "label": "Acta Mechanica Sinica Information for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/10409_AMS_style_guide_09-2022.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": {
+        "zh": "确认不存在需披露的利益冲突时选择否定声明。",
+        "en": "Select only when there are no competing interests to declare."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "appendix",
+        "supplement",
+        "highlights",
+        "cover",
+        "graphical",
+        "chinese"
+      ],
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "chinese": {
+          "zh": "中文信息",
+          "en": "Chinese article information"
+        }
+      },
+      "description": {
+        "zh": "附录、亮点、投稿信、图文摘要和中文信息可独立导出；匿名开关独立有效。",
+        "en": "Appendix, highlights, cover letter, graphical abstract and Chinese information export separately. The anonymous switch is independent."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "rapid"
+      ],
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "rapid": {
+          "zh": "快报",
+          "en": "Rapid communication"
+        }
+      }
+    },
+    "columns": {
+      "type": "string",
+      "default": "two",
+      "options": [
+        "two",
+        "one"
+      ],
+      "label": {
+        "zh": "栏数",
+        "en": "Columns"
+      },
+      "optionLabels": {
+        "two": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "one": {
+          "zh": "单栏",
+          "en": "One column"
+        }
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "default": ""
+    },
+    "authors_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文作者",
+        "en": "Chinese authors"
+      },
+      "default": ""
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "recommended-reviewers",
+    "abstract",
+    "body",
+    "abbreviations",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "supplementary",
+    "highlights",
+    "cover-letter",
+    "graphical-abstract",
+    "abstract-zh",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "authors_zh"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "ai-declaration",
+      "ethics",
+      "author-contributions",
+      "recommended-reviewers",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

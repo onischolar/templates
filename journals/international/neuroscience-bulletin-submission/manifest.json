@@ -1,0 +1,190 @@
+{
+  "id": "neuroscience-bulletin-submission",
+  "name": {
+    "zh": "Neuroscience Bulletin 投稿稿",
+    "en": "Neuroscience Bulletin Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Neuroscience Bulletin 的投稿主稿、独立图件和补充材料。",
+    "en": "For Neuroscience Bulletin submissions, separate artwork and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuroscience-bulletin-submission/citation.csl",
+  "reference": {
+    "label": "Neuroscience Bulletin Instructions to Authors",
+    "url": "https://neurosci.cn/forauthors/instructionstoauthors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "常规主稿图表随文；大尺寸原图可另交，补材另交。签署的正式作者声明原件另交。",
+        "en": "Main embeds figures and tables. Large artwork and supplements may be separate. Submit the signed official Author Statement separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "text-only",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "text-only": {
+          "zh": "大图另交主稿",
+          "en": "Main with separate artwork"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名应少于50字符（含空格）。",
+        "en": "Fewer than 50 characters including spaces."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "author-agreement",
+    "ethics",
+    "ethics-blind",
+    "consent-participation",
+    "consent-publication",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "supplement-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-agreement",
+      "funding",
+      "ethics",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "present-address"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "class": "article"
+}

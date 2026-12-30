@@ -1,0 +1,158 @@
+{
+  "id": "visual-computing-for-industry-biomedicine-and-art-submission",
+  "name": {
+    "zh": "《工医艺的可视计算（英文）》投稿稿",
+    "en": "Visual Computing for Industry, Biomedicine, and Art Submission"
+  },
+  "description": {
+    "zh": "适用于《工医艺的可视计算（英文）》研究论文和综述，Springer Basic数字引文、投稿声明栏目。",
+    "en": "Original articles and reviews for Visual Computing for Industry, Biomedicine, and Art, with Springer Basic numbered references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/visual-computing-for-industry-biomedicine-and-art-submission/citation.csl",
+  "reference": {
+    "label": "VCIBA Submission Guidelines",
+    "url": "https://www.cgn.net.cn/cms/resource/100000/file/txdh20252.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": false,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "完整稿保留附录；可单独导出补充材料。",
+        "en": "Complete manuscript includes appendices; additional material can be exported separately."
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整投稿稿",
+          "en": "Complete manuscript"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    },
+    "methods_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法位置",
+        "en": "Methods placement"
+      },
+      "options": [
+        "early",
+        "late"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "引言后",
+          "en": "After Introduction"
+        },
+        "late": {
+          "zh": "结论后",
+          "en": "After Conclusions"
+        }
+      },
+      "default": "late",
+      "description": {
+        "zh": "方法或实验可位于引言后或结论后。",
+        "en": "Place Methods/Experimental after the Introduction or after the Conclusions."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.18.4"
+}

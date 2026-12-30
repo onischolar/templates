@@ -1,0 +1,173 @@
+{
+  "id": "ams-style-mathematics-research-manuscript",
+  "name": {
+    "zh": "AMS 数学研究论文初稿",
+    "en": "AMS-style Mathematics Research Manuscript"
+  },
+  "description": {
+    "zh": "采用通用 amsart 版式的数学研究论文初稿，含文末作者信息及字母顺序数字参考文献。",
+    "en": "Generic amsart-style research manuscripts with alphabetical numbered references and end-of-paper author addresses."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ams-style-mathematics-research-manuscript/references.csl",
+  "reference": {
+    "label": "IUMJ AMS Formatting Guide",
+    "url": "https://iumj.org/formatting_guide/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "IUMJ投稿信另交。JAG主稿普通脚注改为括注；完整稿保留。",
+        "en": "Cover letters are separate. JAG manuscript notes become parentheticals; complete proof preserves ordinary footnotes."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "iumj",
+        "jag"
+      ],
+      "default": "iumj",
+      "setup": true,
+      "optionLabels": {
+        "iumj": {
+          "zh": "Indiana University Mathematics Journal",
+          "en": "Indiana University Mathematics Journal"
+        },
+        "jag": {
+          "zh": "Journal of Algebraic Geometry",
+          "en": "Journal of Algebraic Geometry"
+        }
+      },
+      "description": {
+        "zh": "JAG摘要至多300词；除首页资助外应避免脚注，使用AI须声明。",
+        "en": "JAG: abstract up to 300 words; avoid notes except first-page support; disclose AI use if applicable."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      }
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者",
+        "en": "Translator"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication",
+      "translator"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

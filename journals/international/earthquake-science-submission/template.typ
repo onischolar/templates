@@ -23,7 +23,13 @@
   show heading.where(level:5):set text(style:"italic",weight:"regular")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:image):set figure.caption(position:bottom,separator:[ ])
+  let caption-text(c)=if c.func()==text{text(c.text.trim(regex("[.!?;:]+$"),at:end))}else if c.has("children") and c.children.len()>0{c.children.slice(0,-1).join()+caption-text(c.children.last())}else{c}
+  show figure.caption.where(kind:image):c=>context block(width:100%,sticky:true,{
+    if c.numbering!=none{strong([#c.supplement #c.counter.display(c.numbering)]);[ ]}
+    caption-text(c.body)
+  })
   show figure.caption:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   show figure:set block(above:10pt,below:10pt)
   set table(align:left+top,inset:4pt,stroke:(x:none,y:.5pt))
@@ -80,10 +86,9 @@
       let start=if i==0{0}else{cuts.at(i)}
       let end=if cuts.len()>0{cuts.at(i+1,default:pieces.len())}else{pieces.len()}
       counter(figure.where(kind:table)).update(0)
-      counter(figure.where(kind:image)).update(0)
       counter(math.equation).update(0)
       {
-        set figure(numbering:n=>numbering("A.1",i+1,n))
+        show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
         show heading.where(level:1):h=>block(width:100%,above:17pt,below:8.7pt,sticky:true,strong([#label-text#if h.body!=[Appendix]{[: #h.body]}]))

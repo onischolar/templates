@@ -9,11 +9,7 @@
   let mode = get("document_mode", default: "manuscript")
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affname(u) = if u.at("name_en", default: "") != "" {
-    u.name_en
-  } else {
-    u.at("name", default: "")
-  }
+  let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -32,12 +28,9 @@
       parbreak()
     }
   }
-  let field(k, label) = {
-    let value = get(k)
-    if filled(value) {
-      [#strong(label) #value]
-      parbreak()
-    }
+  let field(k,label)=if filled(get(k)){
+    [#strong(label) #get(k)]
+    parbreak()
   }
   set document(title: meta.title, author: authors.map(a => a.name))
   let abstract-parts=(("abstract-background",[Background]),("abstract-methods",[Methods]),("abstract-results",[Results]),("abstract-conclusions",[Conclusions]))
@@ -87,15 +80,11 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
-  let title-line() = {
-    if filled(meta.title) {
-      block(width: 100%, below: 12pt, sticky: authors.len() > 0,
-        text(size: 16pt, weight: "bold", meta.title))
-    }
+  let title-line()=if filled(meta.title){
+    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:16pt,weight:"bold",meta.title))
   }
   let author-line() = {
     if authors.len() > 0 {
-      set par(first-line-indent: 0pt, justify: false)
       block(width: 100%, below: 8pt, {
         for (i, a) in authors.enumerate() {
           if i > 0 { if i == authors.len()-1 { [ and ] } else { [, ] } }
@@ -191,7 +180,6 @@
     title-line()
     author-line()
     if named {
-      set par(first-line-indent: 0pt, justify: false)
       field("correspondence_address", "Correspondence address:")
       if has("correspondence") {slot("correspondence");parbreak()}
       part("equal-contribution", "Equal contributions", titled: false)
@@ -209,11 +197,22 @@
       part("plain-language-summary","Plain language summary")
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("introduction", "Introduction")
-      part("methods", "Methods")
-      if has("ethics-statement"){heading(level:2,numbering:none)[Ethics];slot("ethics-statement")}
-      if has("statistical-analysis"){heading(level:2,numbering:none)[Statistical Analyses];slot("statistical-analysis")}
-      part("results", "Results")
-      if has("body") {slot("body");parbreak()}
+      let method-extras()={
+        field("clinical_registration","Clinical trial registration:")
+        if has("ethics-statement"){heading(level:2,numbering:none)[Ethics];slot("ethics-statement")}
+        if has("statistical-analysis"){heading(level:2,numbering:none)[Statistical Analyses];slot("statistical-analysis")}
+      }
+      let extras=filled(get("clinical_registration")) or ("ethics-statement","statistical-analysis").any(has)
+      let doc=slot("body")
+      let nodes=if has("body"){doc.at("children",default:(doc,))}else{()}
+      let pos=nodes.position(h=>h.func()==heading and h.depth==1 and lower(number-text(h.body)).contains("method"))
+      if pos==none{part("methods","Methods");if extras and not has("methods"){heading(numbering:none)[Methods]};method-extras()}
+      part("results","Results")
+      for (i,el) in nodes.enumerate(){
+        el
+        if i==pos{if has("methods"){slot("methods");parbreak()};method-extras()}
+      }
+      parbreak()
       part("discussion", "Discussion")
       part("conclusion", "Conclusions")
       part("tables", "Tables")

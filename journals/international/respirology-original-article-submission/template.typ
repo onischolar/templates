@@ -73,7 +73,7 @@
     if named{field([Previous publication or presentation],s("preprint-presentation"))}
   }
   let abs-labs=(((("abstract-introduction","abstract-background","abstract-objective"),[Background and objective]),(("abstract-methods",),[Methods]),(("abstract-results",),[Results]),(("abstract-conclusion","abstract-conclusions"),[Conclusion])))
-  let registration()=if clinical or has(g("registration_id")){pair([Clinical trial registration],[#g("registration_site") #g("registration_id") #g("registration_date")])}
+  let registration()=if ("registration_site","registration_id","registration_date").any(k=>has(g(k))){pair([Clinical trial registration],[#g("registration_site") #g("registration_id") #g("registration_date")])}
   let abstract()={
     if has(s("summary")){if original or complete{field([Summary],s("summary"))}else{block[The Summary is only included in Original Articles.]}}
     if has(s("abstract")) or abs-labs.any(x=>x.first().any(k=>has(s(k)))){
@@ -83,7 +83,6 @@
         if original{pair(l,v)}else if has(v){v;parbreak()}
       }
     }
-    registration()
     if meta.keywords_list.len()>0{pair([Key words],meta.keywords_list.join("; "))}
     field([List of abbreviations],s("abbreviations"))
   }
@@ -91,9 +90,6 @@
     let coi=if has(priv("competing-interests")){priv("competing-interests")}else if not named{[Withheld for anonymous review.]}else if g("coi_status")=="none"{[None declared.]}else{none}
     let data=if has(priv("data-availability")){priv("data-availability")}else if clinical and not named{[Withheld for anonymous review.]}else{none}
     field([Data availability statement],data,required:clinical)
-    if original or has(priv("ethics")) or has(priv("consent")) or clinical{
-      major([Ethics Statement]);pair([Research ethics approval],priv("ethics"));pair([Patient consent],priv("consent"));registration()
-    }
     field([AI disclosure statement],priv("ai-disclosure"))
     field([Conflict of Interest Statement],coi,required:true)
     if named{field([Author contributions],(s("author-contributions"),s("credit")).filter(has).join([ ]))}
@@ -156,8 +152,17 @@
 
   let body-content()={
     let doc=s("body");let found=false
-    if has(doc){for el in doc.at("children",default:(doc,)){el;if not found and el.func()==heading and el.depth==1 and lower(number-text(el.body)).contains("method"){methods-statements();found=true}}}
-    if not found{methods-statements()}
+    let required=has(priv("ethics")) or has(priv("consent")) or ("registration_site","registration_id","registration_date","prospero_id").any(k=>has(g(k)))
+    let nodes=if has(doc){doc.at("children",default:(doc,))}else{()}
+    let has-methods=nodes.any(el=>el.func()==heading and el.depth==1 and lower(number-text(el.body)).contains("method"))
+    for el in nodes{
+      if required and not found and not has-methods and el.func()==heading and el.depth==1 and lower(number-text(el.body)) in ("results","discussion","conclusions","conclusion"){
+        major([Methods]);methods-statements();found=true
+      }
+      el
+      if not found and el.func()==heading and el.depth==1 and lower(number-text(el.body)).contains("method"){methods-statements();found=true}
+    }
+    if not found and required{major([Methods]);methods-statements()}
     s("figures");s("tables")
   }
   let capture-only()={

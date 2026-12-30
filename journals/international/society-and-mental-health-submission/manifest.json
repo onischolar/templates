@@ -5,8 +5,8 @@
     "zh": "《社会与心理健康》研究论文投稿稿"
   },
   "description": {
-    "en": "Research manuscripts for Society and Mental Health with ASA 7 references, separate abstract, endnotes, and end-of-manuscript tables and figures.",
-    "zh": "适用于《社会与心理健康》研究论文，ASA第7版、独立摘要页、尾注及文末图表。"
+    "en": "ASA-style research manuscripts for Society and Mental Health and other journals with verified matching submission requirements.",
+    "zh": "适用于《社会与心理健康》及采用同版式的经核对期刊研究稿，ASA第7版。"
   },
   "class": "article",
   "category": "journal",
@@ -26,8 +26,8 @@
       },
       "default": "manuscript",
       "description": {
-        "en": "Usually ≤35 pages; abstract <150 words. Anonymous main, separate title page. Right-align numeric columns; keep decimal precision consistent.",
-        "zh": "通常35页以内、摘要少于150词；匿名主稿与独立题页，数值列右对齐、小数位精度一致。"
+        "en": "SMH: usually ≤35 pages, abstract <150 words. SRE: ≤10,000 words including all material, abstract <250 words. Separate named title.",
+        "zh": "SMH通常35页以内、摘要150词；SRE总字数10000、摘要250词。具名题页另交。"
       },
       "options": [
         "manuscript",
@@ -90,8 +90,8 @@
       },
       "default": "",
       "description": {
-        "en": "Include text, notes and references; exclude tables and figures.",
-        "zh": "字数含正文、注及参考文献，不含图表。"
+        "en": "SMH includes text, notes, references; SRE includes abstract, text, notes, references, tables, figures and appendices.",
+        "zh": "按目标刊要求计数：SMH含正文、注、文献；SRE含摘要及全部内容。"
       }
     },
     "table_count": {
@@ -117,6 +117,18 @@
         "zh": "通讯传真"
       },
       "default": ""
+    },
+    "cover_author_details": {
+      "type": "boolean",
+      "label": {
+        "en": "Author details on cover letter",
+        "zh": "投稿信列作者详情"
+      },
+      "default": false,
+      "description": {
+        "en": "Enable for SRE: the cover letter includes each author’s affiliation, contact information and biography.",
+        "zh": "SRE投稿信要求每位作者单位、联系方式及简介，选择开启。"
+      }
     }
   },
   "slotOrder": [
@@ -150,7 +162,8 @@
     "ethics-blind",
     "data-availability-blind",
     "ai-declaration-blind",
-    "contact-details"
+    "contact-details",
+    "author-biography"
   ],
   "review": {
     "privateSlots": [
@@ -168,7 +181,8 @@
       "cover-letter",
       "credits",
       "present-address",
-      "contact-details"
+      "contact-details",
+      "author-biography"
     ],
     "privateFields": [
       "correspondence_fax"

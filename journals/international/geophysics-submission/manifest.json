@@ -1,0 +1,184 @@
+{
+  "id": "geophysics-submission",
+  "name": {
+    "zh": "《地球物理学》（Geophysics）投稿稿",
+    "en": "Geophysics Submission"
+  },
+  "description": {
+    "zh": "适用于 SEG Geophysics 研究论文，12磅双倍行距、独立题页和文末图件。",
+    "en": "SEG Geophysics research manuscript with 12-point double-spaced text, separate title page, and end-of-manuscript artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "geophysics",
+  "reference": {
+    "label": "Geophysics Instructions to Authors",
+    "url": "https://pubs.geoscienceworld.org/geophysics/pages/info-authors"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿在文末汇集图和图题，表格另交；完整核对稿保全部内容。匿名开关独立。",
+        "en": "Main includes collected figures and captions; tables are separate. Complete preserves all content. Anonymous review is independent."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "含正文、摘要、脚注和书目，不含图表。",
+        "en": "Include text, abstract, notes and references; exclude figures and tables."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过38个字符，含空格。",
+        "en": "If supplied, use a short title of at most 38 characters, including spaces."
+      }
+    }
+  },
+  "slotOrder": [
+    "meeting-presentation",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "contact-details",
+    "present-address",
+    "consent",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "consent",
+      "permission",
+      "trial-registration",
+      "meeting-presentation"
+    ]
+  }
+}

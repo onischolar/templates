@@ -9,11 +9,7 @@
   let mode = get("document_mode", default: "manuscript")
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affname(u) = if u.at("name_en", default: "") != "" {
-    u.name_en
-  } else {
-    u.at("name", default: "")
-  }
+  let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let present-units=authors.map(a=>a.at("present_address",default:"")).filter(filled).dedup()
@@ -33,12 +29,9 @@
       parbreak()
     }
   }
-  let field(k, label) = {
-    let value = get(k)
-    if filled(value) {
-      [#strong(label) #value]
-      parbreak()
-    }
+  let field(k,label)=if filled(get(k)){
+    [#strong(label) #get(k)]
+    parbreak()
   }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
@@ -87,15 +80,11 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
-  let title-line() = {
-    if filled(meta.title) {
-      block(width: 100%, below: 12pt, sticky: authors.len() > 0,
-        text(size: 16pt, weight: "bold", meta.title))
-    }
+  let title-line()=if filled(meta.title){
+    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:16pt,weight:"bold",meta.title))
   }
   let author-line() = {
     if authors.len() > 0 {
-      set par(first-line-indent: 0pt, justify: false)
       block(width: 100%, below: 8pt, {
         for (i, a) in authors.enumerate() {
           if i > 0 { if i == authors.len()-1 { [ and ] } else { [, ] } }
@@ -194,24 +183,35 @@
     title-line()
     author-line()
     if named {
-      set par(first-line-indent: 0pt, justify: false)
       field("correspondence_address", "Correspondence address:")
       if has("correspondence") {slot("correspondence");parbreak()}
       part("equal-contribution", "Equal contributions", titled: false)
       part("joint-supervision", "Joint supervision", titled: false)
     }
       if has("abstract") or has("body") or has("introduction") {pagebreak(weak:true)}
-      if has("abstract"){part("abstract","Abstract")}
+      let reg=(get("clinical_registration"),get("clinical_registration_date")).filter(filled).join("; ")
+      if has("abstract"){part("abstract","Abstract")}else if filled(reg){heading(numbering:none)[Abstract]}
+      if filled(reg){[*Clinical trial registration:* #reg];parbreak()}
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("introduction", "Introduction")
-      part("methods", "Methods")
-      field("preregistration","Preregistration:")
-      field("clinical_registration","Clinical trial registration:")
-      if has("preregistration-deviations"){heading(level:2,numbering:none)[Preregistration deviations];slot("preregistration-deviations")}
-      if has("ethics-statement"){heading(level:2,numbering:none)[Ethics];slot("ethics-statement")}
-      if has("statistical-analysis"){heading(level:2,numbering:none)[Statistics and Reproducibility];slot("statistical-analysis")}
-      part("results", "Results")
-      if has("body") {slot("body");parbreak()}
+      let method-extras()={
+        field("clinical_registration","Clinical trial registration:")
+        field("preregistration","Preregistration:")
+        if has("preregistration-deviations"){heading(level:2,numbering:none)[Preregistration deviations];slot("preregistration-deviations")}
+        if has("ethics-statement"){heading(level:2,numbering:none)[Ethics];slot("ethics-statement")}
+        if has("statistical-analysis"){heading(level:2,numbering:none)[Statistical Analyses];slot("statistical-analysis")}
+      }
+      let extras=filled(get("clinical_registration")) or filled(get("preregistration")) or ("preregistration-deviations","ethics-statement","statistical-analysis").any(has)
+      let doc=slot("body")
+      let nodes=if has("body"){doc.at("children",default:(doc,))}else{()}
+      let pos=nodes.position(h=>h.func()==heading and h.depth==1 and lower(number-text(h.body)).contains("method"))
+      if pos==none{part("methods","Methods");if extras and not has("methods"){heading(numbering:none)[Methods]};method-extras()}
+      part("results","Results")
+      for (i,el) in nodes.enumerate(){
+        el
+        if i==pos{if has("methods"){slot("methods");parbreak()};method-extras()}
+      }
+      parbreak()
       part("discussion", "Discussion")
       part("conclusion", "Conclusions")
       part("tables", "Tables")
@@ -225,7 +225,7 @@
       }
       if named and (has("acknowledgements") or has("funding")){
         if has("acknowledgements"){part("acknowledgements","Acknowledgements")}else{heading(numbering:none)[Acknowledgements]}
-        if has("funding"){part("funding","",titled:false)}
+        part("funding","",titled:false)
       }
       if named {part("author-contributions", "Author Contributions")}
       part("competing-interests", "Competing interests")

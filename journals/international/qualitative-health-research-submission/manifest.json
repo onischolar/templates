@@ -1,0 +1,269 @@
+{
+  "id": "qualitative-health-research-submission",
+  "name": {
+    "en": "Qualitative Health Research Manuscript",
+    "zh": "《定性健康研究》投稿稿"
+  },
+  "description": {
+    "en": "Qualitative Health Research manuscripts with APA 7, separate title and abstract pages, and paired ethical and research-technology disclosures.",
+    "zh": "适用于《定性健康研究》论文，APA第7版、独立题页和摘要及具名/匿名伦理技术声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Qualitative Health Research Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/QHR"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Unstructured abstract ≤250; body ≤8,000 words incl. tables/figures, excluding abstract, references and acknowledgments. Double-anonymous.",
+        "zh": "非结构摘要250词，正文8000词（含图表，不含摘要、书目、致谢），双盲投稿。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Include table and figure text; exclude abstract, bibliography, acknowledgments and online supplements.",
+        "zh": "含图表文字，不含摘要、文献、致谢及在线补材。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom disclosure",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "Use of AI services",
+        "zh": "AI服务使用"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom statement",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "No AI services used",
+          "zh": "未使用AI服务"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯邮址"
+      },
+      "default": ""
+    },
+    "supplementary_url": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary materials URL",
+        "zh": "补材网址"
+      },
+      "default": ""
+    },
+    "supplementary_url_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized supplementary URL",
+        "zh": "匿名补材网址"
+      },
+      "default": ""
+    },
+    "grant_number": {
+      "type": "string",
+      "label": {
+        "en": "Grant number",
+        "zh": "资助项目编号"
+      },
+      "default": ""
+    },
+    "image_consent_description": {
+      "type": "string",
+      "label": {
+        "en": "Image consent details",
+        "zh": "图像同意详情"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional confidential details for title page only. Use the anonymous image-consent section in the manuscript; do not provide consent forms.",
+        "zh": "选填题页保密详情；主稿使用匿名图像同意栏目，不附实际签署同意书。"
+      }
+    },
+    "overlap_status": {
+      "type": "string",
+      "label": {
+        "en": "Overlapping work",
+        "zh": "重叠发表"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写实际声明"
+        },
+        "none": {
+          "en": "Confirm no overlapping work",
+          "zh": "确认无重叠工作"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "ethics-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "consent-blind",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "credit",
+    "figure-legends",
+    "research-technology",
+    "research-technology-blind",
+    "image-consent",
+    "image-consent-blind",
+    "cover-overlap"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "research-technology",
+      "image-consent",
+      "cover-overlap"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "supplementary_url",
+      "grant_number",
+      "image_consent_description"
+    ]
+  }
+}

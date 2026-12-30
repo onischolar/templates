@@ -1,0 +1,100 @@
+{
+  "id": "journal-of-engineering-technology-asee-submission",
+  "name": {
+    "zh": "Journal of Engineering Technology 美国工程技术投稿稿",
+    "en": "Journal of Engineering Technology (ASEE) Submission"
+  },
+  "description": {
+    "zh": "适用于美国工程教育学会 Journal of Engineering Technology 双倍行距投稿稿。",
+    "en": "Double-spaced research manuscripts for ASEE’s Journal of Engineering Technology with Chicago author-date references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-engineering-technology-asee-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Engineering Technology Authors’ Guide",
+    "url": "https://jet.scholasticahq.com/for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        }
+      },
+      "description": {
+        "zh": "投稿需独立具名题名页及匿名主稿。匿名开关独立有效。",
+        "en": "Submit a separate signed title page and blind main manuscript. The anonymous switch is independent."
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true
+    },
+    "page_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "页码",
+        "en": "Page numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "2026 年刊内须知要求页码；在线旧指南要求无页码。",
+        "en": "The Spring 2026 journal instructions require page numbers; the online guide also retains a no-page-number rule."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements"
+    ]
+  }
+}

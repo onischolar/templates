@@ -1,0 +1,120 @@
+{
+  "id": "journal-of-iron-and-steel-research-international-submission",
+  "name": {
+    "zh": "钢铁研究学报（英文版）投稿稿",
+    "en": "Journal of Iron and Steel Research International Submission"
+  },
+  "description": {
+    "zh": "适用于钢铁研究学报英文版投稿：正文10磅，摘要下研究亮点，数字参考文献。",
+    "en": "Research and review manuscripts for Journal of Iron and Steel Research International, with article highlights and numbered references."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-iron-and-steel-research-international-submission/citation.csl",
+  "reference": {
+    "label": "JISRI Instructions for Authors",
+    "url": "https://www.chinamet.cn/gyby/gtyjxben/EN/column/column55.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": {
+        "zh": "确认不存在需披露的利益冲突时选择否定声明。",
+        "en": "Select only when there are no competing interests to declare."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "具名主稿含题页、图表与附录，补材独立导出。",
+        "en": "Named manuscript includes title page, figures, tables and appendices; export supplemental material separately."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "ai-declaration",
+      "ethics",
+      "author-contributions"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "journal-fur-die-reine-und-angewandte-mathematik-submission",
+  "name": {
+    "zh": "Journal für die reine und angewandte Mathematik 投稿模板",
+    "en": "Journal für die reine und angewandte Mathematik (Crelle’s Journal)"
+  },
+  "description": {
+    "zh": "Crelle’s Journal 数学论文初稿，按期刊官规排公式左编号、AI方法声明及文末作者地址。",
+    "en": "Crelle’s Journal manuscripts with left-hand equation numbers, AI methodology declaration and final author addresses."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-fur-die-reine-und-angewandte-mathematik-submission/references.csl",
+  "reference": {
+    "label": "Author guidelines",
+    "url": "https://www.degruyterbrill.com/de/journal/key/crll/html"
+  },
+  "params": {
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "按期刊要求填写MSC 2010分类号。",
+        "en": "MSC 2010 subject code per the author guidelines."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "按期刊要求填写MSC 2010分类号。",
+        "en": "MSC 2010 subject code per the author guidelines."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "作者短名和短题名合计不超过80字符。",
+        "en": "Together with the short author names, at most 80 characters."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      },
+      "description": {
+        "zh": "与短题名合计不超过80字符。",
+        "en": "Together with the short title, at most 80 characters."
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

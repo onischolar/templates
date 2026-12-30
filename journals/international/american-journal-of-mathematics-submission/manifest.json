@@ -1,0 +1,100 @@
+{
+  "id": "american-journal-of-mathematics-submission",
+  "name": {
+    "zh": "American Journal of Mathematics 数学论文",
+    "en": "American Journal of Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "本刊初投稿数学论文，遵循AMS版心、字母顺序数字引文及AI方法声明要求。",
+    "en": "Initial manuscripts with the recommended AMS layout, alphabetical numbered references, and required AI methodology section."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-mathematics-submission/references.csl",
+  "reference": {
+    "label": "American Journal of Mathematics Author Guidelines",
+    "url": "https://www.press.jhu.edu/journals/american-journal-mathematics"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "description": {
+        "zh": "投稿图须为黑白或灰度；普通脚注排成括注，完整稿保留原脚注。",
+        "en": "Use black-and-white or grayscale figures. Ordinary notes become inline parentheticals in the manuscript; complete proof preserves footnotes."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

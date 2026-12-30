@@ -1,0 +1,128 @@
+{
+  "id": "annali-scuola-normale-superiore-classe-di-scienze-submission",
+  "name": {
+    "zh": "比萨高等师范学院科学年刊论文投稿稿",
+    "en": "Annali della Scuola Normale Superiore di Pisa Manuscript"
+  },
+  "description": {
+    "zh": "本刊数学论文投稿稿，首页摘要与MSC、致谢置引言末、参考文献及作者地址文末。",
+    "en": "Mathematics research manuscripts with first-page abstract and MSC, acknowledgements at the end of the introduction, and author addresses."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annali-scuola-normale-superiore-classe-di-scienze-submission/references.csl",
+  "reference": {
+    "label": "Annali Classe di Scienze Submission Information",
+    "url": "https://journals.sns.it/index.php/annaliscienze/Submissioninformation"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "abstract-msc"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "abstract-msc": {
+          "zh": "摘要和MSC核对稿",
+          "en": "Abstract and MSC proof"
+        }
+      },
+      "description": {
+        "zh": "摘要及MSC必须另以文本邮件提交；摘要核对稿供复制文字使用，并非上传PDF。",
+        "en": "The journal requires the abstract and MSC by email as text. Abstract and MSC proof is for copying that content, not a separate upload PDF."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "题名超过55字符（含空格）时填写续页短题。",
+        "en": "Supply a running title when the article title exceeds 55 characters including spaces."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

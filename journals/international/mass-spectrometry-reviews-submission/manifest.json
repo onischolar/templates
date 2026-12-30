@@ -1,0 +1,192 @@
+{
+  "id": "mass-spectrometry-reviews-submission",
+  "name": {
+    "en": "Mass Spectrometry Reviews manuscript",
+    "zh": "《质谱评论》综述投稿稿"
+  },
+  "description": {
+    "en": "Mass Spectrometry Reviews invited or editor-approved reviews with contents, hierarchical headings, title page and separate artwork.",
+    "zh": "适用《质谱评论》邀约或编辑预先批准的综述投稿，目录、分级标题及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Mass Spectrometry Reviews — Author Guidelines",
+    "url": "https://analyticalsciencejournals.onlinelibrary.wiley.com/hub/journal/10982787/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "title-page",
+        "appendix",
+        "biography"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (end tables and captions)",
+          "zh": "投稿主稿（文末表和图题）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendices"
+        },
+        "biography": {
+          "en": "Author biography and photo",
+          "zh": "作者简介与照片"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main has contents, end tables and legends. Submit original artwork, support and biography separately.",
+        "zh": "主稿含目录、文末表格与图题；原图、补材及作者简介独立交。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title shorter than 40 characters.",
+        "zh": "少于40字符的短题名。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "填写登记机构及编号；同时列于题页及摘要末。",
+        "en": "Registry name and number; printed on the title page and at the end of the abstract."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Mailing address",
+        "zh": "通信地址"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "running_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "permission",
+      "ai-declaration",
+      "biography",
+      "author-photo"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "methods",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "biography",
+    "author-photo"
+  ],
+  "requires": "0.19.0"
+}

@@ -1,0 +1,270 @@
+{
+  "id": "ejves-original-research-submission",
+  "name": {
+    "en": "European Journal of Vascular and Endovascular Surgery Original Research",
+    "zh": "《欧洲血管与腔内血管外科杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions to European Journal of Vascular and Endovascular Surgery, with manuscript and separate files.",
+    "zh": "适用于《欧洲血管与腔内血管外科杂志》原创研究投稿，含主稿及独立文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ejves-original-research-submission/ejves-current.csl",
+  "reference": {
+    "label": "EJVES Instructions for Authors (April 2025)",
+    "url": "https://legacyfileshare.elsevier.com/promis_misc/ejves-instructions-for-authors.pdf"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running short title"
+      },
+      "description": "Running title, at most 105 characters including spaces.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of corresponding author.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Abstract: at most 300 words.",
+      "default": ""
+    },
+    "wtpa_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "创新意义词数",
+        "en": "What this paper adds word count"
+      },
+      "description": "A separate statement of at most 100 words.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Original research text: up to 3000 words, excluding abstract, What this paper adds, references and display items.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Table count"
+      },
+      "description": "Number of tables.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": "Number of figures.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": "Registry identifier, e.g. ISRCTN, as applicable.",
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "已确认无",
+          "en": "Confirmed none"
+        }
+      },
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "仅在作者确认后选择无；有相关内容时填写声明。",
+        "en": "Choose none only if the authors have confirmed it; otherwise supply the declaration."
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "已确认无",
+          "en": "Confirmed none"
+        }
+      },
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "仅在作者确认后选择无；有相关内容时填写声明。",
+        "en": "Choose none only if the authors have confirmed it; otherwise supply the declaration."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "description": "Continuous line numbering for submission. Disable for a PDF/UA-1 copy if necessary."
+    },
+    "document_mode": {
+      "type": "string",
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes end legends and tables. Original artwork, cover, supplement, graphical abstract and revision questions are separate.",
+        "zh": "主稿文末图题及表格；原图、投稿信、补材、图摘和修回选择题另交。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "graphical",
+        "supplement",
+        "cover-letter",
+        "mcq"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures proof"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "mcq": {
+          "zh": "修回选择题",
+          "en": "Multiple choice questions"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "collaborators",
+    "what-this-paper-adds",
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "role-of-funding",
+    "role-of-funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "author-contributions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "graphical-abstract",
+    "multiple-choice-questions",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethical-statement",
+      "consent",
+      "data-availability",
+      "funding",
+      "role-of-funding",
+      "competing-interests",
+      "ai-disclosure",
+      "correspondence",
+      "collaborators",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

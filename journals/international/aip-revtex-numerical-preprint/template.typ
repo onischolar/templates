@@ -5,6 +5,7 @@
   let profile=meta.at("submission_profile",default:"general")
   let output=meta.at("document_part",default:"article")
   let bpr=profile=="bpr-original"
+  let jpcrd=profile=="jpcrd"
   let slots = if review-anonymous {
     let result = slots
     for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics-approval", "ethics-approval-blind"),("competing-interests","competing-interests-blind"),("ai-declaration","ai-declaration-blind"),) {
@@ -27,7 +28,7 @@
   let contacts = authors.filter(a => a.at("corresponding", default: false))
   let label-stop(..c) = {
     let seq = c.pos()
-    numbering(("I.", "A.", "1.", "a.").at(calc.min(seq.len(), 4) - 1), seq.last())
+    if jpcrd{if seq.len()>4{[]}else{numbering("1.1.",..seq)}}else{numbering(("I.", "A.", "1.", "a.").at(calc.min(seq.len(), 4) - 1), seq.last())}
   }
   let sect(k, title) = {
     if k in slots {
@@ -36,9 +37,9 @@
     let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
     if section-titled {
       for it in section-nodes {
-        if it.func()==heading and it.depth==1 { {set heading(numbering:none,outlined:false);it} } else {it}
+        if it.func()==heading and it.depth==1 and not jpcrd { {set heading(numbering:none,outlined:false);it} } else {it}
       }
-    } else { heading(outlined:false,numbering:none,title);section-content }}else{heading(outlined: false, numbering: none, title)
+    } else { heading(outlined:false,numbering:if jpcrd{label-stop}else{none},title);section-content }}else{heading(outlined: false, numbering: none, title)
       slots.at(k)}
     }
   }
@@ -53,6 +54,7 @@
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 12pt, all: false), justify: true, leading: 9pt, spacing: 6pt)
   set heading(numbering: label-stop)
+  set heading(supplement:[Sec.]) if jpcrd
   show heading: set block(sticky: true, above: 15pt, below: 8pt)
   show heading: set text(weight: "bold", size: 12pt)
   show heading.where(level: 1): set text(font: latin-sans)
@@ -171,6 +173,7 @@
     })
     if (meta.title != "" or authors.len() > 0 or meta.at("preprint_identifier", default: "") != "" or meta.at("manuscript_date", default: "") != "" or slots.at("abstract", default: none) not in (none, [], [ ]) or meta.keywords != "") and slots.body != [] { pagebreak(weak: true) }
     if has("lead-paragraph"){block(strong(slots.at("lead-paragraph")))}
+    if has("nomenclature"){sect("nomenclature",[List of Symbols])}
     let prose(doc)={
       let items=doc.at("children",default:(doc,))
       let pending=()
@@ -232,6 +235,7 @@
         node
       }
     }
+    if jpcrd and (has("bibliography") or has("bib_manual")){heading(numbering:none)[References]}
     if slots.at("bibliography",default:none) not in (none,[]) {
       render-bib(slots.bibliography, size: 12pt, leading: 6pt, entry-spacing: 4pt)
     }else if has("bib_manual"){slots.bib_manual}

@@ -1,0 +1,168 @@
+{
+  "id": "london-mathematical-society-manuscript-submission",
+  "name": {
+    "zh": "伦敦数学学会 LMS 研究论文投稿稿",
+    "en": "London Mathematical Society Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 LMS 五刊投稿，采用 AMS 数字引文和现行方法声明规范。",
+    "en": "Research manuscripts for five LMS journals, with AMS references and the required early methodology disclosure."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/london-mathematical-society-manuscript-submission/references.csl",
+  "reference": {
+    "label": "LMS Journal Submission Guidelines",
+    "url": "https://www.lms.ac.uk/publications/how-to-publish"
+  },
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "plms",
+        "jlms",
+        "jtop",
+        "blms",
+        "tlms"
+      ],
+      "default": "plms",
+      "setup": true,
+      "optionLabels": {
+        "plms": {
+          "zh": "Proceedings of the LMS",
+          "en": "Proceedings of the LMS"
+        },
+        "jlms": {
+          "zh": "Journal of the LMS",
+          "en": "Journal of the LMS"
+        },
+        "jtop": {
+          "zh": "Journal of Topology",
+          "en": "Journal of Topology"
+        },
+        "blms": {
+          "zh": "Bulletin of the LMS",
+          "en": "Bulletin of the LMS"
+        },
+        "tlms": {
+          "zh": "Transactions of the LMS",
+          "en": "Transactions of the LMS"
+        }
+      },
+      "description": {
+        "zh": "JLMS研究稿不少于18页；BLMS研究稿不超过20页，综述不限。其余不限页数。",
+        "en": "JLMS research: at least 18 pages; BLMS research: up to 20 pages (surveys unrestricted). Other listed journals have no page limit."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "editor-notes"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "editor-notes": {
+          "zh": "编辑私信",
+          "en": "Notes for Editor"
+        }
+      },
+      "description": {
+        "zh": "摘要不引用文献；主稿脚注排为括注。投稿信与编辑私信单交。",
+        "en": "Keep abstracts self-contained without references. Main manuscript notes appear parenthetically; letters and editor-only notes are separate."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "methodology_in_introduction": {
+      "type": "boolean",
+      "label": {
+        "zh": "方法声明已在引言",
+        "en": "Methodology in Introduction"
+      },
+      "default": false,
+      "description": {
+        "zh": "若引言已经解释研究方法、计算与AI使用情况，则启用。",
+        "en": "Enable if the Introduction already explains the methods and substantial computing or AI use."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "methodology",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "editor-notes"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "editor-notes"
+    ]
+  },
+  "requires": "0.19.0"
+}

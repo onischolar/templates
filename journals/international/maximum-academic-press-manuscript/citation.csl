@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+<info><title>Maximum Academic Press</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/maximum-academic-press-manuscript/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/maximum-academic-press-manuscript/citation.csl" rel="self"/><link href="https://www.maxapress.com/data/article/export-supplementary?id=10689" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-30T04:00:00+00:00</updated></info>
+<macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-et-al="always"/><substitute><names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><label form="short" text-case="capitalize-first" prefix=". (" suffix=".)" strip-periods="true"/></names><text variable="title"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="publish"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+<macro name="editor"><names variable="editor"><label form="short" prefix="ed. " strip-periods="true"/><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/></names></macro>
+<macro name="doi"><choose><if variable="DOI"><text variable="DOI" prefix="doi: "/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+<citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout vertical-align="sup" prefix="[" suffix="]" delimiter=", "><group delimiter=": "><text variable="citation-number"/><text variable="locator"/></group></layout></citation>
+<bibliography second-field-align="flush" et-al-min="6" et-al-use-first="5"><layout>
+<text variable="citation-number" prefix="[" suffix="] "/>
+<group delimiter=". " suffix=". "><text macro="author"/><text macro="year"/><choose><if type="book thesis report" match="any"><text variable="title" font-style="italic"/></if><else><text variable="title"/></else></choose></group>
+<choose>
+ <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=": "><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group></group><choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose></group></if>
+ <else-if type="book"><group delimiter=". "><text variable="edition" suffix=" Edition"/><text variable="volume" prefix="Vol. "/><text macro="publish"/><text variable="number-of-pages" suffix=" pp"/></group></else-if>
+ <else-if type="chapter paper-conference" match="any"><group delimiter=". "><group delimiter=", "><text variable="container-title" prefix="In " font-style="italic"/><text macro="editor"/><text variable="volume" prefix="Vol. "/></group><text macro="publish"/><text variable="page" prefix="pp. "/></group></else-if>
+ <else-if type="thesis"><group delimiter=". "><text variable="genre"/><text macro="publish"/><text variable="page" prefix="pp. "/></group></else-if>
+ <else-if type="patent"><group delimiter=" "><text variable="authority"/><text variable="number" prefix="Patent No. "/></group></else-if>
+ <else><group delimiter=". "><text variable="container-title" font-style="italic"/><text variable="genre"/><text macro="publish"/><text variable="number"/></group></else>
+</choose>
+<text macro="doi" prefix=" "/>
+</layout></bibliography></style>

@@ -1,0 +1,153 @@
+{
+  "id": "spandidos-research-article-submission",
+  "name": {
+    "en": "Spandidos Research Article Manuscript",
+    "zh": "Spandidos 医学与肿瘤学研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research for International Journal of Molecular Medicine, International Journal of Oncology, Molecular Medicine Reports and Oncology Reports.",
+    "zh": "适用于国际分子医学杂志、国际肿瘤学杂志、分子医学报告及肿瘤学报告的原创研究稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/spandidos-research-article-submission/spandidos-current.csl",
+  "reference": {
+    "label": "Spandidos Publications – Information for Authors",
+    "url": "https://www.spandidos-publications.com/pages/info_for_authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": "Full corresponding-author postal address, including street number and street name."
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "en": "Equal contributors",
+        "zh": "等同贡献作者"
+      },
+      "default": "",
+      "description": "Full author names with equal contributions, separated by semicolons."
+    },
+    "running_title_prefix": {
+      "type": "string",
+      "label": {
+        "en": "Running title author prefix",
+        "zh": "短题作者前缀"
+      },
+      "default": "",
+      "description": "First author surname or first author surname followed by et al."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": "Short title; including author prefix, no more than 100 characters."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿附文末图题；表格需单独文件，原图按须知另交。",
+        "en": "Submission includes final legends. Tables are separate files and original artwork is uploaded independently."
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abbreviations",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "equal_contributors",
+      "running_title_prefix"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "ethical-statement",
+      "consent",
+      "competing-interests",
+      "ai-disclosure",
+      "correspondence",
+      "author-information"
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "id": "autism-in-adulthood-submission",
+  "name": {
+    "en": "Autism in Adulthood Manuscript",
+    "zh": "《成年期孤独症》投稿稿"
+  },
+  "description": {
+    "en": "Autism in Adulthood research manuscripts with a structured abstract, Community Brief, AMA references and declarations.",
+    "zh": "适用于《成年期孤独症》研究论文，结构式摘要、社区问答、AMA引文和声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Autism in Adulthood Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/AUA"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research and brief research reports. Initial PDF is accepted; revisions require Word and AMA. Include a Community Brief.",
+        "zh": "研究论文及简报。初稿可用PDF；复审需Word和AMA格式。填写社区问答。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Exclude abstract, Community Brief, declarations, acknowledgments, tables, figure legends and references.",
+        "zh": "不含摘要、社区问答、声明、致谢、表格、图题及文献。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom disclosure",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯邮址"
+      },
+      "default": ""
+    },
+    "supplementary_url": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary materials URL",
+        "zh": "补材网址"
+      },
+      "default": ""
+    },
+    "supplementary_url_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized supplementary URL",
+        "zh": "匿名补材网址"
+      },
+      "default": ""
+    },
+    "trial_registry": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": "Trial registry name, URL and registration number; also appears at the end of the abstract."
+    },
+    "trial_registry_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized trial registration",
+        "zh": "匿名试验注册"
+      },
+      "default": "",
+      "description": "Anonymized registry information for blind preview."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数量"
+      },
+      "default": "",
+      "description": "Number of tables."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数量"
+      },
+      "default": "",
+      "description": "Number of figures."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "community-brief",
+    "community-why",
+    "community-purpose",
+    "community-methods",
+    "community-results",
+    "community-novelty",
+    "community-weaknesses",
+    "community-benefit",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "author-discipline",
+    "data-availability-blind",
+    "conflicts-blind",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "preregistration",
+    "preregistration-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "credit",
+    "figure-legends",
+    "consent-publication-blind",
+    "funding-blind",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "author-discipline",
+      "preregistration",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "ai-methods"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "supplementary_url",
+      "trial_registry"
+    ]
+  }
+}

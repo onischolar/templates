@@ -1,0 +1,122 @@
+{
+  "id": "automotive-innovation-submission",
+  "name": {
+    "zh": "Automotive Innovation 汽车创新投稿稿",
+    "en": "Automotive Innovation Submission"
+  },
+  "description": {
+    "zh": "适用于 Automotive Innovation（汽车创新）双栏数字引文投稿稿。",
+    "en": "Double-column research manuscripts for Automotive Innovation with numbered references and a separate title page."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/automotive-innovation-submission/citation.csl",
+  "reference": {
+    "label": "Automotive Innovation Manuscript Template",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/docx/1658822_Manuscript%20Template%20of%20Automotive%20Innovation.docx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": {
+        "zh": "确认不存在需披露的利益冲突时选择否定声明。",
+        "en": "Select only when there are no competing interests to declare."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿包括正文图表与附录；题名页及补材独立导出。匿名开关独立有效。",
+        "en": "Main includes figures, tables and appendices. Title page and supplement export separately. Use the anonymous switch for review."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "recommended-reviewers",
+    "abstract",
+    "body",
+    "abbreviations",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "ai-declaration",
+      "ethics",
+      "author-contributions",
+      "recommended-reviewers"
+    ]
+  },
+  "class": "article"
+}

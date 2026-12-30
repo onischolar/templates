@@ -1,0 +1,155 @@
+{
+  "id": "insect-science-submission",
+  "name": {
+    "en": "Insect Science research manuscript",
+    "zh": "《昆虫科学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Insect Science submission manuscript with double spacing, continuous line numbering, end tables and figure legends.",
+    "zh": "适用《昆虫科学》投稿：双倍行距、连续行号、文末表格及图题。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Insect Science — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17447917/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/insect-science-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "graphical-image",
+        "graphical-text"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (end tables and captions)",
+          "zh": "投稿主稿（文末表和图题）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "graphical-image": {
+          "en": "Graphical abstract image",
+          "zh": "图摘图片"
+        },
+        "graphical-text": {
+          "en": "Graphical abstract text",
+          "zh": "图摘文字"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main has end tables and figure legends; artwork, support, cover letter and graphical abstract are separate.",
+        "zh": "主稿文末为表格和图题；图件、支持材料、投稿信和图摘独立导出。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required continuous line numbers for review. Disable only for accessible proofreading.",
+        "zh": "审稿要求连续行号；仅无障碍核对时关闭。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title up to 40 characters.",
+        "zh": "不超过40字符的短题名。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-text",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

@@ -105,7 +105,7 @@
   let titlepage()={
     title-block()
     if named{ident();disclosures()}
-    section("AI use statement","ai-declaration")
+    section("AI use statement",if named and has(s("ai-declaration")){"ai-declaration"}else{"ai-declaration-blind"})
   }
   if mode=="title"{titlepage()}
   else if mode=="cover"{
@@ -128,7 +128,7 @@
     if named and mode!="review-copy" and (("acknowledgements", "author-contributions", "ethics", "consent-participate", "consent-publication", "conflicts", "funding", "data-availability",)).any(k=>has(s(k))){
       notice("Acknowledgments and author declarations are in the separate title page.","致谢和作者声明在独立题名页。","致謝和作者聲明在獨立題名頁。")
     }
-    if mode!="review-copy" or not named{section("AI use statement","ai-declaration")}
+    if mode!="review-copy" or not named{section("AI use statement",if named and has(s("ai-declaration")){"ai-declaration"}else{"ai-declaration-blind"})}
     if not named{
       section("Ethical considerations","ethics-blind")
       section("Consent to participate","consent-participate-blind")

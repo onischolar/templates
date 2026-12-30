@@ -22,7 +22,9 @@
   set page(paper:"a4",margin:(x:1.25in,y:1in),numbering:"1",number-align:center+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(leading:13pt,spacing:13pt,first-line-indent:0pt,justify:true)
-  set par.line(numbering:"1",numbering-scope:"document",number-clearance:8pt)
+  let main=part=="Anonymous manuscript"
+  let separate=part in ("Tables file","Figures file","Supplementary appendix")
+  set par.line(numbering:if m("line_numbers",default:true) and not separate{"1"}else{none},numbering-scope:"document",number-clearance:8pt)
   set heading(numbering:(..ns)=>{
     let nums=ns.pos()
     if nums.len()==1{[#nums.first().]}else{nums.map(str).join(".")}
@@ -44,7 +46,7 @@
   show footnote.entry:set par.line(numbering:none)
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
-  let title-page=not blind
+  let title-page=not blind and not separate
   if title-page and (has(m("title")) or authors.len()>0 or (m("correspondence_degree"),m("correspondence_address"),m("correspondence_phone")).any(has)){
     block(sticky:true,strong([TITLE PAGE]))
     field("Title:",m("title"))
@@ -81,7 +83,56 @@
       for (k,label) in confidential{field(label,s(k))}
     }
   }
-  if part!="Title page"{
+  let capture(doc,only:false)={
+    show:oni-figures
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+      let p=oni-parts(f)
+      let v=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      pdf.artifact([#metadata((kind:f.kind,supplement:f.supplement,n:n,body:v.body,title:v.title,translated:v.translated,note:v.note,footnotes:v.footnotes))<ame-art>])
+      if not only{block(width:100%,[#f.supplement #if n!=none{n} is supplied separately.])}
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,supplement:[Table],n:none,body:t,title:none,translated:none,note:none,footnotes:none))<ame-art> #if not only{[Unnumbered table is supplied separately.]}])
+    if only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<ame-hidden-note>])}
+      pdf.artifact(doc)
+    }else{doc}
+  }
+  let notes-of(c)=if c==none{()}else if c.func()==footnote{(c.body,)}else{c.at("children",default:()).map(notes-of).flatten()+notes-of(c.at("body",default:none))}
+  let mark(n)=("†","‡","§","¶").at(calc.rem(n - 1,4))* (calc.floor((n - 1)/4)+1)
+  let replay(kind,legends:false)=context for (i,p) in query(<ame-art>).map(m=>m.value).filter(v=>v.kind==kind).enumerate(){
+    if i>0 and not legends{pagebreak(weak:true)}
+    let label=if p.n!=none{[#p.supplement #p.n. #p.title]}else{p.title}
+    if kind==table{
+      if label!=none{block(width:100%,sticky:true,label)}
+      counter("ame-note").update(0)
+      {
+        show footnote:f=>{counter("ame-note").step();context [#super(mark(counter("ame-note").get().first()))#metadata(f.location())<ame-hidden-note>]}
+        p.body
+      }
+      if p.note!=none{block(p.note)}
+      for (j,n) in notes-of(p.body).enumerate(){block(width:100%,[#super(mark(j+1)) #n])}
+    }else{
+      if not legends{align(center,p.body)}
+      if label!=none{block(width:100%,label)}
+    }
+    if p.translated!=none{block(p.translated)}
+    if kind!=table and p.note!=none{block(p.note)}
+    p.footnotes
+  }
+  show footnote.entry:e=>context if not query(<ame-hidden-note>).any(m=>m.value==e.note.location()){e}
+  if separate{
+    if part=="Supplementary appendix"{
+      if has(s("appendix")){heading(numbering:none,[Supplementary Appendix]);s("appendix")}
+      if has(s("supplementary")){heading(numbering:none,[Supplementary Material]);s("supplementary")}
+    }else{
+      set footnote.entry(separator:none)
+      capture([#s("body")#s("tables")#s("figures")],only:true)
+      if part=="Tables file"{heading(numbering:none,[Tables]);replay(table)}
+      else{heading(numbering:none,[Figures]);replay(image);s("figure-legends")}
+    }
+  }else if part!="Title page"{
     let keys=if art in ("Case Report","Case Series","Case Report: iMDT Corner"){("abstract-background","abstract-case-description","abstract-conclusions")}
       else if art=="Narrative Review"{("abstract-background-objective","abstract-methods","abstract-key-content","abstract-conclusions")}
       else if art=="Study Protocol"{("abstract-background","abstract-methods","abstract-discussion","abstract-registration")}
@@ -90,7 +141,7 @@
       else if art=="Narrative Review"{("Background and Objective:","Methods:","Key Content and Findings:","Conclusions:")}
       else if art=="Study Protocol"{("Background:","Methods:","Discussion:","Registration:")}
       else{("Background:","Methods:","Results:","Conclusions:")}
-    let abs=has(s("abstract")) or keys.any(k=>has(s(k)))
+    let abs=has(s("abstract")) or keys.any(k=>has(s(k))) or has(s("abstract-registration"))
     let kw=m("keywords_list",default:())
     let hi=has(s("highlights"))
     if title-page and (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or hi or has(s("body"))){pagebreak(weak:true)}
@@ -99,9 +150,10 @@
       block(sticky:true,strong([Abstract]))
       if has(s("abstract")){s("abstract")}
       for (i,k) in keys.enumerate(){if has(s(k)){field(labels.at(i),s(k))}}
+      if "abstract-registration" not in keys and has(s("abstract-registration")){field("Registration:",s("abstract-registration"))}
     }
     if kw.len()>0{field("Keywords:",kw.join("; "))}
-    if hi or has(s("body")){
+    if hi or has(s("body")) or (main and (has(s("tables")) or has(s("figures")))){
       if abs or kw.len()>0{pagebreak(weak:true)}
       if hi{
         block(sticky:true,strong([Highlight box]))
@@ -112,7 +164,7 @@
       {
         set par(spacing:13pt+10pt*0.5)
         show heading:set block(above:13pt+10pt)
-        s("body")
+        if main{capture([#s("body")#s("tables")#s("figures")])}else{s("body")}
       }
     }
     if not blind and has(s("acknowledgements")){
@@ -129,11 +181,14 @@
       heading(numbering:none,[References])
       render-bib(s("bibliography"),size:10pt,leading:13pt,entry-spacing:13pt)
     }
-    if has(s("tables")){
+    if main{
+      context if query(<ame-art>).any(x=>x.value.kind==image){heading(numbering:none,[Figure legends]);replay(image,legends:true)}
+    }
+    if not main and has(s("tables")){
       heading(numbering:none,[Tables])
       s("tables")
     }
-    if has(s("figures")){
+    if not main and has(s("figures")){
       heading(numbering:none,[Figures])
       s("figures")
     }
@@ -145,7 +200,8 @@
       heading(numbering:none,[Legends])
       s("figure-legends")
     }
-    if has(s("appendix")){
+    if main and (has(s("appendix")) or has(s("supplementary"))){[Supplementary material is supplied separately.]}
+    if not main and has(s("appendix")){
       heading(numbering:none,[Supplementary Appendix])
       counter(heading).update(0)
       set heading(numbering:"A.1")
@@ -155,7 +211,7 @@
         s("appendix")
       }
     }
-    if has(s("supplementary")){
+    if not main and has(s("supplementary")){
       heading(numbering:none,[Supplementary Material])
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)

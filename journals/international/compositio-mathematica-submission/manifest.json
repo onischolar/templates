@@ -1,0 +1,109 @@
+{
+  "id": "compositio-mathematica-submission",
+  "name": {
+    "zh": "Compositio Mathematica 数学论文",
+    "en": "Compositio Mathematica Manuscript"
+  },
+  "description": {
+    "zh": "本刊数学论文投稿格式，12pt宽边距、页首题名和摘要、字母数字引文及文末作者地址。",
+    "en": "Research submission manuscripts with 12-point text, generous margins, alphanumeric references, and author addresses at the end."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/compositio-mathematica-submission/references.csl",
+  "reference": {
+    "label": "Compositio Mathematica Journal Style",
+    "url": "https://compositio.nl/Content/cmstyle.pdf"
+  },
+  "params": {
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "较长题名另填页眉短题，完整题名不删减。",
+        "en": "Short running title for long article titles."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      },
+      "description": {
+        "zh": "供偶数页页眉使用，不影响完整署名。",
+        "en": "Abbreviated author list for even-page headers."
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      },
+      "description": {
+        "zh": "可选题献文字；匿名稿不显示。",
+        "en": "Optional dedication; suppressed in anonymized copies."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0"
+}
