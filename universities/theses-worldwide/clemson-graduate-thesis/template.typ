@@ -92,7 +92,7 @@
   let words=("ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE")
   block(width:100%,sticky:true,above:0pt,below:29.4pt,{
    set par(leading:lead,spacing:lead,first-line-indent:0pt)
-   h1([CHAPTER #words.at(n - 1, default:str(n))#linebreak()#upper(c)],target:target)
+   h1([CHAPTER #words.at(n - 1, default:str(n)) #linebreak()#upper(c)],target:target)
   })
  }
  let ch=0
