@@ -1,0 +1,245 @@
+{
+  "id": "journal-of-clinical-periodontology-original-research-submission",
+  "name": {
+    "zh": "《临床牙周病学杂志》原创研究投稿",
+    "en": "Journal of Clinical Periodontology Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Clinical Periodontology 研究及综述，初稿原位图表、返修图表独立。",
+    "en": "Research and reviews for Journal of Clinical Periodontology, with inline displays on initial and separate figure/table files at revision."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/1600051X/homepage/forauthors.html",
+    "label": "Journal of Clinical Periodontology Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿图表原位；返修主稿另交表图，含完整图题。附录和补材独立。",
+        "en": "Initial displays inline; revision includes legends but submits figures and tables separately. Appendix and supplement separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "rebuttal"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revision manuscript"
+        },
+        "rebuttal": {
+          "zh": "修回答复",
+          "en": "Rebuttal"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "narrative",
+        "systematic",
+        "innovation"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "narrative": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "innovation": {
+          "zh": "临床创新报告",
+          "en": "Clinical innovation report"
+        }
+      },
+      "description": {
+        "zh": "研究与系统综述为四段摘要，叙述综述三段；摘要不超过200词。",
+        "en": "Four-part original/systematic and three-part narrative abstracts, up to 200 words."
+      }
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册机构",
+        "en": "Trial registry"
+      }
+    },
+    "trial_registration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册日期",
+        "en": "Registration date"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-review",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abbreviations",
+    "clinical-relevance",
+    "clinical-rationale",
+    "principal-findings",
+    "practical-implications",
+    "body",
+    "consent",
+    "ethics",
+    "consent-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "rebuttal"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status",
+      "registration_id",
+      "trial_registry",
+      "trial_registration_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

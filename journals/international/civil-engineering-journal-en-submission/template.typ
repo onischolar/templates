@@ -63,8 +63,9 @@
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   show table:set text(size:9pt,top-edge:9pt)
   set math.equation(numbering:"(1)",number-align:right)
+  set footnote(numbering:"a")
   set footnote.entry(separator:line(length:85pt,stroke:.4pt))
-  show footnote.entry:set text(size:9pt,top-edge:9pt)
+  show footnote.entry:set text(size:8pt,top-edge:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   let mail(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
 
@@ -121,19 +122,24 @@
   }
   slots.body
   if "appendix" in slots {heading[Appendix];slots.appendix}
+  let declaration(k,safe,fallback:"")={
+    let value=if not blind and has(get(k)){get(k)}else{get(safe)}
+    if has(value){value}else{fallback}
+  }
   let disclosures=(
-    ([Author Contributions],if blind {""} else {get("contributions")}),
-    ([Data Availability Statement],if blind {""} else {get("data_availability")}),
-    ([Funding],if blind {""} else {get("funding_statement")}),
-    ([Acknowledgements],if blind {[]} else {slots.at("acknowledgements",default:[])}),
-    ([Conflicts of Interest],if blind {""} else {get("conflicts")}),
-  ).filter(x=>has(x.at(1)))
-  if disclosures.len()>0 {
-    heading[Declarations]
-    for (label,record) in disclosures {
-      heading(level:2,label)
-      block(width:100%,record)
+    ([Author Contributions],declaration("contributions","contributions_blind")),
+    ([Data Availability Statement],declaration("data_availability","data_availability_blind")),
+    ([Funding],declaration("funding_statement","funding_statement_blind",fallback:if get("funding_status")=="none"{"Funding information is not available."}else{""})),
+    ([Conflicts of Interest],declaration("conflicts","conflicts_blind",fallback:if get("conflict_status")=="none"{"The authors declare no conflict of interest."}else{""})),
+  )
+  heading[Declarations]
+  for (i,(label,record)) in disclosures.enumerate() {
+    if i==3 and not blind and has(slots.at("acknowledgements",default:none)){
+      heading(level:2)[Acknowledgements]
+      block(width:100%,slots.acknowledgements)
     }
+    heading(level:2,label)
+    if has(record){block(width:100%,record)}
   }
   if slots.bibliography not in (none,[],[ ]) {
     heading[References]

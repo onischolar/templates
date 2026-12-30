@@ -197,7 +197,7 @@
     notes()
     if has(s("supplement")){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{block(above:leading,emph("Supplementary material is supplied separately. Select Supplementary material under Export file."))}
+      else{block(above:leading,emph("Supplementary material is supplied separately."))}
     }
   }
 }

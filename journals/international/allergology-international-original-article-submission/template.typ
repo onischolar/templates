@@ -99,7 +99,8 @@
       show footnote:f=>{
         counter("export-table-note").step()
         context{
-          let mark=numbering("a",counter("export-table-note").get().first())
+          let n=counter("export-table-note").get().first()
+          let mark=symbols.at(calc.rem(n - 1,symbols.len())) * (calc.floor((n - 1)/symbols.len()) + 1)
           [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
         }
       }

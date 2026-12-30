@@ -1,0 +1,139 @@
+{
+  "id": "cambridge-forum-of-mathematics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Cambridge 数学论坛投稿稿",
+    "en": "Forum of Mathematics (Pi / Sigma)"
+  },
+  "description": {
+    "zh": "适用于 Forum of Mathematics, Pi 和 Sigma 的数学研究论文投稿，含 MSC 分类号与 Pi 概述。",
+    "en": "Mathematical research papers for Forum of Mathematics, Pi and Sigma, with MSC codes and a Pi overview."
+  },
+  "reference": {
+    "label": "Forum of Mathematics author instructions and LaTeX template",
+    "url": "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-forum-of-mathematics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "sigma",
+        "pi"
+      ],
+      "optionLabels": {
+        "sigma": {
+          "zh": "Forum of Mathematics, Sigma",
+          "en": "Forum of Mathematics, Sigma"
+        },
+        "pi": {
+          "zh": "Forum of Mathematics, Pi",
+          "en": "Forum of Mathematics, Pi"
+        }
+      },
+      "default": "sigma",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "overview",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "overview": {
+          "zh": "研究概述",
+          "en": "Overview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "Pi 概述为 350–500 词，可独立导出；补充材料另行导出。",
+        "en": "Pi requires a 350–500 word overview; it and supplementary material can be exported separately."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 主要分类号",
+        "en": "Primary MSC codes"
+      },
+      "description": {
+        "zh": "例如 35P15。",
+        "en": "For example, 35P15."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 次要分类号",
+        "en": "Secondary MSC codes"
+      },
+      "description": {
+        "zh": "例如 58C40, 53A07。",
+        "en": "For example, 58C40, 53A07."
+      }
+    },
+    "include_contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "overview",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests"
+    ]
+  }
+}

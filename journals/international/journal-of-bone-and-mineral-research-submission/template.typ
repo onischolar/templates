@@ -156,7 +156,7 @@
     if p==none {if not source-only {f};return}
     let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((body:p.body,title:p.title,n:n,supplement:f.supplement,translated:p.translated,note:p.note,footnotes:p.footnotes))<alt-art>])
-    if not source-only {block(above:6pt,below:6pt)[#f.supplement #n is supplied separately. See Figure legends and Export mode → Separate figures.]}
+    if not source-only {block(above:6pt,below:6pt)[#f.supplement #n is supplied separately. The caption is in the figure legends.]}
   }
   let replay-figures(legends:false)=context {
     let items=query(<alt-art>).map(m=>m.value)
@@ -234,7 +234,7 @@
     if not is-main { part("graphical-abstract", "Graphical abstract") }
     if not is-main { print-supplement() } else {
       if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))
       }
     }
   }

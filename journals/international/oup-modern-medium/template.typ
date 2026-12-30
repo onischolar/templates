@@ -10,6 +10,8 @@
   let contemporary=not modern and not traditional; let small=scale-name=="small"
   let medium=scale-name=="medium"
   let rss=meta.at("layout",default:"standard")=="rss"
+  let rss-part=meta.at("document_part",default:"main"); let has(x)=x not in (none,"",[],[ ],())
+  let s(k)=slots.at(k,default:none); let rss-supp=(s("supplementary"),s("supplementary-material")).filter(has).join([#parbreak()])
   let two=not small and not rss
   let named=not meta.is_blind; let au=if named {meta.authors} else {()}
   let serif=latin-serif.slice(4); let sans=latin-sans
@@ -78,6 +80,7 @@
   }
   let tab-rule=if contemporary {(dash:(.5pt,1.5pt),thickness:.5pt,paint:black)} else {.45pt}
   set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y==0 {tab-rule},bottom:if y==0 {tab-rule}))
+  show: doc=>if rss{oni-academic-defaults(doc)}else{doc}
   let oup-table(it,floating:false)=context {
     let owner=here()
     let initial=counter(footnote).at(owner).first()
@@ -94,25 +97,25 @@
       block(above:2pt,align(left,text(size:7pt)[#super(t.value.n)#h(.3em)#t.value.body]))
     }}
   }
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>if rss{f}else{
     show table: t=>oup-table(t,floating:f.scope=="parent" and f.placement!=none)
     f
   }
   show table: set text(size:if contemporary {8pt} else {8.5pt})
   show table: set par(first-line-indent:0pt,leading:3pt)
   let nn(l)=context str(counter(footnote).at(l).first() - query(selector(<oup-tab-note>).before(l)).len())
-  show footnote: f=>context {
+  show footnote: f=>if rss {f}else{context {
     let l=f.location();let e=query(<oup-fn-target>).find(x=>x.value==l)
     if e==none {super(nn(l))} else {link(e.location(),super(nn(l)))}
-  }
-  show footnote.entry: f=>context {
+  }}
+  show footnote.entry: f=>if rss {f}else{context {
     let l=f.note.location()
     if not query(<oup-tab-note>).any(t=>t.value.loc==l) {
       set text(font:serif,size:if contemporary {6pt} else {7pt})
       set par(first-line-indent:0pt,leading:3.2pt)
       [#metadata(l) <oup-fn-target>#link(l,super(nn(l)))#h(.32em)#f.note.body]
     }
-  }
+  }}
   set footnote.entry(separator:line(length:100%,stroke:.4pt),clearance:9pt,gap:4pt)
   show raw: set text(font:mono-stack,size:7.5pt)
   show raw.where(block:true): oni-raw-block
@@ -150,6 +153,23 @@
       doc
     })
   }
+  let rss-alt(c,title)={
+    if c.func()==image {
+      let a=c.at("alt",default:none)
+      if a!=none and a!="" and a!=number-text(title) {(a,)}else{(none,)}
+    }else{
+      let xs=if c.has("children"){c.children}else if c.has("body"){(c.body,)}else if c.has("child"){(c.child,)}else{()}
+      xs.map(x=>rss-alt(x,title)).flatten()
+    }
+  }
+  let rss-images(it)={
+    let p=oni-parts(it); it
+    let vals=rss-alt(if p==none{it.body}else{p.body},if p==none{if it.caption==none{none}else{it.caption.body}}else{p.title})
+    let alts=vals.filter(v=>v!=none)
+    if alts.len()>0{block(above:4pt,align(left,text(size:8pt,[*Alt text:* #alts.join("; ")])))}
+    if alts.len()==0 or vals.any(v=>v==none){block(above:4pt,align(left,text(size:8pt,[*Alt text:* Add a distinct image description before submission.])))}
+  }
+  show figure.where(kind:image):it=>if rss{rss-images(it)}else{it}
   let front={
     set text(font:frontfont,lang:meta.lang_code)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
@@ -170,6 +190,7 @@
       }
       if mail.len()>0 {v(if contemporary {10pt} else {8pt})}
       for a in mail {align(if modern {left} else {center},block[#super("*") Corresponding author. #link("mailto:"+a.email,a.email)])}
+      if rss {for a in au {let extras=(if has(a.at("present_address",default:"")){[Present address: #a.present_address]},if has(a.at("note",default:"")){a.note}).filter(has);if extras.len()>0{block([#a.name. #extras.join([; ])])}}}
       if "front-biography" in slots {v(7pt);slots.at("front-biography")}
     }
     if date-fields.len()>0 {
@@ -178,7 +199,7 @@
     }
     if contemporary {v(8pt);rule(stroke:(dash:"dotted",paint:gray,thickness:.55pt))}
     if "abstract" in slots {v(if contemporary {8pt} else {17pt});brief([Abstract],slots.abstract)}
-    if meta.keywords_list.len()>0 {v(6pt);block(text(size:8pt)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
+    if meta.keywords_list.len()>0 {v(6pt);block(text(size:8pt)[#strong[Keywords:] #(if rss{meta.keywords_list.sorted(key:lower)}else{meta.keywords_list}).join(", ")])}
     if "abbreviations" in slots {block(text(size:8pt)[#strong[Abbreviations:] #slots.abbreviations])}
     for (s,t) in (("lay-summary",[Lay summary]),("abstract-en",[Translated abstract]),("graphical-abstract",[Graphical abstract])) {
       if s in slots {v(if contemporary {14pt} else {12pt});brief(t,slots.at(s))}
@@ -186,6 +207,11 @@
     if "key-messages" in slots {if not small {v(11pt)};block(width:100%,stroke:.55pt,inset:7pt,[#strong[Key Messages]#parbreak()#slots.at("key-messages")])}
     if contemporary {v(8pt);rule(stroke:(dash:"dotted",paint:gray,thickness:.55pt))}
     v(if small {if modern {10pt} else {12pt}} else {25pt})
+  }
+  if rss-part in ("cover-letter","supplement"){
+    block(text(size:14pt,weight:"bold",meta.title)); if named and au.len()>0{au.map(x=>x.name).join(", ");parbreak()}
+    if rss-part=="cover-letter"{if named{for (k,label) in (("cover-letter",[Covering letter]),("competing-interests",[Conflicts of interest]),("ai-declaration",[AI use disclosure])){if has(s(k)){heading(numbering:none,label);s(k)}}}}else{heading(numbering:none)[Supplementary material];if has(rss-supp){rss-supp};if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];render-bib(slots.bibliography,size:sz,leading:4pt,entry-spacing:3pt)}}
+    return
   }
   if two {
     context {
@@ -195,44 +221,26 @@
       } else {place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))}
     }
   } else {front}
-  let rss-alt(c)={
-    if c.func()==image {
-      let a=c.at("alt",default:none)
-      if a!=none and a!="" {(a,)}else{()}
-    }else{
-      let xs=if c.has("children"){c.children}else if c.has("body"){(c.body,)}else if c.has("child"){(c.child,)}else{()}
-      xs.map(rss-alt).flatten()
-    }
-  }
-  let rss-images(it)=context {
-    let p=oni-parts(it)
-    if p==none {it} else {
-      p.body
-      p.captions
-      let alts=rss-alt(p.body)
-      if alts.len()>0 {block(above:4pt,align(left,text(size:8pt,[*Alt text:* #alts.join("; ")])))}
-      if p.note!=none {block(above:4pt,align(left,p.note))}
-      p.footnotes
-    }
-  }
   if "epigraph" in slots {block(inset:(left:12pt),text(style:"italic",slots.epigraph))}
   {
     set par.line(numbering:"1",number-align:right,number-margin:left,number-clearance:6pt) if meta.at("line_numbers",default:false)
-    if rss {
-      show figure.where(kind:image): rss-images
-      slots.body
-    } else {slots.body}
+    slots.body
   }
   let sec(h,k,private:false)={
     if k in slots and (not private or named) {heading(numbering:none,h);slots.at(k)}
   }
-  sec([Conflicts of interest],"competing-interests")
+  sec([Conflicts of interest],if not named{"competing-interests-blind"}else{"competing-interests"},private:false)
   sec([Funding],"funding",private:true)
-  sec([Data availability],"data-availability")
+  sec([Data availability],if not named{"data-availability-blind"}else{"data-availability"})
   sec([Author contributions statement],"author-contribution",private:true)
   sec([Acknowledgments],"acknowledgements",private:true)
-  sec([Supplementary material],"supplementary-material")
-  sec([AI use disclosure],"ai-declaration")
+  if rss{
+    if has(rss-supp){heading(numbering:none)[Supplementary material];if rss-part=="complete"{rss-supp}else{[Supplementary material is supplied separately.]}}
+  }else{sec([Supplementary material],"supplementary-material");sec([Supplementary material],"supplementary")}
+  if named and has(s("cover-letter")){
+    if rss-part=="complete"{sec([Covering letter],"cover-letter")}else{[The covering letter is supplied separately.]}
+  }
+  sec([AI use disclosure],if not named{"ai-declaration-blind"}else{"ai-declaration"})
   if slots.bibliography!=none {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:sz,leading:4pt,entry-spacing:3pt)

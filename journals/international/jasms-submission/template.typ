@@ -218,12 +218,12 @@
       part("figures", "Figures")
       if mode == "review-copy" {part("appendix", "Appendix")} else if mode == "manuscript" {
         if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补材”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))
     }
       }
       if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "manuscript" {
         if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
     }
       }
     }

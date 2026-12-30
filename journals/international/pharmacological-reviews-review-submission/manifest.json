@@ -1,0 +1,248 @@
+{
+  "id": "pharmacological-reviews-review-submission",
+  "name": {
+    "zh": "《药理学评论》综述投稿",
+    "en": "Pharmacological Reviews Review Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Pharmacological Reviews 获准综述投稿，双倍行距、题页统计、重要性声明与独立图形摘要。",
+    "en": "Full review manuscript for Pharmacological Reviews, with double spacing, title-page counts, Significance Statement and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://www.sciencedirect.com/journal/pharmacological-reviews/publish/guide-for-authors",
+    "label": "Pharmacological Reviews Guide for Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿表图原位；原始图件、图题、图形摘要与补充材料独立提交。",
+        "en": "Inline figures and tables stay in manuscript; supply source figures, captions, graphical abstract and supplement separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "default": "times",
+      "setup": true,
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "text_pages": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正文页数",
+        "en": "Text pages"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表数量",
+        "en": "Table count"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图数量",
+        "en": "Figure count"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "参考文献数量",
+        "en": "Reference count"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      }
+    },
+    "significance_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "重要性声明词数",
+        "en": "Significance word count"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance-statement",
+    "preprint-note",
+    "abbreviations",
+    "body",
+    "consent",
+    "ethics",
+    "consent-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "preprint-note"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "the-international-journal-of-press-politics-submission",
+  "name": {
+    "zh": "《国际新闻与政治期刊》投稿稿",
+    "en": "The International Journal of Press/Politics Manuscript"
+  },
+  "description": {
+    "zh": "国际新闻与政治研究投稿，正文图表、文末尾注、双盲主稿和独立题名页。",
+    "en": "Research submissions with inline tables and figures, endnotes, anonymized main manuscript and separate named title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-international-journal-of-press-politics-submission/ijpp-author-date.csl",
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/HIJ"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "投稿时开启匿名导主稿，关闭匿名导具名题名页；尾注在书目前，图表在正文。",
+        "en": "Export the named title page and masked main separately. Endnotes precede references; tables and figures appear in the text."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过60个字符。",
+        "en": "Short running title, up to 60 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "估计字数（含尾注及图表，不含参考文献）。",
+        "en": "Estimated word count including notes, tables and figures, excluding references."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Statement supplied"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "确无时选择无，否则填写相应声明。",
+        "en": "Choose None only if applicable; otherwise provide the statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Statement supplied"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "确无时选择无，否则填写相应声明。",
+        "en": "Choose None only if applicable; otherwise provide the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-biography",
+    "biography",
+    "transparency-open-science",
+    "data-availability-blind",
+    "supplementary",
+    "supplementary-caption",
+    "present-address",
+    "introduction",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-biography",
+      "biography",
+      "present-address"
+    ]
+  }
+}

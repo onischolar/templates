@@ -64,6 +64,8 @@
   field([Abstract],if has(s("abstract-en")){text(lang:"en",s("abstract-en"))})
   if has(m("keywords_en_list",default:())){block(width:100%)[#strong[Keywords:] #m("keywords_en_list",default:()).join(", ")]}
   s("body")
+  s("tables")
+  s("figures")
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:(..n)=>numbering("A.1",..n.pos()),supplement:[Anexo])
@@ -78,8 +80,6 @@
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
     s("appendix")
   }
-  s("tables")
-  s("figures")
   if not blind{field([Agradecimientos],s("acknowledgements"))}
   if has(s("bibliography")){
     heading(level:1,numbering:none)[Literatura citada]

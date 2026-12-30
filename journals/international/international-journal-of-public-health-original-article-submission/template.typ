@@ -242,7 +242,7 @@
     if mode=="complete"{replay(image,proof:true)}
     if supplied{
       if mode=="complete"{pagebreak(weak:true);supplement-content()}
-      else{[Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.]}
+      else{[Supporting information is submitted separately. For independently numbered references, create a new supplement manuscript.]}
     }
   }
 }

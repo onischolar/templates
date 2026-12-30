@@ -1,0 +1,250 @@
+{
+  "id": "acta-pharmaceutica-sinica-b-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "药学学报B（原始研究）",
+    "en": "Acta Pharmaceutica Sinica B — Original article"
+  },
+  "description": {
+    "zh": "适用于 Acta Pharmaceutica Sinica B 原始研究论文的投稿稿及图摘、题页和支持材料。",
+    "en": "Original research manuscript, title page, graphical abstract and supporting information for APSB."
+  },
+  "reference": {
+    "label": "Acta Pharmaceutica Sinica B Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/acta-pharmaceutica-sinica-b/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-pharmaceutica-sinica-b-original-article-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "双匿名：关闭匿名导出题页，开启匿名导出主稿与支持材料；图摘单独提交。",
+        "en": "Double-anonymous: named title page, anonymous manuscript and supporting information; submit graphical abstract separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者完整地址、电话、传真及电子邮箱。",
+        "en": "Full postal address, telephone, fax and email of the corresponding author."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "如期刊要求全文双倍行距则启用，包括表格、图题和文献。例如短篇通讯（正文及图表合计限10页）。",
+        "en": "Enable when required throughout; e.g. short communications limited to ten double-spaced pages including figures and tables."
+      }
+    },
+    "eleven_pt_one_half": {
+      "type": "boolean",
+      "label": {
+        "zh": "11 磅、1.5 倍行距",
+        "en": "11 pt, 1.5 line spacing"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求 11 磅字、1.5 倍行距时启用。",
+        "en": "Enable when the journal specifies 11-point text and 1.5 line spacing."
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "非标准缩写",
+        "en": "Abbreviations"
+      },
+      "description": {
+        "zh": "首页脚注中的非标准缩写及全称。",
+        "en": "Non-standard abbreviations and expansions for the first-page footnote."
+      }
+    },
+    "notation_second_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "术语表另起页",
+        "en": "Nomenclature on next page"
+      },
+      "description": {
+        "zh": "期刊要求术语表在第二页时启用；无内容不换页。",
+        "en": "Enable when a journal requires the nomenclature table on page two."
+      },
+      "default": false
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "方法内伦理声明",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "期刊要求伦理声明在方法部分时启用。",
+        "en": "Enable when the journal requires the ethics statement within Methods."
+      },
+      "default": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册平台及编号（如适用）。",
+        "en": "Trial registry and registration number, if applicable."
+      }
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "协作团体名称（如适用）；成员名单可写入附录。",
+        "en": "Collaborative author group, if applicable; list members in an appendix."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "含空格不超过60字符。",
+        "en": "No more than 60 characters including spaces."
+      }
+    },
+    "graphical_abstract_text": {
+      "type": "string",
+      "label": {
+        "zh": "图摘文字",
+        "en": "Graphical abstract text"
+      },
+      "description": {
+        "zh": "配图一至两句说明，不超过30词。",
+        "en": "One or two sentences describing the graphical abstract, up to 30 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "group_authorship"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement"
+    ]
+  }
+}

@@ -200,13 +200,13 @@
     if has(data){heading(numbering:none)[Data availability];data}
     sec("AI use statement","ai-declaration")
     if named and not full and ("acknowledgements","author-contributions","consent-participate","consent-publication","conflicts","funding").any(k=>has(s(k))){
-      notice("Acknowledgments and author declarations are in the separate title page. Select “Separate title page” to export them.","致谢及作者声明在独立题名页，请选择“独立题名页”导出。","致謝及作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。")
+      notice("Acknowledgments and author declarations are in the separate title page.","致谢及作者声明在独立题名页。","致謝及作者聲明在獨立題名頁。")
     }
     if has(s("plain-language-title")) or has(s("plain-language-summary")){
-      if full{pls()}else{notice("Enter the plain-language title and summary in the submission portal. Select “Plain-language summary” to view them.","通俗摘要需填入投稿系统，请选择“通俗摘要”查看。","通俗摘要須填入投稿系統，請選擇「通俗摘要」查看。")}
+      if full{pls()}else{notice("Enter the plain-language title and summary in the submission portal. Select “Plain-language summary” to view them.","通俗摘要需填入投稿系统。","通俗摘要須填入投稿系統。")}
     }
-    if has(s("supplement")){if full{sec("Supplementary material","supplement")}else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充資料」匯出。")}}
-    if named and has(s("cover-letter")){if full{sec("Cover letter","cover-letter")}else{notice("Select “Cover letter” to export the separate cover letter.","请选择“投稿信”单独导出。","請選擇「投稿信」單獨匯出。")}}
+    if has(s("supplement")){if full{sec("Supplementary material","supplement")}else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}}
+    if named and has(s("cover-letter")){if full{sec("Cover letter","cover-letter")}else{notice("The cover letter is supplied separately.","投稿信另行提交。","投稿信另行提交。")}}
     refs()
     {
       show figure.where(kind:image).or(figure.where(kind:table)):f=>collect(f)

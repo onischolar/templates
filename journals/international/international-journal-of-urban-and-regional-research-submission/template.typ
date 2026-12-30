@@ -207,7 +207,7 @@
       show figure.where(kind:image):set figure(alt:"Illustration in a separate file") if mode=="manuscript"
       show figure.where(kind:image):f=>if mode=="manuscript"{record(f,image)}else{f}
       s("body")
-      if mode=="review-copy"{section("Figures","figures")}else{notice("figures",[Figures are submitted separately. Select Figures under Export file.])}
+      if mode=="review-copy"{section("Figures","figures")}else{notice("figures",[Figures are submitted separately.])}
       section("Tables","tables")
     }
     if named {private()}
@@ -219,8 +219,8 @@
       if named {section("Cover letter","cover-letter")}
 
     } else {
-      notice("supplement",[Supplementary material is submitted separately. Select Supplementary material under Export file to export it.])
-      notice("cover-letter",[The cover letter is a separate file. Select Cover letter under Export file to export it.])
+      notice("supplement",[Supplementary material is submitted separately.])
+      notice("cover-letter",[The cover letter is a separate file.])
 
     }
     refs()

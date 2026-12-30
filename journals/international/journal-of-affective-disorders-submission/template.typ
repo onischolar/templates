@@ -237,7 +237,7 @@
     if not is-main { part("highlights", "Highlights") }
     if not is-main { print-supplement() } else {
       if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))
       }
     }
   }

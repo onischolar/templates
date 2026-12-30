@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="expanded">
+  <info>
+    <title>Forum of Mathematics numeric alphabetical</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-forum-of-mathematics-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-forum-of-mathematics-submission/references.csl" rel="self"/>
+    <link href="https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/information/author-instructions/preparing-your-materials" rel="documentation"/>
+    <category citation-format="numeric"/><category field="math"/><updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="editor"><names variable="editor"><name initialize-with=". " and="text"/><label form="short" prefix=", "/></names></macro>
+  <macro name="publisher"><group delimiter=", "><text macro="editor"/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+  <macro name="doi"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography second-field-align="flush"><sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=", " prefix=" ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title" prefix="‘" suffix="’"/>
+            <group delimiter=" ">
+              <text variable="container-title" form="short" font-style="italic"/>
+              <text variable="volume"/>
+              <text macro="year" prefix="(" suffix=")"/>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=" "><text variable="title"/><text variable="container-title" font-style="italic" prefix="in "/><text macro="publisher" prefix="(" suffix=")"/></group>
+            <text variable="page"/>
+          </else-if>
+          <else-if type="book"><text variable="title" font-style="italic"/><text macro="publisher"/></else-if>
+          <else><text variable="title"/><text variable="container-title" font-style="italic"/><text macro="publisher"/><text variable="page"/></else>
+        </choose>
+        <text macro="doi"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

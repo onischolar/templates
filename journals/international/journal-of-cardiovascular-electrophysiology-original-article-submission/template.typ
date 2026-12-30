@@ -221,14 +221,14 @@
       field([Graphical abstract], s("graphical-abstract"))
       field([Central illustration legend], s("graphical-abstract-text"))
     } else if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
-      block(above: 8pt)[Graphical abstract is uploaded separately. Select Export mode → Graphical abstract.]
+      block(above: 8pt)[Graphical abstract is uploaded separately.]
     }
     if named and has(s("cover-letter")) {
-      block(above: 8pt)[Select Export mode → Cover letter to export the separate submission letter.]
+      block(above: 8pt)[The cover letter is supplied separately.]
     }
     if supplement-present {
       if complete { heading(numbering: none, outlined: false)[Supplementary material]; supplement-content() }
-      else { block(above: 8pt)[Additional material is supplied separately. Select Export mode → Supplementary material.] }
+      else { block(above: 8pt)[Additional material is supplied separately.] }
     }
   }
 }

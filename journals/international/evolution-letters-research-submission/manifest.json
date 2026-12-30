@@ -1,0 +1,151 @@
+{
+  "id": "evolution-letters-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Evolution Letters 进化生物学论文投稿稿",
+    "en": "Evolution Letters Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Evolution Letters 研究论文，含连续行号及单独图件、补材。",
+    "en": "Evolution Letters research submission, with continuous line numbering, end tables, separate figures, and supporting material."
+  },
+  "reference": {
+    "label": "Evolution Letters Author Guidelines",
+    "url": "https://academic.oup.com/evlett/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/evolution-letters-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿可含全部图表；修回稿文末排表和图题，原图另交。",
+        "en": "Initial combined manuscript; revised manuscript includes end tables and legends, with original figures supplied separately."
+      },
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "title-page",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投合稿",
+          "en": "Initial combined manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Running title up to 50 characters."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿需连续行号；无行号可用于无障碍核对。",
+        "en": "Continuous numbering for submission; switch off for accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "teaser-text",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

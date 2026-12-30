@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-pineal-research-original-paper-submission",
+  "name": {
+    "zh": "《松果体研究杂志》原创论文投稿",
+    "en": "Journal of Pineal Research Original Paper Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Pineal Research 原创论文及获准综述；含正式图题、表格与独立图件和作者贡献。",
+    "en": "Original papers and approved reviews for Journal of Pineal Research, with end legends, tables and separate contributions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/1600079x/homepage/forauthors.html",
+    "label": "Journal of Pineal Research Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "自由格式初稿允许图表正文内排；正式稿图独交，图题、表文末，附录另交。",
+        "en": "Initial free format allows inline figures/tables. Formal main has end legends and tables; figures and appendices are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "initial",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "contributions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "initial": {
+          "zh": "自由格式初稿",
+          "en": "Initial free format"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "contributions": {
+          "zh": "独立作者贡献",
+          "en": "Author contributions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Running title, fewer than 40 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "credit",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateFields": [
+      "registration_id",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "credit"
+    ]
+  }
+}

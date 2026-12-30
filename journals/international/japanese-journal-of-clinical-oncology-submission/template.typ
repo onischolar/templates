@@ -101,7 +101,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,[Insert Table #n here.])}
-          else{block(width:100%,above:6pt,below:6pt,[Insert Figure #n here — select Separate figures to export the image.])}
+          else{block(width:100%,above:6pt,below:6pt,[Insert Figure #n here — supplied separately.])}
         }
       }else if not source-only{f}
     }
@@ -169,7 +169,7 @@
         s("graphical-abstract")
         parbreak()
       }
-      else{part-label(oni-export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“图文摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖文摘要」產生檔案。"))}
+      else{part-label(oni-export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。请在“导出文件”中选择“图文摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖文摘要」產生檔案。"))}
     }
     if has(s("body")){
       if type-name=="image" and mode=="complete"{s("body")}
@@ -189,14 +189,14 @@
     }
     section("consent","Consent for publication")
     section("data-availability","Data availability")
-    if has(s("appendix")){if mode=="complete"{appendix()}else{part-label(oni-export-notice("Appendix material: Submit this separately. Select “Supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。"))}}
+    if has(s("appendix")){if mode=="complete"{appendix()}else{part-label(oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。"))}}
     bib()
     capture(s("tables"),tables:true,images:mode=="main")
     capture(s("figures"),tables:true,images:mode=="main")
     deferred(table)
     if mode=="main"{deferred(image)}
     if has(s("figure-legends")){pagebreak(weak:true);section("figure-legends","Figure legends")}
-    if has(s("supporting-information")){if mode=="complete"{section("supporting-information","Supplementary material")}else{part-label(oni-export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。"))}}
+    if has(s("supporting-information")){if mode=="complete"{section("supporting-information","Supplementary material")}else{part-label(oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}}
   }
   if mode=="supplement"{
     if has(meta.title){block(width:100%,below:12pt,strong(meta.title))}

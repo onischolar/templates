@@ -1,0 +1,208 @@
+{
+  "id": "engineering-environment-research-submission",
+  "name": {
+    "zh": "ENGINEERING Environment 研究论文（工程·环境）",
+    "en": "ENGINEERING Environment research article"
+  },
+  "description": {
+    "zh": "适用于 ENGINEERING Environment（原 Frontiers of Environmental Science & Engineering）的研究论文投稿。",
+    "en": "For ENGINEERING Environment (formerly Frontiers of Environmental Science & Engineering) research manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineering-environment-research-submission/citation.csl",
+  "reference": {
+    "label": "ENGINEERING Environment Guidelines for Authors",
+    "url": "https://journal.hep.com.cn/fese/EN/guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Manuscript includes table pages and figure legends at their positions. Images, highlights, graph abstract and cover letter are separate.",
+        "zh": "主稿含文末表及图原位图题；图件、亮点、图形摘要、投稿信独立导出。"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
+      "default": true,
+      "setup": false
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "按投稿规范选择。Artificial Intelligence in Agriculture 使用小写字母。",
+        "en": "Choose as required by the journal. Artificial Intelligence in Agriculture uses lowercase letters."
+      },
+      "default": "letter",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 80 characters.",
+        "zh": "不超过80字符。"
+      },
+      "default": "",
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "联系电话"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "notation",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "highlights",
+    "graphical-abstract",
+    "supporting-information",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  },
+  "requires": "0.18.4"
+}

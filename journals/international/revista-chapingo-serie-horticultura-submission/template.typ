@@ -85,6 +85,8 @@
   }
   s("body")
   if has(s("conclusion")) or has(s("conclusions")){heading(tr([Conclusiones],[Conclusions]));s("conclusion");s("conclusions")}
+  s("tables")
+  s("figures")
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[#tr([Anexo],[Appendix]) #numbering("A",n.first())]}else{numbering("A.1",..n)}},supplement:tr([Anexo],[Appendix]))
@@ -99,8 +101,6 @@
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
     s("appendix")
   }
-  s("tables")
-  s("figures")
   if not blind{field(tr([Agradecimientos],[Acknowledgments]),s("acknowledgements"));field(tr([Financiamiento],[Funding]),s("funding"))}
   let coi=if blind{s("anonymous-conflict-of-interest")}else{s("conflict-of-interest")}
   heading(tr([Declaración de conflicto de intereses],[Declaration of conflict of interest]))

@@ -1,0 +1,155 @@
+{
+  "id": "environment-and-development-economics-submission",
+  "name": {
+    "zh": "《环境与发展经济学》投稿稿",
+    "en": "Environment and Development Economics Submission"
+  },
+  "description": {
+    "zh": "研究论文投稿稿，12磅、双倍行距、一英寸页边距、JEL分类及三项必备声明。",
+    "en": "Research manuscript with 12-point text, double spacing, one-inch margins, JEL codes and three required declarations."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environment-and-development-economics-submission/citation.csl",
+  "reference": {
+    "label": "Environment and Development Economics Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/environment-and-development-economics/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "主稿保留正文图表和印刷附录，补充材料另交。",
+        "en": "Main manuscript retains figures, tables and print appendices. Export supporting information separately."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认没有利益冲突",
+          "en": "Confirm none"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无专项资助",
+          "en": "Confirm no specific funding"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

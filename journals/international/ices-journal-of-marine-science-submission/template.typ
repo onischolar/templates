@@ -141,7 +141,6 @@
     if named{section("author-contributions",[Author contributions])}
     if present("competing-interests"){section("competing-interests",[Conflict of interest])}
     else if named and g("no_competing_interests",d:false){heading(numbering:none)[Conflict of interest];[The authors declare no competing interests.]}
-    section("ai-declaration",[Declaration of AI use])
     section("data-availability",[Data availability])
   }
   if mode in ("figures","tables","captions"){
@@ -164,7 +163,11 @@
       if present("appendix") or present("supplementary"){[The supplementary material is supplied separately for online publication.];parbreak()}
       s("supplementary-legends")
     }
-    if named{section("acknowledgements",[Acknowledgements])}
+    if (named and present("acknowledgements")) or present("ai-declaration"){
+      heading(numbering:none)[Acknowledgements]
+      if named and present("acknowledgements"){s("acknowledgements");parbreak()}
+      if present("ai-declaration"){s("ai-declaration");parbreak()}
+    }
     declarations()
     if named{section("funding",[Funding])}
     refs()
@@ -178,7 +181,14 @@
         pagebreak(weak:true);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);set figure(numbering:"S1")
         appendix();section("supplementary",[Supporting information])
       }
-      if named and (present("cover-letter") or present("author-approval") or present("suggested-reviewers") or present("permissions")){pagebreak(weak:true);section("cover-letter",[Cover letter]);section("author-approval",[Author approval]);section("suggested-reviewers",[Suggested editors and reviewers]);section("permissions",[Permissions])}
+      if named and (present("cover-letter") or present("author-approval") or present("suggested-reviewers") or present("permissions") or present("ai-declaration")){
+        pagebreak(weak:true)
+        section("cover-letter",[Cover letter])
+        section("author-approval",[Author approval])
+        section("suggested-reviewers",[Suggested editors and reviewers])
+        section("permissions",[Permissions])
+        section("ai-declaration",[Declaration of AI use])
+      }
     }else{
       if named and (present("cover-letter") or present("author-approval") or present("suggested-reviewers") or present("permissions")){block([Accompanying information is submitted separately.])}
     }

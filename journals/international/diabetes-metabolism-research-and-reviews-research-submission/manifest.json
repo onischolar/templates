@@ -1,0 +1,242 @@
+{
+  "id": "diabetes-metabolism-research-and-reviews-research-submission",
+  "name": {
+    "zh": "《糖尿病与代谢研究及评论》原创研究投稿",
+    "en": "Diabetes/Metabolism Research and Reviews Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Diabetes/Metabolism Research and Reviews 原创研究投稿，支持双倍行距、分段摘要、文末图表及独立视觉摘要。",
+    "en": "Research articles for Diabetes/Metabolism Research and Reviews, with double spacing, structured abstract, end displays and visual abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/15207560/homepage/forauthors.html",
+    "label": "Diabetes/Metabolism Research and Reviews Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图表与图题；视觉摘要、原图、附录及补充材料独立提交。",
+        "en": "Main manuscript includes end figures, tables and legends; upload source figures, visual abstract and supplemental appendix separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "default": ""
+    },
+    "main_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main text word count"
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数量",
+        "en": "Reference count"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数量",
+        "en": "Table count"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数量",
+        "en": "Figure count"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-materials-and-methods",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "funding_status",
+      "registration_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

@@ -157,7 +157,7 @@
   part("figure-legends", "Figure legends")
   if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
     if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
     }
   }
   }

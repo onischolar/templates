@@ -1,0 +1,203 @@
+{
+  "id": "gigascience-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "GigaScience 研究论文投稿稿",
+    "en": "GigaScience Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 GigaScience 研究论文，含结构化摘要、数据与代码、独立图件及补材。",
+    "en": "For GigaScience research manuscripts, with structured abstract, data and code availability, separate figures and supplements."
+  },
+  "reference": {
+    "label": "GigaScience Research Article Guidelines",
+    "url": "https://academic.oup.com/gigascience/pages/research"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gigascience-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留图题和替代文本，原图、图文摘要与补材另交。",
+        "en": "Main manuscript retains legends and alt text; supply original figures, graphical abstract and supplements separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Table placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "文内表格",
+          "en": "Tables inline"
+        },
+        "end": {
+          "zh": "文末长表",
+          "en": "Tables at the end"
+        }
+      },
+      "description": {
+        "zh": "长表可排在文末，请选择。",
+        "en": "Place large tables at the end of the manuscript if preferred."
+      },
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理审批不适用",
+        "en": "Ethics approval not applicable"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "consent_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "发表同意不适用",
+        "en": "Consent for publication not applicable"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "no_acknowledgements": {
+      "type": "boolean",
+      "label": {
+        "zh": "无致谢",
+        "en": "No acknowledgements"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "background",
+    "data-description",
+    "analyses",
+    "discussion",
+    "potential-implications",
+    "methods",
+    "tables",
+    "figures",
+    "figure-legends",
+    "code-availability",
+    "data-availability",
+    "data-availability-blind",
+    "abbreviations",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "author-information",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-text",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "author-information",
+      "cover-letter"
+    ]
+  }
+}

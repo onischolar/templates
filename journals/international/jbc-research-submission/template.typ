@@ -102,7 +102,7 @@
     let n=fnum(f)
     pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,numbering:f.numbering,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<journal-deferred>])
     if main and f.kind == image {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [#f.supplement #numbering(f.numbering,n): Not included in this submission — Export file → Separate figures or upload the original image file.]))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [#f.supplement #numbering(f.numbering,n): The original image is supplied separately.]))
     }
   }
   let record-table(t)=pdf.artifact([#metadata((kind:table,body:t,n:none))<journal-deferred>])
@@ -252,7 +252,7 @@
         show footnote:f=>context pdf.artifact([#metadata(f.location())<source-note>])
         pdf.artifact({s("appendix");s("supporting-information")})
       }
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
     }
     if not main and named and has("cover-letter"){pagebreak(weak:true);section("Cover letter","cover-letter")}
   }

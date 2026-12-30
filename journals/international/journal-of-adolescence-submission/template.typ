@@ -223,9 +223,9 @@
       refs()
       render-displays(image,legends:true)
       context{
-        if query(<jad-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript. Select Separate tables to export them.])}
+        if query(<jad-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript.])}
         if query(<jad-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this revised manuscript. Select Separate figures to export it.])
+          notice([Figure artwork is not included in this revised manuscript.])
         }
       }
     }else{
@@ -239,7 +239,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
       appendix()
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

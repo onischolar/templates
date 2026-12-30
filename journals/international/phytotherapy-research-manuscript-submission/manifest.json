@@ -1,0 +1,266 @@
+{
+  "id": "phytotherapy-research-manuscript-submission",
+  "name": {
+    "zh": "《植物疗法研究》论文投稿",
+    "en": "Phytotherapy Research Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于 Phytotherapy Research 原创研究、综述和系统综述投稿，双倍行距、文末表格及独立图形摘要。",
+    "en": "Research, review and systematic review manuscripts for Phytotherapy Research, with double spacing, end tables and graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991573/homepage/forauthors.html",
+    "label": "Phytotherapy Research Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿图可原位，表格与图题文末；图形摘要、原图及补充材料独立。",
+        "en": "Figures inline, legends and tables at end; upload original figures, graphical abstract and supplementary material separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名最多60个字符。",
+        "en": "Running title, up to 60 characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "systematic",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创研究",
+          "en": "Research paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "letter": {
+          "zh": "致编辑信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "description": {
+        "zh": "原创摘要四段，系统综述七段；综述有目录；致编辑信无摘要。",
+        "en": "Four-section research abstract, seven-section systematic review abstract, review contents; letters have no abstract."
+      }
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册机构",
+        "en": "Trial registry"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-objective",
+    "abstract-experimental-procedure",
+    "abstract-search-methods",
+    "abstract-selection-criteria",
+    "abstract-data-collection-and-analysis",
+    "abstract-key-results",
+    "abstract-main-results",
+    "abstract-implications",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "review-contents",
+    "body",
+    "consent",
+    "biodiversity",
+    "ethics",
+    "consent-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "funding_status",
+      "registration_id",
+      "trial_registry"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "biodiversity"
+    ]
+  }
+}

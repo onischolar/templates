@@ -184,7 +184,7 @@
     if mode in ("complete","supplement") {
       if has(s("supplementary")) { s("supplementary"); parbreak() }
       field([Supplementary references], s("supplementary-references"))
-    } else if ("supplementary","supplementary-references").any(k=>has(s(k))) { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+    } else if ("supplementary","supplementary-references").any(k=>has(s(k))) { block(above:8pt)[Submit supplementary material separately.] }
   }
   let has-supp=("appendix","supplementary","supplementary-references").any(k=>has(s(k)))
   let separate-art(kind:none) = {
@@ -247,13 +247,13 @@
     for (k,label) in (("highlights",[Highlights]),("abbreviations",[Abbreviations])) {
       if has(s(k)) {
         if mode=="complete" { field(label,s(k)) }
-        else { block(above:8pt)[The journal does not accept a separate #label section. Incorporate the information into your manuscript; choose Complete review copy to see it.] }
+        else { block(above:8pt)[The journal does not accept a separate #label section. Incorporate the information into your manuscript.] }
       }
     }
     if has(s("appendix")) { supplements() }
     else if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
   }
 }

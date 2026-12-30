@@ -4,8 +4,20 @@
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let s(k) = meta.at(k, default: "")
-  let units-for(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let all-units-for(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units-for(a) = all-units-for(a).slice(0,calc.min(1,all-units-for(a).len()))
   let units=authors.map(units-for).flatten().dedup()
+  let has(x)=x not in (none,"",[],[ ],())
+  let slot(k)=slots.at(k,default:none)
+  let full-supplement=(slot("supplementary"),slot("supplement")).filter(has).join([#parbreak()])
+  let extra-author-info(a)={
+    let more=all-units-for(a).slice(calc.min(1,all-units-for(a).len()))
+    let addr=a.at("address",default:"")
+    let vals=(if more.len()>0{[Additional affiliations: #more.join("; ")]},if a.at("corresponding",default:false){[Corresponding author#if has(a.at("email",default:"")){[: #a.email]}]},if has(addr) and addr not in all-units-for(a){[Postal address: #addr]},if has(a.at("present_address",default:"")){[Present address: #a.present_address]},if has(a.at("note",default:"")){a.note}).filter(has)
+    if vals.len()>0{[#a.name. #vals.join([; ])]}
+  }
+  let extra-author-notes=authors.map(extra-author-info).filter(has)
+  let output=meta.at("document_part",default:"main")
   let affiliation-number(u) = str(units.position(v => v == u) + 1)
   let names = authors.enumerate().map(((i, a)) => {
     let ns=units-for(a).map(affiliation-number)
@@ -45,6 +57,14 @@
   show figure.caption: set align(center)
   set math.equation(numbering: "(1)")
   show regex("[!-~]{55,}"): x => x.text.clusters().chunks(9).map(a => a.join("")).join(sym.zws)
+  if output=="supplement"{
+    align(center,block(above:19pt,below:13pt,sticky:true,strong([Supplementary Material])))
+    align(center,strong(meta.title))
+    if authors.len()>0{parbreak();align(center,authors.map(a=>a.name).join(", "))}
+    if has(full-supplement){parbreak();full-supplement}
+    if has(slot("bibliography")) or has(slot("bib_manual")){heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt)}
+    return
+  }
   align(center, block(sticky: true, above: 19pt, below: 13pt, par(justify: false, first-line-indent: 0pt, strong(upper(meta.title)))))
   if names.len() > 0 {
     align(center, block(sticky: true, below: 8pt, [#smallcaps[By] #names.join(", ", last: " and ")]))
@@ -57,6 +77,12 @@
           linebreak()
           addresses.map(((i,a)) => [#super(numbering("a",i+1))#link("mailto:" + a.email, a.email)]).join("; ")
         }]
+      }
+      for a in authors.filter(a=>units-for(a).len()==0 and has(a.at("email",default:""))) {
+        block(below:6pt,[#a.name: #link("mailto:"+a.email,a.email)])
+      }
+      for a in authors.filter(a=>has(a.at("orcid",default:""))) {
+        block(below:3pt,[#a.name: #link("https://orcid.org/"+a.orcid,a.orcid)])
       }
     })
   }
@@ -73,12 +99,8 @@
     })
     counter(footnote).update(0)
   }
+  if meta.at("include_contents",default:false){outline(title:[Contents],depth:3)}
   slots.body
-  if not meta.is_blind {
-    for (k, name) in (("acknowledgements", "Acknowledgments"), ("funding", "Funding"), ("author-contributions", "Author Contributions"), ("competing-interests", "Competing Interests")) {
-      if k in slots { heading(numbering: none, name); slots.at(k) }
-    }
-  }
   if "appendix" in slots {
     let a=slots.appendix
     counter(heading).update(0)
@@ -90,8 +112,24 @@
     if not a.fields().at("children",default:(a,)).any(x=>x.func()==heading and x.depth==1) {heading(numbering:none)[Appendix]}
     a
   }
-  if "supplementary-material" in slots { heading(numbering: none)[Supplementary Material]; slots.at("supplementary-material") }
-  if slots.at("bibliography",default:none) not in (none,[]){
+  if not meta.is_blind {
+    if has(slot("acknowledgements")) or extra-author-notes.len()>0{
+      heading(numbering:none)[Acknowledgments]
+      if has(slot("acknowledgements")){slot("acknowledgements");parbreak()}
+      for item in extra-author-notes{item;parbreak()}
+    }
+    for (k,name) in (("funding","Funding"),("author-contributions","Author Contributions"),("competing-interests","Competing Interests")){
+      if has(slot(k)){heading(numbering:none,name);slot(k)}
+    }
+  }
+  if has(slot("supplementary-material")) or has(full-supplement){
+    heading(numbering:none)[Supplementary Material]
+    if has(slot("supplementary-material")){slot("supplementary-material");parbreak()}
+    if has(full-supplement){if output=="complete"{full-supplement}else{[Supplementary material is supplied separately.]}}
+  }
+  let ai=slot(if meta.is_blind{"ai-declaration-blind"}else{"ai-declaration"})
+  if has(ai){block(above:11pt,below:4pt,[#strong[Statement on AI use.] #ai])}
+  if has(slot("bibliography")) or has(slot("bib_manual")){
     heading(numbering: none)[References]
     render-bib(slots.bibliography,size: 9pt,leading: 2pt,entry-spacing: 2pt)
   }

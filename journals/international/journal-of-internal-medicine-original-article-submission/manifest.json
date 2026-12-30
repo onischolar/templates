@@ -1,0 +1,256 @@
+{
+  "id": "journal-of-internal-medicine-original-article-submission",
+  "name": {
+    "zh": "《内科学杂志》原创论文投稿",
+    "en": "Journal of Internal Medicine Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Internal Medicine 原创研究及综述，分段摘要、文末图题表格及独立图摘。",
+    "en": "Original research and review manuscripts for Journal of Internal Medicine, with structured abstract, end legends and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-internal-medicine-original-article-submission/jim-vancouver.csl",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652796/homepage/forauthors.html",
+    "label": "Journal of Internal Medicine Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含图题、表格；原图、图形摘要、附录与补充材料另交，完整稿保全部。",
+        "en": "Main contains legends and tables. Source figures, graphical abstract and appendix/supplement are separate; complete contains all."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名最多40个字符。",
+        "en": "Running headline, maximum 40 characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "perspective",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "letter": {
+          "zh": "研究来信",
+          "en": "Research letter"
+        }
+      },
+      "description": {
+        "zh": "原创摘要250词、简报150词；综述/观点非结构；研究来信无摘要。",
+        "en": "Original abstract 250 words, brief 150; reviews/perspectives unstructured; research letter without abstract."
+      }
+    },
+    "proofreader_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "备选校样联系人",
+        "en": "Alternative proofreader"
+      }
+    },
+    "proofreader_email": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "备选校样邮箱",
+        "en": "Alternative proofreader email"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "consent",
+    "ethics",
+    "consent-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "preprint-note",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status",
+      "registration_id",
+      "proofreader_name",
+      "proofreader_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "preprint-note",
+      "consortium-members"
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "plant-and-cell-physiology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Plant and Cell Physiology 研究论文投稿稿",
+    "en": "Plant and Cell Physiology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Plant and Cell Physiology 论文，含封面、题页、文末表与图题、独立补材。",
+    "en": "Plant and Cell Physiology research and review manuscripts with cover, title page, end tables, legends, and supplements."
+  },
+  "reference": {
+    "label": "Plant and Cell Physiology Author Guidelines",
+    "url": "https://academic.oup.com/pcp/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-and-cell-physiology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含封面、题页、文末表和图题。原图及补材另交。",
+        "en": "Main manuscript includes cover, title page, end tables and legends; original figures and supplements are supplied separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract",
+        "title-page",
+        "cover-page",
+        "legends"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "cover-page": {
+          "zh": "独立封面",
+          "en": "Cover page"
+        },
+        "legends": {
+          "zh": "独立图表题",
+          "en": "Figure and table legends"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Short title, up to 50 characters."
+      }
+    },
+    "subject_areas": {
+      "type": "string",
+      "label": {
+        "zh": "学科领域",
+        "en": "Subject areas"
+      },
+      "description": {
+        "zh": "填写期刊规定的研究领域。",
+        "en": "Enter relevant journal subject area(s)."
+      }
+    },
+    "artwork_counts": {
+      "type": "string",
+      "label": {
+        "zh": "图表及补材数量",
+        "en": "Artwork and supplement counts"
+      },
+      "description": {
+        "zh": "例：黑白图1，彩色图2，表3，补表1。",
+        "en": "E.g. 1 monochrome figure, 2 color figures, 3 tables, 1 supplementary table."
+      }
+    },
+    "cover_correspondent": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者缩写名",
+        "en": "Corresponding author initials"
+      },
+      "description": {
+        "zh": "例：J. E. Smith。",
+        "en": "Name with initials and surname, e.g. J. E. Smith."
+      }
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址及电话",
+        "en": "Correspondence address and phone"
+      },
+      "description": {
+        "zh": "机构、街道、城市、邮编、国家、电话及邮箱。",
+        "en": "Department, affiliation, street, city, postcode, country, telephone and email."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "review"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Regular or rapid research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "default": "regular"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "introduction",
+    "results",
+    "discussion",
+    "methods",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "cover_correspondent",
+      "contact_details"
+    ]
+  }
+}

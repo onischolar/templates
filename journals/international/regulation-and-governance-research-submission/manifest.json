@@ -1,0 +1,191 @@
+{
+  "id": "regulation-and-governance-research-submission",
+  "name": {
+    "zh": "Regulation & Governance 研究论文投稿",
+    "en": "Regulation & Governance Research Manuscript"
+  },
+  "description": {
+    "zh": "《Regulation & Governance》研究论文投稿，支持具名题页、匿名主稿、法律资料及独立图表。",
+    "en": "Research submissions to Regulation & Governance, with a title page, anonymized manuscript, legal references and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/regulation-and-governance-research-submission/regulation-governance.csl",
+  "reference": {
+    "label": "Regulation & Governance — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17485991/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "双盲投稿分别导出具名题页和匿名主稿；复审图表可独立导出。",
+        "en": "Export the named title page and anonymized manuscript separately; artwork files can be exported for revision."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名不超过40字符。",
+        "en": "Running title of no more than 40 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "含摘要、正文、参考文献、尾注、图表的字数。",
+        "en": "Word count including abstract, text, references, endnotes and artwork."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "description": {
+        "zh": "初投稿可图表随文；复审要求图表独立文件。",
+        "en": "Initial submissions may include inline artwork; revised manuscripts require separate artwork files."
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "随文",
+          "en": "Inline"
+        },
+        "separate": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者电话（含国家或地区区号）。",
+        "en": "Telephone of the corresponding author, including country or area code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "cases-cited",
+    "laws-cited",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "present-address",
+    "introduction",
+    "author-note",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "supplementary",
+    "supplementary-caption",
+    "anonymous-ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "author-note",
+      "consent-participate",
+      "consent-publication",
+      "permissions"
+    ]
+  }
+}

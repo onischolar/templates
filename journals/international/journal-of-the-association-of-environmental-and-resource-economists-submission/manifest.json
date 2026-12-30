@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-the-association-of-environmental-and-resource-economists-submission",
+  "name": {
+    "zh": "《环境与资源经济学家协会杂志》投稿稿",
+    "en": "Journal of the Association of Environmental and Resource Economists Submission"
+  },
+  "description": {
+    "zh": "研究论文投稿稿，12磅、1.5倍行距，含具名题页、逐作者披露和独立在线附录。",
+    "en": "Research manuscript with 12-point text, 1.5 spacing, named title page, individual disclosures and online appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-association-of-environmental-and-resource-economists-submission/citation.csl",
+  "reference": {
+    "label": "JAERE Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/jaere/instruct"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "印刷附录仅证明和推导，其他放在线补材。逐作者披露及投稿信可独立导出。",
+        "en": "Print appendices contain proofs/derivations only; other appendices are online. Export individual disclosures and cover letter separately."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "disclosure",
+        "supplement",
+        "cover",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "disclosure": {
+          "zh": "作者披露",
+          "en": "Individual disclosure"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写官方PDF字数统计值，含正文、图表及文献，不含在线附录。",
+        "en": "Enter the AEA PDF word-counter total including figures, tables and references but not online appendices."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "default": ""
+    },
+    "disclosure_author": {
+      "type": "string",
+      "label": {
+        "zh": "披露作者",
+        "en": "Disclosure author"
+      },
+      "default": "",
+      "description": {
+        "zh": "逐作者披露以一级标题写作者名。此处填写对应姓名，留空导出全部。",
+        "en": "Use a first-level heading for each author in Author disclosures. Enter the matching name to export just that statement; blank exports all."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-disclosures",
+    "author-note",
+    "contact-details",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-disclosures",
+      "author-note",
+      "contact-details",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

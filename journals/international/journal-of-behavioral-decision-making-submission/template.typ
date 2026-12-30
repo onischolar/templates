@@ -200,7 +200,7 @@
       if mode=="complete"{render-displays(image)}else{
         context{
           if query(<bdm-display>).any(x=>x.value.kind==image){
-            notice([Figure artwork is not included in this manuscript. Select Separate figures to export it.])
+            notice([Figure artwork is not included in this manuscript.])
           }
         }
       }
@@ -216,7 +216,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
       appendix()
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

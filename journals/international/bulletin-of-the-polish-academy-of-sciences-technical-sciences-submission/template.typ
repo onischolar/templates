@@ -170,6 +170,8 @@
   if has(s("introduction")){heading([Introduction]);s("introduction")}
   s("body")
   if has(s("conclusion")){heading([Conclusions]);s("conclusion")}
+  s("tables")
+  s("figures")
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1.")
@@ -185,8 +187,6 @@
     }
     s("appendix")
   }
-  s("tables")
-  s("figures")
   field([Figure legends],s("figure-legends"))
   if named{
     if has(s("acknowledgements")) or has(s("funding")) or has(g("funding_statement")){

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Virtual Reality &amp; Intelligent Hardware</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/virtual-reality-intelligent-hardware-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/virtual-reality-intelligent-hardware-submission/citation.csl" rel="self"/>
+    <link href="https://www.keaipublishing.com/en/journals/virtual-reality-and-intelligent-hardware/guide-for-authors/" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with=" " delimiter=", " delimiter-precedes-et-al="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="editor"><names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with=" " delimiter=", "/><label form="short" prefix=", "/></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=" "><text variable="URL"/><date variable="accessed" form="text" prefix="(accessed " suffix=")"/></group></else-if></choose></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title" text-case="sentence"/>
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <text macro="year"/>
+              <group delimiter=": "><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <text variable="title" text-case="sentence"/>
+            <group delimiter=". ">
+              <group delimiter=", " prefix="In: "><text macro="editor"/><text variable="container-title" text-case="title"/></group>
+              <group delimiter=", "><text macro="publisher"/><text variable="event-place"/><text macro="year"/></group>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else-if type="book thesis report" match="any">
+            <text variable="title" text-case="title"/>
+            <group delimiter=", "><text macro="publisher"/><text macro="year"/></group>
+            <text variable="page"/>
+          </else-if>
+          <else><text variable="title"/><group delimiter=", "><text variable="container-title"/><text macro="publisher"/><text macro="year"/><text variable="version"/></group></else>
+        </choose>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

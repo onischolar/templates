@@ -13,8 +13,7 @@
   let early=food-format or g("declarations_placement",d:"end")=="title-page"
   let ack-placement=if food-format{"inline"}else{g("acknowledgments_placement",d:"inline")}
   let symbol-notes=g("table_note_style",d:"number")=="symbol"
-  let endnotes=g("notes_placement",d:"footnotes")=="endnotes"
-  show: if endnotes{it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);it}}else{it=>it}
+  show: if (g("notes_placement")=="endnotes"){it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);it}}else{it=>it}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt
@@ -41,11 +40,12 @@
   show figure:set block(above:10pt,below:10pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
-  show footnote.entry:e=>context if not endnotes and (not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==e.note.location())){e}
-  show footnote:f=>if endnotes{context{
+  show footnote.entry:e=>context if not (g("notes_placement")=="endnotes") and not query(<wiley-endnote>).any(m=>m.value.origin==e.note.location()) and (not symbol-notes or not query(<wiley-table-symbol-note>).any(m=>m.value.loc==e.note.location())){e}
+  let as-endnote(f)=context{
     counter("wiley-endnote").step()
-    context{let n=counter("wiley-endnote").get().first(); [#metadata((n:n,body:f.body))<wiley-endnote>#link(label("wiley-note-"+str(n)),super(str(n)))]}
-  }}else{f}
+    context{let n=counter("wiley-endnote").get().first(); [#metadata((n:n,body:f.body,origin:f.location()))<wiley-endnote>#link(label("wiley-note-"+str(n)),super(str(n)))]}
+  }
+  show footnote:f=>if (g("notes_placement")=="endnotes"){as-endnote(f)}else{f}
   let table-body(body)=context{
     let owner=here()
     let tc=counter("wiley-table-symbol")
@@ -117,7 +117,7 @@
     section("data-availability-blind",[Data availability statement])
     section("ai-declaration-blind",if early{[Disclosing the use of AIGC]}else{[AI use declaration]})
   }
-  let abstract()={
+  let abstract(include-points:true)={
     let parts=(("abstract-introduction","Introduction"),("abstract-background","Background"),("abstract-objective","Objective"),("abstract-methods","Methods"),("abstract-results","Results"),("abstract-conclusion","Conclusion"))
     if has(s("abstract")) or parts.any(x=>has(s(x.first()))){
       heading(numbering:none)[Abstract]
@@ -125,8 +125,7 @@
       for (k,label) in parts {if has(s(k)){block(width:100%,[*#label:* #s(k)]);parbreak()}}
     }
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:lead,[*Keywords:* #meta.keywords_list.join("; ")])}
-    section("practitioner-points",[Practitioner Points])
-    section("key-points",[Key Points])
+    if include-points{section("practitioner-points",[Practitioner Points]);section("key-points",[Key Points])}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     pagebreak(weak:true)
@@ -215,7 +214,7 @@
   if mode=="graphical-abstract"{title(t:[Graphical abstract]);graphical()}
   else if mode=="toc"{toc()}
   else if mode=="acknowledgment-file"{ack-page(new-page:false)}
-  else if mode=="title"{title();ident();private();if ack-placement=="separate-page"{ack-page()}}
+  else if mode=="title"{title();ident();private();if g("title_abstract",d:false){abstract(include-points:false)};if ack-placement=="separate-page"{ack-page()}}
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter")}}
   else if mode in ("figures","legends","tables"){
     set footnote.entry(separator:none)
@@ -229,6 +228,7 @@
     title()
     ident()
     if early{if food-format{if mode=="complete"{declarations()}}else{declarations();pagebreak(weak:true)}}
+    show:if (g("notes_placement")=="endnotes-article"){it=>{set footnote.entry(separator:none,clearance:0pt,gap:0pt);show footnote:as-endnote;it}}else{it=>it}
     abstract()
     if mode=="complete"{
       if figure-list and not food-format{collect({main-content();appendix()},move:false)}else{main-content();appendix()}
@@ -253,8 +253,8 @@
     if mode!="complete" and has(s("supplement")){block(width:100%,above:6pt,[Supporting information is submitted separately.])}
     if ack-placement=="separate-page" or (ack-placement=="separate-file" and mode=="complete"){ack-page()}
   }
-  if endnotes{context{
+  if (g("notes_placement")=="endnotes") or (g("notes_placement")=="endnotes-article"){context{
     let notes=query(<wiley-endnote>).map(m=>m.value)
-    if notes.len()>0{heading(numbering:none)[Notes];for n in notes{block(width:100%,[#metadata(none)#label("wiley-note-"+str(n.n))#super(str(n.n)) #n.body])}}
+    if notes.len()>0{heading(numbering:none,if (g("notes_placement")=="endnotes-article"){[Endnotes]}else{[Notes]});for n in notes{block(width:100%,[#metadata(none)#label("wiley-note-"+str(n.n))#super(str(n.n)) #n.body])}}
   }}
 }

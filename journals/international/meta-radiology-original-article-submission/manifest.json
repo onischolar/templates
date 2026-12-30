@@ -1,0 +1,299 @@
+{
+  "id": "meta-radiology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "元放射学（原始研究）",
+    "en": "Meta-Radiology — Original article"
+  },
+  "description": {
+    "zh": "适用于 Meta-Radiology 原始研究论文和临床研究的投稿稿。",
+    "en": "Submission manuscript for original research and clinical studies in Meta-Radiology."
+  },
+  "reference": {
+    "label": "Meta-Radiology Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/meta-radiology/guide-for-authors/"
+  },
+  "citationStyle": "american-medical-association-10th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "单匿名投稿用具名主稿，原图、图说明、亮点、图摘、补材与作者简介按各独立件另交。",
+        "en": "Named main (single-anonymous); export original figures, captions, highlights, graphical abstract, supplement and biographies separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者电子邮箱及完整邮政地址。",
+        "en": "Corresponding author email and complete postal address."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "如期刊要求全文双倍行距则启用，包括表格、图题和文献。例如短篇通讯（正文及图表合计限10页）。",
+        "en": "Enable when required throughout; e.g. short communications limited to ten double-spaced pages including figures and tables."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "原始研究使用不超过250词的结构摘要。",
+        "en": "Original research requires a structured abstract of no more than 250 words."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "eleven_pt_one_half": {
+      "type": "boolean",
+      "label": {
+        "zh": "11 磅、1.5 倍行距",
+        "en": "11 pt, 1.5 line spacing"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求 11 磅字、1.5 倍行距时启用。",
+        "en": "Enable when the journal specifies 11-point text and 1.5 line spacing."
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "非标准缩写",
+        "en": "Abbreviations"
+      },
+      "description": {
+        "zh": "首页脚注中的非标准缩写及全称。",
+        "en": "Non-standard abbreviations and expansions for the first-page footnote."
+      }
+    },
+    "notation_second_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "术语表另起页",
+        "en": "Nomenclature on next page"
+      },
+      "description": {
+        "zh": "期刊要求术语表在第二页时启用；无内容不换页。",
+        "en": "Enable when a journal requires the nomenclature table on page two."
+      },
+      "default": false
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "方法内伦理声明",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "期刊要求伦理声明在方法部分时启用。",
+        "en": "Enable when the journal requires the ethics statement within Methods."
+      },
+      "default": false
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册平台及编号（如适用）。",
+        "en": "Trial registry and registration number, if applicable."
+      }
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "协作团体名称（如适用）；成员名单可写入附录。",
+        "en": "Collaborative author group, if applicable; list members in an appendix."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "如无竞争利益请选择无；有则填写实际声明。",
+        "en": "Select none if there are no competing interests; otherwise provide the actual statement."
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "group_authorship"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "informed-consent"
+    ]
+  }
+}

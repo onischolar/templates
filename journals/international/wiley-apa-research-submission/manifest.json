@@ -232,8 +232,8 @@
         }
       },
       "description": {
-        "zh": "须知要求声明在题页时选择题页。",
-        "en": "Choose title page when the journal requires declarations before the abstract."
+        "zh": "European Policy Analysis 等要求具名声明在题页时选题页。",
+        "en": "Choose title page for European Policy Analysis and journals requiring declarations on the named title page."
       }
     },
     "table_note_style": {
@@ -300,13 +300,14 @@
         "en": "Notes placement"
       },
       "description": {
-        "zh": "期刊禁止页下注时，选文末备注；原有默认页下注不变。",
-        "en": "Choose endnotes for journals that do not accept page footnotes."
+        "zh": "Antipode 选正文尾注；题页作者脚注保留。",
+        "en": "For Antipode select article endnotes with title-page footnotes. Other journals follow their instructions."
       },
       "default": "footnotes",
       "options": [
         "footnotes",
-        "endnotes"
+        "endnotes",
+        "endnotes-article"
       ],
       "optionLabels": {
         "footnotes": {
@@ -316,6 +317,10 @@
         "endnotes": {
           "zh": "文末备注",
           "en": "Endnotes"
+        },
+        "endnotes-article": {
+          "zh": "正文尾注、题页脚注",
+          "en": "Article endnotes and title-page footnotes"
         }
       }
     },
@@ -344,6 +349,18 @@
       "description": {
         "zh": "食品期刊版式：声明题页、表格及图题文末，图件和附录另交；FSH主稿开启软件匿名。",
         "en": "Food preset: title declarations, end tables and legends, separate figures and appendices. Enable anonymous review for FSH."
+      }
+    },
+    "title_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "题名页摘要",
+        "en": "Abstract on title page"
+      },
+      "default": false,
+      "description": {
+        "zh": "European Policy Analysis 等要求题页也印摘要和关键词时开启。",
+        "en": "Enable for European Policy Analysis and other journals requiring abstract and keywords on the title page."
       }
     }
   },

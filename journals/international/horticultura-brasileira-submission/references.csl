@@ -25,7 +25,7 @@
   <macro name="edition"><choose><if is-numeric="edition"><group delimiter=""><number variable="edition" form="ordinal"/><text term="edition" form="short" prefix=" "/></group></if><else><text variable="edition"/></else></choose></macro>
   <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
   <macro name="pages"><choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose></macro>
-  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/horticultura-brasileira-submission/references.csl"><group delimiter=". "><text variable="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/horticultura-brasileira-submission/references.csl" prefix="Available at: "/><date variable="accessed" prefix="Accessed on " form="text"/></group></else-if></choose></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=". "><text variable="URL" prefix="Available at: "/><date variable="accessed" prefix="Accessed on " form="text"/></group></else-if></choose></macro>
   <citation et-al-min="3" et-al-use-first="1" collapse="year" disambiguate-add-year-suffix="true">
     <sort><key variable="issued"/><key macro="author"/></sort>
     <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="short"/><text macro="year"/><text macro="locator"/></group></layout>

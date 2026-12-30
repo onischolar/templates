@@ -132,7 +132,7 @@
     let extra=has(s("supplementary")) or has(s("supplementary-references"))
     if extra and mode!="complete" {
       heading(numbering:none)[Supplementary material]
-      [Submit supporting files separately. Select Export mode → Separate supplement.]
+      [Submit supporting files separately.]
       parbreak()
     }
     refs()

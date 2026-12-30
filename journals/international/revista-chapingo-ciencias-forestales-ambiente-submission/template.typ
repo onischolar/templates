@@ -82,6 +82,8 @@
   if has(s("abstract-en")){field([Abstract],s("abstract-en"))}
   if has(m("keywords_en_list",default:())){block(width:100%)[#strong[Keywords:] #m("keywords_en_list",default:()).join(", ")]}
   s("body")
+  s("tables")
+  s("figures")
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:(..n)=>numbering("A.1",..n.pos()),supplement:tr([Anexo],[Appendix]))
@@ -96,8 +98,6 @@
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
     s("appendix")
   }
-  s("tables")
-  s("figures")
   if not blind{field(tr([Agradecimientos],[Acknowledgments]),s("acknowledgements"))}
   field(tr([Declaración de conflicto de intereses],[Declaration of conflict of interest]),s("conflict-of-interest"))
   field(tr([Declaración del uso de IA],[Declaration of the use of AI]),s("ai-declaration"))

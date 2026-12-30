@@ -96,7 +96,7 @@
     main-text()
     if present("abstract") or meta.keywords_list.len()>0{
       if mode=="review-copy"{abstract()}
-      else{notice("The abstract and keywords belong in the separate title-page file. Choose Separate title page to export them.","摘要和关键词请随独立题名页另交。","摘要和關鍵詞請隨獨立題名頁另交。")}
+      else{notice("The abstract and keywords are supplied separately on the title page.","摘要和关键词请随独立题名页另交。","摘要和關鍵詞請隨獨立題名頁另交。")}
     }
     if mode=="review-copy"{
       if named{section("Author biography","author-biography")}
@@ -104,8 +104,8 @@
       refs()
     }else{
       if named and present("author-biography"){notice("The author biography belongs in the separate title-page file.","作者简介请随独立题名页另交。","作者簡介請隨獨立題名頁另交。")}
-      if present("bib_manual"){notice("Political Theory uses notes without a separate bibliography. Choose Reference checking copy to see the entered reference list; the submission itself uses Chicago notes.","本刊使用芝加哥脚注文献、不附文献表；手录文献请在文献核对稿查看。","本刊使用芝加哥註腳文獻、不附文獻表；手錄文獻請在文獻核對稿查看。")}
-      if present("supplement"){notice("Supplementary material is available in the separate Supplementary material export.","补充材料请单独导出。","補充資料請單獨匯出。")}
+      if present("bib_manual"){s("bib_manual");parbreak()}
+      if present("supplement"){notice("Supplementary material is supplied separately.","补充材料请单独导出。","補充資料請單獨匯出。")}
     }
   }
 }

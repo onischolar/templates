@@ -1,0 +1,115 @@
+{
+  "id": "chem-and-bio-engineering-article-submission",
+  "name": {
+    "zh": "Chem & Bio Engineering 研究论文",
+    "en": "Chem & Bio Engineering research article"
+  },
+  "description": {
+    "zh": "适用于 Chem & Bio Engineering 的研究论文初投稿，包括目录图、独立支持材料及投稿信。",
+    "en": "For initial Chem & Bio Engineering research submissions, with TOC graphic, separate supporting information and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chem-and-bio-engineering-article-submission/citation-locator.csl",
+  "reference": {
+    "label": "Chem & Bio Engineering Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=cbehb5"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Initial manuscript, separate supporting information, TOC graphic, cover letter, or complete proof.",
+        "zh": "初投稿主稿、独立支持材料、目录图、投稿信或完整核对稿。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "schemes",
+    "charts",
+    "graphs",
+    "hazards",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "author-note",
+    "toc-graphic",
+    "appendix",
+    "supplementary-information",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

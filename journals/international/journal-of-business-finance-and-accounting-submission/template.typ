@@ -207,10 +207,10 @@
     section("AI use disclosure","ai-declaration")
     if mode=="review-copy" and named{declarations();section("Author biography","author-biography")}
     if mode=="manuscript" and named and ("acknowledgements","author-contributions","ethics","consent-participate","consent-publication","conflicts","funding","data-availability","author-biography").any(present){
-      notice("Author declarations and acknowledgments are provided on the separate title page. Choose Separate title page to export them.","声明和致谢另交，请选择独立题名页导出。","聲明與致謝另交，請選擇獨立題名頁匯出。")
+      notice("Author declarations and acknowledgments are provided on the separate title page.","声明和致谢另交。","聲明與致謝另交。")
     }
     if present("appendix"){
-      if mode=="review-copy"{appendix()}else{notice("Submit appendices separately. Choose Separate appendices to export them.","附录另交，请选择独立附录导出。","附錄另交，請選擇獨立附錄匯出。")}
+      if mode=="review-copy"{appendix()}else{notice("Appendices are submitted separately.","附录另交。","附錄另交。")}
     }
     endnotes()
     if present("bibliography") or present("bib_manual"){pagebreak(weak:true)}
@@ -219,7 +219,7 @@
     section("Figure legends","figure-legends")
     if present("supplement"){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Choose Supplementary material to export it.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料另交。","補充資料另交。")}
     }
   }
 }

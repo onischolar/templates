@@ -125,9 +125,9 @@
   let separate(k,label,option)=if has(s(k)){
     if mode=="complete"{section(k,label)}
     else{block(width:100%,oni-export-notice(
-      [#label is supplied separately. Select “#option” under Export file to create it.],
-      if k=="highlights" {[研究亮点需另交。请在“导出文件”选择“独立研究亮点”。]}else{[补充材料需另交。请在“导出文件”选择“独立补充材料”。]},
-      if k=="highlights" {[研究亮點須另交。請在「匯出檔案」選擇「獨立研究亮點」。]}else{[補充材料須另交。請在「匯出檔案」選擇「獨立補充材料」。]}
+      [#label is supplied separately.],
+      if k=="highlights" {[研究亮点需另交。]}else{[补充材料需另交。]},
+      if k=="highlights" {[研究亮點須另交。]}else{[補充材料須另交。]}
     ))}
   }
   let art-record(f)=context {
@@ -180,7 +180,7 @@
     s("body");parbreak()
     section("tables","Tables")
     section("figures","Figures")
-    if mode=="main" and has(s("figures")){block(width:100%,oni-export-notice("Select “Separate figures” under Export file or upload the original image separately.", "请在“导出文件”中选择“独立图件”，或另行上传原图。", "請在「匯出檔案」中選擇「獨立圖件」，或另行上傳原圖。"))}
+    if mode=="main" and has(s("figures")){block(width:100%,oni-export-notice("Original figures are supplied separately.", "原图须另交。", "原圖須另交。"))}
     section("figure-legends","Figure legends")
     if named{
       section("author-contributions","CRediT authorship contribution statement")
@@ -201,7 +201,7 @@
         heading(numbering:none)[Graphical abstract]
         show figure: f=>f.body
         s("graphical-abstract")
-      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。"))}
+      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。"))}
     }
     separate("supporting-information","Supplementary material","Supplementary material")
   }

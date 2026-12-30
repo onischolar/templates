@@ -1,0 +1,138 @@
+{
+  "id": "genomics-proteomics-bioinformatics-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "基因组学、蛋白质组学与生物信息学研究论文投稿稿",
+    "en": "Genomics, Proteomics & Bioinformatics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 GPB 研究论文，含题页资助致谢、文末表格、图题和独立补材。",
+    "en": "Research manuscript for Genomics, Proteomics & Bioinformatics with title page, end tables, figure legends, and supplements."
+  },
+  "reference": {
+    "label": "GPB Instructions to Authors",
+    "url": "https://academic.oup.com/gpb/pages/general-instructions"
+  },
+  "citationStyle": "vancouver",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿文末保留表格及图题，原图和补材独立提交。",
+        "en": "Main manuscript retains end tables, figure legends and alt text; original images and supplements are supplied separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Short title, up to 50 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "international-journal-of-electronic-commerce-submission",
+  "name": {
+    "zh": "国际电子商务期刊投稿稿",
+    "en": "International Journal of Electronic Commerce Manuscript"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Electronic Commerce 的双盲投稿和录用稿，Letter纸双倍行距，文末图表分页面。",
+    "en": "Double-spaced Letter manuscripts for IJEC review and final submissions, with separate end-of-manuscript artwork pages."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-electronic-commerce-submission/references.csl",
+  "reference": {
+    "label": "IJEC Contributor Guidelines",
+    "url": "https://www.ijec-web.org/information-for-contributors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-letter",
+        "rebuttal-letter",
+        "instrument",
+        "supplement",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "author-letter": {
+          "zh": "作者资料信",
+          "en": "Author details letter"
+        },
+        "rebuttal-letter": {
+          "zh": "审稿回复",
+          "en": "Rebuttal letter"
+        },
+        "instrument": {
+          "zh": "研究工具",
+          "en": "Research instruments"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图片",
+          "en": "Figures"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿及研究工具开启匿名；作者资料信另交，图表自动置于文末各自另页。",
+        "en": "Enable anonymous review for submission and instruments. Author details are separate; each table and figure starts a new end page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "author-biographies",
+    "biography",
+    "cover-letter",
+    "reviewer-suggestions",
+    "rebuttal-letter",
+    "research-instrument",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "biography",
+      "cover-letter",
+      "reviewer-suggestions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

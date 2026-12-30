@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+ <info>
+  <title>Annals of the New York Academy of Sciences (Chicago numeric)</title>
+  <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-new-york-academy-sciences-submission/citation.csl</id>
+  <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-new-york-academy-sciences-submission/citation.csl" rel="self"/>
+  <link href="https://nyaspubs.onlinelibrary.wiley.com/hub/journal/17496632/author-guidelines.html" rel="documentation"/>
+  <category citation-format="numeric"/><updated>2026-12-29T00:00:00+00:00</updated>
+ </info>
+ <macro name="author"><names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+ <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
+  <layout suffix="."><text variable="citation-number" suffix=". "/>
+   <group delimiter=", ">
+    <text macro="author"/>
+    <choose>
+     <if type="article-journal article-magazine article-newspaper" match="any">
+      <text variable="title" quotes="true"/>
+      <group delimiter=": ">
+       <group delimiter=" ">
+        <text variable="container-title" font-style="italic"/>
+        <group delimiter=", "><text variable="volume"/><text variable="issue" prefix="no. "/></group>
+        <text macro="year" prefix="(" suffix=")"/>
+       </group>
+       <text variable="page"/>
+      </group>
+     </if>
+     <else-if type="book report thesis" match="any">
+      <group delimiter=" "><text variable="title" font-style="italic"/><group delimiter=", " prefix="(" suffix=")"><text macro="publisher"/><text macro="year"/></group></group>
+     </else-if>
+     <else-if type="chapter paper-conference" match="any">
+      <text variable="title" quotes="true"/>
+      <group delimiter=", "><text variable="container-title" prefix="in " font-style="italic"/><names variable="editor" prefix="edited by "><name initialize-with=". " and="text"/></names><text variable="event-title"/><text variable="event-place"/><text macro="publisher"/><text macro="year"/><text variable="page"/></group>
+     </else-if>
+     <else><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="year" prefix="(" suffix=")"/></else>
+    </choose>
+    <text macro="access"/>
+   </group>
+  </layout>
+ </bibliography>
+</style>

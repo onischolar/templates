@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "institute-of-mathematical-statistics",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-statistics-imsart-submission/references.csl",
   "reference": {
-    "label": "IMS Annals of Statistics manuscript preparation and official imsart sample",
+    "label": "IMS official IMSART author packages",
     "url": "https://www.e-publications.org/ims/support/ims-instructions.html"
   },
   "params": {
@@ -66,6 +66,50 @@
       },
       "setup": true,
       "description": "Select the journal; AOP review uses the dimensions in the current official instructions."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "补材摘要留在主稿，完整补充材料另行导出。",
+        "en": "Supplement descriptions remain in the main manuscript; supplementary content may be exported separately."
+      },
+      "setup": true
+    },
+    "include_contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "default": false,
+      "description": {
+        "zh": "50页及以上稿件应启用目录。",
+        "en": "Enable the contents for manuscripts of 50 pages or more."
+      }
     }
   },
   "review": {
@@ -73,18 +117,24 @@
       "acknowledgements",
       "funding",
       "author-contributions",
-      "competing-interests"
+      "competing-interests",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
     "abstract",
     "body",
+    "appendix",
     "acknowledgements",
     "funding",
     "author-contributions",
     "competing-interests",
-    "appendix",
     "supplementary-material",
+    "supplementary",
+    "supplement",
+    "ai-declaration",
+    "ai-declaration-blind",
     "bibliography"
-  ]
+  ],
+  "requires": "0.19.0"
 }

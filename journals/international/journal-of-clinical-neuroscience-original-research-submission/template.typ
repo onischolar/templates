@@ -211,8 +211,8 @@
     abstract-page()
     if mode=="complete"{highlights();graphical()}
     else{
-      if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
-      if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+      if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
+      if has(s("graphical-abstract")){[Graphical abstract is submitted separately.];parbreak()}
     }
     capture(combined())
     declarations()
@@ -225,6 +225,6 @@
     }
     appendices()
     if mode=="complete"{supplement()}
-    else if has(s("supplementary")){[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("supplementary")){[Supplementary material is submitted separately.]}
   }
 }

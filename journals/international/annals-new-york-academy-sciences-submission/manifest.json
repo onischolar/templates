@@ -1,0 +1,123 @@
+{
+  "id": "annals-new-york-academy-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "纽约科学院年鉴研究论文投稿稿",
+    "en": "Annals of the New York Academy of Sciences Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《纽约科学院年鉴》研究论文，含图文摘要、独立图表与 Chicago 数字引文。",
+    "en": "For Annals of the New York Academy of Sciences manuscripts, with graphical abstract, separate artwork and Chicago numeric references."
+  },
+  "reference": {
+    "label": "Annals of the New York Academy of Sciences Author Guidelines",
+    "url": "https://nyaspubs.onlinelibrary.wiley.com/hub/journal/17496632/author-guidelines.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-new-york-academy-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留图题列表；原图、表格、附录和补材另交。",
+        "en": "Main manuscript retains all figure legends. Export artwork, tables, appendices and supplements separately."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "确认确实没有相关事项时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-text",
+    "graphical-abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "cover-letter"
+    ]
+  }
+}

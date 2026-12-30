@@ -209,7 +209,7 @@
     if named{
       sec("Data availability","data-availability")
       if not full and ("acknowledgements","author-contributions","funding","conflicts","ethics","consent-participate","consent-publication").any(k=>has(s(k))){
-        notice("Author disclosures and acknowledgments are in the separate title page. Select “Separate title page” to export them.","致谢和作者声明在独立题名页，请选择“独立题名页”导出。","致謝和作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。")
+        notice("Author disclosures and acknowledgments are in the separate title page.","致谢和作者声明在独立题名页。","致謝和作者聲明在獨立題名頁。")
       }
     }else{sec("Ethical considerations","ethics-blind");sec("Data availability","data-availability-blind")}
     sec("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process","ai-declaration")
@@ -219,16 +219,16 @@
       if has(s("appendix")){pagebreak(weak:true);appendix()}
     }
     if has(s("highlights")){
-      if full{sec("Highlights","highlights")}else{notice("Highlights are submitted separately. Select “Highlights” to export them.","研究亮点须另交，请选择“研究亮点”导出。","研究亮點須另交，請選擇「研究亮點」匯出。")}
+      if full{sec("Highlights","highlights")}else{notice("Highlights are submitted separately.","研究亮点须另交。","研究亮點須另交。")}
     }
     if has(s("graphical-abstract")){
-      if full{sec("Graphical abstract","graphical-abstract")}else{notice("The graphical abstract is a separate file. Select “Graphical abstract” to view it.","图文摘要须另交，请选择“图文摘要”查看。","圖文摘要須另交，請選擇「圖文摘要」查看。")}
+      if full{sec("Graphical abstract","graphical-abstract")}else{notice("The graphical abstract is a separate file.","图文摘要须另交。","圖文摘要須另交。")}
     }
     if has(s("supplement")){
-      if full{sec("Supplementary material","supplement")}else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充材料」匯出。")}
+      if full{sec("Supplementary material","supplement")}else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}
     }
     if named and has(s("cover-letter")){
-      if full{sec("Cover letter","cover-letter")}else{notice("Select “Cover letter” to export the separate cover letter.","请选择“投稿信”单独导出。","請選擇「投稿信」單獨匯出。")}
+      if full{sec("Cover letter","cover-letter")}else{notice("The cover letter is supplied separately.","投稿信另行提交。","投稿信另行提交。")}
     }
   }
 }

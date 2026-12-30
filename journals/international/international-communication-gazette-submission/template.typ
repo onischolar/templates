@@ -192,7 +192,7 @@
       if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
       if named and available("cover-letter"){pagebreak(weak:true);sect("Cover letter","cover-letter")}
     }else{
-      if available("supplement"){notice([Supplementary material is a separate file. Select Separate supplement to export it.])}
+      if available("supplement"){notice([Supplementary material is a separate file.])}
     }
   }
 }

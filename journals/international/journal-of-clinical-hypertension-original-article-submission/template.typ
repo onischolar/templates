@@ -105,7 +105,7 @@
 
 
 
-    if has(s("permissions")) { if mode == "complete" { section("permissions", [Permissions]) } else { [Permissions documents are submitted separately. Choose Export mode → Permissions file.]; parbreak() } }
+    if has(s("permissions")) { if mode == "complete" { section("permissions", [Permissions]) } else { [Permissions documents are submitted separately.]; parbreak() } }
 
 
     
@@ -228,7 +228,7 @@
       if has(s("appendix")) { pagebreak(weak: true); main-appendix() }
       if supplied {
         if mode == "complete" { pagebreak(weak: true); section("supplementary", [Supporting information]); section("supplementary-references", [Supplementary references]) }
-        else { [Supporting information is submitted separately. Choose Export mode → Supplementary material.] }
+        else { [Supporting information is submitted separately.] }
       }
 
 

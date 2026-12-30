@@ -1,0 +1,266 @@
+{
+  "id": "progress-in-cardiovascular-diseases-research-submission",
+  "name": {
+    "zh": "《心血管疾病进展》原创研究投稿",
+    "en": "Progress in Cardiovascular Diseases Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Progress in Cardiovascular Diseases 原创研究及综述投稿，可独立导出图件、要点与补充材料。",
+    "en": "Research and review manuscript for Progress in Cardiovascular Diseases, with independent figures, highlights and supplement."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-with-titles",
+  "reference": {
+    "url": "https://www.sciencedirect.com/journal/progress-in-cardiovascular-diseases/publish/guide-for-authors",
+    "label": "Progress in Cardiovascular Diseases Guide for Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿图表可原位；原图、要点、补充材料另交，图形摘要按返修要求提供。",
+        "en": "Displays stay inline; upload source figures, highlights and supplement separately. Graphical abstract may be requested at revision."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical",
+        "highlights",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "highlights": {
+          "zh": "独立要点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "viewpoint"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创研究",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        }
+      },
+      "description": {
+        "zh": "研究摘要≤250词，综述≤300词，观点无摘要。",
+        "en": "Research abstract up to 250 words; review up to 300 words; viewpoint no abstract."
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "患者数据",
+        "en": "Patient data status"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "involved"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不涉及",
+          "en": "No patients or patient data"
+        },
+        "involved": {
+          "zh": "涉及",
+          "en": "Patients or patient data"
+        }
+      },
+      "description": {
+        "zh": "仅确定不涉及患者或其数据时选择不涉及；其他请填写伦理和知情同意。",
+        "en": "Select no patient data only if true. Otherwise supply the relevant ethics approval and patient consent statement."
+      }
+    },
+    "trial_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验名称",
+        "en": "Trial name"
+      }
+    },
+    "trial_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册网址",
+        "en": "Registry URL"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "consent",
+    "ethics",
+    "consent-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "highlights",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status",
+      "registration_id",
+      "trial_name",
+      "trial_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

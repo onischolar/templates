@@ -95,7 +95,7 @@
     if p==none{return f}
     let n=fnum(f)
     pdf.artifact([#metadata((origin:f.location(),n:n,numbering:f.numbering,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,alts:meaningful-alt(p.body,p.title)))<jamia-deferred>])
-    block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [#f.supplement #numbering(f.numbering,n): Not included in this submission — upload the original image file separately, or choose Export mode → Separate figures.]))
+    block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [#f.supplement #numbering(f.numbering,n): The original image is supplied separately.]))
   }
   show ref:r=>context {
     let x=r.element
@@ -236,10 +236,10 @@
     deferred()
     part("appendix","Appendix (for review only)")
     if has("graphical-abstract") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“独立图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「獨立圖形摘要」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。")))
     }
     if named and has("cover-letter") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Cover letter: Submit this separately. Select “Cover letter” under Export file to create it.", "投稿信需另交。请在“导出文件”中选择“投稿信”生成文件。", "投稿信須另行提交。請在「匯出檔案」中選擇「投稿信」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Cover letter: Submit this separately.", "投稿信需另交。", "投稿信須另行提交。")))
     }
   } else {
     part("appendix","Supplementary material")

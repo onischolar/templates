@@ -239,14 +239,14 @@
     print-figures()
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supplementary files are submitted separately. Choose Export mode → Supplementary material. For independent reference numbering, create a separate supplement manuscript.] }
+      else { [Supplementary files are submitted separately. For independent reference numbering, create a separate supplement manuscript.] }
     }
     if has(s("graphical-abstract")) {
       if mode == "complete" {
         show figure.where(kind: image): set figure(numbering: none)
         section("graphical-abstract", [Graphical abstract], fresh: true)
       }
-      else { [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.] }
+      else { [Graphical abstract is submitted separately.] }
     }
     if named and ("author-contributions", "ethics", "permissions", "acknowledgements", "funding", "competing-interests", "data-availability", "ai-disclosure").any(k => has(s(k))) {
       pagebreak(weak: true)

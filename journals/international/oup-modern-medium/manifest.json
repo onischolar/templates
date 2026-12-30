@@ -166,6 +166,42 @@
       },
       "description": "Date accepted by the journal.",
       "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Covering letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "可另出投稿信与补材；JRSS A/C 的投稿信含利益声明。",
+        "en": "Export a covering letter or supplement separately; the JRSS A/C covering letter includes conflicts."
+      }
     }
   },
   "requires": "0.18.4",
@@ -173,6 +209,44 @@
     "privateFields": [
       "public_status",
       "doi"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "funding",
+      "author-contribution",
+      "front-biography",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
     ]
-  }
+  },
+  "slotOrder": [
+    "copyright",
+    "society-logo",
+    "front-biography",
+    "abstract",
+    "abbreviations",
+    "lay-summary",
+    "abstract-en",
+    "graphical-abstract",
+    "key-messages",
+    "epigraph",
+    "body",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "author-contribution",
+    "acknowledgements",
+    "supplementary-material",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "biography",
+    "appendix",
+    "landscape",
+    "cover-letter"
+  ]
 }

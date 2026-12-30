@@ -1,0 +1,140 @@
+{
+  "id": "industrial-and-corporate-change-submission",
+  "name": {
+    "zh": "《产业与公司变迁》投稿稿",
+    "en": "Industrial and Corporate Change Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文，双倍行距、JEL分类、独立题页、AI开首注、文末尾注及可见图替代文字。",
+    "en": "Research manuscript with double spacing, JEL codes, title sheet, opening AI note, endnotes and visible figure alt text."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/industrial-and-corporate-change-submission/citation.csl",
+  "reference": {
+    "label": "Industrial and Corporate Change Instructions for Authors",
+    "url": "https://academic.oup.com/icc/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "题名页、投稿信和补材有独立导出；主稿保留正文及尾注。",
+        "en": "Export the title sheet, cover letter and supporting information separately; main manuscript retains text and endnotes."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title sheet"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification codes"
+      },
+      "description": {
+        "zh": "填写JEL分类号，如 O15; I21。",
+        "en": "JEL classifications, e.g. O15; I21."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认未使用",
+          "en": "Confirm not used"
+        }
+      },
+      "description": {
+        "zh": "确认未使用方可选择；否则填写工具、版本、用途和原因。",
+        "en": "Confirm no use only if true; otherwise specify product, version, purpose and reason in the AI declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "contact-details",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "notes",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "reproducibility-note",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-contributions",
+      "ethics"
+    ]
+  }
+}

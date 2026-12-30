@@ -62,6 +62,8 @@
     field("Conflict of interest",s("conflict-of-interest"))
   }
   field("Bibliography",s("bibliography"))
+  field("Tables",s("tables"))
+  field("Figures",s("figures"))
   if has(s("appendix")){
     heading(level:1,numbering:none,"Appendices")
     counter(heading).update(0)
@@ -78,7 +80,5 @@
     }
     s("appendix")
   }
-  field("Tables",s("tables"))
-  field("Figures",s("figures"))
   field("Figure legends",s("figure-legends"))
 }

@@ -1,0 +1,168 @@
+{
+  "id": "palaeontological-association-journals-submission",
+  "name": {
+    "zh": "古生物学会期刊投稿稿",
+    "en": "Palaeontological Association Journals Submission"
+  },
+  "description": {
+    "zh": "适用于 Palaeontology 及 Papers in Palaeontology 投稿，双倍行距、Harvard 引文、分类专段与图表分件。",
+    "en": "Palaeontology and Papers in Palaeontology manuscripts with double spacing, PalAss Harvard citations, systematics and separate artwork."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/palaeontological-association-journals-submission/citation.csl",
+  "reference": {
+    "label": "Palaeontological Association – Instructions for Authors",
+    "url": "https://palass.org/publication-policies-and-ethics"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "图表与支持资料可独立导出；主稿附图表题清单，完整核对稿保留全部内容。",
+        "en": "Export the main manuscript with captions, separate artwork and tables, supporting information, title page or complete checking copy."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "systematics_position": {
+      "type": "string",
+      "label": {
+        "zh": "分类专段位置",
+        "en": "Systematics placement"
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "start"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "正文后",
+          "en": "After main text"
+        },
+        "start": {
+          "zh": "正文前",
+          "en": "Before main text"
+        }
+      },
+      "description": {
+        "zh": "Palaeontology 通常置末；分类为论文主体时可前置，或直接在正文安排。",
+        "en": "Normally after the main text. In primarily systematic papers, place it first or arrange it within the body."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "conflicts-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "systematic-palaeontology",
+    "institutional-abbreviations",
+    "data-archiving",
+    "data-archiving-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "cover-letter",
+      "data-archiving"
+    ]
+  },
+  "class": "article"
+}
