@@ -13,8 +13,8 @@
   "lang": "en-US",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-spine-journal-clinical-basic-science-submission/references.csl",
   "reference": {
-    "label": "The Spine Journal Clinical and Basic Science Author Instructions",
-    "url": "https://www.thespinejournalonline.com/content/authorinfo"
+    "label": "The Spine Journal — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-spine-journal/publish/guide-for-authors"
   },
   "params": {
     "author_degrees": {
@@ -77,7 +77,10 @@
         "zh": "研究类型",
         "en": "Study type"
       },
-      "description": "Clinical or basic science study.",
+      "description": {
+        "en": "Clinical or basic science study. Abstract up to 250 words, 6–10 English keywords.",
+        "zh": "临床或基础研究；摘要最多250词，6–10英文关键词。"
+      },
       "default": "clinical",
       "setup": true,
       "options": [
@@ -134,7 +137,10 @@
         "zh": "导出模式",
         "en": "Export mode"
       },
-      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "description": {
+        "en": "Main manuscript includes tables and figure captions. For submission, export the named title page, anonymous main and separate artwork.",
+        "zh": "具名题名页与匿名主稿分别导出；表随主稿，图件原文件另交。"
+      },
       "default": "manuscript",
       "setup": true,
       "options": [
@@ -143,7 +149,11 @@
         "complete",
         "supplement",
         "cover",
-        "artwork"
+        "artwork",
+        "figures",
+        "tables",
+        "captions",
+        "highlights"
       ],
       "optionLabels": {
         "manuscript": {
@@ -163,12 +173,28 @@
           "en": "Cover letter"
         },
         "artwork": {
-          "zh": "独立图表",
-          "en": "Separate artwork"
+          "en": "Separate artwork and tables",
+          "zh": "独立图表核对稿"
         },
         "title-page": {
           "zh": "独立题名页",
           "en": "Separate title page"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "独立图题"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
         }
       }
     },
@@ -222,7 +248,8 @@
     "abstract-patient-sample",
     "abstract-outcome-measures",
     "abstract-clinical-significance",
-    "clinical-relevance"
+    "clinical-relevance",
+    "highlights"
   ],
   "review": {
     "privateFields": [
@@ -238,7 +265,8 @@
       "credit",
       "data-availability",
       "ethics",
-      "funding"
+      "funding",
+      "acknowledgements"
     ]
   },
   "requires": "0.19.0"

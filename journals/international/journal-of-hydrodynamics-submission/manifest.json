@@ -1,0 +1,77 @@
+{
+  "id": "journal-of-hydrodynamics-submission",
+  "name": {
+    "zh": "《水动力学研究与进展》（英文版）投稿论文",
+    "en": "Journal of Hydrodynamics — Submission"
+  },
+  "description": {
+    "zh": "适用于《水动力学研究与进展》B辑英文研究及综述投稿。",
+    "en": "Research and review manuscripts for Journal of Hydrodynamics (English edition)."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-hydrodynamics-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Hydrodynamics — Call for Papers (2025)",
+    "url": "https://dcwan.sjtu.edu.cn/userfiles/2025-JHD-v37n1_Covers%282%29.pdf#page=2"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅确认全体作者无利益冲突时选中。",
+        "en": "Select only if all authors have no conflicts to declare."
+      }
+    },
+    "first_author_biography": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写出生年份、性别、学位及职称。",
+        "en": "Birth year, gender, academic degree and professional title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "first_author_biography"
+    ]
+  }
+}

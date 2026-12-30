@@ -1,0 +1,279 @@
+{
+  "id": "pakistan-veterinary-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Pakistan Veterinary Journal 投稿稿",
+    "en": "Pakistan Veterinary Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊原著、综述、短篇及病例报告，含创新声明、连续行号、文末图表及独立审稿建议。",
+    "en": "Original articles, reviews, short communications and case reports, with novelty statement, continuous line numbers and end artwork."
+  },
+  "reference": {
+    "label": "Pakistan Veterinary Journal — Guidelines for Authors",
+    "url": "https://pvj.com.pk/Instructions.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pakistan-veterinary-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿一份含文末图、图题与表。双盲请用匿名开关；审稿人名单、官清单及版权表原件另交。",
+        "en": "Main includes end artwork. Use blind review as needed; submit reviewer list and official checklist/copyright form separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "en": "Conflict declaration proof",
+          "zh": "利益声明核对稿"
+        },
+        "reviewers": {
+          "zh": "独立建议审稿人",
+          "en": "Suggested reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "请输入各作者姓名的首字母与姓氏原样，通信作者完整联系方式。",
+        "en": "Use initials and surnames in each author record; enter corresponding author contact details here."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "en": "Confirm no funding only if accurate. Describe the sponsor role in the funding statement.",
+        "zh": "仅实际无资助时确认；资助声明含资助方角色。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "short",
+        "case"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著全文",
+          "en": "Original full length article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "short": {
+          "zh": "短篇通信",
+          "en": "Short communication"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "依稿型投稿。原著/综述摘要≤250词，短篇/病例遵官清单≤150；全文不截断。",
+        "en": "Original/review abstract max 250 words; short/case: use 150 words to meet the checklist. Content is not truncated."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "zh": "总词数含文献；原著6000、综述6500、短篇/病例3000。",
+        "en": "Total words including references: original 6000, review 6500, short or case 3000."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式主稿必须开启。",
+        "en": "Required for the submitted manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "novelty-statement",
+    "abstract",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "reviewer-suggestions"
+    ]
+  }
+}

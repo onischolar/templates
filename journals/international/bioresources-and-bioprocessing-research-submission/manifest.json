@@ -1,0 +1,162 @@
+{
+  "id": "bioresources-and-bioprocessing-research-submission",
+  "name": {
+    "zh": "《生物资源与生物过程》研究论文投稿",
+    "en": "Bioresources and Bioprocessing — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于Bioresources and Bioprocessing研究投稿，含独立图形摘要和补充材料。",
+    "en": "Research submissions to Bioresources and Bioprocessing with separate graphical abstract and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bioresources-and-bioprocessing-research-submission/citation.csl",
+  "reference": {
+    "label": "Bioresources and Bioprocessing — Research Articles",
+    "url": "https://link.springer.com/journal/40643/submission-guidelines/research-articles"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "主稿双倍行距、连续行号。图摘要920×300像素、白底，图件原档JPEG/PNG/SVG且≤150KB。",
+        "en": "Double-spaced manuscript with line numbers. Graphical abstract: white 920×300 px, original JPEG/PNG/SVG up to 150 KB."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要（920:300）",
+          "en": "Graphical abstract (920:300)"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    },
+    "methods_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法位置",
+        "en": "Methods placement"
+      },
+      "options": [
+        "early",
+        "late"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "引言后",
+          "en": "After Introduction"
+        },
+        "late": {
+          "zh": "结论后",
+          "en": "After Conclusions"
+        }
+      },
+      "default": "early",
+      "description": {
+        "zh": "方法或实验可位于引言后或结论后。",
+        "en": "Place Methods/Experimental after the Introduction or after the Conclusions."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information"
+    ]
+  },
+  "requires": "0.19.0"
+}

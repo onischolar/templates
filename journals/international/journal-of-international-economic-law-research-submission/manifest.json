@@ -75,8 +75,8 @@
       "default": "manuscript",
       "setup": true,
       "description": {
-        "en": "JIEL initial, IJLIT and JEL embed artwork; JIEL revision separates artwork. JFR keeps final tables and separate appendices.",
-        "zh": "JIEL初稿、IJLIT及JEL图表随文；JIEL复审另件；JFR表在文末、附录另交。"
+        "en": "Separate title and artwork exports. JFR keeps end tables; JIEL revision separates artwork; RECIEL free-format initial only.",
+        "zh": "支持初稿、独立题页及图表。JFR表在文末，JIEL复审图表分件；RECIEL为自由格式初稿。"
       }
     },
     "word_count": {
@@ -117,7 +117,8 @@
         "jiel",
         "jfr",
         "ijlit",
-        "jel"
+        "jel",
+        "reciel"
       ],
       "optionLabels": {
         "jiel": {
@@ -135,13 +136,17 @@
         "jel": {
           "en": "Journal of Environmental Law",
           "zh": "环境法学刊（JEL）"
+        },
+        "reciel": {
+          "en": "Review of European, Comparative & International Environmental Law (initial)",
+          "zh": "欧洲、比较与国际环境法评论（初投）"
         }
       },
       "default": "jiel",
       "setup": true,
       "description": {
-        "en": "JFR: end tables, separate appendix. JIEL/IJLIT/JEL: inline artwork. JEL title page includes author notes and conflicts.",
-        "zh": "JFR表在文末、附录另交；其余图表随文；JEL题页含作者星注与利益冲突。"
+        "en": "JFR: end tables, separate appendix. JIEL/IJLIT/JEL/RECIEL initial: inline artwork. RECIEL is its free-format initial manuscript.",
+        "zh": "JFR表在文末、附录另交；其余初稿图表随文；RECIEL适配自由格式初投。"
       }
     },
     "jel_codes": {
@@ -163,6 +168,18 @@
         "en": "Enter the joint first-author statement if applicable."
       },
       "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "For RECIEL initial submission, the running title should be under 40 characters.",
+        "zh": "RECIEL初投短题少于40字符。"
+      }
     }
   },
   "slotOrder": [

@@ -47,8 +47,8 @@
   let safe(k)=s(if named{k}else{k+"-blind"})
   let title-details()={
     if authors.len()>0{
-      block(width:100%,below:8pt,align(center,authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>str(affiliations.position(x=>x==u)+1)).join(","))}#if a.at("equal_contribution",default:false){super("a")}#if correspondents.any(x=>x.name==a.name){super("*")}]).join(", ")))
-      for (i,u) in affiliations.enumerate(){block(width:100%,below:4pt,[#super(str(i+1)) #u])}
+      block(width:100%,below:8pt,align(center,authors.map(a=>[#a.name#if affiliations.len()>1 and units(a).len()>0{super(units(a).map(u=>str(affiliations.position(x=>x==u)+1)).join(","))}#if a.at("equal_contribution",default:false){super("a")}#if correspondents.any(x=>x.name==a.name){super("*")}]).join(", ")))
+      for (i,u) in affiliations.enumerate(){block(width:100%,below:4pt,[#if affiliations.len()>1{super(str(i+1));h(.3em)}#u])}
       if authors.any(a=>a.at("equal_contribution",default:false)){block([#super("a") These authors contributed equally to this work.])}
       for a in authors{
         if (("email","orcid","address","phone","present_address").any(k=>has(a.at(k,default:"")))){

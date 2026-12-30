@@ -1,0 +1,307 @@
+{
+  "id": "infectious-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Infectious Medicine 投稿稿",
+    "en": "Infectious Medicine Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊原著、综述、短篇及其他稿型，支持结构摘要、独立题页、亮点及图件。",
+    "en": "Original articles, reviews and other submission types for Infectious Medicine, with separate title page, highlights and artwork."
+  },
+  "reference": {
+    "label": "Infectious Medicine — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/infectious-medicine/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/infectious-medicine-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含图题与表；题页、亮点、图件、图摘及补材分别导出。",
+        "en": "Main includes tables and captions; export the title page, highlights, artwork and other attachments separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "reviewers",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "en": "Conflict declaration proof",
+          "zh": "利益声明核对稿"
+        },
+        "reviewers": {
+          "en": "Reviewer suggestions, if requested",
+          "zh": "独立审稿人建议（如需）"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全稿词数"
+      },
+      "description": {
+        "zh": "依稿型填写正文词数；原著4000、综述6000、短篇1500、病例1200。",
+        "en": "Word limit: original 4000, review 6000, short 1500, case 1200. Exclude abstract, references, tables, legends and acknowledgements."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "short",
+        "case",
+        "commentary",
+        "editorial",
+        "perspective",
+        "correspondence",
+        "consensus",
+        "news"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短篇通信",
+          "en": "Short communication"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "consensus": {
+          "zh": "共识与实践指南",
+          "en": "Consensus and practice guideline"
+        },
+        "news": {
+          "zh": "新闻与观点",
+          "en": "News and Views"
+        }
+      },
+      "description": {
+        "zh": "原著/短篇四段摘要；综述/观点普通摘要，病例≤100词；其他无摘要。",
+        "en": "Original and short: structured abstract; review and perspective: plain; case: 100 words; other types: no abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "reviewer-suggestions",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "reviewer-suggestions"
+    ]
+  }
+}

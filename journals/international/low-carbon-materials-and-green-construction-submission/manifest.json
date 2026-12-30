@@ -1,0 +1,136 @@
+{
+  "id": "low-carbon-materials-and-green-construction-submission",
+  "name": {
+    "zh": "《低碳材料与绿色建造》投稿论文",
+    "en": "Low-carbon Materials and Green Construction — Submission"
+  },
+  "description": {
+    "zh": "适用于《低碳材料与绿色建造》研究及综述投稿，含独立补充材料。",
+    "en": "Research and review submissions to Low-carbon Materials and Green Construction, with separate supplementary files."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/low-carbon-materials-and-green-construction-submission/citation.csl",
+  "reference": {
+    "label": "Low-carbon Materials and Green Construction — Submission Guidelines",
+    "url": "https://journal.hep.com.cn/lmagc/EN/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文图表，补充材料和投稿信另行导出。",
+        "en": "The manuscript includes artwork. Export supplementary information and cover letter separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "",
+      "description": {
+        "zh": "如 Research Article、Review Article 或 Brief Communication。",
+        "en": "For example, Research Article, Review Article or Brief Communication."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅确认全体作者无利益冲突时选中。",
+        "en": "Select only if all authors have no conflicts to declare."
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement-information",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "acknowledgements",
+      "ai-declaration",
+      "funding",
+      "data-availability",
+      "cover-letter",
+      "ethics",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

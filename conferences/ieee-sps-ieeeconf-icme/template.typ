@@ -71,6 +71,12 @@
           }
         }
       }
+      for a in authors{
+        let contact=("department","location","address","present_address","note").map(k=>a.at(k,default:"")).filter(v=>v not in ("",none))
+        if contact.len()>0{
+          align(center,text(size:12pt,[#a.name: #contact.join(", ")]))
+        }
+      }
       if emails.len()>0{
         v(3pt)
         align(center,text(size:10pt,emails.map(e=>link("mailto:"+e,e)).join(", ")))

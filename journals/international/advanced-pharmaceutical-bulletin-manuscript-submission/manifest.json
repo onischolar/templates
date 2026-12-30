@@ -1,0 +1,250 @@
+{
+  "id": "advanced-pharmaceutical-bulletin-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Advanced Pharmaceutical Bulletin 投稿稿",
+    "en": "Advanced Pharmaceutical Bulletin Manuscript"
+  },
+  "description": {
+    "zh": "适用于研究、简报、综述、评论、社论及来信，题页、图件与投稿信分件。",
+    "en": "Research, short reports, reviews, letters, commentary and editorials with separate title page, figures and cover letter."
+  },
+  "reference": {
+    "label": "APB Instructions for Authors",
+    "url": "https://apb.tbzmed.ac.ir/InstructionsforAuthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advanced-pharmaceutical-bulletin-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "consent-to-publish",
+    "additional-files-list",
+    "response-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "consent-to-publish"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "response": {
+          "zh": "返修答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲主稿隐藏署名与私有声明；题页、图件、附加文件、投稿信和答复分件。",
+        "en": "Blind main hides authors/private declarations. Title page, figures, additional files, cover and response are separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "short",
+        "review",
+        "mini-review",
+        "letter",
+        "commentary",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research article"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "mini-review": {
+          "zh": "小型综述",
+          "en": "Mini Review"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著及简报四段250词摘要；综述普通摘要；关键词4–8个MeSH，按字母序。",
+        "en": "Research/short: Purpose, Methods, Results, Conclusion (≤250 words). Reviews use unstructured abstracts. 4–8 MeSH keywords."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Maximum 50 characters including spaces."
+      }
+    },
+    "no_human_animal_data": {
+      "type": "boolean",
+      "label": {
+        "zh": "不含人或动物资料",
+        "en": "No human or animal data"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在未涉及人、动物或其数据与组织时勾选。",
+        "en": "Select only if the work does not involve humans, animals, their data or tissues."
+      }
+    },
+    "no_individual_data": {
+      "type": "boolean",
+      "label": {
+        "zh": "不含个人资料",
+        "en": "No individual data"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在稿件未包含个体资料时勾选。",
+        "en": "Select only if the submission contains no individual person’s data."
+      }
+    }
+  }
+}

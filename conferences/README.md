@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-395 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+397 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -230,6 +230,7 @@
 | [IEEE International Symposium on Workload Characterization (IISWC)](ieee-iiswc-conference-paper) | IEEE 工作负载表征国际研讨会论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-iiswc-conference-paper/references.csl) | [IISWC 2026 Submission Guidelines and official manuscript kit](https://iiswc.org/iiswc2026/submit.html) |
 | [IEEE International Telecommunications Energy Conference (INTELEC) Review Digest](intelec-review-digest) | 国际通信能源会议（INTELEC）评审摘要 | `ieee` | [INTELEC 2027 Digest Template (Word)](https://intelec2027.org/#submission) |
 | [IEEE IPDPS Research Paper](ieee-ipdps-conference-paper) | IEEE 国际并行与分布式处理研讨会（IPDPS）论文 | [ieee-ipdps.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-ipdps-conference-paper/ieee-ipdps.csl) | [IPDPS 2027 Call for Papers](https://www.ipdps.org/ipdps2027/2027-call-for-papers.html) |
+| [IEEE ISEC Conference Paper](ieee-isec-conference-paper) | IEEE ISEC 会议论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-isec-conference-paper/references.csl) | [IEEE ISEC official author instructions and Word template](https://ewh.ieee.org/conf/stem/author) |
 | [IEEE MEMS Conference Review Abstract](ieee-mems-review-abstract) | IEEE MEMS 双盲评审摘要 | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-mems-review-abstract/citation.csl) | [MEMS 2027 Abstract Guidelines and Sample Abstract](https://www.mems27.org/authors/abstract_guidelines.html) |
 | [IEEE NANO Full Paper](ieee-nano-full-paper) | IEEE 纳米技术国际会议全文 | `ieee` | [IEEE NANO 2027 Full Paper Instructions and Word Template](https://2027.ieeenano.org/paper-submission/) |
 | [IEEE NANO One-page Abstract](ieee-nano-abstract) | IEEE 纳米技术国际会议一页摘要 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-nano-abstract/references.csl) | [IEEE NANO 2027 One-page Abstract Instructions and Word Template](https://2027.ieeenano.org/abstract-submission/) |
@@ -336,6 +337,7 @@
 | [NDSS Symposium Conference Manuscript](ndss-conference) | NDSS Symposium 会议论文 | `ieee` | [NDSS Symposium 2027 Call for Papers and conference template](https://www.ndss-symposium.org/ndss2027/submissions/templates/) |
 | [NeurIPS conference paper](neurips-review) | NeurIPS 会议论文 | `apa` | [NeurIPS](https://neurips.cc/) |
 | [NUMGE Conference Paper](numge-conference-paper) | 欧洲岩土工程数值方法大会（NUMGE）论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/numge-conference-paper/references.csl) | [NUMGE 2027 — Full Paper Submission Instructions and Word Template](https://www.tugraz.at/events/numge2027/submission) |
+| [OECC & IP Conference Paper](oecc-ip-conference-paper) | OECC & IP 会议论文 | `ieee` | [OECC & IP official submission guide and Word template](https://oeccip2027.org/pages/39) |
 | [OHBM Annual Meeting Standard Research Abstract](ohbm-annual-meeting-research-abstract) | 国际人脑图谱学会（OHBM）研究摘要 | `american-medical-association` | [OHBM 2027 Abstract Submission Guidelines](https://www.humanbrainmapping.org/files/2027-Toronto/OHBM_2027_Abstract_Submission_Guidelines_FINAL_docx_%282%29.pdf) |
 | [ONS Congress Research, Evidence-Based Practice and Industry-Supported Abstract](ons-congress-research-abstract) | 美国肿瘤护理学会（ONS）Congress 研究摘要 | `american-medical-association` | [ONS Congress 2027 — Abstract Development Guide](https://www.ons.org/education-hub/events/ons-congress/abstracts) |
 | [Optica OFC / CLEO Technical Summary](optica-ofc-cleo-conference-summary) | Optica OFC 光纤通信 / CLEO 激光与光电子会议摘要 | [optica-meetings-bracketed.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/optica-ofc-cleo-conference-summary/optica-meetings-bracketed.csl) | [Optica Meetings Style Guide](https://www.ofcconference.org/submit-a-paper/submission-guidelines/) |

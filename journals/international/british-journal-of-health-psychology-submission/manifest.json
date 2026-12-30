@@ -5,8 +5,8 @@
     "zh": "《英国健康心理学杂志》投稿稿"
   },
   "description": {
-    "en": "British Journal of Health Psychology research and review manuscripts with structured abstracts, contribution statements and revision artwork.",
-    "zh": "适用于《英国健康心理学杂志》研究及综述，结构摘要、贡献声明及返修图表分件。"
+    "en": "BPS health and forensic psychology manuscripts with journal-specific abstracts, contribution statements and separate revision artwork.",
+    "zh": "适用于英国健康心理学杂志及法律与犯罪心理学，含各刊摘要、贡献声明和返修图表分件。"
   },
   "category": "journal",
   "class": "article",
@@ -120,8 +120,8 @@
         }
       },
       "description": {
-        "en": "Research: Objectives, Design, Methods, Results, Conclusions. Review: Purpose, Methods, Results, Conclusions.",
-        "zh": "研究摘要：目标、设计、方法、结果、结论；综述摘要：目的、方法、结果、结论。"
+        "en": "BJHP: Objectives, Design, Methods, Results, Conclusions. LCP: Purpose, Methods, Results, Conclusions; reviews unstructured.",
+        "zh": "BJHP研究五段，LCP研究目的、方法、结果、结论四段，综述不分段标题。"
       }
     },
     "word_count": {
@@ -132,8 +132,35 @@
       },
       "default": "",
       "description": {
-        "en": "Single quantitative study ≤5,000; multiple studies/qualitative/mixed ≤6,000 (excluding abstract, references and artwork).",
-        "zh": "单项量化研究5000词；多项、定性或混合6000词（不含摘要、文献、图表）。"
+        "en": "BJHP research ≤5,000–6,000 words; LCP regular/extended ≤6,000/8,000, including appendices.",
+        "zh": "BJHP研究5000至6000词，LCP常规/扩展6000/8000词（含附录）。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "default": "bjhp",
+      "options": [
+        "bjhp",
+        "lcp"
+      ],
+      "optionLabels": {
+        "bjhp": {
+          "en": "British Journal of Health Psychology",
+          "zh": "英国健康心理学杂志"
+        },
+        "lcp": {
+          "en": "Legal and Criminological Psychology",
+          "zh": "法律与犯罪心理学"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "LCP: structured title-page abstract, unstructured main abstract and funding within acknowledgments.",
+        "zh": "LCP题页结构摘要，主稿无小标题，基金并入致谢。"
       }
     }
   },

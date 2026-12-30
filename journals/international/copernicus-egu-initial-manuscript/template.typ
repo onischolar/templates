@@ -3,6 +3,9 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let part=meta.at("document_part",default:"main")
+  let slot(k)=slots.at(k,default:none)
+  let has(k)=slot(k) not in (none,[],[ ])
   let authors=if meta.is_blind{()}else{meta.authors}
   let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
   let units=authors.map(membership).flatten().dedup()
@@ -25,6 +28,20 @@
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     text(body,size:sz,weight:if bold{"bold"}else{"regular"})
   })
+  let supplement()={
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering:"S1.1")
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    show figure.where(kind:table):set figure.caption(position:top)
+    if has("supplementary"){slot("supplementary")}
+    if has("supporting-information"){if has("supplementary"){parbreak()};slot("supporting-information")}
+  }
+  if part=="supplement"{supplement();return}
+  if part=="short-summary"{if has("short-summary"){slot("short-summary")};return}
   head-text(meta.title,17pt,5pt,18pt,0pt,bold:true)
   if names.len()>0{
     head-text(names.join([, ]),12pt,2pt,9pt,0pt)
@@ -39,6 +56,7 @@
     }
   }
   if "abstract" in slots{block(width:100%,[ *Abstract.* #slots.abstract])}
+  if has("abstract-de"){block(width:100%,{set text(lang:"de");[*Kurzfassung.* #slot("abstract-de")]})}
   if "graphical-abstract" in slots{
     show figure:set figure(numbering:none,outlined:false)
     block(width:100%,slots.at("graphical-abstract"))
@@ -116,5 +134,13 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:8.7pt)
+  }
+  let has-supp=has("supplementary") or has("supporting-information")
+  if part=="preview"{
+    if has-supp{pagebreak(weak:true);supplement()}
+    if has("short-summary"){pagebreak(weak:true);heading(numbering:none)[Short summary];slot("short-summary")}
+  }else{
+    if has-supp{block(width:100%,above:6pt,text(style:"italic",[Supplementary material is supplied separately.]))}
+    if has("short-summary"){block(width:100%,above:6pt,text(style:"italic",[Short summary is supplied separately.]))}
   }
 }

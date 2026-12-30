@@ -79,6 +79,7 @@
         if details.len()>0{block([#strong[Contact details:]#for v in details{linebreak();v}])}
       }
     }
+    if has(g("author_fax")){block([*Author fax details:* #g("author_fax")])}
     section("Contact details","contact-details")
     section("Present address","present-address")
   }
@@ -198,7 +199,7 @@
     }
   }
   let main-text()={s("body");s("figures");s("tables");appendix()}
-  if mode=="title"{title();identity();if named{declarations();section("Author biography","author-biography")}}
+  if mode=="title"{title();identity();if named{if has(g("word_count")){block([*Word count:* #g("word_count")])};declarations();section("Author biography","author-biography")}}
   else if mode=="cover"{title(t:[Cover letter]);title();identity();s("cover-letter")}
   else if mode=="biography"{title(t:[Author biographies]);if named{section("Biographical notes","author-biography");for a in people{if has(a.at("email",default:"")){block([#a.name: #a.email])}}}}
   else if mode in ("figures","tables","legends"){
@@ -214,10 +215,11 @@
     title()
     if named{identity()}
     abstract()
+    if has(g("word_count")){block([*Word count:* #g("word_count")])}
     let separate = mode=="manuscript" and g("artwork_placement",d:"inline")=="separate"
     if separate{
       capture(main-text(),tables:true,images:true)
-      context{if query(<submission-art>).len()>0{notice("Figures and tables indicated above are submitted in separate artwork and table files. Select the corresponding export to obtain them.", "图表按照投稿要求另交，请选择对应图件或表格导出。", "圖表依投稿要求另交，請選擇對應圖件或表格匯出。")}}
+      context{if query(<submission-art>).len()>0{notice("Figures and tables indicated above are supplied in separate artwork and table files.", "上述图表按投稿要求分别另交。", "上述圖表依投稿要求分別另交。")}}
     }else{main-text()}
     if not named{safe-statements()}
     if mode=="manuscript" and named{section("AI use disclosure","ai-declaration")}
@@ -228,7 +230,7 @@
     refs()
     section("Figure legends","figure-legends")
     if present("replication-readme"){
-      if mode=="review-copy"{section("Replication README","replication-readme")}else{notice("The replication README is submitted separately. Select Separate replication README to export it.","数据复制说明另交，请选择独立数据复制说明导出。","資料重製說明另交，請選擇獨立資料重製說明匯出。")}
+      if mode=="review-copy"{section("Replication README","replication-readme")}else{notice("The replication README is supplied separately.","数据复制说明另交。","資料重製說明另交。")}
     }
     if present("supplement"){
       if mode=="review-copy"{section("Supplementary material","supplement")}

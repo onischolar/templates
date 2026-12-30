@@ -53,6 +53,7 @@
       pair([Email],mail)
       pair([Postal address],g("correspondence_address"))
       for a in authors{if has(a.at("orcid",default:"")){pair([ORCID],[#a.name: #a.orcid])}}
+      for a in authors{if has(a.at("present_address",default:"")){pair([Present address (#a.name)],a.present_address)}}
       pair([Word count],g("word_count"))
       field([Acknowledgements],s("acknowledgements"))
       field([Author contributions (CRediT)],s("author-contributions"))
@@ -99,7 +100,9 @@
     let el=r.element
     let loc=if el!=none and el.func()==figure{el.location()}
     let extra=if loc!=none{query(<supp-art-item>).map(m=>m.value).find(x=>x.loc==loc)}
-    if extra!=none{
+    if loc!=none and query(<central-art-item>).any(m=>m.value==loc){
+      link(r.target,[Central illustration])
+    }else if extra!=none{
       let group=query(<supp-art-item>).map(m=>m.value).filter(x=>x.kind==extra.kind)
       let offset=if extra.kind==table{query(<art-item>).map(m=>m.value).filter(chosen).len()}else{0}
       [#extra.supplement S#(group.position(x=>x.loc==loc)+offset+1)]
@@ -124,6 +127,7 @@
       #if not source-only{block(width:100%,above:6pt,[[Unnumbered table] #destination(table)])}
     ])
     if source-only{
+      set heading(bookmarked:false,outlined:false)
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
       pdf.artifact(content)
@@ -149,6 +153,24 @@
       }
     }
   }
+  let has-central=has(s("central-illustration")) or has(s("central-illustration-caption"))
+  let central(art:false)=if has-central{
+    heading(numbering:none,[Central illustration])
+    {
+      show figure.where(kind:image):f=>context{
+        let p=oni-parts(f)
+        let v=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
+        pdf.artifact([#metadata(f.location())<central-art-item>])
+        if art{align(center,v.body)}
+        if v.title!=none{block(width:100%,v.title)}else if not art and not has(s("central-illustration-caption")){[Central illustration is supplied separately.];parbreak()}
+        if v.translated!=none{block(v.translated)}
+        if v.note!=none{block(v.note)}
+        v.footnotes
+      }
+      s("central-illustration")
+    }
+    if has(s("central-illustration-caption")){s("central-illustration-caption");parbreak()}
+  }
   let supplementary-body()={
     context counter(figure.where(kind:table)).update(query(<art-item>).map(m=>m.value).filter(chosen).len())
     counter(figure.where(kind:image)).update(0)
@@ -170,6 +192,7 @@
     supplementary-body()
   }
   let supplementary-source()={
+    set heading(bookmarked:false,outlined:false)
     show figure:f=>context if f.kind in (image,table){pdf.artifact([#metadata((loc:f.location(),kind:f.kind,supplement:f.supplement))<supp-art-item>])}
     show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect,table):none
     show footnote:f=>context pdf.artifact([#metadata(f.location())<source-note>])
@@ -183,7 +206,7 @@
   else if mode in ("tables","figures","legends"){
     capture(combined(),source-only:true)
     if mode=="tables"{replay(table)}
-    else{replay(image,legends:mode=="legends");field([Additional figure captions],s("figure-legends"))}
+    else{replay(image,legends:mode=="legends");field([Additional figure captions],s("figure-legends"));if has-central{pagebreak(weak:true);central(art:mode=="figures")}}
   }else{
     if named and mode=="complete"{{set page(numbering:none);title-page();pagebreak(weak:true)};counter(page).update(1)}
     title()
@@ -202,6 +225,7 @@
       replay(image,legends:mode!="complete")
       field([Additional figure captions],s("figure-legends"))
     }
+    if has-central{pagebreak(weak:true);central(art:mode=="complete")}
     if mode=="complete"{supplementary()}
     else{supplementary-source()}
     if mode!="complete" and (has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption"))){

@@ -1,0 +1,144 @@
+{
+  "id": "international-journal-of-disaster-risk-science-submission",
+  "name": {
+    "zh": "《国际灾害风险科学学报》投稿论文",
+    "en": "International Journal of Disaster Risk Science — Submission"
+  },
+  "description": {
+    "zh": "适用于International Journal of Disaster Risk Science研究论文，含独立题页。",
+    "en": "Research submissions to International Journal of Disaster Risk Science, including a separate title page."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-disaster-risk-science-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Disaster Risk Science — Instructions for Authors",
+    "url": "https://journal.hep.com.cn/ijodrs/EN/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅确认全体作者无利益冲突时选中。",
+        "en": "Select only if all authors have no conflicts to declare."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "appendix-review",
+        "cover-letter",
+        "supplement-review"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "appendix-review": {
+          "zh": "附录核对稿",
+          "en": "Appendix for review"
+        },
+        "cover-letter": {
+          "zh": "投稿信及声明",
+          "en": "Cover letter and disclaimer"
+        },
+        "supplement-review": {
+          "zh": "补充材料核对稿",
+          "en": "Supplementary material for review"
+        }
+      },
+      "description": {
+        "zh": "题页独立；主稿不接收附录，完整核对稿可查看全部内容。",
+        "en": "Submit the title page separately. Appendices are not accepted in the main manuscript; they remain accessible in the review copy."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写包括参考文献在内的稿件总字数。",
+        "en": "Total manuscript word count including references."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "disclaimer",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "disclaimer",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

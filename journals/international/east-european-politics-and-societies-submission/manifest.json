@@ -1,0 +1,201 @@
+{
+  "id": "east-european-politics-and-societies-submission",
+  "name": {
+    "en": "East European Politics and Societies manuscript",
+    "zh": "《东欧政治与社会》投稿稿"
+  },
+  "description": {
+    "en": "East European Politics and Societies research manuscripts with Chicago endnotes, separate title page and lettered table notes.",
+    "zh": "适用于《东欧政治与社会》研究稿，芝加哥尾注、独立题页及字母表注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/east-european-politics-and-societies-submission/citation.csl",
+  "reference": {
+    "label": "EEPS Style Guide",
+    "url": "https://journals.sagepub.com/pb-assets/cmscontent/EEP/EEPS-Style-Guide-Rev.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research: 7,000–9,000 words; abstract 250 words, at least four keywords. Chicago full endnotes; separate title page for blind review.",
+        "zh": "研究稿7000至9000词，摘要250词、至少4关键词。芝加哥全著录尾注，匿名评审题页另交。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "参考文献核对稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "Registry name, URL and registration number, if applicable.",
+        "zh": "如适用，填写注册库名称、网址及编号。"
+      }
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized trial registration",
+        "zh": "匿名试验注册"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no conflict",
+          "zh": "确认无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "trial_registration"
+    ]
+  }
+}

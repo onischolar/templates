@@ -139,6 +139,42 @@
         "en": "Select only if all authors confirm that they have no conflict of interest."
       },
       "default": false
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "short-summary"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "short-summary": {
+          "en": "Short summary",
+          "zh": "短摘要"
+        }
+      },
+      "description": {
+        "en": "Main paper includes appendices. Separate supplements omit author/title metadata on the page. Short summary is for the upload form.",
+        "zh": "附录保留在主稿。补充材料独立且不印题名作者。短摘要单独供投稿表单。"
+      }
     }
   },
   "review": {
@@ -165,6 +201,7 @@
   },
   "slotOrder": [
     "abstract",
+    "abstract-de",
     "graphical-abstract",
     "body",
     "appendix",
@@ -173,6 +210,9 @@
     "disclaimer",
     "disclaimer-blind",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "short-summary",
+    "supplementary",
+    "supporting-information"
   ]
 }

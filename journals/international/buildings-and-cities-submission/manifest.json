@@ -1,0 +1,156 @@
+{
+  "id": "buildings-and-cities-submission",
+  "name": {
+    "zh": "《建筑与城市》投稿稿",
+    "en": "Buildings & Cities manuscript"
+  },
+  "description": {
+    "zh": "适用于Buildings & Cities研究论文，双摘要、编号标题、文末注释、APA书目与本刊文内引文。",
+    "en": "Buildings & Cities manuscripts with two abstracts, numbered sections, endnotes, APA references and journal-specific in-text citations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/buildings-and-cities-submission/citation.csl",
+  "reference": {
+    "label": "Buildings & Cities Information for Authors (2026)",
+    "url": "https://www.buildingsandcities.org/pdf/Information-for-Authors.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "作者信息",
+          "en": "Author details"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "匿名由软件控制；作者信息用于网上投稿，补材独立。",
+        "en": "Anonymity is independent of export mode; author details are for online submission. Supplementary files can be exported separately."
+      },
+      "setup": true
+    },
+    "relevance_type": {
+      "type": "string",
+      "default": "policy",
+      "label": {
+        "zh": "第二摘要类型",
+        "en": "Second abstract type"
+      },
+      "options": [
+        "policy",
+        "practice"
+      ],
+      "optionLabels": {
+        "policy": {
+          "zh": "政策意义",
+          "en": "Policy relevance"
+        },
+        "practice": {
+          "zh": "实践意义",
+          "en": "Practice relevance"
+        }
+      },
+      "description": {
+        "zh": "第二摘要最多150词，在相关栏目填写。",
+        "en": "Choose policy or practice relevance; up to 150 words in the relevance slot."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "仅确无利益冲突时选无；有则填写声明。",
+        "en": "Select none only when no competing interests exist; otherwise provide the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "relevance",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "supplementary-caption",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "bibliography",
+    "supplement",
+    "author-biography",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "author-biography",
+      "author-note",
+      "contact-details"
+    ]
+  }
+}

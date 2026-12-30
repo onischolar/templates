@@ -11,7 +11,7 @@
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let addresses=a.filter(x=>has(x.at("present_address",default:"")))
   let address-symbol(i)=("†","‡","§","¶","‖","#").at(calc.rem(i,6))*(calc.floor(i/6)+1)
-  let marks(x)=units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(",")
+  let marks(x)=units(x).map(u=>numbering("1",orgs.position(v=>v.name==u.name)+1)).join(",")
   let sec(k, label) = {
     if has(s(k)) {
       heading(numbering:none,outlined:false,level:1,label)
@@ -42,7 +42,7 @@
     if a.len()>0{
       let names=a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in addresses{super(address-symbol(addresses.position(v=>v==x)))}]).join(", ")
       block(width:100%,below:8pt,[#names#if has(g("consortium_name")){if g("consortium_role",d:"author")=="author"{[, #g("consortium_name")]}else{[ on behalf of #g("consortium_name")]}}])
-      for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
+      for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("1",i+1)) #u.name]))}
       if a.any(x=>x.at("equal_contribution",default:false)){block([Equal contribution: #a.filter(x=>x.at("equal_contribution",default:false)).map(x=>x.name).join(", ")])}
       for x in a{if has(x.at("note",default:"")){block([#x.name: #x.note])}}
     }

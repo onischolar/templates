@@ -1,0 +1,337 @@
+{
+  "id": "cytotherapy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Cytotherapy 投稿稿",
+    "en": "Cytotherapy Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cytotherapy 原著、短篇报告、综述及观点文章；初投原位图表，返修支持独立图件。",
+    "en": "Research, short reports, reviews and perspectives for Cytotherapy, with inline initial and separate revision artwork."
+  },
+  "reference": {
+    "label": "Cytotherapy — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/cytotherapy/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cytotherapy-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial manuscripts keep figures and tables in place; revised PDFs can separate artwork and put tables at the end.",
+        "zh": "初投稿图表原位且题注在下；返修稿可用末表及图题，原图按要求另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "highlights",
+        "editor-comments",
+        "graphical-abstract",
+        "glossary"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "en": "Conflict declaration proof",
+          "zh": "利益声明核对稿"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
+        },
+        "editor-comments": {
+          "en": "Comments to the Editor",
+          "zh": "致编辑说明"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "glossary": {
+          "en": "Glossary",
+          "zh": "术语表"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "en": "Confirm no funding only if accurate. Describe the sponsor role in the funding statement.",
+        "zh": "仅实际无资助时确认；资助声明含资助方角色。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        }
+      },
+      "default": "standard",
+      "setup": true,
+      "description": {
+        "en": "Concise abstract; use structured labels when appropriate. Maximum six keywords.",
+        "zh": "简明摘要；按需要采用结构式。最多6个关键词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "short",
+        "review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Full-length article"
+        },
+        "short": {
+          "zh": "短篇报告",
+          "en": "Short report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original ≤6000 words; short ≤3000; review 4000–10000; perspective 2000–6000. See per-type figure/table/reference limits.",
+        "zh": "原著6000词；短报3000；综述4000–10000；观点2000–6000，图表和文献限制见官规。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Exclude abstract, references, tables and figures."
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "default": "initial",
+      "setup": true,
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投"
+        },
+        "revision": {
+          "en": "Revised clean manuscript",
+          "zh": "返修清稿"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "abstract-objective",
+    "highlights",
+    "editor-comments",
+    "reviewer-suggestions",
+    "graphical-abstract",
+    "glossary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "editor-comments",
+      "reviewer-suggestions"
+    ]
+  }
+}

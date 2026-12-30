@@ -7,6 +7,7 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
+  let lcp=g("journal_profile",d:"bjhp")=="lcp"
   let named= not meta.is_blind and mode in ("title","complete","manuscript","revision")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -70,16 +71,17 @@
       render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:.5in)
     }else{s("bib_manual")}
   }
-  let abs(with-prereg:true)={
+  let abs(with-prereg:true,main:false)={
     let review=g("article_type",d:"research")=="review"
-    let groups=if review{(("Purpose",("abstract-purpose","abstract-objectives","abstract-design")),("Methods",("abstract-methods",)),("Results",("abstract-results",)),("Conclusions",("abstract-conclusions",)))}else{(("Objectives",("abstract-objectives","abstract-purpose")),("Design",("abstract-design",)),("Methods",("abstract-methods",)),("Results",("abstract-results",)),("Conclusions",("abstract-conclusions",)))}
+    let groups=if lcp{(("Purpose",("abstract-purpose","abstract-objectives")),("Methods",("abstract-design","abstract-methods")),("Results",("abstract-results",)),("Conclusions",("abstract-conclusions",)))}else if review{(("Purpose",("abstract-purpose","abstract-objectives","abstract-design")),("Methods",("abstract-methods",)),("Results",("abstract-results",)),("Conclusions",("abstract-conclusions",)))}else{(("Objectives",("abstract-objectives","abstract-purpose")),("Design",("abstract-design",)),("Methods",("abstract-methods",)),("Results",("abstract-results",)),("Conclusions",("abstract-conclusions",)))}
     if available("abstract") or groups.any(x=>x.last().any(available)){
       heading(numbering:none)[Abstract]
+      if lcp and (main or review){((if available("abstract"){(s("abstract"),)}else{()})+groups.map(x=>x.last()).flatten().filter(available).map(s)).join([ ])}else{
       if available("abstract"){s("abstract");parbreak()}
       for (label,ks) in groups{
         let vals=ks.filter(available).map(s)
         if vals.len()>0{block([#strong(label): #vals.join([ ])])}
-      }
+      }}
     }
     if meta.keywords_list.len()>0{block(width:100%,above:10pt,below:10pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
     if with-prereg and has(g("preregistration")){block([Preregistration: #g("preregistration")])}
@@ -101,9 +103,10 @@
       }
     }
     abs(with-prereg:false)
+    if lcp{counter(footnote).update(0)}
     if named{
       for (lab,k) in (("Author note","author-note"),("Conflict of interest","conflicts"),("Data availability","data-availability"),("Acknowledgments","acknowledgements"),("Funding","funding"),("Ethics approval","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Permissions","permissions"),("Author contributions","author-contributions"),("AI use disclosure","ai-disclosure")){
-        sect(lab,k)
+        if lcp and k=="acknowledgements"{if available("acknowledgements") or available("funding"){heading(numbering:none)[Acknowledgments];s("acknowledgements");if available("funding"){parbreak();[Funding: #s("funding")]}}}else if not lcp or k!="funding"{sect(lab,k)}
       }
     }
   }
@@ -217,7 +220,7 @@
       pagebreak(weak:true)
     }
     title()
-    abs()
+    abs(main:true)
     if mode=="revision"{
       {
         show figure.where(kind:image):set figure(alt:"Separate figure")

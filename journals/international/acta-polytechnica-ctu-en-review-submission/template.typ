@@ -63,7 +63,9 @@
     footer:context align(if calc.odd(counter(page).get().first()) {right} else {left},
       f(str(counter(page).get().first()),8.97pt)))
   set heading(numbering:"1.1.")
-  let an=counter("actapoly-appendix-head")
+  show heading.where(level:4):set heading(numbering:none,outlined:false)
+  show heading.where(level:5):set heading(numbering:none,outlined:false)
+  show heading.where(level:6):set heading(numbering:none,outlined:false)
   let headingtext(body,level:1)={
     let s=if level==1 {12.95pt} else {10.96pt}
     block(width:100%,above:if level==1 {9.96pt} else {7.97pt},below:3.7pt,sticky:true,
@@ -71,8 +73,9 @@
   }
   show heading:it=>context {
     let n=counter(heading).at(it.location())
-    let tag=if it.numbering==none {""} else {numbering(it.numbering,..n)}
-    headingtext(if tag=="" {it.body} else {[#strong(tag) #it.body]},level:it.level)
+    let tag=if it.numbering==none or it.level>3 {""} else {numbering(it.numbering,..n)}
+    if it.level>3 {block(width:100%,above:7.97pt,below:3.7pt,sticky:true,f(strong(it.body),9.96pt))}
+    else {headingtext(if tag=="" {it.body} else {[#strong(tag) #it.body]},level:it.level)}
   }
   set math.equation(numbering:"(1)",number-align:right)
   show math.equation.where(block:true):set block(above:7pt,below:7pt)
@@ -109,6 +112,13 @@
         for (i,k) in keys.enumerate() {
           block(width:100%,below:5.13pt,grid(columns:(8.58pt,1fr),f(emph(numbering("a",i+1)),7.97pt),f(emph(unit(k)),8.97pt)))
         }
+        for a in aa {
+          let present=a.at("present_address",default:"")
+          let note=a.at("note",default:"")
+          let details=("department","location","address","orcid").map(k=>a.at(k,default:"")).filter(filled)
+          let extra=details + (if filled(present){("Present address: "+present,)}else{()}) + (if filled(note){(note,)}else{()})
+          if extra.len()>0 {block(width:100%,below:5.13pt,inset:(left:8.58pt),f(emph([#name(a): #extra.join(", ")]),8.97pt))}
+        }
         for a in aa.filter(a=>a.at("corresponding",default:false)==true) {
           let em=a.at("email",default:"")
           if filled(em) {block(width:100%,below:5.13pt)[#super("*") #f([corresponding author: #mail(em)],8.97pt)]}
@@ -134,15 +144,13 @@
       render-bib(slots.at("bib_manual", default: none), leading: 2pt, entry-spacing: 2pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:2pt)}
     }
     if "appendix" in slots {
-      headingtext([#strong[A.] Appendices])
+      heading(numbering:none)[#strong[A.] Appendices]
+      counter(heading).update(0)
+      set heading(numbering:(..n)=>[A.#numbering("1.1.",..n.pos())],supplement:[Appendix])
       show heading.where(level:1):it=>context {
-        let i=an.get().first()+1
-        an.step()
-        headingtext([#strong[A.#i.] #it.body],level:2)
-      }
-      show heading.where(level:2):it=>context {
-        let n=counter(heading).at(it.location()).last()
-        headingtext([#strong[A.#an.get().first().#n.] #it.body],level:2)
+        let n=counter(heading).at(it.location())
+        let tag=if it.numbering==none {""} else {numbering(it.numbering,..n)}
+        headingtext(if tag=="" {it.body} else {[#strong(tag) #it.body]},level:2)
       }
       slots.appendix
     }

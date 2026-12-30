@@ -1,0 +1,111 @@
+{
+  "id": "biodiversity-informatics-submission",
+  "name": {
+    "zh": "《生物多样性信息学》投稿论文",
+    "en": "Biodiversity Informatics — Submission"
+  },
+  "description": {
+    "zh": "适用于Biodiversity Informatics英文、西班牙文和葡萄牙文论文投稿。",
+    "en": "Biodiversity Informatics research manuscripts in English, Spanish and Portuguese."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biodiversity-informatics-submission/citation.csl",
+  "reference": {
+    "label": "Biodiversity Informatics — Author Guidelines",
+    "url": "https://journals.ku.edu/jbi/about"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅确认全体作者无利益冲突时选中。",
+        "en": "Select only if all authors have no conflicts to declare."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿使用全文连续行号。",
+        "en": "Continuous line numbering for submission."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "artwork": {
+          "zh": "图表",
+          "en": "End artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿图表移文末；原图文件另交，补充材料可独立导出。",
+        "en": "Figures and tables follow the text. Submit original figures separately; export the supplement as a separate file."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

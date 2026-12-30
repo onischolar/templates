@@ -186,8 +186,8 @@
       },
       "default": "",
       "description": {
-        "zh": "按目标期刊规则计算全文字数。",
-        "en": "Word count calculated under the target journal’s rules."
+        "en": "Calculate under the target journal's rules. Mind & Language requires the count in the main document; usual initial limit 10,000 words.",
+        "zh": "按目标刊规则计算。Mind & Language主稿必须含字数，通常初投上限10000词。"
       }
     },
     "correspondence_phone": {
@@ -200,6 +200,33 @@
       "description": {
         "zh": "通讯作者的联系电话。",
         "en": "Corresponding author’s telephone number."
+      }
+    },
+    "manuscript_profile": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript profile",
+        "zh": "稿件版式"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "mind-language"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Wiley Harvard standard",
+          "zh": "Wiley Harvard通用"
+        },
+        "mind-language": {
+          "en": "Mind & Language",
+          "zh": "Mind & Language（心灵与语言）"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Mind & Language: initial word count in main text; figures and appendices supplied separately; AI disclosure in acknowledgments or notes.",
+        "zh": "Mind & Language主稿含字数，图及附录另交，AI披露于致谢或注释。"
       }
     }
   },

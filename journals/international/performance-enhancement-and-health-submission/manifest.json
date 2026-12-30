@@ -1,0 +1,362 @@
+{
+  "id": "performance-enhancement-and-health-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Performance Enhancement & Health 投稿稿",
+    "en": "Performance Enhancement & Health Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究、综述、评论等投稿，含结构摘要、开放评论提案及独立亮点、图件。",
+    "en": "Research, review and commentary manuscripts with selectable abstract structure, open peer commentary proposals and separate files."
+  },
+  "reference": {
+    "label": "Performance Enhancement & Health — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/performance-enhancement-and-health/publish/guide-for-authors"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿与独立亮点、图件、补材、评论提案分开。伦理豁免机构函及博士导师函应提交原件。",
+        "en": "Export the manuscript, highlights, artwork and proposal separately. Submit original institutional ethics-waiver and PhD supervisor letters."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "declaration",
+        "reviewers",
+        "highlights",
+        "proposal"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declaration": {
+          "en": "Conflict declaration proof",
+          "zh": "利益声明核对稿"
+        },
+        "reviewers": {
+          "en": "Reviewer suggestions, if requested",
+          "zh": "独立审稿人建议（如需）"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "proposal": {
+          "zh": "开放评论提案",
+          "en": "Open peer commentary proposal"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全稿词数"
+      },
+      "description": {
+        "zh": "研究3000–5000词（部分可8000）；综述4000–8000；短篇≤2000，博士综述≤1000。",
+        "en": "Research 3000–5000 (up to 8000 if appropriate), review 4000–8000, short report max 2000, PhD summary max 1000."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short",
+        "commentary",
+        "open-commentary",
+        "editorial",
+        "response",
+        "critique",
+        "phd-summary"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短篇报告",
+          "en": "Short report"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "open-commentary": {
+          "zh": "获批开放评论",
+          "en": "Open peer commentary (approved)"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "response": {
+          "zh": "回应",
+          "en": "Response"
+        },
+        "critique": {
+          "zh": "书评",
+          "en": "Critique"
+        },
+        "phd-summary": {
+          "zh": "博士论文综述",
+          "en": "PhD summary"
+        }
+      },
+      "description": {
+        "zh": "研究/短篇用结构摘要；短篇≤200词。评论普通摘要；社论、回应、书评无摘要。",
+        "en": "Research and short report: structured abstract; short max 200 words. Commentary: plain; editorials, responses and critiques: no abstract."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "background",
+        "objectives",
+        "standard"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "随稿型",
+          "en": "By article type"
+        },
+        "background": {
+          "zh": "Background结构",
+          "en": "Background structure"
+        },
+        "objectives": {
+          "zh": "Objectives结构",
+          "en": "Objectives structure"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured abstract"
+        }
+      },
+      "description": {
+        "zh": "研究及短篇应为结构摘要；根据正文内容选择Background或Objectives；综述可选择普通摘要。",
+        "en": "Use structured research and short-report abstracts; select Background or Objectives as appropriate. Reviews may be unstructured."
+      }
+    },
+    "methods_label": {
+      "type": "string",
+      "label": {
+        "zh": "方法栏标题",
+        "en": "Methods label"
+      },
+      "default": "Methods",
+      "options": [
+        "Methods",
+        "Design and methods"
+      ],
+      "optionLabels": {
+        "Methods": {
+          "zh": "Methods",
+          "en": "Methods"
+        },
+        "Design and methods": {
+          "zh": "Design and methods",
+          "en": "Design and methods"
+        }
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "reviewer-suggestions",
+    "highlights",
+    "commentary-proposal"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "reviewer-suggestions"
+    ]
+  }
+}

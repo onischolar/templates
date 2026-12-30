@@ -8,6 +8,7 @@
   let mode=g("document_part",d:"manuscript")
   let jfr=g("journal_profile",d:"jiel")=="jfr"
   let jel=g("journal_profile",d:"jiel")=="jel"
+  let reciel=g("journal_profile",d:"jiel")=="reciel"
   let tail-tables=jfr and mode in ("manuscript","revision")
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
@@ -48,7 +49,6 @@
     if p.note!=none{block(above:4pt,p.note)}
     p.footnotes
   })
-
   let field(label,k)=if has(s(k)){heading(numbering:none,label);s(k);parbreak()}
   let flow(x)=if has(x){x;parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:15.6pt,sticky:true,align(center,strong(t)))}
@@ -57,8 +57,8 @@
     for a in people{
       let units=a.at("affiliation_list",default:()).map(x=>x.name).filter(has).dedup()
       if compact{block(width:100%,[#strong(a.name)#if units.len()>0{[: #units.join("; ")]}])}
-      else{block(width:100%,sticky:true,strong(a.name));if units.len()>0{block(width:100%,units.join("; "))}}
-      if has(a.at("present_address",default:"")){block(width:100%,[Present address: #a.present_address])}
+      else{block(width:100%,sticky:true,[#strong(a.name)#if reciel and has(a.at("present_address",default:"")){footnote(numbering:"a")[Present address: #a.present_address]}]);if units.len()>0{block(width:100%,units.join("; "))}}
+      if not reciel and has(a.at("present_address",default:"")){block(width:100%,[Present address: #a.present_address])}
       if a.at("corresponding",default:false){block(width:100%,[Corresponding author])}
       for k in ("address","email","phone","fax","orcid"){if has(a.at(k,default:"")){block(width:100%,a.at(k))}}
     }
@@ -67,6 +67,17 @@
     field([Present address details],"present-address")
   }
   let title-info()=if named{
+    if reciel{
+      title()
+      if has(g("short_title")){block([Running title: #g("short_title")])}
+      if has(g("word_count")){block([Word count: #g("word_count")])}
+      identity()
+      for (k,lab) in (("correspondence_address","Postal address"),("telephone","Telephone"),("fax","Fax"),("joint_authorship","Joint authorship")){if has(g(k)){block([#lab: #g(k)])}}
+      if has(s("acknowledgements")) or has(s("funding")){heading(numbering:none)[Acknowledgements];flow(s("acknowledgements"));if has(s("funding")){block([*Funding:* #s("funding")])}}
+      for (lab,k) in (("Competing interests","conflict-of-interest"),("Data availability","data-availability"),("Ethical statement","ethics"),("AI use disclosure","ai-declaration"),("Author contributions","author-contributions"),("Correspondence","correspondence")){field(lab,k)}
+      counter(footnote).update(0)
+      return
+    }
     if jel{
       title()
       if people.len()>0 or has(s("author-details")) or has(s("contact-details")) or ("correspondence_address","telephone","fax","joint_authorship").any(k=>has(g(k))){
@@ -86,6 +97,7 @@
     if has(g("joint_authorship")){block([Joint authorship#footnote(g("joint_authorship"))])}
   }
   let cover()=if named{
+    if reciel{title-info();field([Cover letter],"cover-letter");return}
     if jel{title-info();field([Cover letter],"cover-letter");field([AI use disclosure],"ai-declaration");return}
     if jfr{
       title-info()
@@ -149,7 +161,6 @@
       flow((s("conclusion"),s("conclusions")).filter(has).join(parbreak()))
     }
     flow(s("tables"));flow(s("figures"));if include-appendix{appendix()}
-  
   }
   let record(f)=context{
     let p=oni-parts(f)
@@ -174,8 +185,7 @@
     if source-only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<hidden-note>])}
-      let nodes=content.fields().at("children",default:(content,))
-      pdf.artifact(nodes.filter(n=>n.func()!=footnote).join())
+      pdf.artifact(content.fields().at("children",default:(content,)).filter(n=>n.func()!=footnote).join())
     }else{content}
   }
   let capture-tables(content)={
@@ -206,7 +216,7 @@
     deferred(if mode=="tables"{table}else{image})
     return
   }
-  if jel and named{title-info();if has(s("body")) or has(s("abstract")) or meta.keywords_list.len()>0{pagebreak(weak:true)};title()}else{title();identity()}
+  if (jel or reciel) and named{title-info();if has(s("body")) or has(s("abstract")) or meta.keywords_list.len()>0{pagebreak(weak:true)};title()}else{title();identity()}
   field([Abstract],"abstract")
   if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
   if has(g("word_count")) and not jfr{block(width:100%,[Word count: #g("word_count")])}
@@ -221,7 +231,7 @@
       if items.any(p=>p.kind==image){flow([Artwork is supplied separately.])}
     }
   }
-  if named and not jfr{
+  if named and not jfr and not reciel{
     if jel{
       if has(s("acknowledgements")) or has(s("ai-declaration")){heading(numbering:none)[Acknowledgements];flow(s("acknowledgements"));flow(s("ai-declaration"))}
       field([Funding],"funding")
@@ -230,17 +240,17 @@
   if jel and not named{
     if has(s("ai-declaration-blind")){field([Acknowledgements],"ai-declaration-blind")}
   }
-  if named{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
-  field([Ethical statement],if named{"ethics"}else{"ethics-blind"})
+  if named and not reciel{field([Author contributions],"author-contributions");field([Correspondence],"correspondence")}
+  if not reciel or not named{field([Ethical statement],if named{"ethics"}else{"ethics-blind"})}
   field([Figure legends],"figure-legends")
-  if not jel or not named{field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})}
-  field([Data availability],if named{"data-availability"}else{"data-availability-blind"})
-  if not jel{if named{field([AI use disclosure],"ai-declaration")}else{field([AI use disclosure],"ai-declaration-blind")}}
+  if not (jel or reciel) or not named{field([Competing interests],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})}
+  if not reciel or not named{field([Data availability],if named{"data-availability"}else{"data-availability-blind"})}
+  if not jel{if named and not reciel{field([AI use disclosure],"ai-declaration")}else if not named{field([AI use disclosure],"ai-declaration-blind")}}
   field([Data and software references],"data-references")
   if mode=="complete"{refs()}else if has(s("bib_manual")){s("bib_manual");parbreak()}
   if mode=="complete"{
     if has(s("supplement")) or has(s("supplementary-caption")){pagebreak(weak:true);field([Supplementary material],"supplement");field([Supplementary captions],"supplementary-caption")}
-    if named and (has(s("cover-letter")) ){pagebreak(weak:true);cover()}
+    if named and has(s("cover-letter")){pagebreak(weak:true);if reciel{field([Cover letter],"cover-letter")}else{cover()}}
   }else{
     if has(s("supplement")) or has(s("supplementary-caption")) or (jfr and has(s("appendix"))){block(width:100%,[Supplementary material#if jfr and has(s("appendix")){[ (including appendices)]} is supplied as a separate file.])}
     if named and (has(s("cover-letter")) ){block(width:100%,[The cover letter is supplied as a separate file.])}

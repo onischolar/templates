@@ -1,0 +1,358 @@
+{
+  "id": "journal-of-science-and-medicine-in-sport-manuscript-submission",
+  "name": {
+    "zh": "Journal of Science and Medicine in Sport 投稿稿",
+    "en": "Journal of Science and Medicine in Sport Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述、简报、病例、来信及指南，11磅全文双倍行距、连续行号、独立题页与图件。",
+    "en": "Research, reviews, brief reports, cases, letters and guidelines with 11 pt double spacing, line numbers, separate title page and figures."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-science-and-medicine-in-sport-manuscript-submission/references.csl",
+  "reference": {
+    "label": "JSAMS Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-science-and-medicine-in-sport/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿主稿及题页默认行号，题页独立；长表可标为补材表，完整稿保全部。",
+        "en": "Main and title page have line numbers by default. Separate title, figures and selected supplemental tables; complete proof retains all."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "cover-letter",
+        "response-letter",
+        "conflict",
+        "supplement",
+        "tables",
+        "figures",
+        "legends"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-letter": {
+          "zh": "返修答复",
+          "en": "Response to reviewers"
+        },
+        "conflict": {
+          "zh": "利益声明",
+          "en": "Declaration of interest"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信地址。",
+        "en": "Full postal address, including country."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "利益冲突。",
+        "en": "Select None only if there are no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助情况。",
+        "en": "Select None only if no external funding was received."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "supplemental_table_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Supplemental table numbers",
+        "zh": "补材表编号"
+      },
+      "description": {
+        "zh": "需作为补材的长表原表号，逗号分隔，例如2, 4。",
+        "en": "Original numbers of long tables intended as supplements, e.g. 2, 4. They are exported separately."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿及题页要求行号；完整核对稿不加行号。",
+        "en": "Required on the main manuscript and title page. Complete proof omits line numbers."
+      },
+      "default": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文词数，按本刊稿型口径填写。",
+        "en": "Text word count, excluding the material specified for the article type."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "default": "",
+      "setup": false
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "setup": false
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图件数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "setup": false
+    },
+    "preprint_status": {
+      "type": "string",
+      "label": {
+        "zh": "预印本状态",
+        "en": "Preprint status"
+      },
+      "default": "",
+      "setup": false
+    },
+    "preprint_link": {
+      "type": "string",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint link"
+      },
+      "default": "",
+      "setup": false
+    },
+    "subdiscipline": {
+      "type": "string",
+      "label": {
+        "zh": "分支学科",
+        "en": "Sub-discipline"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "运动医学、运动损伤、运动干预、公卫或运动科学等。",
+        "en": "State the sport medicine or science sub-discipline for the cover letter."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "letter",
+        "viewpoint",
+        "consensus",
+        "registered"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "系统/范围综述",
+          "en": "Systematic/scoping review"
+        },
+        "brief": {
+          "zh": "简报或病例",
+          "en": "Brief report / research letter / case report"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the editor"
+        },
+        "viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        },
+        "consensus": {
+          "zh": "共识或指南",
+          "en": "Consensus / guideline"
+        },
+        "registered": {
+          "zh": "注册报告",
+          "en": "Registered report"
+        }
+      },
+      "description": {
+        "zh": "原著及综述250词结构摘要；简报100词普通摘要；来信和观点无摘要。",
+        "en": "Research/review structured abstract ≤250 words; brief report ≤100 unstructured; letters and viewpoints no abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "review-registration",
+    "review-registration-blind",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "practical-implications",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "interest-details",
+    "response-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "review-registration",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "interest-details"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "preprint_status",
+      "preprint_link"
+    ]
+  },
+  "class": "article"
+}

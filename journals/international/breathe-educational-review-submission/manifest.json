@@ -1,0 +1,146 @@
+{
+  "id": "breathe-educational-review-submission",
+  "name": {
+    "en": "Breathe Educational Review Submission",
+    "zh": "Breathe 教育综述投稿稿"
+  },
+  "description": {
+    "en": "Educational review manuscripts for Breathe, including educational aims, key points and self-evaluation questions.",
+    "zh": "适用于 Breathe 教育综述投稿，含教学目标、要点、自测题及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/breathe-educational-review-submission/references.csl",
+  "reference": {
+    "label": "Breathe – official author instructions",
+    "url": "https://publications.ersnet.org/authors/breathe/instructions"
+  },
+  "params": {
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "en": "Review: abstract ≤200 words, text ≤5,000; ≥2 educational aims, key points and questions. Submission separates figures and supplement.",
+        "zh": "综述摘要200词、正文5000词；至少2条教学目标、要点及自测题。投稿正文与图件、补材分开。"
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "take-home-message",
+    "abstract",
+    "educational-aims",
+    "body",
+    "key-points",
+    "self-evaluation-questions",
+    "suggested-answers",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "further-reading",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "consent",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

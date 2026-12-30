@@ -1,0 +1,237 @@
+{
+  "id": "human-gene-therapy-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Human Gene Therapy 投稿稿",
+    "en": "Human Gene Therapy Manuscript"
+  },
+  "description": {
+    "zh": "原著、综述、研究方法及临床开发、协议和其他投稿稿型，Sage Vancouver引文与声明。",
+    "en": "Human Gene Therapy research, reviews, protocols and other eligible manuscripts with Sage Vancouver references and declarations."
+  },
+  "reference": {
+    "label": "Human Gene Therapy Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/hgt"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/human-gene-therapy-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "ai-methods",
+    "ai-methods-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "credit",
+    "reporting-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "ai-methods",
+      "writing-assistance",
+      "cover-letter",
+      "consent-publication",
+      "credit"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "initial",
+        "main",
+        "figures",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初投可合并图表；修回图件独立，表和图题入主稿，补材另交；核对稿保全部。",
+        "en": "Initial may combine artwork; revision includes tables and legends, figures and supplement separate. Complete retains all."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅所有作者确认无潜在利益冲突时勾选；填写的声明优先。",
+        "en": "Select only if all authors confirm no potential conflicts; an authored declaration takes priority."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "methods-research",
+        "clinical-development",
+        "methods-protocol",
+        "clinical-protocol",
+        "pathways",
+        "commentary",
+        "news",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "methods-research": {
+          "zh": "研究方法",
+          "en": "Research — Methods"
+        },
+        "clinical-development": {
+          "zh": "临床开发研究",
+          "en": "Research — Clinical Development"
+        },
+        "methods-protocol": {
+          "zh": "方法协议",
+          "en": "Methods Protocol"
+        },
+        "clinical-protocol": {
+          "zh": "临床协议",
+          "en": "Clinical Protocol"
+        },
+        "pathways": {
+          "zh": "基因治疗路径",
+          "en": "Pathways in Gene Therapy"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "news": {
+          "zh": "新闻与观点",
+          "en": "News and Views"
+        },
+        "letter": {
+          "zh": "致编辑信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "摘要通常≤300词，方法协议≤100；路径、评论、新闻无摘要；评论与新闻无图表。",
+        "en": "Unstructured abstract ≤300 words (methods protocols ≤100); pathways, commentary and news have no abstract. Commentary/news: no artwork."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "仅在确认无资助时勾选；填写的资助声明优先。",
+        "en": "Select only if absence of funding is confirmed; an authored declaration takes priority."
+      }
+    }
+  }
+}

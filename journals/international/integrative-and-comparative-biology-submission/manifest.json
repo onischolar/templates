@@ -1,0 +1,169 @@
+{
+  "id": "integrative-and-comparative-biology-submission",
+  "name": {
+    "en": "Integrative and Comparative Biology manuscript",
+    "zh": "Integrative and Comparative Biology 投稿稿"
+  },
+  "description": {
+    "en": "ICB invited or approved manuscripts, with synopsis, running title, symposium details, and separate supporting material.",
+    "zh": "适用于 ICB 邀请或获准投稿的论文，含研究概要、短题、研讨会信息及补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Integrative and Comparative Biology — Instructions for Authors",
+    "url": "https://academic.oup.com/ICB/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/integrative-and-comparative-biology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Review manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For an invited or approved manuscript. Submit original high-resolution figures separately.",
+        "zh": "用于邀请或获准投稿；高分辨率图件原件另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to 40 characters including spaces.",
+        "zh": "含空格最多40字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Exclude references, tables and figure legends.",
+        "zh": "不含参考文献、表格和图题。"
+      }
+    },
+    "symposium": {
+      "type": "string",
+      "label": {
+        "en": "Symposium details",
+        "zh": "研讨会信息"
+      },
+      "default": "",
+      "description": {
+        "en": "Meeting name, date and location, if relevant.",
+        "zh": "相关研讨会名称、日期和地点。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_title",
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "symposium"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "symposium-details",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "cover-letter",
+    "symposium-details",
+    "author-note"
+  ],
+  "requires": "0.19.0"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "integrative-organismal-biology-submission",
+  "name": {
+    "en": "Integrative Organismal Biology manuscript",
+    "zh": "Integrative Organismal Biology 投稿稿"
+  },
+  "description": {
+    "en": "IOB research and review manuscripts with separate cover page, double-spaced review text, visible figure Alt text and multimedia abstract.",
+    "zh": "适用于 IOB 原著和综述投稿，支持独立封面、双倍行距、图注替代文字及图形摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Integrative Organismal Biology — Instructions for Authors",
+    "url": "https://academic.oup.com/iob/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/integrative-organismal-biology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title-page": {
+          "en": "Cover page",
+          "zh": "独立封面"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For anonymous review, export a named cover page and switch on anonymity for the main manuscript.",
+        "zh": "双盲投稿时导出具名封面，打开匿名开关导出主稿。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to 40 characters including spaces.",
+        "zh": "含空格最多40字符。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required for reviewing the manuscript. Disable only for an accessible proof.",
+        "zh": "审稿主稿要求行号；关闭仅用于无障碍核对。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Confirm no conflicts",
+        "zh": "确认无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have no conflicts to report.",
+        "zh": "所有作者均无利益冲突时勾选。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_title",
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "cover-letter",
+    "author-note",
+    "graphical-abstract",
+    "model-legends",
+    "video-abstract-legend"
+  ],
+  "requires": "0.19.0"
+}

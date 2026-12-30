@@ -1,0 +1,195 @@
+{
+  "id": "journal-of-evidence-based-medicine-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Evidence-Based Medicine 投稿稿",
+    "en": "Journal of Evidence-Based Medicine Manuscript"
+  },
+  "description": {
+    "zh": "适用于原著、综述、评论及社论：四段摘要、圆括号顺序引文、末注及独立图件。",
+    "en": "Research, reviews, commentary and editorials with structured abstracts, parenthetical numbered citations, endnotes and separate artwork."
+  },
+  "reference": {
+    "label": "JEBM Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17565391/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-evidence-based-medicine-manuscript-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿顺序为文献、末注、附录、图题、独立尾表；图件另交。完整稿保全部。",
+        "en": "Main: references, endnotes, appendices, figure legends and end tables. Figures separate. Complete retains all content."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "commentary",
+        "editorial"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究或综述",
+          "en": "Research or review"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "研究和综述用四段250词摘要与5个MeSH关键词；评论和社论无摘要。",
+        "en": "Research/review: Aim, Methods, Results and Conclusions, ≤250 words, 5 MeSH keywords. Commentary/editorial omit the abstract."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    }
+  }
+}

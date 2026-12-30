@@ -1,0 +1,196 @@
+{
+  "id": "american-ornithological-society-submission",
+  "name": {
+    "en": "American Ornithological Society manuscript",
+    "zh": "美国鸟类学会期刊投稿稿"
+  },
+  "description": {
+    "en": "Ornithological Applications (The Condor) and Ornithology (The Auk) manuscripts, with translated abstract and lay summary.",
+    "zh": "适用于 Ornithological Applications（原 Condor）及 Ornithology（原 Auk）投稿稿，支持译摘、通俗摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "American Ornithological Society — Style Sheet and Author Guidelines",
+    "url": "https://academic.oup.com/CONDOR/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-ornithological-society-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "supplement",
+        "figures",
+        "graphical-abstract",
+        "cover-letter",
+        "collaboration-ethics"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "collaboration-ethics": {
+          "en": "Collaboration ethics",
+          "zh": "合作伦理声明"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For double-anonymized review, export the named title page, then the manuscript with the anonymous switch on.",
+        "zh": "双盲投稿时先导出具名标题页，再打开软件匿名开关导出主稿。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      }
+    },
+    "foreign_language": {
+      "type": "string",
+      "default": "Spanish",
+      "label": {
+        "en": "Translated abstract language",
+        "zh": "译摘语言"
+      },
+      "options": [
+        "Spanish",
+        "French",
+        "Portuguese",
+        "Other"
+      ]
+    },
+    "foreign_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated title",
+        "zh": "译题"
+      }
+    },
+    "foreign_keywords": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "description": {
+        "en": "Translated keywords separated by commas, in alphabetical order.",
+        "zh": "译文关键词，逗号分隔，按字母顺序。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review",
+        "Perspective",
+        "Commentary",
+        "Insight",
+        "Monograph",
+        "Book review",
+        "In Memoriam"
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "ai-methods",
+      "cover-letter",
+      "collaboration-ethics",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "foreign-abstract",
+    "lay-summary",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter",
+    "collaboration-ethics",
+    "author-note"
+  ],
+  "requires": "0.19.0"
+}

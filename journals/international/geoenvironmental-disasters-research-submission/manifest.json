@@ -1,0 +1,206 @@
+{
+  "id": "geoenvironmental-disasters-research-submission",
+  "name": {
+    "zh": "《地质环境灾害》研究论文投稿",
+    "en": "Geoenvironmental Disasters — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《Geoenvironmental Disasters》研究投稿，含三段摘要、多语摘要和独立补充材料。",
+    "en": "For Geoenvironmental Disasters research articles with structured and optional translated abstracts, and separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geoenvironmental-disasters-research-submission/citation.csl",
+  "reference": {
+    "label": "Geoenvironmental Disasters — Research",
+    "url": "https://link.springer.com/journal/40677/submission-guidelines/research-articles"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "主稿双倍行距并连续行号；补充材料可单独导出。",
+        "en": "Double-spaced manuscript with line numbers; export supplementary material separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    },
+    "methods_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法位置",
+        "en": "Methods placement"
+      },
+      "options": [
+        "early",
+        "late"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "引言后",
+          "en": "After Introduction"
+        },
+        "late": {
+          "zh": "结论后",
+          "en": "After Conclusions"
+        }
+      },
+      "default": "early",
+      "description": {
+        "zh": "方法或实验可位于引言后或结论后。",
+        "en": "Place Methods/Experimental after the Introduction or after the Conclusions."
+      },
+      "setup": true
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "附加摘要语言",
+        "en": "Additional abstract language"
+      },
+      "default": "zh",
+      "options": [
+        "zh",
+        "de",
+        "es",
+        "fr",
+        "no",
+        "pt"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "no": {
+          "zh": "挪威语",
+          "en": "Norwegian"
+        },
+        "pt": {
+          "zh": "葡萄牙语",
+          "en": "Portuguese"
+        }
+      },
+      "description": {
+        "zh": "附加摘要不超过350词，选择其语言。",
+        "en": "Select the language of the optional additional abstract (up to 350 words)."
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-other",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information"
+    ]
+  },
+  "requires": "0.19.0"
+}

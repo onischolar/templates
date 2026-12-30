@@ -8,7 +8,8 @@
   let has(v)=v not in (none,"",[],[ ],())
   let mode=g("document_part",d:"manuscript")
   let summary_on_title=g("title_summary",d:"no")=="yes"
-  let revised=g("submission_stage",d:"initial")=="revision"
+  let mind=g("manuscript_profile",d:"standard")=="mind-language"
+  let revised=mind or g("submission_stage",d:"initial")=="revision"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt
@@ -53,7 +54,7 @@
       heading(numbering:none)[Acknowledgments]
       s("acknowledgements")
       if has(s("funding")) or mode=="title"{heading(level:2,numbering:none)[Funding statement];s("funding");parbreak()}
-      section("ai-declaration",[AI use declaration])
+      if mind{if has(s("ai-declaration")){block([*AI use declaration:* #s("ai-declaration")])}}else{section("ai-declaration",[AI use declaration])}
     }
     section("author-contributions",[Author contributions (CRediT)])
     if has(s("conflicts")) or g("conflict_status")=="none" or mode=="title"{
@@ -103,18 +104,27 @@
     }
   }
   let main-content()={s("body");s("figures");s("tables")}
+  let graphic-alt(c)={
+    if c==none{return ()}
+    if c.func()==image{return (c.at("alt",default:none),)}
+    let children=c.at("children",default:())
+    if c.has("body"){children.push(c.body)}
+    children.map(graphic-alt).flatten()
+  }
   let collect(content,source-only:false)={
     show figure:f=>context{
       if f.kind!=image{if not source-only{f};return}
       let p=oni-parts(f)
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-      pdf.artifact([#metadata((n:n,body:if p==none{f.body}else{p.body},caption:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:f.at("alt",default:none)))<ijcs-art>])
+      let descriptions=if mind and source-only{graphic-alt(if p==none{f.body}else{p.body}).filter(has).dedup()}else{()}
+      let actual-alt=if mind and source-only{if descriptions.len()>0{descriptions.join("; ")}else if p!=none and p.title!=none{number-text(p.title)}else if f.caption!=none{number-text(f.caption.body)}else{none}}else{f.at("alt",default:none)}
+      pdf.artifact([#metadata((n:n,body:if p==none{f.body}else{p.body},caption:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:actual-alt))<ijcs-art>])
       if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[Figure#if n!=none{[ #n]} supplied separately.]))}
     }
     if source-only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect,table):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<ijcs-source-note>])}
-      pdf.artifact(content)
+      if mind{set heading(bookmarked:false);show image:none;show pagebreak:none;pdf.artifact(content)}else{pdf.artifact(content)}
     }else{content}
   }
   let art(images:false)=context{
@@ -150,6 +160,7 @@
     title()
     ident()
     abstract()
+    if mind and has(g("word_count")){block([*Word count:* #g("word_count")])}
     classification()
     if revised and mode!="complete"{collect(main-content())}else{main-content()}
     if not revised or mode=="complete"{appendix()}
@@ -158,7 +169,7 @@
       section("conflicts-blind",[Conflicts of interest])
       section("ethics-blind",[Ethics approval statement])
       section("data-availability-blind",[Data availability statement])
-      section("ai-declaration-blind",[AI use declaration])
+      if mind{if has(s("ai-declaration-blind")){heading(numbering:none)[Notes];s("ai-declaration-blind")}}else{section("ai-declaration-blind",[AI use declaration])}
     }
     refs()
     if revised and mode!="complete"{art()}else{section("figure-legends",[Additional figure legends])}

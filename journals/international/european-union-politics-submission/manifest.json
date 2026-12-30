@@ -228,6 +228,30 @@
         "zh": "按所投期刊须知选择表注标记。",
         "en": "Choose the table-note marker style specified by the journal."
       }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the final manuscript word count according to the journal’s counting rules.",
+        "zh": "按照目标期刊的计数规则填写最终稿字数。"
+      }
+    },
+    "author_fax": {
+      "type": "string",
+      "label": {
+        "en": "Author fax details",
+        "zh": "作者传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Author names and their fax numbers where required. This information is excluded from anonymous manuscripts.",
+        "zh": "按需填写具体作者及传真号；匿名时不印。"
+      }
     }
   },
   "slotOrder": [
@@ -278,6 +302,9 @@
       "author-biography",
       "cover-letter",
       "ai-declaration"
+    ],
+    "privateFields": [
+      "author_fax"
     ]
   },
   "class": "article"

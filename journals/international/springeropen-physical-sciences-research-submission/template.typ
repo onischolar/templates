@@ -96,6 +96,12 @@
           }
         })
         for (i,u) in all-units.enumerate() { [#super(str(i+1)) #u]; parbreak() }
+        for a in authors {
+          let addr=a.at("present_address",default:"")
+          let orcid=a.at("orcid",default:"")
+          if addr not in (none,"") { [#a.name, Present address: #addr]; parbreak() }
+          if orcid not in (none,"") { [#a.name, ORCID: #link(if orcid.starts-with("http") {orcid} else {"https://orcid.org/"+orcid},orcid)]; parbreak() }
+        }
         let contacts=authors.filter(a=>a.at("corresponding",default:false))
         if contacts.len()==0 { let eligible=authors.filter(a=>a.at("email",default:"") not in ("",none)); contacts=if eligible.len()>0 {(eligible.first(),)}else{()} }
         for a in contacts {

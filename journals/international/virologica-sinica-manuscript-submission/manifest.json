@@ -1,0 +1,264 @@
+{
+  "id": "virologica-sinica-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Virologica Sinica 投稿稿",
+    "en": "Virologica Sinica Manuscript"
+  },
+  "description": {
+    "zh": "适用于研究原著、综述、来信及观点投稿，蓝色分级标题、Harvard引文、独立亮点与图件。",
+    "en": "Research, review, letter and perspective manuscripts with blue headings, Harvard citations, separate highlights and artwork."
+  },
+  "reference": {
+    "label": "Virologica Sinica Guide for Authors",
+    "url": "https://www.virosin.org/news/InstructionsforAuthors.htm"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "figures",
+    "tables",
+    "graphical-abstract",
+    "graphical-abstract-caption",
+    "supplementary",
+    "cover-letter",
+    "response-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "equal_contributors",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "返修答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "亮点3–5条，每条≤125字符；图件分开，图摘最大180×94mm，完整稿保全部。",
+        "en": "Highlights: 3–5 bullets, ≤125 characters. Separate art; graphical abstract max 180 × 94 mm. Complete proof retains all."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "letter",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究原著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著按引言、结果、讨论、结论、材料与方法；250词摘要。综述先提案；来信末注。",
+        "en": "Research: Introduction, Results, Discussion, Conclusions, Methods; abstract ≤250. Reviews after proposal. Letters use closing disclosures."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿默认开启；完整核对稿不加行号。",
+        "en": "Required on main submission. Complete proof omits line numbers."
+      }
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献作者",
+        "en": "Equal contributors"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写作者名单中完全一致的姓名，分号分隔。",
+        "en": "Exact names from the author list, separated by semicolons."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突时勾选。",
+        "en": "Select only when all authors confirm no conflict of interest."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在研究确无任何指定资助时勾选。",
+        "en": "Select only if no specific funding was received."
+      }
+    }
+  }
+}
