@@ -1,0 +1,210 @@
+{
+  "id": "milbank-quarterly-original-scholarship-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "The Milbank Quarterly 原创学术稿",
+    "en": "The Milbank Quarterly Original Scholarship"
+  },
+  "description": {
+    "zh": "适用于 The Milbank Quarterly 原创学术稿及政策观点稿，含政策要点、结构摘要、双倍行距及 AMA 引文。",
+    "en": "Original scholarship and Perspectives for The Milbank Quarterly, with policy points, double spacing and AMA references."
+  },
+  "reference": {
+    "label": "The Milbank Quarterly Author Instructions",
+    "url": "https://www.milbank.org/quarterly/for-authors/"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "policy-points",
+    "abstract",
+    "abstract-context",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿供投稿，完整稿含图表和补材；匿名审稿使用软件匿名开关。",
+        "en": "Main includes article and artwork. Separate title, artwork, legends and supplement files are available; anonymity is independent."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "不计题名、摘要和参考文献。",
+        "en": "Exclude title, abstract and references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": {
+        "zh": "按姓名列学历，例如 Li Ming, PhD。",
+        "en": "Academic degrees identified by author name."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿保留连续行号；核对长表时可关闭。",
+        "en": "Continuous line numbers for submission; optional off for internal checking."
+      }
+    },
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "default": "scholarship",
+      "options": [
+        "scholarship",
+        "perspective"
+      ],
+      "optionLabels": {
+        "scholarship": {
+          "zh": "原创学术稿",
+          "en": "Original scholarship"
+        },
+        "perspective": {
+          "zh": "观点稿",
+          "en": "Perspective"
+        }
+      },
+      "description": {
+        "zh": "两类均有政策要点；观点稿不要求摘要。",
+        "en": "Both types use Policy Points; Perspectives do not require an abstract."
+      }
+    }
+  }
+}

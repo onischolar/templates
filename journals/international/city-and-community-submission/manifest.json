@@ -1,0 +1,144 @@
+{
+  "id": "city-and-community-submission",
+  "name": {
+    "en": "City & Community manuscript",
+    "zh": "《城市与社区》投稿稿"
+  },
+  "description": {
+    "en": "City & Community research manuscripts with ASA references, separate abstract, title-page note, double spacing and endnotes.",
+    "zh": "适用于《城市与社区》研究论文，ASA引文、独立摘要、题名星注、双倍行距及尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "City & Community Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/cty"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Separate title page, anonymous main manuscript and abstract (≤200 words); tables and figures follow references. 4–5 keywords on title page.",
+        "zh": "题名页、匿名主稿及≤200词摘要分件；题名页4–5关键词，表图依次排参考文献之后。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过60个字符。",
+        "en": "Short running title, up to 60 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "包括尾注及参考文献的全文字数。",
+        "en": "Word count including notes and references."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "present-address",
+    "contact-details",
+    "ethics-blind",
+    "conflicts-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "contact-details"
+    ],
+    "privateFields": []
+  }
+}

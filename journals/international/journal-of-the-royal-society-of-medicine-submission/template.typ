@@ -36,6 +36,7 @@
   let priv(k)=s(if named{k}else{k+"-blind"})
   let title()={
     if has(meta.title){block(width:100%,sticky:true,text(size:16pt,weight:"bold",meta.title))}
+    pair([Short title],m("short_title"))
     if named{
       for (i,a) in authors.enumerate(){
         if i>0{[, ]}

@@ -1,0 +1,253 @@
+{
+  "id": "addiction-research-report-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Addiction 研究报告投稿",
+    "en": "Addiction Research Report"
+  },
+  "description": {
+    "zh": "适用于 Addiction 研究报告，含八段摘要、预注册声明、文末表及图题。",
+    "en": "Research reports for Addiction, with structured abstracts, preregistration, a signed title page, end tables and legends."
+  },
+  "reference": {
+    "label": "Addiction Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13600443/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/addiction-research-report-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-background-and-aims",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-cases",
+    "abstract-interventions",
+    "abstract-measurements",
+    "abstract-results",
+    "abstract-summary",
+    "body",
+    "introduction",
+    "methods",
+    "trial-registration",
+    "trial-registration-blind",
+    "preregistration",
+    "preregistration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "collaborators",
+    "acknowledgements",
+    "primary-funding",
+    "primary-funding-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "preregistration",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "collaborators",
+      "acknowledgements",
+      "primary-funding",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration_number",
+      "trial_registration_date",
+      "trial_registration_timing",
+      "trial_registration_url"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿含题页、正文、文末表和图题；图件及补材独立。",
+        "en": "Main includes title page, body, end tables and legends. Figures and supplement are separate; complete contains all material."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "不计题名、摘要和参考文献。",
+        "en": "Exclude title, abstract and references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "作者确认无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过40个字符。",
+        "en": "Fewer than 40 characters."
+      }
+    },
+    "trial_registration_number": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration number"
+      },
+      "default": ""
+    },
+    "trial_registration_date": {
+      "type": "string",
+      "label": {
+        "zh": "注册日期",
+        "en": "Registration date"
+      },
+      "default": ""
+    },
+    "trial_registration_timing": {
+      "type": "string",
+      "label": {
+        "zh": "注册时点",
+        "en": "Registration timing"
+      },
+      "default": ""
+    },
+    "trial_registration_url": {
+      "type": "string",
+      "label": {
+        "zh": "注册网址",
+        "en": "Registry link"
+      },
+      "default": ""
+    },
+    "preregistration_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "分析预注册",
+        "en": "Analysis preregistration"
+      },
+      "options": [
+        "unspecified",
+        "registered",
+        "not-registered"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "registered": {
+          "zh": "已预注册",
+          "en": "Preregistered"
+        },
+        "not-registered": {
+          "zh": "未预注册",
+          "en": "Not preregistered"
+        }
+      },
+      "description": {
+        "zh": "说明分析计划是否预注册。填写文字声明时以文字为准。",
+        "en": "State whether analyses were preregistered. A written preregistration statement takes precedence."
+      }
+    }
+  }
+}

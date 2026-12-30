@@ -40,9 +40,9 @@
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     let degrees=str(g("author_degrees")).split(regex("\\s*;\\s*"))
     if a.len()>0{
-      block(width:100%,below:8pt,a.enumerate().map(((i,x))=>[#x.name#if degrees.len()==a.len() and has(degrees.at(i)){[, #degrees.at(i)]}#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x.at("equal_contribution",default:false){super("*")}#if x in author-notes{footnote(x.note)}#if has(x.at("present_address",default:"")){if x in author-notes{super(",")};footnote([Present address: #x.present_address])}]).join(", "))
-      if a.any(x=>x.at("equal_contribution",default:false)){block([#text("*") These authors contributed equally to this work.])}
+      block(width:100%,below:8pt,a.enumerate().map(((i,x))=>[#x.name#if degrees.len()==a.len() and has(degrees.at(i)){[, #degrees.at(i)]}#if has(marks(x)){super(marks(x))}#if x.at("equal_contribution",default:false){super("*")}#if x in author-notes{footnote(x.note)}#if has(x.at("present_address",default:"")){if x in author-notes{super(",")};footnote([Present address: #x.present_address])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(str(i+1)) #u.name]))}
+      if a.any(x=>x.at("equal_contribution",default:false)){block([#text("*") These authors contributed equally to this work.])}
     }
     if not meta.is_blind and has(g("author_degrees")) and degrees.len()!=a.len(){block([Academic degrees: #g("author_degrees")])}
     contact()

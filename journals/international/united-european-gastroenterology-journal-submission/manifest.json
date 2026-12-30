@@ -1,0 +1,308 @@
+{
+  "id": "united-european-gastroenterology-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "United European Gastroenterology Journal 投稿稿",
+    "en": "United European Gastroenterology Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊原著与综述投稿，含独立摘要页、主要结论要点及图表分件。",
+    "en": "For research and review submissions to this journal, including a separate abstract page, key summary and artwork files."
+  },
+  "reference": {
+    "label": "United European Gastroenterology Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20506414/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/united-european-gastroenterology-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "题页、摘要页及正文合为主稿，表格置末、图原件另交。返修时图摘须使用期刊正式PPT。",
+        "en": "Main includes title and abstract pages, tail tables and legends. Upload original figures and the official visual-abstract PPT at revision."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "visual-abstract-proof"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "visual-abstract-proof": {
+          "zh": "图形摘要核对稿",
+          "en": "Visual abstract proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "four-parts",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "五段",
+          "en": "Five sections"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        },
+        "four-parts": {
+          "zh": "四段",
+          "en": "Four sections"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著250词；可用五段式、四段式。综述100–150词，选普通。",
+        "en": "Research: 250 words; use the five- or four-part form. Reviews: 100–150 words, unstructured."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于40个字符。",
+        "en": "Fewer than 40 characters."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填写独立摘要字数。",
+        "en": "Enter the abstract word count."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "不含摘要、关键词、书目、图表题注及题页。",
+        "en": "Exclude abstract, keywords, references, legends and title-page content."
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数量",
+        "en": "Reference count"
+      },
+      "description": {
+        "zh": "原著不超过50条。",
+        "en": "Research articles: up to 50 references."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数量",
+        "en": "Table count"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "插图数量",
+        "en": "Figure count"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "key-summary-established",
+    "key-summary-findings",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "body-acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "permission",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "visual-abstract",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "body-acknowledgements"
+    ]
+  }
+}

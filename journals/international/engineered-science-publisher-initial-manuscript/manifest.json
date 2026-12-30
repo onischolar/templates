@@ -1,0 +1,182 @@
+{
+  "id": "engineered-science-publisher-initial-manuscript",
+  "name": {
+    "zh": "Engineered Science 系列期刊初稿",
+    "en": "Engineered Science Publisher Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于经核证的 Engineered Science 系列期刊初稿，图表随文，独立图摘、创新说明、投稿信和补材。",
+    "en": "Initial research manuscripts for verified Engineered Science Publisher journals, with inline artwork and separate graphical abstract, cover letter and supplement."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineered-science-publisher-initial-manuscript/references.csl",
+  "reference": {
+    "label": "Engineered Science Publisher Author Guidelines",
+    "url": "https://www.espublisher.com/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "cover",
+        "supplement",
+        "graphical-abstract",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "graphical-abstract": {
+          "zh": "图摘及创新说明",
+          "en": "Graphical abstract and innovative description"
+        },
+        "reviewers": {
+          "zh": "审稿人建议",
+          "en": "Suggested reviewers"
+        }
+      },
+      "description": {
+        "zh": "初投可用PDF，图表随文；图摘最多4×10厘米，创新说明20词以内。",
+        "en": "Initial PDF only. Inline artwork. Graphical abstract maximum 4 × 10 cm; innovative description up to 20 words."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "full",
+        "letter",
+        "review",
+        "account"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "研究论文",
+          "en": "Full Paper"
+        },
+        "letter": {
+          "zh": "研究简讯",
+          "en": "Communication / Letter"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "account": {
+          "zh": "个人论述",
+          "en": "Personal Account"
+        }
+      },
+      "description": {
+        "zh": "摘要上限依类型为200、100、250、150词；个人论述双倍行距。",
+        "en": "Abstract limit: 200, 100, 250, 150 words respectively. Personal Accounts use double spacing."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration",
+      "consent",
+      "registration",
+      "permission",
+      "conflicts",
+      "reviewer-suggestions",
+      "biography",
+      "dedication"
+    ],
+    "privateFields": []
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "registration",
+    "registration-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "graphical-abstract",
+    "innovative-description",
+    "reviewer-suggestions",
+    "biography",
+    "dedication"
+  ],
+  "requires": "0.19.10"
+}

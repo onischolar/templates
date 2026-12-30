@@ -1,0 +1,77 @@
+{
+  "id": "esp-today-submission",
+  "name": {
+    "zh": "《今日专门用途英语》投稿稿",
+    "en": "ESP Today manuscript"
+  },
+  "description": {
+    "zh": "适用于ESP Today研究论文，12pt简洁左齐、三级编号、APA6引文及冒号定位，作者简介末排。",
+    "en": "ESP Today research manuscripts: simple 12pt ragged-right text, numbered headings, APA 6 with colon locators and author biography."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "ESP Today Instructions to Authors",
+    "url": "https://esptodayjournal.org/esp_today_instructions.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/esp-today-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biography",
+    "correspondence",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-biography",
+      "correspondence"
+    ]
+  },
+  "requires": "0.19.0"
+}

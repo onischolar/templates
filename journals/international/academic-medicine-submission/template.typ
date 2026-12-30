@@ -15,12 +15,55 @@
   let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
   let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup()
   let alt-line(body,title)=block(width:100%,above:4pt,align(left,[*Alt text:* #let values=meaningful-alt(body,title); #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
-  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+  let noted-table(t, key) = {
+    let ncounter = counter("am-note-" + key)
+    {
+      show footnote: f => {
+        ncounter.step()
+        context {
+          let mark = numbering("a", ncounter.get().first())
+          [#super(mark)#metadata((key: key, mark: mark, body: f.body))<am-note>]
+        }
+      }
+      t
+    }
+    context for note in query(<am-note>).filter(x => x.value.key == key) {
+      block(width: 100%, [#super(note.value.mark) #note.value.body])
+    }
+  }
+  let alt-layout(p, key: "default")=if p.kind==table {
+    p.words; p.captions
+    noted-table(p.body, key)
+    if p.note != none { block(above: 0.35em, p.note) }
+    p.footnotes
+  } else if p.kind!=image {oni-figure-layout(p)} else {
     p.body
     p.captions
     alt-line(p.body,p.title)
     if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
     p.footnotes
+  }
+  // Native bare tables are produced inside engine contexts. Capture only the source table,
+  // then render the untouched table immediately after its source segment.
+  let noted-doc(v, key) = if v != none {
+    for (i,e) in v.at("children", default: (v,)).enumerate() {
+      let segment = key + "-" + str(i)
+      {
+        {
+          show figure.where(kind: table): f => context {
+            let p = oni-parts(f)
+            pdf.artifact([#metadata((segment: segment, parts: p, body: f.body))<am-native-table>])
+          }
+          show table: t => pdf.artifact([#metadata((segment: segment, parts: none, body: t))<am-native-table>])
+          e
+        }
+        context for (j,item) in query(<am-native-table>).filter(x => x.value.segment == segment).enumerate() {
+          let v = item.value
+          let table-key = segment + "-" + str(j)
+          if v.parts == none { noted-table(v.body, table-key) } else { alt-layout(v.parts, key: table-key) }
+        }
+      }
+    }
   }
   show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
@@ -43,7 +86,7 @@
       if not children.any(el => el.func() == heading and el.fields().at("depth", default: 0) == 1) {
         heading(level: level, numbering: none, title)
       }
-      item
+      noted-doc(item, k)
       parbreak()
     }
   }
@@ -80,9 +123,9 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 5pt, spacing: 7pt, justify: false)
   set math.equation(numbering: "(1)")
   show math.equation.where(block: true): set block(above: 16pt, below: 16pt)
-  show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
-  set footnote.entry(clearance: 18pt, gap: 5pt)
+  show footnote: f => h(0.25em) + [(#f.body)]
+  set footnote.entry(separator: none)
+  show footnote.entry: none
   let print-title(details: true) = {
     if meta.title != "" {
       block(width: 100%, below: 12pt, sticky: details and author-list.len() > 0,
@@ -159,7 +202,7 @@
       part("introduction", "Introduction")
       part("methods", "Methods")
       part("results", "Results")
-      if has("body") { slot("body"); parbreak() }
+      if has("body") { noted-doc(slot("body"), "body"); parbreak() }
       part("discussion", "Discussion")
       part("tables", "Tables")
       part("figure-legends", "Figure legends")
@@ -178,7 +221,7 @@
     part("introduction", "Introduction")
     part("methods", "Method")
     part("results", "Results")
-    if has("body") { slot("body"); parbreak() }
+    if has("body") { noted-doc(slot("body"), "body"); parbreak() }
     part("discussion", "Discussion")
     part("acknowledgements", "Acknowledgments", allow: named)
     part("funding", "Funding/Support", allow: named)
@@ -186,6 +229,11 @@
     part("ethical-approval", "Ethical approval")
     part("disclaimers", "Disclaimers")
     part("previous-presentations", "Previous presentations")
+    let das = if named { "data-availability" } else { "data-availability-blind" }
+    if has(das) { part(das, "Data availability") } else {
+      heading(numbering: none)[Data availability]
+      if named and get("data_availability_not_applicable", default: false) { [Reported as not applicable.]; parbreak() }
+    }
     print-references(fresh: true)
     part("tables", "Tables", fresh: true)
     part("figure-legends", "Figure legends", fresh: true)

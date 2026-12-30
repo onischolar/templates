@@ -1,0 +1,153 @@
+{
+  "id": "american-institute-of-mathematical-sciences-manuscript",
+  "name": {
+    "zh": "美国数学科学研究所期刊投稿稿",
+    "en": "American Institute of Mathematical Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于经官方统一指南核实的 AIMS 数学期刊初稿，含首面分类号、关键词、作者地址和字母序数字书目。",
+    "en": "Initial submissions to verified American Institute of Mathematical Sciences journals, with front-page author addresses, MSC and alphabetical numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-institute-of-mathematical-sciences-manuscript/references.csl",
+  "reference": {
+    "label": "AIMS Guide for Authors",
+    "url": "https://www.aimsciences.org/index/GuideforAuthors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "初稿含图表和附录，补材与投稿信另出。摘要建议250词，题名sentence case。",
+        "en": "Initial manuscript includes artwork and appendices. Supplement and cover letter separate. Sentence-case title; abstract about 250 words."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      }
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者",
+        "en": "Translator"
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication",
+      "translator"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "title-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

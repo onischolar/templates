@@ -1,0 +1,182 @@
+{
+  "id": "acupuncture-and-herbal-medicine-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Acupuncture and Herbal Medicine 原著投稿",
+    "en": "Acupuncture and Herbal Medicine Original Article"
+  },
+  "description": {
+    "zh": "适用于 Acupuncture and Herbal Medicine 原著，含题页声明、双倍行距、文末表与图题。",
+    "en": "Original articles for Acupuncture and Herbal Medicine, with title-page declarations, double spacing, end tables and legends."
+  },
+  "reference": {
+    "label": "AHM Guidelines for Authors",
+    "url": "https://journal.hep.com.cn/ahm/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acupuncture-and-herbal-medicine-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "sdc-methods",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含标题页、摘要、尾表和图题；原图、补材另交，完整稿显示全部。",
+        "en": "Main includes title page, abstract, end tables and figure legends. Figures and SDC are separate; complete shows all content."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "不计题名、摘要和参考文献。",
+        "en": "Exclude title, abstract and references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "作者确认无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflicts of interest."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资金支持",
+        "en": "No funding"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "作者确认无资金支持时勾选。",
+        "en": "Select only if the authors confirm no funding."
+      }
+    },
+    "ethics_not_required": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理批准不适用",
+        "en": "Ethics approval not required"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在正式判定本研究不需要伦理批准时勾选。",
+        "en": "Select only if ethics approval is not required for this study."
+      }
+    }
+  }
+}

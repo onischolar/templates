@@ -1,0 +1,149 @@
+{
+  "id": "international-journal-of-mathematics-and-computer-science-submission",
+  "name": {
+    "zh": "国际数学与计算机科学投稿",
+    "en": "International Journal of Mathematics and Computer Science Manuscript"
+  },
+  "description": {
+    "zh": "IJMCS 投稿，依据编辑部 TeX 稿样，首面分类号和关键词、双面版式及数字参考文献。",
+    "en": "IJMCS manuscript following the editor’s TeX model: first-page keywords and classifications, facing pages and numeric references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-mathematics-and-computer-science-submission/references.csl",
+  "reference": {
+    "label": "IJMCS Instructions to Authors and TeX template",
+    "url": "https://future-in-tech.net/Instruct.htm"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "原稿含图表附录；图件 EPS 原件由作者另交；补材可独立输出。",
+        "en": "Main manuscript, author copy, supplement or cover letter. Submit editable source and separate original EPS figures as required."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写主要 AMS (MOS) 数学分类号。",
+        "en": "Primary AMS (MOS) mathematics subject classification."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写次要 AMS (MOS) 数学分类号。",
+        "en": "Secondary AMS (MOS) mathematics subject classifications."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "用于奇数页页眉的短题名。",
+        "en": "Short title used in odd-page running heads."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      },
+      "description": {
+        "zh": "用于偶数页页眉的作者短名。",
+        "en": "Short author names used in even-page running heads."
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": {
+        "zh": "实际提交稿件日期，未确定可留空。",
+        "en": "Actual submission date; leave blank if not yet known."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "title-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,120 @@
+{
+  "id": "business-and-human-rights-journal-apa-submission",
+  "name": {
+    "en": "Business and Human Rights Journal (APA) manuscript",
+    "zh": "《商业与人权杂志》APA投稿稿"
+  },
+  "description": {
+    "en": "Business and Human Rights Journal scholarly articles using its APA citation option, separate title page and end artwork.",
+    "zh": "适用于《商业与人权杂志》选择APA引文的学术论文，独立题名页、文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Business and Human Rights Journal Style and Citation Guide (2026)",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/696f5535f826565480090c4b/BHRJ-Style-and-Citation-Guide-Jan-2026.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "APA citation option, 9,000–12,000 words; abstract ≤150 words, up to 5 keywords. Use the separate title page and anonymous manuscript.",
+        "zh": "APA引文路径，9000至12000词；摘要不超过150词，最多5关键词。题页另交，初稿开启匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "author-note",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "permissions",
+    "author-contributions",
+    "cover-letter",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-note",
+      "present-address",
+      "ai-declaration",
+      "ai-methods",
+      "permissions",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

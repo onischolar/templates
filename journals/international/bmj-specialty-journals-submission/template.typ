@@ -39,7 +39,7 @@
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
   }
   let sections = ()
-  let abs-parts = (("abstract-introduction", "Introduction"), ("abstract-background", "Background"), ("abstract-objective", "Objective"), ("abstract-methods", "Methods"), ("abstract-methods-and-analysis", "Methods and analysis"), ("abstract-measurements", "Measurements and Main Results"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"), ("abstract-conclusion", "Conclusion"),)
+  let abs-parts = (("abstract-introduction", "Introduction"), ("abstract-background", "Background"), ("abstract-objective", "Objective"), ("abstract-objectives", "Objectives"), ("abstract-methods", "Methods"), ("abstract-methods-and-analysis", "Methods and analysis"), ("abstract-measurements", "Measurements and Main Results"), ("abstract-results", "Results"), ("abstract-discussion", "Discussion"), ("abstract-conclusions", "Conclusions"), ("abstract-conclusion", "Conclusion"),)
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
   set document(title:meta.title,author:authors.map(a=>a.name))

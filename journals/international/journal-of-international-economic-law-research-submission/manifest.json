@@ -75,8 +75,8 @@
       "default": "manuscript",
       "setup": true,
       "description": {
-        "zh": "JIEL初稿正文含图表、复审另件；JFR主稿表在文末，附录另交。摘要少于200词。",
-        "en": "JIEL initial manuscript embeds artwork; revision uses separate art. JFR keeps final tables and separate appendices."
+        "en": "JIEL initial and IJLIT manuscripts embed artwork; JIEL revision separates artwork. JFR keeps final tables and separate appendices.",
+        "zh": "JIEL初稿及IJLIT主稿图表随文，JIEL复审另件；JFR表在文末，附录另交。"
       }
     },
     "word_count": {
@@ -115,7 +115,8 @@
       },
       "options": [
         "jiel",
-        "jfr"
+        "jfr",
+        "ijlit"
       ],
       "optionLabels": {
         "jiel": {
@@ -125,13 +126,17 @@
         "jfr": {
           "zh": "金融监管学刊（JFR）",
           "en": "Journal of Financial Regulation"
+        },
+        "ijlit": {
+          "en": "International Journal of Law and Information Technology",
+          "zh": "国际法律与信息技术学刊（IJLIT）"
         }
       },
       "default": "jiel",
       "setup": true,
       "description": {
-        "zh": "JFR主稿各表文末另页、图原位、附录并入独立补材；JIEL保原版。",
-        "en": "JFR places each table on a final page, artwork inline and appendices in the supplement; JIEL retains its original format."
+        "en": "JFR: tables at end, appendix separate. JIEL and IJLIT: inline artwork. IJLIT abstract ≤150 words, 5–10 keywords.",
+        "zh": "JFR表在文末、附录另交；JIEL及IJLIT图表随文。IJLIT摘要≤150词、5–10关键词。"
       }
     },
     "jel_codes": {
@@ -183,7 +188,8 @@
     "ethics-blind",
     "figure-legends",
     "supplementary-caption",
-    "data-references"
+    "data-references",
+    "author-details"
   ],
   "review": {
     "privateSlots": [
@@ -197,7 +203,8 @@
       "cover-letter",
       "author-contributions",
       "correspondence",
-      "ethics"
+      "ethics",
+      "author-details"
     ],
     "privateFields": [
       "telephone",

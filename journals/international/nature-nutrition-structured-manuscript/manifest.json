@@ -1,0 +1,284 @@
+{
+  "id": "nature-nutrition-structured-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Nature 营养医学结构摘要投稿稿",
+    "en": "Nature Nutrition Structured Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Nutrition & Diabetes 和 International Journal of Obesity 研究及综述投稿，含四段结构式摘要和独立图表。",
+    "en": "For Nutrition & Diabetes and International Journal of Obesity research and reviews, with structured abstracts and separate artwork."
+  },
+  "reference": {
+    "label": "Nutrition & Diabetes Guide to Authors",
+    "url": "https://www.nature.com/nutd/authors-and-referees/gta"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nature-nutrition-structured-manuscript/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名、正文、图说明；图及可编辑表格原件须另交，独立表件为核对版。图摘成品9×5厘米，300 dpi。",
+        "en": "Main: title, text, legends. Upload original figures and editable tables separately. Table PDF is a proof; graphical abstract 9 × 5 cm."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者完整地址、电话及邮箱。IJO 须提供完整邮寄地址及电话。",
+        "en": "Corresponding author’s contact details. IJO requires full postal address and telephone number."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "N&D 须填写50字符内短题名。IJO 可选。",
+        "en": "N&D requires a running title of up to 50 characters. Optional for IJO."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式投稿必须保留行号；仅为无障碍阅览副本关闭。",
+        "en": "Required for submission; turn off only for an accessible reading copy."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要形式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured abstract"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": {
+        "zh": "原著摘要最多300词，四段结构；简报和综述按目标刊须知使用普通摘要。",
+        "en": "Research: structured abstract up to 300 words. Choose standard for reviews and briefs requiring unstructured abstracts."
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "nutrition-diabetes",
+        "international-journal-of-obesity"
+      ],
+      "optionLabels": {
+        "nutrition-diabetes": {
+          "zh": "Nutrition & Diabetes",
+          "en": "Nutrition & Diabetes"
+        },
+        "international-journal-of-obesity": {
+          "zh": "International Journal of Obesity",
+          "en": "International Journal of Obesity"
+        }
+      },
+      "default": "nutrition-diabetes",
+      "setup": true,
+      "description": {
+        "zh": "两刊正文格式相同；N&D 的利益声明在投稿信与正文，IJO 在题名页与正文。",
+        "en": "Same manuscript layout. N&D: competing interests in cover and text; IJO: title page and text."
+      }
+    },
+    "show_keywords": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示关键词",
+        "en": "Show keywords"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "Nature 正刊不出版关键词；核对稿始终保留已填写内容。主稿可选择显示。",
+        "en": "Nature journals do not publish keywords. Complete proof retains supplied keywords; optionally show them in main."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "graphical-abstract",
+    "graphical-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

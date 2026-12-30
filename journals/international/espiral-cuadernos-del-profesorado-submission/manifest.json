@@ -1,0 +1,145 @@
+{
+  "id": "espiral-cuadernos-del-profesorado-submission",
+  "name": {
+    "en": "Espiral. Cuadernos del Profesorado manuscript",
+    "zh": "《Espiral 教师学报》投稿稿"
+  },
+  "description": {
+    "en": "Espiral. Cuadernos del Profesorado research articles and reviews with Spanish and English abstracts, inline figures and tables and APA 7.",
+    "zh": "适用于《Espiral 教师学报》研究与综述，西英双语摘要、正文图表及APA7。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Espiral Author Guidelines and manuscript templates",
+    "url": "https://ojs.ual.es/ojs/index.php/ESPIRAL/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Spanish and English abstracts 150–200 words each; up to five keywords per language; editable Word submission.",
+        "zh": "西、英摘要各150–200词，各至多5关键词；投稿须为可编辑Word文件。"
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Statement not selected",
+          "zh": "未选择声明"
+        },
+        "none": {
+          "en": "No conflicts declared",
+          "zh": "声明无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement-description",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "present-address"
+    ],
+    "privateFields": []
+  }
+}

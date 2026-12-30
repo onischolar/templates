@@ -1,0 +1,138 @@
+{
+  "id": "journal-of-human-resources-submission",
+  "name": {
+    "en": "Journal of Human Resources manuscript",
+    "zh": "《人力资源杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Human Resources initial and accepted research manuscripts, with Chicago author-date references and online appendix export.",
+    "zh": "适用于《人力资源杂志》研究初稿与录用稿，芝加哥著者年份引文及独立在线附录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-human-resources-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Human Resources Author Instructions",
+    "url": "https://jhr.msubmit.net/cgi-bin/main.plex?form_type=display_auth_instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Online appendix",
+          "zh": "在线附录"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Single-anonymous review keeps author names. Accepted submissions also need the editable manuscript and original charts.",
+        "zh": "初审为单匿名，稿件保留作者身份。录用后另需可编辑稿件与原图。"
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "en": "Initial line spacing",
+        "zh": "初稿行距"
+      },
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "en": "1.5 spacing (40-page limit)",
+          "zh": "1.5倍（40页上限）"
+        },
+        "double": {
+          "en": "Double spacing (50-page limit)",
+          "zh": "双倍（50页上限）"
+        }
+      },
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL分类号"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-note",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "author-note",
+      "present-address",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

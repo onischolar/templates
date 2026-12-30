@@ -1,0 +1,202 @@
+{
+  "id": "best-practice-research-clinical-obstetrics-gynaecology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Best Practice & Research Clinical Obstetrics & Gynaecology 投稿稿",
+    "en": "Best Practice & Research Clinical Obstetrics & Gynaecology Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊综述、原著及系统综述，含实践要点、研究议程和独立亮点。",
+    "en": "Review and research manuscripts with Practice Points, Research Agenda, structured or narrative abstract, and separate submission files."
+  },
+  "reference": {
+    "label": "Best Practice & Research Clinical Obstetrics & Gynaecology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/best-practice-and-research-clinical-obstetrics-and-gynaecology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/best-practice-research-clinical-obstetrics-gynaecology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "practice-points",
+    "research-agenda",
+    "summary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter",
+    "collaborators"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "collaborators"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿含题页和表，图件、亮点、图摘及补材分别提交。",
+        "en": "Main includes title details and tables. Artwork, highlights, graphical abstract and supplement have separate exports."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "总字数，包含参考文献。",
+        "en": "Total word count including references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "original",
+        "systematic"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        }
+      },
+      "description": {
+        "zh": "综述7000词、原著5000词；此处不自动删减。",
+        "en": "Review: up to 7,000 words; original research: up to 5,000 words. No automatic truncation."
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册平台和试验编号，适用时填写。",
+        "en": "Registry and trial registration number, when applicable."
+      }
+    }
+  }
+}

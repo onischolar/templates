@@ -1,0 +1,123 @@
+{
+  "id": "international-and-comparative-law-quarterly-submission",
+  "name": {
+    "en": "International & Comparative Law Quarterly manuscript",
+    "zh": "《国际法与比较法季刊》投稿稿"
+  },
+  "description": {
+    "en": "International & Comparative Law Quarterly research and short articles with its house legal footnotes and separate supplement.",
+    "zh": "适用于《国际法与比较法季刊》研究论文与短文，本刊法学页下注和独立补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-and-comparative-law-quarterly-submission/citation.csl",
+  "reference": {
+    "label": "ICLQ Instructions and Style Guide",
+    "url": "https://www.cambridge.org/core/journals/international-and-comparative-law-quarterly/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Articles ≤15,000 words, short articles ≤8,000 including footnotes; 150–250-word abstract and 5–10 keywords. Initial review is anonymous.",
+        "zh": "长文不超过15000词，短文8000词，均含脚注；摘要150至250词及5至10个关键词。初投稿开启匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿信"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "参考文献核对稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count including footnotes.",
+        "zh": "稿件总词数，含脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-legends",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "permissions",
+    "present-address",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-disclosure",
+      "ai-methods",
+      "permissions",
+      "present-address",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "journal-of-academic-language-and-learning-submission",
+  "name": {
+    "zh": "《学术语言与学习杂志》投稿稿",
+    "en": "Journal of Academic Language and Learning manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文，按官方Word样张A4、11pt、原位图表及APA7，具名与盲审。",
+    "en": "Regular JALL articles following the official Word layout: A4, 11pt single spacing, inline artwork, APA 7, double-anonymous review."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "JALL Author Guidelines and Article Template",
+    "url": "https://journal.aall.org.au/index.php/jall/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "ai_review_confirmed": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认已复核AI内容",
+        "en": "Confirm AI review"
+      },
+      "default": false,
+      "description": {
+        "zh": "已复核所有AI内容、按需编辑并承担全文责任后勾选。",
+        "en": "Confirm only after reviewing all AI-generated content, editing as needed and accepting responsibility."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "ethics-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "copyright",
+    "copyright-blind",
+    "appendix",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "conflicts",
+      "ai-declaration",
+      "copyright"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,182 @@
+{
+  "id": "the-journal-of-physiology-research-submission",
+  "name": {
+    "en": "The Journal of Physiology research manuscript",
+    "zh": "《生理学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "The Journal of Physiology research articles, inline initial manuscript and revised article with separate artwork.",
+    "zh": "适用《生理学杂志》研究论文，初稿随文图表，返修独立图件、附加信息及首作者简介。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "The Journal of Physiology — Information for Authors",
+    "url": "https://jp.msubmit.net/cgi-bin/main.plex?form_type=display_requirements"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-journal-of-physiology-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "title-page",
+        "graphical-abstract",
+        "author-profile"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript (inline figures and tables)",
+          "zh": "初投稿（随文图表）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "graphical-abstract": {
+          "en": "Abstract figure",
+          "zh": "摘要图"
+        },
+        "revision": {
+          "en": "Revised manuscript (separate figures)",
+          "zh": "返修稿（图件另交）"
+        },
+        "author-profile": {
+          "en": "First author profile",
+          "zh": "首作者简介"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial includes inline artwork. Revision contains end tables, captions and additional information; figures and profile are separate.",
+        "zh": "初稿随文图表；返修含文末表、图题及附加信息，图件与作者简介另交。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title no longer than 70 characters.",
+        "zh": "不超过70字符的短标题。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the study received no funding.",
+        "zh": "仅确实未获资助时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "ai-declaration",
+      "preprint-note",
+      "author-biography",
+      "author-portrait"
+    ]
+  },
+  "slotOrder": [
+    "key-points",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "graphical-toc-summary",
+    "graphical-abstract",
+    "preprint-note",
+    "author-biography",
+    "author-portrait",
+    "translational-perspective",
+    "supporting-description"
+  ],
+  "requires": "0.19.0"
+}

@@ -7,20 +7,21 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
+  let sor=g("journal_profile",d:"custom")=="sociological-review"
   let named=not meta.is_blind and mode in ("title","complete","cover","biography", "manuscript")
   let authors=if named{meta.authors}else{()}
-  let artwork-separate=g("separate_artwork",d:false) and mode=="manuscript"
-  let figures-separate=(artwork-separate or g("separate_figures_only",d:false)) and mode=="manuscript"
+  let artwork-separate=not sor and g("separate_artwork",d:false) and mode=="manuscript"
+  let figures-separate=(artwork-separate or sor or g("separate_figures_only",d:false)) and mode=="manuscript"
   let bio-separate=g("biography_separate",d:false)
-  let all-decl=g("required_declarations",d:false)
-  let conflict-end=g("conflicts_before_references",d:false)
+  let all-decl=sor or g("required_declarations",d:false)
+  let conflict-end=not sor and g("conflicts_before_references",d:false)
   let conflict-value()=if named and available("conflicts"){s("conflicts")}else{s("anonymous-conflicts")}
-  let abstract-separate=g("separate_abstract",d:false) and mode=="manuscript"
-  let ai-cover=g("ai_on_cover",d:false)
-  let ai-methods=g("ai_in_methods",d:false) and not ai-cover
+  let abstract-separate=not sor and g("separate_abstract",d:false) and mode=="manuscript"
+  let ai-cover=not sor and g("ai_on_cover",d:false)
+  let ai-methods=not sor and g("ai_in_methods",d:false) and not ai-cover
   let ai-value()=if named and available("ai-declaration"){s("ai-declaration")}else{s("anonymous-ai-declaration")}
   let wordcount()=if has(g("word_count")){block([Word count: #g("word_count")])}
-  let inline-notes=g("inline_notes",d:true) and mode!="complete"
+  let inline-notes=not sor and g("inline_notes",d:true) and mode!="complete"
   show footnote:f=>if inline-notes{[(Note: #f.body)]}else{f}
   set footnote.entry(separator:none) if inline-notes
   show footnote.entry:e=>if not inline-notes{e}
@@ -73,13 +74,13 @@
       block(strong(a.name))
       let units=a.affiliation_list.map(u=>u.at("name",default:"")).filter(has)
       if units.len()>0{block(units.join("; "))}
-      for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#label: #v])}}
+      for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:"")),("Present address",a.at("present_address",default:""))){if has(v){block([#label: #v])}}
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
   }
   let declarations()=if named{
     sect("Author note","author-note")
-    sect("Acknowledgments","acknowledgements")
+    if sor and available("writing-assistance"){heading(numbering:none)[Acknowledgments];s("acknowledgements");parbreak();s("writing-assistance");parbreak()}else{sect("Acknowledgments","acknowledgements")}
     sect("Author contributions","author-contributions")
     if all-decl or ("ethics","consent-participate","consent-publication","conflicts","funding","data-availability").any(available){heading(numbering:none)[Statements and Declarations]}
     for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),(if g("conflict_heading",d:"declaration")=="conflicts"{"Conflicts of Interest"}else{"Declaration of conflicting interest"},"conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
@@ -215,12 +216,14 @@
           block(width:100%,above:24pt,below:15.6pt,sticky:true,align(center,strong([Appendix#if cuts.len()>1{[ #letter]}#if has(h.body) and h.body!=[Appendix]{linebreak();h.body}])))
         }
         if cuts.len()==0 and not export{heading(level:1,[Appendix])}
-        flow(if export{remove-text-notes(pieces.slice(start,stop).join())}else{pieces.slice(start,stop).join()})
+        let content=if export{remove-text-notes(pieces.slice(start,stop).join())}else{pieces.slice(start,stop).join()}
+        if sor and (export or mode=="manuscript"){capture(content,source-only:export,tables:export and mode=="tables",images:mode!="tables")}
+        else{flow(content)}
       }
     }
   }
   if mode=="title"{titlepage()}
-  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter");if ai-cover{if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}}}
+  else if mode=="cover"{if named{title();sect("Cover letter","cover-letter");if sor{sect("Writing assistance","writing-assistance")};if ai-cover or sor{if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}}}}
   else if mode=="abstract"{abs()}
   else if mode=="biography"{title();if named{sect("Author biography","author-biography")}}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");if available("supplement"){refs()}}
@@ -228,6 +231,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
     capture({s("body");s("tables");s("figures")},source-only:true,tables:mode=="tables",images:mode=="figures")
+    if sor{appendix(export:true)}
     if mode=="figures"{deferred(image,break-first:false)}else{deferred(table,break-first:false)}
   }
   else{
@@ -246,7 +250,7 @@
     if available("appendix"){pagebreak(weak:true);appendix()}
     if mode=="complete"{
       if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
-      if named and available("cover-letter"){pagebreak(weak:true);sect("Cover letter","cover-letter")}
+      if named and (available("cover-letter") or (sor and available("writing-assistance"))){pagebreak(weak:true);sect("Cover letter","cover-letter");if sor{sect("Writing assistance","writing-assistance")}}
     }else{
       if available("supplement"){notice([Supplementary material is supplied separately.])}
     }

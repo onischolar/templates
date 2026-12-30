@@ -1,0 +1,109 @@
+{
+  "id": "international-journal-of-serious-games-submission",
+  "name": {
+    "zh": "《严肃游戏国际期刊》投稿稿",
+    "en": "International Journal of Serious Games manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊论文，官定A4单栏、摘要关键词并排、IEEE参考文献，支持独立题名页与投稿信。",
+    "en": "IJSG articles in the official single-column A4 layout with abstract/keyword panel, IEEE references, separate title page and cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "IJSG Submission Guidelines and Word Template",
+    "url": "https://journal.seriousgamessociety.org/index.php/IJSG/announcement/view/4"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "cover-letter",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "cover-letter",
+    "permissions",
+    "unpublished-citations",
+    "previous-submissions",
+    "submission-confirmation",
+    "prior-work",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "cover-letter",
+      "permissions",
+      "unpublished-citations",
+      "previous-submissions",
+      "submission-confirmation",
+      "prior-work"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -95,7 +95,7 @@
   let ident() = {
     set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
     for a in authors {
-      block(width:100%,sticky:true,strong(a.name))
+      block(width:100%,sticky:true,[#strong(a.name)#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]);if has(a.at("note",default:"")){block(a.note)}
       let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
       for field in (units.join("; "),a.at("address",default:""),a.at("email",default:""),a.at("phone",default:""),a.at("orcid",default:"")) {
         if has(field) {block(field)}

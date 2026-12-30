@@ -61,6 +61,7 @@
       if a.at("corresponding",default:false){block(width:100%,[Corresponding author])}
       for k in ("address","email","phone","fax","orcid"){if has(a.at(k,default:"")){block(width:100%,a.at(k))}}
     }
+    field([Author positions and roles],"author-details")
     field([Contact details],"contact-details")
     field([Present address details],"present-address")
   }

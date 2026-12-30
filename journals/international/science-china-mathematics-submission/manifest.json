@@ -1,0 +1,141 @@
+{
+  "id": "science-china-mathematics-submission",
+  "name": {
+    "zh": "中国科学：数学（英文）投稿",
+    "en": "Science China Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "《中国科学：数学》英文投稿，A4 单栏10磅单倍行距，MSC、正文图表及字母序数字书目。",
+    "en": "Science China Mathematics submissions with A4 single-column 10-point text, inline artwork, MSC and alphabetically numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-china-mathematics-submission/references.csl",
+  "reference": {
+    "label": "Science China Mathematics - author instructions",
+    "url": "https://files.sciengine.com/gridfs/2011264108027969536/SciChinaMath-Information-for-Authors-2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement",
+        "related-researchers"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "related-researchers": {
+          "zh": "相关研究者",
+          "en": "Related researchers"
+        }
+      },
+      "description": {
+        "zh": "图表随文；摘要不引文献；引言不用小标题。投稿信和相关研究者名单另出。",
+        "en": "Inline artwork. No citations in abstract or introduction subheadings. Cover letter and related researchers separate."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 主要分类号。",
+        "en": "Primary MSC 2020 subject code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 次要分类号。",
+        "en": "Secondary MSC 2020 subject codes."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Article",
+        "Review",
+        "Brief report"
+      ],
+      "default": "Article",
+      "setup": true,
+      "description": {
+        "zh": "文章、综述或快报；题名≤20词，关键词3—8个，不以网页或网站为正式参考文献。",
+        "en": "Article, Review, Brief report; title ≤20 words, 3–8 keywords. Websites and homepages are not accepted as references."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "related-researchers"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "title-note",
+      "contact-details",
+      "related-researchers"
+    ]
+  },
+  "requires": "0.19.0"
+}

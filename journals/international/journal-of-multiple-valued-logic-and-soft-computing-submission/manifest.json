@@ -1,0 +1,181 @@
+{
+  "id": "journal-of-multiple-valued-logic-and-soft-computing-submission",
+  "name": {
+    "zh": "Journal of Multiple-Valued Logic and Soft Computing 投稿稿",
+    "en": "Journal of Multiple-Valued Logic and Soft Computing"
+  },
+  "description": {
+    "zh": "本刊 TeX 规范窄版稿与双倍行距审阅稿，含符号脚注、术语表及全部作者数字书目。",
+    "en": "Journal-specific narrow typeset manuscripts and double-spaced review copies, with symbolic notes, nomenclature and complete-author numbered references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-multiple-valued-logic-and-soft-computing-submission/references.csl",
+  "reference": {
+    "label": "MVLSC Notes for Contributors",
+    "url": "https://www.oldcitypublishing.com/journals/mvlsc-home/mvlsc-notes-for-contributors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "description": {
+        "zh": "正文图表随文；摘要100–150词，关键词6–12个，资助列致谢。",
+        "en": "Inline artwork; abstract 100–150 words, six to twelve keywords, grant support in acknowledgments."
+      },
+      "setup": true
+    },
+    "layout": {
+      "type": "string",
+      "default": "typeset",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "options": [
+        "typeset",
+        "review"
+      ],
+      "optionLabels": {
+        "typeset": {
+          "zh": "期刊窄版",
+          "en": "Journal typeset layout"
+        },
+        "review": {
+          "zh": "双倍行距稿",
+          "en": "Double-spaced review manuscript"
+        }
+      },
+      "description": {
+        "zh": "期刊窄版按官方152×228毫米，审阅稿为双倍行距。",
+        "en": "The official narrow 152 × 228 mm layout or a double-spaced review manuscript."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Abbreviated title"
+      },
+      "description": {
+        "zh": "最多35字符，用于奇数页页眉。",
+        "en": "Up to 35 characters for the recto running head."
+      },
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running author names"
+      },
+      "description": {
+        "zh": "偶数页页眉使用作者姓或首作者姓加et al.，请按原姓名填写。",
+        "en": "For the verso head, enter author family names or lead author's family name followed by et al."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration",
+      "consent",
+      "registration",
+      "permission",
+      "conflicts"
+    ],
+    "privateFields": [
+      "short_authors"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "registration",
+    "registration-blind",
+    "permission",
+    "permission-blind",
+    "nomenclature",
+    "bibliography",
+    "supplementary",
+    "cover-letter"
+  ],
+  "requires": "0.19.10"
+}

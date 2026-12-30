@@ -1,0 +1,197 @@
+{
+  "id": "engineering-agriculture-research-submission",
+  "name": {
+    "en": "ENGINEERING Agriculture research article",
+    "zh": "ENGINEERING Agriculture 研究论文（工程·农业）"
+  },
+  "description": {
+    "en": "ENGINEERING Agriculture (formerly Frontiers of Agricultural Science and Engineering) research manuscripts.",
+    "zh": "适用 ENGINEERING Agriculture（原 Frontiers of Agricultural Science and Engineering）研究论文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineering-agriculture-research-submission/citation.csl",
+  "reference": {
+    "label": "ENGINEERING Agriculture — Guidelines for Authors",
+    "url": "https://journal.hep.com.cn/fase/EN/guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes highlights and end captions/tables. Original figures, graphical abstract, supporting material and cover are separate.",
+        "zh": "主稿含亮点、文末图题及表格；原图、图文摘要、补材与投稿信独立提交。"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "en": "Continuous line numbers required for submission; turn off for accessible reading proof only.",
+        "zh": "投稿需连续行号；无障碍阅读核对时可关闭。"
+      },
+      "default": true,
+      "setup": false
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 80 characters.",
+        "zh": "不超过80字符。"
+      },
+      "default": "",
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "联系电话"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "highlights",
+    "abstract",
+    "notation",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "ethics",
+    "ethics-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "graphical-abstract",
+    "supporting-information",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "suggested-reviewers",
+      "ethics"
+    ]
+  },
+  "requires": "0.18.4"
+}

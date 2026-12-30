@@ -253,6 +253,33 @@
         "zh": "须知要求在正文方法部分披露 AI 使用时开启；匿名稿仅印匿名 AI 声明。",
         "en": "Enable when the statement belongs in Methods. Anonymous manuscripts use only the anonymized statement."
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊版式",
+        "en": "Journal profile"
+      },
+      "default": "custom",
+      "setup": true,
+      "options": [
+        "custom",
+        "sociological-review"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自选版式",
+          "en": "Custom layout"
+        },
+        "sociological-review": {
+          "zh": "The Sociological Review",
+          "en": "The Sociological Review"
+        }
+      },
+      "description": {
+        "zh": "社会学评论预设：独立图件、页脚注释、六声明。评审稿按须知处理自引。",
+        "en": "Sociological Review: separate images, native footnotes, six declarations. Anonymize self-citations in the review manuscript."
+      }
     }
   },
   "slotOrder": [
@@ -282,7 +309,8 @@
     "anonymous-ai-declaration",
     "cover-letter",
     "author-biography",
-    "anonymous-conflicts"
+    "anonymous-conflicts",
+    "writing-assistance"
   ],
   "review": {
     "privateSlots": [
@@ -298,7 +326,8 @@
       "consent-publication",
       "ai-declaration",
       "cover-letter",
-      "author-biography"
+      "author-biography",
+      "writing-assistance"
     ]
   }
 }

@@ -63,7 +63,7 @@
     if has(s("abstract")){block[Abstract]}
     if has(s("abstract-translated")){block[Translated abstract]}
     if has(s("lay-summary")){block[Lay summary]}
-    if has(s("teaser")){block[Teaser]}
+    if has(s("teaser")){block[Teaser text]}
     let n=0
     for e in nodes("body"){
       if e.func()==heading{
@@ -80,13 +80,17 @@
       if art.any(x=>x.kind==image){block[Figures]}
     }
   }
+  let front-section(k,title)=if has(s(k)){
+    pagebreak(weak:true)
+    section(k,title)
+  }
   let front()={
-    section("abstract",[Abstract])
+    front-section("abstract",[Abstract])
     if has(g("clinical_registration")){block([Trial registration: #g("clinical_registration")])}
-    section("abstract-translated",[Translated abstract])
+    front-section("abstract-translated",[Translated abstract])
     if meta.keywords_list.len()>0{block([_Keywords:_ #meta.keywords_list.join(", ")])}
-    section("lay-summary",[Lay summary])
-    section("teaser",[Teaser])
+    front-section("lay-summary",[Lay summary])
+    front-section("teaser",[Teaser text])
   }
   let chapters()={
     counter(heading).update(0)
@@ -196,9 +200,12 @@
   if mode=="supplement"{title();section("supporting-information",[Supporting information]);section("supplementary",[Supplementary material]);return}
   if mode=="graphical-abstract"{title();section("graphical-abstract",[Graphical abstract]);return}
   if mode in ("figures","tables"){capture-art(source(),source-only:true);deferred(if mode=="figures"{image}else{table});return}
+  set page(numbering:none)
   if mode=="complete"{title-page();pagebreak(weak:true)}else{title();if named{author-info();statements()}}
   contents-list()
   pagebreak(weak:true)
+  set page(numbering:"1",number-align:top+right)
+  counter(page).update(1)
   endnote-content(capture-art({front();chapters()}))
   refs()
   endnotes()

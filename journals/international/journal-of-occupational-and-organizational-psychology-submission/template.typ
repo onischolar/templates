@@ -79,7 +79,7 @@
   let keys()=if meta.keywords_list.len()>0{block(width:100%,above:12pt,below:12pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
   let author-block()=if named{
     for a in authors{
-      block(strong(a.name))
+      block([#strong(a.name)#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]);if has(a.at("note",default:"")){block(a.note)}
       let units=a.affiliation_list.map(u=>u.at("name",default:"")).filter(has)
       if units.len()>0{block(units.join("; "))}
       for (label,v) in (("Address",a.at("address",default:"")),("Telephone",a.at("phone",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){if has(v){block([#label: #v])}}

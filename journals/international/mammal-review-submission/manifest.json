@@ -1,0 +1,209 @@
+{
+  "id": "mammal-review-submission",
+  "name": {
+    "en": "Mammal Review manuscript",
+    "zh": "《哺乳动物评论》投稿稿"
+  },
+  "description": {
+    "en": "Mammal Review reviews, predictive reviews, perspectives and practice insights with separate title page, figures and graphical abstract.",
+    "zh": "适用《哺乳动物评论》综述、预测性综述、观点及实践见解，标题页、原图与摘要图另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Mammal Review — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652907/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mammal-review-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript (separate figures)",
+          "zh": "投稿主稿（图件另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "graphical-abstract": {
+          "en": "Abstract figure",
+          "zh": "摘要图"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Submit the title page named and main manuscript anonymous; supply figures, supplementary material and graphical abstract separately.",
+        "zh": "具名标题页、匿名主稿分别导出；原图、补材、摘要图另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running head up to 50 characters.",
+        "zh": "不超过50字符的短标题。"
+      }
+    },
+    "word_count_including": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count including references",
+        "zh": "含参考文献字数"
+      },
+      "description": {
+        "en": "Whole main manuscript including references.",
+        "zh": "主稿含参考文献字数。"
+      }
+    },
+    "word_count_excluding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count excluding references",
+        "zh": "不含参考文献字数"
+      },
+      "description": {
+        "en": "Whole main manuscript excluding references.",
+        "zh": "主稿不含参考文献字数。"
+      }
+    },
+    "graphical_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Graphical abstract title",
+        "zh": "摘要图题名"
+      },
+      "description": {
+        "en": "Optional shorter title for the graphical abstract.",
+        "zh": "摘要图可用较短题名。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Review",
+      "options": [
+        "Review",
+        "Predictive Review",
+        "Perspective",
+        "Practice Insights",
+        "Comment"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; turn off only for an accessible reading proof.",
+        "zh": "投稿需连续行号；无障碍阅读核对时可关闭。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "abstract-other-language",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "supporting-description",
+    "graphical-abstract",
+    "graphical-summary",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "requires": "0.19.0"
+}

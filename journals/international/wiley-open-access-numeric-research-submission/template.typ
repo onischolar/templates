@@ -63,6 +63,7 @@
       a.name
       parbreak()
       for u in units(a) {u;parbreak()}
+      if has(a.at("address",default:"")) {pair([Mailing address],a.address)}
       if has(a.at("email",default:"")) {pair(if a.at("corresponding",default:false) {[Correspondence]}else{[Email]},a.email)}
       if has(a.at("orcid",default:"")) {pair([ORCID],a.orcid)}
       if has(a.at("present_address",default:"")) {pair([Present address],a.present_address)}

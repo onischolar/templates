@@ -1,0 +1,249 @@
+{
+  "id": "british-journal-of-pharmacology-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "British Journal of Pharmacology 原著",
+    "en": "British Journal of Pharmacology Research Article"
+  },
+  "description": {
+    "zh": "适用于 British Journal of Pharmacology 原著初稿及修回，含四段摘要、要点、统计小节及独立图表。",
+    "en": "Research articles for British Journal of Pharmacology, initial and revision, with four-part abstract, key points and statistics."
+  },
+  "reference": {
+    "label": "BJP Author Guidelines",
+    "url": "https://bpspubs.onlinelibrary.wiley.com/hub/journal/14765381/author-guidelines.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-points-known",
+    "key-points-new",
+    "key-points-clinical",
+    "body",
+    "introduction",
+    "methods",
+    "statistical-analysis",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "transparency",
+    "transparency-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "preregistration",
+      "author-contributions",
+      "conflict-of-interest",
+      "transparency",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "joint_author_note",
+      "trial_registry",
+      "trial_registration_number"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "graphical",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整初稿／核对稿",
+          "en": "Complete initial/review manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revised main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "完整初稿；修回主稿和独立图表、图题、图形摘要及补材。",
+        "en": "Complete initial manuscript; revised main plus separate tables, figures, legends, graphical abstract and supplement."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "不计摘要、方法、参考文献、图题。",
+        "en": "Exclude abstract, Methods, references and figure legends."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "joint_author_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同作者说明",
+        "en": "Joint authorship note"
+      },
+      "description": {
+        "zh": "写明共同第一或共同资深作者姓名。",
+        "en": "Identify the co-first or co-senior authors by name."
+      }
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册平台",
+        "en": "Trial registry"
+      }
+    },
+    "trial_registration_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration number"
+      }
+    },
+    "stats_compliance": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "统计规范确认",
+        "en": "Statistical guidance compliance"
+      },
+      "description": {
+        "zh": "确认符合BJP统计规范后勾选，并在统计小节引用 Curtis 等（2025）。",
+        "en": "Select only if compliant with BJP design and analysis guidance. Cite Curtis et al. (2025) in the statistics text."
+      }
+    },
+    "preregistration_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "研究预注册",
+        "en": "Study preregistration"
+      },
+      "options": [
+        "unspecified",
+        "with-plan",
+        "without-plan",
+        "not-registered"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "with-plan": {
+          "zh": "含分析计划",
+          "en": "With analysis plan"
+        },
+        "without-plan": {
+          "zh": "不含分析计划",
+          "en": "Without analysis plan"
+        },
+        "not-registered": {
+          "zh": "未预注册",
+          "en": "Not preregistered"
+        }
+      },
+      "description": {
+        "zh": "按研究真实情况选择，文字声明优先。",
+        "en": "Record the study registration status; written disclosure takes precedence."
+      }
+    }
+  }
+}

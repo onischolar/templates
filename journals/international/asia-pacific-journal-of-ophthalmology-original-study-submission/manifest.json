@@ -1,0 +1,166 @@
+{
+  "id": "asia-pacific-journal-of-ophthalmology-original-study-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Asia-Pacific Journal of Ophthalmology 原著",
+    "en": "Asia-Pacific Journal of Ophthalmology Original Study"
+  },
+  "description": {
+    "zh": "适用于获邀或预询获批后的原著正式稿，五段摘要、编号正文、独立表图。",
+    "en": "Original Studies invited by APJO or approved after inquiry: five-part abstract, numbered sections and separate artwork."
+  },
+  "reference": {
+    "label": "APJO Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/asia-pacific-journal-of-ophthalmology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-journal-of-ophthalmology-original-study-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "figure-permission",
+    "figure-permission-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "previous-review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "figure-permission",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "previous-review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "joint_first_authors"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充数字内容",
+          "en": "Supplemental Digital Content"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "description": {
+        "zh": "正式主稿不含表图，文末保留图题；完整稿可核对全部内容。",
+        "en": "Main excludes artwork and tables with legends retained; complete includes all material. Independent title and artwork files."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "不计题名、摘要和参考文献。",
+        "en": "Exclude title, abstract and references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "joint_first_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Joint first authors"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写两位共同第一作者姓名，仅在明确共同第一时填。",
+        "en": "Name the two co-first authors only where expressly applicable."
+      }
+    }
+  }
+}

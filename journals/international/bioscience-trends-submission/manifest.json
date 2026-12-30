@@ -1,0 +1,190 @@
+{
+  "id": "bioscience-trends-submission",
+  "name": {
+    "en": "BioScience Trends manuscript",
+    "zh": "《生物科学趋势》投稿稿"
+  },
+  "description": {
+    "en": "BioScience Trends original articles and reviews with numbered sections, separate title and abstract pages, end tables and figure legends.",
+    "zh": "适用《生物科学趋势》原创论文与综述，题页、摘要页独立，编号章节及文末表和图题。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "BioScience Trends — Guide for Authors",
+    "url": "https://www.biosciencetrends.com/guideforauthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bioscience-trends-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "title-page",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (end tables and captions)",
+          "zh": "投稿主稿（文末表和图题）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendices"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes end tables and figure legends. Figures, appendix, cover letter and supplementary material may be exported separately.",
+        "zh": "主稿含文末表及图题；可独立导出图、附录、投稿信和补充数据。"
+      }
+    },
+    "no_competing_interests": {
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "en": "Select only when all authors have no conflicts to declare.",
+        "zh": "仅全部作者无利益冲突时选择。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记机构及编号，列于标题页。",
+        "en": "Registry name and registration number, printed on the title page."
+      }
+    },
+    "abbreviated_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abbreviated names",
+        "zh": "作者缩写"
+      },
+      "description": {
+        "en": "Abbreviated author names in order, for example Smith JA, Lee B.",
+        "zh": "依次填写作者姓名缩写，如 Smith JA, Lee B。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review"
+      ],
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "研究论文"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Ordinary original article or review manuscript.",
+        "zh": "普通原创论文或综述。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "methods-consent",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "methods-consent",
+    "methods-consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "requires": "0.19.0"
+}
