@@ -189,15 +189,17 @@
     let body=s("body")
     if not present("ai-declaration"){body;return}
     let children=if body!=none and body.has("children"){body.children}else{(body,)}
-    let i=children.position(x=>x!=none and x.func()==heading and lower(number-text(x.body)).contains("method"))
-    if i==none{body;heading(numbering:none)[Methods – AI disclosure];s("ai-declaration")}
+    let ai-label=if meta.lang_code=="fr"{[Utilisation de l’IA]}else{[AI disclosure]}
+    let i=children.position(x=>x!=none and x.func()==heading and {let title=lower(number-text(x.body));title.contains("method") or title.contains("méthod") or title.contains("research design") or title.contains("conception de la recherche")})
+    if i==none{body;heading(numbering:none,if meta.lang_code=="fr"{[Méthodes – utilisation de l’IA]}else{[Methods – AI disclosure]});s("ai-declaration")}
     else{
       let h=children.at(i)
       let level=h.at("depth",default:h.at("level",default:1))
       let e=range(i+1,children.len()).find(j=>children.at(j)!=none and children.at(j).func()==heading and children.at(j).at("depth",default:children.at(j).at("level",default:1))<=level)
       let end=if e==none{children.len()}else{e}
       children.slice(0,end).join()
-      section("AI disclosure","ai-declaration")
+      block(width:100%,sticky:true,strong(ai-label))
+      s("ai-declaration");parbreak()
       children.slice(end).join()
     }
   }

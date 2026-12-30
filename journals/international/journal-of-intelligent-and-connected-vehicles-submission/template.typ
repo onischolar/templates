@@ -13,7 +13,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(width:612pt,height:808pt,margin:(top:36.85pt,bottom:36.85pt,x:42.55pt),numbering:"1",number-align:bottom+center)
   set text(font:("Palatino Linotype",)+latin-serif,size:9.5pt,top-edge:1em,bottom-edge:0pt,lang:"en")
-  set par(first-line-indent:(amount:8.35pt,all:false),justify:true,leading:12.35pt,spacing:0pt)
+  set par(first-line-indent:(amount:8.35pt,all:false),justify:true,leading:12.35pt,spacing:12.35pt)
   set heading(numbering:"1.1.")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(justify:false,first-line-indent:0pt)

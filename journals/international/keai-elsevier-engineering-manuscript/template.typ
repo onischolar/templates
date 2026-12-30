@@ -184,7 +184,7 @@
         block(width:100%,breakable:true,{
           if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
           else if f.caption!=none{block(width:100%,sticky:true,f.caption)}
-          text(style:"italic",[Figure supplied as a separate artwork file.])
+          block(above:3pt,text(style:"italic",[Figure supplied as a separate artwork file.]))
         })
       }else{f}
     }

@@ -8,6 +8,7 @@
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "manuscript")
+  let jzser=get("format_profile",default:"standard")=="jzser"
   let revision=mode=="revision"
   let initial=mode=="manuscript"
   let named = not meta.is_blind
@@ -108,6 +109,7 @@
   }
   show footnote.entry:f=>context {if not query(<export-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<export-hidden-note>).any(m=>m.value==f.note.location()){f}}
   let table-body(body)=context {
+    let saved-notes=counter(footnote).get()
     let start=here()
     counter("export-table-note").update(0)
     {
@@ -125,15 +127,16 @@
         block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
       }
     }
+    counter(footnote).update(saved-notes)
   }
-  show: if get("line_numbers",default:true){body=>body}else{oni-figures.with(layout:p=>if p.kind==table{
+  show: oni-figures.with(layout:p=>if p.kind==table{
     p.words
     if p.above{p.captions;v(7pt,weak:true)}
     table-body(p.body)
     if not p.above{v(7pt,weak:true);p.captions}
     if p.note!=none{block(width:100%,above:4pt,p.note)}
     p.footnotes
-  }else{oni-figure-layout(p)})}
+  }else{oni-figure-layout(p)})
   let separate-art(kind, legends:false)=context {
     for (i,x) in query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
       let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
@@ -196,6 +199,7 @@
   }else{
     title-line()
     author-line()
+    if jzser{field("running_head","Running head:")}
     if named{field("correspondence_address","Correspondence address:");slot("correspondence");parbreak()}
     part("abstract","Abstract")
     if meta.keywords_list.len()>0{[*Keywords:* #meta.keywords_list.join("; ")];parbreak()}
@@ -209,11 +213,21 @@
     if named{
       if has("author-contributions"){heading[Author contributions];slot("author-contributions")}
       heading[Acknowledgments]
-      slot("acknowledgements")
-      if has("funding"){slot("funding")}
+      if has("acknowledgements"){slot("acknowledgements")}
+      else if jzser and get("acknowledgements_status",default:"unspecified")=="none"{[No acknowledgments are applicable for this work.]}
+      if not jzser{
+        if has("funding"){slot("funding")}
+        else if get("funding_status")=="none"{[This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]}
+      }
+    }
+    if not jzser and not named and has("funding-blind"){heading[Acknowledgments];slot("funding-blind")}
+    if jzser or has("ethics"){heading[Ethical statement];slot("ethics")}
+    if jzser{
+      heading[Funding]
+      if named and has("funding"){slot("funding")}
+      else if not named and has("funding-blind"){slot("funding-blind")}
       else if get("funding_status")=="none"{[This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]}
     }
-    if has("ethics"){heading[Ethical statement];slot("ethics")}
     heading[Conflict of interest]
     if has("competing-interests"){slot("competing-interests")}
     else if named and get("conflict_status")=="none"{[The authors declare that they have no conflict of interest.]}

@@ -1,0 +1,140 @@
+{
+  "id": "current-directions-in-psychological-science-submission",
+  "name": {
+    "en": "Current Directions in Psychological Science manuscript",
+    "zh": "《心理科学新进展》投稿稿"
+  },
+  "description": {
+    "en": "Current Directions in Psychological Science invited and approved reviews, with cover and title pages, recommended reading and endnotes.",
+    "zh": "适用《心理科学新进展》邀稿或获准综述，独立封面、推荐阅读、尾注及APA文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Current Directions in Psychological Science — Submission Guidelines",
+    "url": "https://www.psychologicalscience.org/publications/current_directions/cd-submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "cover-page": {
+          "en": "Cover page",
+          "zh": "封面"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes cover, title, inline artwork and endnotes. Use complete proof to include online-only supplements.",
+        "zh": "主稿含封面、题页、随文图表和尾注；完整核对稿可附在线补材。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Mailing address",
+        "zh": "通信地址"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Abstract and main text word count.",
+        "zh": "摘要与正文总字数。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信作者电话。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax.",
+        "zh": "通信作者传真。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "recommended-reading",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

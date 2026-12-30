@@ -235,8 +235,8 @@
     statements()
     if has(s("bibliography")) or has(s("bib_manual")){pagebreak(weak:true);refs()}
     if not complete{
-      context if query(<jaci-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
       context if query(<jaci-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);major([Figure legends]);replay(image,legends:true);s("figure-legends");parbreak()}
+      context if query(<jaci-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
       if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))){major([Online Repository]);[Repository material is supplied separately.];parbreak()}
       if has(s("graphical-abstract")) or has(s("graphical-abstract-text")){block(above:8pt)[Visual summary is supplied separately.]}
       if named and has(s("cover-letter")){block(above:8pt)[Cover letter is supplied separately.]}

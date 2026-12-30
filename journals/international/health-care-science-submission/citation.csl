@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Health Care Science — Chicago numbered</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-care-science-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-care-science-submission/citation.csl" rel="self"/>
+    <link href="https://onlinelibrary.wiley.com/page/journal/27711757/homepage/author-guidelines" rel="documentation"/>
+    <category citation-format="numeric"/><updated>2026-12-30T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><names variable="translator"/></substitute></names>
+  </macro>
+  <macro name="editor"><names variable="editor"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/><label form="short" prefix=", "/></names></macro>
+  <macro name="date"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="title"><text variable="title" quotes="true" text-case="title"/></macro>
+  <macro name="book"><text variable="title" font-style="italic" text-case="title"/><group prefix=" (" suffix=")" delimiter=", "><text variable="publisher"/><text macro="date"/></group></macro>
+  <macro name="access">
+    <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=", "><date variable="accessed" form="text" prefix="accessed "/><text variable="URL"/></group></else-if></choose>
+  </macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush" entry-spacing="0">
+    <layout suffix="."><text variable="citation-number" suffix=". "/><group delimiter=", ">
+      <text macro="author"/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any">
+          <text macro="title"/>
+          <group delimiter=": ">
+            <group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=", "><text variable="volume"/><text variable="issue" prefix="no. "/></group><text macro="date" prefix="(" suffix=")"/></group>
+            <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+          </group>
+        </if>
+        <else-if type="book" match="any"><text macro="book"/><text variable="edition" suffix=" ed."/></else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <text macro="title"/><group delimiter=", "><text variable="container-title" prefix="in " font-style="italic"/><text macro="editor"/><group prefix="(" suffix=")" delimiter=", "><text variable="publisher"/><text macro="date"/></group><text variable="page"/></group>
+        </else-if>
+        <else-if type="thesis"><text macro="title"/><group prefix="(" suffix=")" delimiter=", "><text variable="genre"/><text variable="publisher"/><text macro="date"/></group></else-if>
+        <else-if type="webpage post-weblog" match="any"><text macro="title"/><text variable="container-title"/><text macro="date"/></else-if>
+        <else><text macro="title"/><text variable="number"/><text variable="version"/><text variable="genre"/><text variable="publisher"/><text macro="date"/></else>
+      </choose>
+      <text macro="access"/>
+    </group></layout>
+  </bibliography>
+</style>

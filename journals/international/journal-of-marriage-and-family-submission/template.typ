@@ -43,11 +43,11 @@
   set figure(gap:8pt)
   set figure.caption(separator:[. ])
   show figure.where(kind:image): it=>{show figure.caption: smallcaps; it}
-  show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+  show figure.caption: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
   show figure.where(kind:table): set figure.caption(position:top)
   set table(align:left+top,inset:(x:4pt,y:4pt))
-  show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  show table.cell: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show table: set text(size:12pt)
   show footnote.entry: set text(size:12pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -62,8 +62,10 @@
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
   show footnote.entry: it=>[]
   show footnote: it=>[#h(.2em) (#it.body)]
+  let abs-present=("abstract","objective","abstract-background","abstract-method","abstract-results","abstract-conclusion","implications").any(available) or meta.keywords_list.len()>0
   let abstract() = {
-    section("Abstract","abstract")
+    if available("abstract") or ("objective","abstract-background","abstract-method","abstract-results","abstract-conclusion","implications").any(available){heading(numbering:none)[Abstract]}
+    if available("abstract"){s("abstract");parbreak()}
     for (label,k) in (("Objective","objective"),("Background","abstract-background"),("Method","abstract-method"),("Results","abstract-results"),("Conclusion","abstract-conclusion"),("Implications","implications")) {
       if available(k) {block([#emph[#label.] #s(k)])}
     }
@@ -77,10 +79,12 @@
         if has(field) { block(field) }
       }
       if a.at("corresponding",default:false) { block([Corresponding author]) }
+      if has(a.at("present_address",default:"")){block([Present address: #a.present_address])}
     }
     if has(g("word_count")) { block([Word count: #g("word_count")]) }
     if has(g("short_title")) { block([Short title: #g("short_title")]) }
     section("Contact details","contact-details")
+    section("Present address details","present-address")
     section("Author note","author-note")
   }
   let refs() = {
@@ -95,6 +99,18 @@
   let flow(x,levels:()) = {
     if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
   }
+  let ai-key=if named and available("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"}
+  let ai-methods(level:1)=if available(ai-key){heading(level:level,numbering:none)[AI use statement];s(ai-key);parbreak()}
+  let body-with-ai()={
+    let body=s("body")
+    let chunks=if body==none{()}else if body.has("children"){body.children}else{(body,)}
+    let i=chunks.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Method],[Methods],[Methodology],[Materials and Methods],[Research Methods],[Research Design and Methods]))
+    if not available(ai-key){flow(body,levels:(4,5))}else if i==none{flow(body,levels:(4,5));ai-methods()}else{
+      flow(chunks.slice(0,i+1).join(),levels:(4,5))
+      ai-methods(level:2)
+      flow(chunks.slice(i+1).join(),levels:(4,5))
+    }
+  }
   let private() = {
     section("Acknowledgments","acknowledgements")
     section("Author contributions","author-contributions")
@@ -104,7 +120,6 @@
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
     section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
   }
   let suppl() = {
     first-title(t:[Supplementary material])
@@ -123,17 +138,21 @@
   else {
     first-title()
     if named{ident()}
-    if available("abstract") or available("objective"){pagebreak(weak:true)}
+    if abs-present{pagebreak(weak:true)}
     abstract()
-    if available("body") and (available("abstract") or available("objective")) {pagebreak(weak:true);first-title()}
-      flow(s("body"),levels:(4,5))
+    if available("body") and (abs-present) {pagebreak(weak:true);first-title()}
+    body-with-ai()
+    s("tables")
+    s("figures")
 
-    if named{private()}
+    if named{private()}else{
+      for (lab,k) in (("Ethical considerations","ethics-blind"),("Consent to participate","consent-blind"),("Consent for publication","consent-publication-blind"),("Conflict of interest","conflicts-blind"),("Funding","funding-blind"),("Data availability","data-availability-blind")){section(lab,k)}
+    }
     refs()
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement")} else if mode == "manuscript" {
       if slots.at("supplement", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material is supplied as a separate file.", "补充材料另行提交。", "補充材料另行提交。")))
     }
     }
 

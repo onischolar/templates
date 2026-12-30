@@ -1,0 +1,192 @@
+{
+  "id": "transnational-environmental-law-submission",
+  "name": {
+    "en": "Transnational Environmental Law Manuscript",
+    "zh": "《跨国环境法》投稿稿"
+  },
+  "description": {
+    "en": "Transnational Environmental Law research manuscripts with full footnote citations, separate author cover and end artwork.",
+    "zh": "适用于《跨国环境法》研究论文，页下注全著录、独立作者封面和文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/transnational-environmental-law-submission/citation.csl",
+  "reference": {
+    "label": "Transnational Environmental Law Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/transnational-environmental-law/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Articles 8,000–12,000 words including notes, abstract 100–150, 3–6 keywords. Double-anonymous; citations in footnotes only.",
+        "zh": "论文8000至12000词（含注），摘要100至150词、3至6关键词；双盲，只用页下注引文。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "参考文献核对稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no conflict",
+          "zh": "确认无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Confirm no competing interests only after all authors confirm this declaration.",
+        "zh": "全体作者确认无利益冲突后再选择。"
+      }
+    },
+    "colour_preference": {
+      "type": "string",
+      "label": {
+        "en": "Colour artwork",
+        "zh": "彩色图件"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "online",
+        "print-online"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未选择"
+        },
+        "online": {
+          "en": "Colour online only",
+          "zh": "仅网络版彩色"
+        },
+        "print-online": {
+          "en": "Colour in print and online",
+          "zh": "印刷和网络版彩色"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "credits",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "present-address",
+      "contact-details"
+    ],
+    "privateFields": []
+  }
+}

@@ -67,6 +67,14 @@
   show raw: set par.line(numbering:none)
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
+  if mode == "graphical-abstract" {
+    set page(width:(920 / 300)*1in,height:1in,margin:0pt,numbering:none)
+    set par.line(numbering:none)
+    show figure.where(kind:image):f=>f.body
+    show image:set image(width:(920 / 300)*1in,height:1in,fit:"contain")
+    align(center+horizon,slot("graphical-abstract"))
+    return
+  }
   if mode == "supplement" {
     part("appendix","Supplementary material")
     if has("appendix") and (has("bibliography") or has("bib_manual")){
@@ -207,10 +215,14 @@
   part("tables","Tables")
   part("figures","Figures")
   if not is-main { part("appendix","Supplementary material") } else if mode == "manuscript" {
+    if has("graphical-abstract") {
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")))
+    }
     if slots.at("appendix", default: none) not in (none, [], [ ], "") {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material is supplied separately.", "补充材料另行提交。", "補充材料另行提交。")))
     }
   }
+  if mode=="review-copy" and has("graphical-abstract"){part("graphical-abstract","Graphical abstract")}
   }
   }
 }

@@ -1,0 +1,263 @@
+{
+  "id": "altex-submission",
+  "name": {
+    "en": "ALTEX manuscript",
+    "zh": "《动物实验替代方法》投稿稿"
+  },
+  "description": {
+    "en": "ALTEX full articles and short communications with summary, plain-language summary, numbered sections and required declarations.",
+    "zh": "适用《动物实验替代方法》全文及短报，摘要、通俗摘要、编号章节及必需声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/altex-submission/citation.csl",
+  "reference": {
+    "label": "ALTEX — Author Guidelines",
+    "url": "https://www.altex.org/index.php/altex/about/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Manuscript includes figures and tables where discussed; complete proof also includes support. For website sources use text footnotes.",
+        "zh": "主稿随文图表；完整核对稿含补材；网站来源可用正文脚注。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "concept",
+        "opinion",
+        "short",
+        "consensus",
+        "benchmark"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "concept": {
+          "en": "Concept Article",
+          "zh": "概念论文"
+        },
+        "opinion": {
+          "en": "Opinion Article",
+          "zh": "观点"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短报"
+        },
+        "consensus": {
+          "en": "Consensus Report",
+          "zh": "共识报告"
+        },
+        "benchmark": {
+          "en": "BenchMarks",
+          "zh": "方法评述"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission. Disable only for accessibility review if needed.",
+        "zh": "投稿须保留行号；仅无障碍核对时按需关闭。"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No generative AI",
+        "zh": "未使用生成式AI"
+      },
+      "description": {
+        "en": "Select only if this statement is accurate.",
+        "zh": "仅符合实际情况时选择。"
+      }
+    },
+    "no_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No datasets",
+        "zh": "无数据集"
+      },
+      "description": {
+        "en": "Select only if this statement is accurate.",
+        "zh": "仅符合实际情况时选择。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if this statement is accurate.",
+        "zh": "仅符合实际情况时选择。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of corresponding author.",
+        "zh": "通信作者完整邮寄地址。"
+      }
+    },
+    "academic_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author title",
+        "zh": "通信作者学术头衔"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "lay-summary",
+    "body",
+    "abbreviations",
+    "research-ai",
+    "research-ai-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "disclaimer",
+    "disclaimer-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "appendix",
+    "supplement",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "academic_title"
+    ],
+    "privateSlots": [
+      "research-ai",
+      "ethics",
+      "consent",
+      "disclaimer",
+      "ai-declaration",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

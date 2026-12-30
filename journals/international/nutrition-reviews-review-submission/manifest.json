@@ -1,0 +1,213 @@
+{
+  "id": "nutrition-reviews-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Nutrition Reviews 综述投稿",
+    "en": "Nutrition Reviews Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Nutrition Reviews 的叙述、范围、系统综述、荟萃分析和伞状综述稿。",
+    "en": "Narrative, scoping, systematic, meta-analysis and umbrella review manuscripts for Nutrition Reviews."
+  },
+  "reference": {
+    "label": "Nutrition Reviews Instructions to Authors",
+    "url": "https://academic.oup.com/nutritionreviews/pages/General_Instructions"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-context",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-data-sources",
+    "abstract-data-extraction",
+    "abstract-data-analysis",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "review-registration",
+    "review-registration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ai-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "supplementary-list",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "review-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ai-disclosure",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "graphical",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿文末含表、图题和替代文字；完整稿含所有内容，图件与补材可独立导出。",
+        "en": "Main includes end tables and legends with alt text. Complete retains all content; figures and supplements are available separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在确实无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflict of interest."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "按作者顺序填写姓名与学位。",
+        "en": "List each author’s name and degree in author order."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": false,
+      "description": {
+        "zh": "官规要求页码和行号；可关闭行号生成核对稿。",
+        "en": "The journal requires numbered pages and lines; disable line numbering for a clean review copy."
+      }
+    },
+    "review_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Review type"
+      },
+      "options": [
+        "narrative",
+        "scoping",
+        "systematic",
+        "meta-analysis",
+        "umbrella"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "叙述性综述",
+          "en": "Narrative review"
+        },
+        "scoping": {
+          "zh": "范围综述",
+          "en": "Scoping review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "meta-analysis": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "umbrella": {
+          "zh": "伞状综述",
+          "en": "Umbrella review"
+        }
+      },
+      "default": "narrative",
+      "setup": true,
+      "description": {
+        "zh": "系统综述等用六段摘要；叙述/范围综述用普通摘要。",
+        "en": "Systematic/meta-analysis/umbrella reviews use six abstract headings; narrative/scoping reviews use an unstructured abstract."
+      }
+    }
+  }
+}

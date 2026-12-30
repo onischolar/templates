@@ -1,0 +1,149 @@
+{
+  "id": "revista-matematica-iberoamericana-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "Revista Matemática Iberoamericana 投稿稿",
+    "en": "Revista Matemática Iberoamericana"
+  },
+  "description": {
+    "zh": "适用于 Revista Matemática Iberoamericana 数学研究论文投稿。",
+    "en": "Research article manuscripts for Revista Matemática Iberoamericana."
+  },
+  "reference": {
+    "label": "Revista Matemática Iberoamericana Author Guidelines",
+    "url": "https://ems.press/journals/rmi/submit"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-matematica-iberoamericana-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉使用的短题名。",
+        "en": "Short running title."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "偶数页页眉使用的作者姓名缩写。",
+        "en": "Abbreviated author names for the running header."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 主分类",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 主分类，例如 65N30。",
+        "en": "Primary MSC 2020 code, e.g. 65N30."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 次分类",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 次分类，例如 65F10、65M12。",
+        "en": "Secondary MSC 2020 codes, e.g. 65F10, 65M12."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "AI 使用声明须如实填写，包含语言校订等轻微使用。",
+        "en": "An AI-use statement is mandatory, including minor uses such as language editing and LaTeX assistance."
+      }
+    },
+    "appendix_authors_line": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "附录作者",
+        "en": "Appendix authors"
+      },
+      "description": {
+        "zh": "填写共同署名的附录作者全名；邮寄地址和作者标识另列作者资料。",
+        "en": "List the appendix coauthors by full name; include their postal addresses and identifiers in author details."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-details",
+    "appendix-authors"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "appendix_authors_line"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "author-details",
+      "appendix-authors"
+    ]
+  }
+}

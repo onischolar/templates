@@ -1,0 +1,163 @@
+{
+  "id": "advanced-nonlinear-studies-submission",
+  "name": {
+    "zh": "Advanced Nonlinear Studies 投稿模板",
+    "en": "Advanced Nonlinear Studies"
+  },
+  "description": {
+    "zh": "Advanced Nonlinear Studies 投稿初稿、返修及补充分件，采用期刊 IEEE 参考规范。",
+    "en": "Advanced Nonlinear Studies manuscripts, revision and supplementary files, using the journal's IEEE reference format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advanced-nonlinear-studies-submission/references.csl",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ANS/downloadAsset/ANS_Instructions_for_Authors.pdf"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多75字符（含空格）。",
+        "en": "At most 75 characters including spaces."
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短署名",
+        "en": "Running authors"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "declarations",
+        "response",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revision manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "declarations": {
+          "zh": "声明文本",
+          "en": "Declarations text"
+        }
+      },
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "setup": true,
+      "description": {
+        "zh": "首稿含图表；返修图件另交；声明文本供转入官方表。",
+        "en": "Initial paper embeds figures; revision separates artwork. Use declarations text for the official declarations form."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 分类",
+        "en": "MSC classifications"
+      },
+      "description": {
+        "zh": "填写MSC 2020。摘要最多200词，关键词3–6个。",
+        "en": "MSC 2020. Abstract up to 200 words, 3–6 keywords."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_author"
+    ],
+    "privateSlots": [
+      "author-note",
+      "title-note",
+      "present-address",
+      "dedication",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration",
+      "cover-letter",
+      "response-to-reviewers",
+      "ethics-approval",
+      "informed-consent",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "dedication",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "supplementary-material",
+    "supplementary",
+    "supplement",
+    "cover-letter",
+    "response-to-reviewers",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "requires": "0.19.10"
+}

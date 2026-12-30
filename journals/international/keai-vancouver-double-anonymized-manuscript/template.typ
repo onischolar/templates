@@ -183,7 +183,7 @@
     if (g("abstract_format",d:"structured") == "structured" and has(s("abstract"))) or structured-abstract.any(x=>has(s(x.first()))) {
       heading(numbering:none,outlined:false,level:1,[Abstract])
       for (k,label) in structured-abstract {
-        if has(s(k)) {block(width:100%,below:4pt,[#strong(label): #s(k)])}
+        if has(s(k)) {if g("abstract_format",d:"structured")=="standard" {[#s(k) ]} else {block(width:100%,below:4pt,[#strong(label): #s(k)])}}
       }
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}

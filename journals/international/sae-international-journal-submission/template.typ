@@ -165,7 +165,10 @@
   }
   slots.at("body",default:[])
   section("conclusions",[Conclusions])
-  if named{section("competing-interests",[Conflict of Interest Disclosure])}
+  if named and has(s("competing-interests")) {
+    section("competing-interests",[Disclaimer])
+    if mode=="preview" {section("competing-interests-blind",[Disclaimer (anonymous wording)])}
+  } else {section("competing-interests-blind",[Disclaimer])}
   if named and mode=="preview"{submission-details()}
   if named and mode=="main" and (has(s("acknowledgements")) or has(s("funding")) or has(s("ai-declaration")) or has(s("author-contributions")) or has(s("contact-details")) or has(s("author-note"))){notice([Acknowledgments, funding, AI use, author roles and contact details are entered in the submission system.])}
   section("definitions",[Definitions and Abbreviations])

@@ -1,0 +1,233 @@
+{
+  "id": "archivos-de-bronconeumologia-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Archivos de Bronconeumología 原著及综述投稿",
+    "en": "Archivos de Bronconeumología Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于 Archivos de Bronconeumología 英文投稿，支持原著及综述，并按要求分出作者资料、投稿信和补充文件。",
+    "en": "English manuscript submission for Archivos de Bronconeumología, including original research, reviews, authorship and supplementary files."
+  },
+  "reference": {
+    "label": "Instructions for Authors (October 30, 2026)",
+    "url": "https://www.archbronconeumol.org/en-guia-autores-pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archivos-de-bronconeumologia-original-article-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "appendix",
+    "funding",
+    "funder-role",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "author-contributions",
+    "acknowledgements",
+    "researcher-list",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "funder-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "acknowledgements",
+      "researcher-list",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original article",
+      "options": [
+        "Original article",
+        "Review",
+        "Editorial",
+        "Pro/con debate",
+        "Societies voices",
+        "Scientific letter",
+        "Discussion letter",
+        "Clinical letter",
+        "Clinical image"
+      ],
+      "setup": true,
+      "description": {
+        "zh": "请选择期刊认可的文章类型。",
+        "en": "Choose the article category accepted by the journal."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "authorship",
+        "cover",
+        "visual",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main text file"
+        },
+        "authorship": {
+          "zh": "作者资料页",
+          "en": "Authorship file"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "visual": {
+          "zh": "图形摘要",
+          "en": "Visual abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式投稿分别提供正文、作者资料页与投稿信。",
+        "en": "Formal submission uses separate main text, authorship and cover letter files. The complete export is a named review copy."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "funded"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        },
+        "funded": {
+          "zh": "有资助",
+          "en": "Funded"
+        }
+      },
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflicts"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "setup": false
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI use"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "setup": false
+    }
+  }
+}

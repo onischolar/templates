@@ -1,0 +1,279 @@
+{
+  "id": "journal-of-diabetes-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "糖尿病杂志（英文）投稿稿",
+    "en": "Journal of Diabetes Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Diabetes 原始研究、综述投稿主稿及独立题页、图件与补充材料。",
+    "en": "For Journal of Diabetes research and review manuscripts, title page, artwork and supporting material."
+  },
+  "reference": {
+    "label": "Journal of Diabetes Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17530407/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "具名题页另导；主稿含正文、书目、末尾图例与表格；原图、图形摘要和补材另交。",
+        "en": "Export the title page separately. Main retains text, references, end legends and tables; other artwork and supplements are separate."
+      },
+      "options": [
+        "preview",
+        "main",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover",
+        "graphical-summary"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-summary": {
+          "zh": "图形摘要短文",
+          "en": "Graphical abstract text"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "可选双倍行距。",
+        "en": "Optional double line spacing."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "原始研究背景、方法、结果、结论；综述普通摘要。",
+        "en": "Research uses Background, Methods, Results, Conclusions; reviews use unstructured abstracts."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册平台及编号（如适用）。",
+        "en": "Trial registry and registration number, if applicable."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "graphical-summary",
+    "cover-letter",
+    "permission",
+    "permission-blind",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "permission"
+    ]
+  }
+}

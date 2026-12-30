@@ -1,0 +1,106 @@
+{
+  "id": "rmmc-mathematics-manuscript",
+  "name": {
+    "zh": "RMMC 数学期刊投稿稿",
+    "en": "RMMC Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Integral Equations and Applications 和 Rocky Mountain Journal of Mathematics 数学论文投稿。",
+    "en": "Manuscripts for Journal of Integral Equations and Applications and Rocky Mountain Journal of Mathematics using the common public class."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rmmc-mathematics-manuscript/references.csl",
+  "reference": {
+    "label": "RMMC JIEA public class and style instructions",
+    "url": "https://rmmc.asu.edu/jie/JIEstyle.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      },
+      "description": "Enter MSC 2020 codes for the first-page note."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Running title on odd pages."
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running author names"
+      },
+      "description": "Author running names on even pages."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "RMJ主稿最多30页。补充材料独立导出。",
+        "en": "RMJ manuscripts must not exceed 30 pages. Supplementary material has a separate export."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "author-note"
+    ],
+    "privateFields": [
+      "short_authors"
+    ]
+  }
+}

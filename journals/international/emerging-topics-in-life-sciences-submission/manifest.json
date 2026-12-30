@@ -1,0 +1,153 @@
+{
+  "id": "emerging-topics-in-life-sciences-submission",
+  "name": {
+    "en": "Emerging Topics in Life Sciences manuscript",
+    "zh": "《生命科学新论题》投稿稿"
+  },
+  "description": {
+    "en": "Emerging Topics in Life Sciences mini-reviews and perspectives for themed issues, with numeric Vancouver references and summary points.",
+    "zh": "适用《生命科学新论题》专题综述与观点稿，数字引文、要点列表及声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Emerging Topics in Life Sciences — Instructions to Authors",
+    "url": "https://portlandpress.com/emergtoplifesci/pages/instructions_to_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/emerging-topics-in-life-sciences-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes inline figures and tables. Export supplements, cover letter and reviewer response separately when needed.",
+        "zh": "主稿随文图表；补材、投稿信和审稿回复可独立导出。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if there is nothing to declare.",
+        "zh": "仅确实没有需申报事项时选择。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if there is nothing to declare.",
+        "zh": "仅确实没有需申报事项时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "review",
+      "options": [
+        "review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Mini-review",
+          "zh": "短综述"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "description": {
+        "en": "Mini-reviews include 3–5 summary points; perspectives require a competing interests statement.",
+        "zh": "综述列3至5条要点；观点稿须声明利益冲突。"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "summary-points",
+    "abbreviations",
+    "glossary",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "requires": "0.19.0"
+}

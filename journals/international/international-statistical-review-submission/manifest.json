@@ -1,0 +1,117 @@
+{
+  "id": "international-statistical-review-submission",
+  "name": {
+    "zh": "International Statistical Review 国际统计评论投稿稿",
+    "en": "International Statistical Review Submission"
+  },
+  "description": {
+    "zh": "适用于国际统计评论论文投稿，双倍行距、作者年份制引文与独立补充材料。",
+    "en": "Research and review manuscripts for International Statistical Review, with double spacing, author–date citations and separate supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-statistical-review-submission/citation.csl",
+  "reference": {
+    "label": "International Statistical Review — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17515823/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "主稿包括正文及附录；补充材料可独立导出。",
+        "en": "Main manuscript includes the body and appendix; supporting information exports separately."
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍行距",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍行距",
+          "en": "1.5 lines"
+        }
+      },
+      "description": {
+        "zh": "默认双倍，含图表文献最多40页；1.5倍最多30页。",
+        "en": "Double spacing: no more than 40 pages; 1.5 spacing: no more than 30 pages, including tables, figures and references."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "ai-declaration",
+      "author-note",
+      "contact-details"
+    ]
+  }
+}

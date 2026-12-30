@@ -1,0 +1,240 @@
+{
+  "id": "journal-of-heart-and-lung-transplantation-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "心肺移植杂志原著投稿",
+    "en": "The Journal of Heart and Lung Transplantation Original Research"
+  },
+  "description": {
+    "zh": "适用于 The Journal of Heart and Lung Transplantation 原著修回稿，含中央图、声明及独立图表。",
+    "en": "Original research for The Journal of Heart and Lung Transplantation, with revision formatting and separate figures and tables."
+  },
+  "reference": {
+    "label": "JHLT Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-journal-of-heart-and-lung-transplantation/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-heart-and-lung-transplantation-original-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "transplant-ethics",
+    "transplant-ethics-blind",
+    "trial-registration",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "acknowledgements",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "ai-disclosure",
+    "bibliography",
+    "central-figure",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "abbreviations",
+    "social-media-post"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter",
+      "transplant-ethics",
+      "social-media-post"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees",
+      "social_handles"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "social"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "social": {
+          "zh": "社交媒体文字",
+          "en": "Social media post"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿正文含图题，原图表另交；中央图在专栏填为图1。完整稿含所有内容。",
+        "en": "Main includes legends; original figures and editable tables are separate. The Central Figure is Figure 1. Complete retains all content."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "供标题页使用的简短题名。",
+        "en": "Short running title for the title page."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在确实无利益冲突时勾选。",
+        "en": "Select only if the authors declare no conflict of interest."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "按作者顺序填写姓名与学位。",
+        "en": "List each author’s name and degree in author order."
+      }
+    },
+    "social_handles": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "Social media handles"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "注明第一作者、通讯作者及相应账号。",
+        "en": "Identify the first and corresponding author and their social accounts."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "default": "",
+      "setup": false
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "仅计引言、方法、结果和讨论。",
+        "en": "Count only Introduction, Methods, Results and Discussion."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": false,
+      "description": {
+        "zh": "修回正文要求连续行号；关闭可生成无行号核对稿。",
+        "en": "Revision manuscript requires continuous line numbers; disable for a clean review copy."
+      }
+    }
+  }
+}

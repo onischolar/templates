@@ -1,0 +1,258 @@
+{
+  "id": "international-psychogeriatrics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "国际老年精神病学投稿稿",
+    "en": "International Psychogeriatrics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 International Psychogeriatrics 原始研究投稿主稿、独立图件及补材。",
+    "en": "For International Psychogeriatrics research manuscripts, separate artwork and supplementary material."
+  },
+  "reference": {
+    "label": "International Psychogeriatrics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-psychogeriatrics/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-psychogeriatrics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "单匿名：具名主稿保正文表与图说明，原始图件及补材另交；临床试验首图可留正文。",
+        "en": "Named main retains tables and legends. Submit original figures and supplements separately. Retain the trial flowchart as Figure 1."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "可选双倍行距。",
+        "en": "Optional double line spacing."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "摘要不超过250词，临床试验采用结构摘要。",
+        "en": "Abstract up to 250 words; clinical trials use a structured abstract."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册平台、编号及日期。",
+        "en": "Clinical trial registry, number and registration date."
+      }
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "协作团体名称（如适用）；成员名单可写入附录。",
+        "en": "Collaborative author group, if applicable; list members in an appendix."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "trial_flowchart": {
+      "type": "boolean",
+      "label": {
+        "zh": "试验流程图留正文",
+        "en": "Trial flowchart in main"
+      },
+      "description": {
+        "zh": "随机试验启用，将正文首个有编号图作为Figure 1保留。仍需单独上传原图。",
+        "en": "For randomized trials, retain the first numbered body figure as Figure 1. Submit its original file separately as well."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-methods",
+    "abstract-measurements",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "group_authorship"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

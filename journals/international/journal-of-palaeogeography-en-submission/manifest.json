@@ -1,0 +1,197 @@
+{
+  "id": "journal-of-palaeogeography-en-submission",
+  "name": {
+    "zh": "Journal of Palaeogeography 古地理学报（英文）投稿稿",
+    "en": "Journal of Palaeogeography Submission"
+  },
+  "description": {
+    "zh": "适用于古地理学报英文刊投稿，作者年份制引文、独立题页与图件。",
+    "en": "Research submissions for the English Journal of Palaeogeography, with author–date citations, separate title page and artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-palaeogeography-en-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Palaeogeography — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-palaeogeography/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文和表格，另交图件；完整稿保留所有材料。双盲投稿分开导出具名题页和匿名主稿。",
+        "en": "Main keeps text and tables; submit artwork separately. For double-anonymous review, export the named title page and blind main separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "不适用时选择不适用；否则填写伦理声明。",
+        "en": "Select not applicable only when no ethics statement is required; otherwise supply a statement."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "主稿图件位置",
+        "en": "Figure placement"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "图件另交",
+          "en": "Separate artwork"
+        },
+        "inline": {
+          "zh": "嵌入图件",
+          "en": "Embedded artwork"
+        }
+      },
+      "description": {
+        "zh": "普通投稿图件另交，允许正文内排文字图。",
+        "en": "Submit ordinary artwork separately; embedded text graphics are permitted."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "contact-details",
+    "present-address",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "cover-letter",
+    "group-authorship",
+    "group-members",
+    "supplement-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "group-members"
+    ]
+  },
+  "class": "article"
+}

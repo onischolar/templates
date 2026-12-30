@@ -56,8 +56,7 @@
     if has(s("author-note")){s("author-note");parbreak()}
     if has(s("group-authors")){block([*Collaborative author group:* #s("group-authors")])}
   }
-  let part(k,label,allow:true)=if allow and has(s(k)){heading(numbering:none,label);s(k);parbreak()}
-  let safe(k,label)=part(if named{k}else{k+"-blind"},label)
+  let part(k,label,allow:true,level:1)=if allow and has(s(k)){heading(numbering:none,level:level,label);s(k);parbreak()}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:.5in)}else{s("bib_manual")}
@@ -100,19 +99,24 @@
     if group.head!=none or group.items.len()>0{groups.push(group)}
     let represented=groups.map(g=>match-head(g.head)).flatten()
     let emitted=()
+    let ai=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    let ai-printed=false
     for gr in groups{
       let matched=match-head(gr.head)
       if matched.len()>0{
         let at=calc.min(..matched.map(k=>ks.position(v=>v==k)))
-        for (k,label) in ordered.slice(0,at){if k not in represented and k not in emitted and has(s(k)){part(k,label);emitted.push(k)}}
+        for (k,label) in ordered.slice(0,at){if k not in represented and k not in emitted and has(s(k)){part(k,label);emitted.push(k);if k=="research-design-methods" and has(s(ai)) and not ai-printed{part(ai,[AI use disclosure],level:2);ai-printed=true}}}
+        if at>1 and not ai-printed and has(s(ai)) and "research-design-methods" not in represented and not has(s("research-design-methods")){part(ai,[AI use in research]);ai-printed=true}
       }
       if gr.head!=none{gr.head}
       for k in matched{if k not in emitted and has(s(k)){s(k);parbreak()}}
       oni-run-in-headings(gr.items.join(),levels:(4,5))
+      if "research-design-methods" in matched and not ai-printed and has(s(ai)){parbreak();part(ai,[AI use disclosure],level:2);ai-printed=true}
       emitted+=matched
       parbreak()
     }
-    for (k,label) in ordered{if k not in emitted and has(s(k)){part(k,label)}}
+    for (k,label) in ordered{if k not in emitted and has(s(k)){part(k,label);if k=="research-design-methods" and has(s(ai)) and not ai-printed{part(ai,[AI use disclosure],level:2);ai-printed=true}}}
+    if has(s(ai)) and not ai-printed{part(ai,[AI use in research])}
     s("tables");s("figures")
   }
   let appendix()={
@@ -241,7 +245,6 @@
   title();identity();title-details()
   if has(s("abstract")) or ("abstract-background","abstract-methods","abstract-results","abstract-conclusions").any(k=>has(s(k))){pagebreak(weak:true)}
   if mode=="main"{capture-art({front();main-body()})}else{front();main-body()}
-  if named{part("ai-declaration",[AI disclosure])}else{safe("ai-declaration",[AI disclosure])}
   pagebreak(weak:true)
   refs()
   if mode=="main"{deferred(table);deferred(image)}

@@ -1,0 +1,155 @@
+{
+  "id": "journal-of-inverse-and-ill-posed-problems-submission",
+  "name": {
+    "zh": "Journal of Inverse and Ill-posed Problems 投稿稿",
+    "en": "Journal of Inverse and Ill-posed Problems"
+  },
+  "description": {
+    "zh": "适用于 Journal of Inverse and Ill-posed Problems 英文研究论文投稿，图件另交及文末作者地址。",
+    "en": "Research manuscripts for Journal of Inverse and Ill-posed Problems with separate artwork and end-of-paper author contacts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-inverse-and-ill-posed-problems-submission/references.csl",
+  "reference": {
+    "label": "Instructions for authors and LaTeX template",
+    "url": "https://www.degruyterbrill.com/de/journal/key/jiip/html"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多80字符（含空格）。",
+        "en": "At most 80 characters including spaces."
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短署名",
+        "en": "Running authors"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "response",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿留图位及图题，图件另交；完整稿可看嵌图。最多推荐四位审稿人。",
+        "en": "Main manuscript retains figure positions and captions; artwork is separate. Complete manuscript embeds figures. Up to four reviewers."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 分类",
+        "en": "MSC classifications"
+      },
+      "description": {
+        "zh": "MSC2010 分类号。摘要少于150词、关键词3–6个。",
+        "en": "MSC 2010 subject codes. Abstract under 150 words; 3–6 keywords."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_author"
+    ],
+    "privateSlots": [
+      "author-note",
+      "title-note",
+      "present-address",
+      "dedication",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration",
+      "cover-letter",
+      "response-to-reviewers",
+      "ethics-approval",
+      "informed-consent",
+      "data-availability",
+      "reviewer-suggestions"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "dedication",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "supplementary-material",
+    "supplementary",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "response-to-reviewers",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "requires": "0.19.10"
+}

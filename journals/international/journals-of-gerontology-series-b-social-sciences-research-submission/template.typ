@@ -14,7 +14,7 @@
     p.footnotes
   }
   show: oni-figures.with(layout:alt-layout)
-  let s(k) = slots.at(if meta.is_blind and k in ("consent","ethics","funding-role","data-availability","competing-interests","conflict-of-interest","consent-publication") {k+"-blind"} else {k}, default: none)
+  let s(k) = slots.at(if meta.is_blind and k in ("consent","ethics","funding-role","data-availability","competing-interests","conflict-of-interest","consent-publication","ai-disclosure") {k+"-blind"} else {k}, default: none)
   let has(v) = v not in (none, "", [], [ ], ())
   let mode=meta.at("document_mode", default:"manuscript")
   let named= not meta.is_blind and mode in ("complete","manuscript","title-page","cover")
@@ -84,12 +84,11 @@
       field([CRediT], s("credit"))
       field([Previous presentation], s("previous-presentation"))
       field([Preprint], s("preprint"))
-      field([AI disclosure], s("ai-disclosure"))
     } else if mode!="title-page" {field([Data Availability],s("data-availability"));field([Conflict of Interest],(s("conflict-of-interest"),s("competing-interests")).filter(has).join([#parbreak()]))}
   }
   let abs-keys=("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions")
   let abs-present=abs-keys.any(k=>has(s(k))) or meta.keywords_list.len()>0 or has(meta.at("trial_registration",default:""))
-  let beyond-abs=("body","introduction","methods","results","discussion","conclusions","bibliography","bib_manual","appendix","supplementary","supplementary-references","figures","tables","figure-legends","graphical-abstract","graphical-abstract-text").any(k=>has(s(k)))
+  let beyond-abs=("body","introduction","methods","results","discussion","conclusions","bibliography","bib_manual","appendix","supplementary","supplementary-references","figures","tables","figure-legends","graphical-abstract","graphical-abstract-text","ai-disclosure").any(k=>has(s(k)))
   let abstract-block() = {
     set par(first-line-indent:0pt)
     if abs-keys.any(k=>has(s(k))) {
@@ -109,10 +108,11 @@
     pair([Trial registration], meta.at("trial_registration", default: ""))
     if meta.keywords_list.len()>0 { pair([Keywords],meta.keywords_list.join("; ")) }
   }
-  let methods-extra() = {
+  let methods-extra(ai-level:2) = {
     field([Ethical approval], s("ethics"), level:2)
     field([Informed consent], s("consent"), level:2)
     field([Role of the Funding Source], s("funding-role"), level:2)
+    field(if ai-level==1 {[AI use in research]}else{[AI disclosure]},s("ai-disclosure"),level:ai-level)
   }
   let art-number(f)=f.counter.at(f.location()).first()
   let art-anchor(kind,n)=label("submission-art-" + (if kind==table {"table"} else {"figure"}) + "-" + str(n))
@@ -164,7 +164,7 @@
   let print-body() = {
     let body=s("body")
     let items=if has(body) {body.at("children",default:(body,))} else {()}
-    let defs=(([Introduction],"introduction",([Introduction],[INTRODUCTION])),([Methods],"methods",([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Methodology])),([Results],"results",([Results],[RESULTS])),([Discussion],"discussion",([Discussion],[DISCUSSION])),([Limitations],"limitations",([Limitations],[LIMITATIONS])),([Conclusion],"conclusions",([Conclusion],[Conclusions],[CONCLUSION])))
+    let defs=(([Introduction],"introduction",([Introduction],[INTRODUCTION])),([Methods],"methods",([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Research Design and Methods],[Research Methods],[Methodology])),([Results],"results",([Results],[RESULTS])),([Discussion],"discussion",([Discussion],[DISCUSSION])),([Limitations],"limitations",([Limitations],[LIMITATIONS])),([Conclusion],"conclusions",([Conclusion],[Conclusions],[CONCLUSION])))
     let indices=defs.map(d=>items.position(e=>e.func()==heading and e.depth==1 and e.body in d.at(2)))
     let content-of(i)={s(defs.at(i).at(1));if i==1 {methods-extra()};parbreak()}
     for i in range(2) {
@@ -174,7 +174,7 @@
       el
       if i in indices {content-of(indices.position(v=>v==i))}
     }
-    if indices.at(1)==none and not has(s("methods")) {methods-extra()}
+    if indices.at(1)==none and not has(s("methods")) {methods-extra(ai-level:1)}
     for i in range(2,defs.len()) {
       if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
     }

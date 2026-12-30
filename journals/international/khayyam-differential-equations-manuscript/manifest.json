@@ -1,0 +1,91 @@
+{
+  "id": "khayyam-differential-equations-manuscript",
+  "name": {
+    "zh": "Khayyam 微分方程期刊初稿",
+    "en": "Khayyam Differential Equations Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Advances in Differential Equations 与 Differential and Integral Equations 英文稿，作者按姓氏字母顺序填写。",
+    "en": "Initial manuscripts for Advances in Differential Equations and Differential and Integral Equations; enter authors alphabetically by surname."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/khayyam-differential-equations-manuscript/references.csl",
+  "reference": {
+    "label": "Khayyam Instructions to Authors",
+    "url": "https://aftabi.com/ADE/ade.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "proof-contact"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "proof-contact": {
+          "zh": "校样联系页",
+          "en": "Proof contact page"
+        }
+      },
+      "description": {
+        "zh": "独立校样联系页列短题与作者邮址。原图另交，摘要至多150词。",
+        "en": "Separate proof contact page contains short title and mailing address. Supply original artwork separately; abstract up to 150 words."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "最多40字符，供独立联系页。",
+        "en": "Up to 40 characters for the running head."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      },
+      "description": {
+        "zh": "首页脚注的数学主题分类号。",
+        "en": "AMS Mathematics Subject Classification codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "author-note",
+    "proof-contact",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "proof-contact"
+    ],
+    "privateFields": []
+  }
+}

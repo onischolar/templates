@@ -21,7 +21,6 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let revision=false
   let named = not meta.is_blind and mode in ("title","review-copy","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -40,11 +39,11 @@
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
   show figure.where(kind:table):set block(breakable:true)
-  show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+  show figure.caption: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
   show figure.where(kind:table): set figure.caption(position:top)
   set table(align:left+top,inset:(x:4pt,y:4pt))
-  show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  show table.cell: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show table: set text(size:12pt)
   show footnote.entry: set text(size:12pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -121,31 +120,11 @@
     s("supplement");s("supplementary");s("supplementary-caption")
   }
 
-  let endnote-counter = counter("submission-endnote")
   set footnote.entry(separator:none)
-  show footnote.entry:e=>context{if mode in ("figures","tables","captions"){if not query(<ser-source-note>).any(m=>m.value==e.note.location()){e}}else if not revision and not query(<submission-endnote>).any(m=>m.value.origin==e.note.location()){e}}
+  show footnote.entry: none
   let note-flow(body)={
-  show footnote: it => if revision {[(#it.body)]} else {context {
-    endnote-counter.step()
-    context {
-      let i = endnote-counter.get().first()
-      [#metadata((index:i,body:it.body,origin:it.location()))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
-    }
-  }}
-  body
-  }
-  let endnotes(include-manual:true) = context {
-    let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or (include-manual and available("notes")) {
-      if include-manual {pagebreak(weak:true)}
-      heading(numbering:none)[Endnotes]
-      set text(size:10pt)
-      set par(leading:1.5pt,spacing:1.5pt)
-      for e in entries {
-        block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
-      }
-      if include-manual and available("notes") {s("notes")}
-    }
+    show footnote: it => text(" ") + [(#it.body)]
+    body
   }
   let appendix()=if available("appendix"){
     let material=s("appendix")
@@ -217,17 +196,17 @@
   else if mode in ("figures","tables","captions"){
     set footnote.entry(separator:none)
     collect(main-content(),images:mode!="tables",tables:mode=="tables",source-only:true)
-    art(if mode=="tables"{table}else{image},display:mode!="captions")
+    note-flow(art(if mode=="tables"{table}else{image},display:mode!="captions"))
   }
   else{
     paper-title();if named{ident()}
     abstract()
-    if revision{note-flow(collect(main-content(),tables:true,images:true,move:true))}else{note-flow(main-content())}
+    note-flow(main-content())
     if named and mode=="review-copy"{private();section("Data availability","data-availability")}else if named and ("acknowledgements","funding","data-availability").any(available){block(width:100%,[Author information is supplied separately on the title page.])}
     section("Data availability","data-availability-blind")
     section("AI use statement",if named and available("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"})
+    if available("notes"){note-flow(section("Additional explanatory text","notes"))}
     refs()
-    if revision{if available("notes"){heading(numbering:none)[Additional explanatory text];s("notes")}}else{endnotes()}
     if mode=="review-copy"{section("Supplementary material","supplement");section("Supplementary material","supplementary");section("Supplementary captions","supplementary-caption");if named{section("Cover letter","cover-letter")}}
     else{
       if ("supplement","supplementary","supplementary-caption").any(available){block(width:100%,above:6pt,[Supplementary material is supplied separately.])}

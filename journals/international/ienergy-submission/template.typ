@@ -115,8 +115,8 @@
   s("figures")
   s("tables")
   appendix()
-  preliminary()
   declarations()
+  preliminary()
   refs()
   if has(s("supplementary")){pagebreak(weak:true);section("Supplementary material","supplementary")}
 }

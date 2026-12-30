@@ -126,10 +126,28 @@
     }
   }
   show footnote.entry:e=>context{if not query(<aas-source-footnote>).any(x=>x.value==e.note.location()){e}}
-  let all-art()={s("body");s("figures");s("tables");appendix(s("appendix"))}
+  let research-body()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not present(key){body;return}
+    let nodes=if body!=none and body.has("children"){body.children}else{(body,)}
+    let hlevel(h)=h.at("depth",default:h.at("level",default:1))
+    let i=nodes.position(x=>x!=none and x.func()==heading and {let title=lower(number-text(x.body));title.contains("method") or title.contains("experimental procedure") or title.contains("research design")})
+    if i==none{body;section("AI disclosure",key)}
+    else{
+      let depth=hlevel(nodes.at(i))
+      let boundary=range(i+1,nodes.len()).find(j=>nodes.at(j)!=none and nodes.at(j).func()==heading and hlevel(nodes.at(j))<=depth)
+      let end=if boundary==none{nodes.len()}else{boundary}
+      nodes.slice(0,end).join()
+      block(width:100%,sticky:true,strong([AI disclosure]))
+      s(key);parbreak()
+      nodes.slice(end).join()
+    }
+  }
+  let all-art()={research-body();s("figures");s("tables");appendix(s("appendix"))}
   let declarations()={
-    if named{section("Data availability","data-availability");section("Authors’ contributions","author-contributions");section("Competing interests","conflicts");section("AI disclosure","ai-declaration")}
-    else{section("Data availability","data-availability-blind");section("Competing interests","conflicts-blind");section("AI disclosure","ai-declaration-blind")}
+    if named{section("Data availability","data-availability");section("Authors’ contributions","author-contributions");section("Competing interests","conflicts")}
+    else{section("Data availability","data-availability-blind");section("Competing interests","conflicts-blind")}
     if named and (present("acknowledgements") or present("funding")){
       heading(numbering:none)[Acknowledgements]
       for k in ("acknowledgements","funding"){if present(k){s(k);parbreak()}}

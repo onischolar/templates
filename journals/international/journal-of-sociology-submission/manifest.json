@@ -1,0 +1,178 @@
+{
+  "id": "journal-of-sociology-submission",
+  "name": {
+    "en": "Journal of Sociology Manuscript",
+    "zh": "《社会学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Sociology research manuscripts with Sage Harvard references, 1.5 spacing, separate cover letter and reviewer responses.",
+    "zh": "适用于《社会学杂志》研究论文，Sage Harvard引文、1.5倍行距、独立投稿信及审稿回复。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Journal of Sociology Submission Guidelines",
+    "url": "https://journals.sagepub.com/pb-assets/cmscontent/jos/Submission%20guidelines%20(1)%20(1)-1745926991.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research 6000–8000 words, abstract 150, up to 6 keywords. Blind review: redact self-citations and author-identifying details.",
+        "zh": "研究6000至8000词，摘要150词、关键词至多6个；盲审时自行遮蔽自引与身份信息。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research 6,000–8,000 words including abstract, keywords, notes, references and artwork.",
+        "zh": "研究6000至8000词，含摘要、关键词、注释、参考文献及图表。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no conflict",
+          "zh": "确认无利益冲突"
+        }
+      },
+      "description": {
+        "en": "A declaration is required for every submission. Choose No conflict only after confirming it.",
+        "zh": "每篇稿件都需利益冲突声明；确认无冲突后再选择。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no funding",
+          "zh": "确认无资助"
+        }
+      },
+      "description": {
+        "en": "A funding statement is mandatory even when no funding was received. Confirm No funding only if applicable.",
+        "zh": "每篇稿件均须资助声明；确无资助时选择无资助。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "cover-letter",
+    "reviewer-response",
+    "tables",
+    "figures",
+    "notes",
+    "present-address",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "cover-letter",
+      "present-address"
+    ]
+  },
+  "requires": "0.19.0"
+}

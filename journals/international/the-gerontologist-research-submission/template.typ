@@ -15,18 +15,15 @@
   }
   show: oni-figures.with(layout:alt-layout)
   let s(k) = slots.at(
-    if meta.is_blind and k in ("consent", "ethics", "funding-role",) { k+"-blind" } else { k },
+    if meta.is_blind and k in ("consent", "ethics", "funding-role","ai-disclosure") { k+"-blind" } else { k },
     default: none,
   )
   let has(v) = v not in (none, "", [], [ ], ())
   let mode = meta.at("document_mode", default:"manuscript")
-  show footnote.entry:e=>context{if mode!="artwork" or not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
-  let complete=mode=="complete"
-  let main=mode=="manuscript"
-  let named = not meta.is_blind and (complete or mode in ("title-page", "cover", "manuscript", "complete",))
+  show footnote.entry:e=>context{if (mode!="artwork" or not query(<submission-source-footnote>).any(m=>m.value==e.note.location())) and not query(<body-inline-note>).any(m=>m.value==e.note.location()) and not query(<gero-table-note>).any(m=>m.value.origin==e.note.location()){e}}
+  let named = not meta.is_blind and mode in ("title-page", "cover", "manuscript", "complete")
   let authors=if named { meta.authors } else { () }
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
-  let orgs=authors.map(units).flatten().dedup()
   set document(title:meta.title, author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -96,35 +93,34 @@
       field([CRediT], s("credit"))
       field([Previous presentation], s("previous-presentation"))
       field([Preprint], s("preprint"))
-      field([AI disclosure], s("ai-disclosure"))
     }
   }
   let abs-keys=("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions")
   let abs-present=abs-keys.any(k=>has(s(k))) or meta.keywords_list.len()>0 or has(meta.at("trial_registration",default:""))
-  let beyond-abs=("body","introduction","methods","results","discussion","conclusions","bibliography","bib_manual","appendix","supplementary","supplementary-references","figures","tables","figure-legends","graphical-abstract","graphical-abstract-text").any(k=>has(s(k)))
+  let beyond-abs=("body","introduction","methods","results","discussion","conclusions","bibliography","bib_manual","appendix","supplementary","supplementary-references","figures","tables","figure-legends","graphical-abstract","graphical-abstract-text","ai-disclosure").any(k=>has(s(k)))
   let abstract-block() = {
     set par(first-line-indent:0pt)
     if abs-keys.any(k=>has(s(k))) {
       heading[Abstract]
       if has(s("abstract")) { s("abstract");parbreak() }
       let groups=(("abstract-objective",[Background and Objectives]),("abstract-methods",[Research Design and Methods]),("abstract-results",[Results]),("abstract-conclusions",[Discussion and Implications]),)
-      let used=groups.map(a=>a.first())
       for (k,l) in groups {
         let keys=if k=="abstract-objective" { ("abstract-background",k) } else if k=="abstract-conclusions" { ("abstract-conclusion",k) } else { (k,) }
         let pieces=keys.filter(k=>has(s(k))).map(s)
         if pieces.len()>0 { pair(l,pieces.join([ ])) }
       }
-      for k in abs-keys.filter(k=>k not in used and k not in ("abstract","abstract-background","abstract-conclusion")) {
+      for k in abs-keys.filter(k=>k not in groups.map(a=>a.first()) and k not in ("abstract","abstract-background","abstract-conclusion")) {
         if has(s(k)) { s(k);parbreak() }
       }
     }
     pair([Trial registration], meta.at("trial_registration", default: ""))
     if meta.keywords_list.len()>0 { pair([Keywords],meta.keywords_list.join("; ")) }
   }
-  let methods-extra() = {
+  let methods-extra(ai-level:2) = {
     field([Ethical approval], s("ethics"), level:2)
     field([Informed consent], s("consent"), level:2)
     field([Role of the Funding Source], s("funding-role"), level:2)
+    field(if ai-level==1 {[AI use in research]}else{[AI disclosure]},s("ai-disclosure"),level:ai-level)
   }
   let art-number(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
   let art-anchor(kind,n)=label("submission-art-" + (if kind==table {"table"} else {"figure"}) + "-" + str(n))
@@ -141,25 +137,31 @@
     } else { r }
   }
   let deferred-art(kind)=context {
-    for item in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind) {
+    for (i,item) in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind).enumerate() {
       if item.n!=none{pdf.artifact([#metadata(none)#art-anchor(kind,item.n)])}
       let title=if item.n!=none {block(width:100%,above:8pt,below:5pt,sticky:kind==table,[
         #strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none { item.title }
       ])}
-      if kind==table { title; item.body } else { align(center,item.body); title }
+      if kind==table {
+        title
+        counter("gero-table-note").update(0)
+        {show footnote:f=>context{counter("gero-table-note").step();context{let n=counter("gero-table-note").get().first();super(numbering("a",n));pdf.artifact([#metadata((i:i,n:n,body:f.body,origin:f.location()))<gero-table-note>])}};item.body}
+      } else { align(center,item.body); title }
       if kind==image {alt-line(item.body,item.title)}
       if item.translated!=none { block(item.translated) }
       if item.note!=none { block(item.note) }
       item.footnotes
+      if kind==table{for v in query(<gero-table-note>).map(m=>m.value).filter(v=>v.i==i){block([#super(numbering("a",v.n)) #v.body])}}
     }
   }
   let print-body() = {
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<body-inline-note>]);[ (#f.body)]}
     show figure.where(kind:image): record-art
     show figure.where(kind:table): record-art
     field([Introduction], s("introduction"))
     field([Methods], s("methods"))
     let contents=s("body")
-    let method-title=([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Methodology])
+    let method-title=([Methods],[METHODS],[Method],[Materials and Methods],[Materials and methods],[Design and Methods],[Research Design and Methods],[Research Methods],[Methodology])
     let is-method(h)=h.func()==heading and h.at("body",default:none) in method-title
     let items=if has(contents) { contents.at("children",default:(contents,)) } else { () }
     let body-method=has(contents) and items.any(is-method)
@@ -180,7 +182,7 @@
       } else { contents }
       parbreak()
     }
-    if not has(s("methods")) and not body-method { methods-extra() }
+    if not has(s("methods")) and not body-method { methods-extra(ai-level:1) }
     field([Results], s("results"))
     field([Discussion], s("discussion"))
     field([Limitations], s("limitations"))
@@ -201,7 +203,6 @@
     if has(s("supplementary")) { s("supplementary"); parbreak() }
     field([Supplementary references], s("supplementary-references"))
   }
-  let has-supp=("appendix","supplementary","supplementary-references").any(k=>has(s(k)))
   let artwork() = {
     if mode=="artwork" {
       deferred-art(table)
@@ -246,12 +247,12 @@
     deferred-art(table)
     deferred-art(image)
     artwork()
-    if has-supp {
+    if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))) {
       heading[Supplementary material]
       supplements()
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
-      if complete { field([Graphical abstract], s("graphical-abstract")); s("graphical-abstract-text") }
+      if mode=="complete" { field([Graphical abstract], s("graphical-abstract")); s("graphical-abstract-text") }
       else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
     }
     if named and has(s("cover-letter")) { block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.] }

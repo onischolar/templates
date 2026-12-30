@@ -1,0 +1,163 @@
+{
+  "id": "biology-of-sport-submission",
+  "name": {
+    "en": "Biology of Sport manuscript",
+    "zh": "《运动生物学》投稿稿"
+  },
+  "description": {
+    "en": "Biology of Sport original articles, reviews and short communications with separate title page and artwork, all-author NLM references.",
+    "zh": "适用《运动生物学》原著、综述、短报，独立题页及图表、全作者NLM引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biology-of-sport-submission/citation.csl",
+  "reference": {
+    "label": "Biology of Sport — Instructions for Authors",
+    "url": "https://www.termedia.pl/Journal/Biology_of_Sport-78/For-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main separates artwork; use title, figures and tables for submission files. Complete proof includes all manuscript content.",
+        "zh": "主稿图表另交；题页和图表可各自导出；完整核对稿保留全部内容。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写少于40字符的短题。",
+        "en": "Running title shorter than 40 characters."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "social_handles": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Social media handles",
+        "zh": "社交媒体账号"
+      },
+      "description": {
+        "en": "Authors’ Twitter/X or Facebook handles, naming the author for each account.",
+        "zh": "各作者的Twitter/X或Facebook账号，注明作者姓名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "conclusions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "cover-letter",
+    "supplement",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "social_handles"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "cover-letter",
+      "ethics",
+      "consent"
+    ]
+  }
+}

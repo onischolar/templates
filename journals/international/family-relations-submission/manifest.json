@@ -1,0 +1,202 @@
+{
+  "id": "family-relations-submission",
+  "name": {
+    "en": "Family Relations Manuscript",
+    "zh": "《家庭关系》投稿稿"
+  },
+  "description": {
+    "en": "Family Relations research and brief reports with APA 7, structured abstract, named title page, endnotes and end artwork.",
+    "zh": "适用于《家庭关系》研究与简报，APA第7版、结构摘要、具名题页、尾注及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Family Relations Manuscript Preparation",
+    "url": "https://www.ncfr.org/fr/submit-fr/manuscript-preparation"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Double-spaced, approximately 35 pages, abstract ≤200 words, 5–6 keywords. Use anonymous review for submission.",
+        "zh": "双倍行距，约35页，摘要200词以内、5至6个关键词，投稿时开启匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "field"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research and discovery reports",
+          "zh": "研究及发现科学简报"
+        },
+        "field": {
+          "en": "Lessons from the field",
+          "zh": "实践简报"
+        }
+      },
+      "description": {
+        "en": "Research: Objective, Background, Method, Results, Conclusion, Implications. Field: replace Method and Results with Experience.",
+        "zh": "研究摘要：目标、背景、方法、结果、结论、启示；实践摘要采用经验替代方法和结果。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-method",
+    "abstract-results",
+    "abstract-experience",
+    "abstract-conclusion",
+    "abstract-implications"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "present-address",
+      "contact-details",
+      "ai-methods"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

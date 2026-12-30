@@ -1,0 +1,186 @@
+{
+  "id": "optimal-control-applications-and-methods-submission",
+  "name": {
+    "zh": "Optimal Control Applications and Methods 最优控制应用与方法投稿稿",
+    "en": "Optimal Control Applications and Methods Submission"
+  },
+  "description": {
+    "zh": "适用于最优控制应用与方法和医学统计学期刊投稿，含独立图件和文末表格。",
+    "en": "Manuscripts for Optimal Control Applications and Methods and Statistics in Medicine, with end tables and separate artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/optimal-control-applications-and-methods-submission/citation.csl",
+  "reference": {
+    "label": "Optimal Control Applications and Methods — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991514/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "inline",
+        "revision",
+        "title",
+        "novelty",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿（文末表格）",
+          "en": "Main manuscript (end tables)"
+        },
+        "inline": {
+          "zh": "初稿随文图表",
+          "en": "Initial manuscript with inline artwork"
+        },
+        "revision": {
+          "zh": "修订主稿（另交图表）",
+          "en": "Revision manuscript (separate artwork)"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "novelty": {
+          "zh": "创新性说明",
+          "en": "Novelty statement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        }
+      },
+      "description": {
+        "zh": "主稿图件另交、表格文末；初投可随文图表，修订时图表分件，另导创新性说明。",
+        "en": "Main uses end tables and separate figures. Inline initial and separate revision modes are available; novelty exports separately."
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "OCA短题少于40字符，Statistics in Medicine不超过70字符。",
+        "en": "OCA: under 40 characters. Statistics in Medicine: up to 70 characters."
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊格式",
+        "en": "Journal format"
+      },
+      "default": "oca",
+      "options": [
+        "oca",
+        "sim"
+      ],
+      "optionLabels": {
+        "oca": {
+          "zh": "Optimal Control Applications and Methods",
+          "en": "Optimal Control Applications and Methods"
+        },
+        "sim": {
+          "zh": "Statistics in Medicine",
+          "en": "Statistics in Medicine"
+        }
+      },
+      "description": {
+        "zh": "Statistics in Medicine 的AI声明在实验或方法节，修订稿表置文末。",
+        "en": "Statistics in Medicine places AI disclosures in Experimental/Methods and revision tables after references."
+      },
+      "setup": true
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Corresponding fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "负责校样的通信作者传真。",
+        "en": "Fax number of the author responsible for proof checking."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "author-note",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "novelty",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

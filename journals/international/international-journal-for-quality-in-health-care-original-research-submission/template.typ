@@ -37,6 +37,7 @@
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
+  show footnote.entry: e => context {if not query(<ijqhc-inline-note>).any(m=>m.value==e.note.location()){e}}
   let section(k, title, fresh: false, level: 1) = {
     if has(s(k)) {
       if fresh { pagebreak(weak: true) }
@@ -227,13 +228,12 @@
       set figure(alt:"Figure or table follows the main text.")
       show figure.where(kind: image): f => collect-image(f)
       {
-        show footnote: f => [#metadata("body-note")<ijqhc-body-note>#f]
+        show footnote: f => context [#metadata(f.location())<ijqhc-inline-note>(#f.body)]
         print-body()
       }
       if has(s("figures")) { s("figures") }
       if has(s("tables")) { s("tables") }
     }
-    context if query(<ijqhc-body-note>).len() > 0 { [Body footnotes are not accepted by the journal. Their content is retained; incorporate the notes in the manuscript text before submission.] }
     refs(fresh: true)
     deferred-tables()
     print-figures()

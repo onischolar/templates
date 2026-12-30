@@ -1,0 +1,148 @@
+{
+  "id": "mathematical-methods-in-the-applied-sciences-submission",
+  "name": {
+    "zh": "Mathematical Methods in the Applied Sciences 应用科学中的数学方法投稿稿",
+    "en": "Mathematical Methods in the Applied Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于应用科学中的数学方法期刊投稿，含独立附录、图表及声明。",
+    "en": "Free-format research manuscripts for Mathematical Methods in the Applied Sciences with separate appendix and artwork exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Mathematical Methods in the Applied Sciences — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991476/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "appendix",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投主稿（随文图表）",
+          "en": "Initial manuscript (inline artwork)"
+        },
+        "revision": {
+          "zh": "修订主稿（另交图表）",
+          "en": "Revision manuscript (separate artwork)"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "初投可随文图表，修订图表另交；附录及补材独立导出，完整稿全部保留。",
+        "en": "Initial manuscript embeds artwork; revision separates it. Appendix and supplementary material export separately; complete copy keeps all."
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过40字符的短题。",
+        "en": "Short running title under 40 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "author-note",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "consent",
+      "permissions",
+      "trial-registration"
+    ]
+  }
+}

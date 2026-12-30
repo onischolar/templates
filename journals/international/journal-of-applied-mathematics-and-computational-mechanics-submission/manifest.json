@@ -1,0 +1,114 @@
+{
+  "id": "journal-of-applied-mathematics-and-computational-mechanics-submission",
+  "name": {
+    "zh": "Journal of Applied Mathematics and Computational Mechanics 投稿稿",
+    "en": "JAMCM Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Applied Mathematics and Computational Mechanics 英文研究论文投稿，图表随正文。",
+    "en": "Research manuscripts for Journal of Applied Mathematics and Computational Mechanics with embedded artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-mathematics-and-computational-mechanics-submission/references.csl",
+  "reference": {
+    "label": "JAMCM author instructions and templates",
+    "url": "https://amcm.pcz.pl/?id=for_authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "reviewers",
+        "response",
+        "complete"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "reviewers": {
+          "zh": "审稿人推荐",
+          "en": "Reviewer suggestions"
+        },
+        "response": {
+          "zh": "返修回复",
+          "en": "Revision response"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "主稿6–12页，参考文献最多25条；签署的原始声明及许可书需另附。",
+        "en": "Manuscript 6–12 pages and up to 25 references; the original signed declaration and publishing licence are supplied separately."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "奇数页页眉。",
+        "en": "Running title on odd pages."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running author names"
+      },
+      "description": {
+        "zh": "偶数页页眉，作者姓氏及名缩写。",
+        "en": "Author initials and surnames for even-page headings."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      },
+      "description": "Mathematics Subject Classification codes."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conclusions",
+    "bibliography",
+    "author-note",
+    "reviewer-suggestions",
+    "response-letter",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "reviewer-suggestions",
+      "response-letter"
+    ],
+    "privateFields": [
+      "short_authors"
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "id": "journal-of-the-royal-society-of-medicine-submission",
+  "name": {
+    "zh": "皇家医学会杂志投稿稿",
+    "en": "Journal of the Royal Society of Medicine Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of the Royal Society of Medicine 研究、综述与病例讨论投稿。",
+    "en": "For Journal of the Royal Society of Medicine research, review and Grand Round submissions."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "sage-vancouver",
+  "reference": {
+    "label": "Journal of the Royal Society of Medicine Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jrs"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "具名主稿、独立题页、图件、补充材料及投稿信。",
+        "en": "Named main, title page, artwork, supplementary material and cover letter."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "en": "Confirm only if all authors have no potential conflicts.",
+        "zh": "仅全体作者均无潜在利益冲突时选择。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "en": "Confirm only if the work received no funding.",
+        "zh": "仅本研究未获资助时选择。"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "未使用生成式AI",
+        "en": "No generative AI used"
+      },
+      "description": {
+        "zh": "仅确认稿件制作未使用生成式AI时选择。",
+        "en": "Confirm only when generative AI was not used in preparing the manuscript."
+      }
+    },
+    "guarantor": {
+      "type": "string",
+      "label": {
+        "zh": "保证人",
+        "en": "Guarantor"
+      },
+      "description": {
+        "zh": "按期刊要求填保证人姓名首字母。",
+        "en": "Enter the guarantor’s initials."
+      }
+    },
+    "separate_figures": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "zh": "图件另交",
+        "en": "Separate figures"
+      },
+      "description": {
+        "zh": "图件独立提交时启用，自动将图例列于主稿末尾；完整核对稿保原图。",
+        "en": "When submitting separate figures, collect legends at the end of the main manuscript."
+      }
+    },
+    "consent_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "参与同意不适用",
+        "en": "Participation consent not applicable"
+      }
+    },
+    "publication_consent_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "发表同意不适用",
+        "en": "Publication consent not applicable"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "数据声明不适用",
+        "en": "Data availability not applicable"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-measurements",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address",
+      "guarantor"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "she-ji-design-economics-innovation-submission",
+  "name": {
+    "zh": "She Ji 投稿稿",
+    "en": "She Ji: Design, Economics, and Innovation"
+  },
+  "description": {
+    "zh": "适用于 She Ji 英文研究论文投稿，Chicago 18 注释及文末书目，具名题页等可独立导出。",
+    "en": "She Ji manuscripts using Chicago 18 notes and bibliography, with separate title page and required supporting documents."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/she-ji-design-economics-innovation-submission/references.csl",
+  "reference": {
+    "label": "She Ji Guide for Authors and paper template",
+    "url": "https://www.keaiipublishing.com/en/journals/she-ji-the-journal-of-design-economics-and-innovation/guide-for-authors/index.html"
+  },
+  "requires": "0.19.10",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "highlights",
+        "biographies",
+        "declaration",
+        "cover-letter",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "具名题页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "biographies": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "declaration": {
+          "zh": "利益声明文本",
+          "en": "Declaration text"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "双匿名投稿需另交具名题页、亮点、作者简介、正式利益声明及原图。摘要≤200词、关键词≤6。",
+        "en": "Double-anonymous submission needs separate titled author page, highlights, bios, official declaration and original images."
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "利益声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date supplied by the corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "highlights",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "author-biography",
+    "author-note",
+    "present-address",
+    "bibliography",
+    "cover-letter",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "author-biography",
+      "author-note",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}

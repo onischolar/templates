@@ -1,0 +1,169 @@
+{
+  "id": "srcd-monographs-submission",
+  "name": {
+    "en": "SRCD Monographs manuscript",
+    "zh": "《儿童发展研究学会专著》投稿稿"
+  },
+  "description": {
+    "en": "Monographs of the Society for Research in Child Development, approved full monograph with chapter contents, endnotes and APA references.",
+    "zh": "适用《儿童发展研究学会专著》预审通过的完整专著，罗马数字章号、目录、尾注及APA文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "SRCD Monographs — Author Guidelines",
+    "url": "https://academic.oup.com/srcdmo/pages/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main has contents, chapters, notes and end artwork. Submit the separate identifiable title page, original figures and online supplement.",
+        "zh": "主稿含目录、正文、尾注及文末图表；具名标题页、原图和补充材料另交。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "填写登记机构及编号；同时列于题页及摘要末。",
+        "en": "Registry name and number; printed on the title page and at the end of the abstract."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Mailing address",
+        "zh": "通信地址"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if there is nothing to declare.",
+        "zh": "仅确实没有需申报事项时选择。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if there is nothing to declare.",
+        "zh": "仅确实没有需申报事项时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-role",
+      "biography",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "consent",
+      "permission",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "lay-summary",
+    "teaser",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary",
+    "author-role",
+    "biography",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "consent",
+    "permission",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

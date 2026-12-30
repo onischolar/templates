@@ -143,6 +143,71 @@
           "en": "Confirm none"
         }
       }
+    },
+    "format_profile": {
+      "type": "string",
+      "default": "standard",
+      "options": [
+        "standard",
+        "jzser"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "通用格式",
+          "en": "Standard format"
+        },
+        "jzser": {
+          "zh": "JZSER（独立资助栏）",
+          "en": "JZSER (separate Funding)"
+        }
+      },
+      "label": {
+        "zh": "投稿格式",
+        "en": "Submission format"
+      },
+      "description": {
+        "zh": "JZSER 的标题页短题名、伦理与独立资助栏。",
+        "en": "JZSER has a title-page running head, ethical statement and separate Funding section."
+      },
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "JZSER 短题名少于50字符，推荐6–10字符。",
+        "en": "For JZSER, under 50 characters; 6–10 characters suggested in its Word template."
+      }
+    },
+    "acknowledgements_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认没有致谢",
+          "en": "Confirm none"
+        }
+      },
+      "label": {
+        "zh": "致谢状态",
+        "en": "Acknowledgements status"
+      },
+      "description": {
+        "zh": "JZSER 无致谢时选择。",
+        "en": "For JZSER, select only if there are no acknowledgements."
+      }
     }
   },
   "slotOrder": [
@@ -156,6 +221,7 @@
     "author-contributions",
     "acknowledgements",
     "funding",
+    "funding-blind",
     "ethics",
     "ethics-blind",
     "competing-interests",
