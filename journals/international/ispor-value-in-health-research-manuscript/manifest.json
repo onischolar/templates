@@ -1,0 +1,309 @@
+{
+  "id": "ispor-value-in-health-research-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "ISPOR 健康经济学投稿稿",
+    "en": "ISPOR Value in Health Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Value in Health 和 Value in Health Regional Issues 的研究论文、综述投稿。",
+    "en": "For research and review submission to Value in Health and Value in Health Regional Issues."
+  },
+  "reference": {
+    "label": "ISPOR Value in Health – Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/value-in-health/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ispor-value-in-health-research-manuscript/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图说明及表格；图件、题页、投稿信、补材可独立输出。",
+        "en": "Main includes end legends and tables. Export original artwork, title page, cover letter or supplements separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "cover",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "review-supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-supplement": {
+          "zh": "审稿专用补材",
+          "en": "Supplement for review"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "原著为目的、方法、结果、结论；评论用普通摘要。",
+        "en": "Research uses Objectives, Methods, Results, Conclusions; commentaries use unstructured abstracts."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔学位，不含会士称号。",
+        "en": "Enter the highest academic degrees in author order, separated by semicolons."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Page count"
+      },
+      "description": "Pages of the complete article including figures, tables and appendices.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": "Count each figure part separately; exclude supplementary figures.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": "Main article tables; exclude supplementary tables.",
+      "default": ""
+    },
+    "appendix_count": {
+      "type": "string",
+      "label": {
+        "zh": "补材数量",
+        "en": "Appendix count"
+      },
+      "description": "Number of supplemental materials or appendices.",
+      "default": ""
+    },
+    "appendix_pages": {
+      "type": "string",
+      "label": {
+        "zh": "补材页数",
+        "en": "Appendix pages"
+      },
+      "description": "Total pages of supplementary materials.",
+      "default": ""
+    },
+    "appendix_figures": {
+      "type": "string",
+      "label": {
+        "zh": "补材图数",
+        "en": "Appendix figures"
+      },
+      "description": "Total supplementary figures.",
+      "default": ""
+    },
+    "appendix_tables": {
+      "type": "string",
+      "label": {
+        "zh": "补材表数",
+        "en": "Appendix tables"
+      },
+      "description": "Total supplementary tables.",
+      "default": ""
+    },
+    "precis": {
+      "type": "string",
+      "label": {
+        "zh": "简述",
+        "en": "Précis"
+      },
+      "description": "A description of up to 25 words for the table of contents, distinct from the title.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认未使用",
+          "en": "No AI used"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Select No AI used only if no generative AI was used."
+    }
+  },
+  "slotOrder": [
+    "authorship-confirmation",
+    "funding",
+    "funder-role",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "highlights",
+    "body",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "survey-instrument",
+    "contact-details",
+    "cover-letter",
+    "proprietary-data",
+    "sponsor-publication-statement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "authorship-confirmation",
+      "funding",
+      "funder-role",
+      "ai-declaration",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions",
+      "contact-details",
+      "cover-letter",
+      "proprietary-data",
+      "sponsor-publication-statement",
+      "data-availability"
+    ]
+  }
+}

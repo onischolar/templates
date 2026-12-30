@@ -1,0 +1,162 @@
+{
+  "id": "research-in-psychotherapy-submission",
+  "name": {
+    "en": "Research in Psychotherapy manuscript",
+    "zh": "《心理治疗研究》投稿稿"
+  },
+  "description": {
+    "en": "Research in Psychotherapy: Psychopathology, Process and Outcome manuscripts with two front pages, declarations and end artwork.",
+    "zh": "适用于《心理治疗研究：精神病理、过程与结果》稿件，双首页、声明及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/research-in-psychotherapy-submission/citation.csl",
+  "reference": {
+    "label": "Research in Psychotherapy Guidelines for Authors",
+    "url": "https://www.researchinpsychotherapy.org/index.php/rpsy/guide"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Original articles: abstract ≤250 words, 3–5 keywords, text ≤12,000 words, up to 6 display items. Use anonymous review.",
+        "zh": "原创研究摘要250词内，3–5关键词，正文至多12000词，图表合计6项；投稿开启匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Up to five words; capitalize the first word only.",
+        "zh": "至多5词，仅首词大写。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "figure-legends",
+    "acknowledgements-blind",
+    "author-contributions-blind",
+    "further-information",
+    "further-information-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "contact-details",
+      "further-information"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

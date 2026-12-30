@@ -5,8 +5,8 @@
     "en": "Compositio Mathematica Manuscript"
   },
   "description": {
-    "zh": "本刊数学论文投稿格式，12pt宽边距、页首题名和摘要、字母数字引文及文末作者地址。",
-    "en": "Research submission manuscripts with 12-point text, generous margins, alphanumeric references, and author addresses at the end."
+    "zh": "Compositio Mathematica 及 Algebraic Geometry 数学论文投稿，含各自版式、字母数字引文及文末作者地址。",
+    "en": "Research manuscripts for Compositio Mathematica and Algebraic Geometry, with journal-specific layout, alphanumeric references and author addresses."
   },
   "category": "journal",
   "class": "article",
@@ -17,6 +17,32 @@
     "url": "https://compositio.nl/Content/cmstyle.pdf"
   },
   "params": {
+    "journal_layout": {
+      "type": "string",
+      "label": {
+        "zh": "期刊版式",
+        "en": "Journal layout"
+      },
+      "options": [
+        "compositio",
+        "algebraic-geometry"
+      ],
+      "default": "compositio",
+      "description": {
+        "zh": "按期刊选择版式。",
+        "en": "Select the journal-specific layout."
+      },
+      "optionLabels": {
+        "compositio": {
+          "zh": "Compositio Mathematica",
+          "en": "Compositio Mathematica"
+        },
+        "algebraic-geometry": {
+          "zh": "Algebraic Geometry",
+          "en": "Algebraic Geometry"
+        }
+      }
+    },
     "msc_primary": {
       "type": "string",
       "label": {

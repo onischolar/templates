@@ -1,0 +1,141 @@
+{
+  "id": "sound-and-vibration-submission",
+  "name": {
+    "zh": "《Sound & Vibration》投稿稿",
+    "en": "Sound & Vibration Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Sound & Vibration 研究论文和综述的投稿稿，含独立投稿信和补充材料。",
+    "en": "Research and review manuscripts for Sound & Vibration, with separate cover letter and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sound-and-vibration-submission/references.csl",
+  "reference": {
+    "label": "Sound & Vibration Author Guidelines",
+    "url": "https://ojs.acad-pub.com/index.php/SV/about/submissions"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "题名最多50词，摘要不超过300词，通常5–8个关键词。",
+        "en": "Title: up to 50 words; abstract: up to 300 words; generally 5–8 keywords."
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary materials"
+        }
+      },
+      "description": {
+        "zh": "投稿信独立，供编辑阅看；补材详细内容另件。",
+        "en": "The confidential cover letter and detailed supplementary material are separate files."
+      },
+      "setup": true
+    },
+    "conflicts_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅所有作者确认无冲突时勾选。",
+        "en": "Select only when all authors confirm no conflicts."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration",
+      "consent"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-description",
+    "supplementary",
+    "appendix",
+    "bibliography",
+    "cover-letter"
+  ],
+  "requires": "0.19.10"
+}

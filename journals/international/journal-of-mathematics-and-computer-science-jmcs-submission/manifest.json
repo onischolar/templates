@@ -1,0 +1,86 @@
+{
+  "id": "journal-of-mathematics-and-computer-science-jmcs-submission",
+  "name": {
+    "zh": "Journal of Mathematics and Computer Science 投稿稿",
+    "en": "Journal of Mathematics and Computer Science (JMCS)"
+  },
+  "description": {
+    "zh": "JMCS 数学与计算机科学研究论文投稿，按本刊 ISRP 版式、行号及字母排序数字引文。",
+    "en": "Research manuscripts for JMCS, with the journal's ISRP layout, review line numbering and alphabetically ordered numeric references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-mathematics-and-computer-science-jmcs-submission/references.csl",
+  "reference": {
+    "label": "JMCS Journal Format",
+    "url": "https://www.isr-publications.com/jmcs/journal-format"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 2020",
+        "en": "MSC 2020"
+      },
+      "description": {
+        "zh": "填写 MSC 2020 分类号。",
+        "en": "Mathematics Subject Classification 2020 codes."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      },
+      "description": "Short author names used in the running header."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿默认连续行号。",
+        "en": "Continuous line numbers for initial submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

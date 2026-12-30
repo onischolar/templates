@@ -1,0 +1,235 @@
+{
+  "id": "immune-network-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Immune Network 投稿稿",
+    "en": "Immune Network Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Immune Network 原著、简报及综述投稿，含独立图表、补材及投稿信。",
+    "en": "For Immune Network original articles, brief communications and reviews."
+  },
+  "reference": {
+    "label": "Immune Network – Information for Authors",
+    "url": "https://www.immunenetwork.org/index.php?body=instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/immune-network-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图说明及表格（可选独立）；独立图件、补材和投稿信。",
+        "en": "Main includes figure legends and tables (or separate tables); figures, supplement and cover letter are independent."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过60字符。",
+        "en": "Up to 60 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文词数，原著建议≤6000，简报≤3000，综述≤7500。",
+        "en": "Text word count. Recommended limits: 6000 original, 3000 brief, 7500 review."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Original Article",
+        "Brief Communication",
+        "Review Article"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "Brief Communication": {
+          "zh": "简报",
+          "en": "Brief Communication"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "default": "Original Article",
+      "setup": true,
+      "description": "Abstract: original/review ≤200 words; brief ≤150 words."
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Tables"
+      },
+      "options": [
+        "end",
+        "separate"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末",
+          "en": "At end"
+        },
+        "separate": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        }
+      },
+      "default": "end",
+      "setup": true,
+      "description": "Tables follow figure legends or are supplied separately."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "setup": true,
+      "default": true,
+      "description": "Continuous line numbering for submission. Disable only for an accessible reading copy."
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abbreviations",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "suggested-reviewers",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

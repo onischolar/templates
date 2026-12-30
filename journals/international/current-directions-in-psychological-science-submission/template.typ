@@ -6,6 +6,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"main")
+  let pspi=g("journal_profile",d:"cdps")=="pspi"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
@@ -50,7 +51,21 @@
   }
   let title-page()={
     title()
-    if named{for a in authors{align(center,a.name);for u in units(a){align(center,u)}}}
+    if named{
+      let corresponding=authors.find(a=>a.at("corresponding",default:false))
+      if corresponding==none and authors.len()>0{corresponding=authors.first()}
+      for a in authors{
+        if pspi and a==corresponding{align(center,[#a.name#super("1")])}else{align(center,a.name)}
+        for u in units(a){align(center,u)}
+      }
+      if pspi and corresponding!=none{
+        let address=if has(g("correspondence_address")){g("correspondence_address")}else{corresponding.at("address",default:"")}
+        let note=[Address correspondence to #corresponding.name#if has(address){[, #address]}#if has(corresponding.at("email",default:"")){[, #corresponding.email]}#if has(g("telephone")){[; telephone: #g("telephone")]}#if has(g("fax")){[; fax: #g("fax")]}.]
+        if mode=="title-page"{block(above:18pt,[#super("1") #note])}
+        else{counter("cdps-endnote").update(1);pdf.artifact([#metadata((n:1,body:note))<cdps-endnote>])}
+      }
+    }
+    if pspi and has(g("word_count")){block([Word count: #g("word_count")])}
   }
   let notice(t)=block(width:100%,above:6pt,below:6pt,text(style:"italic",t))
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
@@ -132,8 +147,7 @@
   if mode=="title-page"{title-page();return}
   if mode=="cover-letter"{title();if named{s("cover-letter")};return}
   if mode=="supplement"{title();endnote-content(supp());endnotes();refs();return}
-  cover()
-  pagebreak(weak:true)
+  if not pspi{cover();pagebreak(weak:true)}
   title-page()
   pagebreak(weak:true)
   endnote-content({
@@ -148,6 +162,12 @@
       heading(numbering:none)[Acknowledgments]
       s("acknowledgements");parbreak();s("funding")
     }
+    let coi=if named{s("conflict-of-interest")}else{s("conflict-of-interest-blind")}
+    if has(coi) or (pspi and has(s("body"))) or g("no_conflict",d:false){
+      heading(numbering:none)[Declaration of Conflicting Interests]
+      if has(coi){coi}
+      else if g("no_conflict",d:false){[The authors declare no conflicts of interest regarding the authorship or publication of this article.]}
+    }
   })
   endnotes()
   refs()
@@ -156,7 +176,8 @@
     if has-si{pagebreak(weak:true);endnote-content(supp())}
     if named and has(s("cover-letter")){pagebreak(weak:true);section("cover-letter",[Cover letter])}
   }else{
-    if has-si{notice([Supplemental material is supplied separately for online publication.])}
+    if pspi and has(s("appendix")){pagebreak(weak:true);endnote-content(appendix())}
+    if (pspi and (has(s("supporting-information")) or has(s("supplementary")))) or (not pspi and has-si){notice([Supplemental material is supplied separately for online publication.])}
     if named and has(s("cover-letter")){notice([The cover letter is supplied separately.])}
   }
 }

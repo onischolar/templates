@@ -1,0 +1,243 @@
+{
+  "id": "neuropsychopharmacology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Neuropsychopharmacology 投稿稿",
+    "en": "Neuropsychopharmacology Manuscript"
+  },
+  "description": {
+    "zh": "适用于2027年1月1日起 Neuropsychopharmacology 新版投稿规范，支持独立原图、图形摘要及审稿回复。",
+    "en": "For Neuropsychopharmacology submissions from 1 January 2027, with separate artwork, graphical abstract and rebuttal."
+  },
+  "reference": {
+    "label": "Neuropsychopharmacology Elsevier Guide to Authors",
+    "url": "https://www.sciencedirect.com/journal/neuropsychopharmacology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuropsychopharmacology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名、正文、表格与图说明；原图另交。图摘宽至少1328px、13厘米可读。修订稿新增文字须蓝色。",
+        "en": "Main includes figure legends and end tables or separate table files. Upload original figures separately. Complete proof retains all content."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "response",
+        "checklist"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "checklist": {
+          "zh": "独立报告清单",
+          "en": "Separate reporting checklist"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "适用时摘要末列试验注册编号。",
+        "en": "Clinical trial registration number at the end of the abstract, when applicable."
+      }
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名注册说明",
+        "en": "Anonymized trial registration"
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Table placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "tail"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文原位",
+          "en": "Inline"
+        },
+        "tail": {
+          "zh": "文末表格",
+          "en": "Tail tables"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "graphical-abstract",
+    "graphical-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "consortium",
+    "consortia-members",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium",
+      "consortia-members"
+    ]
+  }
+}

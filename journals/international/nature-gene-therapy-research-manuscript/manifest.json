@@ -1,0 +1,220 @@
+{
+  "id": "nature-gene-therapy-research-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Nature 基因治疗期刊投稿稿",
+    "en": "Nature Gene Therapy Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Gene Therapy 与 Cancer Gene Therapy 原著、综述及简报投稿，支持独立图表和图形摘要。",
+    "en": "For Gene Therapy and Cancer Gene Therapy research, reviews and brief communications, with separately supplied figures and tables."
+  },
+  "reference": {
+    "label": "Gene Therapy Guide to Authors",
+    "url": "https://www.nature.com/gt/authors-and-referees/gta"
+  },
+  "citationStyle": "nature-publishing-group-vancouver",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名、正文、图说明；图及可编辑表格原件须另交，独立表件为核对版。图摘成品9×5厘米，300 dpi。",
+        "en": "Main: title, text, legends. Upload original figures and editable tables separately. Table PDF is a proof; graphical abstract 9 × 5 cm."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "show_keywords": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿关键词",
+        "en": "Keywords in main"
+      },
+      "default": false,
+      "description": {
+        "zh": "Gene Therapy 不收录关键词；已填内容始终可在完整核对稿查阅。",
+        "en": "Gene Therapy does not collect keywords; entered terms remain visible in complete proof."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式投稿必须保留行号；仅为无障碍阅览副本关闭。",
+        "en": "Required for submission; turn off only for an accessible reading copy."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "graphical-abstract",
+    "graphical-summary",
+    "contact-details",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "data-verification",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "data-verification",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "violence-against-women-submission",
+  "name": {
+    "en": "Violence Against Women manuscript",
+    "zh": "《针对女性的暴力》投稿稿"
+  },
+  "description": {
+    "en": "Violence Against Women research manuscripts with APA citations, endnotes, separate title and abstract pages and end artwork.",
+    "zh": "适用于《针对女性的暴力》研究稿，APA引文、尾注、独立题名与摘要页及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Violence Against Women Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/VAW"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Double-spaced, ≤35 pages, abstract 100 words, 4–5 keywords. Enable anonymous review for the initial manuscript.",
+        "zh": "双倍行距、不超过35页，摘要约100词，4至5个关键词，初投主稿开启匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Clinical trial registration",
+        "zh": "临床试验注册"
+      },
+      "description": {
+        "en": "Registry name, registration number and URL for a clinical trial.",
+        "zh": "临床试验的注册机构、编号及网址。"
+      },
+      "default": ""
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous trial registration",
+        "zh": "匿名试验注册"
+      },
+      "description": {
+        "en": "Registry details that do not identify authors in the anonymous manuscript.",
+        "zh": "不识别作者身份的注册信息。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "author-biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "present-address",
+      "contact-details",
+      "ai-methods",
+      "author-biography"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "trial_registration"
+    ]
+  }
+}

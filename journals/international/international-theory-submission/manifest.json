@@ -1,0 +1,162 @@
+{
+  "id": "international-theory-submission",
+  "name": {
+    "en": "International Theory Manuscript",
+    "zh": "《国际理论》投稿稿"
+  },
+  "description": {
+    "en": "International Theory manuscripts with author-date footnotes, full references, separate named title page and end artwork.",
+    "zh": "适用于《国际理论》研究论文，作者年份页下注、完整参考文献、独立题页和文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-theory-submission/citation.csl",
+  "reference": {
+    "label": "International Theory Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/international-theory/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research articles ≤12,000 words excluding references; abstract about 200 words. Double-anonymous; author-date footnotes.",
+        "zh": "研究论文12000词以内（不含参考文献），摘要约200词；双盲，作者年份页下注。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count, including all manuscript elements.",
+        "zh": "稿件所有部分合计词数。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no conflict",
+          "zh": "确认无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Confirm no competing interests only after all authors confirm this declaration.",
+        "zh": "全体作者确认无利益冲突后再选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "credits",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "figure-legends",
+    "author-ranks"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "present-address",
+      "contact-details",
+      "author-ranks"
+    ],
+    "privateFields": []
+  }
+}

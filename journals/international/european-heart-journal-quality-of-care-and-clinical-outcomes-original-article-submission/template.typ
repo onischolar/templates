@@ -13,7 +13,7 @@
     p.footnotes
   }
   show: oni-figures.with(layout:alt-layout)
-  let s(k) = slots.at(k, default: none)
+  let s(k) = slots.at(if meta.is_blind and k=="ai-disclosure" {"anonymous-ai-disclosure"} else {k}, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let has(c) = c not in (none, "", [], [ ], ())
   let mode = g("document_mode", d: "manuscript")
@@ -65,6 +65,7 @@
         [#a.name#if marks.len()>0 {super(marks.join(","))}]
       }).join([, ]))
       for (i, u) in orgs.enumerate() { block(width: 100%, [#super(str(i + 1)) #u]) }
+      for a in authors { if has(a.at("present_address",default:"")) {[*Present address (#a.name):* #a.present_address];parbreak()} }
       for a in authors.filter(a=>a.at("corresponding",default:false)) {
         [*Corresponding author:* #a.name#if has(a.at("email",default:"")) {[, #link("mailto:"+a.email,a.email)]}]
         parbreak()
@@ -160,10 +161,10 @@
   }
   let mark-image(f,source-only:false,graphical:false) = context {
     let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Full preview to view it.] }
+    if p == none { return [Image supplied separately.] }
     let n = f.counter.at(f.location()).first()
     pdf.artifact([#metadata((number: if graphical {[Graphical abstract]}else{[Figure #numbering(f.numbering,n).]}, title: p.title, note: p.note, translated: p.translated, alt: meaningful-alt(p.body,p.title), body:p.body))<deferred-legend>])
-    if not source-only {block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Full preview or Separate figures to view the original.]))}
+    if not source-only {block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately; legend at the end of the manuscript.]))}
   }
   let deferred-legends(draw:false) = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -240,7 +241,7 @@
       deferred-legends()
       deferred-tables()
       if has(s("graphical-abstract")) { block(width: 100%, above: 8pt, [The graphical abstract image is submitted separately from the Graphical abstract export; its legend and Alt text are in Legends.]) }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
+      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately.]) }
     } else {
       section("figure-legends", [Legends], fresh: true)
       deferred-tables()
@@ -250,6 +251,6 @@
       section("graphical-abstract", [Graphical abstract], fresh: true)
     }
     if named and mode=="complete" {section("cover-letter",[Cover letter],fresh:true)}
-    if named and (has(s("cover-letter")) or has(s("ai-disclosure"))) and mode == "manuscript" { [Cover letter is submitted separately. Choose Export mode → Cover letter.] }
+    if named and (has(s("cover-letter")) or has(s("ai-disclosure"))) and mode == "manuscript" { [Cover letter is submitted separately.] }
   }
 }

@@ -1,0 +1,158 @@
+{
+  "id": "family-process-submission",
+  "name": {
+    "en": "Family Process manuscript",
+    "zh": "《家庭过程》投稿稿"
+  },
+  "description": {
+    "en": "Family Process manuscripts with APA 7, double spacing, separate title page and artwork, and inline artwork option.",
+    "zh": "适用于《家庭过程》研究稿，APA第7版、双倍行距、独立题页和图表，支持随文图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Family Process Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15455300/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Abstract 150–250 words, 3–7 keywords, double-anonymous. Main manuscript supplies artwork separately; inline artwork is also permitted.",
+        "zh": "摘要150–250词、关键词3–7个，双盲。主稿默认图表分件，也允许图表随文。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "inline",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "inline": {
+          "en": "Main manuscript with inline artwork",
+          "zh": "图表随文主稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "Registry name, URL and number, where applicable.",
+        "zh": "如适用，填写注册库名称、网址和编号。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": {
+        "en": "Include title page, abstract, text, references, tables and figures.",
+        "zh": "含题页、摘要、正文、参考文献、图表。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-disclosure",
+    "figure-legends",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "ai-disclosure-blind",
+    "present-address",
+    "consent-blind",
+    "consent-publication-blind",
+    "funding-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure",
+      "present-address",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "trial_registration"
+    ]
+  }
+}

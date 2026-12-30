@@ -14,7 +14,7 @@
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:(x:126pt,y:88.5pt),numbering:"1",number-align:bottom+center)
-  set text(font:("STIX Two Text",)+latin-serif,size:11pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set text(font:latin-serif,size:11pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(leading:2pt,spacing:2pt,first-line-indent:1em,justify:true)
   set heading(numbering:"1.1")
   show heading:set text(weight:"bold",size:11pt)

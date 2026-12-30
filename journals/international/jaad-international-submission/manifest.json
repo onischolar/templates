@@ -1,0 +1,320 @@
+{
+  "id": "jaad-international-submission",
+  "name": {
+    "zh": "JAAD International 投稿稿",
+    "en": "JAAD International Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JAAD International 的原著与系统综述投稿，区分初投稿、修订稿和编辑审稿专用文件。",
+    "en": "For JAAD International original articles and systematic reviews, with initial, revised and editor/reviewer-only manuscript files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "JAAD International – Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/jaad-international/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Main text, excluding abstract, references, figures and tables; original articles and systematic reviews up to 2500 words."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Abstract word count, at most 200."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Optional short title."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "capsule_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Capsule summary word count",
+        "zh": "胶囊摘要词数"
+      },
+      "description": "Two capsule-summary bullets, together at most 50 words."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous line numbering for submission; disable only for an accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "protocol",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "protocol": {
+          "zh": "编辑／审稿人专用",
+          "en": "Editor/reviewer only"
+        },
+        "figures-file": {
+          "zh": "单独图件",
+          "en": "Separate figures"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": "The protocol and analysis plan are supplied separately, not for publication."
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数",
+        "en": "References"
+      },
+      "description": "Number of references.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax.",
+      "default": ""
+    },
+    "social_handle": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "Social media handle"
+      },
+      "description": "Optional social handle of one author.",
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not stated"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Choose No funding only if there was none; otherwise enter the statement."
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "患者同意",
+        "en": "Patient consent"
+      },
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not stated"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Choose Not applicable only if no patient consent was needed; otherwise enter the statement."
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初稿",
+          "en": "Initial"
+        },
+        "revision": {
+          "zh": "修订",
+          "en": "Revision"
+        }
+      },
+      "default": "initial",
+      "setup": true,
+      "description": "Initial: artwork in text. Revision: figure legends and artwork after references."
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "六段结构",
+          "en": "Six-part structured"
+        },
+        "standard": {
+          "zh": "普通",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": "Original articles use six labeled parts; reviews may use an unstructured abstract."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "competing-interests",
+    "patient-consent",
+    "irb-approval",
+    "trial-registration",
+    "ai-disclosure",
+    "ai-declaration-blind",
+    "article-type-checklist",
+    "previous-dissemination",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusion",
+    "capsule-summary",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "abbreviations",
+    "bibliography",
+    "study-protocol",
+    "statistical-analysis-plan",
+    "funding-blind",
+    "competing-interests-blind",
+    "patient-consent-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "social_handle"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "correspondence",
+      "irb-approval",
+      "trial-registration",
+      "previous-dissemination",
+      "patient-consent",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
+}

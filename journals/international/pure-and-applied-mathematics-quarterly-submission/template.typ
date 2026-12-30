@@ -36,10 +36,10 @@
   }
   set figure(gap:6pt)
   set figure.caption(separator:[: ])
-  show figure.where(kind:table):set figure.caption(position:bottom)
+  show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.caption:set align(center)
-  show figure.caption:set text(size:9pt)
+  show figure.caption:set text(size:11pt)
   set table(inset:3pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show raw.where(block:true):set block(above:7pt,below:7pt)

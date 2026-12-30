@@ -60,6 +60,7 @@
         parbreak()
       }
       for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
+      for a in authors{if has(a.at("present_address",default:"")){[*Present address (#a.name):* #a.present_address];parbreak()}}
       let corresponding=authors.filter(a=>a.at("corresponding",default:false))
       pair([Corresponding author],corresponding.map(a=>a.name).join(", "))
       let mail=if has(g("correspondence_email")){g("correspondence_email")}else{corresponding.at(0,default:(:)).at("email",default:"")}

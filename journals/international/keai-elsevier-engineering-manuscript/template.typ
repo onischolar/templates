@@ -46,6 +46,7 @@
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     contact()
+    if has(s("relevance-statement")){sec("relevance-statement",[Relevance to Resilience])}
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
@@ -178,6 +179,7 @@
     }
   }
   if part in ("preview","main"){
+    show figure.where(kind:image):set figure(alt:"Figure supplied separately") if part=="main" and g("figure_placement",d:"inline")=="separate"
     show figure.where(kind:image):f=>context{
       if part=="main" and g("figure_placement",d:"inline")=="separate"{
         let p=oni-parts(f)

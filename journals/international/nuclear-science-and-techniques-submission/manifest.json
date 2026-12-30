@@ -1,0 +1,158 @@
+{
+  "id": "nuclear-science-and-techniques-submission",
+  "name": {
+    "zh": "Nuclear Science and Techniques 投稿稿",
+    "en": "Nuclear Science and Techniques"
+  },
+  "description": {
+    "zh": "适用于 Nuclear Science and Techniques 研究论文和受邀综述投稿，含独立投稿信、研究亮点和审稿人推荐。",
+    "en": "Research and invited review manuscripts for Nuclear Science and Techniques, with cover letter, highlights and reviewer suggestions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nuclear-science-and-techniques-submission/references.csl",
+  "reference": {
+    "label": "Nuclear Science and Techniques Author Instructions",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/41365_Instructions%20for%20authors-August_2024.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "研究正文至少5000词，不计摘要、文献和图表；综述仅受邀。",
+        "en": "Research text: at least 5,000 words, excluding abstract, references, tables and figures. Reviews by invitation."
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "highlights",
+        "reviewers",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "reviewers": {
+          "zh": "推荐审稿人",
+          "en": "Reviewer suggestions"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "3–5条亮点，每条≤85字符；至少5位推荐审稿人；摘要后3–6关键词。",
+        "en": "3–5 highlights, each ≤85 characters; at least five suggested reviewers; 3–6 keywords after the abstract."
+      },
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "description": {
+        "zh": "填写通讯作者姓名和联系号码；如有多位，注明所属作者。",
+        "en": "Enter the corresponding author's name and telephone number; identify each author if there is more than one."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration",
+      "consent",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "corresponding_phone"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "highlights",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "requires": "0.19.10"
+}

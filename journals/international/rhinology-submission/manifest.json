@@ -1,0 +1,273 @@
+{
+  "id": "rhinology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Rhinology 鼻科学投稿稿",
+    "en": "Rhinology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Rhinology 原著、综述和系统综述投稿，支持独立题名页、图件及补充材料。",
+    "en": "For Rhinology original articles, reviews and systematic reviews, with separate title page, artwork and supporting materials."
+  },
+  "reference": {
+    "label": "Rhinology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/19968604/homepage/author-guidelines"
+  },
+  "citationStyle": "vancouver",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名信息、正文及文末表格；图可末尾嵌入或另交，附录/补材独立。",
+        "en": "Main includes title information, text and end tables; figures can be embedded or separate; appendices and supporting material separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "原著用背景（含研究目的）、方法、结果、结论四段，最多250词。",
+        "en": "Original articles use Background (including aims), Methods, Results and Conclusions, up to 250 words."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册名称、编号及必要说明，列题名页末尾与正文伦理节。",
+        "en": "Trial registry and number or explanation; printed at the end of the title page and in the Ethics section."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名试验注册",
+        "en": "Anonymized trial registration"
+      },
+      "description": {
+        "zh": "匿名稿专用安全注册说明。",
+        "en": "Safe registration statement for anonymous drafts only."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Figures"
+      },
+      "default": "embedded",
+      "options": [
+        "embedded",
+        "separate"
+      ],
+      "optionLabels": {
+        "embedded": {
+          "zh": "文末嵌入",
+          "en": "Embed after tables"
+        },
+        "separate": {
+          "zh": "另交图件",
+          "en": "Separate artwork"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "preregistration",
+    "preregistration-blind",
+    "analysis-plan",
+    "analysis-plan-blind",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "permission",
+      "preregistration",
+      "analysis-plan",
+      "reporting-guidelines",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

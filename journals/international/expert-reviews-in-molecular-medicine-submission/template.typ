@@ -64,16 +64,24 @@
   }
   let safe(k)=s(if named{k}else{k+"-blind"})
   let statement(k,label)=if has(safe(k)){heading(numbering:none,outlined:false,label);safe(k);parbreak()}
-  let statements()={
-    if named{section("acknowledgements",[Acknowledgements]);section("author-contributions",[Author contributions]);section("ai-declaration",[AI assistance in preparation])}
+  let statements(front-page:false)={
+    if front-page{
+      heading(numbering:none,outlined:false)[Acknowledgements]
+      if named and has(s("acknowledgements")){s("acknowledgements");parbreak()}
+    }else if named{section("acknowledgements",[Acknowledgements]);section("author-contributions",[Author contributions]);section("ai-declaration",[AI assistance in preparation])}
     heading(numbering:none,outlined:false)[Financial support]
     if has(safe("funding")){safe("funding");parbreak()}else if g("no_funding",d:false){[This research received no specific grant from any funding agency, commercial or not-for-profit sectors.];parbreak()}
     heading(numbering:none,outlined:false)[Competing interests]
     if has(safe("competing-interests")){safe("competing-interests");parbreak()}else if g("no_competing_interests",d:false){[The author(s) declare none.];parbreak()}
-    statement("data-availability",[Data availability])
-    statement("ethics",[Ethical standards])
-    statement("consent",[Consent])
-    statement("permission",[Permissions])
+    if front-page{
+      heading(numbering:none,outlined:false)[Data availability]
+      if has(safe("data-availability")){safe("data-availability");parbreak()}
+    }else{
+      statement("data-availability",[Data availability])
+      statement("ethics",[Ethical standards])
+      statement("consent",[Consent])
+      statement("permission",[Permissions])
+    }
   }
   let front()={
     section("abstract",[Abstract])
@@ -219,7 +227,7 @@
   if mode=="supplement"{title();supplement();return}
   if mode=="appendix"{title();appendix();return}
   if mode=="cover-letter"{title();if named{title-details();word-count();s("cover-letter")};return}
-  if mode=="title-page"{title();if named{title-details()};word-count();front();return}
+  if mode=="title-page"{title();if named{title-details()};word-count();front();statements(front-page:true);return}
   title()
   if named{title-details()}
   word-count()

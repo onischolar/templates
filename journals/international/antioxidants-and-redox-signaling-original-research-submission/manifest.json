@@ -1,0 +1,168 @@
+{
+  "id": "antioxidants-and-redox-signaling-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Antioxidants & Redox Signaling 原著投稿",
+    "en": "Antioxidants & Redox Signaling Original Research"
+  },
+  "description": {
+    "zh": "适用于 Antioxidants & Redox Signaling 原著，含 Innovation 专栏及独立图、图题与表格。",
+    "en": "Original research for Antioxidants & Redox Signaling, with Innovation summary and separate figures, legends and tables."
+  },
+  "reference": {
+    "label": "ARS Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ARE"
+  },
+  "citationStyle": "sage-harvard",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-results",
+    "abstract-innovation",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "innovation-figure",
+    "body",
+    "introduction",
+    "results",
+    "discussion",
+    "innovation",
+    "methods",
+    "abbreviations",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent-to-participate",
+      "consent-for-publication",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "trial-registration",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "first_author_surname",
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿不含图表；创新图用 Innovation figure 栏，图件、图题、表格及补材分别导出。",
+        "en": "Main omits artwork and tables. Put the summary illustration in Innovation figure. Figures, legends, tables and supplement export separately."
+      }
+    },
+    "first_author_surname": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者姓氏",
+        "en": "First-author surname"
+      },
+      "default": "",
+      "setup": true,
+      "description": {
+        "zh": "页眉中的第一作者姓氏。",
+        "en": "First author’s family name for the running header."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "原著6000词以内，不计材料与方法及规定的附属栏目。",
+        "en": "Original research: 6,000 words excluding Materials and Methods and specified ancillary material."
+      }
+    }
+  }
+}

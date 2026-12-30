@@ -1,0 +1,172 @@
+{
+  "id": "animal-frontiers-submission",
+  "name": {
+    "en": "Animal Frontiers manuscript",
+    "zh": "《动物前沿》投稿稿"
+  },
+  "description": {
+    "en": "Invited or society-call Animal Frontiers features and perspectives, with implications, author biographies, double-spaced text and end tables.",
+    "zh": "适用《动物前沿》获邀或学会征稿文章，含研究启示、作者简介、双倍行距及文末表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Animal Frontiers — Author guidelines",
+    "url": "https://academic.oup.com/af/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-frontiers-submission/citation.csl",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "graphical-abstract",
+        "biographies",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof with figures",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "figures-file": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables-file": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "biographies": {
+          "en": "Author biographies and portraits",
+          "zh": "作者简介及肖像"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes end tables and legends. Original artwork may be submitted separately. Supplementary material is not accepted.",
+        "zh": "主稿含文末表和图注；图件原件另交。期刊不接受补充材料。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have confirmed no conflicts of interest.",
+        "zh": "仅所有作者均确认无利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "feature",
+      "options": [
+        "feature",
+        "perspective",
+        "introduction"
+      ],
+      "optionLabels": {
+        "feature": {
+          "en": "Feature article",
+          "zh": "专题文章"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点文章"
+        },
+        "introduction": {
+          "en": "Collection introduction",
+          "zh": "专刊导言"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "description": {
+        "en": "Feature: 3000–5000 words, up to 30 references. Perspective: up to 1500 words and 5 references.",
+        "zh": "专题3000–5000词、最多30篇文献；观点不超过1500词及5篇文献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; turn off for an accessible reading copy when needed.",
+        "zh": "投稿须开启；必要时可关闭用于无障碍核对。"
+      }
+    },
+    "inviting_society": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Inviting society",
+        "zh": "邀约学会"
+      },
+      "description": {
+        "en": "Name of the society that invited the contribution.",
+        "zh": "发出文章邀约的学会名称。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "implications",
+    "body",
+    "sidebar",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-biographies",
+    "author-portraits",
+    "graphical-abstract",
+    "cover-letter",
+    "appendix",
+    "supplementary"
+  ],
+  "requires": "0.19.0"
+}

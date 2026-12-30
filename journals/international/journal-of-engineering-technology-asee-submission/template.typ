@@ -10,7 +10,7 @@
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
-  set page(paper:"us-letter",margin:1in,numbering:if g("page_numbers",d:true){"1"}else{none},number-align:bottom+center)
+  set page(paper:"us-letter",margin:1in,numbering:if g("page_numbers",d:false){"1"}else{none},number-align:bottom+center)
   set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:0.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)

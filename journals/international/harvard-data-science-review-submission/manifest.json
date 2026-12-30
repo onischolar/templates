@@ -1,0 +1,150 @@
+{
+  "id": "harvard-data-science-review-submission",
+  "name": {
+    "en": "Harvard Data Science Review manuscript",
+    "zh": "《哈佛数据科学评论》投稿稿"
+  },
+  "description": {
+    "en": "Harvard Data Science Review approved or specially invited full manuscripts, with Media Summary, data/code and APA references.",
+    "zh": "适用《哈佛数据科学评论》获准或专题邀约的完整稿，媒体摘要、数据代码及APA文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Harvard Data Science Review — Full Manuscript Guidelines",
+    "url": "https://hdsr.mitpress.mit.edu/pub/guidelines-author/release/3"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main includes appendices; separate supplemental files and revision response can be exported independently.",
+        "zh": "主稿含附录；补充文件和审稿回复可另行导出。"
+      }
+    },
+    "format_profile": {
+      "type": "string",
+      "default": "text",
+      "options": [
+        "text",
+        "mathematical"
+      ],
+      "optionLabels": {
+        "text": {
+          "en": "Text manuscript",
+          "zh": "文字稿"
+        },
+        "mathematical": {
+          "en": "Mathematical manuscript",
+          "zh": "数学稿"
+        }
+      },
+      "label": {
+        "en": "Manuscript format",
+        "zh": "稿件格式"
+      },
+      "description": {
+        "en": "Text: readable single-column double spacing. Mathematical: layout based on HDSR’s official LaTeX sample.",
+        "zh": "文字稿单栏双倍行距；数学稿按官方LaTeX样张。"
+      }
+    },
+    "no_disclosures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No disclosures",
+        "zh": "无须披露事项"
+      },
+      "description": {
+        "en": "Select only if all authors have no financial or nonfinancial disclosures.",
+        "zh": "仅所有作者都无财务或非财务披露事项时选择。"
+      }
+    },
+    "academic_titles": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Author titles",
+        "zh": "作者头衔"
+      },
+      "description": {
+        "en": "List each author’s name and academic or professional title.",
+        "zh": "逐位作者填写姓名及学术或职业头衔。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "academic_titles"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "disclosure",
+      "funding",
+      "acknowledgements",
+      "data-repository",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "author-contributions",
+    "media-summary",
+    "body",
+    "disclosure",
+    "disclosure-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "appendix",
+    "data-repository",
+    "data-repository-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supporting-information",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "requires": "0.19.0"
+}

@@ -1,0 +1,187 @@
+{
+  "id": "oil-crop-science-submission",
+  "name": {
+    "en": "Oil Crop Science manuscript",
+    "zh": "《油料作物科学》英文投稿稿"
+  },
+  "description": {
+    "en": "Oil Crop Science research, review and short communication manuscripts, with inline initial and end-artwork revision modes.",
+    "zh": "适用《油料作物科学》英文研究论文、综述及简报，支持初稿原位与修订稿文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Oil Crop Science — Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/oil-crop-science/guide-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oil-crop-science-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript (inline artwork)",
+          "zh": "初稿（图表原位）"
+        },
+        "revision": {
+          "en": "Revised manuscript (end artwork)",
+          "zh": "修订稿（文末图表）"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial figures may be inline; revised manuscripts place tables, legends and figures after references. Upload original artwork separately.",
+        "zh": "初稿图表原位，修订稿文末依次排表格、图题、图件；原图另交。"
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for review manuscripts.",
+        "zh": "投稿主稿须有行号。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title for the running head, up to 8 characters.",
+        "zh": "页眉短题，最多8字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count.",
+        "zh": "全文字数。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类别"
+      },
+      "default": "",
+      "description": {
+        "en": "For the cover letter, e.g. original research paper.",
+        "zh": "投稿信稿件类别，如研究论文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "nomenclature",
+    "body",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "related-work",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics-approval",
+      "consent",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "related-work",
+      "suggested-reviewers"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -5,8 +5,8 @@
     "en": "European Heart Journal Open Original Article Submission"
   },
   "description": {
-    "zh": "适用于欧洲心脏病学会 European Heart Journal Open 的原创研究投稿稿。",
-    "en": "Original article submission manuscript for the European Society of Cardiology journal European Heart Journal Open."
+    "zh": "适用于 European Heart Journal Open 与 Digital Health 原著投稿，含独立图文摘要及补材。",
+    "en": "Original articles for European Heart Journal Open and Digital Health, including separate graphical abstracts and supporting information."
   },
   "category": "journal",
   "class": "article",
@@ -24,8 +24,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "主稿、图件、图文摘要和补材分别导出；独立编号另建补材稿件。",
-        "en": "Export manuscript, figures, graphical abstract and supporting material separately. Use a new supplement manuscript for independent citation numbering."
+        "zh": "主稿与图件、图文摘要、补材、简介、投稿信分别导出；独立编号另建补材稿件。",
+        "en": "Export manuscript, figures, graphical abstract, supplement, bio and cover separately. Use a separate supplement for independent citations."
       },
       "default": "manuscript",
       "setup": true,
@@ -122,6 +122,33 @@
       },
       "default": true,
       "setup": true
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "default": "open",
+      "options": [
+        "open",
+        "digital-health"
+      ],
+      "optionLabels": {
+        "open": {
+          "zh": "European Heart Journal Open",
+          "en": "European Heart Journal Open"
+        },
+        "digital-health": {
+          "zh": "European Heart Journal – Digital Health",
+          "en": "European Heart Journal – Digital Health"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "图文摘要尺寸：Open 180×110毫米；Digital Health 180×125毫米。",
+        "en": "Graphical abstract page: Open 180 × 110 mm; Digital Health 180 × 125 mm."
+      }
     }
   },
   "slotOrder": [
@@ -152,6 +179,7 @@
     "consent",
     "anonymous-consent",
     "ai-disclosure",
+    "anonymous-ai-disclosure",
     "correspondence",
     "bibliography",
     "tables",
@@ -180,7 +208,8 @@
       "competing-interests",
       "consent",
       "data-availability",
-      "ethics"
+      "ethics",
+      "ai-disclosure"
     ]
   }
 }

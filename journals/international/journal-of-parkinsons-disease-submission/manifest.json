@@ -1,0 +1,251 @@
+{
+  "id": "journal-of-parkinsons-disease-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "帕金森病杂志投稿稿",
+    "en": "Journal of Parkinson’s Disease Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Parkinson’s Disease 原著、综述及短篇通讯投稿，支持具名主稿、独立图件及补充材料。",
+    "en": "For Journal of Parkinson’s Disease research reports, reviews and short communications, with separate artwork and supplements."
+  },
+  "reference": {
+    "label": "Journal of Parkinson’s Disease Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/pkn"
+  },
+  "citationStyle": "sage-vancouver",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "具名主稿含题名、正文、表格及图说明；原图及补充材料另交。通俗摘要与标题另填投稿系统。",
+        "en": "Main includes text, tables and figure legends. Supply artwork, supplements and the plain-language title and summary separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover",
+        "plain-language"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "plain-language": {
+          "zh": "通俗摘要核对稿",
+          "en": "Plain-language summary"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "原著采用四段结构摘要，最多250词；短篇通讯摘要最多100词，不设分段；无需摘要稿件留空。",
+        "en": "Research reports: structured abstract up to 250 words; short communications: unstructured, up to 100 words; omit if not required."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Four-part structured abstract"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "在摘要末写试验注册平台名称、网址与编号。",
+        "en": "Trial registry name, URL and registration number, printed at the end of the abstract."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "zh": "确认无资助后可选择无资助；否则填写资助声明。",
+        "en": "Confirm no funding only if accurate; otherwise provide a funding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      },
+      "description": {
+        "zh": "仅在无利益冲突时选择无冲突；否则填写声明。",
+        "en": "Confirm no conflicts only if accurate; otherwise provide a disclosure."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Corresponding author telephone"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "author-note",
+    "consent-publication",
+    "consent-publication-blind",
+    "cover-letter",
+    "plain-language-title",
+    "plain-language-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

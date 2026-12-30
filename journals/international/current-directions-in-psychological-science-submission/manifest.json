@@ -5,8 +5,8 @@
     "zh": "《心理科学新进展》投稿稿"
   },
   "description": {
-    "en": "Current Directions in Psychological Science invited and approved reviews, with cover and title pages, recommended reading and endnotes.",
-    "zh": "适用《心理科学新进展》邀稿或获准综述，独立封面、推荐阅读、尾注及APA文献。"
+    "en": "Current Directions and invited Psychological Science in the Public Interest full reviews, APA 7, inline figures and endnotes.",
+    "zh": "适用《心理科学新方向》及《公共利益心理科学》邀约全文，APA7、随文图表及尾注。"
   },
   "category": "journal",
   "class": "article",
@@ -107,6 +107,45 @@
         "en": "Corresponding author fax.",
         "zh": "通信作者传真。"
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "cdps",
+      "options": [
+        "cdps",
+        "pspi"
+      ],
+      "optionLabels": {
+        "cdps": {
+          "en": "Current Directions in Psychological Science",
+          "zh": "心理科学新方向"
+        },
+        "pspi": {
+          "en": "Psychological Science in the Public Interest",
+          "zh": "公共利益心理科学"
+        }
+      },
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "description": {
+        "en": "PSPI is for commissioned full reviews only, with a first correspondence endnote and conflict declaration.",
+        "zh": "PSPI仅限邀约全文，首条尾注为通讯作者，含利益声明。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only after all authors confirm they have no conflicts of interest.",
+        "zh": "仅所有作者确认无利益冲突时选择。"
+      }
     }
   },
   "review": {
@@ -127,6 +166,8 @@
     "recommended-reading",
     "acknowledgements",
     "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
     "bibliography",
     "tables",
     "figures",

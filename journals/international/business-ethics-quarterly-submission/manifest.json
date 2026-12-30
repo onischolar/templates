@@ -1,0 +1,110 @@
+{
+  "id": "business-ethics-quarterly-submission",
+  "name": {
+    "en": "Business Ethics Quarterly manuscript (Chicago author-date)",
+    "zh": "《商业伦理季刊》投稿稿（芝加哥著者年）"
+  },
+  "description": {
+    "en": "Business Ethics Quarterly research manuscript using the approved Chicago author-date format, with separate title page and accepted copy.",
+    "zh": "适用《商业伦理季刊》芝加哥著者出版年格式，支持独立题页和接受稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Business Ethics Quarterly — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/business-ethics-quarterly/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/business-ethics-quarterly-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "accepted",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题页"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接受稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter and editor-only sources",
+          "zh": "投稿信及编辑专用引文"
+        }
+      },
+      "description": {
+        "en": "Chicago author-date manuscripts. For double-anonymous review export an anonymous main manuscript and a named title page.",
+        "zh": "芝加哥著者年稿。双匿名投稿请分别导出匿名主稿及具名题页。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main text and footnotes, excluding abstract, figures, tables and references.",
+        "zh": "正文及脚注字数，不含摘要、图表和文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "methods-ai",
+    "methods-ai-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "biography",
+    "excluded-reviewers",
+    "cover-letter",
+    "anonymized-sources"
+  ],
+  "review": {
+    "privateSlots": [
+      "methods-ai",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ai-declaration",
+      "data-availability",
+      "biography",
+      "excluded-reviewers",
+      "cover-letter",
+      "anonymized-sources"
+    ]
+  },
+  "requires": "0.19.0"
+}

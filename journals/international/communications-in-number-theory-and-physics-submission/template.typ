@@ -7,6 +7,7 @@
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,[],[ ],"",())
   let g(k,d:"")=meta.at(k,default:d)
+  let cjm=g("journal_layout",d:"cntp")=="cjm"
   let labels=(fr:("Résumé","Classification mathématique 2020","Mots-clés","Remerciements","Contributions des auteurs","Disponibilité des données","Conflits d’intérêts","Méthodologie de l’IA","Références","Matériel supplémentaire"),de:("Zusammenfassung","Mathematics Subject Classification 2020","Schlüsselwörter","Danksagung","Autorenbeiträge","Datenverfügbarkeit","Interessenkonflikte","KI-Methodik","Literatur","Ergänzungsmaterial"),en:("Abstract","Mathematics Subject Classification 2020","Keywords","Acknowledgements","Author contributions","Data availability statement","Conflict of interest","AI methodology","References","Supplementary material")).at(meta.lang_code,default:("Abstract","Mathematics Subject Classification 2020","Keywords","Acknowledgements","Author contributions","Data availability statement","Conflict of interest","AI methodology","References","Supplementary material"))
   let safe(k)=if named{s(k)}else{s(k+"-blind")}
   let head(label,v)={if has(v){heading(numbering:none,label);v}}
@@ -20,6 +21,18 @@
       pdf.artifact(align(center,text(size:8pt,if fit.len()>90{fit.slice(0,90).join("")+"…"}else{r})))
     }
   })
+  set page(numbering:none,header-ascent:15pt,footer-descent:21pt,header:context{
+    let n=counter(page).get().first()
+    if n==1{pdf.artifact(text(size:8pt,smallcaps[Cambridge Journal of Mathematics]))}
+    else{
+      let r=if calc.odd(n){if has(g("short_title")){g("short_title")}else{meta.title}}else if named{if has(g("short_authors")){g("short_authors")}else{authors.map(a=>a.name).join(", ")}}else{""}
+      let fit=r.clusters()
+      let short=if fit.len()>90{fit.slice(0,90).join("")+"…"}else{r}
+      pdf.artifact(grid(columns:(1fr,5fr,1fr),align:(left,center,right),text(size:11pt,if calc.even(n){str(n)}else{""}),text(size:11pt,short),text(size:11pt,if calc.odd(n){str(n)}else{""})))
+    }
+  },footer:context{
+    if counter(page).get().first()==1{pdf.artifact(align(center,text(size:11pt,"1")))}
+  }) if cjm
   set text(font:("Latin Modern Roman",)+latin-serif,size:11pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(leading:2.5pt,spacing:2.5pt,first-line-indent:18pt,justify:true)
   set heading(numbering:"1.1.")
@@ -30,25 +43,34 @@
   show heading.where(level:1):set text(size:12pt,weight:"bold")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   set math.equation(numbering:"(1)")
+  set math.equation(number-align:left) if cjm
   show ref:r=>context{
     let e=r.element
     if e!=none and e.func()==math.equation and e.numbering!=none and r.supplement==auto{link(r.target,[Equation #numbering(e.numbering,..counter(math.equation).at(e.location()))])}else{r}
   }
   set figure(gap:6pt)
   set figure.caption(separator:[: ])
-  show figure.where(kind:table):set figure.caption(position:bottom)
+  show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.caption:set align(center)
-  show figure.caption:set text(size:9pt)
+  show figure.caption.where(kind:table):set align(left) if cjm
+  show figure.caption:set text(size:11pt)
   set table(inset:3pt)
+  show table:set text(size:10pt) if cjm
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show raw.where(block:true):set block(above:7pt,below:7pt)
   let front-note={
-    if has(g("msc_primary")) or has(g("msc_secondary")){block([#strong([#labels.at(1):]) #g("msc_primary") #g("msc_secondary")])}
+    if has(g("msc_primary")) or has(g("msc_secondary")){
+      if cjm{block([#smallcaps[MSC 2020 subject classifications:] #if has(g("msc_primary")){[Primary #g("msc_primary")]}#if has(g("msc_secondary")){[#if has(g("msc_primary")){[; ]}secondary #g("msc_secondary")]}.])}
+      else{block([#strong([#labels.at(1):]) #g("msc_primary") #g("msc_secondary")])}
+    }
   }
   let fund=if named{s("funding")}else{none}
   show regex("[!-~]{48,}"):x=>x.text.clusters().chunks(9).map(v=>v.join("")).join(sym.zws)
-  align(center,block(above:0pt,below:14pt,strong(text(size:17pt,[#meta.title#if has(fund){footnote(numbering:n=>"*",fund)}]))))
+  if cjm{
+    v(25pt)
+    align(center,block(above:0pt,below:14pt,text(size:17.2pt,[#meta.title#if has(fund){footnote(numbering:n=>"*",fund)}])))
+  }else{align(center,block(above:0pt,below:14pt,strong(text(size:17pt,[#meta.title#if has(fund){footnote(numbering:n=>"*",fund)}]))))}
   if has(fund){counter(footnote).update(0)}
   if named{
     align(center,block(above:4pt,text(size:11pt,smallcaps(authors.map(a=>a.name).join(", ",last:" and ")))))
@@ -58,7 +80,7 @@
     if has(s("abstract")){block(inset:(x:36pt),above:8pt,below:10pt,text(size:10pt,s("abstract")))}
     if has(front-note) or meta.keywords_list.len()>0{block(inset:(x:36pt),text(size:9pt,[
       #front-note
-      #if meta.keywords_list.len()>0{[#strong([#labels.at(2):]) #meta.keywords_list.join(", ")]}
+      #if meta.keywords_list.len()>0{[#if cjm{smallcaps[Keywords and phrases:]}else{strong([#labels.at(2):])} #meta.keywords_list.join(", ")]}
     ]))}
     slots.body
     s("tables");s("figures")

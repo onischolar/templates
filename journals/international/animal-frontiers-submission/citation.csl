@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Animal Frontiers (author guide)</title>
+    <title-short>Animal Frontiers</title-short>
+    <id>http://www.zotero.org/styles/animal-frontiers-onischolar</id>
+    <link href="http://www.zotero.org/styles/animal-frontiers-onischolar" rel="self"/>
+    <link href="http://www.zotero.org/styles/cse-name-year" rel="template"/>
+    <link href="https://academic.oup.com/af/pages/author-guidelines" rel="documentation"/>
+    <author>
+      <name>Sebastian Karcher</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="biology"/>
+    <issn>2160-6056</issn>
+    <eissn>2160-6064</eissn>
+    <updated>2026-12-30T06:50:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="editor">
+    <names variable="editor">
+      <name sort-separator=" " initialize-with=". " delimiter=", " and="text"/>
+      <label form="long" prefix=", " suffix="."/>
+    </names>
+  </macro>
+  <macro name="author">
+    <group suffix=".">
+      <names variable="author">
+        <name name-as-sort-order="first" and="text" sort-separator=", " initialize-with=". " delimiter=", " delimiter-precedes-last="always"/>
+        <label form="short" prefix=", " strip-periods="true"/>
+        <substitute>
+          <names variable="editor"/>
+          <text variable="title"/>
+        </substitute>
+      </names>
+    </group>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" delimiter=", " initialize-with="." and="text"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="access">
+    <group>
+      <text value="Available from:" suffix=" "/>
+      <text variable="URL"/>
+    </group>
+  </macro>
+  <macro name="title">
+    <group delimiter=" ">
+      <text variable="title"/>
+      <choose>
+        <if type="thesis" match="any">
+          <text variable="genre" form="long" prefix="[" suffix="]"/>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <label plural="never" suffix=" " variable="page" form="short"/>
+    <text variable="page"/>
+  </macro>
+  <macro name="year-date">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="journal">
+    <text variable="container-title" form="short"/>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition" suffix="."/>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-givenname="false">
+    <sort>
+      <key macro="year-date"/>
+      <key macro="author-short"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <text macro="year-date"/>
+      </group>
+      <text variable="locator" prefix=": "/>
+    </layout>
+  </citation>
+  <macro name="af-author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro><bibliography hanging-indent="true"><sort><key macro="af-author"/><key macro="year-date"/><key variable="title"/></sort><layout>
+<choose><if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=". "><text macro="af-author"/><text variable="title"/><group delimiter=". "><text macro="journal"/><group delimiter=""><text macro="year-date" suffix=";"/><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/><text variable="page" prefix=":"/></group></group></group><choose><if variable="DOI"><text variable="DOI" prefix=". https://doi.org/"/></if><else-if variable="URL"><text variable="URL" prefix=". "/></else-if></choose></if>
+<else-if type="paper-conference"><group delimiter=". " suffix="."><text macro="af-author"/><text macro="year-date"/><text variable="title"/><text variable="container-title"/><group delimiter=":"><text variable="volume"/><text variable="page"/></group></group><text variable="DOI" prefix=" https://doi.org/"/></else-if>
+<else-if type="chapter"><group delimiter=". " suffix="."><text macro="af-author"/><text variable="title"/><text macro="editor"/><group delimiter="; "><text variable="publisher"/><text macro="year-date"/></group><group delimiter="; "><text variable="container-title"/><text macro="pages"/></group></group><text variable="DOI" prefix=" https://doi.org/"/></else-if>
+<else><group delimiter=". " suffix="."><text macro="af-author"/><text variable="title"/><text macro="edition"/><group delimiter="; "><text variable="publisher"/><text macro="year-date"/></group></group><choose><if variable="DOI"><text variable="DOI" prefix=" https://doi.org/"/></if><else-if variable="URL"><text variable="URL" prefix=" "/></else-if></choose></else></choose>
+</layout></bibliography></style>

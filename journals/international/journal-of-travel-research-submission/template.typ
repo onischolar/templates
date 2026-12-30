@@ -4,6 +4,7 @@
   let s(k)=slots.at(k,default:none)
   let has(v)=v not in (none,"",[],[ ],())
   let mode=meta.at("document_part",default:"manuscript")
+  let pus=meta.at("journal_profile",default:"general")=="public-understanding-of-science"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -39,18 +40,20 @@
       for v in (a.affiliation_list.map(u=>u.name).filter(has).dedup().join("; "),a.at("address",default:""),a.at("phone",default:""),a.at("email",default:""),a.at("orcid",default:"")){
         if has(v){block(v)}
       }
+      if has(a.at("present_address",default:"")){block([Present address: #a.present_address])}
     }
     section("correspondence",[Correspondence])
     section("author-note",[Author Note])
     if has(meta.at("word_count",default:"")){block([*Total word count:* #meta.word_count])}
   }
   let declarations()=if named{
-    if has(s("acknowledgements")) or has(s("ai-declaration")){
+    if has(s("acknowledgements")) or has(s("ai-declaration")) or has(s("writing-assistance")){
       heading(numbering:none)[Acknowledgments]
       if has(s("acknowledgements")){s("acknowledgements");parbreak()}
       if has(s("ai-declaration")){block([*AI disclosure:* #s("ai-declaration")]);parbreak()}
+      if has(s("writing-assistance")){s("writing-assistance");parbreak()}
     }
-    section("author-contributions",[Author Contributions])
+    if pus and not has(s("author-contributions")){heading(numbering:none)[Author Contributions]}else{section("author-contributions",[Author Contributions])}
     heading(numbering:none)[Statements and Declarations]
     for (t,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")){
       heading(level:2,numbering:none,t)
@@ -87,7 +90,16 @@
     }
   }
   if mode=="title"{title();identity();declarations();return}
-  if mode=="supplement"{title();section("supplement",[Supplemental Material]);refs();return}
+  if mode=="supplement"{
+    title()
+    if pus and has(s("supplement")){outline(title:[Contents]);pagebreak(weak:true)}
+    section("supplement",[Supplemental Material]);refs();return
+  }
+  if mode=="cover-letter"{
+    title();identity()
+    if named{section("cover-letter",[Cover letter]);section("writing-assistance",[Writing assistance]);section("ai-declaration",[AI disclosure])}
+    return
+  }
   if mode=="graphical-abstract"{
     title()
     set figure(numbering:none)
@@ -97,6 +109,7 @@
   title()
   identity()
   section("abstract",[Abstract])
+  if has(s("trial-registration")){block(width:100%,[Trial registration: #s("trial-registration")])}
   if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:12pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
   if has(meta.at("management_slant",default:"")){
     block(width:100%,sticky:true,strong([Management Slant]))
@@ -112,8 +125,10 @@
   if mode=="complete"{
     section("supplement",[Supplemental Material])
     section("graphical-abstract",[Graphical Abstract])
+    if named and has(s("cover-letter")){section("cover-letter",[Cover letter])}
   }else{
     if has(s("supplement")){block([Supplemental material is submitted separately.])}
     if has(s("graphical-abstract")){block([The graphical abstract is submitted separately.])}
+    if named and has(s("cover-letter")){block([The cover letter is submitted separately.])}
   }
 }

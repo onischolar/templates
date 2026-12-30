@@ -1,0 +1,142 @@
+{
+  "id": "asian-journal-of-agriculture-and-biology-submission",
+  "name": {
+    "en": "Asian Journal of Agriculture and Biology manuscript",
+    "zh": "《亚洲农业与生物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and short communications for Asian Journal of Agriculture and Biology, with inline figures and tables.",
+    "zh": "适用《亚洲农业与生物学杂志》研究论文及简报，图表原位排版。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Asian Journal of Agriculture and Biology — Information for Authors",
+    "url": "https://www.asianjab.com/ajab-instructions-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-journal-of-agriculture-and-biology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "no_disclaimer": {
+      "type": "boolean",
+      "label": {
+        "en": "No disclaimer",
+        "zh": "无免责说明"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when the corresponding statement is confirmed to be none.",
+        "zh": "仅确认该项确实无时选择。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when the corresponding statement is confirmed to be none.",
+        "zh": "仅确认该项确实无时选择。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when the corresponding statement is confirmed to be none.",
+        "zh": "仅确认该项确实无时选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "ethical-approval",
+    "ethical-approval-blind",
+    "results",
+    "discussion",
+    "conclusion",
+    "figures",
+    "tables",
+    "figure-legends",
+    "acknowledgements",
+    "disclaimer",
+    "disclaimer-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-contributions",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethical-approval",
+      "acknowledgements",
+      "disclaimer",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

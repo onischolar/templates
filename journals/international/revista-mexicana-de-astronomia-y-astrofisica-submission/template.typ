@@ -8,7 +8,7 @@
   let people=if blind{()}else{meta.authors}
   let code=m("lang_code",d:"en")
   let blue=rgb("#004071")
-  let serif=("STIX Two Text",)+latin-serif
+  let serif=latin-serif
   let sans=("Nimbus Sans",)+latin-sans
   set document(title:meta.title,author:people.map(a=>a.name))
   show: oni-academic-defaults

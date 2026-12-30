@@ -11,6 +11,10 @@
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
+  let moved=authors.filter(a=>has(a.at("present_address",default:"")))
+  let signs=("†","‡","§","‖","¶","#")
+  let mark(a)={let i=moved.position(x=>x==a)+if equal.len()>0{1}else{0};signs.at(calc.rem(i,signs.len()))*calc.max(1,calc.floor(i/signs.len())+1)}
+  let ai=s(if named{"ai-declaration"}else{"ai-declaration-blind"})
   let contacts=authors.filter(a=>a.at("corresponding",default:false))
   let lead=if g("spacing",d:"one_and_half")=="double"{10pt}else{5pt}
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
@@ -47,11 +51,12 @@
       #let ids=units(a).map(u=>str(orgs.position(x=>x==u)+1))
       #if ids.len()>0{super(ids.join(","))}
       #if a in contacts{super("*")}
-      #if a in equal{super("†")}
+      #if a in equal{super("†")}#if a in moved{super(mark(a))}
     ]).join(", ",last:", and "))))
     for (i,u) in orgs.enumerate(){block(width:100%,below:3pt,align(center,[#super(str(i+1)) #u]))}
     for a in contacts{if has(a.at("email",default:"")){block(width:100%,below:3pt,align(center,[*Address correspondence to:* #link("mailto:"+a.email,a.email)]))}}
     if equal.len()>1{block(width:100%,below:4pt,align(center,[†These authors contributed equally to this work.]))}
+    for a in moved{block(width:100%,below:4pt,align(center,[#super(mark(a)) Present address: #a.present_address]))}
     if has(s("author-note")){s("author-note")}
   }
   let field(k,label,numbered:false,allow:true)=if allow and has(s(k)){
@@ -72,10 +77,10 @@
     if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:lead,entry-spacing:5pt,hanging-indent:18pt)}else{s("bib_manual")}
   }
   let acknowledgements()={
-    if (named and has(s("acknowledgements"))) or (named and has(s("funding"))) or (named and has(s("author-contributions"))) or has(s("ai-declaration")) or has(s("data-availability")) or has(s("data-availability-blind")) or has(s("competing-interests")) or has(s("competing-interests-blind")){
+    if (named and has(s("acknowledgements"))) or (named and has(s("funding"))) or (named and has(s("author-contributions"))) or has(ai) or has(s("data-availability")) or has(s("data-availability-blind")) or has(s("competing-interests")) or has(s("competing-interests-blind")){
       heading(numbering:none,outlined:false)[Acknowledgments]
       if named and has(s("acknowledgements")){s("acknowledgements");parbreak()}
-      if has(s("ai-declaration")){[*AI disclosure:* #s("ai-declaration")];parbreak()}
+      if has(ai){[*AI disclosure:* #ai];parbreak()}
       if named and has(s("funding")){[*Funding:* #s("funding")];parbreak()}
       if named and has(s("author-contributions")){[*Author contributions:* #s("author-contributions")];parbreak()}
       let dk=if named{"data-availability"}else{"data-availability-blind"}
@@ -106,7 +111,7 @@
     field("cover-confirmation",[Submission and authorship statement],allow:named)
     field("suggested-reviewers",[Suggested reviewers],allow:named)
     field("related-paper",[Related manuscripts],allow:named)
-    field("ai-declaration",[AI disclosure])
+    if has(ai){heading(numbering:none,outlined:false)[AI disclosure];ai}
   }
   if mode=="cover-letter"{cover();return}
   if mode=="supplement"{

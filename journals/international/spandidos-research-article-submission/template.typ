@@ -142,7 +142,6 @@
   else if mode=="supplement"{supplement();refs()}
   else{
     title-page()
-    if has(s("abstract")) or has(s("body")){pagebreak(weak:true)}
     abstract-page()
     if mode=="manuscript"{
       show footnote:f=>[ (#f.body)]

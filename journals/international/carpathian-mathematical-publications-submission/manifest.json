@@ -1,0 +1,126 @@
+{
+  "id": "carpathian-mathematical-publications-submission",
+  "name": {
+    "zh": "Carpathian Mathematical Publications 投稿稿",
+    "en": "Carpathian Mathematical Publications"
+  },
+  "description": {
+    "zh": "适用于 Carpathian Mathematical Publications 数学研究论文投稿。",
+    "en": "Research manuscripts for Carpathian Mathematical Publications."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/carpathian-mathematical-publications-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://journals.pnu.edu.ua/index.php/cmp/AuthorGuidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Use only when the full title is too long for the running header."
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running author names"
+      },
+      "description": "Author names used in the running header."
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      },
+      "description": "One or more MSC 2020 codes."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "response",
+        "complete"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "response": {
+          "zh": "返修回复",
+          "en": "Response to reviewers"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "英文摘要约200词；附乌克兰语摘要时同时填写译题和关键词。",
+        "en": "English abstract around 200 words. Supply the translated title and keywords with a Ukrainian abstract."
+      }
+    },
+    "title_uk": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "乌克兰语题名",
+        "en": "Ukrainian title"
+      }
+    },
+    "authors_uk": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "乌克兰语作者",
+        "en": "Authors in Ukrainian"
+      }
+    },
+    "keywords_uk": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "乌克兰语关键词",
+        "en": "Ukrainian keywords"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "bibliography",
+    "response-letter",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "response-letter"
+    ],
+    "privateFields": [
+      "short_authors",
+      "authors_uk"
+    ]
+  }
+}

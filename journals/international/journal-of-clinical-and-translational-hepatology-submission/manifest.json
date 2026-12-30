@@ -1,0 +1,333 @@
+{
+  "id": "journal-of-clinical-and-translational-hepatology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Clinical and Translational Hepatology 投稿稿",
+    "en": "Journal of Clinical and Translational Hepatology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JCTH 原著、系统综述及综述投稿，含独立图摘、补材及投稿信。",
+    "en": "For JCTH original articles, systematic reviews and reviews, with separate graphical abstract and supporting files."
+  },
+  "reference": {
+    "label": "JCTH – Instructions for Authors",
+    "url": "https://www.xiahepublishing.com/journals/jcth/instruction"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-clinical-and-translational-hepatology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图说明及表格；图摘与补材独立导出。",
+        "en": "Main includes legends and tables. Graphical abstract and supplements are separate files."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "standard"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式摘要",
+          "en": "Structured"
+        },
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": "Use structured abstract for original/systematic reviews; unstructured for reviews."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过45字符（含空格）。",
+        "en": "Up to 45 characters including spaces."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Original Article",
+        "Systematic Review and Meta-analysis",
+        "Review"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "Systematic Review and Meta-analysis": {
+          "zh": "系统综述及荟萃分析",
+          "en": "Systematic Review and Meta-analysis"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "Original Article",
+      "setup": true,
+      "description": "Original: abstract ≤250, main ≤5000 words; review ≤10000 words."
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Figures"
+      },
+      "options": [
+        "tail",
+        "separate"
+      ],
+      "optionLabels": {
+        "tail": {
+          "zh": "文末图件",
+          "en": "Figures at end"
+        },
+        "separate": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "default": "tail",
+      "setup": true,
+      "description": "All figure legends remain in the manuscript after references."
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享",
+        "en": "Data sharing"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "无额外数据",
+          "en": "No additional data"
+        }
+      },
+      "default": "unspecified",
+      "setup": true,
+      "description": "Confirm No additional data only if that is correct."
+    },
+    "reporting_guideline": {
+      "type": "string",
+      "label": {
+        "zh": "报告规范",
+        "en": "Reporting guideline"
+      },
+      "description": "Name of the reporting guideline followed; attach its completed checklist.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "description": "Continuous line numbers for submission. Disable only for an accessible reading copy.",
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "reporting-checklist",
+    "cover-letter",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "response-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "suggested-reviewers",
+      "excluded-reviewers",
+      "response-letter"
+    ]
+  }
+}

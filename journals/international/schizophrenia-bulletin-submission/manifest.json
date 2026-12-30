@@ -1,0 +1,228 @@
+{
+  "id": "schizophrenia-bulletin-submission",
+  "name": {
+    "en": "Schizophrenia Bulletin manuscript",
+    "zh": "《精神分裂症通报》投稿稿"
+  },
+  "description": {
+    "en": "Schizophrenia Bulletin and Schizophrenia Bulletin Open manuscripts with AMA references, double spacing and separate figure legends.",
+    "zh": "适用《精神分裂症通报》及开放版投稿，AMA引文、双倍行距和独立图注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Schizophrenia Bulletin — Information for Authors",
+    "url": "https://academic.oup.com/schizophreniabulletin/pages/Information_For_Authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/schizophrenia-bulletin-submission/citation.csl",
+  "params": {
+    "journal_profile": {
+      "type": "string",
+      "default": "sb",
+      "options": [
+        "sb",
+        "open"
+      ],
+      "optionLabels": {
+        "sb": {
+          "en": "Schizophrenia Bulletin",
+          "zh": "精神分裂症通报"
+        },
+        "open": {
+          "en": "Schizophrenia Bulletin Open",
+          "zh": "精神分裂症通报开放版"
+        }
+      },
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "description": {
+        "en": "Regular SB articles and reviews need the four-part abstract; the Open edition permits a summary.",
+        "zh": "原刊常规论著与综述须四段式摘要，开放版可用普通摘要。"
+      },
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof with figures",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "figures-file": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables-file": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补充材料"
+        }
+      },
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "The main manuscript contains tables and the separate figure-legend list. Submit original figures separately as required.",
+        "zh": "主稿含表格及集中图注；图件原件按须知另外提交。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "special"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular article / major review",
+          "zh": "常规论文或综述"
+        },
+        "special": {
+          "en": "Invited special feature / other",
+          "zh": "邀约专题或其他"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 50 characters including spaces.",
+        "zh": "含空格不超过50字符。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Complete postal address of the corresponding author.",
+        "zh": "通讯作者完整地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通讯作者电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax, if available.",
+        "zh": "通讯作者传真（如有）。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words in the abstract.",
+        "zh": "摘要词数。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Text-body words, excluding abstract, legends, acknowledgments and references.",
+        "zh": "正文词数，不含摘要、图注、致谢和文献。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have confirmed no conflicts of interest.",
+        "zh": "仅所有作者均确认无利益冲突时选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-study-design",
+    "abstract-study-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "consent",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "acknowledgements",
+    "collaborators",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary"
+  ],
+  "requires": "0.19.0"
+}

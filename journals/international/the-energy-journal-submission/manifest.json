@@ -1,0 +1,216 @@
+{
+  "id": "the-energy-journal-submission",
+  "name": {
+    "zh": "The Energy Journal 能源经济学期刊投稿稿",
+    "en": "The Energy Journal Submission"
+  },
+  "description": {
+    "zh": "适用于能源经济学期刊论文投稿，12磅双倍行距、页底注及作者年份制引文。",
+    "en": "Research manuscripts for The Energy Journal, with 12-point double spacing, page footnotes, and author–date references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-energy-journal-submission/citation.csl",
+  "reference": {
+    "label": "The Energy Journal — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ENJ"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "appendix",
+        "supplement",
+        "figures",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿图表随文，附录可另交，补材、图件、投稿信独立导出。",
+        "en": "Main embeds figures and tables. Appendices may be separate; artwork, supplements and cover letter export separately."
+      },
+      "setup": true
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "主稿内",
+          "en": "In main"
+        },
+        "separate": {
+          "zh": "独立附件",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "可按页数限制将附录单独提交，不计主稿篇幅。",
+        "en": "Appendices may be submitted separately and excluded from the manuscript length."
+      }
+    },
+    "ai_placement": {
+      "type": "string",
+      "label": {
+        "zh": "AI说明位置",
+        "en": "AI disclosure placement"
+      },
+      "default": "methods",
+      "options": [
+        "methods",
+        "ack"
+      ],
+      "optionLabels": {
+        "methods": {
+          "zh": "方法",
+          "en": "Methods"
+        },
+        "ack": {
+          "zh": "致谢",
+          "en": "Acknowledgements"
+        }
+      },
+      "description": {
+        "zh": "研究方法中的AI说明选方法，写作协助可选致谢。",
+        "en": "Use Methods for methodological AI; use Acknowledgements for writing assistance."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "correspondence_title": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者职称",
+        "en": "Corresponding author title"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者职称或职位。",
+        "en": "Position or title of the corresponding author."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": {
+        "zh": "仅无资助时选择确认无资助。",
+        "en": "Select no funding only if there was no funding."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "editorial-assistance",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "contact-details",
+    "bibliography",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "editorial-assistance",
+      "cover-letter"
+    ]
+  }
+}

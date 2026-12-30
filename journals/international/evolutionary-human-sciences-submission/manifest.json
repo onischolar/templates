@@ -1,0 +1,162 @@
+{
+  "id": "evolutionary-human-sciences-submission",
+  "name": {
+    "en": "Evolutionary Human Sciences research manuscript",
+    "zh": "《进化人类科学》研究稿"
+  },
+  "description": {
+    "en": "Evolutionary Human Sciences research manuscripts with numbered lines, APA references and declarations.",
+    "zh": "适用于《进化人类科学》研究投稿稿，含行号、APA文献及声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/evolutionary-human-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Evolutionary Human Sciences — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "description": {
+        "en": "Graphical abstract requires the original PNG, 900 px on the longest side. The PDF artwork preview is for checking only.",
+        "zh": "图文摘要需交最长边900像素的PNG原图；其PDF预览仅供核对。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract preview",
+          "zh": "图文摘要预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "All manuscript text, excluding tables, figures and references.",
+        "zh": "全文字数，不含图、表和参考文献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if no specific grant was received.",
+        "zh": "确认未获得专项资助才选。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only after all authors confirm no conflict.",
+        "zh": "确认全体作者均无利益冲突才选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "social-media-summary",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplement",
+    "supplementary",
+    "graphical-abstract",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "no_funding",
+      "no_conflicts"
+    ]
+  }
+}
