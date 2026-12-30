@@ -1,0 +1,174 @@
+{
+  "id": "socio-economic-review-research-submission",
+  "name": {
+    "en": "Socio-Economic Review Initial Research Manuscript",
+    "zh": "《社会经济评论》研究论文初投稿"
+  },
+  "description": {
+    "en": "Initial research manuscripts for Socio-Economic Review, with JEL classifications, inline tables and separate author materials.",
+    "zh": "《社会经济评论》研究初投稿，含JEL分类、内联表格和独立署名资料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/socio-economic-review-research-submission/citation.csl",
+  "reference": {
+    "label": "Socio-Economic Review Guidelines for Authors",
+    "url": "https://academic.oup.com/ser/pages/Guidelines_For_Authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "cover",
+        "abstract",
+        "supplement",
+        "figures",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "独立图注"
+        }
+      },
+      "description": {
+        "en": "Initial abstract ≤150 words; up to 6 SER keywords and 3 JEL codes with terms. Research 6,000–10,000 words incl. references.",
+        "zh": "初投稿摘要最多150词，6个SER关键词和3个带类别名称的JEL分类；研究稿6000–10000词（含文献）。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Count main text and references; exclude abstract, tables, figures and appendices.",
+        "zh": "正文与参考文献计入，不含摘要、图表及附录。"
+      }
+    },
+    "jel_classification": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类"
+      },
+      "description": {
+        "en": "Up to three codes with descriptors, e.g. H11 Structure, scope, and performance of government.",
+        "zh": "最多3个JEL分类代码及名称，如 P16 政治经济学。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "notes",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter",
+      "present-address"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

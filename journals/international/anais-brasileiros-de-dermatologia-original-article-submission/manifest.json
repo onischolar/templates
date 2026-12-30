@@ -1,0 +1,150 @@
+{
+  "id": "anais-brasileiros-de-dermatologia-original-article-submission",
+  "name": {
+    "zh": "巴西皮肤病学年鉴原创论文投稿稿",
+    "en": "Anais Brasileiros de Dermatologia original article"
+  },
+  "description": {
+    "zh": "适用于 Anais Brasileiros de Dermatologia 的葡萄牙语及英语原创研究投稿。",
+    "en": "Original research submissions in Portuguese or English for Anais Brasileiros de Dermatologia."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anais-brasileiros-de-dermatologia-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Anais Brasileiros de Dermatologia — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/abd/about/?ilang=pt_BR"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文词数（不含标题、摘要、关键词、图表、参考文献）。",
+        "en": "Text word count excluding title, abstract, keywords, illustrations, tables and references."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿在文献后列图说明和表格。具名题页、原图及补充材料另交；匿名审稿使用匿名开关。",
+        "en": "Main has tail legends/tables. Export title page, artwork and supplement separately; enable blind review for anonymity."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "study_location": {
+      "type": "string",
+      "label": {
+        "zh": "研究地点",
+        "en": "Study location"
+      },
+      "description": {
+        "zh": "开展研究的机构、城市、州与国家。",
+        "en": "Institution, city, state and country where the study was conducted."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "glossary",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "correspondence",
+    "author-abbreviations",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "study_location"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-abbreviations",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
+}

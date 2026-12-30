@@ -1,0 +1,100 @@
+{
+  "id": "sae-international-journal-submission",
+  "name": {
+    "zh": "SAE International 学术期刊投稿稿",
+    "en": "SAE International Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 SAE International 学术期刊作者指南的单栏投稿稿，不同于会议技术论文。",
+    "en": "For submissions to SAE International journals using the common journal author instructions, distinct from SAE conference technical papers."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sae-international-journal-submission/references.csl",
+  "requires": "0.19.10",
+  "reference": {
+    "label": "SAE International Journal Instructions for Authors (August 2026)",
+    "url": "https://brx-content.fullsight.org/site/binaries/content/assets/sae-org/content/publications/journals/resources/ifasfinal.pdf"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter",
+        "submission-details",
+        "supplement-details"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "submission-details": {
+          "zh": "线上申报信息核对稿",
+          "en": "Submission details proof"
+        },
+        "supplement-details": {
+          "zh": "独立补材说明",
+          "en": "Supplementary file descriptions"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双匿名稿；摘要最多300词、关键词最多10个、文献至少35条。鸣谢、AI及贡献信息在线另录。",
+        "en": "Double-anonymous review; abstract ≤300 words, keywords ≤10, references ≥35. Acknowledgments, AI use and CRediT entered online."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusions",
+    "competing-interests",
+    "acknowledgements",
+    "funding",
+    "definitions",
+    "bibliography",
+    "appendix",
+    "ai-declaration",
+    "author-contributions",
+    "author-note",
+    "contact-details",
+    "supplementary-material-description",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ai-declaration",
+      "cover-letter",
+      "author-contributions"
+    ]
+  }
+}

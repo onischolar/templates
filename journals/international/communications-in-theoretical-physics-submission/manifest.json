@@ -1,0 +1,145 @@
+{
+  "id": "communications-in-theoretical-physics-submission",
+  "name": {
+    "zh": "理论物理通讯投稿稿",
+    "en": "Communications in Theoretical Physics Submission"
+  },
+  "description": {
+    "zh": "理论物理通讯双倍行距宽边投稿稿，文末图表题和独立图件。",
+    "en": "Double-spaced manuscript with wide margins, end-of-file captions and separate figure artwork for Communications in Theoretical Physics."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-in-theoretical-physics-submission/citation.csl",
+  "reference": {
+    "label": "Communications in Theoretical Physics Instructions to Authors",
+    "url": "https://ctp.itp.ac.cn/EN/column/item3.shtml"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "review-copy": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "主稿文末列图题和表格；独立图件、表格、题注及附件可另导。",
+        "en": "Main manuscript includes end-of-file figure captions and tables; separate artwork, tables, captions and supplements can be exported."
+      }
+    },
+    "corresponding_postal": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通讯邮址（通讯作者）。"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "en": "Telephone number of the corresponding author.",
+        "zh": "通讯电话（通讯作者）。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "en": "Fax number of the corresponding author.",
+        "zh": "通讯传真（通讯作者）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "cover-letter",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "corresponding_postal",
+      "corresponding_phone",
+      "corresponding_fax"
+    ]
+  }
+}

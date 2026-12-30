@@ -79,11 +79,16 @@
   let declarations()={
 
     let funding=if has(priv("funding")){priv("funding")}else if named and g("funding_status")=="none"{[This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]}else{none}
-    field([Funding],funding)
     field([Declaration of competing interests],priv("competing-interests"))
     field([Data statement],priv("data-availability"))
     field([Declaration of generative AI and AI-assisted technologies in the writing process],priv("ai-disclosure"))
-    if named{field([Acknowledgements],s("acknowledgements"));field([Author Contributions],(s("author-contributions"),s("credit")).filter(has).join([ ]))}
+    let ack=if named{s("acknowledgements")}else{none}
+    if has(ack) or has(funding){
+      heading(numbering:none)[Acknowledgements]
+      if has(ack){ack;parbreak()}
+      pair([Funding],funding)
+    }
+    if named{field([Author Contributions],(s("author-contributions"),s("credit")).filter(has).join([ ]))}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     major([References])

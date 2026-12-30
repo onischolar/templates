@@ -1,0 +1,108 @@
+{
+  "id": "advances-in-atmospheric-sciences-submission",
+  "name": {
+    "zh": "Advances in Atmospheric Sciences 大气科学进展投稿稿",
+    "en": "Advances in Atmospheric Sciences manuscript"
+  },
+  "description": {
+    "zh": "适用于《大气科学进展》研究稿，12磅、双倍行距、连续行号及三线表。",
+    "en": "Research submissions to Advances in Atmospheric Sciences, with 12-point type, double spacing, line numbers and three-rule tables."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-atmospheric-sciences-submission/citation.csl",
+  "reference": {
+    "label": "AAS Author Guide and Sample Word File (2024)",
+    "url": "https://www.iapjournals.ac.cn/aas/AuthorGuide"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "投稿图表随文；图题可独立导出，补充材料另交。",
+        "en": "Figures and tables are inline. Captions may be exported separately; electronic supplementary material is a separate file."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "legends",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充信息",
+          "en": "Supplementary information"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿要求行号。",
+        "en": "Continuous line numbers required for submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ai-declaration",
+      "author-note",
+      "author-contributions"
+    ]
+  }
+}

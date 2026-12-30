@@ -79,6 +79,50 @@
         "en": "Word count"
       },
       "description": "Enter the manuscript word count if required."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "自填声明",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "自填声明",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -99,7 +143,21 @@
     "ai-declaration",
     "supplement",
     "cover-letter",
-    "lay-summary"
+    "lay-summary",
+    "translated-abstract",
+    "translated-keywords",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-caption",
+    "present-address",
+    "introduction",
+    "competing-interests",
+    "anonymous-ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind"
   ],
   "review": {
     "privateSlots": [
@@ -114,7 +172,9 @@
       "funding",
       "ai-declaration",
       "data-availability",
-      "cover-letter"
+      "cover-letter",
+      "present-address",
+      "competing-interests"
     ]
   },
   "requires": "0.18.20"

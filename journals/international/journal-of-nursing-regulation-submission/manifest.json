@@ -1,0 +1,148 @@
+{
+  "id": "journal-of-nursing-regulation-submission",
+  "name": {
+    "zh": "护理监管杂志投稿稿",
+    "en": "Journal of Nursing Regulation manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Nursing Regulation 的原创研究及综述投稿，采用 APA 第7版。",
+    "en": "Original research and review manuscripts for Journal of Nursing Regulation following APA 7."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nursing-regulation-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Journal of Nursing Regulation — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-nursing-regulation/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "不含标题、参考文献，包含 APA 文内引用的字数。",
+        "en": "Word count excluding title and references, including APA in-text citations."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿和独立作者信息、表格、附录、图件、亮点可分别导出。投稿匿名稿时开启匿名。",
+        "en": "Export manuscript, author details, appendices, tables, figures and highlights separately. Hide identities for the blind review."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "appendices",
+        "supplement",
+        "highlights"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立作者信息",
+          "en": "Author Details"
+        },
+        "appendices": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "correspondence",
+    "author-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "irb-statement",
+    "submission-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "irb-statement",
+      "submission-declaration",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
+}

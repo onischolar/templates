@@ -1,0 +1,194 @@
+{
+  "id": "zeitschrift-fur-kristallographie-crystalline-materials-submission",
+  "name": {
+    "zh": "Zeitschrift für Kristallographie – Crystalline Materials 投稿稿",
+    "en": "Zeitschrift für Kristallographie – Crystalline Materials Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Zeitschrift für Kristallographie – Crystalline Materials 的原著、综述及简报。",
+    "en": "Research, review and letter manuscripts for Zeitschrift für Kristallographie – Crystalline Materials."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zeitschrift-fur-kristallographie-crystalline-materials-submission/citation.csl",
+  "reference": {
+    "label": "Zeitschrift für Kristallographie – Crystalline Materials Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ZKRI/downloadAsset/ZKRI_Information%20for%20Authors.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含图注及表，原图、图摘、声明文件独立。",
+        "en": "Main manuscript includes captions and tables; original figures, graphical abstract and declaration file are separate."
+      },
+      "options": [
+        "main",
+        "revision",
+        "tables",
+        "figures",
+        "declarations",
+        "graphical-abstract",
+        "cover-letter",
+        "supplement",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "首投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修订主稿",
+          "en": "Revision manuscript"
+        },
+        "tables": {
+          "zh": "独立表稿",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图稿",
+          "en": "Figures"
+        },
+        "declarations": {
+          "zh": "伦理与法律声明",
+          "en": "Ethical and Legal Declarations"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短标题，不超过75字符。",
+        "en": "Short title, up to 75 characters."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "按期刊要求填写稿件词数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "description": {
+        "zh": "稿件中的图数。",
+        "en": "Number of figures in the manuscript."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "description": {
+        "zh": "稿件中的表数。",
+        "en": "Number of tables in the manuscript."
+      }
+    },
+    "deposit_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "存储编号",
+        "en": "Data deposit"
+      },
+      "description": {
+        "zh": "晶体学数据存储号，例如 CCDC 1234567。",
+        "en": "Crystallographic data accession, e.g. CCDC 1234567."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "cover-letter",
+    "response-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "research-ethics",
+    "research-ethics-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "author-contributions",
+    "ai-disclosure",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary",
+    "appendix",
+    "graphical-abstract",
+    "graphical-abstract-summary",
+    "author-note",
+    "present-address"
+  ],
+  "review": {
+    "privateFields": [
+      "deposit_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "research-ethics",
+      "informed-consent",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "response-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "author-note",
+      "present-address",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.19.10"
+}

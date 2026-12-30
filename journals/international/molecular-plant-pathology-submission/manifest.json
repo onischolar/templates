@@ -1,0 +1,154 @@
+{
+  "id": "molecular-plant-pathology-submission",
+  "name": {
+    "en": "Molecular Plant Pathology research manuscript",
+    "zh": "分子植物病理学研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original articles for Molecular Plant Pathology, with separate tables, figures, supporting material and graphical abstract.",
+    "zh": "适用于Molecular Plant Pathology研究论文，含独立图表、补材与图文摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Molecular Plant Pathology — Author Guidelines",
+    "url": "https://bsppjournals.onlinelibrary.wiley.com/pb-assets/hub-assets/bsppjournals/13643703/mpp-author-guidelines-2022-1642426752060.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/molecular-plant-pathology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "graphical-abstract",
+        "graphical-abstract-text",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (separate art)",
+          "zh": "投稿主稿（图表另交）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract image",
+          "zh": "图摘图片"
+        },
+        "graphical-abstract-text": {
+          "en": "Graphical abstract text",
+          "zh": "图摘文字"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main keeps text and figure legends; artwork, supplementary files, cover letter and post-acceptance graphical abstract are separate.",
+        "zh": "主稿保留正文与图题；图表、补材、投稿信及录用后图摘独立导出。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "用于页眉的短题。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Total abstract, main text, acknowledgments and artwork legends.",
+        "zh": "摘要、正文、致谢及图表题的总词数。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Optional continuous line numbers for review.",
+        "zh": "审稿可选连续行号。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "cover-letter",
+      "graphical-abstract-text"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "results",
+    "discussion",
+    "experimental-procedures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "bibliography",
+    "supporting-note",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

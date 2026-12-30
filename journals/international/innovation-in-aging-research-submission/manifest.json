@@ -1,0 +1,163 @@
+{
+  "id": "innovation-in-aging-research-submission",
+  "name": {
+    "en": "Innovation in Aging research manuscript",
+    "zh": "老龄化创新研究论文投稿稿"
+  },
+  "description": {
+    "en": "APA 7 research manuscripts for Innovation in Aging, with translational significance and separate title page.",
+    "zh": "适用于老龄化创新期刊APA第7版研究论文，含创新转化意义与独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Innovation in Aging — Instructions to Authors",
+    "url": "https://academic.oup.com/innovateage/pages/Author_Guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "supplement",
+        "tables",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿自动将表图置于文献后，补材随主稿；标题页、图文摘要、投稿信可独立导出。",
+        "en": "Main puts tables and figures after references and includes supplements. Title page, graphical abstract and cover letter export separately."
+      },
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认无相关专项资助时选择。",
+        "en": "Select only if there was no specific funding."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认所有作者无竞争利益才选。",
+        "en": "Select only if all authors report no conflicts."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": {
+        "zh": "按作者顺序，以分号分隔。",
+        "en": "Highest credentials in author order, separated by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "supplementary-note",
+    "funding",
+    "author-contributions",
+    "ethics-approval",
+    "consent",
+    "data-availability",
+    "competing-interests",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "group-authors",
+    "graphical-abstract",
+    "cover-letter",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "translational-significance",
+    "background-objectives",
+    "research-design-methods",
+    "results",
+    "discussion-implications"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "data-availability",
+      "ethics-approval",
+      "consent",
+      "competing-interests",
+      "ai-declaration",
+      "author-note",
+      "group-authors",
+      "cover-letter"
+    ]
+  }
+}

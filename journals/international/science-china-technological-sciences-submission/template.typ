@@ -15,6 +15,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ],())
   let mode=g("document_part",d:"main")
+  let funding-at-end=g("funding_position",d:"title-note")=="acknowledgements"
   show: doc=>if mode in ("tables","figures"){doc}else{oni-figures(doc)}
   let lead=7.25pt
   let authors=if named{meta.authors}else{()}
@@ -42,7 +43,7 @@
     if always or has(s(k)){if numbered{heading(label)}else{heading(numbering:none,label)};if has(s(k)){s(k);parbreak()}}
   }
   let title()={
-    let funded=named and mode in ("main","complete","title-page") and has(s("funding"))
+    let funded=not funding-at-end and named and mode in ("main","complete","title-page") and has(s("funding"))
     if has(meta.title) or funded{
       block(width:100%,below:12pt,align(center,[#text(size:15pt,weight:"bold",meta.title)#if funded{footnote(numbering:n=>"†",[*Financial support:* #s("funding")])}]))
       if funded{counter(footnote).update(0)}
@@ -167,7 +168,11 @@
   else if has(s("supplementary")){section("supplementary",[Supplementary material])}
   if named{
     section("author-contribution",[Author contributions])
-    section("acknowledgements",[Acknowledgements])
+    if funding-at-end and (has(s("funding")) or has(s("acknowledgements"))){
+      heading(numbering:none)[Acknowledgements]
+      if has(s("funding")){[ #s("funding") ];parbreak()}
+      if has(s("acknowledgements")){s("acknowledgements");parbreak()}
+    }else{section("acknowledgements",[Acknowledgements])}
   }
   section("ethics-approval",[Ethical approval])
   section("consent",[Informed consent])

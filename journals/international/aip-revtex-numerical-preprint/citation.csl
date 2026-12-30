@@ -129,6 +129,15 @@
             </group>
           </group>
         </else-if>
+        <else-if type="webpage post post-weblog dataset" match="any">
+          <group delimiter=", ">
+            <text variable="title" quotes="true"/>
+            <text variable="publisher"/>
+            <text macro="year-date" prefix="(" suffix=")"/>
+            <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+            <date variable="accessed" prefix="accessed " delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
+          </group>
+        </else-if>
         <else-if type="patent">
           <group delimiter=" ">
             <text variable="number" prefix=" "/>

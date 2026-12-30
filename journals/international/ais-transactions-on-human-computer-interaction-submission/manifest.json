@@ -1,0 +1,80 @@
+{
+  "id": "ais-transactions-on-human-computer-interaction-submission",
+  "name": {
+    "zh": "AIS Transactions on Human-Computer Interaction 投稿稿",
+    "en": "AIS Transactions on Human-Computer Interaction Submission"
+  },
+  "description": {
+    "zh": "适用于 THCI 研究、综述和研究札记投稿，含修改稿审稿回复前置。",
+    "en": "THCI new and revised manuscripts, with reviewer responses before a revised manuscript."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ais-transactions-on-human-computer-interaction-submission/references.csl",
+  "reference": {
+    "label": "THCI Information for Authors",
+    "url": "https://aisel.aisnet.org/thci/authorinfo.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revision",
+        "complete"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "首投稿",
+          "en": "New manuscript"
+        },
+        "revision": {
+          "zh": "修改稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "description": {
+        "zh": "修改稿将逐条审稿回复放在题名前；匿名稿隐藏作者资料。",
+        "en": "A revised manuscript begins with point-by-point responses. The anonymous setting hides author details."
+      }
+    }
+  },
+  "slotOrder": [
+    "reviewer-response",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.19.0"
+}

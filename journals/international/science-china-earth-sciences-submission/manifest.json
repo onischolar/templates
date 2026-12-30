@@ -1,0 +1,149 @@
+{
+  "id": "science-china-earth-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Science China Earth Sciences 中国科学地球科学投稿稿",
+    "en": "Science China Earth Sciences Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于中国科学：地球科学英文论文，11磅、1.5倍行距，图表随文。",
+    "en": "English research manuscripts for Science China Earth Sciences, with 11-point, 1.5-spaced text and inline figures and tables."
+  },
+  "reference": {
+    "label": "Science China Earth Sciences – Information for Authors",
+    "url": "https://files.sciengine.com/gridfs/2022194034700713984/Informationforauthorsok.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-china-earth-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图表随文，补材及投稿信另交。",
+        "en": "Main manuscript has inline figures and tables. Supplement and cover letter are separate."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在确实符合时选中。",
+        "en": "Select only if this is true."
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Corresponding author’s full postal address."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author family names"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔准确姓氏，或在作者姓名中直接将姓氏大写。",
+        "en": "Enter exact family names in author order, separated by semicolons, or capitalize the family names in author records."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "bibliography",
+    "supplementary-information",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "author_surnames"
+    ]
+  }
+}

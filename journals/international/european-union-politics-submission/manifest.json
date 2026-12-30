@@ -38,7 +38,8 @@
         "legends",
         "supplement",
         "data-readme",
-        "cover"
+        "cover",
+        "biography"
       ],
       "optionLabels": {
         "manuscript": {
@@ -76,6 +77,10 @@
         "data-readme": {
           "zh": "独立数据复制说明",
           "en": "Separate replication README"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
         }
       }
     },
@@ -197,11 +202,38 @@
         "zh": "审稿须知要求横向3厘米、上下5厘米时开启。",
         "en": "Enable when the journal requires 3 cm side and 5 cm top and bottom margins."
       }
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注编号",
+        "en": "Table note markers"
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Arabic numerals"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      },
+      "description": {
+        "zh": "按所投期刊须知选择表注标记。",
+        "en": "Choose the table-note marker style specified by the journal."
+      }
     }
   },
   "slotOrder": [
     "abstract",
     "translated-abstract",
+    "translated-keywords",
     "trial-registration",
     "highlights",
     "body",

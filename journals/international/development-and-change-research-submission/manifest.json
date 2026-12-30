@@ -1,0 +1,199 @@
+{
+  "id": "development-and-change-research-submission",
+  "name": {
+    "en": "Development and Change Research Manuscript",
+    "zh": "《发展与变迁》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Development and Change, 1.5-spaced text, single-spaced footnotes, journal-specific Harvard and end-matter displays.",
+    "zh": "适用于《发展与变迁》研究论文，正文1.5倍行距、脚注单倍、本刊Harvard引文、文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/development-and-change-research-submission/citation.csl",
+  "reference": {
+    "label": "Development and Change Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14677660/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Research 8,000–10,000 words including abstract, notes and references; abstract 100–200 words; two to eight keywords.",
+        "zh": "研究论文8000–10000词，含摘要、脚注及参考文献；摘要100–200词，关键词2–8个。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short title.",
+        "zh": "可选短题。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "end",
+      "setup": true,
+      "options": [
+        "end",
+        "separate-all"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "Figures and tables after references",
+          "zh": "文末图表"
+        },
+        "separate-all": {
+          "en": "Separate figures and tables",
+          "zh": "独立图表"
+        }
+      },
+      "description": {
+        "en": "Place all figures and tables at the end, or supply them separately. The manuscript retains placement markers.",
+        "zh": "图表自动排至文末或另件，主稿保留原位置提示。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "author-biography",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration",
+      "author-biography",
+      "present-address"
+    ]
+  }
+}

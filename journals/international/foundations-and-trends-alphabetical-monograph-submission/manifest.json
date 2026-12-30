@@ -1,0 +1,254 @@
+{
+  "id": "foundations-and-trends-alphabetical-monograph-submission",
+  "name": {
+    "zh": "Foundations and Trends 长篇综述（作者年份方括号）",
+    "en": "Foundations and Trends Monograph (Bracketed Author-Year)"
+  },
+  "description": {
+    "zh": "适用于已核证的 Foundations and Trends 长篇综述与教程，含目录、提案、普通或结构摘要及独立动机信。",
+    "en": "For verified Foundations and Trends review monographs and tutorials, with contents, proposal, standard or structured abstract and separate motivation letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/foundations-and-trends-alphabetical-monograph-submission/references.csl",
+  "reference": {
+    "label": "Foundations and Trends Author Guidelines",
+    "url": "https://www.emerald.com/journals/author-guidance/1630/Foundations-and-Trends-Author-Guidelines"
+  },
+  "requires": "0.19.10",
+  "params": {
+    "abstract_format": {
+      "type": "string",
+      "default": "structured",
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "四段结构摘要",
+          "en": "Structured abstract"
+        }
+      },
+      "label": {
+        "zh": "摘要格式",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "按现须知选择结构摘要；编辑批准普通摘要时可切换。",
+        "en": "Use structured abstract under current guidelines; standard only when agreed with the editor."
+      },
+      "setup": true
+    },
+    "purpose": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：目的",
+        "en": "Structured abstract: Purpose"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "design": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：设计、方法或研究路径",
+        "en": "Structured abstract: Design/methodology/approach"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "findings": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：研究发现",
+        "en": "Structured abstract: Findings"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "originality": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：原创性与价值",
+        "en": "Structured abstract: Originality/value"
+      },
+      "description": {
+        "zh": "结构摘要创新部分，至多100词（全文摘要及关键词总计不超过250词）。",
+        "en": "Structured abstract originality, at most 100 words; total abstract including keywords limited to 250 words."
+      }
+    },
+    "research_implications": {
+      "type": "string",
+      "label": {
+        "zh": "研究局限及启示",
+        "en": "Structured abstract: Research limitations/implications"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "practical_implications": {
+      "type": "string",
+      "label": {
+        "zh": "实践启示",
+        "en": "Structured abstract: Practical implications"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "social_implications": {
+      "type": "string",
+      "label": {
+        "zh": "社会影响",
+        "en": "Structured abstract: Social implications"
+      },
+      "description": {
+        "zh": "结构摘要对应部分，最多100词。",
+        "en": "Structured abstract section, at most 100 words."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "proposal",
+        "cover-letter",
+        "tables",
+        "author-details",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "完整主稿",
+          "en": "Full manuscript"
+        },
+        "proposal": {
+          "zh": "初审摘要及提纲",
+          "en": "Initial proposal"
+        },
+        "cover-letter": {
+          "zh": "独立动机信",
+          "en": "Motivation letter"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "author-details": {
+          "zh": "独立致谢与作者简介",
+          "en": "Acknowledgements and biographies"
+        }
+      },
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "提案含摘要、目录、文献；主稿表格、致谢与生平另件。机器学习需独立动机信。",
+        "en": "Proposal: abstract, contents, references. Tables, acknowledgements and bios separately; motivation letter for Machine Learning."
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "长题名的简短形式，供页眉使用。",
+        "en": "Short form of the title for running headers."
+      }
+    },
+    "subject_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学科分类码",
+        "en": "Subject codes"
+      },
+      "description": {
+        "zh": "选填相关分类码，例如 JEL C01。",
+        "en": "Optional subject classification codes (e.g. JEL C01)."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "present-address",
+      "contact-details",
+      "ai-declaration",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "author-biography",
+      "ethics-statement",
+      "consent-participate"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "proposal-outline",
+    "preface",
+    "notation",
+    "body",
+    "acknowledgements",
+    "author-biography",
+    "originality-declaration",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "notes",
+    "tables",
+    "figures",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note",
+    "present-address",
+    "contact-details"
+  ]
+}

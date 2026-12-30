@@ -1,0 +1,125 @@
+{
+  "id": "matter-and-radiation-at-extremes-submission",
+  "name": {
+    "zh": "Matter and Radiation at Extremes 投稿稿",
+    "en": "Matter and Radiation at Extremes Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Matter and Radiation at Extremes 的 AIP REVTeX 投稿稿，含主稿和独立补充材料。",
+    "en": "AIP REVTeX manuscript for Matter and Radiation at Extremes, including separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "AIP Publishing Author Instructions",
+    "url": "https://pubs.aip.org/pages/author-instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/matter-and-radiation-at-extremes-submission/citation.csl",
+  "params": {
+    "preprint_identifier": {
+      "type": "string",
+      "label": {
+        "zh": "预印本内部稿件编号",
+        "en": "Preprint manuscript identifier, if applicable"
+      }
+    },
+    "manuscript_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      },
+      "description": "(for example 18 December 2026)"
+    },
+    "supplement_only": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "导出独立补材",
+        "en": "Separate supplement PDF"
+      },
+      "description": "Separate supplement PDF, containing the supporting material.",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "article",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "主稿",
+          "en": "Article"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿、完整核对稿及投稿信。",
+        "en": "Main manuscript, complete proof and cover letter."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "preprint_identifier"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-notes",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-approval",
+      "author-note",
+      "present-address",
+      "cover-letter",
+      "credit",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-notes",
+    "abstract",
+    "body",
+    "conclusion",
+    "supplementary-material",
+    "acknowledgements",
+    "competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "supplementary-content",
+    "methods",
+    "author-note",
+    "present-address",
+    "competing-interests-blind",
+    "credit",
+    "cover-letter",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary"
+  ],
+  "requires": "0.19.0"
+}

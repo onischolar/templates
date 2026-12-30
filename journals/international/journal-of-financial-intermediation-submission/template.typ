@@ -108,7 +108,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — the table follows References.\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate artwork to export the original image.]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here.]))}
         }
       }else if not source-only{f}
     }
@@ -189,8 +189,8 @@
       section("Supplementary material","supplement")
       section("Highlights","highlights")
     }else{
-      if present("highlights"){notice("Highlights are submitted separately — choose Highlights.","研究亮点另交，请选择研究亮点导出。","研究亮點另交，請選擇研究亮點匯出。")}
-      if present("supplement"){notice("Supplementary material is submitted separately — choose Separate supporting information.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}
+      if present("highlights"){notice("Highlights are submitted separately — choose Highlights.","研究亮点另交。","研究亮點另交。")}
+      if present("supplement"){notice("Supplementary material is submitted separately.","补充材料另交。","補充資料另交。")}
     }
   }
 }

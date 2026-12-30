@@ -1,0 +1,156 @@
+{
+  "id": "microscopy-and-microanalysis-submission",
+  "name": {
+    "zh": "《显微镜与显微分析》投稿稿",
+    "en": "Microscopy and Microanalysis Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Microscopy and Microanalysis 常规研究、综述和通信的12磅双倍行距稿。图件上传原图；表格另交可编辑文件。",
+    "en": "For Microscopy and Microanalysis regular articles, reviews and letters, in 12-point double-spaced format. Supply original figures and individual editable tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/microscopy-and-microanalysis-submission/references.csl",
+  "reference": {
+    "label": "Microscopy and Microanalysis Instructions to Authors",
+    "url": "https://academic.oup.com/mam/pages/general-instructions"
+  },
+  "params": {
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "At most 50 characters."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "表格核对稿",
+          "en": "Tables proof"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "legends": {
+          "zh": "独立图说明",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "摘要≤200词，无引文及缩写，3–10关键词。主稿文末表及图说明，正式另交原图及可编辑表。",
+        "en": "Abstract ≤200 words, no citations or abbreviations; 3–10 keywords. End tables and captions; submit original figures and editable tables."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "competing-interests",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "competing-interests",
+    "competing-interests-blind",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "credit",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary"
+  ],
+  "requires": "0.19.10"
+}

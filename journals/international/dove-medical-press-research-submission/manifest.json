@@ -1,0 +1,316 @@
+{
+  "id": "dove-medical-press-research-submission",
+  "name": {
+    "en": "Dove Medical Press Research Manuscript",
+    "zh": "Dove Medical Press 研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Dove Medical Press journals confirmed to use the common format, with AMA references and separate figures.",
+    "zh": "适用于已核证共用Dove Medical Press版式的研究论文，AMA引文与图件分开。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association-10th-edition",
+  "reference": {
+    "label": "Dove Medical Press Manuscript Template",
+    "url": "https://www.dovepress.com/author-guidelines/manuscript-template"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Abstract ≤300 words; 3–6 keywords. Main manuscript includes author details, tables and figure legends. Submit editable Word and originals.",
+        "zh": "摘要300词，3–6关键词。主稿含作者、表格、图题；投稿需可编辑Word及图原件。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Separate figures proof",
+          "zh": "独立图件核对"
+        },
+        "tables": {
+          "en": "Separate tables proof",
+          "zh": "独立表件核对"
+        },
+        "graphical": {
+          "en": "Graphical abstract proof",
+          "zh": "图形摘要核对"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count including references, appendices and endnotes.",
+        "zh": "总字数，含书目、附录、尾注。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous line numbers are required for submission.",
+        "zh": "投稿要求连续行号。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Review",
+        "Other"
+      ],
+      "optionLabels": {
+        "Original Research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Other": {
+          "en": "Other",
+          "zh": "其他"
+        }
+      }
+    },
+    "abstract_methods_label": {
+      "type": "string",
+      "label": {
+        "en": "Abstract methods heading",
+        "zh": "摘要方法标题"
+      },
+      "default": "Methods",
+      "options": [
+        "Methods",
+        "Patients and methods",
+        "Materials and methods"
+      ],
+      "optionLabels": {
+        "Methods": {
+          "en": "Methods",
+          "zh": "方法"
+        },
+        "Patients and methods": {
+          "en": "Patients and methods",
+          "zh": "患者与方法"
+        },
+        "Materials and methods": {
+          "en": "Materials and methods",
+          "zh": "材料与方法"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom disclosure",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通讯邮址"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "通讯传真"
+      },
+      "default": ""
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "en": "Running author name",
+        "zh": "页首作者名"
+      },
+      "default": "",
+      "description": {
+        "en": "First author’s family name for the heading, if preferred.",
+        "zh": "页首第一作者姓氏（选填）。"
+      }
+    },
+    "study_group": {
+      "type": "string",
+      "label": {
+        "en": "Study group",
+        "zh": "研究协作组"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "author-discipline",
+    "data-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "abstract-background",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "plain-language-summary",
+    "graphical-abstract",
+    "figure-legends",
+    "abbreviations",
+    "credit",
+    "conflict-of-interest",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "conclusion",
+    "collaborators",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "author-discipline",
+      "credit",
+      "conflict-of-interest",
+      "competing-interests",
+      "collaborators"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "running_author",
+      "study_group"
+    ]
+  }
+}

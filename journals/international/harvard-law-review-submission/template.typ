@@ -51,9 +51,10 @@
   let named-manuscript=false
 
   let mode = g("document_part",d:"manuscript")
+  let yale=g("journal",d:"harvard")=="yale"
   let named = not meta.is_blind and (mode in ("title", "review-copy", "accepted", "manuscript",) or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
-  set page(numbering:"1",number-align:top+right)
+  set page(numbering:"1",number-align:if yale{bottom+right}else{top+right})
   let ident()={
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
     for a in authors{
@@ -95,7 +96,24 @@
     if available("appendix"){section("Appendix","appendix")}
   }
 
-  if mode=="title"{first-title();if named{ident();private();section("Ethics statement","ethics");section("Data availability","data-availability")}}
+  let disclosures()={
+    first-title()
+    first-title([DISCLOSURES])
+    if not meta.is_blind{
+      section("Conflict of interest","conflicts")
+      section("Funding","funding")
+      section("Data disclosure","data-availability")
+      section("Institutional Review Board approval","ethics")
+      section("AI use disclosure","ai-disclosure")
+      section("AI use statement","ai-declaration")
+    }else{
+      section("Data disclosure","data-availability-blind")
+      section("Institutional Review Board approval","ethics-blind")
+    }
+  }
+  let disclosure-data=if meta.is_blind{("data-availability-blind","ethics-blind")}else{("conflicts","funding","data-availability","ethics","ai-disclosure","ai-declaration")}
+  if mode=="disclosures"{disclosures()}
+  else if mode=="title"{first-title();if named{ident();if not yale{private();section("Ethics statement","ethics");section("Data availability","data-availability")}}}
   else if mode=="supplement"{suppl()}
   else if mode=="ai"{
     first-title([AI use disclosure])
@@ -105,26 +123,30 @@
   }
   else {
     first-title()
-    if named{ident();private();if available("body") and (authors.len()>0 or available("author-note") or available("acknowledgements") or available("biography") or available("funding")){pagebreak(weak:true);first-title()}}
+    if named{ident();if yale{section("Acknowledgments","acknowledgements");section("Author contributions","author-contributions")}else{private()};if available("body") and (authors.len()>0 or available("author-note") or available("acknowledgements") or available("biography") or available("funding")){pagebreak(weak:true);first-title()}}
     abstract()
     flow(s("body"))
-    public()
-    if mode=="review-copy"{
+    if not yale{public()}
+    if mode=="review-copy" and not yale{
       section("AI use disclosure","ai-disclosure")
       section("AI use statement","ai-declaration")
-    }else if available("ai-disclosure") or available("ai-declaration"){
+    }else if not yale and (available("ai-disclosure") or available("ai-declaration")){
       block(width:100%,above:6pt,below:6pt,text(style:"italic",if meta.at("lang",default:"") in ("zh-TW","zh-HK","zh-Hant"){
-        [AI 使用聲明需另交，請選擇「獨立 AI 使用聲明」匯出。]
+        [AI 使用聲明另交。]
       }else if meta.lang_code=="zh"{
-        [AI 使用声明需另交，请选择“独立 AI 使用声明”导出。]
+        [AI 使用声明另交。]
       }else{
-        [The AI-use disclosure must be submitted as a separate document. Select “Separate AI disclosure” to export it.]
+        [The AI-use disclosure is supplied separately.]
       }))
     }
 
     if available("bib_manual"){heading(numbering:none)[Additional references];s("bib_manual")}
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+    if yale and disclosure-data.any(available){
+      if mode=="review-copy"{pagebreak(weak:true);disclosures()}
+      else{block(width:100%,above:6pt,below:6pt,text(style:"italic",[Required disclosures are supplied in a separate document.]))}
+    }
   }
 
   // Non-empty sections left out of a submission variant must remain findable.

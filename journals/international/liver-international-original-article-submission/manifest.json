@@ -1,0 +1,324 @@
+{
+  "id": "liver-international-original-article-submission",
+  "name": {
+    "zh": "国际肝病学杂志原著论文投稿",
+    "en": "Liver International Original Article Submission"
+  },
+  "description": {
+    "zh": "适用 Liver International 原著与综述，含专业摘要、通俗摘要或要点框、文末表与独立图件。",
+    "en": "Liver International original and review articles, with article-specific abstracts, lay summary or key points, end tables and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Liver International Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14783231/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿文末表、图题；返修图表独立；图、补材、审稿回复另交。",
+        "en": "Initial has end tables and figure legends; revision separates figures/tables. Artwork, supplements and responses are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "revision",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立原图预览",
+          "en": "Separate artwork preview"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "brief",
+        "review",
+        "mini-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "systematic": {
+          "zh": "系统综述及荟萃分析",
+          "en": "Systematic Review / Meta-Analysis"
+        },
+        "brief": {
+          "zh": "简短报告",
+          "en": "Brief Definitive Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "mini-review": {
+          "zh": "短综述",
+          "en": "Mini-Review"
+        }
+      },
+      "description": {
+        "zh": "原创与系统综述四段摘要≤250；简短报告非结构≤150；综述非结构≤250。",
+        "en": "Original/systematic: four-part abstract up to 250 words; brief report unstructured up to 150; reviews unstructured up to 250."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Clinical trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册机构及编号，题页和摘要末重复。",
+        "en": "Registry and identifier, on title page and at the end of abstract when applicable."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "正文词数。",
+        "en": "Main-text word count."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图片数量",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "题页图数量。",
+        "en": "Number of figures on the title page."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表格数量",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "题页表数量。",
+        "en": "Number of tables on the title page."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要实际电子词数。",
+        "en": "Electronic word count of the abstract."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写或另有正文声明",
+          "en": "Not specified or supplied as text"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      },
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "仅确认无时选此项，已填声明优先。",
+        "en": "Select none only after confirming. A supplied statement takes precedence."
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写或另有正文声明",
+          "en": "Not specified or supplied as text"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      },
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflict of interest status"
+      },
+      "description": {
+        "zh": "仅确认无时选此项，已填声明优先。",
+        "en": "Select none only after confirming. A supplied statement takes precedence."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "key-points",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "cover-coi",
+    "response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status",
+      "coi_status"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "sponsor-role",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "cover-coi"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "medical-education-research-submission",
+  "name": {
+    "en": "Medical Education Research Manuscript",
+    "zh": "《医学教育》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Medical Education, structured abstracts, Vancouver references and full or anonymized manuscripts.",
+    "zh": "适用于《医学教育》研究论文，结构摘要、Vancouver引文，支持具名及匿名稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "medical-education",
+  "reference": {
+    "label": "Medical Education Author Guidelines",
+    "url": "https://asmepublications.onlinelibrary.wiley.com/hub/journal/13652923/homepage/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Research generally <4,000 words, structured abstract ≤300, title ≤15 words/90 characters. Generally five figures or tables.",
+        "zh": "研究论文通常少于4000词，结构摘要300词，题名最多15词或90字符，一般最多5个图表。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Research article word count.",
+        "zh": "研究论文字数。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批状态",
+        "en": "Ethics approval status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "自填伦理声明",
+          "en": "Custom ethics statement"
+        },
+        "not-required": {
+          "zh": "无需伦理审批",
+          "en": "Ethics approval not required"
+        }
+      },
+      "description": {
+        "zh": "填写审查结果，或选择无需伦理审批。",
+        "en": "Supply the outcome of the ethics review, or select that approval was not required."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "abbreviations",
+    "introduction",
+    "supplementary",
+    "present-address",
+    "ethics-blind",
+    "consent-blind",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "conflicts-blind",
+    "funding-blind",
+    "author-biography",
+    "limitations"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "author-biography"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

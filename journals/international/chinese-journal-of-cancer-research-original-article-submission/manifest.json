@@ -1,0 +1,174 @@
+{
+  "id": "chinese-journal-of-cancer-research-original-article-submission",
+  "name": {
+    "zh": "《中国癌症研究》（英文）原创论文",
+    "en": "Chinese Journal of Cancer Research — Original Article"
+  },
+  "description": {
+    "zh": "适用于 Chinese Journal of Cancer Research 原始研究投稿，含文末表格、图说明及独立图件和补材。",
+    "en": "Original research submission for Chinese Journal of Cancer Research, with tail tables, figure legends and separate figures and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-journal-of-cancer-research-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Chinese Journal of Cancer Research — Author Instruction",
+    "url": "https://www.cjcrcn.org/data/down/Author_Instruction.pdf?v=1"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末图说明和表；原图、补材、数据共享声明可独立导出；完整稿保全文。",
+        "en": "Main includes figure legends and tables at the end. Figures, supplement and data sharing statement can be exported separately."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "cover-letter",
+        "data-sharing"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "data-sharing": {
+          "zh": "独立数据共享声明",
+          "en": "Data sharing statement"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "含空格少于40字符。",
+        "en": "Less than 40 characters, including spaces."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone."
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "prior-publication",
+    "prior-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplement-legend",
+    "correspondence",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "prior-publication"
+    ]
+  },
+  "requires": "0.18.4"
+}

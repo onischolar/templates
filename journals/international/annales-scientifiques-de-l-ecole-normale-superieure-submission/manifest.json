@@ -1,0 +1,149 @@
+{
+  "id": "annales-scientifiques-de-l-ecole-normale-superieure-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《巴黎高师科学年鉴》数学投稿稿",
+    "en": "Annales scientifiques de l’École normale supérieure Submission"
+  },
+  "description": {
+    "zh": "《巴黎高师科学年鉴》数学论文，SMF版心、英法双语题名摘要与AI声明。",
+    "en": "Annales scientifiques de l’École normale supérieure mathematical manuscript with SMF layout, French/English metadata and AI statement."
+  },
+  "reference": {
+    "label": "Annales scientifiques de l’École normale supérieure — Information for Authors",
+    "url": "https://annales-ens.centre-mersenne.org/index.php/ASENS/information/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annales-scientifiques-de-l-ecole-normale-superieure-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "长题名的页眉短题。",
+        "en": "Short title for running head when the manuscript title is long."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "偶数页页眉使用的作者姓名缩写。",
+        "en": "Abbreviated author names for the running header."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AMS主题分类",
+        "en": "Mathematics Subject Classification"
+      },
+      "description": {
+        "zh": "AMS/MSC数学主题分类号，例如35Q55。",
+        "en": "AMS/MSC classification code(s), e.g. 35Q55."
+      }
+    },
+    "title_fr": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "尚未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认未使用AI",
+          "en": "Confirm no AI use"
+        },
+        "used": {
+          "zh": "使用AI辅助准备",
+          "en": "AI used during preparation"
+        }
+      },
+      "description": {
+        "zh": "按期刊要求确认是否使用AI；曾使用须由作者说明细节。",
+        "en": "Confirm whether AI was used; describe any use during preparation in the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "bibliography",
+    "supplementary",
+    "author-details"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "author-details"
+    ]
+  }
+}

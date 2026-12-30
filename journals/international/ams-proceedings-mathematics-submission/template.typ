@@ -6,7 +6,7 @@
   let get(k) = meta.at(k, default: "")
   let short = if meta.is_blind { "" } else { get("short_author") }
   let journal = get("journal")
-  let journal-heading = if journal == "tran" {[TRANSACTIONS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else if journal == "jams" {[JOURNAL OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else {[PROCEEDINGS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]}
+  let journal-heading = if journal == "tran" {[TRANSACTIONS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else if journal == "jams" {[JOURNAL OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else if journal=="mcom" {[MATHEMATICS OF COMPUTATION]} else {[PROCEEDINGS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]}
   let head = context {
     let p = counter(page).get().first()
     if p == 1 {
@@ -22,7 +22,7 @@
   set page(paper: "a4", margin: (left: 127pt, right: 110pt, top: 117pt, bottom: 151pt),
     header: head, header-ascent: 13%,
     footer: context { if counter(page).get().first() == 1 { align(center, text(size: 7pt)[1]) } })
-  set text(font: latin-serif, size: 10pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if journal=="mcom"{("Latin Modern Roman",)+latin-serif}else{latin-serif}, size: 10pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 2pt, spacing: 2pt, first-line-indent: (amount: 1em,all: false), justify: true)
   set heading(numbering: "1.1.")
   show heading: set block(sticky: true, above: 10pt, below: 3pt)
@@ -47,6 +47,7 @@
   if "abstract" in slots {
     block(inset: (x: 35pt), above: 16pt, below: 12pt, text(size: 8pt)[#strong[Abstract.] #slots.abstract])
   }
+  if get("submission_date")!=""{footnote(numbering:i=>"",[Date: #get("submission_date")])}
   if get("msc_primary") != "" or get("msc_secondary") != "" or meta.keywords_list.len() > 0 {
     footnote(numbering: i => "", {
       if get("msc_primary") != "" or get("msc_secondary") != "" {
@@ -57,23 +58,41 @@
     })
     counter(footnote).update(0)
   }
+  counter(footnote).update(0)
   slots.body
   if not meta.is_blind {
     for (k, n) in (("acknowledgements","Acknowledgments"), ("funding","Funding"), ("author-contributions","Author Contributions")) {
       if k in slots { heading(numbering: none,n);slots.at(k) }
     }
   }
-  if "appendix" in slots { heading(numbering:none)[Appendix]; slots.appendix }
-  if slots.bibliography not in (none,[],[ ]) { heading(numbering: none)[References]; render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt) }
+  if "appendix" in slots {
+    counter(heading).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering:"A.1",supplement:[Appendix])
+    show heading.where(level:1):h=>context {
+      let n=counter(heading).get().first()
+      block(above:10pt,below:3pt,sticky:true,align(center,strong([Appendix #numbering("A",n). #h.body])))
+    }
+    set math.equation(numbering:n=>[(#numbering("A.1",calc.max(1,counter(heading).get().first()),n))])
+    let nodes=slots.appendix.at("children",default:(slots.appendix,))
+    if not nodes.any(e=>e.func()==heading and e.depth==1){heading[Appendix]}
+    for e in nodes{if e.func()==heading and e.depth==1{counter(math.equation).update(0)};e}
+  }
+  if slots.bibliography not in (none,[],[ ]) or slots.at("bib_manual",default:none) not in (none,[],[ ]) { heading(numbering: none)[References]; if slots.bibliography not in (none,[],[ ]){render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)}else{slots.bib_manual} }
   if authors.len() > 0 {
     for a in authors {
       let unit = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
       let address = a.at("address", default: "")
       let mail = a.at("email", default: "")
-      if unit not in ("",none) or address != "" or mail != "" {
-        block(text(size: 8pt)[#smallcaps(a.name) #if unit not in ("",none) { [, #smallcaps(unit)] }#if address != "" { [, #address] }#if mail != "" { linebreak(); [#emph[Email address:] #link("mailto:" + mail, mail)] }])
+      let current=a.at("present_address",default:"")
+      let note=a.at("note",default:"")
+      let orcid=a.at("orcid",default:"")
+      if unit not in ("",none) or address != "" or mail != "" or current!="" or note!="" or orcid!="" {
+        block(text(size: 8pt)[#smallcaps(a.name) #if unit not in ("",none) { [, #smallcaps(unit)] }#if address != "" { [, #address] }#if mail != "" { linebreak(); [#emph[Email address:] #link("mailto:" + mail, mail)] }#if current!="" {linebreak();[#emph[Current address:] #current]}#if note!=""{linebreak();note}#if orcid!=""{linebreak();[ORCID: #orcid]}])
       }
     }
     slots.at("author-notes",default:[])
+    slots.at("author-note",default:[])
+    slots.at("present-address",default:[])
   }
 }

@@ -1,0 +1,154 @@
+{
+  "id": "natural-products-and-bioprospecting-submission",
+  "name": {
+    "en": "Natural Products and Bioprospecting research manuscript",
+    "zh": "天然产物与生物勘探（英文）投稿稿"
+  },
+  "description": {
+    "en": "Research submissions for Natural Products and Bioprospecting, including graphical abstract and end-of-manuscript artwork.",
+    "zh": "适用于天然产物与生物勘探英文期刊研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/natural-products-and-bioprospecting-submission/citation.csl",
+  "reference": {
+    "label": "Natural Products and Bioprospecting — Instructions for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/Instructions%20for%20Authors_NAPB_202302.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "supplement",
+        "tables",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿按须知将图表移到参考文献后；完整核对稿保留原位置，补材单独导出。",
+        "en": "Main puts artwork after references; complete proof retains inline artwork. Supplemental material is separate."
+      },
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认无相关专项资助时选择。",
+        "en": "Select only if there was no specific funding."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认无利益冲突时选择。",
+        "en": "Select only if the authors have no competing interests."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "supplementary-note",
+    "funding",
+    "author-contributions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "group-authors",
+    "graphical-abstract",
+    "experimental",
+    "introduction",
+    "telephone",
+    "general-experimental-procedures",
+    "voucher-specimens",
+    "fax",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "data-availability",
+      "ethics-approval",
+      "consent",
+      "competing-interests",
+      "ai-declaration",
+      "author-note",
+      "group-authors",
+      "telephone",
+      "fax",
+      "cover-letter"
+    ]
+  }
+}

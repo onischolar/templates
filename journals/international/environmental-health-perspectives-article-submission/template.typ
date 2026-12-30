@@ -188,16 +188,14 @@
   if has(coi) {heading[Competing interests];coi}
   if "supporting-note" in slots {heading[Supporting Information];slots.at("supporting-note")}
   let ack=slots.at("acknowledgements",default:none)
+  let funding=if named {s("funding")}else{none}
   let ai=slots.at("ai-declaration",default:none)
-  if (named and has(ack)) or has(ai){
+  if (named and has(ack)) or has(funding) or has(ai){
     heading[Acknowledgments]
-    if named and has(ack){ack}
-    if has(ai){
-      if named and has(ack){parbreak()}
-      ai
-    }
+    if named and has(ack){ack;parbreak()}
+    if has(funding){funding;parbreak()}
+    if has(ai){ai}
   }
-  if named and "funding" in slots {heading[Funding];slots.at("funding")}
   if part=="main" and (has(s("appendix")) or has(s("supplementary-information"))) {
     block(width:100%,above:6pt,below:6pt,text(style:"italic",[Additional material is submitted separately as Supporting Information.]))
   }

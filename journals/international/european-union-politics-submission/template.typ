@@ -7,7 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("manuscript","title","review-copy","cover")
+  let named=not meta.is_blind and mode in ("manuscript","title","review-copy","cover","biography")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:if g("wide_review_margins",d:false){(left:30mm,right:30mm,top:50mm,bottom:50mm)}else{1in},numbering:"1",number-align:top+right)
@@ -29,7 +29,34 @@
   show table.cell:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
-  show:oni-figures
+  let letter-notes=g("table_note_style",d:"number")=="letter"
+  show footnote.entry:e=>context if not letter-notes or not query(<eup-table-note>).any(m=>m.value.loc==e.note.location()){e}
+  let table-body(body)=context{
+    let owner=here()
+    let tc=counter("eup-table-note")
+    tc.update(0)
+    {
+      show footnote:f=>context{
+        tc.step()
+        context{
+          let mark=numbering("a",tc.get().first())
+          [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<eup-table-note>#super(mark)]
+        }
+      }
+      body
+    }
+    context for e in query(<eup-table-note>).map(m=>m.value).filter(e=>e.owner==owner){
+      block(width:100%,above:3pt,[#super(e.mark) #e.body])
+    }
+  }
+  show:if letter-notes{oni-figures.with(layout:p=>if p.kind==table{
+    p.words
+    if p.above{p.captions;v(4pt,weak:true)}
+    table-body(p.body)
+    if not p.above{v(4pt,weak:true);p.captions}
+    if p.note!=none{block(width:100%,above:3pt,p.note)}
+    p.footnotes
+  }else{oni-figure-layout(p)})}else{oni-figures}
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:15.6pt,sticky:true,align(center,strong(t)))}
@@ -44,6 +71,7 @@
     for a in people{
       let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
       block(width:100%,sticky:true,[#strong(a.name)#if units.len()>0{linebreak();units.join("; ")}#if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}])
+      if has(a.at("present_address",default:"")){block([Present address: #a.present_address])}
       if a.at("corresponding",default:false){
         block([*Correspondence:* #a.name#for v in (a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")){if has(v){linebreak();v}}])
       } else if g("all_author_contacts",d:false){
@@ -60,6 +88,7 @@
     if present("trial-registration"){block([*Trial registration:* #s("trial-registration")])}
     section("Translated abstract","translated-abstract")
     keywords()
+    section("Translated keywords","translated-keywords")
     section("Highlights","highlights")
   }
   let decl-empty(k)={
@@ -157,7 +186,7 @@
     for (i,r) in rows.enumerate(){
       if (kind==table and (mode!="tables" or i>0)) or (artwork and i>0){pagebreak(weak:true)}
       let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
-      if kind==table{caption;r.body}else if artwork{
+      if kind==table{caption;if letter-notes{table-body(r.body)}else{r.body}}else if artwork{
         {
           set figure(supplement:r.supplement,numbering:_=>r.n,alt:if has(r.alt){r.alt}else{"Figure"})
           oni-figure(r.body,kind:image,caption:r.title)
@@ -171,9 +200,10 @@
   let main-text()={s("body");s("figures");s("tables");appendix()}
   if mode=="title"{title();identity();if named{declarations();section("Author biography","author-biography")}}
   else if mode=="cover"{title(t:[Cover letter]);title();identity();s("cover-letter")}
+  else if mode=="biography"{title(t:[Author biographies]);if named{section("Biographical notes","author-biography");for a in people{if has(a.at("email",default:"")){block([#a.name: #a.email])}}}}
   else if mode in ("figures","tables","legends"){
     set footnote.entry(separator:none)
-    show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
+    show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()) and (not letter-notes or not query(<eup-table-note>).any(m=>m.value.loc==e.note.location())){e}}
     if mode!="legends"{title(t:if mode=="tables"{[Separate tables]}else{[Separate artwork]})}
     capture(main-text(),source-only:true,tables:mode=="tables",images:mode!="tables")
     if mode=="tables"{deferred(table)}else{deferred(image,artwork:mode=="figures");section("Figure legends","figure-legends")}

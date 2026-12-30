@@ -1,0 +1,143 @@
+{
+  "id": "sociology-research-submission",
+  "name": {
+    "en": "Sociology Research Manuscript",
+    "zh": "《社会学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Sociology, double-spaced text, six-author SAGE Harvard bibliography, endnotes and separate online appendix.",
+    "zh": "适用于《社会学》研究论文，双倍行距、六作者SAGE Harvard书目、尾注、独立在线附录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociology-research-submission/citation.csl",
+  "reference": {
+    "label": "Sociology Notes to Contributors",
+    "url": "https://journals.sagepub.com/pb-assets/cmscontent/soc/SOC%20General%20Notes%20to%20Contributors%202025-1762839040660.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Articles ≤8,000 words, research notes ≤4,000. Abstract ≤150, 3–10 alphabetical keywords. Submit editable files, not PDFs.",
+        "zh": "研究论文8000词，简报4000词；摘要150词、3–10个按字母序关键词。投稿须用文字处理文件。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "appendix",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "en": "Online appendix",
+          "zh": "独立在线附录"
+        },
+        "response": {
+          "en": "Anonymous response to reviewers",
+          "zh": "匿名审稿回复"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including abstract, keywords, references, notes, tables and figures; separate online appendix excluded.",
+        "zh": "字数含摘要、关键词、书目、尾注、图表，不含单独在线附录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "response-to-reviewers",
+    "response-to-reviewers-blind",
+    "abbreviations",
+    "appendix-reason"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "response-to-reviewers",
+      "appendix-reason"
+    ]
+  }
+}

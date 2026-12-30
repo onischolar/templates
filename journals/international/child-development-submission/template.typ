@@ -66,7 +66,9 @@
   }
   let abstract() = {
     section("Abstract","abstract")
+    section("Translated abstract","translated-abstract")
     if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+    section("Translated keywords","translated-keywords")
     section("Lay summary","lay-summary")
   }
   let ident() = {
@@ -77,11 +79,14 @@
         if has(field) { block(field) }
       }
       if a.at("corresponding",default:false) { block([Corresponding author]) }
+      if has(a.at("present_address",default:"")){block([Present address: #a.present_address])}
+      if has(a.at("note",default:"")){block(a.note)}
     }
     if has(g("word_count")) { block([Word count: #g("word_count")]) }
     if has(g("short_title")) { block([Short title: #g("short_title")]) }
     section("Contact details","contact-details")
     section("Author note","author-note")
+    section("Present address details","present-address")
   }
   let refs() = {
     if available("bibliography") or available("bib_manual") {
@@ -97,20 +102,29 @@
   }
   let private() = {
     section("Acknowledgments","acknowledgements")
-    section("Author contributions","author-contributions")
+    heading(numbering:none)[Author contributions]
+    if available("author-contributions"){s("author-contributions")}else{[Author contribution statement not provided.]}
+    parbreak()
     section("Ethical considerations","ethics")
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
-    section("Declaration of conflicting interest","conflicts")
-    section("Funding","funding")
-    section("Data availability","data-availability")
+    heading(numbering:none)[Conflicts of interest]
+    let disclosures=("conflicts","competing-interests").map(s).filter(has).dedup()
+    if disclosures.len()>0{disclosures.join(parbreak())}else if g("conflict_status")=="none"{[None declared.]}else{[Conflicts of interest statement not provided.]}
+    parbreak()
+    heading(numbering:none)[Funding]
+    if available("funding"){s("funding")}else if g("funding_status")=="none"{[None declared.]}else{[Funding statement not provided.]}
+    parbreak()
+    heading(numbering:none)[Data availability]
+    if available("data-availability"){s("data-availability")}else{[Data availability statement not provided.]}
+    parbreak()
     section("AI use statement","ai-declaration")
   }
   let suppl() = {
     first-title(t:[Supplementary material])
     first-title()
-    s("supplement")
-    
+    s("supplement");s("supplementary")
+    section("Supplementary captions","supplementary-caption")
   }
 
   let fnum(f) = counter(figure.where(kind:f.kind)).at(f.location()).first()
@@ -132,18 +146,18 @@
   }
   let mark(f) = context {
     let p = oni-parts(f)
-    if p==none { return f }
     let n=fnum(f)
-    pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,supplement:f.supplement,alt:alt-list(p.body)))<submission-deferred>])
+    let body=if p==none{f.body}else{p.body}
+    pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,lab:if f.numbering==none{none}else{numbering(f.numbering,n)},body:body,title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:alt-list(body)))<submission-deferred>])
   }
   let deferred(k) = context {
     for item in query(<submission-deferred>).map(x=>x.value).filter(x => x.kind==k) {
       pagebreak(weak:true)
       set par(first-line-indent:0pt)
-      [#metadata(none)#dest(k,item.n)]
+      if item.n!=none{[#metadata(none)#dest(k,item.n)]}
       let caption() = {
         if item.title!=none {
-          block(width:100%,above:0pt,below:8pt,sticky:k==table,strong([#item.supplement #item.lab]))
+          if item.lab!=none{block(width:100%,above:0pt,below:8pt,sticky:k==table,strong([#item.supplement #item.lab]))}
           block(width:100%,below:8pt,sticky:k==table,item.title)
         }
         if item.kind==image {alt-required(item.alt,item.title)}
@@ -152,6 +166,7 @@
       item.body
       if item.translated!=none {block(above:6pt,item.translated)}
       if item.note!=none {block(above:5pt,item.note)}
+      if item.footnotes!=none{item.footnotes}
     }
   }
 
@@ -181,7 +196,7 @@
   }
 
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {suppl();appendix();if available("supplement") or available("appendix"){refs()}}
+  else if mode=="supplement" {suppl();appendix();if ("supplement","supplementary","appendix").any(available){refs()}}
   else if mode=="abstract" {abstract()}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
 
@@ -198,17 +213,19 @@
     {
       show figure.where(kind:image): mark
       show figure.where(kind:table): mark
+      show table:t=>pdf.artifact([#metadata((origin:none,kind:table,n:none,lab:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:()))<submission-deferred>])
       show heading.where(level:1): it=>if intro and it.body in ([Introduction],[INTRODUCTION]) {first-title()}else{it}
-      flow(s("body"),levels:(4,5))
+      flow(s("introduction"),levels:(4,5));flow(s("body"),levels:(4,5));s("tables");s("figures")
     }
 
-    if named{private()}
+    if named{private()}else{section("Ethical considerations","ethics-blind");section("Consent to participate","consent-blind");section("Data availability","data-availability-blind");section("AI use statement","anonymous-ai-declaration")}
     refs()
     deferred(table)
     deferred(image)
+    section("Additional figure captions","figure-legends")
     appendix()
-    if mode=="review-copy" {section("Supplementary material","supplement")} else if mode == "manuscript" {
-      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+    if mode=="review-copy" {section("Supplementary material","supplement");section("Supplementary material","supplementary");section("Supplementary captions","supplementary-caption")} else if mode == "manuscript" {
+      if ("supplement","supplementary","supplementary-caption").any(available) {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。")))
     }
     }

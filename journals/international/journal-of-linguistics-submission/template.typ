@@ -122,8 +122,8 @@
       if named {section("Cover letter","cover-letter")}
 
     } else {
-      notice("supplement",[Supplementary material is submitted separately. Select Supplementary material under Export file to export it.])
-      notice("cover-letter",[The cover letter is a separate file. Select Cover letter under Export file to export it.])
+      notice("supplement",[Supplementary material is submitted separately.])
+      notice("cover-letter",[The cover letter is a separate file.])
 
     }
   }

@@ -33,6 +33,30 @@
       parbreak()
     }
   }
+  let body-part() = {
+    let keys = ("introduction", "methods", "results", "discussion")
+    let labels = ([Introduction], [Methods], [Results], [Discussion])
+    let body = slots.at("body", default: [])
+    let nodes = body.at("children", default: (body,))
+    let idx = labels.map(l => nodes.position(e => e.func() == heading and e.depth == 1 and (
+      e.body == l or (l == [Methods] and e.body in ([Materials and Methods], [Materials and methods]))
+      or (l == [Results] and e.body in ([Results and Discussion], [Results and discussion])))))
+    let done = ()
+    for (n,e) in nodes.enumerate() {
+      if n in idx {
+        let i = idx.position(v => v == n)
+        for j in range(i) { if idx.at(j) == none and j not in done { part(keys.at(j), labels.at(j)); done.push(j) } }
+        e
+        slots.at(keys.at(i), default: [])
+        if i == 2 and e.body in ([Results and Discussion], [Results and discussion]) and idx.at(3) == none {
+          slots.at("discussion", default: [])
+          done.push(3)
+        }
+        done.push(i)
+      } else { e }
+    }
+    for i in range(keys.len()) { if i not in done { part(keys.at(i), labels.at(i)) } }
+  }
   let field(k, title) = {
     let val = get(k, default: "")
     if val not in ("", none, []) {
@@ -143,11 +167,7 @@
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
     if has("appendix") { print-supplement() }
     else {
-      part("introduction", "Introduction")
-      part("methods", "Methods")
-      part("results", "Results")
-      if has("body") { slot("body"); parbreak() }
-      part("discussion", "Discussion")
+      body-part()
       part("tables", "Tables")
       part("figure-legends", "Figure legends")
       part("figures", "Figures")
@@ -160,16 +180,12 @@
     print-abstract()
     print-keywords()
     part("key-points", "Key points")
-    part("introduction", "Introduction")
-    part("methods", "Methods")
-    part("results", "Results")
-    if has("body") { slot("body"); parbreak() }
-    part("discussion", "Discussion")
+    body-part()
     part("competing-interests", "Disclosures", allow: named)
     part("funding", "Funding", allow: named)
     part("acknowledgements", "Acknowledgments", allow: named)
     part("author-contributions", "Author contributions", allow: named)
-    part("data-sharing-statement", "Data sharing statement")
+    part(if named {"data-sharing-statement"} else {"data-sharing-statement-blind"}, "Data sharing statement")
     print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)

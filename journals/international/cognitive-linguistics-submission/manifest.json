@@ -12,10 +12,10 @@
     "zh": "适用于《认知语言学》投稿论文及相关独立文件。",
     "en": "For research manuscripts and accompanying files for Cognitive Linguistics."
   },
-  "citationStyle": "unified-style-sheet-for-linguistics",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cognitive-linguistics-submission/mouton.csl",
   "reference": {
-    "label": "De Gruyter Mouton Journal Style Sheet, version 1.2",
-    "url": "https://www.degruyterbrill.com/publication/journal_key/COGL/downloadAsset/COGL_mouton_journal_stylesheet.pdf"
+    "label": "Cognitive Linguistics Instructions for Authors and Mouton Style Sheet",
+    "url": "https://www.degruyterbrill.com/journal/key/cogl/html"
   },
   "params": {
     "document_part": {
@@ -66,12 +66,29 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter the manuscript word count if required."
+      "description": {
+        "en": "Total word count as specified by the journal; for Cognitive Linguistics include tables, notes and appendices but exclude references.",
+        "zh": "按期刊须知填写总字数；《认知语言学》含图表、脚注、附录，不含书目。"
+      }
+    },
+    "data_required": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Mandatory data availability statement",
+        "zh": "必须提供数据声明"
+      },
+      "description": {
+        "en": "When required, include a data availability statement. Use the anonymized field for an anonymous manuscript.",
+        "zh": "须知要求时保留数据可用性声明；匿名稿用匿名声明栏。"
+      }
     }
   },
   "slotOrder": [
     "abstract",
     "body",
+    "figures",
+    "tables",
     "appendix",
     "bibliography",
     "acknowledgements",
@@ -86,7 +103,12 @@
     "data-availability-blind",
     "ai-declaration",
     "supplement",
-    "cover-letter"
+    "cover-letter",
+    "author-biography",
+    "present-address",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption"
   ],
   "review": {
     "privateSlots": [
@@ -99,7 +121,10 @@
       "consent-publication",
       "author-note",
       "cover-letter",
-      "data-availability"
+      "data-availability",
+      "author-biography",
+      "present-address",
+      "ai-declaration"
     ]
   }
 }

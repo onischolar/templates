@@ -237,7 +237,8 @@
   }
   if part=="graphical-abstract" {
     set page(width:13cm,height:auto,margin:0pt,numbering:none)
-    show figure:it=>it.body
+    set figure(numbering:none) if g("graphical_abstract_caption",d:false)
+    show figure:it=>if g("graphical_abstract_caption",d:false){it}else{it.body}
     s("graphical-abstract")
   }else if part=="preview" and has(s("graphical-abstract")){
     pagebreak(weak:true)

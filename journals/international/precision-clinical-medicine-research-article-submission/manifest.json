@@ -1,0 +1,268 @@
+{
+  "id": "precision-clinical-medicine-research-article-submission",
+  "name": {
+    "zh": "精准临床医学研究论文投稿",
+    "en": "Precision Clinical Medicine Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Precision Clinical Medicine 研究稿，含结构摘要、可见图注替代文字、返修独立图件与图摘。",
+    "en": "Research submissions for Precision Clinical Medicine, including structured abstracts, visible figure alt text, revised artwork and graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "label": "Precision Clinical Medicine Instructions to Authors",
+    "url": "https://academic.oup.com/pcm/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿图表原位，返修图件独立；图摘、导语与补材分件。",
+        "en": "Initial inline artwork; revised manuscript has separate figures. Graphical abstract, teaser and supplement are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "revision",
+        "graphical-abstract",
+        "teaser"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立原图预览",
+          "en": "Separate artwork preview"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "图摘预览",
+          "en": "Graphical abstract preview"
+        },
+        "teaser": {
+          "zh": "导语",
+          "en": "Teaser text"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "clinical-trial",
+        "methodology",
+        "review",
+        "case-report",
+        "clinical-practice",
+        "opinion",
+        "commentary",
+        "correspondence",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "clinical-trial": {
+          "zh": "临床试验",
+          "en": "Clinical Trial"
+        },
+        "methodology": {
+          "zh": "方法学",
+          "en": "Methodology"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case-report": {
+          "zh": "案例",
+          "en": "Case Report"
+        },
+        "clinical-practice": {
+          "zh": "临床实践",
+          "en": "Clinical Practice"
+        },
+        "opinion": {
+          "zh": "意见",
+          "en": "Opinion"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "correspondence": {
+          "zh": "来信",
+          "en": "Correspondence"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "description": {
+        "zh": "研究与临床试验结构摘要≤250词；其他长稿非结构摘要；短文无摘要。",
+        "en": "Research and trial structured abstracts up to 250 words; other long articles unstructured; brief articles no abstract."
+      }
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册平台",
+        "en": "Trial registry"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列在摘要末。",
+        "en": "Clinical trial registration details at the end of the abstract."
+      }
+    },
+    "trial_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial identifier"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列在摘要末。",
+        "en": "Clinical trial registration details at the end of the abstract."
+      }
+    },
+    "trial_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册网址",
+        "en": "Trial registry URL"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列在摘要末。",
+        "en": "Clinical trial registration details at the end of the abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-note",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "teaser-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -95,8 +95,46 @@
         "en": "Alphabetical keywords"
       },
       "description": {
-        "zh": "ZooKeys 要求按字母序。",
-        "en": "ZooKeys requires alphabetical order."
+        "zh": "按目标期刊须知选择关键词是否按字母排序。",
+        "en": "Sort keywords alphabetically when required by the journal."
+      }
+    },
+    "manuscript_profile": {
+      "type": "string",
+      "label": {
+        "zh": "投稿版式",
+        "en": "Submission layout"
+      },
+      "description": {
+        "zh": "常规分类学期刊用单倍；Fossil Record 用1.5倍行距、原位图件标记及题名处短题。",
+        "en": "Standard is single-spaced. Fossil Record uses 1.5 spacing, figure-position marks and a running title near the manuscript title."
+      },
+      "options": [
+        "standard",
+        "fossil-record"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "常规分类学期刊",
+          "en": "Standard taxonomy journals"
+        },
+        "fossil-record": {
+          "zh": "Fossil Record",
+          "en": "Fossil Record"
+        }
+      },
+      "default": "standard",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写投稿须知要求的简短标题。Fossil Record 在题名下括注短题。",
+        "en": "Enter the short title required by the journal. Fossil Record places it below the manuscript title."
       }
     }
   },

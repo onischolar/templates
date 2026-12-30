@@ -1,0 +1,130 @@
+{
+  "id": "progress-of-physics-submission",
+  "name": {
+    "zh": "《物理学进展》投稿稿",
+    "en": "Fortschritte der Physik – Progress of Physics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Progress of Physics / Fortschritte der Physik 首投及返修，含题页声明、文末图表说明和独立补材、图文目录。",
+    "en": "For Progress of Physics (Fortschritte der Physik) submissions and revisions, with end matter, separate supplements and graphical contents."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/progress-of-physics-submission/references.csl",
+  "reference": {
+    "label": "Fortschritte der Physik Instructions to Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15213978/2244_forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "graphical-abstract",
+        "toc",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "稿件",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "独立表核对稿",
+          "en": "Tables proof"
+        },
+        "figures": {
+          "zh": "独立图核对稿",
+          "en": "Figures proof"
+        },
+        "legends": {
+          "zh": "图说明",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "摘要图",
+          "en": "Abstract figure"
+        },
+        "toc": {
+          "zh": "独立图文目录",
+          "en": "Graphical contents"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supporting information"
+        }
+      },
+      "description": {
+        "zh": "题名≤150字符，摘要≤250词；图文目录≤80词或3句。另交可编辑表格及原图。",
+        "en": "Title ≤150 characters; abstract ≤250 words; TOC text ≤80 words or 3 sentences. Supply editable tables and original figures."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "permission",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "permission",
+    "permission-blind",
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "toc-text",
+    "toc-graphic"
+  ],
+  "requires": "0.19.10"
+}

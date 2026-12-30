@@ -1,0 +1,149 @@
+{
+  "id": "intelligent-computing-submission",
+  "name": {
+    "zh": "Intelligent Computing 智能计算研究论文投稿稿",
+    "en": "Intelligent Computing research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Intelligent Computing 研究论文投稿，含连续行号、四节正文、数字引文及独立补材。",
+    "en": "Research manuscripts for Intelligent Computing, with line numbering, four-section structure, numerical references and separate supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/intelligent-computing-submission/citation.csl",
+  "reference": {
+    "label": "Intelligent Computing Guidelines for Authors",
+    "url": "https://spj.science.org/page/icomputing/for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main-only",
+      "options": [
+        "main",
+        "main-only",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿及补充材料",
+          "en": "Main manuscript with supplement"
+        },
+        "main-only": {
+          "zh": "主稿（补材另交）",
+          "en": "Main manuscript, separate supplement"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "description": {
+        "zh": "主稿列出正文和补材所有文献；独立补材不重复书目。完整稿保留所有内容。",
+        "en": "The main manuscript includes all references, including those cited in the supplement. Separate supplements omit duplicate references."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "审稿稿件使用连续行号。",
+        "en": "Continuous line numbers for review."
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "one_and_half",
+      "options": [
+        "one_and_half",
+        "double"
+      ],
+      "optionLabels": {
+        "one_and_half": {
+          "zh": "1.5 倍",
+          "en": "One-and-a-half"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "cover-confirmation",
+    "suggested-reviewers",
+    "related-paper",
+    "abstract",
+    "introduction",
+    "methods",
+    "experimental-methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "body",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-note",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-information",
+    "supplementary-caption",
+    "author-note"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "cover-letter",
+      "cover-confirmation",
+      "suggested-reviewers",
+      "related-paper",
+      "ethics-approval",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "author-note",
+      "ai-declaration"
+    ]
+  }
+}

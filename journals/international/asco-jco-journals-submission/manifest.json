@@ -12,7 +12,7 @@
     "en": "For submissions and revisions to Journal of Clinical Oncology, JCO Oncology Practice, JCO Global Oncology, JCO Clinical Cancer Informatics, JCO Precision Oncology and JCO Oncology Advances."
   },
   "reference": {
-    "label": "ASCO JCO Journals Manuscript Format, current December 2026",
+    "label": "ASCO JCO Journals Manuscript Format",
     "url": "https://ascopubs.org/authors/manuscript-format"
   },
   "citationStyle": "journal-of-clinical-oncology",
@@ -27,6 +27,8 @@
     "abstract-results",
     "abstract-conclusions",
     "graphical-abstract",
+    "originality-statement",
+    "cover-letter",
     "body",
     "data-availability",
     "code-availability",
@@ -36,6 +38,7 @@
     "acknowledgements",
     "funding",
     "ai-disclosure",
+    "ai-disclosure-blind",
     "ethical-statement",
     "bibliography",
     "tables",
@@ -237,6 +240,91 @@
       "description": "Enter the earlier presentation details if applicable.",
       "setup": false,
       "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔学位，未填者留空位置。",
+        "en": "Academic degrees separated by semicolons in author-list order; leave empty positions where needed."
+      },
+      "default": ""
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿主稿或独立投稿信。图形摘要正式另用期刊规定PPT模板。",
+        "en": "Main manuscript or separate cover letter. Formal graphical abstracts use the approved journal PowerPoint template."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "no_ai_use": {
+      "type": "boolean",
+      "label": {
+        "zh": "未使用AI工具",
+        "en": "No AI tools used"
+      },
+      "description": {
+        "zh": "仅在全体作者确认稿件与研究未使用AI工具时勾选。",
+        "en": "Select only when all authors confirm that neither the manuscript preparation nor the research used AI tools."
+      },
+      "default": false
+    },
+    "correspondence_social": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者社交账号",
+        "en": "Corresponding author social handle"
+      },
+      "description": {
+        "zh": "通讯作者的社交账号（选填）。",
+        "en": "Corresponding author’s personal Twitter/X handle, if available."
+      },
+      "default": ""
     }
+  },
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_social",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "disclaimers",
+      "presentation"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "ai-disclosure",
+      "originality-statement",
+      "funding",
+      "acknowledgements",
+      "equal-contribution",
+      "author-contributions",
+      "conflict-of-interest",
+      "ethical-statement"
+    ]
   }
 }

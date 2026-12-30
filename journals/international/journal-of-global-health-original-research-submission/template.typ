@@ -249,11 +249,11 @@
     refs(fresh: true)
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supplementary material is uploaded as one separate PDF. Choose Export mode → Supplementary material. For independent reference numbering, create a separate supplement manuscript.] }
+      else { [Supplementary material is uploaded as one separate PDF. For independent reference numbering, create a separate supplement manuscript.] }
     }
     if named and has(s("cover-letter")) {
       if mode == "complete" { section("cover-letter", [Cover letter], fresh: true) }
-      else { [Cover letter is submitted separately. Choose Export mode → Cover letter.] }
+      else { [Cover letter is submitted separately.] }
     }
   }
 }

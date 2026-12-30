@@ -1,0 +1,180 @@
+{
+  "id": "humanities-and-social-sciences-communications-submission",
+  "name": {
+    "en": "Humanities and Social Sciences Communications Manuscript",
+    "zh": "《人文与社会科学通讯》论文稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Humanities and Social Sciences Communications, with author–date references, endnotes and separate supplements.",
+    "zh": "适用于《人文与社会科学通讯》研究论文，著者年份引文、尾注和独立补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/humanities-and-social-sciences-communications-submission/citation.csl",
+  "reference": {
+    "label": "Humanities and Social Sciences Communications Submission Guidelines",
+    "url": "https://www.nature.com/palcomms/author-instructions/submission-instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Articles around 8,000 words, title ≤150 characters. Submit the editable main text and original figure files; the PDF is a checking copy.",
+        "zh": "研究论文约8000词，题名不超过150字符。提交可编辑主稿和图件原文件；PDF供核对。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicting interests",
+        "zh": "竞争利益"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom statement",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "en": "Ethical approval",
+        "zh": "伦理审批"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom statement",
+          "zh": "自填声明"
+        },
+        "not-required": {
+          "en": "Not required",
+          "zh": "无需审批"
+        }
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "en": "Research data",
+        "zh": "研究数据"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom statement",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "No data generated or analysed",
+          "zh": "未产生或分析数据"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "supplementary",
+    "supplementary-caption",
+    "ethics-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "acknowledgements-blind",
+    "figure-legends",
+    "introduction",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "competing-interests"
+    ]
+  }
+}

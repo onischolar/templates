@@ -1,0 +1,123 @@
+{
+  "id": "studies-in-applied-mathematics-submission",
+  "name": {
+    "zh": "《应用数学研究》投稿稿",
+    "en": "Studies in Applied Mathematics Submission"
+  },
+  "description": {
+    "zh": "《应用数学研究》初投稿，正文图表与括入注释、AMS数字参考文献、独立补充材料。",
+    "en": "Studies in Applied Mathematics free-format submission, inline display items and notes, AMS numerical references and separate supplement."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/studies-in-applied-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Studies in Applied Mathematics — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679590/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文图表与文末附录；补充材料可独立导出。",
+        "en": "Main manuscript retains figures and tables in text and appendices after references. Separate supplementary export."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "trial-registration",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "contact-details",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration"
+    ]
+  },
+  "class": "article"
+}

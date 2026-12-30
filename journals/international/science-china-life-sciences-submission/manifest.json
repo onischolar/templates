@@ -1,0 +1,149 @@
+{
+  "id": "science-china-life-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Science China Life Sciences 中国科学生命科学投稿稿",
+    "en": "Science China Life Sciences Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于中国科学：生命科学英文研究论文，含12磅单倍行距、图题分组和表格随文。",
+    "en": "Research manuscripts for Science China Life Sciences with 12-point single spacing, inline tables and separate figure legends."
+  },
+  "reference": {
+    "label": "Science China Life Sciences – Instructions for Authors",
+    "url": "https://www.sciengine.com/SCLS/authorCenter?scroll=section_1"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-china-life-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含随文表格及文末图题，原图与补充信息独立。",
+        "en": "Main manuscript includes inline tables and end figure legends; original figures and supplements are separate."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在每位作者均无利益冲突时选中。",
+        "en": "Select only when every author has no conflict of interest."
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Corresponding author’s full postal address."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "consent",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-information",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "competing-interests",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "cover-letter",
+      "author-note"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  }
+}

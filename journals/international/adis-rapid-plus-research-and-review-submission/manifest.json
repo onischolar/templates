@@ -1,0 +1,269 @@
+{
+  "id": "adis-rapid-plus-research-and-review-submission",
+  "name": {
+    "zh": "Adis Rapid+ 系列研究和综述投稿",
+    "en": "Adis Rapid+ Research and Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Adis Rapid+ 系列的原著及综述，支持要点、声明、图表和补材分件。",
+    "en": "Research and review submissions to Adis Rapid+ journals, with Key Summary Points, declarations, artwork and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/adis-rapid-plus-research-and-review-submission/adis-rapid-vancouver.csl",
+  "reference": {
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/Adis%20Rapid%2B%20I4A%20V13.3_FINAL.pdf#page=12",
+    "label": "Adis Rapid+ Instructions for Authors V13.3"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "投稿主稿自动文末排表及图题，图片原件另交；补材有独立封面及S编号。",
+        "en": "Main places tables and legends after references; original figures are separate. Supplement has its own cover and S numbering."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "tables",
+        "captions",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission main text"
+        },
+        "figures": {
+          "zh": "独立图片",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册平台",
+        "en": "Trial registry"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial identifier"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册网址",
+        "en": "Trial registry URL"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "prior_presentation": {
+      "type": "string",
+      "label": {
+        "zh": "会议报告",
+        "en": "Prior presentation"
+      },
+      "description": {
+        "zh": "已报告内容的会议名称、日期和地点。",
+        "en": "Meeting name, date and location for prior presentation."
+      },
+      "default": ""
+    },
+    "study_group": {
+      "type": "string",
+      "label": {
+        "zh": "研究组",
+        "en": "Study group"
+      },
+      "description": {
+        "zh": "研究组名称（非作者合作者名单可另填）。",
+        "en": "Name of the study group represented by listed authors."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著和简报用结构摘要及两组要点，系统综述用五段摘要。",
+        "en": "Research and brief reports use structured abstracts and two key-point groups; systematic reviews use five-part abstracts."
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "brief",
+        "systematic",
+        "narrative"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "narrative": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求连续行号；仅无障碍阅读核对时可关闭。",
+        "en": "Line-numbered manuscripts are requested for review; disable only for accessible review copy."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "plain-language-summary",
+    "key-summary-why",
+    "key-summary-learned",
+    "key-points",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "medical-writing",
+    "medical-writing-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "study_group",
+      "prior_presentation"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "medical-writing"
+    ]
+  }
+}

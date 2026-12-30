@@ -118,7 +118,7 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only {[#f.supplement #if num!=none {num} #if f.kind==table{[appears after References.]}else{[is supplied separately. Select Export mode → Separate figures.]}]}
+      if not only {[#f.supplement #if num!=none {num} #if f.kind==table{[appears after References.]}else{[is supplied separately.]}]}
     }
     show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table appears after References.]}])
     if only {
@@ -181,12 +181,12 @@
     replay(image,legends:true)
     if has(s("figure-legends")){s("figure-legends");parbreak()}
     if mode=="complete"{replay(image);field([Figures],s("figures"))}
-    else if has(s("figures")){[Figures are submitted separately. Select Export mode → Separate figures.]}
+    else if has(s("figures")){[Figures are submitted separately.]}
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{[Supplementary material is submitted separately.]}
     }
-    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is a separate file. Select Export mode → Graphical abstract.]}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is a separate file.]}}
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }
 }

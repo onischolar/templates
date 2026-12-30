@@ -34,6 +34,8 @@
   show figure.caption: set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
   show figure.caption: set block(width:100%,below:4pt)
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:image): set figure.caption(position:bottom)
+  show figure.where(kind:table):set block(breakable:true)
   set figure(gap:8pt)
   set table(align:left+top,inset:(x:4pt,y:4pt))
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -54,12 +56,14 @@
     for a in authors {
       let ids = aff(a).map(u=>str(units.position(v=>v==u)+1))
       block(width:100%,sticky:true,[#a.name#if ids.len()>0 {super(ids.join(","))}])
+      if has(a.at("present_address",default:"")) {block([Present address: #a.present_address])}
       if a.at("corresponding",default:false) {block([Corresponding author])}
       for field in (a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:""),a.at("phone",default:"")) {
         if has(field) {block(field)}
       }
     }
     for (i,u) in units.enumerate() {block([#super(str(i+1)) #u])}
+    section("Present address details","present-address")
   }
   let keywords() = {
     if meta.keywords_list.len()>0 {block(width:100%,above:8.7pt,[Keywords: #meta.keywords_list.join("; ")])}
@@ -77,10 +81,13 @@
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
     section("Author note","author-note")
+    section("Author biography","author-biography")
   }
   let public() = {
-    section("Data availability","data-availability")
-    section("Declaration of generative AI use","ai-declaration")
+    if has(s("data-availability")){section("Data availability","data-availability")}
+    else if named and has(s("data-availability-blind")){section("Data availability","data-availability-blind")}
+    else if g("data_required",d:true){heading(numbering:none)[Data availability];[Data availability statement not provided.]}
+    if named and has(s("ai-declaration")){section("Declaration of generative AI use","ai-declaration")}else{section("Declaration of generative AI use","ai-declaration-blind")}
   }
   let refs() = if has(s("bibliography")) or has(s("bib_manual")) {
     
@@ -88,21 +95,27 @@
     if has(s("bibliography")) {render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt)}
     else {s("bib_manual")}
   }
-  let appendix() = if has(s("appendix")) {
-    counter(heading).update(0)
-    set heading(numbering:"A.1",supplement:[Appendix])
-    show heading.where(level:1): h => {
-      context {
-        let n=counter(heading).at(h.location()).first()
-        block(width:100%,sticky:true,[Appendix #numbering("A",n)#if h.body != [Appendix]{[. #h.body]}])
+  let appendix()=if has(s("appendix")){
+    let material=s("appendix")
+    let pieces=material.at("children",default:(material,))
+    let cuts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).depth==1)
+    for i in range(calc.max(1,cuts.len())){
+      let letter=numbering("A",i+1)
+      let start=if i==0{0}else{cuts.at(i)}
+      let end=cuts.at(i+1,default:pieces.len())
+      counter(figure.where(kind:table)).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(math.equation).update(0)
+      counter(heading).update((i,0))
+      {
+        set figure(numbering:n=>letter+"."+str(n))
+        set math.equation(numbering:n=>[(#(letter+"."+str(n)))])
+        set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
+        show heading.where(level:1):h=>block(width:100%,above:20pt,below:8.7pt,sticky:true,strong([Appendix #letter#if h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0{heading[Appendix]}
+        pieces.slice(start,end).join()
       }
     }
-    let contents=s("appendix")
-    let nodes=contents.fields().at("children",default:(contents,))
-    if not nodes.any(h=>h.func()==heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
-      heading[Appendix]
-    }
-    contents
   }
   let notice(k,t) = if has(s(k)) {
     block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic",t))
@@ -113,26 +126,26 @@
     front-title()
     if named {authors-block()}
     if has(g("word_count")) {block([Word count: #g("word_count")])}
-    if named {private()}
+    if named {private();section("Data availability","data-availability");section("Declaration of generative AI use","ai-declaration")}
   }
   else if mode=="cover" {front-title(t:[Cover letter]);front-title();if named {authors-block();s("cover-letter")}}
-  else if mode=="supplement" {front-title(t:[Supplementary material]);front-title();s("supplement");refs()}
+  else if mode=="supplement" {front-title(t:[Supplementary material]);front-title();s("supplement");s("supplementary");section("Supplementary captions","supplementary-caption");if has(s("supplement")) or has(s("supplementary")){refs()}}
   else {
     front-title()
     if named {authors-block()}
-    if has(g("word_count")) {block([Word count: #g("word_count")])}
     abstract-block()
-    s("body")
+    s("body");s("figures");s("tables")
     if named {private()}
     public()
-    refs()
     appendix()
+    refs()
+    if has(g("word_count")) {block([Word count: #g("word_count")])}
 
     if mode=="review-copy" {
-      section("Supplementary material","supplement")
+      section("Supplementary material","supplement");section("Supplementary material","supplementary");section("Supplementary captions","supplementary-caption")
       if named {section("Cover letter","cover-letter")}
     } else {
-      notice("supplement",[Supplementary material is submitted separately.])
+      if ("supplement","supplementary","supplementary-caption").any(k=>has(s(k))){block(width:100%,above:6pt,below:6pt,text(size:10pt,style:"italic")[Supplementary material is submitted separately.])}
       notice("cover-letter",[The cover letter is a separate file.])
     }
   }

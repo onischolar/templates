@@ -1,0 +1,208 @@
+{
+  "id": "biodesign-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "BioDesign Research 生物设计研究论文投稿稿",
+    "en": "BioDesign Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 BioDesign Research 研究论文投稿，含单栏正文、数字引文、独立图件与图题及补充材料。",
+    "en": "Research manuscripts for BioDesign Research, with single-column text, numerical citations, separate artwork, captions and supplements."
+  },
+  "reference": {
+    "label": "BioDesign Research Guide for Authors",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1940317118551154689&issn=2693-1257"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biodesign-research-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿默认保留图题并另交图件。图说明及补材可独立导出，完整核对稿保留全部内容。",
+        "en": "The main keeps figure captions. Export artwork, captions or supplements separately; the complete proof includes all content."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "separate",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "正文图题保留，图件独立输出；必要时可将图置于正文。",
+        "en": "Keep captions in the manuscript and export artwork separately; inline figures remain available when appropriate."
+      }
+    },
+    "table_style": {
+      "type": "string",
+      "label": {
+        "zh": "表格线式",
+        "en": "Table rules"
+      },
+      "description": {
+        "zh": "选择横线表或三线表；均不设竖线。",
+        "en": "Choose horizontal or three-line table rules without vertical borders."
+      },
+      "options": [
+        "horizontal",
+        "three-line"
+      ],
+      "optionLabels": {
+        "horizontal": {
+          "zh": "横线表",
+          "en": "Horizontal rules"
+        },
+        "three-line": {
+          "zh": "三线表",
+          "en": "Three-line tables"
+        }
+      },
+      "default": "horizontal",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-context",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abbreviations",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

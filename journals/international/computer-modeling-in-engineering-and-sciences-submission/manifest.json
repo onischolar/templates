@@ -1,0 +1,196 @@
+{
+  "id": "computer-modeling-in-engineering-and-sciences-submission",
+  "name": {
+    "zh": "《工程与科学计算机建模》投稿稿",
+    "en": "Computer Modeling in Engineering & Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于 CMES 研究与综述投稿，按2026版TSP单栏规范，另含投稿信、创新声明与补充材料。",
+    "en": "For Computer Modeling in Engineering & Sciences research and reviews, with cover letter, novelty statement and separate supplementary materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computer-modeling-in-engineering-and-sciences-submission/references.csl",
+  "reference": {
+    "label": "Computer Modeling in Engineering & Sciences Instructions for Authors",
+    "url": "https://www.techscience.com/CMES/info/auth_instru"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "研究摘要200–400词，综述150–300词；3–10关键词。",
+        "en": "Research abstract: 200–400 words; review: 150–300 words. Provide 3–10 keywords."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "description": {
+        "zh": "投稿稿启用，补材和其他独立文件不印。",
+        "en": "Use line numbers in the submission manuscript, not in other files."
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "novelty",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "novelty": {
+          "zh": "独立创新声明",
+          "en": "Statement of novelty"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary materials"
+        }
+      },
+      "description": {
+        "zh": "创新声明100–200词，与摘要不同；投稿信说明原创、作者同意、利益冲突及披露。",
+        "en": "Novelty: 100–200 words distinct from abstract. Cover letter addresses originality, author approval, competing interests and disclosures."
+      },
+      "setup": true
+    },
+    "ack_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无致谢",
+        "en": "No acknowledgements"
+      },
+      "description": {
+        "zh": "没有需致谢的贡献时勾选。",
+        "en": "Select if there is nothing to acknowledge."
+      }
+    },
+    "funding_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "研究没有获得专项资助时勾选。",
+        "en": "Select if the research received no specific funding."
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "伦理不适用",
+        "en": "Ethics approval not applicable"
+      },
+      "description": {
+        "zh": "研究不涉及人体或动物时勾选。",
+        "en": "Select for studies not involving human or animal subjects."
+      }
+    },
+    "conflicts_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时勾选。",
+        "en": "Select when all authors confirm no conflicts."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-declaration",
+      "consent"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary",
+    "glossary",
+    "appendix",
+    "bibliography",
+    "cover-letter",
+    "novelty-statement"
+  ],
+  "requires": "0.19.10"
+}

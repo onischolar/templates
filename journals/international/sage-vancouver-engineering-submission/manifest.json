@@ -110,6 +110,68 @@
         "en": "Author full name | present address; separate authors with semicolons."
       },
       "default": ""
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "general",
+      "options": [
+        "general",
+        "energy-environment"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "通用工程期刊",
+          "en": "General engineering"
+        },
+        "energy-environment": {
+          "zh": "Energy & Environment",
+          "en": "Energy & Environment"
+        }
+      },
+      "label": {
+        "zh": "期刊格式",
+        "en": "Journal format"
+      },
+      "description": {
+        "zh": "Energy & Environment 的题页含声明、正文编号及投稿信词数。",
+        "en": "Energy & Environment: declarations on title page, numbered text and cover letter word count."
+      },
+      "setup": true
+    },
+    "manuscript_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "description": {
+        "en": "For Energy & Environment cover letter: include text, captions and table legends; exclude references.",
+        "zh": "Energy & Environment投稿信词数：含正文、图题和表题，不含文献。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "en": "Confirm only if all authors have no potential conflicts (Energy & Environment).",
+        "zh": "Energy & Environment：仅全体作者均无潜在利益冲突时选择。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "en": "Confirm only if the work received no funding (Energy & Environment).",
+        "zh": "Energy & Environment：仅本研究未获资助时选择。"
+      }
     }
   },
   "slotOrder": [

@@ -1,0 +1,151 @@
+{
+  "id": "basic-and-applied-ecology-submission",
+  "name": {
+    "en": "Basic and Applied Ecology research manuscript",
+    "zh": "基础与应用生态学研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Basic and Applied Ecology, with double spacing, continuous line numbering and end-of-manuscript artwork.",
+    "zh": "适用于Basic and Applied Ecology投稿，双倍行距、连续行号及文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Basic and Applied Ecology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/basic-and-applied-ecology/publish/guide-for-authors"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript (art at end)",
+          "zh": "投稿主稿（图表文末）"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure captions"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main moves all figures and tables to the end. Separate highlights, supplement, artwork, graphical abstract and cover are available.",
+        "zh": "主稿将图表自动排到文末。亮点、补材、图件、图摘及投稿信可独立导出。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required continuous line numbers for review. Disable only for accessible proofreading.",
+        "zh": "审稿要求连续行号；仅无障碍核对时关闭。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "en": "Select only when no specific grant supported this work.",
+        "zh": "仅本研究未获专项资助时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

@@ -1,0 +1,245 @@
+{
+  "id": "alimentary-pharmacology-and-therapeutics-original-article-submission",
+  "name": {
+    "zh": "消化药理学与治疗学原创论文投稿",
+    "en": "Alimentary Pharmacology & Therapeutics Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 AP&T 原著、临床试验及综述；五段摘要、文末原生表、独立图件与补充材料。",
+    "en": "AP&T research articles, clinical trials and reviews, with five-part abstract, end tables, separate figures and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Alimentary Pharmacology & Therapeutics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652036/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末表与图题；原图、附录补材和返修图摘另交，完整稿供核对。",
+        "en": "Main has end tables and figure legends. Original artwork, appendices, supplements and revision graphical abstract are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立原图预览",
+          "en": "Separate artwork preview"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要预览",
+          "en": "Graphical abstract preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "trial",
+        "review",
+        "systematic",
+        "meta-analysis",
+        "consensus"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "trial": {
+          "zh": "临床试验",
+          "en": "Clinical trial"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "meta-analysis": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "consensus": {
+          "zh": "共识指南",
+          "en": "Consensus Guideline"
+        }
+      },
+      "description": {
+        "zh": "原创正文约12–20页；各论文含五段摘要≤250词及3–7关键词。",
+        "en": "Original main text about 12–20 pages; all articles use a five-part abstract up to 250 words and 3–7 keywords."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Clinical trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册机构与编号；临床试验在题页、摘要末及方法处注明。",
+        "en": "Trial registry and number; shown on title page, at the end of abstract and in Methods."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "正文词数。",
+        "en": "Main-text word count."
+      }
+    },
+    "guarantor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文担保作者",
+        "en": "Guarantor of article"
+      },
+      "description": {
+        "zh": "对论文整体负责的作者姓名。",
+        "en": "Name of the author responsible for the integrity of the paper."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "author-approval",
+    "ai-writing",
+    "ai-writing-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "guarantor"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "author-approval",
+      "data-availability",
+      "ai-writing",
+      "ai-methods",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "esaim-m2an-submission",
+  "name": {
+    "zh": "ESAIM 数学建模与数值分析投稿稿",
+    "en": "ESAIM: Mathematical Modelling and Numerical Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于 ESAIM: M2AN 的研究论文初稿（期刊允许的 AMS article 版式）。",
+    "en": "Initial research manuscripts for ESAIM: Mathematical Modelling and Numerical Analysis, using its permitted AMS article format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/esaim-m2an-submission/references.csl",
+  "reference": {
+    "label": "Instructions for authors",
+    "url": "https://www.esaim-m2an.org/images/stories/instructions/m2an_instructions.pdf"
+  },
+  "params": {
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 主要分类号",
+        "en": "Primary MSC2020 classifications"
+      },
+      "description": "Primary Mathematics Subject Classification codes."
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 次要分类号",
+        "en": "Secondary MSC2020 classifications"
+      },
+      "description": "Secondary Mathematics Subject Classification codes."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "续页短题",
+        "en": "Short title for running heads"
+      },
+      "description": "A running title of at most 75 characters."
+    },
+    "short_author": {
+      "type": "string",
+      "label": {
+        "zh": "偶数页短作者名",
+        "en": "Short author names for even running heads"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      }
+    },
+    "contact_details": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话及传真",
+        "en": "Telephone and fax"
+      },
+      "description": "Telephone and fax numbers with their author names, where applicable."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_author",
+      "contact_details"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "funding",
+      "author-notes",
+      "author-contributions",
+      "author-note",
+      "present-address",
+      "author-contact"
+    ]
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "appendix",
+    "bibliography",
+    "author-notes",
+    "author-note",
+    "present-address",
+    "author-contact"
+  ]
+}

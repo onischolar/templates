@@ -1,0 +1,139 @@
+{
+  "id": "duke-mathematical-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "杜克数学期刊投稿稿",
+    "en": "Duke Mathematical Journal Submission"
+  },
+  "description": {
+    "zh": "杜克数学期刊11磅Letter、5×8英寸版心投稿稿，含英法摘要、MSC与替代文字核对。",
+    "en": "Duke Mathematical Journal 11-point US Letter manuscript, 5×8-inch text area, bilingual abstracts, MSC and alt-text review."
+  },
+  "reference": {
+    "label": "Duke Mathematical Journal — Submission Guidelines",
+    "url": "https://www.dukeupress.edu/duke-mathematical-journal"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/duke-mathematical-journal-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉短题名（含空格至多50字符）。",
+        "en": "Running title, at most 50 characters including spaces."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "偶数页页眉使用的作者姓名缩写。",
+        "en": "Abbreviated author names for the running header."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": {
+        "zh": "完整核对稿在文末列图像替代文字及实际页码；补材可独立导出。",
+        "en": "Complete adds the image alt-text list with actual manuscript page numbers. Supplementary material can be exported separately."
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "default": false,
+      "description": {
+        "zh": "较长论文可列简要目录。",
+        "en": "Include a short table of contents for a longer manuscript."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 主要分类",
+        "en": "Primary MSC2020 classifications"
+      },
+      "description": {
+        "zh": "输入2020数学主题分类代码，例如35Q55。",
+        "en": "2020 Mathematics Subject Classification codes, e.g. 35Q55."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "MSC2020 次要分类",
+        "en": "Secondary MSC2020 classifications"
+      },
+      "description": {
+        "zh": "输入2020数学主题分类代码，例如35Q55。",
+        "en": "2020 Mathematics Subject Classification codes, e.g. 35Q55."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "supplementary",
+    "author-details"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "author-details"
+    ]
+  }
+}

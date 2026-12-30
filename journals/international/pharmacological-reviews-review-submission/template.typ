@@ -14,7 +14,7 @@
   let orgs=authors.map(units).flatten().dedup()
   set document(title:meta.title,author:if named and mode in ("main","complete","cover-letter"){authors.map(a=>a.name)}else{()})
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
-  set text(font:if g("font_family")== "arial"{("Arial",..latin-sans)}else{("Times New Roman",..latin-serif)},size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false)
+  set text(font:if g("font_family")== "arial"{("Arial",)+latin-sans}else{("Times New Roman",)+latin-serif},size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false)
   set par(first-line-indent:0pt,justify:false,leading:15.6pt,spacing:15.6pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")

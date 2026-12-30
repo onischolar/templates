@@ -1,0 +1,184 @@
+{
+  "id": "publius-the-journal-of-federalism-submission",
+  "name": {
+    "en": "Publius: The Journal of Federalism Manuscript",
+    "zh": "《联邦主义杂志》论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Publius: The Journal of Federalism, with Chicago author-date references and separate endnotes and artwork.",
+    "zh": "适用于《联邦主义杂志》研究论文，芝加哥作者年份制及独立尾注与图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "reference": {
+    "label": "Publius Author Instructions",
+    "url": "https://academic.oup.com/publius/pages/Instructions_To_Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Research ≤10,000 words incl. endnotes/art; research notes 5,000–6,000. Abstract ≤150 words. Submit Word/RTF or approved LaTeX PDF.",
+        "zh": "研究全文最多10000词，研究简报5000–6000词。摘要150词。投稿用Word/RTF或获准的LaTeX PDF。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题页"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total word count including references, appendices and endnotes.",
+        "zh": "总字数，含书目、附录、尾注。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figure and table placement",
+        "zh": "图表位置"
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "separate"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "End of manuscript",
+          "zh": "文末"
+        },
+        "separate": {
+          "en": "Separate files",
+          "zh": "独立文件"
+        }
+      },
+      "description": {
+        "en": "Choose separate files for artwork; both modes retain in-text placeholders and figure captions.",
+        "zh": "独立文件模式的图表分件，主稿保留原位提示与图题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "author-discipline",
+    "data-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "introduction",
+    "figure-legends",
+    "conclusions",
+    "conclusion",
+    "consent-blind",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "author-discipline",
+      "competing-interests"
+    ],
+    "privateFields": []
+  }
+}

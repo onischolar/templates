@@ -177,7 +177,7 @@
     field([Figure legends],s("figure-legends"))
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{[Supplementary material is submitted separately.]}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }

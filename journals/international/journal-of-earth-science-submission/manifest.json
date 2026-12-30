@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-earth-science-submission",
+  "name": {
+    "zh": "《地球科学学刊》英文投稿稿",
+    "en": "Journal of Earth Science Manuscript"
+  },
+  "description": {
+    "zh": "地球科学研究稿，Times New Roman、双盲题页、著者年新到旧引文、文末表格及独立图件。",
+    "en": "Research manuscript with author–year citations in reverse year order, author title page, end tables and independent artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-earth-science-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Earth Science Guide for Authors",
+    "url": "https://s3-us-west-2.amazonaws.com/clarivate-scholarone-prod-us-west-2-s1m-public/wwwRoot/prod3/societyimages/jes/GUIDE_FOR_AUTHORS%20revision.pdf#page=1"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "主稿表移至参考文献后，图件及补充资料另交；完整核对稿保留原位置全部图表。",
+        "en": "Main moves tables after references and marks figures for separate artwork. Complete copy retains all artwork in place."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充信息",
+          "en": "Supplementary information"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认没有利益冲突",
+          "en": "Confirm none"
+        }
+      },
+      "description": {
+        "zh": "仅在确实无此项时选择，否则填写对应声明。",
+        "en": "Select none only if applicable; otherwise provide the corresponding declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "contact-details",
+    "author-note",
+    "author-biographies",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-letter",
+      "contact-details",
+      "author-note",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

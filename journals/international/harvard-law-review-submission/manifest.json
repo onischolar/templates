@@ -28,7 +28,8 @@
         "title",
         "review-copy",
         "supplement",
-        "ai"
+        "ai",
+        "disclosures"
       ],
       "optionLabels": {
         "manuscript": {
@@ -50,11 +51,15 @@
         "ai": {
           "zh": "独立AI使用声明",
           "en": "Separate AI disclosure"
+        },
+        "disclosures": {
+          "zh": "耶鲁独立披露文件",
+          "en": "Yale consolidated disclosures"
         }
       },
       "description": {
-        "zh": "需另交的内容从导出选项选择对应文件查看。",
-        "en": "Anonymous text, title page, named complete copy, supplementary material, or separate AI-use disclosure. Use the review switch."
+        "zh": "主稿、题名页、完整核对稿、补材、独立AI或耶鲁合并披露。",
+        "en": "Manuscript, title page, complete copy, supplementary material, separate AI or Yale consolidated disclosures."
       },
       "setup": true
     },
@@ -73,6 +78,32 @@
         "en": "Word count"
       },
       "description": "Enter the manuscript word count if required."
+    },
+    "journal": {
+      "type": "string",
+      "default": "harvard",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "harvard",
+        "yale"
+      ],
+      "optionLabels": {
+        "harvard": {
+          "zh": "哈佛法律评论",
+          "en": "Harvard Law Review"
+        },
+        "yale": {
+          "zh": "耶鲁法律期刊",
+          "en": "Yale Law Journal"
+        }
+      },
+      "description": {
+        "zh": "耶鲁要求将利益、数据、伦理与AI声明合为独立文件。",
+        "en": "Yale requires conflicts, data, ethics and AI disclosures in one separate document."
+      }
     }
   },
   "slotOrder": [
@@ -104,7 +135,10 @@
       "author-contributions",
       "data-availability",
       "ethics",
-      "biography"
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure"
     ]
   },
   "requires": "0.18.4",

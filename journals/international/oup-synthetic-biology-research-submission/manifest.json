@@ -1,0 +1,127 @@
+{
+  "id": "oup-synthetic-biology-research-submission",
+  "name": {
+    "en": "Synthetic Biology (OUP) research manuscript",
+    "zh": "牛津大学出版社《合成生物学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Oxford University Press Synthetic Biology, with separate revision figures, online supplement and graphical abstract.",
+    "zh": "适用于牛津大学出版社Synthetic Biology投稿，含独立返修图件、补材及图摘。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Synthetic Biology — OUP Author Guidelines",
+    "url": "https://academic.oup.com/synbio/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oup-synthetic-biology-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "figures",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "返修稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Online supplement",
+          "zh": "独立补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图摘"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial embeds artwork; revision retains tables and figure legends with alt text. Figures, supplement and graphical abstract are separate.",
+        "zh": "初稿内嵌图表；返修保表和含替代文字的图题，图件、补材、图摘另交。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have no potential conflict of interest.",
+        "zh": "所有作者均无潜在利益冲突时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "material-availability",
+      "data-availability",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "material-availability",
+    "material-availability-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

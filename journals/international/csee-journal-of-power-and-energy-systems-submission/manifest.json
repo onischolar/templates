@@ -1,0 +1,131 @@
+{
+  "id": "csee-journal-of-power-and-energy-systems-submission",
+  "name": {
+    "zh": "CSEE 电力与能源系统学报投稿",
+    "en": "CSEE Journal of Power and Energy Systems Submission"
+  },
+  "description": {
+    "zh": "电力与能源系统学报双栏投稿：普通稿至多8页，快速通信至多3页。",
+    "en": "Official two-column regular (up to 8 pages), review and rapid-communication (up to 3 pages) submission manuscript."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/csee-journal-of-power-and-energy-systems-submission/citation.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "CSEE JPES Information for Authors and Word Templates",
+    "url": "https://www.csee.org.cn/english/InformationForAuthors/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Export the manuscript and optional supplements, cover letter, graphical abstract or response files separately.",
+        "zh": "主稿及可选补充材料、投稿信、图形摘要或审稿回复可分别导出。"
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": {
+        "en": "Optional membership grades as written in the author byline, such as Fellow, IEEE or Member, CSEE.",
+        "zh": "作者署名中的会员称号，如 Fellow, IEEE 或 Member, CSEE。"
+      }
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

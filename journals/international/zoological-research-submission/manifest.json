@@ -1,0 +1,208 @@
+{
+  "id": "zoological-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "动物学研究（Zoological Research）投稿稿",
+    "en": "Zoological Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《动物学研究》英文原创论文与综述，适用于初投及接收前格式核对，含题页、行号及文末中文摘要。",
+    "en": "English research and review manuscripts for Zoological Research, including acceptance-format checks, optional line numbers and Chinese summary."
+  },
+  "reference": {
+    "label": "Zoological Research — Style and formatting checklist",
+    "url": "https://www.zoores.ac.cn/news/207"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zoological-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题页、正文、文末图表和作者提供的中文摘要；投稿信及补材另交。",
+        "en": "Manuscript includes title page, text, artwork at the end and any Chinese summary; cover and supplement separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "可为审稿稿开启连续行号；初投与修回无固定格式要求。",
+        "en": "Optional continuous review line numbers; submission and revision need not follow acceptance formatting."
+      },
+      "default": false,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "约50字符的简短题名。",
+        "en": "Short title of about 50 characters."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通信作者及邮寄地址。",
+        "en": "Corresponding author and postal address."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码。",
+        "en": "Corresponding author's telephone number."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通信作者传真号码。",
+        "en": "Corresponding author's fax number."
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "中文译题，排在英文稿末。",
+        "en": "Translated Chinese title for the summary at the end."
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": {
+        "zh": "中文关键词，用分号分隔。",
+        "en": "Chinese keywords separated by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "methods",
+    "nomenclatural-acts-registration",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "scientific-field-permission",
+    "scientific-field-permission-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-statement",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "abstract-zh",
+    "chinese-author-details",
+    "funding",
+    "contact-details",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "chinese-author-details",
+      "funding",
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics-statement",
+      "scientific-field-permission",
+      "data-availability",
+      "competing-interests",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

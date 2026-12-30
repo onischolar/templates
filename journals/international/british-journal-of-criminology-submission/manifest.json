@@ -1,0 +1,175 @@
+{
+  "id": "british-journal-of-criminology-submission",
+  "name": {
+    "en": "The British Journal of Criminology Manuscript",
+    "zh": "《英国犯罪学杂志》论文投稿稿"
+  },
+  "description": {
+    "en": "Research articles for The British Journal of Criminology, with journal-specific Harvard references and separate manuscript components.",
+    "zh": "适用于《英国犯罪学杂志》研究论文，本刊Harvard引文及独立题页、摘要、附录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-criminology-submission/citation.csl",
+  "reference": {
+    "label": "The British Journal of Criminology Author Instructions",
+    "url": "https://academic.oup.com/bjc/pages/General_Instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "8,000–10,000 words including notes, references and artwork; abstract ≤120 words, 3–6 keywords. Submit Word files; PDF is for checking.",
+        "zh": "全文8000–10000词，含注释、书目与图表；摘要120词，3–6关键词。投稿用Word，PDF供核对。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "abstract",
+        "appendix",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Exact total article word count, including abstract, notes, references, figures, tables and appendices.",
+        "zh": "全文准确字数，含摘要、注释、书目、图表及附录。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicting interests",
+        "zh": "竞争利益"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom statement",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯作者传真"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "ethics-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "figure-legends",
+    "introduction",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "competing-interests"
+    ]
+  }
+}

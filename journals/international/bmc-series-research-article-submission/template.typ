@@ -13,6 +13,7 @@
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
 
+  let cell-bio = get("research_format",default:"bmc")=="cell-bioscience"
   let mode = get("document_mode", default: "review-copy")
   let is-title = false
   let is-main = mode == "manuscript"
@@ -23,6 +24,21 @@
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let degrees = str(get("author_degrees",default:"")).split(";")
+  let notes-of(c)=if c==none{()}else if c.func()==footnote{(c.body,)}else{c.at("children",default:()).map(notes-of).flatten()+notes-of(c.at("body",default:none))}
+  let table-notes(body,note:none)={
+    let notes=notes-of(body)
+    {
+      counter("bmc-cell-table-notes").update(0)
+      show footnote:f=>{
+        counter("bmc-cell-table-notes").step()
+        context{[#super(numbering("a",counter("bmc-cell-table-notes").get().first()))#metadata(f.location())<bmc-cell-note-source>]}
+      }
+      body
+    }
+    if notes.len()>0 {counter(footnote).update(n=>calc.max(0,n - notes.len()))}
+    if note!=none{block(above:5pt,note)}
+    for (i,n) in notes.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #n])}
+  }
   let part(k, title, allow:true) = {
     if allow and has(k) {
       let content = slot(k)
@@ -69,6 +85,12 @@
   show raw: set par.line(numbering:none)
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
+  show footnote.entry:e=>context if not cell-bio or not query(<bmc-cell-note-source>).any(m=>m.value==e.note.location()){e}
+  show: if cell-bio {oni-figures.with(layout:p=>if p.kind==table{
+    p.words;p.captions
+    table-notes(p.body,note:p.note)
+    p.translated;p.footnotes
+  }else{oni-figure-layout(p)})}else{body=>body}
   if mode == "supplement" {
     part("appendix","Supplementary material")
     if has("appendix") and has("bibliography") {
@@ -119,15 +141,19 @@
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       heading(numbering:none)[Abstract]
       if has("abstract") { slot("abstract"); parbreak() }
-      for (key,title) in abs-parts {
-        if has(key) { [#strong(title) #slot(key)]; parbreak() }
-      }
+      if cell-bio {
+        if has("abstract-background") or has("abstract-methods") {
+          [#strong[Background] #slot("abstract-background") #slot("abstract-methods")];parbreak()
+        }
+        for (key,title) in abs-parts.slice(2) {if has(key) {[#strong(title) #slot(key)];parbreak()}}
+      } else {for (key,title) in abs-parts {if has(key) { [#strong(title) #slot(key)]; parbreak() }}}
+
     }
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   part("trial-registration","Trial registration")
   let early = true
-  let ordered = (("introduction","Introduction"),)
+  let ordered = (("introduction",if cell-bio{"Background"}else{"Introduction"}),)
   if early {ordered.push(("methods","Methods"))}
   ordered += (("results","Results"),("discussion","Discussion"),("conclusions","Conclusions"))
   if not early {ordered.push(("methods","Methods"))}
@@ -153,7 +179,7 @@
   if group.head!=none or group.items.len()>0{groups.push(group)}
   let represented=groups.map(g=>match-head(g.head)).flatten()
   if represented.len()==0 {
-    part("introduction","Introduction")
+    part("introduction",if cell-bio{"Background"}else{"Introduction"})
     if early {part("methods","Methods")}
     part("results","Results")
     if has("body"){doc;parbreak()}

@@ -1,0 +1,271 @@
+{
+  "id": "journal-of-investigational-allergology-and-clinical-immunology-original-article-submission",
+  "name": {
+    "zh": "变态反应与临床免疫研究杂志投稿",
+    "en": "Journal of Investigational Allergology and Clinical Immunology Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 JIACI 原著及综述；含专用总结框、双倍行距、行号、文末表与图题。",
+    "en": "JIACI original and review articles with summary boxes, double spacing, continuous line numbers, end tables and figure legends."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-investigational-allergology-and-clinical-immunology-original-article-submission/citation.csl",
+  "reference": {
+    "label": "JIACI Instructions to Authors",
+    "url": "https://www.jiaci.org/instructions-to-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末表与图题，原图、补材、社交要点另交；完整稿供核对。",
+        "en": "Main has end tables and figure legends; original artwork, supplement and social-media key message are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "social-message"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立原图预览",
+          "en": "Separate artwork preview"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "social-message": {
+          "zh": "社交媒体要点",
+          "en": "Social-media key message"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "meta-analysis"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "meta-analysis": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        }
+      },
+      "description": {
+        "zh": "原著3500词与结构摘要；综述6000词、非结构摘要；摘要≤250词。",
+        "en": "Original 3,500 words, structured abstract; review 6,000 words, unstructured abstract; abstracts up to 250 words."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "正文词数。",
+        "en": "Main-text word count."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "≤40字符。",
+        "en": "Up to 40 characters."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表数量",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "表格数量。",
+        "en": "Number of tables."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "图数量",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "图片数量。",
+        "en": "Number of figures."
+      }
+    },
+    "prospero": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "预注册",
+        "en": "Prospective registration"
+      },
+      "description": {
+        "zh": "综述注册库及编号，例如PROSPERO。",
+        "en": "Prospective review registry and identifier, e.g. PROSPERO."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "送审须连续左侧行号；关掉仅做核对或无障碍PDF。",
+        "en": "Continuous left-margin numbering is required for submission; disable only for review copy or accessible PDF."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "known-topic",
+    "impact-topic",
+    "clinical-practice",
+    "future-research",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "previous-presentation",
+    "previous-presentation-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "reporting-note",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "social-message",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "previous-presentation",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

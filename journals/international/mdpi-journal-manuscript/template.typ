@@ -10,12 +10,23 @@
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let value(k) = meta.at(k, default: "")
   let filled(v)=v not in (none,"",[],[ ],())
-  let abs-parts=(("abstract-background-objectives",[Background/Objectives:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-conclusions",[Conclusions:]))
+  let journal = value("journal_name")
+  let med=lower(journal) in ("medicina","medicina-lithuania","medicina (lithuania)","medicina (kaunas)")
+  let nursing=lower(journal)=="nursing reports"
+  let abs-parts=if med {
+    (("abstract-background-objectives",[Background and Objectives:]),("abstract-methods",[Materials and Methods:]),
+      ("abstract-results",[Results:]),("abstract-conclusions",[Conclusion:]))
+  } else {
+    (("abstract-background-objectives",[Background/Objectives:]),("abstract-methods",[Methods:]),
+      ("abstract-results",[Results:]),("abstract-conclusions",[Conclusions:]))
+  }
+  let registration=value(if meta.is_blind{"registration_blind"}else{"registration"})
+  let public-involvement=value(if meta.is_blind{"public_involvement_blind"}else{"public_involvement"})
+  let report-guide=value(if meta.is_blind{"reporting_guideline_blind"}else{"reporting_guideline"})
   let structured=abs-parts.filter(p=>filled(slots.at(p.first(),default:none)))
   let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none)) or structured.len()>0
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
 
-  let journal = value("journal_name")
   let simple-required=lower(journal) in ("animals","insects","biology")
   let date = value("version_date")
   let version = if journal != "" and date != "" { [Version #date submitted to #journal] }
@@ -24,6 +35,7 @@
   let inset = 130.5pt
   let lead = 8.8pt
   let shown = if value("article_type") == "" { "Article" } else { value("article_type") }
+  let nursing-research=nursing and lower(shown) not in ("editorial","letter","letter to the editor","commentary","correction","retraction")
   set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
   set text(lang: meta.lang_code, font: latin-serif, size: 10pt, top-edge: 0.8em, bottom-edge: 0pt)
   set par(justify: true, first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead)
@@ -103,12 +115,12 @@
       if filled(simple){block({set par(first-line-indent:0pt);simple})}
     }
     let highlights=slots.at("highlights",default:none)
-    let highlights-required=lower(journal) in ("smart cities","systems","forecasting") and lower(shown) in ("article","research article")
+    let highlights-required=lower(journal) in ("smart cities","systems","forecasting","advances in respiratory medicine","arm") and lower(shown) in ("article","research article")
     if filled(highlights) or (highlights-required and writing){
       block(above:11pt,below:6pt,text(weight:"bold")[Highlights])
       if filled(highlights){block({set par(first-line-indent:0pt);highlights})}
     }
-    if "abstract" in slots or structured.len()>0 {
+    if "abstract" in slots or structured.len()>0 or filled(registration) or (nursing-research and writing) {
       v(11pt)
       block(above: 3pt, below: 6pt, text(weight: "bold")[Abstract])
       set par(first-line-indent: 0pt)
@@ -117,6 +129,12 @@
         if i>0 {[ ]}
         [#strong(p.last()) #slots.at(p.first())]
       }
+    }
+    if filled(registration) or (nursing-research and writing){
+      block[
+        #set par(first-line-indent:0pt)
+        #if filled(registration){registration}else{strong([Registration status:])}
+      ]
     }
     if meta.keywords_list.len() > 0 {
       block[
@@ -149,6 +167,8 @@
       slots.acknowledgements
     }
     statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }),required:true)
+    statement([Reporting Guideline:], report-guide,required:nursing-research)
+    statement([Patient and Public Involvement:], public-involvement,required:nursing-research)
     if "appendix" in slots {
       heading(numbering: none)[Appendix]
       counter(heading).update(0)

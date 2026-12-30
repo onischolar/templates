@@ -176,15 +176,15 @@
       slot("supplementary")
       
     } else if has(slot("supplementary"))  {
-      notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.",
-        "补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充資料」匯出。")
+      notice("Supplementary material is submitted separately.",
+        "补充材料须另交。","補充資料須另交。")
     }
     if mode == "manuscript" and named and ("acknowledgements", "author-contributions", "ethics", "consent-participate", "consent-publication", "conflicts", "funding").any(k => has(slot(k))) {
-      notice("Acknowledgments and author declarations are prepared in the separate title page. Select “Separate title page” to export them.",
-        "致谢和作者声明在独立题名页，请选择“独立题名页”导出。","致謝和作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。")
+      notice("Acknowledgments and author declarations are prepared in the separate title page.",
+        "致谢和作者声明在独立题名页。","致謝和作者聲明在獨立題名頁。")
     } else if mode == "manuscript" and (has(slot("data-availability")) or has(slot("ai-declaration"))) {
-      notice("Author declarations are prepared in the separate title page. Select “Separate title page” to export them.",
-        "作者声明在独立题名页，请选择“独立题名页”导出。","作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。")
+      notice("Author declarations are prepared in the separate title page.",
+        "作者声明在独立题名页。","作者聲明在獨立題名頁。")
     }
     endnotes()
     print-bib()

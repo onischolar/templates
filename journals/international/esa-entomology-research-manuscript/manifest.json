@@ -1,0 +1,258 @@
+{
+  "id": "esa-entomology-research-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国昆虫学会期刊投稿稿",
+    "en": "Entomological Society of America manuscript"
+  },
+  "description": {
+    "zh": "适用于美国昆虫学会采用新版 CSE 姓名年份制的研究论文与综述投稿，含文末表格、图题及替代文字。",
+    "en": "Research and review manuscripts for ESA entomology journals using the current CSE name-year style and end tables and figure legends."
+  },
+  "reference": {
+    "label": "ESA Journal of Economic Entomology — Manuscript Preparation",
+    "url": "https://academic.oup.com/jee/pages/Manuscript_Preparation"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/esa-entomology-research-manuscript/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊版式",
+        "en": "Journal format"
+      },
+      "description": {
+        "zh": "JIS 选择双匿名独立题页，其余选择具名合并题页；仍用软件匿名开关控制署名。",
+        "en": "For JIS, use separate title-page format and turn on anonymous review for the main submission."
+      },
+      "options": [
+        "standard",
+        "double-anonymous"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "具名合并题页",
+          "en": "Named front matter"
+        },
+        "double-anonymous": {
+          "zh": "JIS 双匿名独立题页",
+          "en": "JIS separate title page"
+        }
+      },
+      "default": "standard",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿末附表格及图题；图原件、图摘、补材另交。",
+        "en": "Main manuscript includes end tables and figure legends. Images, graphical abstract and supplement are separate."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须连续行号。关闭仅用于无障碍核对。",
+        "en": "Continuous line numbers are required for submission. Disable only for an accessible proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写稿件短题。",
+        "en": "Enter the running title if requested."
+      }
+    },
+    "section_name": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Journal section"
+      },
+      "description": {
+        "zh": "填写正式稿件栏目。",
+        "en": "Journal name and article section, if requested."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Corresponding author's complete postal address."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "可填传真。",
+        "en": "Corresponding author fax if applicable."
+      }
+    },
+    "translated_abstract_label": {
+      "type": "string",
+      "label": {
+        "zh": "译摘要标题",
+        "en": "Translated abstract heading"
+      },
+      "description": {
+        "zh": "使用第二语种摘要标题。",
+        "en": "Enter the abstract heading in its own language."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认无资助",
+        "en": "Confirm no funding"
+      },
+      "description": {
+        "zh": "仅确实不存在时开启；将印 None declared。",
+        "en": "Enable only if true; prints None declared."
+      },
+      "default": false
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认无利益冲突",
+        "en": "Confirm no conflicts"
+      },
+      "description": {
+        "zh": "仅确实不存在时开启；将印 None declared。",
+        "en": "Enable only if true; prints None declared."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "nomenclatural-statement",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "running_title",
+      "correspondence",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "ai-disclosure",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

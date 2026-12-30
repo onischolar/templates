@@ -1,0 +1,187 @@
+{
+  "id": "journal-of-great-lakes-research-submission",
+  "name": {
+    "zh": "《大湖研究杂志》投稿稿",
+    "en": "Journal of Great Lakes Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Great Lakes Research 的研究论文、综述和短通讯投稿。",
+    "en": "Research articles, reviews and short communications for the Journal of Great Lakes Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-great-lakes-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Great Lakes Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-great-lakes-research/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿首页题页、次页摘要、文末逐表另页及图题。原图、补材、图形摘要、投稿信另行导出。",
+        "en": "Main has title page, abstract on next page, tables and legends at end. Export original art, supplement, GA and cover separately."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿稿正文须有连续行号。关闭时仅供无障碍核对。",
+        "en": "Continuous line numbers are required for the main manuscript; off is for an accessible proof."
+      },
+      "default": true,
+      "setup": false
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "表格例外项目注释的标记样式。",
+        "en": "Markers for footnotes to exceptional table entries."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "投稿信中的文章类型，如 Full length article 或 Review。",
+        "en": "Article type for cover letter, such as Full length article, Review or Short Communication."
+      },
+      "default": "Full length article"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

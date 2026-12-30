@@ -1,0 +1,118 @@
+{
+  "id": "european-physical-journal-c-submission",
+  "name": {
+    "zh": "《欧洲物理学杂志C》投稿稿",
+    "en": "European Physical Journal C Manuscript"
+  },
+  "description": {
+    "zh": "适用于 European Physical Journal C 双栏校阅稿及独立补材。期刊要求提交 LaTeX 源文件及编译稿。",
+    "en": "For European Physical Journal C two-column manuscript layout and supplementary files. The journal requires LaTeX source and compiled PDF."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-physical-journal-c-submission/references.csl",
+  "reference": {
+    "label": "European Physical Journal C Instructions for Authors",
+    "url": "https://www.epj.org/images/stories/instructions/instructions_epjc.pdf"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      }
+    },
+    "pacs_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "PACS分类号",
+        "en": "PACS codes"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "supplement-descriptions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "supplement-descriptions": {
+          "zh": "补材说明",
+          "en": "Supplementary file captions"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词。期刊要求LaTeX源文件和编译稿；补材说明可另成稿。",
+        "en": "Abstract: 150–250 words. The journal requires LaTeX source and compiled PDF; supply captions for supplementary files."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "title-note",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "code-availability",
+      "credit",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "present-address",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary-material-description",
+    "supplementary"
+  ],
+  "requires": "0.19.10"
+}

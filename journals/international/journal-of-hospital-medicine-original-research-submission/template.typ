@@ -201,7 +201,7 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is included automatically in Export mode → Figure proof; the legend follows the tables.]} else {[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; the legend follows the tables.]} else {[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>#block(above:6pt)[Unnumbered table follows the references.]])
   let body-art(kind,legend:false)=context {
@@ -241,11 +241,11 @@
     else {section("figure-legends", [Figure legends], fresh: true);section("figures", [Figures], fresh: true)}
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.] }
+      else { [Supporting information is submitted separately. For independently numbered references, create a new supplement manuscript.] }
     }
     if named and has(s("cover-letter")) {
       if mode == "complete" { section("cover-letter", [Cover letter], fresh: true) }
-      else { [Cover letter is submitted separately. Choose Export mode → Cover letter.] }
+      else { [Cover letter is submitted separately.] }
     }
   }
 }

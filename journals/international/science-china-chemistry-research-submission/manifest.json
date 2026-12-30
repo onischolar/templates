@@ -1,0 +1,195 @@
+{
+  "id": "science-china-chemistry-research-submission",
+  "name": {
+    "zh": "中国科学：化学（英文）研究论文投稿稿",
+    "en": "Science China Chemistry Research Article"
+  },
+  "description": {
+    "zh": "适用于 Science China Chemistry 研究论文投稿，双栏版式及独立目录图。",
+    "en": "Research manuscript for SCIENCE CHINA Chemistry, with two-column layout and separate table-of-contents graphic."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-china-chemistry-research-submission/citation.csl",
+  "reference": {
+    "label": "SCIENCE CHINA Chemistry — Information for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/966838_11426-SCC-Instructions%20for%20authors.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "toc-graphic",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "toc-graphic": {
+          "zh": "目录图",
+          "en": "Table of contents graphic"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "目录图、支持材料、投稿信可单独导出；目录图最大8×6厘米。",
+        "en": "The contents graphic (max. 8 × 6 cm), supporting information and cover letter have separate outputs."
+      },
+      "setup": true
+    },
+    "columns": {
+      "type": "string",
+      "label": {
+        "zh": "栏数",
+        "en": "Columns"
+      },
+      "default": "two",
+      "options": [
+        "two",
+        "one"
+      ],
+      "optionLabels": {
+        "two": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "one": {
+          "zh": "单栏核对",
+          "en": "Single-column proof"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Articles",
+      "options": [
+        "Articles",
+        "Communications",
+        "Reviews",
+        "Mini Reviews",
+        "Feature Articles",
+        "Perspectives",
+        "Highlights"
+      ],
+      "optionLabels": {
+        "Articles": {
+          "zh": "Articles",
+          "en": "Articles"
+        },
+        "Communications": {
+          "zh": "Communications",
+          "en": "Communications"
+        },
+        "Reviews": {
+          "zh": "Reviews",
+          "en": "Reviews"
+        },
+        "Mini Reviews": {
+          "zh": "Mini Reviews",
+          "en": "Mini Reviews"
+        },
+        "Feature Articles": {
+          "zh": "Feature Articles",
+          "en": "Feature Articles"
+        },
+        "Perspectives": {
+          "zh": "Perspectives",
+          "en": "Perspectives"
+        },
+        "Highlights": {
+          "zh": "Highlights",
+          "en": "Highlights"
+        }
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认无利益冲突时选择。",
+        "en": "Select only if the authors have no conflict of interest."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "supplementary-note",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "author-note",
+    "cover-letter",
+    "related-publications",
+    "suggested-reviewers",
+    "opposed-reviewers"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "data-availability",
+      "ethics-approval",
+      "consent",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "related-publications",
+      "suggested-reviewers",
+      "opposed-reviewers"
+    ]
+  }
+}

@@ -197,7 +197,7 @@
   else{
     title()
     if named{identity()}
-    if mode=="review-copy"{abstract()}else if present("abstract") or meta.keywords_list.len()>0{notice("Enter the abstract and keywords in the online submission form. Choose Abstract and keywords to export the text.","摘要和关键词在在线投稿系统填写；请选择摘要和关键词导出。","摘要和關鍵詞在投稿系統填寫，請選擇摘要和關鍵詞匯出。")}
+    if mode=="review-copy"{abstract()}else if present("abstract") or meta.keywords_list.len()>0{notice("The abstract and keywords are entered in the online submission form.","摘要和关键词在在线投稿系统填写。","摘要和關鍵詞在投稿系統填寫。")}
     if mode=="review-copy"{main-text()}else{capture(main-text(),tables:true)}
     if not named{safe-statements()}
     section("AI use disclosure","ai-declaration")

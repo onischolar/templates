@@ -227,7 +227,7 @@
     context if query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}
     appendices()
     if mode=="complete"{context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figures and legends]);replay(image);field([Additional figure captions],s("figure-legends"))}}
-    else if has(s("figure-legends")) or has(s("figures")){parbreak();[Figures and legends are supplied separately. Choose Export file → Figure file or Figure legends.];parbreak()}
-    if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"))}}else if has(s("supplementary")) or has(s("supplementary-caption")){parbreak();[Supplementary files are submitted separately. Choose Export file → Supplementary material.];parbreak()}
+    else if has(s("figure-legends")) or has(s("figures")){parbreak();[Figures and legends are supplied separately.];parbreak()}
+    if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"))}}else if has(s("supplementary")) or has(s("supplementary-caption")){parbreak();[Supplementary files are submitted separately.];parbreak()}
   }
 }

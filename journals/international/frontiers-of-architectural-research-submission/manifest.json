@@ -1,0 +1,89 @@
+{
+  "id": "frontiers-of-architectural-research-submission",
+  "name": {
+    "zh": "Frontiers of Architectural Research 建筑学研究前沿投稿稿",
+    "en": "Frontiers of Architectural Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Frontiers of Architectural Research 投稿，按官方题名页和主稿模板排版。",
+    "en": "Submission manuscripts for Frontiers of Architectural Research, following the official title-page and manuscript layouts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Frontiers of Architectural Research — Guide for Authors and manuscript templates",
+    "url": "https://www.keaipublishing.com/en/journals/frontiers-of-architectural-research/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "description": {
+        "zh": "题名页含署名、摘要、关键词及声明，补充材料独立导出。完整核对稿保留全部。",
+        "en": "The title page includes authors, abstract, keywords and declarations; supplements are separate. The complete proof includes all content."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "supplementary",
+    "author-note",
+    "contact-details"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ethics-statement",
+      "ai-declaration",
+      "author-note",
+      "contact-details"
+    ]
+  }
+}

@@ -104,7 +104,7 @@
     if named{ident()}
     if mode=="review-copy"{abstract()}
     else if mode == "manuscript" and (available("abstract") or keyword-values.len()>0) {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Abstract and keywords: Select “Separate abstract and word count” under Export file to export them.", "摘要和关键词需另交。请在“导出文件”中选择“摘要文件”生成文件。", "摘要與關鍵詞須另行提交。請在「匯出檔案」中選擇「摘要檔案」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Abstract and keywords are supplied separately.", "摘要和关键词需另交。", "摘要與關鍵詞須另行提交。")))
     }
     flow(s("body"))
     public()

@@ -1,0 +1,160 @@
+{
+  "id": "neotropical-ichthyology-submission",
+  "name": {
+    "zh": "新热带鱼类学投稿稿",
+    "en": "Neotropical Ichthyology manuscript"
+  },
+  "description": {
+    "zh": "适用于巴西鱼类学会 Neotropical Ichthyology 原创论文和综述的英语稿件，含葡语或西语译摘要。",
+    "en": "English research and review manuscripts for Neotropical Ichthyology with Portuguese or Spanish translated abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neotropical-ichthyology-submission/citation.csl",
+  "reference": {
+    "label": "Neotropical Ichthyology — Instructions to Authors (October 2025)",
+    "url": "https://www.ni.bio.br/wp-content/uploads/2025/10/Instructions_to_authors.pdf#page=1"
+  },
+  "params": {
+    "translation_language": {
+      "type": "string",
+      "label": {
+        "zh": "译摘要语言",
+        "en": "Translated abstract language"
+      },
+      "description": {
+        "zh": "英文摘要须另附葡语或西语译文。",
+        "en": "Choose Portuguese or Spanish for the required translated abstract and keywords."
+      },
+      "options": [
+        "pt",
+        "es"
+      ],
+      "default": "pt",
+      "optionLabels": {
+        "pt": {
+          "zh": "葡萄牙语",
+          "en": "Portuguese"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        }
+      },
+      "setup": true
+    },
+    "keywords_translated": {
+      "type": "string",
+      "label": {
+        "zh": "译关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "用逗号分隔的葡语或西语译关键词。",
+        "en": "Portuguese or Spanish keywords, separated by commas."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "含空格不超过50字符。",
+        "en": "At most 50 characters, including spaces."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含图表插入标记和文末图表题注。原图、表格与投稿信分别提交。",
+        "en": "Main includes artwork insertion marks and captions at the end. Submit original artwork, tables and cover letter separately."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends-file": {
+          "zh": "独立图表说明",
+          "en": "Separate figure and table captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "funding",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

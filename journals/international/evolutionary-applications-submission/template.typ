@@ -139,7 +139,7 @@
   
   if has(g("anonymous_data_availability")) and not named{heading(numbering:none)[Data archiving statement];g("anonymous_data_availability");parbreak()}
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information is supplied separately.])}
   refs()
   appendix()
   section("tables",[Tables])

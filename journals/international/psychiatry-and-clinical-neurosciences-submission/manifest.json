@@ -1,0 +1,257 @@
+{
+  "id": "psychiatry-and-clinical-neurosciences-submission",
+  "name": {
+    "zh": "《精神病学与临床神经科学》投稿稿",
+    "en": "Psychiatry and Clinical Neurosciences — Manuscript"
+  },
+  "description": {
+    "zh": "适用于普通原著和综述，支持规定摘要、声明、独立图表及补充材料。",
+    "en": "Regular and review articles, with journal-specific abstracts, disclosures, and separate artwork and supporting files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psychiatry-and-clinical-neurosciences-submission/pcn-vancouver.csl",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/14401819/homepage/forauthors.html",
+    "label": "Psychiatry and Clinical Neurosciences Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿可含图表；正式主稿按须知排图题和表，图与补材可独立导出。",
+        "en": "Initial copy includes artwork; formal main places legends before references and tables after. Figures and supplements export separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整初稿",
+          "en": "Complete initial manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission main text"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图片",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册平台",
+        "en": "Trial registry"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial identifier"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册网址",
+        "en": "Trial registry URL"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Running title, fewer than 40 characters."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "description": {
+        "zh": "仅在全体作者确认无可披露冲突时勾选。",
+        "en": "Select only when every author confirms no conflict of interest."
+      },
+      "default": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔学位，未填写者留空位置。",
+        "en": "Academic degrees separated by semicolons in author-list order; leave empty positions where needed."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "permission",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supporting-information-list",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter-fields",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "permission",
+      "cover-letter-fields"
+    ]
+  }
+}

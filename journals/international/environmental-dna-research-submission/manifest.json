@@ -1,0 +1,144 @@
+{
+  "id": "environmental-dna-research-submission",
+  "name": {
+    "en": "Environmental DNA research manuscript",
+    "zh": "环境DNA期刊研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Environmental DNA, with separate title page, appendices, graphical abstract and other submission files.",
+    "zh": "适用于环境DNA期刊研究论文投稿，含标题页、独立附录和图文摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Environmental DNA — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/26374943/homepage/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "title",
+        "appendix",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名标题页"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "主稿含正文和图表，附录、补材、标题页及投稿信可独立导出。",
+        "en": "Main retains text and artwork; title page, appendices, supplements and cover letter are separate outputs."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "zh": "不超过50字符。",
+        "en": "Maximum 50 characters."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous review line numbers; turn off for accessible proofreading.",
+      "default": true
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous data statement",
+        "zh": "匿名数据声明"
+      },
+      "description": "Non-identifying data archive statement, e.g. Data will be made publicly available upon acceptance."
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "cover-letter",
+      "permissions",
+      "telephone"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "graphical-abstract",
+    "permissions",
+    "data-availability-blind",
+    "telephone"
+  ],
+  "requires": "0.19.0"
+}

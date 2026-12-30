@@ -1,0 +1,139 @@
+{
+  "id": "american-ethnologist-research-submission",
+  "name": {
+    "en": "American Ethnologist Research Manuscript",
+    "zh": "《美国民族学家》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for American Ethnologist, with inline figures, endnotes and separate author and image-credit information.",
+    "zh": "《美国民族学家》研究论文投稿稿，含内联图表、尾注及独立署名和图片署名资料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-ethnologist-research-submission/american-ethnologist.csl",
+  "reference": {
+    "label": "American Ethnologist Submission Guidelines (May 2025)",
+    "url": "https://americanethnologist.org/wp-content/uploads/2025/06/AE-Submission-Guidelines.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "description": {
+        "en": "Abstract 100–150 words; 5–9 keywords; max 15 endnotes. Anonymize self-citations and identifying image credits for review.",
+        "zh": "摘要100–150词、关键词5–9个、尾注最多15条；匿名稿自引文献和图件署名须匿名。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "7,500–11,000 words including acknowledgments, endnotes and references; excluding title, abstract, byline, contacts and figure captions.",
+        "zh": "7500–11000词，含致谢、尾注及文献，不含题名、摘要、署名、联系信息和图题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "notes",
+    "figure-credits",
+    "epigraph",
+    "epigraph-attribution"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter",
+      "present-address",
+      "figure-credits"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -2,14 +2,18 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   let review-anonymous = meta.is_blind
+  let profile=meta.at("submission_profile",default:"general")
+  let output=meta.at("document_part",default:"article")
+  let bpr=profile=="bpr-original"
   let slots = if review-anonymous {
     let result = slots
-    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics-approval", "ethics-approval-blind"),) {
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics-approval", "ethics-approval-blind"),("competing-interests","competing-interests-blind"),("ai-declaration","ai-declaration-blind"),) {
       if original in result { let _ = result.remove(original) }
       if safe in result { result.insert(original, result.at(safe)) }
     }
     result
   } else { slots }
+  let has(k)=slots.at(k,default:none) not in (none,[],[ ],"")
   let oni-export-notice(en, zh, tw) = {
     let lang = meta.at("lang", default: "en-US")
     let code = meta.at("lang_code", default: "en")
@@ -38,10 +42,10 @@
       slots.at(k)}
     }
   }
-  let note-section(k, title) = {
-    if k in slots {
+  let note-section(k, title, required:false) = {
+    if required or k in slots {
       heading(level: 2, outlined: false, numbering: none, title)
-      slots.at(k)
+      slots.at(k,default:[])
     }
   }
   set document(title: meta.title, author: authors.map(a => a.name))
@@ -69,8 +73,26 @@
   set table(inset: (x: 3pt, y: 3pt))
   show table: set text(size: 10pt)
   show figure.where(kind: image): f => f
+  let table-notes(body,id,note:none)={
+    counter("aip-table-note").update(0)
+    context{
+      {show footnote:f=>{
+        counter("aip-table-note").step()
+        context{let mark=numbering("a)",counter("aip-table-note").get().first());[#super(mark)#metadata((id:id,mark:mark,body:f.body))<aip-table-note>]}
+      };body}
+      if note!=none{block(note)}
+      for item in query(<aip-table-note>).filter(m=>m.value.id==id){block(width:100%,above:3pt,text(size:10pt,[#super(item.value.mark) #item.value.body]))}
+    }
+  }
+  show figure.where(kind:table):f=>context{
+    let p=oni-parts(f)
+    if p==none{return f}
+    let body=table-notes(p.body,f.location(),note:p.note)
+    let whole=block({set par(first-line-indent:0pt);oni-figure-layout((..p,body:body,note:none,footnotes:none))})
+    if f.placement==none{whole}else{place(f.placement,scope:f.scope,float:true,whole)}
+  }
   show regex("[!-~]{53,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
-  let supplement-only = meta.at("supplement_only", default: false)
+  let supplement-only = meta.at("supplement_only", default: false) and output=="article"
   let named = {
     if authors.len() > 0 {
       block(below: 7pt, authors.map(a => {
@@ -84,19 +106,33 @@
         if mail != "" { block(below: 6pt)[#super(numbering("a)", i + 1)) Electronic mail: #link("mailto:" + mail, mail)] }
       }
       slots.at("author-notes", default: [])
+      slots.at("author-note", default: [])
+      slots.at("present-address", default: [])
+      for a in authors{
+        for (k,label) in (("present_address","Present address"),("address","Postal address"),("note","Author note"),("orcid","ORCID")){
+          let v=a.at(k,default:"")
+          if v not in (none,"") and v not in affiliations(a){block(below:4pt,text(size:10pt,[#a.name — #label: #v]))}
+        }
+      }
     }
   }
+  let cover()={
+    heading(numbering:none)[Cover Letter]
+    if meta.title!=""{block(strong(meta.title))}
+    if not review-anonymous{named;slots.at("cover-letter",default:[])}
+  }
+  if output=="cover"{cover();return}
   if supplement-only {
     block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold")[Supplementary Material for])
     block(below: 10pt, strong(meta.title))
     pad(left: .5in, named)
-    if "supplementary-content" in slots { slots.at("supplementary-content") }
+    if has("supplementary-content") or has("supplementary"){slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])}
     else if "appendix" in slots { slots.appendix }
     else { slots.body }
     if slots.at("bibliography",default:none) not in (none,[]) {
       heading(outlined:false,numbering:none)[References]
       render-bib(slots.bibliography, size:12pt, leading:6pt, entry-spacing:4pt)
-    }
+    }else if has("bib_manual"){heading(numbering:none)[References];slots.bib_manual}
   } else {
     if meta.at("preprint_identifier", default: "") != "" {
       align(right, text(size: 10pt, meta.preprint_identifier))
@@ -134,24 +170,51 @@
       if meta.keywords != "" { block(above: 7pt)[#strong[Keywords:] #meta.keywords] }
     })
     if (meta.title != "" or authors.len() > 0 or meta.at("preprint_identifier", default: "") != "" or meta.at("manuscript_date", default: "") != "" or slots.at("abstract", default: none) not in (none, [], [ ]) or meta.keywords != "") and slots.body != [] { pagebreak(weak: true) }
+    if has("lead-paragraph"){block(strong(slots.at("lead-paragraph")))}
+    let prose(doc)={
+      let items=doc.at("children",default:(doc,))
+      let pending=()
+      let markers=()
+      let flush(pending,markers)={
+        for h in pending{block(width:100%,height:0pt,above:0pt,below:0pt,sticky:true,{show heading:_=>[];h})}
+        for marker in markers{marker}
+        text(weight:"regular",pending.map(h=>h.body+[. ]).join())
+      }
+      for n in items{
+        if n.func()==heading{pending.push(n)}
+        else if pending.len()>0 and n.func() in (parbreak,[ ].func()){}
+        else if pending.len()>0 and n.func() in ((context none).func(),metadata){markers.push(n)}
+        else{if pending.len()>0{flush(pending,markers);pending=();markers=()};n}
+      }
+      if pending.len()>0{flush(pending,markers)}
+    }
     {
       if meta.at("letter_format",default:false) {
         set heading(numbering:none)
-        show heading: h => metadata(h.body)
-        slots.body
+        prose(slots.body)
       } else {slots.body}
     }
-    if meta.at("letter_format",default:false) {show heading: h => metadata(h.body);slots.at("conclusion",default:[])}
+    if meta.at("letter_format",default:false) {set heading(numbering:none);prose(slots.at("conclusion",default:[]))}
     else {sect("conclusion", [CONCLUSIONS])}
-    sect("supplementary-material", [SUPPLEMENTARY MATERIAL])
-    if not meta.is_blind { sect("acknowledgements", [ACKNOWLEDGMENTS]) }
-    if "ethics-approval" in slots or (not meta.is_blind and ("competing-interests" in slots or "author-contributions" in slots)) {
-      heading(outlined: false, numbering: none)[AUTHOR DECLARATIONS]
-      if not meta.is_blind { note-section("competing-interests", [Conflict of Interest]) }
-      note-section("ethics-approval", [Ethics Approval])
-      if not meta.is_blind { note-section("author-contributions", [Author Contributions]) }
+    if has("methods"){sect("methods",[METHODS])}else if bpr{
+      let nodes=slots.body.at("children",default:(slots.body,))
+      if not nodes.any(e=>e.func()==heading and lower(number-text(e.body)) in ("methods","method","materials and methods","experimental methods")){heading(numbering:none)[METHODS]}
     }
-    sect("data-availability", [DATA AVAILABILITY])
+    sect("supplementary-material", [SUPPLEMENTARY MATERIAL])
+    if output=="article" and (has("supplementary-content") or has("supplementary")){block(width:100%,oni-export-notice("Supplementary material is supplied separately.","补充材料另交。","補充材料另交。"))}
+    if output=="article" and not review-anonymous and has("cover-letter"){block(width:100%,oni-export-notice("Cover letter is supplied separately.","投稿信另交。","投稿信另交。"))}
+    if not meta.is_blind { sect("acknowledgements", [ACKNOWLEDGMENTS]) }
+    heading(outlined:false,numbering:none)[AUTHOR DECLARATIONS]
+    note-section("competing-interests",[Conflict of Interest],required:true)
+    note-section("ethics-approval",[Ethics Approval],required:bpr)
+    if not review-anonymous{
+      heading(level:2,outlined:false,numbering:none)[Author Contributions]
+      slots.at("author-contributions",default:[])
+      slots.at("credit",default:[])
+    }
+    note-section("ai-declaration",[AI use disclosure])
+    heading(outlined:false,numbering:none)[DATA AVAILABILITY]
+    slots.at("data-availability",default:[])
     if "appendix" in slots {
       let nodes=slots.appendix.fields().at("children",default:(slots.appendix,))
       let major=nodes.filter(it=>it.func()==heading and it.depth==1)
@@ -171,8 +234,12 @@
     }
     if slots.at("bibliography",default:none) not in (none,[]) {
       render-bib(slots.bibliography, size: 12pt, leading: 6pt, entry-spacing: 4pt)
-    }
+    }else if has("bib_manual"){slots.bib_manual}
   }
-  if not supplement-only and slots.at("supplementary-content",default:none) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("Supplementary content: Enable “Separate supplement PDF” to export it.","补充材料正文：请开启“导出独立补材”导出。","補充材料正文：請啟用「匯出獨立補材」匯出。"))}
-
+  if not supplement-only and (has("supplementary-content") or has("supplementary")){
+    if output=="complete"{pagebreak(weak:true);heading(numbering:none)[SUPPLEMENTARY MATERIAL];slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])}
+  }
+  if not supplement-only and not review-anonymous and has("cover-letter"){
+    if output=="complete"{pagebreak(weak:true);cover()}
+  }
 }

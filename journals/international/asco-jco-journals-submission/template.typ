@@ -10,6 +10,7 @@
   }
   let journal=m("journal",default:"Journal of Clinical Oncology")
   let blind=m("is_blind",default:false)
+  let degrees=m("author_degrees").split(";").map(str.trim)
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
     let us=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)
@@ -37,13 +38,18 @@
   show footnote.entry:set par.line(numbering:none)
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
+  if m("document_mode",default:"main")=="cover-letter"{
+    block(width:100%,below:15.6pt,strong(m("title")))
+    field("Journal:",journal)
+    if not blind and has(s("cover-letter")){s("cover-letter")}
+  }else{
   if has(m("title")) or authors.len()>0{
     if has(m("title")){block(width:100%,below:15.6pt,strong(m("title")))}
     if not blind{
       if authors.len()>0{
         block(width:100%,below:15.6pt,authors.enumerate().map(((i,a))=>{
           let marks=units.at(i).map(u=>str(orgs.position(x=>x==u)+1))
-          [#a.at("name",default:"")#if marks.len()>0{super(marks.join(","))}]
+          [#a.at("name",default:"")#if has(degrees.at(i,default:"")){[, #degrees.at(i)]}#if marks.len()>0{super(marks.join(","))}]
         }).join([, ]))
       }
       for (i,u) in orgs.enumerate(){block(width:100%,[#super(str(i+1))#u])}
@@ -57,16 +63,18 @@
       }
       if contacts.len()==0{field("Corresponding author:",m("correspondence_address"))}
       field("Research support:",s("funding"))
+      field("Corresponding author social handle:",m("correspondence_social"))
       field("Correspondence phone:",m("correspondence_phone"))
       field("Correspondence fax:",m("correspondence_fax"))
       field("Previous presentation:",m("presentation"))
       field("Word count:",m("total_word_count"))
       field("Number of figures and tables:",m("figure_table_count"))
       field("Other notes:",m("disclaimers"))
+      field("Originality statement:",s("originality-statement"))
     }
   }
   let keys=("abstract-background","abstract-methods","abstract-results","abstract-conclusions")
-  let labels=("PURPOSE:",if m("article_type")=="Review Article"{"DESIGN:"}else{"PATIENTS AND METHODS:"},"RESULTS:","CONCLUSION:")
+  let labels=(if journal in ("JCO Oncology Practice","JCO Global Oncology"){"INTRODUCTION:"}else{"PURPOSE:"},if journal=="JCO Oncology Practice"{"METHODS AND MATERIALS:"}else if m("article_type")=="Review Article"{"DESIGN:"}else{"PATIENTS AND METHODS:"},"RESULTS:","CONCLUSION:")
   let abs=has(s("abstract")) or keys.any(k=>has(s(k)))
   let kw=m("keywords_list",default:())
   if (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or has(s("body"))){pagebreak(weak:true)}
@@ -83,26 +91,43 @@
     for (i,k) in keys.enumerate(){if has(s(k)){field(labels.at(i),s(k))}}
   }
   if kw.len()>0{field("Keywords:",kw.join(", "))}
-  if has(s("body")){
+  let ai=s(if blind{"ai-disclosure-blind"}else{"ai-disclosure"})
+  let ai-content=if has(ai){ai}else if m("no_ai_use",default:false){[The authors did not use AI or large language model tools in manuscript preparation or research.]}else{none}
+  if has(s("body")) or has(ai-content){
     set par(spacing:24.6pt)
     show heading:set block(above:31pt,below:15.6pt)
-    s("body")
+    let body=s("body")
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let is-methods(h)=h.func()==heading and h.depth==1 and lower(number-text(h.body)) in ("methods","materials and methods","methods and materials","patients and methods","methodology","study methods")
+    let has-methods=items.any(is-methods)
+    let emitted=false
+    let in-methods=false
+    for n in items{
+      if n.func()==heading and n.depth==1{
+        if in-methods and has(ai-content) and not emitted{field("AI disclosure:",ai-content);emitted=true}
+        in-methods=is-methods(n)
+        if not has-methods and not emitted and has(ai-content) and lower(number-text(n.body)) in ("results","results and discussion","discussion","conclusion","conclusions"){
+          heading(numbering:none,[Methods]);field("AI disclosure:",ai-content);emitted=true
+        }
+      }
+      n
+    }
+    if not emitted and has(ai-content){
+      if not in-methods{heading(numbering:none,[Methods])}
+      field("AI disclosure:",ai-content)
+    }
   }
   if has(s("data-availability")){heading(numbering:none,[Data Sharing Statement]);s("data-availability")}
   if has(s("code-availability")){heading(numbering:none,[Code Availability]);s("code-availability")}
   if not blind{
     if has(s("author-contributions")){heading(numbering:none,[Authors' Contributions]);s("author-contributions")}
-    if has(s("acknowledgements")) or has(s("ai-disclosure")){
-      heading(numbering:none,[Acknowledgments])
-      if has(s("acknowledgements")){s("acknowledgements")}
-      field("AI disclosure:",s("ai-disclosure"))
-    }
+    if has(s("acknowledgements")){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
     if has(s("conflict-of-interest")){heading(numbering:none,[Disclosures]);s("conflict-of-interest")}
     if has(s("ethical-statement")){heading(numbering:none,[Ethical Statement]);s("ethical-statement")}
   }
-  if has(s("bibliography")){
+  if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,[References])
-    render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)}else{s("bib_manual")}
   }
   if has(s("tables")){heading(numbering:none,[Tables]);s("tables")}
   if has(s("figure-legends")){heading(numbering:none,[Figure Legends]);s("figure-legends")}
@@ -125,5 +150,7 @@
     show figure.where(kind:image):set figure(supplement:[Supplementary Fig.],numbering:n=>[S#n])
     show figure.where(kind:table):set figure(supplement:[Supplementary Table],numbering:n=>[S#n])
     s("supplementary")
+  }
+  if not blind and has(s("cover-letter")){block(above:12pt)[Cover letter is supplied separately.]}
   }
 }

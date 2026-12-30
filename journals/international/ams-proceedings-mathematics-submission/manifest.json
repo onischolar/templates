@@ -5,8 +5,8 @@
     "en": "AMS Proceedings, Transactions and Journal Submission"
   },
   "description": {
-    "zh": "适用于 Proceedings of the American Mathematical Society、Transactions of the American Mathematical Society 与 Journal of the American Mathematical Society 的研究论文投稿。",
-    "en": "For research submissions to Proceedings of the AMS, Transactions of the AMS and Journal of the AMS."
+    "zh": "适用于 Proceedings、Transactions、Journal of the AMS 与 Mathematics of Computation 的研究论文投稿。",
+    "en": "For research manuscripts to Proceedings of the AMS, Transactions of the AMS, Journal of the AMS and Mathematics of Computation."
   },
   "class": "article",
   "category": "journal",
@@ -28,7 +28,8 @@
       "options": [
         "proc",
         "tran",
-        "jams"
+        "jams",
+        "mcom"
       ],
       "optionLabels": {
         "proc": {
@@ -42,6 +43,10 @@
         "jams": {
           "zh": "Journal of the AMS",
           "en": "Journal of the AMS"
+        },
+        "mcom": {
+          "zh": "Mathematics of Computation",
+          "en": "Mathematics of Computation"
         }
       },
       "setup": true
@@ -81,6 +86,14 @@
         "en": "Communicating editor, only if assigned"
       },
       "description": "Enter Communicating editor, only if assigned."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      }
     }
   },
   "review": {
@@ -92,7 +105,9 @@
       "acknowledgements",
       "funding",
       "author-notes",
-      "author-contributions"
+      "author-contributions",
+      "author-note",
+      "present-address"
     ]
   },
   "slotOrder": [
@@ -104,6 +119,8 @@
     "author-contributions",
     "appendix",
     "bibliography",
-    "author-notes"
+    "author-notes",
+    "author-note",
+    "present-address"
   ]
 }

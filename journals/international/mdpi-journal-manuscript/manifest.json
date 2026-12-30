@@ -24,8 +24,8 @@
         "en": "Target journal"
       },
       "description": {
-        "zh": "Animals等三刊通俗摘要≤200词；Smart Cities/Systems/Forecasting亮点各≤2",
-        "en": "Animals/Insects/Biology: Simple Summary ≤200 words; Smart Cities/Systems/Forecasting: Highlights, ≤2 each for findings and implications."
+        "zh": "Animals等3刊通俗摘要≤200词；Smart Cities等3刊及ARM两类亮点各≤2条。",
+        "en": "Animals/Insects/Biology: Simple Summary ≤200 words. Smart Cities/Systems/Forecasting/ARM: Highlights, ≤2 each for findings and implications."
       }
     },
     "article_type": {
@@ -36,7 +36,10 @@
         "en": "Article type, e.g. Article or Review"
       },
       "default": "Article",
-      "description": "Article type, e.g. Article or Review"
+      "description": {
+        "zh": "文章类型，如 Article。Medicina专用四段摘要；Nursing Reports需注册及声明。",
+        "en": "Article type, e.g. Article or Review. Medicina uses its four-part abstract; Nursing Reports requires registration and end statements."
+      }
     },
     "version_date": {
       "type": "string",
@@ -145,6 +148,72 @@
         "zh": "投稿时保留行号；需要严格无障碍核对时可关闭。",
         "en": "Keep line numbers for submission; turn them off for an accessible proof."
       }
+    },
+    "registration": {
+      "type": "string",
+      "label": {
+        "zh": "研究注册状态（具名）",
+        "en": "Study registration (named)"
+      },
+      "description": {
+        "zh": "Nursing Reports 摘要末必填：前瞻性/回顾性注册的登记处、日期和编号；如未注册，说明未注册。",
+        "en": "Nursing Reports: prospective or retrospective registry, date and ID, or state that the study was not registered."
+      }
+    },
+    "registration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "研究注册状态（匿名）",
+        "en": "Study registration (anonymous)"
+      },
+      "description": {
+        "zh": "匿名稿专用，填写不识别作者的注册状态。",
+        "en": "Registration statement without identifying details, for anonymous drafts."
+      }
+    },
+    "reporting_guideline": {
+      "type": "string",
+      "label": {
+        "zh": "报告指南",
+        "en": "Reporting guideline"
+      },
+      "description": {
+        "zh": "Nursing Reports 文末：填写采用的报告指南全名、文献及研究类型。",
+        "en": "Nursing Reports: reporting guideline name, citation and type of study."
+      }
+    },
+    "reporting_guideline_blind": {
+      "type": "string",
+      "label": {
+        "zh": "报告指南（匿名）",
+        "en": "Reporting guideline (anonymous)"
+      },
+      "description": {
+        "zh": "匿名稿专用，填写不识别作者的报告指南声明。",
+        "en": "Reporting guideline statement without identifying details, for anonymous drafts."
+      }
+    },
+    "public_involvement": {
+      "type": "string",
+      "label": {
+        "zh": "患者及公众参与（具名）",
+        "en": "Patient and public involvement (named)"
+      },
+      "description": {
+        "zh": "Nursing Reports 文末：说明患者、消费者或照顾者的研究参与；若确无参与，如实注明。",
+        "en": "Nursing Reports: describe public involvement, or state that there was none if applicable."
+      }
+    },
+    "public_involvement_blind": {
+      "type": "string",
+      "label": {
+        "zh": "患者及公众参与（匿名）",
+        "en": "Patient and public involvement (anonymous)"
+      },
+      "description": {
+        "zh": "匿名稿专用，填写不识别作者的参与声明。",
+        "en": "Public involvement statement without identifying details, for anonymous drafts."
+      }
     }
   },
   "slotOrder": [
@@ -169,7 +238,10 @@
       "ethics",
       "consent",
       "data",
-      "conflicts"
+      "conflicts",
+      "registration",
+      "reporting_guideline",
+      "public_involvement"
     ],
     "privateSlots": [
       "acknowledgements"

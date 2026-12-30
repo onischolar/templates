@@ -250,10 +250,10 @@
       field([Figure legends],s("figure-legends"))
     }
     if has(s("supplementary-legends")) {field([Supplementary Data],s("supplementary-legends"))}
-    if named and has(s("cover-letter")) {block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]}
+    if named and has(s("cover-letter")) {block(above:8pt)[The cover letter is supplied separately.]}
     if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
   }
 }

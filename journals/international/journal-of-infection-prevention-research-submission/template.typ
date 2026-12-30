@@ -168,7 +168,7 @@
     refs()
     if has(s("supplementary")) or has(s("supplementary-references")) {
       if mode=="complete" {pagebreak(weak:true);supplementary()}
-      else {[Submit supporting files separately. Select Export mode → Separate supplement.];parbreak()}
+      else {[Submit supporting files separately.];parbreak()}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }

@@ -1,0 +1,121 @@
+{
+  "id": "acta-mathematica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "Acta Mathematica 数学学报（瑞典）投稿稿",
+    "en": "Acta Mathematica manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Mathematica 数学研究论文投稿，保留投稿摘要与分节编号。",
+    "en": "Research manuscripts for Acta Mathematica, retaining the submission abstract and section-based numbering."
+  },
+  "reference": {
+    "label": "Acta Mathematica Submission and Accepted Manuscript Instructions",
+    "url": "https://www.mittag-leffler.se/publications/acta-mathematica/submission-of-manuscripts/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-mathematica-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉使用的短题名。",
+        "en": "Short running title."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "偶数页页眉使用的作者姓名缩写。",
+        "en": "Abbreviated author names for the running header."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "abstract",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿稿保留摘要及补充材料；网页摘要和补材可独立导出。",
+        "en": "Manuscripts retain the abstract and supplementary material; both may also be exported separately."
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "default": false,
+      "description": {
+        "zh": "较长论文可列简要目录。",
+        "en": "Include a short table of contents for a longer manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "author-details"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "author-details"
+    ]
+  }
+}

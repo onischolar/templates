@@ -12,10 +12,13 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:(left:21.5mm,right:21.5mm,top:27.5mm,bottom:27.5mm),numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:1.8pt,spacing:13.8pt,justify:false)
+  let fossil=g("manuscript_profile",d:"standard")=="fossil-record"
+  let lead=if fossil{8.7pt}else{1.8pt}
+  let paragraph-gap=if fossil{20.7pt}else{13.8pt}
+  set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(width:100%,above:13.8pt,below:13.8pt,sticky:true)
+  show heading:set block(width:100%,above:paragraph-gap,below:paragraph-gap,sticky:true)
   show heading:set par(first-line-indent:0pt)
   show heading.where(level:2):set text(style:"italic",weight:"regular")
   show heading.where(level:3):set text(style:"italic",weight:"regular")
@@ -25,15 +28,14 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.caption:set par(first-line-indent:0pt,leading:1.8pt,spacing:13.8pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
   show figure:set block(above:10pt,below:10pt)
   set table(align:left+top,inset:4pt,stroke:.5pt+black)
   show table:set text(size:12pt)
-  show table.cell:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
+  show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   set footnote.entry(separator:none)
   show footnote.entry:none
   show footnote:f=>[#h(.2em) (#f.body)]
-  let lead=1.8pt
   let table-body(body,after:none)=context {
     let start=here()
     counter("export-table-note").update(0)
@@ -65,7 +67,7 @@
   })
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
-  let title(t:meta.title)=if has(t){block(width:100%,below:13.8pt,sticky:true,align(center,strong(t)))}
+  let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(center,strong(t)))}
   let notice(en,zh,tw)=block(width:100%,above:6pt,below:6pt,text(style:"italic",if g("lang") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}))
   let refs()=if present("bibliography") or present("bib_manual"){
     heading(numbering:none)[References]
@@ -126,7 +128,7 @@
         set figure(numbering:n=>numbering("1.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("1.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1):h=>block(width:100%,above:13.8pt,below:13.8pt,sticky:true,strong([Appendix #letter#if h.body!=[Appendix]{[. #h.body]}]))
+        show heading.where(level:1):h=>block(width:100%,above:paragraph-gap,below:paragraph-gap,sticky:true,strong([Appendix #letter#if h.body!=[Appendix]{[. #h.body]}]))
         if cuts.len()==0{heading(level:1)[Appendix]}
         pieces.slice(start,end).join()
       }
@@ -151,7 +153,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — the table follows References.\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Figure #n is submitted separately; its legend follows the references.]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,if fossil{[(FIGURE #n)]}else{[Figure #n is submitted separately; its legend follows the references.]}))}
         }
       }else if not source-only{f}
     }
@@ -204,6 +206,7 @@
   else if mode=="supplement"{title(t:[Supporting information]);s("supplement");refs()}
   else{
     title()
+    if has(g("running_title")){block(width:100%,align(center,[(#g("running_title"))]))}
     if named{identity()}
     abstract()
     if mode=="manuscript"{capture(main-text())}else{main-text()}

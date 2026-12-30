@@ -49,6 +49,8 @@
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:if g("double_spacing",d:false){15.6pt}else if g("review_spacing",d:false){8.7pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else if g("review_spacing",d:false){8.7pt}else{8pt},justify:false,first-line-indent:0pt)
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if g("line_numbers",d:false) and g("document_part",d:"main")=="main"
+  show selector(raw).or(figure).or(footnote.entry):set par.line(numbering:none) if g("line_numbers",d:false) and g("document_part",d:"main")=="main"
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
@@ -67,11 +69,9 @@
   set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
-
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {
-
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
       if p!=none {

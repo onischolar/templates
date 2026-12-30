@@ -5,8 +5,8 @@
     "en": "AIP REVTeX Numerical Preprint Submission"
   },
   "description": {
-    "zh": "适用于 Journal of Applied Physics（JAP）与 Applied Physics Letters（APL、Appl. Phys. Lett.）等 AIP REVTeX 单栏顺序编码制初投稿；APL Letter 正文无节标题。",
-    "en": "For Journal of Applied Physics (JAP), Applied Physics Letters (APL, Appl. Phys. Lett.) and other AIP single-column numbered REVTeX preprints. APL Letters use a continuous body without section headings."
+    "zh": "适用于采用AIP REVTeX单栏顺序编码初投稿的JAP、APL及同格式期刊；另有Chaos、Biophysics Reviews原著规范。",
+    "en": "For AIP single-column numerical REVTeX manuscripts, with Chaos and Biophysics Reviews research profiles."
   },
   "class": "article",
   "category": "journal",
@@ -39,7 +39,7 @@
         "zh": "导出独立补材",
         "en": "Separate supplement PDF"
       },
-      "description": "Put the file content in supplementary-content; enable to export it alone. For independent references use a separate manuscript.",
+      "description": "Separate supplement PDF, containing the supporting material.",
       "setup": true
     },
     "letter_format": {
@@ -50,6 +50,70 @@
         "en": "Letter format"
       },
       "description": "For APL Letters, use continuous prose without body section headings.",
+      "setup": true
+    },
+    "submission_profile": {
+      "type": "string",
+      "default": "general",
+      "label": {
+        "zh": "稿件规范",
+        "en": "Journal manuscript profile"
+      },
+      "options": [
+        "general",
+        "bpr-original",
+        "chaos"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "通用AIP稿件",
+          "en": "General AIP manuscript"
+        },
+        "bpr-original": {
+          "zh": "生物物理综述原著",
+          "en": "Biophysics Reviews research"
+        },
+        "chaos": {
+          "zh": "混沌期刊",
+          "en": "Chaos"
+        }
+      },
+      "description": {
+        "zh": "Chaos首段需通俗概述，快报≤5750词；BPR原著需Methods、伦理及投稿信。",
+        "en": "Chaos: lead paragraph, Fast Track ≤5750 words. BPR research: Methods, ethics statement and separate cover letter."
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "article",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "主稿",
+          "en": "Article"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿保留正文；补材可另交；投稿信含研究意义、创新、受众、作者相关工作。",
+        "en": "The cover letter describes the research gap, novelty, importance, readership and related author work."
+      },
       "setup": true
     }
   },
@@ -64,7 +128,12 @@
       "competing-interests",
       "author-contributions",
       "data-availability",
-      "ethics-approval"
+      "ethics-approval",
+      "author-note",
+      "present-address",
+      "cover-letter",
+      "credit",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
@@ -83,7 +152,17 @@
     "data-availability-blind",
     "appendix",
     "bibliography",
-    "supplementary-content"
+    "supplementary-content",
+    "lead-paragraph",
+    "methods",
+    "author-note",
+    "present-address",
+    "competing-interests-blind",
+    "credit",
+    "cover-letter",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary"
   ],
   "requires": "0.19.0"
 }

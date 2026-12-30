@@ -1,0 +1,162 @@
+{
+  "id": "sociological-science-submission",
+  "name": {
+    "en": "Sociological Science Initial Submission",
+    "zh": "《社会学科学》初投稿"
+  },
+  "description": {
+    "en": "Initial research submissions to Sociological Science: flexible PDF format, ASA references and an end-of-manuscript AI disclosure.",
+    "zh": "适用于《社会学科学》研究论文初投稿，自由格式PDF、ASA引文及稿末AI披露。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Sociological Science For Authors",
+    "url": "https://sociologicalscience.com/for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate online supplement",
+          "zh": "独立在线补材"
+        }
+      },
+      "description": {
+        "en": "Submit anonymized PDF, 11–12 pt and ≥1.5 spacing, with AI disclosure at the end. Accepted production requires editable tables.",
+        "zh": "匿名PDF投稿，11–12磅且至少1.5倍行距，稿末AI披露；录用后表格需可编辑。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Optional manuscript word count.",
+        "zh": "选填稿件字数。"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "en": "1.5 lines",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "Generative AI disclosure",
+        "zh": "生成式AI披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use actual statement",
+          "zh": "填写实际声明"
+        },
+        "none": {
+          "en": "Confirm no generative AI",
+          "zh": "确认未使用生成式AI"
+        }
+      },
+      "description": {
+        "en": "Provide the actual use, or explicitly confirm that no generative AI was used. Use the anonymous declaration for blind manuscripts.",
+        "zh": "填写实际用途或确认未使用生成式AI，匿名稿用匿名AI声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "anonymous-conflicts",
+    "anonymous-ethics",
+    "replication-package",
+    "replication-package-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "replication-package"
+    ],
+    "privateFields": []
+  },
+  "class": "article"
+}

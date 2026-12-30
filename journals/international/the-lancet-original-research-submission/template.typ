@@ -19,6 +19,8 @@
   show: oni-figures
   let mode = meta.at("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
+  let neurology = meta.at("journal_profile", default: "standard") == "neurology"
+  let infectious = meta.at("journal_profile", default: "standard") == "infectious-diseases"
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a) = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
@@ -109,6 +111,8 @@
     set text(font: ("Times New Roman",) + latin-serif, size: 10pt)
     set par(leading: 3.5pt, spacing: 4pt)
     show heading: set text(size: 10pt, weight: "bold")
+    show table: set text(size: if neurology {8pt} else {10pt})
+    show figure.caption: set text(size: if neurology {10pt} else {10.5pt})
     if meta.title != "" { block(below: 10pt, text(size: 12pt, weight: "bold", meta.title)) }
     if slots.at("appendix", default: none) not in (none, [], [ ]) {
       outline(title: [Contents])
@@ -173,9 +177,19 @@
   }
   section("data-availability", [Data sharing])
   if not meta.is_blind {
-    section("acknowledgements", [Acknowledgments])
-    section("funding", [Funding])
-    section("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
+    if infectious {
+      if ("acknowledgements", "funding", "ai-declaration").any(k => slots.at(k, default: []) != []) {
+        heading(outlined: false)[Acknowledgments]
+        for k in ("acknowledgements", "funding", "ai-declaration") {
+          let value = slots.at(k, default: [])
+          if value != [] { block(value) }
+        }
+      }
+    } else {
+      section("acknowledgements", [Acknowledgments])
+      section("funding", [Funding])
+      section("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
+    }
   }
   if slots.bibliography not in (none,[],[ ]) {
     heading(outlined: false)[References]

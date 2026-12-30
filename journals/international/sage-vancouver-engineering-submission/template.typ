@@ -8,6 +8,7 @@
   let has(x)=x not in (none,"",[],[ ],())
   let out=m("output",default:"manuscript")
   let complete=out=="complete"
+  let ee=m("journal_profile",default:"general")=="energy-environment"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.affiliation_list.map(u=>u.name).filter(has).dedup()
@@ -55,6 +56,7 @@
       pair([Fax],m("correspondence_fax"))
       if has(s("contact-details")){s("contact-details");parbreak()}
       pair([Present address],m("present_address"))
+      if ee{for a in authors{if has(a.at("present_address",default:"")){pair([Present address],[#a.name — #a.present_address])}}}
     }
   }
     let abstract()={
@@ -62,7 +64,10 @@
     pair([Trial registration],s("trial-registration"))
     if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join("; "))}
   }
-  let body-content()={s("body");s("tables");s("figures");field([Additional figure legends],s("figure-legends"))}
+  let body-content()={
+    if ee{set heading(numbering:"1.1");s("body")}else{s("body")}
+    s("tables");s("figures");field([Additional figure legends],s("figure-legends"))
+  }
   let statements()={
     if named{
       field([Acknowledgements],s("acknowledgements"))
@@ -72,7 +77,12 @@
     let rows=(("ethics",[Ethical considerations]),("consent",[Consent to participate]),("consent-publication",[Consent for publication]),("competing-interests",[Declaration of conflicting interest]),("funding",[Funding]),("data-availability",[Data availability]))
     for (k,l) in rows{
       heading(numbering:none,level:2,l)
-      if has(priv(k)){priv(k)}else{[Not applicable]}
+      if has(priv(k)){priv(k)}
+      else if ee and named and k=="competing-interests"{
+        if m("no_competing_interests",default:false){[The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]}
+      }else if ee and named and k=="funding"{
+        if m("no_funding",default:false){[No funding was received.]}
+      }else{[Not applicable]}
       parbreak()
     }
     field([AI disclosure],priv("ai-declaration"),level:2)
@@ -133,21 +143,21 @@
     set figure(numbering:"S1")
     field([Supplementary material],s("supplement"))
   }
-  if out=="title"{title()}
-  else if out=="cover"{heading(numbering:none)[Cover letter];if named{s("cover-letter")}}
+  if out=="title"{title();if ee and named{statements()}}
+  else if out=="cover"{heading(numbering:none)[Cover letter];if named{if ee{pair([Manuscript word count],m("manuscript_word_count"))};s("cover-letter")}}
   else if out=="figures"{capture({s("body");s("tables");s("figures");appendix()},source-only:true);replay();if has(s("figure-legends")){s("figure-legends")}}
   else if out=="supplement"{supplement();references()}
   else{
     title()
     abstract()
     body-content()
-    statements()
+    if not ee or named or complete{statements()}
     if not complete and has(s("supplement")){[Supplementary material is supplied separately.];parbreak()}
     references()
     appendix()
     if complete{
       if has(s("supplement")){pagebreak(weak:true);supplement()}
-      if named and has(s("cover-letter")){pagebreak(weak:true);field([Cover letter],s("cover-letter"))}
+      if named and has(s("cover-letter")){pagebreak(weak:true);if ee{heading(numbering:none)[Cover letter];pair([Manuscript word count],m("manuscript_word_count"));s("cover-letter")}else{field([Cover letter],s("cover-letter"))}}
     }
   }
 }

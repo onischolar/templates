@@ -1,0 +1,156 @@
+{
+  "id": "biometrika-submission",
+  "name": {
+    "zh": "《生物统计学》Biometrika投稿稿",
+    "en": "Biometrika Manuscript"
+  },
+  "description": {
+    "zh": "Biometrika 数学统计论文，含AI使用声明、图像替代文字及独立补充材料。",
+    "en": "Biometrika statistical mathematics manuscript with AI-use statement, figure alt text and separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biometrika-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Biometrika — General Instructions",
+    "url": "https://academic.oup.com/biomet/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "投稿正文、完整核对稿、独立补充材料或投稿信。",
+        "en": "Main manuscript, complete proof, separate supplementary material or cover letter."
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short article title for the running head."
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running author names"
+      },
+      "description": "Initials and surnames, e.g. M. E. Smith et al."
+    },
+    "ai_use": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "尚未确认",
+          "en": "Not yet confirmed"
+        },
+        "none": {
+          "zh": "确认未使用AI",
+          "en": "Confirm no AI used"
+        },
+        "used": {
+          "zh": "已使用AI",
+          "en": "AI used"
+        }
+      },
+      "description": {
+        "zh": "明确确认未使用或填写工具、版本和用途。",
+        "en": "Confirm no AI use, or provide the tool, version and purpose in the statement."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "可选评审行号；初投稿允许自由版式。",
+        "en": "Optional review line numbers; initial manuscripts may use free format."
+      }
+    }
+  },
+  "slotOrder": [
+    "present-address",
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "supplement-summary",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "competing-interests",
+      "author-note",
+      "contact-details",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  }
+}

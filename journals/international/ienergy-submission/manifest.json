@@ -1,0 +1,80 @@
+{
+  "id": "ienergy-submission",
+  "name": {
+    "zh": "《iEnergy》电气能源期刊投稿稿",
+    "en": "iEnergy Submission"
+  },
+  "description": {
+    "zh": "iEnergy 研究论文、综述和来稿，12磅双倍行距投稿稿，附录后致谢及利益声明。",
+    "en": "iEnergy articles, reviews and letters in 12-point double-spaced submission format, with appendix and competing-interest declaration."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ienergy-submission/citation.csl",
+  "reference": {
+    "label": "iEnergy — Information for Contributors",
+    "url": "https://ieeexplore.ieee.org/Xplorehelp/downloads/journal-assets/iEnergy/iEnergy_Instructions_for_Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无相关利益冲突且无需伦理审批",
+          "en": "Confirm no relevant competing interests or ethics approval required"
+        }
+      },
+      "description": {
+        "zh": "仅在确认无相关利益冲突且无需伦理审批时选否定声明。",
+        "en": "Choose the negative declaration only when there is no relevant conflict and no ethics approval is required."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "contact-details",
+      "ai-declaration",
+      "ethics"
+    ]
+  },
+  "class": "article"
+}

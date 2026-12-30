@@ -74,7 +74,7 @@
     }
     pair([Registration],g("registration_id"))
     field([Plain Language Summary],s("plain-language-summary"))
-    heading(numbering:none)[Key Points]
+    heading(numbering:none,if g("key_points_heading")=="decision-makers"{[Key Points for Decision Makers]}else{[Key Points]})
     if has(s("key-points")){s("key-points");parbreak()}
     if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join("; "))}
   }

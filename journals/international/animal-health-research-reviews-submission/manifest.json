@@ -1,0 +1,168 @@
+{
+  "id": "animal-health-research-reviews-submission",
+  "name": {
+    "en": "Animal Health Research Reviews manuscript",
+    "zh": "动物健康研究综述投稿稿"
+  },
+  "description": {
+    "en": "Review manuscripts for Animal Health Research Reviews, with double spacing, continuous line numbering and end-of-manuscript artwork.",
+    "zh": "动物健康研究综述投稿，双倍行距、连续行号及文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Animal Health Research Reviews — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/animal-health-research-reviews/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-health-research-reviews-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main places tables, a figure legend list and original figures on separate pages at the end. Complete proof includes supporting material.",
+        "zh": "投稿稿自动将表格、图题列表和图件依次另页排在文末，核对稿同时保补材。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required continuous line numbers. Disable only for accessible proofreading.",
+        "zh": "投稿要求连续行号；无障碍核对时可关闭。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Short running title for the paper.",
+        "zh": "供页眉用的简短题名。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when the authors have no conflicts to declare.",
+        "zh": "仅无利益冲突需要披露时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific grant",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only if no specific grant supported this work.",
+        "zh": "仅无专项研究资助时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "data-availability",
+      "ethics-statement",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

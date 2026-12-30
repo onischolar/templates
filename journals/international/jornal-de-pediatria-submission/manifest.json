@@ -1,0 +1,218 @@
+{
+  "id": "jornal-de-pediatria-submission",
+  "name": {
+    "zh": "儿科学杂志投稿稿（巴西）",
+    "en": "Jornal de Pediatria manuscript"
+  },
+  "description": {
+    "zh": "适用于巴西儿科学会 Jornal de Pediatria 的英语原创研究及综述投稿。",
+    "en": "English original and review manuscripts for Jornal de Pediatria, Brazilian Society of Pediatrics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jornal-de-pediatria-submission/citation.csl",
+  "reference": {
+    "label": "Jornal de Pediatria — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/jped/about/?ilang=en"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文词数，不含摘要、致谢、文献、表格和图说明。原创不超过3000词，综述不超过6000词。",
+        "en": "Text words excluding abstract, acknowledgments, references, tables and legends. Originals ≤3000; reviews ≤6000."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "关闭匿名导具名题页及作者声明，开启匿名导主稿。图表、图说明、补材另行导出。",
+        "en": "Export title page and author declaration with anonymity off, main with anonymity on; artwork and supplements separately."
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "author-declaration"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "author-declaration": {
+          "zh": "独立作者声明",
+          "en": "Separate author declaration"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过50字符（含空格）。",
+        "en": "At most 50 characters, including spaces."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract words"
+      },
+      "description": {
+        "zh": "摘要词数，不超过250词。",
+        "en": "Abstract word count, at most 250."
+      }
+    },
+    "table_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Tables and figures"
+      },
+      "description": {
+        "zh": "分别填写表格及图件数量。",
+        "en": "Enter the number of tables and figures separately."
+      }
+    },
+    "index_institution": {
+      "type": "string",
+      "label": {
+        "zh": "索引机构",
+        "en": "Indexing institution"
+      },
+      "description": {
+        "zh": "用于MEDLINE索引的研究机构或科室、城市、国家。",
+        "en": "Department or institution, city and country for MEDLINE indexing."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "default": "original",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-sources",
+    "abstract-summary",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "correspondence",
+    "prepublication-contact",
+    "author-credentials",
+    "author-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "index_institution"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "prepublication-contact",
+      "author-credentials",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-declaration",
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
+}

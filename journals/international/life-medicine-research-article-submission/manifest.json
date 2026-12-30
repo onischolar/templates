@@ -5,8 +5,8 @@
     "en": "Life Medicine Research Article Submission"
   },
   "description": {
-    "zh": "适用于 Life Medicine 研究论文及综述；含研究局限栏目、文末表及图题替代文字。",
-    "en": "Research articles and reviews for Life Medicine, including Research limitations, end tables and figure legends with alt text."
+    "zh": "适用 Life Medicine 与 Life Metabolism，含研究局限、末表和图题Alt text。",
+    "en": "Life Medicine and Life Metabolism research submissions, with limitations, end tables and figure legends with alt text."
   },
   "class": "article",
   "category": "journal",
@@ -102,7 +102,16 @@
         "preview",
         "highlight",
         "news",
-        "forum"
+        "forum",
+        "short",
+        "method",
+        "clinical-study",
+        "technical-note",
+        "commentary",
+        "editorial",
+        "minireview",
+        "practice-guideline",
+        "perspective"
       ],
       "optionLabels": {
         "original": {
@@ -136,11 +145,86 @@
         "forum": {
           "zh": "论坛",
           "en": "Forum"
+        },
+        "short": {
+          "zh": "短论文",
+          "en": "Short Article"
+        },
+        "method": {
+          "zh": "方法学",
+          "en": "Method"
+        },
+        "clinical-study": {
+          "zh": "临床转化研究",
+          "en": "Clinical and Translational Study"
+        },
+        "technical-note": {
+          "zh": "技术简报",
+          "en": "Technical Note"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "minireview": {
+          "zh": "短综述",
+          "en": "Minireview"
+        },
+        "practice-guideline": {
+          "zh": "实践指南",
+          "en": "Practice Guideline"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
         }
       },
       "description": {
-        "zh": "研究及资源须局限、方法居后，摘要≤200词；短文为导语无摘要。",
-        "en": "Articles/Resources include Research limitations and late Methods; abstract up to 200 words. Brief items have a standfirst."
+        "zh": "按刊型选择：Life Medicine研究摘要≤200；Life Metabolism研究≤250、短论文≤150词。",
+        "en": "Choose the journal article type: Life Medicine research abstract ≤200 words; Life Metabolism research ≤250, short articles ≤150."
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "life-medicine",
+      "setup": true,
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Journal"
+      },
+      "description": {
+        "zh": "选择期刊；Life Metabolism 使用指定短题和局限标题。",
+        "en": "Select the journal; Life Metabolism uses a running head and its specified limitations heading."
+      },
+      "options": [
+        "life-medicine",
+        "life-metabolism"
+      ],
+      "optionLabels": {
+        "life-medicine": {
+          "zh": "Life Medicine",
+          "en": "Life Medicine"
+        },
+        "life-metabolism": {
+          "zh": "Life Metabolism",
+          "en": "Life Metabolism"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "Life Metabolism 短题，≤50字符。",
+        "en": "Life Metabolism running head, up to 50 characters."
       }
     }
   },

@@ -8,8 +8,9 @@
   let mode=g("document_mode",d:"main")
   let complete=mode=="complete"
   let article=g("article_type",d:"original")
-  let original=article in ("original","resource")
-  let brief=article in ("letter","preview","highlight","news")
+  let metabolism=g("journal_profile",d:"life-medicine")=="life-metabolism"
+  let original=article in ("original","resource") or (metabolism and article in ("short","method","clinical-study"))
+  let brief=article in ("letter","preview","highlight","news") or (metabolism and article in ("technical-note","commentary","editorial"))
   let named=not meta.is_blind
   let priv(k)=s(if named{k}else{k+"-blind"})
   let authors=if named{meta.authors}else{()}
@@ -69,7 +70,7 @@
       correspondence()
     }
   }
-  let title-page()=identity()
+  let title-page()={identity();if metabolism{pair([Running head],g("running_head"))}}
   let abstract()={
     if brief{
       if has(s("stand-first")){s("stand-first");parbreak()}
@@ -139,13 +140,13 @@
     }
   }
 
-  let ordered=(( "introduction",[Introduction]),("results",[Results]),("discussion",[Discussion]),("research-limitations",[Research limitations]),("methods",[Materials and methods]))
+  let ordered=(( "introduction",[Introduction]),("results",[Results]),("discussion",[Discussion]),("research-limitations",if metabolism{[Limitations of the study]}else{[Research limitations]}),("methods",if metabolism{[Materials and Methods]}else{[Materials and methods]}))
   let keys=ordered.map(x=>x.first())
   let match-head(h)={
     if h==none{return ()}
     let l=lower(number-text(h.body))
     if l in ("results and discussion","results & discussion","results/discussion"){return ("results","discussion")}
-    let alias=(introduction:"introduction",background:"introduction",results:"results",discussion:"discussion",conclusion:"discussion",conclusions:"discussion","research limitations":"research-limitations",limitations:"research-limitations","study limitations":"research-limitations",methods:"methods","materials and methods":"methods","experimental procedures":"methods","materials & methods":"methods")
+    let alias=(introduction:"introduction",background:"introduction",results:"results",discussion:"discussion",conclusion:"discussion",conclusions:"discussion","research limitations":"research-limitations",limitations:"research-limitations","study limitations":"research-limitations","limitations of the study":"research-limitations",methods:"methods","materials and methods":"methods","experimental procedures":"methods","materials & methods":"methods")
     let k=alias.at(l,default:none);if k==none{()}else{(k,)}
   }
   let filled(k)=has(s(k)) or (k=="methods" and ("ethics","consent").any(x=>has(priv(x))))
@@ -227,8 +228,13 @@
   else if mode=="cover-letter"{title();if named{field([Cover letter],s("cover-letter"))}}
   else{
     title-page();pagebreak(weak:true);abstract();revision-body();statements();refs()
+    if not metabolism{
     context if query(<lifemed-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
+    }
     context if query(<lifemed-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);major([Figure legends]);replay(image,legends:true);s("figure-legends")}
+    if metabolism{
+    context if query(<lifemed-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
+    }
     if complete{context if query(<lifemed-art>).any(m=>m.value.kind==image){pagebreak(weak:true);source-figures()};supp();if named{field([Cover letter],s("cover-letter"))}}
     else{
       if ("appendix","supplementary","supplementary-references").any(k=>has(s(k))){block[Supplementary material is supplied separately.]}

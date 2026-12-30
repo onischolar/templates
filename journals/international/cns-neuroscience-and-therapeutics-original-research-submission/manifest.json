@@ -1,0 +1,228 @@
+{
+  "id": "cns-neuroscience-and-therapeutics-original-research-submission",
+  "name": {
+    "zh": "《中枢神经科学与治疗》研究论文",
+    "en": "CNS Neuroscience & Therapeutics Research Manuscript"
+  },
+  "description": {
+    "zh": "原著投稿，支持结构摘要、独立题页、图形摘要及图表分件。",
+    "en": "Original research submissions, with a structured abstract, separate title page, graphical abstract and artwork files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/17555949/homepage/forauthors.html",
+    "label": "CNS Neuroscience & Therapeutics Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿可含图表；正式主稿自动文末排表与图题，图和补材可独立导出。",
+        "en": "Initial copy includes artwork; formal main places tables and legends at the end. Separate artwork and supplementary files are available."
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "初稿完整稿",
+          "en": "Complete initial manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission main text"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图片",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registry": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册平台",
+        "en": "Trial registry"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial identifier"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "trial_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册网址",
+        "en": "Trial registry URL"
+      },
+      "description": {
+        "zh": "临床试验注册信息，列于方法。",
+        "en": "Trial registration details for the Methods section."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Running title, fewer than 40 characters."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "credit",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}
