@@ -8,7 +8,7 @@
     else { en }
   }
   show: oni-academic-defaults
-  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))

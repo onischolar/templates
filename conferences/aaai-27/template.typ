@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:))={
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let blind=meta.is_blind
   let venue=meta.at("venue",default:"aaai")
   let icwsm=venue=="icwsm"

@@ -220,7 +220,7 @@
       }
     }
   }
-  if "ai-declaration" in slots { small-section([AI use disclosure], slots.at("ai-declaration")) }
+  if (if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"}) in slots { small-section([AI use disclosure], slots.at(if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"})) }
   if "appendix" in slots {
     let d = slots.appendix
     let parts = if d.func() == [].func() { d.children } else { (d,) }

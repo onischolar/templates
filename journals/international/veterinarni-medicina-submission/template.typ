@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: none)
   let g(k) = meta.at(k, default: "")

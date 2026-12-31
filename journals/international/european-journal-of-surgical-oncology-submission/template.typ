@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   show: oni-figures
   let s(k) = slots.at(k,default:none)
@@ -48,15 +49,21 @@
       if authors.len()>0 {
         authors.enumerate().map(((i,a))=>{
           let mark=units(a).map(u=>numbering("a",orgs.position(v=>v==u)+1)).join(",")
-          [#a.name#if has(degrees.at(i,default:"")) { [, #degrees.at(i)] }#if has(mark) { super(mark) }]
+          [#a.name#if has(degrees.at(i,default:"")) { [, #degrees.at(i)] }#if has(mark) { super(mark) }#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}]
         }).join([, ])
         parbreak()
       }
       for (i,u) in orgs.enumerate() { [#super(numbering("a",i+1)) #u]; parbreak() }
-      for a in authors.filter(a=>a.at("corresponding",default:false)) {
+      let chosen=authors.filter(a=>a.at("corresponding",default:false))
+      let contacts=if chosen.len()>0{chosen}else{let candidates=authors.filter(a=>has(a.at("email",default:"")));candidates.slice(0,calc.min(1,candidates.len()))}
+      for a in authors.filter(a=>a not in contacts){
+        if has(a.at("email",default:"")){pair([Email],a.email)}
+        if has(a.at("address",default:"")){pair([Postal address],a.address)}
+      }
+      for a in contacts {
         pair([Correspondence],a.name)
         pair([Email],a.at("email",default:""))
-        pair([Postal address],meta.at("correspondence_address",default:""))
+        pair([Postal address],if has(meta.at("correspondence_address",default:"")){meta.correspondence_address}else{a.at("address",default:"")})
         pair([Telephone],meta.at("correspondence_phone",default:""))
       }
     }
@@ -121,11 +128,17 @@
       field(label,s(k),numbering:"1.1")
     }
     if named {
-      for (label,k) in (([Ethics approval],"ethics"),([Consent],"consent"),([Funding],"funding"),([Role of the funding source],"funding-role"),([Author contributions],"author-contributions"),([CRediT],"credit"),([Declaration of interest],"conflict-of-interest"),([Competing interests],"competing-interests"),([Data availability],"data-availability"),([Acknowledgements],"acknowledgements")) {
+      for (label,k) in (([Ethics approval],"ethics"),([Consent],"consent"),([Funding],"funding"),([Role of the funding source],"funding-role"),([Author contributions],"author-contributions"),([CRediT],"credit"),([Data availability],"data-availability"),([Acknowledgements],"acknowledgements")) {
         field(label,s(k))
       }
     }
-    field([Declaration of generative AI and AI-assisted technologies in the writing process],s("ai-disclosure"))
+    if named{
+      heading(numbering:none)[Declaration of interest]
+      if has(s("conflict-of-interest")){s("conflict-of-interest");parbreak()}
+      if has(s("competing-interests")){s("competing-interests");parbreak()}
+      if not has(s("conflict-of-interest")) and not has(s("competing-interests")) and meta.at("conflict_status",default:"unspecified")=="none"{[Declarations of interest: none];parbreak()}
+    }
+    field([Declaration of AI and AI-assisted technologies in the writing process],s("ai-disclosure"))
   }
   if mode=="title-page" { title() }
   else if mode=="cover" { title(); field([Cover letter],s("cover-letter")) }
@@ -144,15 +157,15 @@
     refs()
     if has(s("highlights")) {
       if complete { field([Highlights],s("highlights")) }
-      else { block(above:7pt)[Submit the highlights in a separate file.] }
+      else { block(above:7pt)[Highlights are supplied separately.] }
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
       if complete { field([Visual abstract],s("graphical-abstract")); s("graphical-abstract-text") }
-      else { block(above:7pt)[Submit the visual abstract separately.] }
+      else { block(above:7pt)[Visual abstract is supplied separately.] }
     }
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { supporting() }
-      else { block(above:7pt)[Submit supplementary material as an additional file.] }
+      else { block(above:7pt)[Supplementary material is supplied separately.] }
     }
     if named and has(s("cover-letter")) {
       if complete { field([Cover letter],s("cover-letter")) }

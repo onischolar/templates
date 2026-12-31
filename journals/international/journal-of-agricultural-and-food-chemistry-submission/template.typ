@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
-  let s(k)=slots.at(if (meta.is_blind) and k in ("data-availability",) {k+"-blind"} else {k},default:none)
+  let s(k)=slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else if (meta.is_blind) and k in ("data-availability",) {k+"-blind"} else {k},default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,[],[ ],"")
   let mode=g("document_part",d:"main")

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   show: oni-figures
   let s(k) = slots.at(k, default: none)
@@ -209,12 +210,12 @@
     artwork()
     if has-supp {
       if complete { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
       if complete { field([Graphical abstract], s("graphical-abstract")); s("graphical-abstract-text") }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[Graphical abstract is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.] }
+    if named and has(s("cover-letter")) { if complete {pagebreak(weak:true);field([Cover letter],s("cover-letter"))}else{block(above:8pt)[The cover letter is supplied separately.]} }
   }
 }

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:))={
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let en=meta.lang_code=="en"
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)

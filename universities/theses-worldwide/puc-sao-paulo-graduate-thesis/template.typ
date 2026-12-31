@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true)
   let val(k, default: "") = {
     let x = meta.at(k, default: default)

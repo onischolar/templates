@@ -1,8 +1,37 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
-  show: oni-figures
+  let table-body(body,after:none)=context{
+    let start=here()
+    counter("table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("table-note").step()
+        context{
+          let mark=numbering("a",counter("table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<table-note>]
+        }
+      }
+      body
+    }
+    if after!=none{after}
+    context{
+      for m in query(selector(<table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  show footnote.entry:e=>context{if not query(<table-note>).any(m=>m.value.loc==e.note.location()){e}}
+  show: oni-figures.with(layout:p=>{
+    if p.kind==table{
+      p.words
+      if p.above{p.captions;v(5pt,weak:true)}
+      table-body(p.body,after:if p.above{none}else{[#v(5pt,weak:true)#p.captions]})
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+    }else{oni-figure-layout(p)}
+  })
   let has(x)=x not in (none,"",[],(),[ ])
   let m(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
@@ -56,8 +85,11 @@
     }))
     for (i,u) in units.enumerate(){block(width:100%,align(center,[#super(str(i+1)) #u]))}
     for a in people{
-      if has(a.at("email",default:"")){block(width:100%)[#a.name: #a.email]}
-      if has(a.at("orcid",default:"")){block(width:100%)[ORCID: #a.orcid]}
+      let contacts=(("Address","Dirección","address"),("Telephone","Teléfono","phone"),("Email","Correo electrónico","email"),("ORCID","ORCID","orcid"),("Present address","Dirección actual","present_address"))
+      if contacts.any(x=>has(a.at(x.at(2),default:""))) or a.at("corresponding",default:false){
+        block(width:100%,[#strong(a.name) #if a.at("corresponding",default:false){tr([Corresponding author],[Autoría de correspondencia])}])
+        for (en,es,key) in contacts{let v=a.at(key,default:"");if has(v){block(width:100%)[#tr(en,es): #v]}}
+      }
     }
     if has(m("correspondence")){block(width:100%)[#tr([Correspondence:],[Correspondencia:]) #m("correspondence")]}
     if has(m("academic_details")){block(width:100%,m("academic_details"))}
@@ -84,9 +116,10 @@
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
     s("appendix")
   }
-  let bib()=if has(s("bibliography")){
+  let bib()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,tr([References],[Referencias]))
-    render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:0.5in)
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:0.5in)}
+    else{s("bib_manual")}
   }
   let author-sheet()={
     title-lines()
@@ -112,7 +145,10 @@
     if not blind{
       field(tr([Acknowledgements],[Agradecimientos]),s("acknowledgements"))
       field(tr([Funding],[Financiamiento]),s("funding"))
-      if has(s("author-biographies")){block(width:100%,tr([The biographies are included in the separate author information export.],[Las biografías están en la exportación independiente de información de autoría.]))}
+      if has(s("author-biographies")){
+        if mode=="complete"{field(tr([Biographies],[Biografías]),s("author-biographies"))}
+        else{block(width:100%,tr([Author biographies are supplied separately.],[Las biografías se entregan por separado.]))}
+      }
     }
     if blind{
       field(tr([Funding],[Financiamiento]),m("blind_funding"))

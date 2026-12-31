@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let notice-text(en,cn,tw)=if meta.at("lang",default:"en-US") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{cn}else{en}
   show: oni-academic-defaults
   let s(k) = slots.at(if (meta.is_blind) and k in ("competing-interests","data-availability") {k+"-blind"} else {k}, default: [])

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   show: oni-academic-defaults
   let s(k) = slots.at(
     if meta.is_blind and k in ("data-availability",) { k+"-blind" } else { k },
@@ -57,7 +58,6 @@
   show table.cell: set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
-
   set table(stroke:(x:none,y:.45pt),inset:(x:3pt,y:3pt))
   // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {

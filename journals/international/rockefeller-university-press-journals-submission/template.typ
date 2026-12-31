@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
@@ -37,7 +38,6 @@
     value
     parbreak()
   }
-  // Named sections and matching body headings share one heading; preserve both contents.
   let heading-key(h) = {
     let name = lower(h.body.at("text", default: ""))
     if name in ("introduction", "background") {"introduction"}

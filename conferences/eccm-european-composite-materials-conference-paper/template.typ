@@ -61,7 +61,7 @@
   set footnote.entry(separator:none,clearance:0pt,gap:0pt) if not complete
   show footnote.entry:it=>if complete{it}else{none}
   show footnote:it=>if complete{it}else{context{
-    counter(footnote).update(n=>calc.max(0,n-1))
+    counter(footnote).update(n=>calc.max(0,n - 1))
     h(2pt)
     text(style:"italic",[(Footnotes are not permitted in the ECCM paper. See Export → Complete checking copy for this note.)])
     h(2pt)

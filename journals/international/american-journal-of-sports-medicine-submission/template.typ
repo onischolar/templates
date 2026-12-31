@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let slots = if meta.is_blind { (("ethics-approval", meta.at("anonymous_ethics_approval", default: "")),).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
   let oni-export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")

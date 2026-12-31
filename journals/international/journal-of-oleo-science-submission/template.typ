@@ -7,7 +7,7 @@
     else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
     else { text(en) }
   }
-  let s(k)=slots.at(if meta.is_blind and k in ("consent","data-availability") {k+"-blind"} else {k},default:none)
+  let s(k)=slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else if meta.is_blind and k in ("consent","data-availability") {k+"-blind"} else {k},default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ],())
   let mode=g("document_part",d:"complete")

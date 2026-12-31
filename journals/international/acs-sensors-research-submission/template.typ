@@ -147,7 +147,7 @@
   if meta.keywords_list.len()>0 {heading[Keywords]; meta.keywords_list.join(", ")}
   if "abbreviations" in slots {heading[Abbreviations];slots.at("abbreviations")}
   if "vocabulary" in slots {heading[Vocabulary];slots.at("vocabulary")}
-  let s(k) = slots.at(k, default:none)
+  let s(k) = slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else {k}, default:none)
   let has(v) = v not in (none, [], [ ], "")
   let groups(c, artwork: false) = if not has(c) { () } else {
     c.at("children", default: (c,)).fold(([],), (acc, el) => {
@@ -215,7 +215,7 @@
   }
   if "supporting-note" in slots {heading[Supporting Information];slots.at("supporting-note")}
   let ack=slots.at("acknowledgements",default:none)
-  let ai=slots.at("ai-declaration",default:none)
+  let ai=slots.at(if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"},default:none)
   if (named and has(ack)) or has(ai){
     heading[Acknowledgments]
     if named and has(ack){ack}

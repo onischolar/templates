@@ -10,7 +10,7 @@
       if alt not in (none,"") and alt.replace(regex("[[:space:]]+")," ")!=number-text(p.title).replace(regex("[[:space:]]+")," ") { block(width: 100%, above: 4pt, align(left, [Alt text: #alt])) }
     }
   })
-  let s(k) = slots.at(k, default: none)
+  let s(k) = slots.at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else {k}, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let has(c) = c not in (none, "", [], [ ], ())
   let mode = g("document_mode", d: "manuscript")

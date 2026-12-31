@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:))={
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let supp=meta.at("supplementary_manuscript",default:false)
   let named=not meta.is_blind and not supp
   let authors=if named {meta.authors} else {()}

@@ -55,7 +55,7 @@
   set table(align: left + top, inset: 4pt)
   show table.cell: set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt, justify: false)
   show table.header: set text(weight: "bold")
-  show table.cell: set footnote(numbering: n => ("*", "†", "‡", "§", "||", "¶", "**", "††", "‡‡").at(calc.rem(n-1,9)))
+  show table.cell: set footnote(numbering: n => ("*", "†", "‡", "§", "||", "¶", "**", "††", "‡‡").at(calc.rem(n - 1,9)))
   show figure: set block(above: 12pt, below: 12pt)
   set math.equation(numbering: "(1)")
   set footnote(numbering: n => "*" * n)

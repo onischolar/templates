@@ -201,7 +201,7 @@
   }
   run(slots.body)
   let ethics=slots.at(if b{"ethics-considerations-blind"}else{"ethics-considerations"},default:[])
-  let ai=slots.at("ai-use",default:[])
+  let ai=slots.at(if meta.is_blind {"ai-use-blind"} else {"ai-use"},default:[])
   if nime {heading[Ethical Standards];ethics;if ai!=[]{if ethics!=[]{parbreak()};ai}}else if not (asiaccs or codaspy) and ethics!=[]{section([Ethical Considerations],ethics)}
   if not (secdev or spaa or nime or venue=="cf") and ai != [] { section([AI Use],ai) }
   let data=slots.at(if b {"data-availability-blind"}else{"data-availability"},default:[])

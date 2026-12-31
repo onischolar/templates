@@ -113,8 +113,8 @@
         "en": "Article type"
       },
       "description": {
-        "zh": "原创研究或综述。",
-        "en": "Original Article or Review Article."
+        "en": "Original: structured 250 words, 3000 text; review: unstructured 250 words, 5000 text. Both max six figures/tables.",
+        "zh": "原著结构摘要250词、正文3000词；综述非结构摘要250词、5000词；均最多6图表。"
       },
       "default": "original",
       "setup": true,
@@ -144,6 +144,37 @@
         "en": "Definitions of nonstandard abbreviations for the first-page footnote."
       },
       "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Declaration of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "已声明"
+        }
+      },
+      "description": {
+        "en": "Select None only if there are no interests; otherwise provide the actual declaration and official form.",
+        "zh": "仅确无利益冲突时选无，否则填实际声明并附官方表。"
+      }
     }
   },
   "slotOrder": [
@@ -170,6 +201,7 @@
     "author-contributions",
     "credit",
     "ai-disclosure",
+    "ai-disclosure-blind",
     "bibliography",
     "appendix",
     "tables",
@@ -195,7 +227,16 @@
       "consent",
       "data-availability",
       "correspondence",
-      "cover-letter"
+      "cover-letter",
+      "ai-disclosure",
+      "competing-interests",
+      "funding-role"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "conflict_status"
     ]
   }
 }

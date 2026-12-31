@@ -253,8 +253,8 @@
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
       if mode=="complete" { field([Graphical abstract], s("graphical-abstract")); s("graphical-abstract-text") }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[Graphical abstract is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.] }
+    if named and has(s("cover-letter")) { if mode=="complete" {pagebreak(weak:true);field([Cover letter],s("cover-letter"))} else {block(above:8pt)[Cover letter is supplied separately.]} }
   }
 }

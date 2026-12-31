@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-acknowledgement": slots.at("ai-acknowledgement-blind", default: none))} else {slots}
   // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
   let short-word(v, n, suffix: "") = {
     let c = v.clusters()

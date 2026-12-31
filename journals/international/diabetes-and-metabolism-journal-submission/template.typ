@@ -4,7 +4,7 @@
   let slots = if meta.is_blind { (("consent", meta.at("anonymous_consent", default: "")), ("data-availability", meta.at("anonymous_data_availability", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
-  let s(k)=slots.at(k,default:none)
+  let s(k)=slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else {k},default:none)
   let m(k,default:"")={
     let x=meta.at(k,default:default)
     if x==none{default}else{x}

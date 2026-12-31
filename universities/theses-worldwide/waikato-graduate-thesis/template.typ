@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("genai-acknowledgement": slots.at("genai-acknowledgement-blind", default: none))} else {slots}
   show: oni-academic-defaults.with(continued:(p,last)=>if p>0{
     block(width:100%,inset:(bottom:4pt),align(left,[Table #counter(figure.where(kind:table)).display() (continued)]))
   })

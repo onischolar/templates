@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   show: oni-figures
   let s(k) = slots.at(k, default: none)
@@ -194,7 +195,7 @@
     if has(s("figure-legends")) { pagebreak(weak:true); field([Figure legends],s("figure-legends")) }
     if not complete { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork for the figure content.]
+        block(above:8pt)[Original figure files are supplied separately.]
       }
     } }
   }
@@ -226,10 +227,11 @@
     figurepart()
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { heading[Supplementary material]; supp() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]
+      if complete {pagebreak(weak:true);field([Cover letter],s("cover-letter"))}
+      else {block(above:8pt)[Cover letter is supplied separately.]}
     }
   }
 }

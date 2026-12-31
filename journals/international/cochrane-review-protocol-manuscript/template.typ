@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("disclosure-of-artificial-intelligence-use": slots.at("disclosure-of-artificial-intelligence-use-blind", default: none))} else {slots}
   let export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")
     if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }

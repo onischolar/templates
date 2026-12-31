@@ -10,7 +10,7 @@
   }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"

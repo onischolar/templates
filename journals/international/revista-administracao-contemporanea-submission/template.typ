@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-use": slots.at("ai-use-blind", default: none))} else {slots}
   show: oni-academic-defaults.with(quote-inset: (left: if meta.lang_code == "pt" { 1cm } else { 1.5cm }))
   show: oni-figures
   let s(k)=slots.at(k,default:none)

@@ -15,7 +15,7 @@
   let bio-part=if bio{meta.at("bioinformatics_document",default:"main")}else{"proof"}
   let bio-journal=bio-format=="bioinformatics"
   let has(x)=x not in (none,[],[ ],"")
-  let at(k)=slots.at(k,default:none)
+  let at(k)=slots.at(if meta.is_blind and k=="ai-declaration" {"ai-declaration-blind"} else {k},default:none)
   let named=not meta.is_blind; let au=if named {meta.authors} else {()}
   let serif=latin-serif.slice(4); let sans=latin-sans
   let bodyw=dims.w - dims.inside - dims.outside

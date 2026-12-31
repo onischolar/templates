@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   show: oni-figures
   let s(k) = slots.at(k, default: none)
@@ -79,7 +80,6 @@
       for (label,k) in (([Acknowledgements],"acknowledgements"),([Conflict of interest],"conflict-of-interest"),([Funding],"funding"),([Ethical approval],"ethics"),([Informed consent],"consent"),([Data availability],"data-availability"),([Author contributions],"author-contributions"),([CRediT],"credit")) {
         field(label,s(k))
       }
-      
     }
   }
   let abs-keys=("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions")

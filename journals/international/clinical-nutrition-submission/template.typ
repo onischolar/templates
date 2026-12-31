@@ -10,7 +10,7 @@
   show: oni-academic-defaults
   show: oni-figures
   let get(k, default: none) = meta.at(k, default: default)
-  let slot(k) = (if meta.is_blind { (("data-availability", meta.at("anonymous_data_availability", default: "")),).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }).at(k, default: none)
+  let slot(k) = (if meta.is_blind { (("data-availability", meta.at("anonymous_data_availability", default: "")),).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }).at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let s(k)=slot(k)
   let has-value(v)=v not in (none,"",[],[ ],())

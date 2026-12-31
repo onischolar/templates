@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
     if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
       let fields=source.fields()

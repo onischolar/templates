@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let slots = if meta.is_blind {
     let review-slots = slots
     for (original, anonymous) in (("consent", "anonymous-consent"), ("data-availability", "anonymous-data-availability"), ("ethics", "anonymous-ethics")) {
@@ -41,7 +42,6 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 4pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
-
   let capture-art(body, source-only: false) = {
     show figure: f => context {
       let p = oni-parts(f)

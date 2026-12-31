@@ -219,7 +219,7 @@
   sec([Data availability],slots.at(data-key,default:none))
   if code-key in slots {sec([Code availability],slots.at(code-key))}
   if conflict-key in slots {sec([Conflict of interest],slots.at(conflict-key))}
-  if "ai-declaration" in slots {sec([AI use disclosure],slots.at("ai-declaration"))}
+  if (if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"}) in slots {sec([AI use disclosure],slots.at(if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"}))}
   if cover not in (none,[],[ ],"") or justification not in (none,[],[ ],"") {block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
   if has-supplement {
     if mode=="main" {

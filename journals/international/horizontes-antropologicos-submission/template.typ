@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let has(v)=v not in (none,[],[ ],"",())
-  let s(k)=slots.at(k,default:none)
+  let s(k)=slots.at(if meta.is_blind and k=="ai-use" {"ai-use-blind"} else {k},default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let lang=meta.lang_code
   let tr(pt,en,es)=if lang=="en"{en}else if lang=="es"{es}else{pt}

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-use": slots.at("ai-use-blind", default: none))} else {slots}
   let marks = if meta.lang_code == "en" { ("(continued)", "(continued)", "(concluded)") }
     else if meta.lang_code == "es" { ("(continúa)", "(continuación)", "(conclusión)") }
     else if meta.lang_code == "fr" { ("(suite)", "(suite)", "(fin)") }

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let oni-export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")
     if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
@@ -47,7 +48,6 @@
   show figure.caption.where(position:top):set block(sticky:true)
   show table.cell:set par(first-line-indent:0pt,leading:6pt,spacing:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
-  // Text footnotes are not permitted: retain text as parenthetical matter.
   show footnote: f=>[ (#f.body)]
   show footnote.entry: _=>[]
   set footnote.entry(separator:none,clearance:0pt,gap:0pt)

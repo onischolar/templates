@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
   let export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")

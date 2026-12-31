@@ -172,10 +172,12 @@
       s("acknowledgements")
     }
     let notes=(("reporting-guidelines","Reporting Checklist:"),("data-availability","Data Sharing Statement:"),("peer-review-file","Peer Review File:"),("funding","Funding:"),("conflict-of-interest","Conflicts of Interest:"),("ethical-statement","Ethical Statement:"),("ai-disclosure","AI Disclosure:"))
-    let shown=notes.filter(((k,label))=>has(s(k)) and (not blind or k in ("reporting-guidelines","data-availability","peer-review-file")))
+    let blind-safe-notes=("reporting-guidelines","data-availability","peer-review-file")
+    let note-value(k)=if not blind{s(k)}else if k in blind-safe-notes{s(k+"-blind")}else{none}
+    let shown=notes.filter(((k,label))=>has(note-value(k)))
     if shown.len()>0{
       heading(numbering:none,[Footnote])
-      for (k,label) in shown{field(label,s(k))}
+      for (k,label) in shown{field(label,note-value(k))}
     }
     if has(s("bibliography")){
       heading(numbering:none,[References])

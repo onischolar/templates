@@ -226,7 +226,7 @@
   if not saner and not re and data not in (none,[],[ ]){heading(numbering:none)[Data Availability];data}
   if slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"},default:none) not in (none,[],[ ]) {heading(numbering:none)[Ethics Approval];slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"})}
   if re {heading(numbering:none)[Data Availability Statement];if data not in (none,[],[ ]){data}}
-  let ai=slots.at("ai-use",default:none)
+  let ai=slots.at(if meta.is_blind {"ai-use-blind"} else {"ai-use"},default:none)
   let ai-in-ack=(fmt in ("standard","word-a4","word-letter","oceans","fie-final","icce-asia","tale","dsaa","vnc","dyspan","cluster","models","host","ddecs","pcs","vlsi-dat") or (fmt in ("ifip","secon") and not blind) or re or saner or services or whc or haptics or pes or wptce or csf or isit) and ai not in (none,[],[ ])
   let anonymous-ack=if fmt in ("isc","ifip","secon","vlsi-dat","ijcb","avss","rfid-review","fie-review") and blind{none}else{slots.at("anonymous-acknowledgements",default:none)}
   if (not blind and ("acknowledgements" in slots or (funding-at-end and fund!=""))) or anonymous-ack not in (none,[],[ ]) or ai-in-ack{

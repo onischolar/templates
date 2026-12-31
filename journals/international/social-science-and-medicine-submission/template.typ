@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-declaration": slots.at("ai-declaration-blind", default: none))} else {slots}
   let oni-export-notice(en, cn, tw) = {
     let lang = meta.at("lang", default: "en")
     if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }

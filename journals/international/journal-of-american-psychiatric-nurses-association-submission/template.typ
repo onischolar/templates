@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let decl-empty(k)={
     if k=="ethics" {
       if meta.at("ethics_status",default:"unspecified")=="not-required"{[Ethical approval was not required for this study.]}

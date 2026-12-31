@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:if meta.lang_code.starts-with("en"){[Figura]}else{[Figure]},table:if meta.lang_code.starts-with("en"){[Tabla]}else{[Table]}))
   let has(x)=x not in (none,"",[],(),[ ])

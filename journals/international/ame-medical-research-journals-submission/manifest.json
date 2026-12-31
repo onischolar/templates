@@ -33,8 +33,11 @@
     "author-contributions",
     "acknowledgements",
     "reporting-guidelines",
+    "reporting-guidelines-blind",
     "data-availability",
+    "data-availability-blind",
     "peer-review-file",
+    "peer-review-file-blind",
     "funding",
     "conflict-of-interest",
     "ethical-statement",
@@ -168,7 +171,10 @@
         "zh": "文件类型",
         "en": "Document part"
       },
-      "description": "Complete review copy, submission manuscript, title page, separate figures/tables or supplementary appendix. Anonymity is independent.",
+      "description": {
+        "zh": "匿名开关独立控制；报告清单、数据及审稿档案设匿名安全栏。",
+        "en": "Anonymity is independent. Use blind-safe reporting, data and peer-review-file fields for anonymous manuscripts."
+      },
       "setup": true,
       "default": "Complete manuscript",
       "options": [
@@ -289,5 +295,12 @@
       "default": true,
       "setup": false
     }
+  },
+  "review": {
+    "privateSlots": [
+      "reporting-guidelines",
+      "data-availability",
+      "peer-review-file"
+    ]
   }
 }

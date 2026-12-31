@@ -8,7 +8,7 @@
   let real-alt(c,title)=alt-values(c).filter(a=>a not in (none,"") and norm-alt(a)!=norm-alt(if title==none {""}else{number-text(title)})).dedup()
   let alt-line(c,title)=block(width:100%,above:15.6pt,below:15.6pt,align(left,[*Alt text:* #if real-alt(c,title).len()>0 {real-alt(c,title).join("; ")}else{[Please add a concise figure description distinct from its caption.]}]))
   show: oni-figures
-  let s(k)=slots.at(k,default:none)
+  let s(k)=slots.at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else {k},default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
   let mode=meta.at("document_mode",default:"main")

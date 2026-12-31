@@ -11,7 +11,7 @@
   } else { slots }
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
-  let s(k) = if k == "methods" {
+  let s(k) = if meta.is_blind and k=="ai-disclosure" {slots.at("ai-disclosure-blind",default:none)} else if k == "methods" {
     let old=slots.at("experimental-procedures",default:none)
     let recent=slots.at("methods",default:none)
     if old==none{recent}else if recent==none{old}else{[#old#parbreak()#recent]}

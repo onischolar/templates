@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let slots={
     let out=slots
     for (k,safe) in (("consent-participate","consent-participate-blind"), ("consent-publication","consent-publication-blind"), ("data-availability","data-availability-blind"), ("ethics","ethics-blind"),) {

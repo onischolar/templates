@@ -1,71 +1,113 @@
 {
   "id": "journal-of-pediatric-nursing-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
   "name": {
     "zh": "《儿科护理杂志》研究论文",
     "en": "Journal of Pediatric Nursing Research Manuscript"
   },
   "description": {
-    "zh": "适用于《儿科护理杂志》研究论文投稿，支持匿名稿、完整稿及独立文件。",
-    "en": "Research manuscript for Journal of Pediatric Nursing, with anonymized manuscript, complete review copy and separate files."
+    "en": "Manuscript for Journal of Pediatric Nursing, with official title page, abstract, references and separate submission materials.",
+    "zh": "适用于 Journal of Pediatric Nursing 论文投稿。"
   },
-  "category": "journal",
-  "lang": "en-US",
-  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pediatric-nursing-research-submission/citation.csl",
   "reference": {
     "label": "Journal of Pediatric Nursing Author Guidelines",
     "url": "https://www.sciencedirect.com/journal/journal-of-pediatric-nursing/publish/guide-for-authors"
   },
-  "requires": "0.18.4",
-  "slotOrder": [
-    "abstract",
-    "abstract-background",
-    "abstract-objective",
-    "abstract-methods",
-    "abstract-results",
-    "abstract-conclusions",
-    "abstract-conclusion",
-    "body",
-    "introduction",
-    "methods",
-    "results",
-    "discussion",
-    "conclusions",
-    "ethics",
-    "consent",
-    "consent-publication",
-    "acknowledgements",
-    "funding",
-    "conflict-of-interest",
-    "author-contributions",
-    "credit",
-    "ai-disclosure",
-    "data-availability",
-    "bibliography",
-    "appendix",
-    "tables",
-    "figures",
-    "figure-legends",
-    "supplementary",
-    "supplementary-references",
-    "cover-letter",
-    "abstract-implications",
-    "highlights"
-  ],
-  "review": {
-    "privateSlots": [
-      "acknowledgements",
-      "funding",
-      "conflict-of-interest",
-      "author-contributions",
-      "credit",
-      "cover-letter",
-      "ethics",
-      "consent",
-      "consent-publication",
-      "data-availability"
-    ]
-  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pediatric-nursing-research-submission/citation.csl",
   "params": {
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "other": {
+          "en": "Other",
+          "zh": "其他"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors confirm that no funding was received.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Corresponding author postal address if not entered in author details.",
+        "zh": "按实际填写。"
+      }
+    },
     "document_mode": {
       "type": "string",
       "label": {
@@ -73,8 +115,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
-        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+        "en": "Main manuscript, title page, highlights, artwork, captions, supplements or complete reading copy. Anonymity is independent.",
+        "zh": "主稿、题页、亮点、图表、补材或完整核对稿。匿名由软件控制。"
       },
       "default": "manuscript",
       "setup": true,
@@ -85,7 +127,11 @@
         "artwork",
         "supplement",
         "cover",
-        "highlights"
+        "highlights",
+        "tables",
+        "legends",
+        "declarations",
+        "graphical-abstract"
       ],
       "optionLabels": {
         "manuscript": {
@@ -115,6 +161,22 @@
         "highlights": {
           "zh": "研究亮点",
           "en": "Highlights"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "declarations": {
+          "en": "Declarations",
+          "zh": "声明"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
         }
       }
     },
@@ -154,18 +216,6 @@
       },
       "default": ""
     },
-    "correspondence_address": {
-      "type": "string",
-      "label": {
-        "zh": "通讯地址",
-        "en": "Correspondence address"
-      },
-      "description": {
-        "zh": "填写通讯地址。",
-        "en": "Full correspondence postal address."
-      },
-      "default": ""
-    },
     "correspondence_phone": {
       "type": "string",
       "label": {
@@ -175,30 +225,6 @@
       "description": {
         "zh": "填写通讯电话。",
         "en": "Corresponding author telephone number."
-      },
-      "default": ""
-    },
-    "word_count": {
-      "type": "string",
-      "label": {
-        "zh": "正文字数",
-        "en": "Word count"
-      },
-      "description": {
-        "zh": "填写正文字数。",
-        "en": "Main text word count."
-      },
-      "default": ""
-    },
-    "abstract_word_count": {
-      "type": "string",
-      "label": {
-        "zh": "摘要字数",
-        "en": "Abstract word count"
-      },
-      "description": {
-        "zh": "填写摘要字数。",
-        "en": "Abstract word count excluding keywords."
       },
       "default": ""
     },
@@ -275,5 +301,95 @@
       "default": ""
     }
   },
-  "class": "article"
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "abstract-implications",
+    "highlights",
+    "contact-details",
+    "abstract-purpose",
+    "abstract-discussion",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement-legends",
+    "consent-blind",
+    "consent-publication-blind",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "author-contributions-blind",
+    "credit-blind",
+    "supplement-list",
+    "abstract-aim",
+    "abstract-case",
+    "acknowledgements-blind",
+    "graphical-abstract",
+    "study-group",
+    "ai-disclosure-blind",
+    "conflict-of-interest-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "author_titles",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "cover-letter",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "contact-details",
+      "competing-interests",
+      "ai-declaration",
+      "trial-registration",
+      "ethics-methods",
+      "study-group",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
 }

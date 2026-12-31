@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("ai-use": slots.at("ai-use-blind", default: none))} else {slots}
   show:oni-academic-defaults
   let has(v)=v not in (none,[],[ ],"",())
   let s(k)=slots.at(k,default:none)
@@ -193,7 +194,6 @@
       counter(math.equation).update(0)
       counter(heading).update(0)
       {
-        
         set heading(numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")},supplement:p.caption)
         show heading.where(level:1):h=>block(width:100%,sticky:true,strong[#p.caption #letter. #h.body])
         show figure:set figure(numbering:n=>numbering("A.1",i+1,n))

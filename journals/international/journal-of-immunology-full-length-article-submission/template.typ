@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
   let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
   let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
@@ -202,7 +203,7 @@
     if has(s("figure-legends")) { pagebreak(weak:true); field([Figure legends],s("figure-legends")) }
     if mode=="revision" { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork for the figure content.]
+        block(above:8pt)[Original figure files are supplied separately.]
       }
     } }
   }
@@ -236,22 +237,22 @@
     figurepart()
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { heading[Supplementary material]; supp() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
     if has(s("graphical-abstract")) {
       if complete { field([Graphical abstract],s("graphical-abstract")) }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[Graphical abstract is supplied separately.] }
     }
     if has(s("featured-image")) {
       if complete { field([Featured image],s("featured-image")) }
-      else { block(above:8pt)[Choose Export mode → Featured image for this separate file.] }
+      else { block(above:8pt)[Featured image is supplied separately.] }
     }
     if has(s("response-letter")) {
       if complete { field([Response to reviewers],s("response-letter")) }
-      else { block(above:8pt)[Choose Export mode → Response to reviewers for this separate file.] }
+      else { block(above:8pt)[Response to reviewers is supplied separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]
+      if complete {pagebreak(weak:true);field([Cover letter],s("cover-letter"))} else {block(above:8pt)[Cover letter is supplied separately.]}
     }
   }
 }

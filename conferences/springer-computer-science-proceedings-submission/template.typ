@@ -187,7 +187,7 @@
   }
   if (mode=="eswc") {general-appendix()}
   if mode=="eswc" {block(width:100%,above:9pt,[#emph[Supplemental Material Statement:] #slots.at("supplemental-statement",default:[])])}
-  let pam-ai=if pam{(slots.at("ai-disclosure",default:[]),slots.at("ai-use",default:[])).filter(c=>c not in (none,[],[ ])).join(parbreak())}else{[]}
+  let pam-ai=if pam{(slots.at(if meta.is_blind {"ai-disclosure-blind"} else {"ai-disclosure"},default:[]),if meta.is_blind {[]} else {slots.at("ai-use",default:[])}).filter(c=>c not in (none,[],[ ])).join(parbreak())}else{[]}
   let compact-statement(content) = {
     v(9pt)
     block(width:100%,{
@@ -201,13 +201,13 @@
   }
   if seq {
     heading(numbering:none)[AI Disclosure]
-    slots.at("ai-disclosure",default:[])
+    slots.at(if meta.is_blind {"ai-disclosure-blind"} else {"ai-disclosure"},default:[])
   }
   if "disclosure" in slots and not anonymous {
     compact-statement([*Disclosure of Interests.* #slots.disclosure])
   }
   for (key,label) in (("supplemental-statement",[Supplemental Material Statement]),("data-availability",if mode=="dimva"{[Artifact Availability]}else{[Data Availability]}),("ai-disclosure",if mode=="iswc-review"{[Declaration of use of Generative AI]}else{[AI Declaration]})) {
-    let value = slots.at(if meta.is_blind and key=="data-availability"{key+"-blind"}else{key},default:none)
+    let value = slots.at(if meta.is_blind and key in ("data-availability","ai-disclosure"){key+"-blind"}else{key},default:none)
     if (not etaps or key!="data-availability") and (mode!="eswc" or key!="supplemental-statement") and (not (seq or pam or mode in ("icwe","fm","eswc","dlt","ki")) or key!="ai-disclosure") and value not in (none,[],[ ]) {
       heading(numbering:none,label)
       value
@@ -228,9 +228,9 @@
       [*Data Availability Statement.* #slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:[])]
     })
   }
-  if mode in ("dlt","ki") or (mode in ("icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ])) {
+  if mode in ("dlt","ki") or (mode in ("icwe","fm","eswc") and slots.at(if meta.is_blind {"ai-disclosure-blind"} else {"ai-disclosure"},default:none) not in (none,[],[ ])) {
     heading(numbering:none,if mode=="ki"{[AI declaration]}else if mode=="eswc"{[Use of Generative AI]}else{[Declaration of use of Generative AI]})
-    slots.at("ai-disclosure",default:[])
+    slots.at(if meta.is_blind {"ai-disclosure-blind"} else {"ai-disclosure"},default:[])
   }
   if not vmcai and mode!="iswc-review" and not (mode=="dimva" and meta.is_blind) {
     print-refs()

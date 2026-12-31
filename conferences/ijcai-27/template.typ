@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {slots + ("use-of-ai": slots.at("use-of-ai-blind", default: none))} else {slots}
   let review-anonymous = meta.is_blind
   let slots = if review-anonymous {
     let result = slots
