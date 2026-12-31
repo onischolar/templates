@@ -5,16 +5,16 @@
     "zh": "《国际骨质疏松杂志》原创研究投稿稿"
   },
   "description": {
-    "en": "Original research submission manuscript for Osteoporosis International.",
-    "zh": "适用于《国际骨质疏松杂志》原创研究投稿。"
+    "en": "Original research submission manuscript for Osteoporosis International and Archives of Osteoporosis.",
+    "zh": "适用于《国际骨质疏松杂志》及 Archives of Osteoporosis 原创研究投稿。"
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "diabetologia",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/osteoporosis-international-submission/references.csl",
   "reference": {
-    "label": "Osteoporosis International – official instructions",
-    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/198_Instructions%20to%20Authors%20Compiled%20Revision_Feb_2024.pdf"
+    "label": "Osteoporosis International – Instructions for Authors (2026)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/198_Instructions%20to%20Authors_OSIN_02_2026.pdf"
   },
   "params": {
     "correspondence_address": {
@@ -55,7 +55,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
+      "description": {
+        "en": "Choose complete copy, manuscript or separate supplement. Use the anonymity switch for anonymous data.",
+        "zh": "可导完整稿、投稿正文或独立补材；匿名开关控制审稿数据身份。"
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -78,9 +81,62 @@
           "zh": "独立补充材料"
         },
         "supplement-review": {
-          "en": "Anonymous supplementary data for review",
-          "zh": "匿名审稿数据附件"
+          "en": "Supplementary data for review",
+          "zh": "审稿数据附件"
         }
+      }
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "default": "oi",
+      "options": [
+        "oi",
+        "ao"
+      ],
+      "optionLabels": {
+        "oi": {
+          "en": "Osteoporosis International",
+          "zh": "国际骨质疏松杂志"
+        },
+        "ao": {
+          "en": "Archives of Osteoporosis",
+          "zh": "Archives of Osteoporosis"
+        }
+      },
+      "description": {
+        "en": "Select the journal for the supplement label. Both journals use the same guidelines.",
+        "zh": "选择补材上所署的期刊名称，两刊使用同一投稿规范。"
+      },
+      "setup": true
+    },
+    "appendix_kind": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "online"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Printed appendix",
+          "zh": "随文附录"
+        },
+        "online": {
+          "en": "Online supplement",
+          "zh": "在线附录"
+        }
+      },
+      "description": {
+        "en": "Printed appendix continues figure numbering; online supplementary figures use SI1, SI2.",
+        "zh": "随文附录图沿正文顺序编号，在线附录图用SI1、SI2。"
       }
     }
   },
@@ -113,14 +169,17 @@
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "competing-interests-blind"
   ],
   "review": {
     "privateFields": [
-      "author_degrees",
-      "correspondence_address",
-      "correspondence_phone",
-      "correspondence_fax"
+      "correspondence_address"
     ],
     "privateSlots": [
       "correspondence",
@@ -130,8 +189,10 @@
       "competing-interests",
       "consent-to-participate",
       "data-availability",
-      "ethics-approval"
+      "ethics-approval",
+      "ai-declaration",
+      "consent-to-publish"
     ]
   },
-  "requires": "0.18.4"
+  "requires": "0.19.0"
 }

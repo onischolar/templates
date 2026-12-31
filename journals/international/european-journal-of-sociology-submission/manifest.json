@@ -1,0 +1,85 @@
+{
+  "id": "european-journal-of-sociology-submission",
+  "name": {
+    "en": "European Journal of Sociology / Archives Européennes de Sociologie submission",
+    "zh": "《欧洲社会学杂志》投稿稿"
+  },
+  "description": {
+    "en": "European Journal of Sociology / Archives Européennes de Sociologie research manuscripts, including 1.5-line spacing, Chicago-derived references and anonymous review.",
+    "zh": "适用于《欧洲社会学杂志》投稿，支持1.5倍行距、期刊引文格式与匿名审稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-sociology-submission/references.csl",
+  "reference": {
+    "label": "European Journal of Sociology Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/ejs/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Total words incl. abstract, notes and refs. Research ≤12,000; conceptual notes ≤5,000.",
+        "zh": "总词数包含摘要、脚注和文献；研究论文至多12000词，概念短论5000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

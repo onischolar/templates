@@ -1,0 +1,262 @@
+{
+  "id": "journal-of-pediatric-and-adolescent-gynecology-manuscript-submission",
+  "name": {
+    "en": "Journal of Pediatric and Adolescent Gynecology Manuscript",
+    "zh": "《儿童与青少年妇科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "For original studies, brief reports, case reports and reviews in the Journal of Pediatric and Adolescent Gynecology.",
+    "zh": "适用于《儿童与青少年妇科学杂志》原著、简报、病例报告和综述投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pediatric-and-adolescent-gynecology-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Journal of Pediatric and Adolescent Gynecology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-pediatric-and-adolescent-gynecology/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main/complete manuscript, title page, figures, legends, tables, supplement, cover letter, summary or graphical abstract.",
+        "zh": "主稿/完整稿、题页、图件、图题、表格、补材、投稿信、简述或图文摘要。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "summary",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "summary": {
+          "en": "Article summary",
+          "zh": "文章简述"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Main text word count, excluding title, abstract, references, tables and figures.",
+        "zh": "正文词数，不含题页、摘要、参考文献、表及图。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original 3,000; case/brief 1,500; review 3,500; systematic review 6,250 words.",
+        "zh": "原著3000、病例/简报1500、综述3500、系统综述6250词。"
+      },
+      "default": "Original Study",
+      "options": [
+        "Original Study",
+        "Case Report",
+        "Brief Report",
+        "Review",
+        "Systematic Review"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Keep continuous line numbers for submission.",
+        "zh": "投稿应保留连续行号。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Word count of the abstract.",
+        "zh": "填写摘要词数。"
+      }
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Degrees in author order, separated by semicolons, e.g. MD; PhD.",
+        "zh": "按署名顺序用分号分隔学位，如 MD; PhD。"
+      }
+    },
+    "study_location": {
+      "type": "string",
+      "label": {
+        "en": "Study location",
+        "zh": "研究地点"
+      },
+      "description": {
+        "en": "City and state where the study was conducted.",
+        "zh": "研究地点的城市及州。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case",
+    "abstract-summary",
+    "article-summary",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "author_titles",
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

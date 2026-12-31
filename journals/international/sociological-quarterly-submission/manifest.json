@@ -1,0 +1,166 @@
+{
+  "id": "sociological-quarterly-submission",
+  "name": {
+    "en": "The Sociological Quarterly submission",
+    "zh": "《社会学季刊》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for The Sociological Quarterly, with ASA author–date references, double-spaced text, endnotes and separate end tables and figures.",
+    "zh": "适用于《社会学季刊》研究稿，ASA 著者出版年制，双倍行距、尾注及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "Midwest Sociological Society: The Sociological Quarterly",
+    "url": "https://www.themss.org/tsq"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Separate author details",
+          "zh": "独立作者信息页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract about 100 words; text up to 10,000 words. Caption all tables/figures; redact self-citations in blinded submission.",
+        "zh": "摘要约100词；稿件至多10000词。图表均须题名；匿名稿请隐去自引身份。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplement",
+    "group-authorship",
+    "biography",
+    "cover-letter",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "group-authorship",
+      "biography",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ]
+  },
+  "requires": "0.19.0"
+}

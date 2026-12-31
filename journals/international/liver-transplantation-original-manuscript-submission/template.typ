@@ -69,10 +69,11 @@
       if not done and n.func()==heading and lower(n.body.at("text",default:"")) in ("methods","materials and methods","material and methods","patients and methods"){
         if has(s("ethics")){block(width:100%,[*Ethics approval and consent:* #s("ethics")])}
 
+        if has(s("ai-declaration")){block(width:100%,[*AI Disclosure:* #s("ai-declaration")])}
         done=true
       }
     }
-    if not done{sec("ethics",[Ethics approval and consent])}
+    if not done and (has(s("ethics")) or has(s("ai-declaration"))){head([Materials and Methods]);if has(s("ethics")){block(width:100%,[*Ethics approval and consent:* #s("ethics")])};if has(s("ai-declaration")){block(width:100%,[*AI Disclosure:* #s("ai-declaration")])}}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     pagebreak(weak:true);head([References]);if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:18pt)}else{s("bib_manual")}
@@ -218,7 +219,7 @@
     if has(s("acknowledgements")){block(width:100%,[*Assistance with the study:* #s("acknowledgements")])}else if g("no_assistance",d:false){block(width:100%)[Assistance with the study: none.]}
     if has(s("presentation")){block(width:100%,[*Presentation:* #s("presentation")])}else if g("no_presentation",d:false){block(width:100%)[Presentation: none.]}
   }
-  sec("permissions",[Permissions]);sec("ai-declaration",[AI Disclosure])
+  sec("permissions",[Permissions])
   refs()
   context if has(s("figure-legends")) or (part=="revision" and query(<export-art>).any(x=>x.value.kind==image)){
     pagebreak(weak:true);set par(leading:15.6pt,spacing:15.6pt)

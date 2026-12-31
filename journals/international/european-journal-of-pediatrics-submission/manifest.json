@@ -1,0 +1,214 @@
+{
+  "id": "european-journal-of-pediatrics-submission",
+  "name": {
+    "en": "European Journal of Pediatrics",
+    "zh": "《欧洲儿科学杂志》投稿"
+  },
+  "description": {
+    "en": "Original research, reviews, brief reports and mini-reviews for European Journal of Pediatrics, with What is Known/What is New, final tables and structured declarations.",
+    "zh": "适用于《欧洲儿科学杂志》的原著、综述、简报和小综述，支持What is Known/What is New、文末表格及声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "European Journal of Pediatrics – Submission guidelines",
+    "url": "https://link.springer.com/journal/431/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-pediatrics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript includes embedded figures, final tables and figure legends. Supplemental and large figures can be exported separately.",
+        "zh": "主稿含嵌入图、文末表与图题；补材及大图可另件导出。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research 3000 words, review 3500, brief 1500, mini-review 2000. Abstract 150–250 words.",
+        "zh": "原著3000词、综述3500、简报1500、小综述2000；摘要150–250词。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "mini-review",
+        "guideline"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "mini-review": {
+          "en": "Mini-review",
+          "zh": "小综述"
+        },
+        "guideline": {
+          "en": "Guideline by agreement",
+          "zh": "获准指南"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费"
+      },
+      "description": {
+        "en": "Select None only if no funds, grants or other support were received.",
+        "zh": "未收到资金、项目或其他支持时选无。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "No specific grant",
+          "zh": "无专项经费"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "what-known",
+    "what-new",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "title-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "code-availability",
+      "conflicts",
+      "author-note",
+      "title-note"
+    ]
+  }
+}

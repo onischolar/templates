@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" demote-non-dropping-particle="sort-only" page-range-format="expanded">
   <info>
     <title>Decision Sciences Journal of Innovative Education</title>
@@ -28,7 +28,7 @@
   <macro name="editors">
     <names variable="editor">
       <name initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"/>
-      <label form="short" text-case="capitalize-first" strip-periods="true" prefix=" (" suffix=")"/>
+      <label form="short" text-case="capitalize-first" prefix=" (" suffix=")"/>
     </names>
   </macro>
   <macro name="edition">
@@ -38,28 +38,21 @@
   <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
   <macro name="access">
     <choose>
-      <if variable="URL"><group delimiter=" "><text variable="URL" prefix="available at "/><date variable="accessed" form="text" prefix="accessed "/></group></if>
+      <if variable="URL"><group delimiter=", "><date variable="accessed" form="text" prefix="accessed "/><text variable="URL" prefix="available at "/></group></if>
       <else-if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></else-if>
     </choose>
   </macro>
   <macro name="article">
-    <group delimiter=", ">
-      <text macro="source-title"/>
-      <text variable="container-title" font-style="italic"/>
-      <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
-      <choose><if variable="page"><text variable="page"/></if><else><text variable="article-number"/></else></choose>
-    </group>
-  </macro>
+    <group delimiter=". "><text macro="source-title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><choose><if variable="page"><text variable="page"/></if><else><text variable="article-number"/></else></choose></group></group></macro>
   <macro name="work">
     <choose>
       <if type="article-journal article-magazine article-newspaper" match="any"><text macro="article"/></if>
       <else-if type="chapter paper-conference" match="any">
-        <group delimiter=". "><group delimiter=", "><text macro="source-title" prefix="‘" suffix="’"/><group delimiter=" "><text term="in"/><text macro="editors"/><text variable="container-title" font-style="italic"/></group></group><text macro="edition"/><text macro="pages"/><text macro="publisher"/><group delimiter=", "><text variable="event-title"/><text variable="event-place"/><date variable="event-date" form="text"/></group></group>
-      </else-if>
+        <group delimiter=". "><text macro="source-title"/><group delimiter=", "><group delimiter=" "><text term="in" text-case="capitalize-first"/><text macro="editors" suffix=","/><text variable="container-title" font-style="italic"/></group><text macro="edition"/><text macro="publisher"/><text variable="page"/></group></group></else-if>
       <else-if type="book report thesis" match="any">
         <group delimiter=". "><text macro="source-title" font-style="italic"/><text macro="edition"/><text variable="genre"/><text variable="number"/><text macro="publisher"/></group>
       </else-if>
-      <else-if type="webpage post-weblog" match="any"><text macro="source-title" suffix=" (online)" font-style="italic"/></else-if>
+      <else-if type="webpage post-weblog" match="any"><text macro="source-title" font-style="italic"/></else-if>
       <else>
         <group delimiter=". "><text macro="source-title"/><text variable="container-title" font-style="italic"/><text variable="genre"/><text macro="publisher"/></group>
       </else>
@@ -70,8 +63,8 @@
     <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=", "><text macro="author-short"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
   </citation>
   <macro name="bib-entry"><group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix=")."/><text macro="work"/></group></macro>
-  <bibliography hanging-indent="true" >
+  <bibliography hanging-indent="true">
     <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
-    <layout><choose><if variable="DOI URL" match="any"><group delimiter=". "><text macro="bib-entry"/><text macro="access"/></group></if><else><text macro="bib-entry" suffix="."/></else></choose></layout>
+    <layout><choose><if type="webpage post-weblog" match="any"><group delimiter=", "><text macro="bib-entry"/><text macro="access"/></group></if><else-if variable="DOI URL" match="any"><group delimiter=". "><text macro="bib-entry"/><text macro="access"/></group></else-if><else><text macro="bib-entry" suffix="."/></else></choose></layout>
   </bibliography>
 </style>

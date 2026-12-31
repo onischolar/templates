@@ -1,0 +1,114 @@
+{
+  "id": "insights-uksg-journal-submission",
+  "name": {
+    "en": "Insights: the UKSG journal manuscript",
+    "zh": "《洞见：英国连续出版物组织期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research, case studies, commentary, reviews and key issues for Insights: the UKSG journal.",
+    "zh": "适用于英国UKSG《Insights》的研究论文、案例、评论、综述和关键议题。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Insights author guidelines (June 2026)",
+    "url": "https://www.uksg.org/wp-content/uploads/2026/06/Insights-Author-Guidelines-June-2026.pdf"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main manuscript includes figures and tables in place; figures are also supplied as original image files.",
+        "zh": "主稿图表随文；原图文件另交。完整稿供核对，图件及补材可另导。"
+      },
+      "options": [
+        "submission",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figure proof",
+          "zh": "图件核对稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research around 4,000 words; cases/commentaries/reviews 2,500–3,000; key issues 1,000–2,000. Abstract 150–200.",
+        "zh": "研究约4000词；案例、评论及综述2500–3000；关键议题1000–2000。摘要150–200。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "table-alt-text",
+    "abbreviations",
+    "acknowledgements",
+    "permissions",
+    "data-availability",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "conflicts",
+    "bibliography",
+    "supplement",
+    "supplementary",
+    "author-details",
+    "author-note",
+    "biography",
+    "author-details-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "permissions",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "conflicts",
+      "author-details",
+      "author-note",
+      "biography"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

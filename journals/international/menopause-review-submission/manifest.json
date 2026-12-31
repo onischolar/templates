@@ -1,0 +1,234 @@
+{
+  "id": "menopause-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Menopause Review Manuscript",
+    "zh": "《绝经评论》投稿稿"
+  },
+  "description": {
+    "en": "Research, review and clinical case manuscripts for Menopause Review / Przegląd Menopauzalny; separate artwork and tables.",
+    "zh": "适用于《绝经评论》研究、综述及病例投稿，支持独立图表。"
+  },
+  "reference": {
+    "label": "Menopause Review / Przegląd Menopauzalny Instructions for Authors",
+    "url": "https://www.termedia.pl/Journal/Przeglad_Menopauzalny-4/For-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/menopause-review-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript separates figures and tables; complete proof keeps everything together.",
+        "zh": "主稿的图表独立导出；完整核对稿汇集全部内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "case-report",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original and review articles: at most 30 references; case reports: at most 10.",
+        "zh": "原创研究及综述不超过30条参考文献；病例不超过10条。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

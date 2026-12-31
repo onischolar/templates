@@ -30,6 +30,24 @@
   show figure.caption:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt,justify:false)
   set table(align:left+top,inset:(x:4pt,y:4pt))
   show table:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+  let table-with-notes(body,key)=context {
+    counter("po-local-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("po-local-table-note").step()
+        context{
+          let n=counter("po-local-table-note").get().first()
+          let mark=range(calc.floor((n - 1)/4)+1).map(_=>("†","‡","§","¶").at(calc.rem(n - 1,4))).join()
+          [#super(mark)#metadata((key:key,loc:f.location(),mark:mark,body:f.body))<po-table-note>]
+        }
+      }
+      body
+    }
+    for item in query(<po-table-note>).filter(m=>m.value.key==key){block(width:100%,above:4pt,[#super(item.value.mark) #item.value.body])}
+  }
+  show footnote.entry:e=>context if not query(<po-table-note>).any(m=>m.value.loc==e.note.location()){e}
+  show: oni-figures.with(layout:p=>if p.kind==table{oni-figure-layout((..p,body:table-with-notes(p.body,p.number)))}else{oni-figure-layout(p)})
+  show table:set footnote(numbering:n=>("†","‡","§","¶").at(calc.rem(n - 1,4))*(calc.floor((n - 1)/4)+1))
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set text(size:10pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:(10pt * 1.15 * 1.15 - 10pt),spacing:(10pt * 1.15 * 1.15 - 2pt),justify:revision)
@@ -68,7 +86,7 @@
       let reg=if named{"trial-registration"}else{"trial-registration-blind"}
       if available(reg){block(width:100%,[*Trial registration:* #s(reg)])}
     }
-    if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
+    if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.sorted(key:lower).join("; ")])}
   }
   let private()=if named{
     sect("Author contributions","author-contributions")
@@ -145,7 +163,7 @@
       if break-first or i>0{pagebreak(weak:true)}
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       if kind==table and r.n!=none{block(width:100%,text(size:10pt,[#strong[#r.supplement #r.n:] #r.title]))}
-      if kind==table{r.body}else{align(center,r.body)}
+      if kind==table{table-with-notes(r.body,("replay",i))}else{align(center,r.body)}
       if kind==image and r.n!=none{
         block(width:100%,text(size:10pt,[#strong[#r.supplement #r.n:] #r.title]))
       }else if kind==image and r.title!=none{block(width:100%,text(size:10pt,r.title))}
@@ -170,7 +188,7 @@
   if mode=="title"{titlepage()}
   else if mode=="figures" or mode=="tables"{
     set footnote.entry(separator:none)
-    show footnote.entry:e=>context{if not query(<ajil-source-footnote>).any(m=>m.value==e.note.location()){e}}
+    show footnote.entry:e=>context{if not query(<ajil-source-footnote>).any(m=>m.value==e.note.location()) and not query(<po-table-note>).any(m=>m.value.loc==e.note.location()){e}}
     capture(main(),source-only:true)
     deferred(if mode=="figures"{image}else{table},break-first:false)
     sect(if mode=="figures"{"Figure legends"}else{"Table legends"},if mode=="figures"{"figure-legends"}else{"table-legends"})

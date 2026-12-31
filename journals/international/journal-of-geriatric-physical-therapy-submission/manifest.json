@@ -1,0 +1,221 @@
+{
+  "id": "journal-of-geriatric-physical-therapy-submission",
+  "name": {
+    "en": "Journal of Geriatric Physical Therapy",
+    "zh": "《老年物理治疗杂志》投稿"
+  },
+  "description": {
+    "en": "Research articles, case reports and reviews for Journal of Geriatric Physical Therapy, with separate clinical implications, masked review, tables and figures.",
+    "zh": "适用于《老年物理治疗杂志》的研究论文、病例报告和综述，支持独立临床意义、匿名评审和图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Geriatric Physical Therapy – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jgpt/accounts/ifauth.htm"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript has numbered lines from abstract through text; clinical implications and figures can export separately.",
+        "zh": "主稿摘要至正文连续行号；临床意义和图件可另件导出。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "clinical-implications",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        },
+        "clinical-implications": {
+          "en": "Clinical implications",
+          "zh": "临床意义"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Body limit 15 pages, abstract ≤325 words; case reports use case-specific abstract headings.",
+        "zh": "正文≤15页，摘要≤325词；病例稿使用专用摘要标题。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "case",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "case": {
+          "en": "Case report or series",
+          "zh": "病例报告或系列"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "other": {
+          "en": "Other article",
+          "zh": "其他论文"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Degree and professional credentials for each author; semicolon-separated.",
+        "zh": "按作者填写学位及专业资格缩写，分号分隔。"
+      }
+    },
+    "body_font_size": {
+      "type": "string",
+      "label": {
+        "en": "Font size",
+        "zh": "字号"
+      },
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "en": "11 pt",
+          "zh": "11 磅"
+        },
+        "12": {
+          "en": "12 pt",
+          "zh": "12 磅"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Both 11 and 12 point are accepted.",
+        "zh": "允许11或12磅。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case",
+    "abstract-intervention",
+    "abstract-outcomes",
+    "abstract-discussion",
+    "clinical-implications",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "prior-presentation",
+    "disclaimers",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "author-note",
+      "disclaimers",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "prior-presentation"
+    ]
+  }
+}

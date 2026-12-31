@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Cellular Oncology references</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cellular-oncology-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cellular-oncology-submission/citation.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/american-physics-society" rel="template"/>
+    <link href="https://link.springer.com/journal/13402/submission-guidelines" rel="documentation"/>
+    <!-- This style corresponds to 'Springer Vancouver' in the pdf document 'Key Style Points' at this url -->
+    <link href="https://link.springer.com/journal/13402/submission-guidelines" rel="documentation"/>
+    <author>
+      <name>Charles Parnot</name>
+      <email>charles.parnot@gmail.com</email>
+      <uri>http://twitter.com/cparnot</uri>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="physics"/>
+    <summary>This style is similar to American Physical Society (APS) and is used by a number of Springer publications.</summary>
+    <updated>2013-05-10T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <link href="https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/1525902_CEON_Reference%20style.pdf" rel="documentation"/></info>
+  <locale><terms><term name="edition" form="short">edn.</term></terms></locale><macro name="author">
+    <names variable="author">
+      <name delimiter=", " initialize-with="."/>
+      <label form="long" prefix=", " suffix=" "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor" prefix="ed. by ">
+      <name delimiter=", " initialize-with="."/>
+    </names>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="day-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="day" suffix=" "/>
+          <date-part name="month" form="long" suffix=" "/>
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group prefix="(" suffix=")" delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place" text-case="title"/>
+      <text macro="year-date"/>
+    </group>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout delimiter=", " prefix="[" suffix="]">
+      <group delimiter=", "><text variable="citation-number"/>
+    <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography entry-spacing="0">
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=", "/>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group delimiter=" ">
+            <group delimiter=", ">
+              <text variable="title" text-case="title" font-style="italic"/>
+              <text macro="edition"/>
+            </group>
+            <group delimiter=", ">
+              <text macro="publisher"/>
+              <group delimiter=" ">
+                <label variable="page" form="short"/>
+                <text variable="page"/>
+              </group>
+            </group>
+          </group>
+        </if>
+        <else-if type="chapter" match="any">
+          <group delimiter=" ">
+            <text term="in"/>
+            <group delimiter=", ">
+              <text variable="container-title" form="short" text-case="title" font-style="italic"/>
+              <text macro="editor"/>
+              <text macro="edition"/>
+            </group>
+            <group delimiter=", ">
+              <text macro="publisher"/>
+              <group delimiter=" ">
+                <label variable="page" form="short"/>
+                <text variable="page"/>
+              </group>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="paper-conference"><group delimiter=", "><text variable="title"/><text variable="container-title" prefix="in "/><text variable="event-title"/><text macro="publisher"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group><text variable="DOI" prefix=". doi:"/></else-if><else-if type="patent">
+          <group delimiter=" ">
+            <text variable="number"/>
+            <text macro="day-date" prefix="(" suffix=")"/>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=", ">
+            <text variable="title" text-case="title"/>
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text macro="year-date"/>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any"><group delimiter=". "><text variable="title"/><text variable="publisher"/><text variable="container-title" prefix="in "/><text variable="URL"/><date variable="accessed" delimiter=" " prefix="Accessed "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group></else-if><else>
+          <group delimiter=" "><text variable="title" suffix=","/><text variable="container-title" form="short"/><group delimiter=", "><text variable="volume"/><text variable="page"/></group><text macro="year-date" prefix="(" suffix=")"/></group><text variable="DOI" prefix=". doi:"/></else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

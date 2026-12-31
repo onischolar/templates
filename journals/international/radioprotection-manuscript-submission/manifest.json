@@ -1,0 +1,192 @@
+{
+  "id": "radioprotection-manuscript-submission",
+  "name": {
+    "en": "Radioprotection Manuscript",
+    "zh": "《辐射防护》投稿稿"
+  },
+  "description": {
+    "en": "English-language submission manuscript for research articles and reviews in Radioprotection.",
+    "zh": "适用于《辐射防护》英文研究论文及综述投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/radioprotection-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Radioprotection — Author Instructions",
+    "url": "https://www.radioprotection.org/images/stories/instructions/Instructions_for_authors_radiopro-EN_2024.pdf#page=1"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main, complete, title page, separate illustrations, legends, tables, supplementary information or cover letter.",
+        "zh": "主稿、完整稿、题页、独立图件、图题、表格、补充材料或投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if this research received no specific funding.",
+        "zh": "仅在本研究确实无专项资助时选中。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无利益冲突时选中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

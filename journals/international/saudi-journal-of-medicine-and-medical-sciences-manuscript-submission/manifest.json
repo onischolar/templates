@@ -1,0 +1,311 @@
+{
+  "id": "saudi-journal-of-medicine-and-medical-sciences-manuscript-submission",
+  "name": {
+    "zh": "《沙特医学与医学科学杂志》投稿稿",
+    "en": "Saudi Journal of Medicine & Medical Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于《沙特医学与医学科学杂志》原著、综述、简报与病例报告。支持独立题页、图、补材。",
+    "en": "Original articles, reviews, brief reports and case reports for Saudi Journal of Medicine & Medical Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/saudi-journal-of-medicine-and-medical-sciences-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Saudi Journal of Medicine & Medical Sciences — Instructions to Authors",
+    "url": "https://journals.lww.com/SJMM/documents/instructions.pdf#page=1"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, figures, tables, figure legends, supplement, cover letter or complete manuscript.",
+        "zh": "主稿、题页、图件、表格、图题、补材、投稿信或完整稿。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original: 3,000 words, abstract 250, <40 refs; brief report: 1,200/250/15; case: 1,000/250/15.",
+        "zh": "原著正文3000词、摘要250、文献少于40条；简报1200/250/15；病例1000/250/15。"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Narrative Review",
+        "Systematic Review and Meta-analysis",
+        "Brief Report",
+        "Case Report"
+      ],
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "zh": "按作者顺序填写各自最高学位，例如 MD；PhD。",
+        "en": "Highest academic degree for each author in order, for example MD; PhD."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title up to 55 characters, including spaces. Full title up to 15 words.",
+        "zh": "短标题不超过55字符（含空格），完整题名不超过15词。"
+      }
+    },
+    "correspondence_mobile": {
+      "type": "string",
+      "label": {
+        "zh": "手机号",
+        "en": "Mobile phone"
+      },
+      "description": {
+        "zh": "通讯作者手机号码。",
+        "en": "Corresponding author mobile number."
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript pages",
+        "zh": "稿件页数"
+      },
+      "description": {
+        "en": "Total pages of the manuscript.",
+        "zh": "稿件页数。"
+      }
+    },
+    "photograph_count": {
+      "type": "string",
+      "label": {
+        "en": "Photographs",
+        "zh": "图像数量"
+      },
+      "description": {
+        "en": "Total number of photographs.",
+        "zh": "图像数量。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words in the abstract.",
+        "zh": "摘要词数。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Word count excluding abstract, references and tables.",
+        "zh": "正文词数。"
+      }
+    },
+    "guarantor": {
+      "type": "string",
+      "label": {
+        "en": "Guarantor",
+        "zh": "文稿担保人"
+      },
+      "description": {
+        "en": "Name of author responsible for integrity of the work.",
+        "zh": "文稿担保人。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation",
+    "authorship-criteria",
+    "author-approval"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "authorship-criteria",
+      "author-approval",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "correspondence_mobile",
+      "guarantor"
+    ]
+  }
+}

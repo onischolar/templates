@@ -1,0 +1,325 @@
+{
+  "id": "british-dental-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《英国牙科学杂志》投稿稿",
+    "en": "British Dental Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 British Dental Journal 的研究、综述、临床、教育、综合、观点及来信等稿件。",
+    "en": "Research, review, clinical, education, general, opinion and letter submissions for the British Dental Journal."
+  },
+  "reference": {
+    "label": "British Dental Journal Author Guidelines",
+    "url": "https://www.nature.com/bdj/for-authors/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-dental-journal-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图说明、表和参考文献；图片和补材独立导出。",
+        "en": "Main includes figure legends, tables and references; artwork and supplementary materials export separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "clinical",
+        "education",
+        "general",
+        "opinion",
+        "letter",
+        "obituary",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "clinical": {
+          "en": "Clinical",
+          "zh": "临床"
+        },
+        "education": {
+          "en": "Education",
+          "zh": "教育"
+        },
+        "general": {
+          "en": "General",
+          "zh": "综合"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Letter to Editor",
+          "zh": "致编辑信"
+        },
+        "obituary": {
+          "en": "Obituary",
+          "zh": "讣告"
+        },
+        "perspective": {
+          "en": "Perspective (invited)",
+          "zh": "展望"
+        }
+      },
+      "description": {
+        "zh": "题名20词；摘要200词；研究和综述四段，临床不分段。来信题名10词。",
+        "en": "Title up to 20 words, abstract 200. Research/review structured, clinical unstructured; letter title up to 10."
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要格式",
+        "en": "Abstract format"
+      },
+      "default": "structured",
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "分段",
+          "en": "Structured"
+        },
+        "unstructured": {
+          "zh": "不分段",
+          "en": "Unstructured"
+        }
+      },
+      "description": {
+        "zh": "教育、综合和观点可根据主题选择摘要格式。",
+        "en": "Select for education, general, and opinion papers."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "abstract-registration",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "video-legends",
+    "supplement-description",
+    "abstract-objective",
+    "abbreviations",
+    "key-points",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "reporting-guidelines",
+      "consent-publication"
+    ]
+  }
+}

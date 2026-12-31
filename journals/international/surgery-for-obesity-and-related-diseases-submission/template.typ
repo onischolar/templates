@@ -10,6 +10,7 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,size:12pt,lang:"en",hyphenate:false,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt,justify:false)
+  set par.line(numbering:n=>if calc.rem(n,5)==0{str(n)}else{[]},number-align:left,number-margin:left,numbering-scope:"document") if g("line_numbers",d:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

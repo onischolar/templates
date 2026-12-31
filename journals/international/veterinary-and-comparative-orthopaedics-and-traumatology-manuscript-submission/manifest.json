@@ -1,0 +1,252 @@
+{
+  "id": "veterinary-and-comparative-orthopaedics-and-traumatology-manuscript-submission",
+  "name": {
+    "zh": "《兽医与比较骨科及创伤学》投稿稿",
+    "en": "Veterinary and Comparative Orthopaedics and Traumatology Manuscript"
+  },
+  "description": {
+    "zh": "适用于《兽医与比较骨科及创伤学》原著、综述、临床及简短通讯、病例投稿。",
+    "en": "Original research, reviews, clinical/brief communications and case reports for Veterinary and Comparative Orthopaedics and Traumatology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/veterinary-and-comparative-orthopaedics-and-traumatology-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Veterinary and Comparative Orthopaedics and Traumatology — Author Instructions",
+    "url": "https://www.thieme.com/media/ita/VCOT_Author_Instructions.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, complete manuscript, figures, tables, figure legends, supplementary information or cover letter.",
+        "zh": "主稿、题页、完整稿、图件、表格、图题、补材或投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "摘要≤1500字符，原著正文≤20000字符。",
+        "en": "Abstract up to 1,500 characters; original research text up to 20,000 characters."
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Review Article",
+        "Clinical Communication",
+        "Brief Communication",
+        "Case Report",
+        "What is your Diagnosis"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求启用连续行号。",
+        "en": "Keep continuous line numbers on for submission."
+      },
+      "default": true,
+      "setup": false
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数（字符）",
+        "en": "Main-text character count"
+      },
+      "description": {
+        "zh": "填从引言至结论（含空格）字符数。",
+        "en": "Characters including spaces from Introduction to Conclusion."
+      },
+      "setup": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

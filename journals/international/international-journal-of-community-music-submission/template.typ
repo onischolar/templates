@@ -114,7 +114,7 @@
   }
   let abstract()={
     section("Abstract","abstract")
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
+    if meta.keywords_list.len()>0{heading(numbering:none)[Keywords];block(meta.keywords_list.join(", "))}
   }
   let appendix()=section("Appendix","appendix")
   let graphic-alt(c)={

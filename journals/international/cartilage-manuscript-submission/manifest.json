@@ -1,0 +1,247 @@
+{
+  "id": "cartilage-manuscript-submission",
+  "name": {
+    "en": "CARTILAGE Manuscript",
+    "zh": "《软骨》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reviews and meta-analyses for CARTILAGE.",
+    "zh": "适用于《软骨》的研究原著、综述及荟萃分析。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "CARTILAGE — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/car"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Use the anonymous-review switch for blind manuscript. Identifying disclosures appear in the named title page.",
+        "zh": "匿名由软件开关控制，具名声明在独立题页。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "方法中的伦理信息",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "涉及人体的研究，在方法及声明两处提供真实伦理审批信息。",
+        "en": "For applicable human research, also include approval information in Methods."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original Research Article",
+      "options": [
+        "Original Research Article",
+        "Review",
+        "Meta-analysis",
+        "Commentary",
+        "Editorial",
+        "Letter to the Editor"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Structured abstract of 150–200 words; at least five keywords. Trial registry at abstract end if applicable.",
+        "zh": "结构式摘要150–200词，至少5个关键词；临床试验登记在摘要末。"
+      }
+    },
+    "abstract_opening": {
+      "type": "string",
+      "label": {
+        "zh": "摘要首节名称",
+        "en": "Abstract first heading"
+      },
+      "default": "Objective",
+      "options": [
+        "Objective",
+        "Background",
+        "Purpose"
+      ],
+      "description": {
+        "en": "Select the first heading, normally Objective. The following headings are Design, Results and Conclusions.",
+        "zh": "首项通常为Objective，之后为Design、Results、Conclusions。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

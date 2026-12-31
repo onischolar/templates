@@ -1,0 +1,164 @@
+{
+  "id": "small-business-economics-submission",
+  "name": {
+    "en": "Small Business Economics",
+    "zh": "小企业经济学期刊投稿稿"
+  },
+  "description": {
+    "en": "APA author-date economics and management journal manuscripts, with target-specific declarations and classifications.",
+    "zh": "适用于选定经济及管理期刊的 APA 著者年份研究投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/small-business-economics-submission/citation.csl",
+  "reference": {
+    "label": "Small Business Economics — Submission guidelines",
+    "url": "https://link.springer.com/journal/11187/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        }
+      },
+      "description": {
+        "en": "SNAPP collects certain author details, contributions and competing interests in the submission interface.",
+        "zh": "SNAPP在投稿界面单独收集部分作者信息、贡献与利益声明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL 分类代码"
+      },
+      "description": {
+        "en": "Journal of Economic Literature classification codes, e.g. L26, M13.",
+        "zh": "《经济文献杂志》分类代码，例如 L26、M13。"
+      },
+      "default": ""
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "sbe",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "sbe",
+        "jeg",
+        "eer",
+        "jtt"
+      ],
+      "optionLabels": {
+        "sbe": {
+          "en": "Small Business Economics",
+          "zh": "Small Business Economics"
+        },
+        "jeg": {
+          "en": "Journal of Economic Growth",
+          "zh": "Journal of Economic Growth"
+        },
+        "eer": {
+          "en": "Eurasian Economic Review",
+          "zh": "Eurasian Economic Review"
+        },
+        "jtt": {
+          "en": "The Journal of Technology Transfer",
+          "zh": "技术转移杂志"
+        }
+      },
+      "description": {
+        "en": "SBE requires plain English summary. JEG/EER/JTT require data statements; EER title-page declarations. JTT: appropriate JEL codes.",
+        "zh": "SBE须通俗摘要；JEG/EER/JTT须数据声明；EER题页声明；JTT须适量JEL码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "plain-language-summary",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

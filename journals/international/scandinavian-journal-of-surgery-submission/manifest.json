@@ -1,0 +1,323 @@
+{
+  "id": "scandinavian-journal-of-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Scandinavian Journal of Surgery Manuscript",
+    "zh": "《斯堪的纳维亚外科杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, protocols and other submissions for Scandinavian Journal of Surgery.",
+    "zh": "适用于《斯堪的纳维亚外科杂志》原创、综述及研究方案等稿型。"
+  },
+  "reference": {
+    "label": "Scandinavian Journal of Surgery Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/SJS"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scandinavian-journal-of-surgery-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes editable tables and figure legends, with figure files and supplementary documents separate.",
+        "zh": "主稿内含表格和图说明，原图及补材独立。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "checklist"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "checklist": {
+          "en": "Reporting checklist",
+          "zh": "独立研究报告清单"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "rct",
+        "systematic",
+        "review",
+        "guideline",
+        "protocol",
+        "research-letter",
+        "commentary",
+        "letter",
+        "viewpoint",
+        "registry"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Investigation",
+          "zh": "原创研究"
+        },
+        "rct": {
+          "en": "Randomised Controlled Trial",
+          "zh": "随机对照试验"
+        },
+        "systematic": {
+          "en": "Systematic Review / Meta-analysis",
+          "zh": "系统综述／荟萃分析"
+        },
+        "review": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "guideline": {
+          "en": "Guideline Summary",
+          "zh": "指南总结"
+        },
+        "protocol": {
+          "en": "Study Protocol",
+          "zh": "研究方案"
+        },
+        "research-letter": {
+          "en": "Research Letter",
+          "zh": "研究来信"
+        },
+        "commentary": {
+          "en": "Invited Commentary",
+          "zh": "邀约评论"
+        },
+        "letter": {
+          "en": "Letter to Editor",
+          "zh": "致编者信"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        },
+        "registry": {
+          "en": "Large Registry Description",
+          "zh": "登记库描述"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Research, systematic review and protocol include Context and relevance (100–120 words); research abstract ≤300 words.",
+        "zh": "研究、系统综述及方案含100–120词背景与意义；研究摘要≤300词。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running head, maximum 70 characters including spaces.",
+        "zh": "短题名最长70字符。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "en": "Confirm no funding",
+          "zh": "确认无资助"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Count excluding title, abstract, acknowledgements, references, tables and legends.",
+        "zh": "不含题名、摘要、致谢、参考文献及图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "context-relevance",
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "social-summary",
+    "social-handles",
+    "trial-registration-blind",
+    "funding-blind",
+    "study-protocol",
+    "reporting-checklist",
+    "guideline-endorsement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "social-handles",
+      "trial-registration"
+    ]
+  }
+}

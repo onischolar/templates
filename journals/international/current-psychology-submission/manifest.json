@@ -1,0 +1,145 @@
+{
+  "id": "current-psychology-submission",
+  "name": {
+    "en": "Current Psychology",
+    "zh": "当代心理学期刊投稿稿"
+  },
+  "description": {
+    "en": "Regular articles and brief communications for Current Psychology, with a separate title page and declaration export.",
+    "zh": "适用于 Current Psychology 的研究论文和简报，支持独立题名页及声明导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current Psychology — Submission guidelines",
+    "url": "https://link.springer.com/journal/12144/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "APA 7, double-blind, 10pt. Enter author contributions and competing interests in SNAPP; use the declarations export to prepare them.",
+        "zh": "APA第7版、双盲、10磅字。作者贡献和利益冲突须录入SNAPP，可先导出声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "regular",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular article",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Brief communication",
+          "zh": "研究简报"
+        },
+        "review": {
+          "en": "Systematic or scoping review / meta-analysis",
+          "zh": "系统或范围综述 / 荟萃分析"
+        }
+      },
+      "description": {
+        "en": "Regular ≤10,000 words, 150–250 abstract, 3–4 figures/tables each, 60 refs; brief ≤2,000, abstract ≤150, 2 items, 20 refs; review ≤200 refs.",
+        "zh": "研究1万词/摘要150–250/图表各3–4/60文献；简报2000词/摘要150/2图表/20文献；综述200文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

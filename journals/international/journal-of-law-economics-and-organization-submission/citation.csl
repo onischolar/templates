@@ -20,11 +20,30 @@
  <macro name="editor"><names variable="editor"><name initialize-with="." and="text"/><label form="short" prefix=", "/></names></macro>
  <macro name="locator"><choose><if locator="page"><text variable="locator" prefix=":"/></if><else><group delimiter=" " prefix=", "><label variable="locator" form="short"/><text variable="locator"/></group></else></choose></macro>
  <macro name="legal"><group delimiter=", "><text variable="title" font-style="italic"/><group delimiter=" "><text variable="volume"/><text variable="container-title"/><text variable="page"/></group><group delimiter=" " prefix="(" suffix=")"><text variable="authority"/><text macro="year"/></group></group></macro>
+ <macro name="legal-case">
+  <choose>
+   <if variable="locator">
+    <group delimiter=", ">
+     <text variable="title" font-style="italic"/>
+     <group delimiter=" "><text variable="volume"/><text variable="container-title"/><text variable="page-first"/></group>
+     <choose><if locator="page"><text variable="locator"/></if><else><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></else></choose>
+     <group delimiter=" "><text variable="authority"/><text macro="year"/></group>
+    </group>
+   </if>
+   <else>
+    <group delimiter=" ">
+     <group delimiter=", "><text variable="title" font-style="italic"/><group delimiter=" "><text variable="volume"/><text variable="container-title"/><text variable="page-first"/></group></group>
+     <group delimiter=" " prefix="(" suffix=")"><text variable="authority"/><text macro="year"/></group>
+    </group>
+   </else>
+  </choose>
+ </macro>
  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
   <sort><key macro="year"/><key macro="cite-author"/></sort>
   <layout prefix="(" suffix=")" delimiter="; ">
    <choose>
-    <if type="legal_case legislation bill treaty" match="any"><text macro="legal"/><text macro="locator"/></if>
+    <if type="legal_case"><text macro="legal-case"/></if>
+    <else-if type="legislation bill treaty" match="any"><text macro="legal"/><text macro="locator"/></else-if>
     <else-if type="article-newspaper"><group delimiter=", "><text macro="cite-author"/><text macro="date"/></group><text macro="locator"/></else-if>
     <else><group delimiter=" "><text macro="cite-author"/><text macro="year"/></group><text macro="locator"/></else>
    </choose>
@@ -44,6 +63,6 @@
  </macro>
  <bibliography hanging-indent="true" subsequent-author-substitute="———">
   <sort><key macro="creator"/><key macro="year"/><key variable="title"/></sort>
-  <layout suffix="."><group delimiter=". "><text macro="creator"/><text macro="year"/><text macro="entry"/></group></layout>
+  <layout suffix="."><choose><if type="legal_case"><text macro="legal-case"/></if><else><group delimiter=". "><text macro="creator"/><text macro="year"/><text macro="entry"/></group></else></choose></layout>
  </bibliography>
 </style>

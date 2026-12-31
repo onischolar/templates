@@ -1,0 +1,147 @@
+{
+  "id": "cancer-and-metastasis-reviews-submission",
+  "name": {
+    "en": "Cancer and Metastasis Reviews",
+    "zh": "《癌症与转移综述》投稿稿"
+  },
+  "description": {
+    "en": "Cancer and Metastasis Reviews full reviews, mini-reviews and News & Commentary manuscripts, with separate cover letter.",
+    "zh": "适用于《癌症与转移综述》完整综述、短综述及新闻评论稿，支持单独投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-and-metastasis-reviews-submission/citation.csl",
+  "reference": {
+    "label": "Cancer and Metastasis Reviews submission guidelines",
+    "url": "https://link.springer.com/journal/10555/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Unsolicited reviews: cover letter topic summary ~500 words, ≥10 recent references, coauthors’ expertise and roles.",
+        "zh": "自由投稿综述附投稿信：约500词主题说明、至少10篇近期文献及作者专长和贡献。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "mini",
+        "news"
+      ],
+      "optionLabels": {
+        "full": {
+          "en": "Full review",
+          "zh": "完整综述"
+        },
+        "mini": {
+          "en": "Mini-review",
+          "zh": "短综述"
+        },
+        "news": {
+          "en": "News & Commentary",
+          "zh": "新闻评论"
+        }
+      },
+      "description": {
+        "en": "Full 4–8k words, ≥4 figures, ≤150 refs; mini 3–4k, ≥3 figures, ≤60 refs; news <1k, summary ≤50, ≤1 figure/10 refs.",
+        "zh": "完整4–8千词、≥4图、≤150文献；短综述3–4千、≥3图、≤60文献；新闻<千词、摘要≤50、≤1图10文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

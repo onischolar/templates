@@ -1,0 +1,139 @@
+{
+  "id": "annals-of-regional-science-submission",
+  "name": {
+    "en": "The Annals of Regional Science",
+    "zh": "区域科学年刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for The Annals of Regional Science in Springer Basic author-date format.",
+    "zh": "适用于《区域科学年刊》的研究论文投稿，采用 Springer Basic 著者—出版年格式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-regional-science-submission/citation.csl",
+  "reference": {
+    "label": "The Annals of Regional Science — Submission guidelines",
+    "url": "https://link.springer.com/journal/168/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "Double-anonymous; 3–5 highlights, 150–250 abstract words; ≤6,500 words or 43,000 characters incl. references and appendices preferred.",
+        "zh": "双盲；3–5条亮点、摘要150–250词；优先6500词或43000字符以内（含参考文献和附录）。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature codes, e.g. R11, O31, D83.",
+        "zh": "JEL分类例：R11、O31、D83。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "Original research requires a Data availability statement; turn off for non-research articles.",
+        "zh": "原始研究须数据可用性声明；非原创研究可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "policy-implications"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

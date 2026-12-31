@@ -36,7 +36,7 @@
   show footnote.entry:set par(leading:13pt,spacing:13pt,first-line-indent:0pt)
   set footnote(numbering:"1")
   set footnote.entry(gap:13pt)
-  show footnote.entry:e=>context{if not query(<omitted-abstract-note>).any(x=>x.value==e.note.location()){e}}
+  show footnote.entry:e=>context{if not query(<omitted-abstract-note>).any(x=>x.value.loc==e.note.location()){e}}
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show:oni-figures
   set math.equation(numbering:"(1)")
@@ -58,8 +58,7 @@
       if mode=="complete"{s("abstract")}else{
         {
           show footnote:f=>context{
-            pdf.artifact([#metadata(f.location())<omitted-abstract-note>])
-            text(" (Abstract footnotes are not accepted; the note is retained in the complete manuscript)")
+            pdf.artifact([#metadata((loc:f.location(),body:f.body))<omitted-abstract-note>])
           }
           s("abstract")
         }
@@ -91,7 +90,9 @@
     counter(heading).update(save-h);counter(figure.where(kind:image)).update(save-i);counter(figure.where(kind:table)).update(save-t);counter(math.equation).update(save-e)
   }}
   if mode=="supplement"{heading(numbering:none)[Supplementary material];s("supplement");s("supplementary");return}
-  title();identity();abstract();s("body");s("tables");s("figures");appendix()
+  title();identity();abstract()
+  if mode!="complete"{context for x in query(<omitted-abstract-note>){footnote([Abstract note: #x.value.body])}}
+  s("body");s("tables");s("figures");appendix()
   if named{section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author contributions","author-contributions");section("Permissions","permissions")}
   for (k,l) in (("conflicts","Competing interests"),("ethics","Ethics"),("data-availability","Data availability"),("ai-use","AI disclosure")){section(l,if named{k}else{k+"-blind"})}
   if present("notes"){block([Additional note#footnote(s("notes"))])}

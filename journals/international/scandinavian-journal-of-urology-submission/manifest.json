@@ -1,0 +1,292 @@
+{
+  "id": "scandinavian-journal-of-urology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《斯堪的纳维亚泌尿学杂志》投稿稿",
+    "en": "Scandinavian Journal of Urology Submission"
+  },
+  "description": {
+    "zh": "适用于 Scandinavian Journal of Urology 的研究、综述、病例、研究来信及评论投稿。",
+    "en": "Original research, reviews, case reports, research letters and comments for Scandinavian Journal of Urology."
+  },
+  "reference": {
+    "label": "Scandinavian Journal of Urology Author Guidelines",
+    "url": "https://medicaljournalssweden.se/SJU/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scandinavian-journal-of-urology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿在参考文献后排各表、图和图说明；补充材料及高分图件可另行导出。",
+        "en": "Main includes end tables, figures and legends; supplementary material and high-resolution artwork have separate exports."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "research-letter",
+        "case",
+        "editorial",
+        "letter",
+        "news"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "research-letter": {
+          "en": "Research letter",
+          "zh": "研究来信"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "editorial": {
+          "en": "Editorial comment",
+          "zh": "社论评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        },
+        "news": {
+          "en": "News and views",
+          "zh": "新闻与观点"
+        }
+      },
+      "description": {
+        "zh": "研究、综述摘要250词；研究来信和病例无摘要。",
+        "en": "Structured abstract up to 250 words for research/reviews; no abstract for research letters or cases."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "abstract-registration",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "video-legends",
+    "supplement-description"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "reporting-guidelines"
+    ]
+  }
+}

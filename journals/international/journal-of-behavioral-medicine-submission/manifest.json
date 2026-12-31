@@ -1,0 +1,274 @@
+{
+  "id": "journal-of-behavioral-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Behavioral Medicine Submission",
+    "zh": "《行为医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Regular research, reviews, brief reports and letters for the Journal of Behavioral Medicine.",
+    "zh": "适用于 Journal of Behavioral Medicine 的研究、综述、简报和读者来信。"
+  },
+  "reference": {
+    "label": "Journal of Behavioral Medicine Instructions for Authors",
+    "url": "https://link.springer.com/journal/10865/submission-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript, title page with declarations, independent art/captions, supplement or complete proof.",
+        "zh": "主稿、含声明的题页、独立图件或图说明、补材及完整稿。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Full postal address and email of one corresponding author.",
+        "zh": "一位通讯作者完整邮政地址及邮箱。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Word count of main manuscript body.",
+        "zh": "正文词数。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Choose none when there are no conflicts, or fill the competing interests section.",
+        "zh": "无利益冲突时选无，有则填写竞争利益栏目。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "en": "Registry name, registration ID, direct record URL and public data repository URL; PROSPERO ID and date for systematic review.",
+        "zh": "试验登记名称、编号、记录及数据网址；综述填写PROSPERO编号和日期。"
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "review",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Regular/review suggested up to 30 pages; brief report 15 pages; letters 500 words. Abstract 150–250 words.",
+        "zh": "普通研究及综述建议不超30页，简报15页，来信500词；摘要150–250词。"
+      }
+    },
+    "na_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Not applicable declarations",
+        "zh": "不适用声明"
+      },
+      "description": {
+        "en": "Separate codes by semicolons, e.g. funding; code-availability; consent-publication.",
+        "zh": "用分号隔开不适用栏目，例如 funding; code-availability。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "abstract-registration",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "abstract-objective",
+    "abbreviations",
+    "consent-publication",
+    "consent-publication-blind",
+    "helsinki-statement",
+    "helsinki-statement-blind",
+    "animal-ethics",
+    "animal-ethics-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "reporting-guidelines",
+      "consent-publication",
+      "helsinki-statement",
+      "animal-ethics",
+      "code-availability"
+    ]
+  }
+}

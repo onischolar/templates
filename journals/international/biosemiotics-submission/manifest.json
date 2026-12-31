@@ -1,0 +1,167 @@
+{
+  "id": "biosemiotics-submission",
+  "name": {
+    "en": "Biosemiotics",
+    "zh": "《生物符号学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, short communications and reviews for Biosemiotics, with independently exported figures.",
+    "zh": "适用于 Biosemiotics 原创研究、短篇通讯、综述投稿，支持独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biosemiotics-submission/citation.csl",
+  "reference": {
+    "label": "Biosemiotics submission guidelines",
+    "url": "https://link.springer.com/journal/12304/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover-letter",
+        "declarations",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Research/review 9,000 words, abstract 150–250; short 3,000, abstract 100. Up to six keywords. Cover letter separate.",
+        "zh": "原著/综述9000词、摘要150–250词；短篇3000词、摘要100词；关键词至多6个；标题实词大写。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original research",
+      "setup": true,
+      "options": [
+        "Original research",
+        "Short communication",
+        "Review article",
+        "Book review",
+        "Letter to the editor"
+      ],
+      "description": {
+        "en": "Use title case for headings. Book reviews and letters have no abstract.",
+        "zh": "标题实词大写；书评和读者来信不设摘要。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通讯地址"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "author-biography",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "data-availability-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "author-biography",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

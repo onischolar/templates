@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" page-range-format="minimal" default-locale="en-US">
   <info>
     <title>Journal of Breast Cancer</title>
@@ -75,6 +75,9 @@
       <else-if type="chapter">
         <text macro="editor-container"/>
       </else-if>
+      <else-if type="paper-conference" variable="container-title" match="all">
+        <text macro="editor-container"/>
+      <text variable="page"/></else-if>
       <else-if type="patent" match="any">
         <text variable="authority" suffix=" "/>
         <text variable="number" suffix=","/>

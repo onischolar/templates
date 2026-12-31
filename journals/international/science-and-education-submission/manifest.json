@@ -1,0 +1,117 @@
+{
+  "id": "science-and-education-submission",
+  "name": {
+    "en": "Science & Education — research manuscript",
+    "zh": "Science & Education 研究投稿稿"
+  },
+  "description": {
+    "en": "Research manuscript for Science & Education, with continuous line numbering and APA 7 references.",
+    "zh": "适用于 Science & Education 研究投稿稿，连续行号及APA 7 引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-and-education-submission/citation.csl",
+  "reference": {
+    "label": "Science & Education submission guidelines",
+    "url": "https://link.springer.com/journal/11191/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords. Original research requires a data availability statement.",
+        "zh": "摘要150–250词，关键词4–6个；研究稿须有数据可用性声明。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for submissions; turn off only for reading copies.",
+        "zh": "投稿稿须开启；阅读预览可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

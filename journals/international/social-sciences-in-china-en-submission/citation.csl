@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-US" page-range-format="expanded" and="text">
+  <info>
+    <title>Social Sciences in China (English)</title>
+    <id>http://www.zotero.org/styles/social-sciences-in-china-en-local</id>
+    <link href="http://www.zotero.org/styles/social-sciences-in-china-en-local" rel="self"/>
+    <link href="https://sscp.cssn.cn/tsgpt/202510/t20251031_5922424.shtml" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="note"/>
+    <category field="social_science"/>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <macro name="author-note">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="author-bib">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="always" name-as-sort-order="first" sort-separator=", "/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="short-title">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <text variable="title" form="short" quotes="true"/>
+      </if>
+      <else><text variable="title" form="short" font-style="italic"/></else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <group delimiter=" ">
+      <choose>
+        <if type="article-journal article-magazine article-newspaper chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+          <text variable="title" quotes="true"/>
+        </if>
+        <else><text variable="title" font-style="italic"/></else>
+      </choose>
+      <text variable="original-title" prefix="(" suffix=")"/>
+    </group>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" ">
+      <label variable="page" form="short"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" ">
+      <label variable="locator" form="short"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+  <macro name="publication">
+    <group delimiter=", ">
+      <group delimiter=": ">
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </group>
+      <text macro="year"/>
+    </group>
+  </macro>
+  <macro name="container">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic"/>
+          <group delimiter=" ">
+            <text variable="volume" prefix="vol. "/>
+            <text variable="issue" prefix="no. "/>
+            <text macro="year" prefix="(" suffix=")"/>
+          </group>
+          <text macro="pages"/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <group delimiter=", ">
+          <group delimiter=" ">
+            <text term="in" text-case="capitalize-first"/>
+            <text variable="container-title" font-style="italic"/>
+          </group>
+          <names variable="editor">
+            <label form="verb-short" suffix=" "/>
+            <name and="text"/>
+          </names>
+          <text macro="publication"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <text variable="edition" suffix=" ed."/>
+          <text macro="publication"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else><text variable="URL"/></else>
+    </choose>
+  </macro>
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <group delimiter=", ">
+        <text macro="author-note"/>
+        <text macro="short-title"/>
+        <text macro="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key macro="author-bib"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <group delimiter=". ">
+        <text macro="author-bib"/>
+        <text macro="title"/>
+        <text macro="container"/>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

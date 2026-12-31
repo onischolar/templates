@@ -1,0 +1,160 @@
+{
+  "id": "archives-of-toxicology-submission",
+  "name": {
+    "en": "Archives of Toxicology",
+    "zh": "《毒理学档案》投稿稿"
+  },
+  "description": {
+    "en": "Archives of Toxicology research and review manuscripts, with journal-specific declarations and citation style.",
+    "zh": "适用于《毒理学档案》研究与综述稿，采用期刊规定的声明和引文格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-toxicology-submission/citation.csl",
+  "reference": {
+    "label": "Archives of Toxicology submission guidelines",
+    "url": "https://link.springer.com/journal/204/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Original ≤10 printed pages; Review ≤20; Short communication ~1,000 words. Title names biological system; ethics/conflict statement required.",
+        "zh": "原创≤10刊页、综述≤20、短报约1000词；题名写生物系统；伦理及利益声明必填。"
+      }
+    },
+    "special_issue_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Special issue title",
+        "zh": "专刊题名"
+      },
+      "description": {
+        "en": "Official special issue title, if applicable.",
+        "zh": "若属专刊，填写专刊正式题名。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短报"
+        }
+      },
+      "description": {
+        "en": "Original 10 printed pages; review 20 printed pages; short ~1,000 words.",
+        "zh": "原创10刊页、综述20刊页、短报约1000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

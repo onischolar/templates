@@ -1,0 +1,89 @@
+{
+  "id": "african-development-review-submission",
+  "name": {
+    "en": "African Development Review submission",
+    "zh": "《非洲发展评论》投稿稿"
+  },
+  "description": {
+    "en": "African Development Review / Revue Africaine de Développement research papers in English or French, with APA references, JEL codes, single spacing and endnotes.",
+    "zh": "适用于《非洲发展评论》英法文研究稿，APA 引文、JEL 分类号、单倍行距及尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "African Development Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678268/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Abstract up to 200 words; 5 keywords maximum; 7,000 words overall.",
+        "zh": "摘要至多200词、关键词至多5个、全文至多7000词。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "Three JEL classification codes, e.g. D31, O12, O55.",
+        "zh": "三个 JEL 分类代码，例如 D31、O12、O55。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "supplement",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

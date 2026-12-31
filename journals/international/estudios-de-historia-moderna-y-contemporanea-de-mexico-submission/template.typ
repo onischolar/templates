@@ -32,7 +32,7 @@
   show figure.where(kind:table):set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure.caption(separator:[. ])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:image):set figure(supplement:tr([Figura],[Figure]))
   show figure.where(kind:image):set figure.caption(position:bottom)
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
@@ -149,14 +149,14 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,[\[Table #n about here\]])}
-          else{block(width:100%,above:6pt,below:6pt,[\[Figure #n about here\]])}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,[\[#tr("Tabla","Table") #n #tr("aquí","about here")\]])}
+          else{block(width:100%,above:6pt,below:6pt,[\[#tr("Figura","Figure") #n #tr("aquí","about here")\]])}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>if tables{
-        pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:none,alt-values:()))<submission-art>#if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[Uncaptioned table appears after the references.]))}])
+        pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:none,alt-values:()))<submission-art>#if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[#tr("Tabla sin título en archivo separado.","Uncaptioned table supplied separately.")]))}])
       }
       if source-only{
         set heading(outlined:false,bookmarked:false)
@@ -178,7 +178,7 @@
   }
   let deferred(kind, artwork:false, captions-only:false)=context{
     let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
-    if captions-only and rows.len()>0 and mode!="captions"{pagebreak(weak:true);heading(numbering:none,if kind==image{[Figure captions]}else{[Table captions]})}
+    if captions-only and rows.len()>0 and mode!="captions"{pagebreak(weak:true);heading(numbering:none,if kind==image{tr([Pies de figura],[Figure captions])}else{tr([Títulos de tablas],[Table captions])})}
     for (i,r) in rows.enumerate(){
       if not captions-only and ((kind==table and i>0) or (artwork and i>0)){pagebreak(weak:true)}
       let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#r.supplement #r.n. #if r.title!=none{r.title}])}
@@ -197,10 +197,10 @@
   }
   let title-block()={title();if has(g("translated_title")){title(t:g("translated_title"))};if has(g("word_count")){block([Word count: #g("word_count")])}}
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
-  let captions()={deferred(image,captions-only:true);section("Additional figure captions","figure-legends")}
+  let captions()={deferred(image,captions-only:true);deferred(table,captions-only:true);section(tr("Pies de figura adicionales","Additional figure captions"),"figure-legends");section(tr("Notas de tablas","Table notes"),"table-legends")}
   if mode in ("artwork","captions","tables"){
-    title(t:if mode=="tables"{[Tables]}else if mode=="captions"{[Illustration captions]}else{[Illustrations]})
-    capture(main-text(),source-only:true,tables:mode=="tables",images:mode!="tables")
+    title(t:if mode=="tables"{tr([Tablas],[Tables])}else if mode=="captions"{tr([Pies de figura y tablas],[Illustration and table captions])}else{tr([Ilustraciones],[Illustrations])})
+    capture(main-text(),source-only:true,tables:mode in ("tables","captions"),images:mode!="tables")
     if mode=="tables"{deferred(table);section("Table notes","table-legends")}
     else if mode=="captions"{captions();if not meta.is_blind{section("Permissions","permissions")}}
     else{deferred(image,artwork:true)}
@@ -212,7 +212,7 @@
   else{
     title-block();if named{identity()}
     abstract()
-    main-text()
+    if mode=="complete"{main-text()}else{capture(main-text(),tables:true)}
     if named{coi();section("Acknowledgements","acknowledgements");section("Funding","funding");section(tr("Semblanza curricular","Author biography"),"biography");section("AI disclosure","ai-use")}
     else{coi();section("AI disclosure","ai-use-blind")}
     refs()

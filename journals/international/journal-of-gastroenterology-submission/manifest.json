@@ -1,0 +1,169 @@
+{
+  "id": "journal-of-gastroenterology-submission",
+  "name": {
+    "en": "Journal of Gastroenterology",
+    "zh": "《胃肠病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Gastroenterology original articles and reviews, with journal-specific double-spaced submission layout.",
+    "zh": "适用于《胃肠病学杂志》投稿稿的原创、综述及其他规定稿型，双倍行距。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-gastroenterology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Gastroenterology submission guidelines",
+    "url": "https://link.springer.com/journal/535/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Double-spaced 12-point manuscript. Title, abstract, keywords, text, acknowledgments and references begin on separate sheets.",
+        "zh": "12点双倍行距；题名、摘要、关键词、正文、致谢及文献各自另起页。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Original ≤6,000 words incl. refs; review ≤6,000 excl. refs; editorials ≤800 excl. refs.",
+        "zh": "原创6000词含文献；综述6000词不含文献；社论800词不含文献。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "No more than 30 characters including spaces.",
+        "zh": "含空格不超过30字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count according to the limits for the selected article type.",
+        "zh": "按所选稿型的口径填写词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

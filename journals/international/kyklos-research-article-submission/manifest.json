@@ -1,0 +1,114 @@
+{
+  "id": "kyklos-research-article-submission",
+  "name": {
+    "en": "Kyklos submission",
+    "zh": "《基克洛斯》投稿稿"
+  },
+  "description": {
+    "en": "Kyklos economics manuscripts with APA references, 1.5-line spacing, sequential endnotes and separate artwork options.",
+    "zh": "适用于《基克洛斯》经济学投稿，APA 引文、1.5 倍行距、连续尾注和独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Kyklos Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14676435/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "separate"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Separate supporting information",
+          "zh": "独立补充材料"
+        },
+        "separate": {
+          "en": "Manuscript with separate artwork",
+          "zh": "图表另交稿"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Summary about 150 words (max 200); recommended text 15–25 pages.",
+        "zh": "摘要约150词，至多200词；正文建议15–25页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

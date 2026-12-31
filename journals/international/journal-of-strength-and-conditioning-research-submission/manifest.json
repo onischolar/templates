@@ -1,0 +1,207 @@
+{
+  "id": "journal-of-strength-and-conditioning-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《力量与体能研究杂志》投稿稿",
+    "en": "Journal of Strength and Conditioning Research Submission"
+  },
+  "description": {
+    "zh": "适用于Journal of Strength and Conditioning Research 原著、研究简报及综述，含独立题名页与补材。",
+    "en": "Original investigations, research notes and reviews for Journal of Strength and Conditioning Research, with title pages and supplemental files."
+  },
+  "reference": {
+    "label": "Journal of Strength and Conditioning Research Guidelines",
+    "url": "https://journals.lww.com/nsca-jscr/pages/informationforauthors.aspx"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-strength-and-conditioning-research-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含匿名题名及单页图表；补材、题名页和完整核对稿分别导出。",
+        "en": "Main with separate artwork pages. Export the title page, supplemental material or complete proof separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写短题名（页眉用，不写作者名）。",
+        "en": "Brief running head without author names."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Fax number of the corresponding author.",
+        "zh": "通讯作者传真。"
+      }
+    },
+    "non_endorsement_confirmed": {
+      "type": "boolean",
+      "label": {
+        "en": "Non-endorsement confirmed",
+        "zh": "确认非学会背书"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认研究结果不代表作者或NSCA认可该产品。",
+        "en": "Confirm that the findings do not constitute endorsement by the authors or NSCA."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Author-confirmed absence of conflicts; leave off if disclosures are needed.",
+        "zh": "仅在作者确认没有冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著、研究简报与综述；原著及简报摘要不设小标题，≤250词。",
+        "en": "Original research, research notes and review. Original research and notes use an unstructured abstract of at most 250 words."
+      },
+      "options": [
+        "original",
+        "note",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original investigation"
+        },
+        "note": {
+          "zh": "研究简报",
+          "en": "Research note"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "original",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends",
+    "response",
+    "practical-applications",
+    "author-contributions",
+    "lab-funding"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_fax",
+      "short_title"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "response",
+      "author-contributions",
+      "lab-funding"
+    ]
+  }
+}

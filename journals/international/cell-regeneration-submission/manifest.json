@@ -1,0 +1,172 @@
+{
+  "id": "cell-regeneration-submission",
+  "name": {
+    "en": "Cell Regeneration research article",
+    "zh": "《细胞再生》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Cell Regeneration original research manuscripts following its Research Article submission instructions.",
+    "zh": "适用于《细胞再生》原创研究稿件，遵循该刊Research Article投稿要求。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Cell Regeneration Research Article – Submission Guidelines",
+    "url": "https://link.springer.com/journal/13619/submission-guidelines/research-article"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cell-regeneration-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main manuscript, named title page or full preview. Main text up to 7,000 words, abstract up to 350.",
+        "zh": "主稿、具名题名页或完整稿；正文最多7000词，摘要最多350词。"
+      },
+      "options": [
+        "submission",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true
+    },
+    "methods_position": {
+      "type": "string",
+      "label": {
+        "en": "Methods position",
+        "zh": "方法位置"
+      },
+      "options": [
+        "end",
+        "after-background"
+      ],
+      "default": "end",
+      "optionLabels": {
+        "end": {
+          "en": "After Discussion / Conclusions",
+          "zh": "讨论／结论后"
+        },
+        "after-background": {
+          "en": "After Background",
+          "zh": "背景后"
+        }
+      },
+      "description": {
+        "en": "Position of the Methods section when using the separate Methods field. Both positions are permitted.",
+        "zh": "单独方法栏的位置；两种位置均符合须知。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous manuscript line numbering, normally required for review.",
+        "zh": "审稿通常要求连续行号。"
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "List genuinely inapplicable headings separated by semicolons. E.g. Consent for publication; Acknowledgements.",
+        "zh": "填写不适用的声明标题，分号隔开，如 Consent for publication。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-main-body",
+    "abstract-conclusion",
+    "abbreviations",
+    "background",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-disclosure",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "bibliography",
+    "author-details",
+    "author-note",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "figure-legends",
+    "table-legends",
+    "notes",
+    "archival-sources",
+    "biography",
+    "supplement",
+    "supplementary",
+    "supplement-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "author-details",
+      "author-note",
+      "ai-methods",
+      "biography",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

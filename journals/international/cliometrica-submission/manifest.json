@@ -1,0 +1,140 @@
+{
+  "id": "cliometrica-submission",
+  "name": {
+    "en": "Springer Basic author-date research manuscript",
+    "zh": "Springer Basic 著者年份研究投稿稿"
+  },
+  "description": {
+    "en": "Springer Basic author-date journal manuscripts, with target-specific title pages and declarations.",
+    "zh": "适用于 Springer Basic 著者年份研究投稿稿，按目标期刊排题页和声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cliometrica-submission/citation.csl",
+  "reference": {
+    "label": "Cliometrica submission guidelines",
+    "url": "https://link.springer.com/journal/11698/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 (JPE ≤150), 4–6 keywords; research data statement. MRQ systematic review, bibliometric/replication study or meta-analysis.",
+        "zh": "摘要150–250词（JPE≤150），4–6关键词；研究稿须数据声明；MRQ系统综述、计量、复制或元分析。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "setup": true,
+      "description": {
+        "en": "JEL codes, e.g. N13, N73, R11; JPE exactly three; JE appropriate number.",
+        "zh": "如N13、N73、R11；JPE须填3个，JE按论文主题填写适量。"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "Cliometrica",
+      "setup": true,
+      "options": [
+        "Cliometrica",
+        "Information Technology & Tourism",
+        "Journal of Population Economics",
+        "Operations Management Research",
+        "Journal of Economics",
+        "Artificial Intelligence and Law",
+        "Management Review Quarterly"
+      ],
+      "description": {
+        "en": "IT&T >40pp justify; JPE JEL 3; JE/MRQ appropriate JEL; OMR institutional email; MRQ 15–50 pp.",
+        "zh": "IT&T超40页附理由；JPE 3个JEL；JE/MRQ适量JEL；OMR机构邮箱；MRQ15–50页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

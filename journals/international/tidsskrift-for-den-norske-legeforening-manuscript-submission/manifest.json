@@ -1,0 +1,179 @@
+{
+  "id": "tidsskrift-for-den-norske-legeforening-manuscript-submission",
+  "name": {
+    "zh": "《挪威医学会杂志》投稿稿",
+    "en": "Tidsskrift for Den norske legeforening Manuscript"
+  },
+  "description": {
+    "zh": "适用于《挪威医学会杂志》挪威语原著及简报投稿。",
+    "en": "Norwegian original articles and short reports for Tidsskrift for Den norske legeforening."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "nb-NO",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tidsskrift-for-den-norske-legeforening-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Tidsskrift for Den norske legeforening — Originalartikkel",
+    "url": "https://tidsskriftet.no/annet/originalartikkel"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, complete manuscript, figures, tables, figure legends, supplementary information or cover letter.",
+        "zh": "主稿、题页、完整稿、图件、表格、图题、补材或投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著3000词以内，简报1500词以内。",
+        "en": "Original article up to 3,000 words; short report up to 1,500 words."
+      },
+      "default": "Originalartikkel",
+      "options": [
+        "Originalartikkel",
+        "Kort rapport"
+      ],
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "qualitative_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "合并结果与解释",
+        "en": "Combine results and interpretation"
+      },
+      "description": {
+        "zh": "定性研究的正文同样合并时可启用。",
+        "en": "For qualitative studies with combined results and interpretation in the main text."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "main-findings",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-biographies",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "author-biographies"
+    ],
+    "privateFields": []
+  }
+}

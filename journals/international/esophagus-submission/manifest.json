@@ -1,0 +1,150 @@
+{
+  "id": "esophagus-submission",
+  "name": {
+    "en": "Esophagus",
+    "zh": "《食管》投稿稿"
+  },
+  "description": {
+    "en": "Esophagus original articles and reviews, with journal-specific double-spaced submission layout.",
+    "zh": "适用于《食管》投稿稿的原创、综述及其他规定稿型，双倍行距。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/esophagus-submission/citation.csl",
+  "reference": {
+    "label": "Esophagus submission guidelines",
+    "url": "https://link.springer.com/journal/10388/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Figure graphics",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "A4 with 25 mm margins, double spacing throughout, title page followed by abstract and 3–5 MeSH terms.",
+        "zh": "A4四边25毫米、全文双倍行距，题名页后为摘要及3–5个MeSH关键词。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "howto"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "howto": {
+          "en": "How I do it",
+          "zh": "操作技术"
+        }
+      },
+      "description": {
+        "en": "Original ≤4,000 words/30 refs; review ≤5,000/50; How I do it ≤1,500/10.",
+        "zh": "原创4000词或30条文献；综述5000词或50条；操作1500词或10条。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

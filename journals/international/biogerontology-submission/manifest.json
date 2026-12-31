@@ -1,0 +1,160 @@
+{
+  "id": "biogerontology-submission",
+  "name": {
+    "en": "Biogerontology",
+    "zh": "《生物老年学》投稿稿"
+  },
+  "description": {
+    "en": "Research, methodology and perspective manuscripts for Biogerontology.",
+    "zh": "适用于《生物老年学》研究论文、方法学及观点稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biogerontology-submission/citation.csl",
+  "reference": {
+    "label": "Biogerontology submission guidelines",
+    "url": "https://link.springer.com/journal/10522/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "150–250 word abstract; 4–6 keywords; declarations before references.",
+        "zh": "摘要150–250词，关键词4–6；声明位于参考文献前。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "methodology",
+        "perspective",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "方法学"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "review": {
+          "en": "Review (approved proposal)",
+          "zh": "综述（已批准提案）"
+        }
+      },
+      "description": {
+        "en": "Narrative reviews require prior proposal approval. Data availability required in original research.",
+        "zh": "叙述综述须先获提案许可；原创研究须有数据可用性声明。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

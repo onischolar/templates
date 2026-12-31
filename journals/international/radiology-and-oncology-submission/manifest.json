@@ -1,0 +1,251 @@
+{
+  "id": "radiology-and-oncology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Radiology and Oncology research manuscript",
+    "zh": "《放射学与肿瘤学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original articles for Radiology and Oncology, with separate illustrations, structured abstract and accessible figure list.",
+    "zh": "适用于 Radiology and Oncology 原创研究投稿，含结构化摘要、独立图件及无障碍图题清单。"
+  },
+  "reference": {
+    "label": "Radiology and Oncology Instructions for Authors",
+    "url": "https://www.radioloncol.com/index.php/ro/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/radiology-and-oncology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Original research: ≤5000 words excluding references and displays; ≤8 figures/tables combined; upload original images separately.",
+        "zh": "研究论文正文不超过5000词（不含参考文献及图表）；图表共不超过8项，原图另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "slovenian-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "slovenian-abstract": {
+          "en": "Slovenian title and abstract",
+          "zh": "斯洛文尼亚语题名及摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author: full address, telephone and email."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      },
+      "description": {
+        "en": "If there are no conflicts, select Confirm no conflicts; the journal statement is inserted.",
+        "zh": "确认无利益冲突时选择相应项，自动使用期刊声明。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Total manuscript word count.",
+        "zh": "稿件总词数。"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Abbreviated manuscript title, up to 60 characters.",
+        "zh": "不超过60字符。"
+      }
+    },
+    "title_sl": {
+      "type": "string",
+      "label": {
+        "en": "Slovenian title",
+        "zh": "斯洛文尼亚语题名"
+      }
+    },
+    "abstract_method": {
+      "type": "string",
+      "label": {
+        "en": "Abstract methods heading",
+        "zh": "摘要方法标题"
+      },
+      "default": "Materials and methods",
+      "options": [
+        "Materials and methods",
+        "Patients and methods"
+      ],
+      "optionLabels": {
+        "Materials and methods": {
+          "en": "Materials and methods",
+          "zh": "材料和方法"
+        },
+        "Patients and methods": {
+          "en": "Patients and methods",
+          "zh": "患者和方法"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous line numbers for submission. Turn off only if needed for accessible export of long tables.",
+        "zh": "投稿连续行号；长表无障碍PDF可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "data-verification",
+    "reviewer-response",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent",
+    "consent-blind",
+    "slovenian-abstract",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "data-verification",
+      "reviewer-response"
+    ]
+  }
+}

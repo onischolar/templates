@@ -56,6 +56,8 @@
   let details()={
     title();signatures()
     if named{
+      if has(m("word_count")){field([Word count:],m("word_count"))}
+      if has(m("reference_count")){field([Number of references:],m("reference_count"))}
       part("conflict-of-interest",[Competing interests])
       part("funding",[Funding])
       part("reviewer-suggestions",[Suggested reviewers])

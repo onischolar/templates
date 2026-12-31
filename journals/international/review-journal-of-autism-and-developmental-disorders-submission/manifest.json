@@ -1,0 +1,185 @@
+{
+  "id": "review-journal-of-autism-and-developmental-disorders-submission",
+  "name": {
+    "en": "Review Journal of Autism and Developmental Disorders",
+    "zh": "自闭症与发育障碍综述期刊投稿稿"
+  },
+  "description": {
+    "en": "Review articles and concise narrative or systematic reviews for Review Journal of Autism and Developmental Disorders.",
+    "zh": "适用于 Review Journal of Autism and Developmental Disorders 的综述和简短叙述性、系统性综述。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Review Journal of Autism and Developmental Disorders — Submission guidelines",
+    "url": "https://link.springer.com/journal/40489/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "author-note"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title and abstract pages",
+          "zh": "题页和摘要页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Abstract and references for brief review proposal",
+          "zh": "简短综述预审摘要及书目"
+        },
+        "author-note": {
+          "en": "Separate Author Note",
+          "zh": "独立作者说明"
+        }
+      },
+      "description": {
+        "en": "Three submission files: named title and abstract pages, blinded manuscript with abstract, and separate Author Note. Abstract ≤120 words.",
+        "zh": "三份投稿文件：具名题页和摘要页、含匿名摘要的主稿、作者说明另交。摘要≤120词。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Suggested running head",
+        "zh": "建议短标题"
+      },
+      "description": {
+        "en": "Running head shown in title/body page header; use a concise shortened title.",
+        "zh": "填写简短题名，用于题页及正文页眉。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact postal address",
+        "zh": "校样联系人地址"
+      },
+      "description": {
+        "en": "Full mailing address for the author designated to review proofs.",
+        "zh": "填写负责核对校样作者的完整邮寄地址。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact telephone",
+        "zh": "校样联系人电话"
+      },
+      "description": {
+        "en": "Telephone number for the author designated to review proofs.",
+        "zh": "填写负责核对校样作者的联系电话。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "review",
+        "brief-narrative",
+        "brief-systematic"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "brief-narrative": {
+          "en": "Brief narrative review",
+          "zh": "简短叙述性综述"
+        },
+        "brief-systematic": {
+          "en": "Brief systematic review",
+          "zh": "简短系统综述"
+        }
+      },
+      "description": {
+        "en": "Review: normally 20–23 text pages. Brief: ≤2,500 words, at most two figures/tables; no supplementary material.",
+        "zh": "综述正文通常20–23页；简短综述至多2500词、合计2图表，不收补充资料。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "author-affiliation-changes",
+    "special-circumstances",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "group-authorship",
+      "author-affiliation-changes",
+      "special-circumstances"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "requires": "0.19.0"
+}

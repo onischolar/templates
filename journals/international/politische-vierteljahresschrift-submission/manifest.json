@@ -1,0 +1,164 @@
+{
+  "id": "politische-vierteljahresschrift-submission",
+  "name": {
+    "en": "Politische Vierteljahresschrift / German Political Science Quarterly",
+    "zh": "《德国政治科学季刊》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, Research Notes and literature reviews in German or English for Politische Vierteljahresschrift, with bilingual abstracts.",
+    "zh": "适用于《德国政治科学季刊》德语或英语研究论文、研究简报及文献综述，含双语摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "de-DE",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/politische-vierteljahresschrift-submission/citation.csl",
+  "reference": {
+    "label": "Politische Vierteljahresschrift – Hinweise für Autorinnen und Autoren",
+    "url": "https://link.springer.com/journal/11615/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords; supply a translation into the other language.",
+        "zh": "摘要150–250词，关键词4–6个；另填另一语种的译文。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "note",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article / Fachartikel",
+          "zh": "研究论文"
+        },
+        "note": {
+          "en": "Research Note",
+          "zh": "研究简报"
+        },
+        "review": {
+          "en": "Literature review / Literaturübersicht",
+          "zh": "文献综述"
+        }
+      },
+      "description": {
+        "en": "Research articles and reviews ≤9,000 words; Research Notes ≤5,000, including footnotes and excluding references.",
+        "zh": "研究论文及综述≤9千词；简报≤5千词，含脚注，不含参考文献。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "译文题名"
+      },
+      "description": {
+        "en": "English title for German manuscripts, or German title for English manuscripts.",
+        "zh": "德文稿填写英文题名，英文稿填写德文题名。"
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "description": {
+        "en": "4–6 keywords in the other language, separated by semicolons.",
+        "zh": "填写另一语种的4–6个关键词，用分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-de",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "code-availability"
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "ear-and-hearing-submission",
+  "name": {
+    "en": "Ear and Hearing",
+    "zh": "《耳与听力》投稿"
+  },
+  "description": {
+    "en": "Research articles, clinical trials, reviews, brief reports, perspectives and points of view for Ear and Hearing, with separate title page, disclosures, tables, figures and supplementary digital content.",
+    "zh": "适用于《耳与听力》的研究论文、临床试验、综述、简报、观点与展望投稿，支持独立题名页、声明、图表及数字补充资料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Ear and Hearing – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/eandh/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ear-and-hearing-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "The main manuscript has line and page numbers, figure legends, and no author-identifying declarations.",
+        "zh": "正式主稿含行号、页码和图题；作者身份声明另交。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "statements",
+        "abbreviations",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "statements": {
+          "en": "Acknowledgments and author contribution statement",
+          "zh": "致谢与作者贡献声明"
+        },
+        "abbreviations": {
+          "en": "List of abbreviations",
+          "zh": "缩略语表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Structured abstract 500 words (brief 150); narrative, view and perspective unstructured (perspective 150).",
+        "zh": "结构摘要500词（简报150）；叙述综述、观点和展望无结构（展望150）。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "trial",
+        "systematic",
+        "narrative",
+        "brief",
+        "point",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "trial": {
+          "en": "Clinical trial",
+          "zh": "临床试验"
+        },
+        "systematic": {
+          "en": "Systematic or scoping review/meta-analysis",
+          "zh": "系统或范围综述/荟萃分析"
+        },
+        "narrative": {
+          "en": "Narrative review",
+          "zh": "叙述综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "point": {
+          "en": "Point of view",
+          "zh": "观点"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "展望"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "en": "Reprint address",
+        "zh": "转载联络地址"
+      },
+      "description": {
+        "en": "Address for reprints, if different from correspondence.",
+        "zh": "与通讯地址不同时填写。"
+      }
+    },
+    "registration": {
+      "type": "string",
+      "label": {
+        "en": "Registration number",
+        "zh": "注册号"
+      },
+      "description": {
+        "en": "Trial or preregistration identifier, if applicable.",
+        "zh": "试验或预注册编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "open-practice",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "abbreviations",
+    "bibliography",
+    "reference-notes",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement",
+    "sdc-list"
+  ],
+  "review": {
+    "privateFields": [
+      "reprint_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "author-note",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "open-practice"
+    ]
+  }
+}

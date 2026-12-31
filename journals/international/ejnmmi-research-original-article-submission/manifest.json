@@ -1,0 +1,138 @@
+{
+  "id": "ejnmmi-research-original-article-submission",
+  "name": {
+    "en": "EJNMMI Research Original Article Submission",
+    "zh": "《EJNMMI Research》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for EJNMMI Research.",
+    "zh": "适用于 EJNMMI Research 原创研究投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ejnmmi-research-original-article-submission/references.csl",
+  "reference": {
+    "label": "EJNMMI Research Original Research Articles Guidelines",
+    "url": "https://link.springer.com/journal/13550/submission-guidelines/original-research-articles"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript includes all text and art. Supporting material exports separately or in the complete proof.",
+        "zh": "主稿包含正文及图表，补充文件独立导出或在完整核对稿查看。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "review-copy": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting file",
+          "zh": "独立补充文件"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Not applicable statements",
+        "zh": "不适用的声明"
+      },
+      "description": {
+        "en": "List statement names separated by semicolons, e.g. Funding; Consent for publication.",
+        "zh": "分号分隔不适用的声明名，例如 Funding; Consent for publication。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "anonymous-funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "declaration-of-generative-ai"
+    ]
+  },
+  "requires": "0.19.0"
+}

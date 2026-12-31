@@ -1,0 +1,181 @@
+{
+  "id": "journal-of-neuroimmune-pharmacology-submission",
+  "name": {
+    "en": "Journal of Neuroimmune Pharmacology",
+    "zh": "《神经免疫药理学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Neuroimmune Pharmacology original research, reviews, brief communications, perspectives and methods/protocol manuscripts.",
+    "zh": "适用于《神经免疫药理学杂志》研究、综述、简报、观点及方法和协议论文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-neuroimmune-pharmacology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Neuroimmune Pharmacology submission guidelines",
+    "url": "https://link.springer.com/journal/11481/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "description": {
+        "en": "Double-spaced manuscripts; required 8×4 cm graphical abstract with short title and ~50-word description, author guarantor(s).",
+        "zh": "双倍行距；必需8×4厘米图形摘要、短题和约50词说明；须注明论文保证人。"
+      }
+    },
+    "graphical_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Graphical abstract title",
+        "zh": "图形摘要题名"
+      },
+      "description": {
+        "en": "Short descriptive title for graphical abstract.",
+        "zh": "图形摘要的简短题名。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "perspective",
+        "protocol"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief communication",
+          "zh": "简报"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "protocol": {
+          "en": "Methods / protocol",
+          "zh": "方法和协议"
+        }
+      },
+      "description": {
+        "en": "Original/review usually 20–30 pages; brief ≤2,000 words, abstract ≤150, ≤2 figures/tables & 15 refs; perspective 8–12 pages.",
+        "zh": "原创/综述通常20–30页；简报≤2000词、摘要≤150、≤2图表及15文献；观点8–12页。"
+      }
+    },
+    "guarantors": {
+      "type": "string",
+      "label": {
+        "en": "Guarantor(s)",
+        "zh": "论文保证人"
+      },
+      "default": "",
+      "description": {
+        "en": "Name(s) of author(s) responsible for the integrity of the whole work.",
+        "zh": "对论文整体研究诚信承担责任的作者姓名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

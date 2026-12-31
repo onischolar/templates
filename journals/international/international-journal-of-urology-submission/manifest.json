@@ -1,0 +1,336 @@
+{
+  "id": "international-journal-of-urology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《国际泌尿学杂志》投稿稿",
+    "en": "International Journal of Urology Submission"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Urology 的原创、综述、泌尿学札记、通讯及特约稿件。",
+    "en": "Original, review, urological note, correspondence and invited manuscripts for International Journal of Urology."
+  },
+  "reference": {
+    "label": "International Journal of Urology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14422042/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿含图表，修订稿及独立图表、说明、补材可分别导出。",
+        "en": "Initial manuscript includes artwork; export revision, separate artwork, captions or supporting information as needed."
+      },
+      "options": [
+        "initial",
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "initial": {
+          "zh": "初投稿（含图表）",
+          "en": "Initial complete manuscript"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic-review",
+        "urological-note",
+        "letter",
+        "perspective",
+        "editorial-comment",
+        "editorial",
+        "guideline",
+        "meeting-report"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "urological-note": {
+          "zh": "泌尿学札记",
+          "en": "Urological note"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to editor"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "editorial-comment": {
+          "zh": "编辑评论",
+          "en": "Editorial comment"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "guideline": {
+          "zh": "指南",
+          "en": "Guideline / consensus"
+        },
+        "meeting-report": {
+          "zh": "会议报告",
+          "en": "Meeting report"
+        }
+      },
+      "description": {
+        "zh": "原创摘要为四段；札记、来信、观点和社论不排摘要。",
+        "en": "Original articles require four-part abstracts; notes, letters, perspectives and editorials have no abstract."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "40字符以内，例如 Urological outcomes。",
+        "en": "Under 40 characters, e.g. Urological outcomes."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Facsimile"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author facsimile number."
+      }
+    },
+    "journal_field": {
+      "type": "string",
+      "label": {
+        "zh": "投稿学科",
+        "en": "Journal field"
+      },
+      "description": {
+        "zh": "如 Prostate Cancer 或 Urinary Stone。",
+        "en": "E.g. Prostate Cancer or Urinary Stone."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "group-authorship",
+    "group-members",
+    "conclusion",
+    "consent-publication",
+    "consent-publication-blind",
+    "permissions",
+    "animal-studies",
+    "animal-studies-blind",
+    "supplementary-legends",
+    "registry-statement",
+    "registry-statement-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "group-authorship",
+      "group-members",
+      "consent-publication",
+      "animal-studies",
+      "registry-statement"
+    ]
+  }
+}

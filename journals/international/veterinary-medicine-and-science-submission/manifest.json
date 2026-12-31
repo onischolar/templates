@@ -1,0 +1,329 @@
+{
+  "id": "veterinary-medicine-and-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Veterinary Medicine and Science Manuscript",
+    "zh": "《兽医学与科学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews, veterinary case reports, opinion and related submissions for Veterinary Medicine and Science.",
+    "zh": "适用于《兽医学与科学》的原创论文、综述、兽医病例、观点等投稿稿。"
+  },
+  "reference": {
+    "label": "Veterinary Medicine and Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20531095/homepage/forauthors.html"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main places tables and legends after references, then appendices. Export figures, graphical abstract and supporting files separately.",
+        "zh": "主稿文献后排表、图题及附录；图、图形摘要及补材单导。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "graphical-summary",
+        "graphical-image"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "graphical-summary": {
+          "en": "Graphical abstract text",
+          "zh": "图形摘要文字"
+        },
+        "graphical-image": {
+          "en": "Graphical abstract image",
+          "zh": "图形摘要图片"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "invited-review",
+        "case",
+        "opinion",
+        "editorial",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "invited-review": {
+          "en": "Invited review",
+          "zh": "约稿综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "观点"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评述"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "来信"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original research uses a five-part abstract; other article types may use a standard abstract.",
+        "zh": "原创研究用五段摘要；其他用普通摘要。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title of fewer than 40 characters.",
+        "zh": "短标题少于40字符。"
+      }
+    },
+    "research_category": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Research category",
+        "zh": "研究类别"
+      },
+      "description": {
+        "en": "Select the subject category required on the title page.",
+        "zh": "选择题名页必列的研究类别。"
+      },
+      "options": [
+        "unspecified",
+        "cats",
+        "dogs",
+        "equine",
+        "exotics",
+        "fish",
+        "other",
+        "pigs",
+        "poultry",
+        "reptiles",
+        "rodents",
+        "ruminants",
+        "education",
+        "zoo"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Select category",
+          "zh": "选择类别"
+        },
+        "cats": {
+          "en": "Cats",
+          "zh": "猫"
+        },
+        "dogs": {
+          "en": "Dogs",
+          "zh": "犬"
+        },
+        "equine": {
+          "en": "Equine",
+          "zh": "马属"
+        },
+        "exotics": {
+          "en": "Exotics",
+          "zh": "异宠"
+        },
+        "fish": {
+          "en": "Fish",
+          "zh": "鱼"
+        },
+        "other": {
+          "en": "Other",
+          "zh": "其他"
+        },
+        "pigs": {
+          "en": "Pigs",
+          "zh": "猪"
+        },
+        "poultry": {
+          "en": "Poultry",
+          "zh": "家禽"
+        },
+        "reptiles": {
+          "en": "Reptiles",
+          "zh": "爬行动物"
+        },
+        "rodents": {
+          "en": "Rodents",
+          "zh": "啮齿动物"
+        },
+        "ruminants": {
+          "en": "Ruminants",
+          "zh": "反刍动物"
+        },
+        "education": {
+          "en": "Veterinary education",
+          "zh": "兽医教育"
+        },
+        "zoo": {
+          "en": "Zoo animals",
+          "zh": "动物园动物"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "objectives",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "permission-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "suggested-reviewers",
+    "graphical-abstract-text",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "suggested-reviewers"
+    ]
+  }
+}

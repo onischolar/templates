@@ -1,0 +1,313 @@
+{
+  "id": "journal-of-clinical-research-in-pediatric-endocrinology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Clinical Research in Pediatric Endocrinology Manuscript",
+    "zh": "《儿科内分泌临床研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research and other clinical manuscript formats for Journal of Clinical Research in Pediatric Endocrinology, with separate title page, abstract, references and display files.",
+    "zh": "适用于该刊研究及临床稿型，支持独立题页及文末图表。"
+  },
+  "reference": {
+    "label": "Journal of Clinical Research in Pediatric Endocrinology Instructions for Authors",
+    "url": "https://jcrpe.org/instructions-to-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-clinical-research-in-pediatric-endocrinology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Separate title page; main includes abstract, references, tables and figure legends on separate sections.",
+        "zh": "独立题页；主稿摘要、文献、表格和图说明分节。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "short-communication",
+        "brief-report",
+        "review",
+        "case-report",
+        "consensus",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original",
+          "zh": "原创研究"
+        },
+        "short-communication": {
+          "en": "Short Communication",
+          "zh": "短通讯"
+        },
+        "brief-report": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "consensus": {
+          "en": "Consensus",
+          "zh": "共识声明"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title, at most 40 characters.",
+        "zh": "短题名最多40字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Exclude abstract, legends, references.",
+        "zh": "不含摘要、图说明和文献。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图件数量"
+      },
+      "description": {
+        "en": "Total number of figures.",
+        "zh": "图件总数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Total number of tables.",
+        "zh": "表格总数。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通讯作者传真。"
+      }
+    },
+    "reprint_contact": {
+      "type": "string",
+      "label": {
+        "en": "Reprint contact",
+        "zh": "重印联系"
+      },
+      "description": {
+        "en": "Name and mailing address for reprint requests.",
+        "zh": "重印申请联系人及邮寄地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "key-known",
+    "key-adds",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "prior-presentation",
+    "study-limitations"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone",
+      "correspondence_fax",
+      "reprint_contact"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "prior-presentation"
+    ]
+  }
+}

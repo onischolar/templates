@@ -1,0 +1,106 @@
+{
+  "id": "word-ila-submission",
+  "name": {
+    "en": "WORD manuscript",
+    "zh": "《WORD语言学期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for WORD, the Journal of the International Linguistic Association, following its 2026 style sheet.",
+    "zh": "适用于国际语言学学会《WORD》研究稿件，遵循2026年版式规范。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "WORD Style Sheet (2026)",
+    "url": "https://www.ilaword.org/word/materials/WORD_style_sheet.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/word-ila-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main manuscript, named title page or complete manuscript. Abstract approx. 200 words.",
+        "zh": "主稿、具名题名页或完整稿；摘要约200词。"
+      },
+      "options": [
+        "submission",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-disclosure",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "bibliography",
+    "author-details",
+    "author-note",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "figure-legends",
+    "table-legends",
+    "notes",
+    "archival-sources",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "author-details",
+      "author-note",
+      "ai-methods",
+      "biography",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "journal-of-medical-imaging-and-radiation-sciences-manuscript-submission",
+  "name": {
+    "zh": "《医学影像与放射科学杂志》投稿稿",
+    "en": "Journal of Medical Imaging and Radiation Sciences Manuscript"
+  },
+  "description": {
+    "zh": "适用于《医学影像与放射科学杂志》英文原著、系统综述、范围综述和实践创新投稿。",
+    "en": "English original research, systematic and scoping reviews, and practice innovations for the Journal of Medical Imaging and Radiation Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of Medical Imaging and Radiation Sciences — Instructions for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-medical-imaging-and-radiation-sciences/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, figures, tables, legends, supplement, declarations, cover letter or complete manuscript.",
+        "zh": "主稿、题页、图件、表格、图题、补材、声明、投稿信或完整稿。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "disclosures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "disclosures": {
+          "zh": "独立声明",
+          "en": "Declarations"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Research 4,000 words; reviews 5,000; practice innovation 3,000. Reviews include their type in the title.",
+        "zh": "原著4000词、综述5000词、实践创新3000词；综述题名须包含综述类型。"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Systematic Review",
+        "Scoping Review",
+        "Practice Innovation"
+      ],
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "taxonomy_terms": {
+      "type": "string",
+      "label": {
+        "zh": "分类词",
+        "en": "Taxonomy terms"
+      },
+      "description": {
+        "zh": "至少两个医学分类词，用分号分隔。",
+        "en": "At least two medical taxonomy terms, separated by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "plain-language-summary",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "author-information"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

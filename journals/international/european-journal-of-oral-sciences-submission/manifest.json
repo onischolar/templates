@@ -1,0 +1,241 @@
+{
+  "id": "european-journal-of-oral-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "European Journal of Oral Sciences Manuscript",
+    "zh": "《欧洲口腔科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, focused review and short communication manuscripts for European Journal of Oral Sciences.",
+    "zh": "适用于《欧洲口腔科学杂志》的原创研究、综述、专题综述和短篇通讯。"
+  },
+  "reference": {
+    "label": "European Journal of Oral Sciences Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000722/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-oral-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript includes a final figure-legend page; figures, tables and supplementary files have independent outputs.",
+        "zh": "主稿末页含图题清单；图、表及补材独立导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "focused",
+        "short",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "focused": {
+          "en": "Focused review",
+          "zh": "专题综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短篇通讯"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Research uses Introduction, Material and Methods, Results and Discussion; reviews and short communications may use other headings.",
+        "zh": "研究稿用引言、材料方法、结果、讨论；综述和短篇通讯可用其他标题。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title of no more than 40 characters, including spaces.",
+        "zh": "短标题不超过40个字符（含空格）。"
+      }
+    },
+    "citation_authors": {
+      "type": "string",
+      "label": {
+        "en": "Citation author list",
+        "zh": "引文作者名"
+      },
+      "description": {
+        "en": "Surname and initials in citation order, e.g. Bohr N, Einstein A. Overrides the automatically abbreviated list.",
+        "zh": "按引文顺序写姓及名首字母，如 Bohr N, Einstein A。可覆盖自动缩写。"
+      }
+    },
+    "reprint_contact": {
+      "type": "string",
+      "label": {
+        "en": "Reprint contact",
+        "zh": "重印联系人"
+      },
+      "description": {
+        "en": "One professional contact, including name, institutional postal address and email.",
+        "zh": "一位联系人姓名、机构邮址及邮箱。"
+      }
+    },
+    "preprint_url": {
+      "type": "string",
+      "label": {
+        "en": "Preprint link",
+        "zh": "预印本链接"
+      },
+      "description": {
+        "en": "Link to the publicly posted preprint, if relevant.",
+        "zh": "如有预印本，填写其链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "citation_authors",
+      "reprint_contact",
+      "preprint_url"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "ai-declaration",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

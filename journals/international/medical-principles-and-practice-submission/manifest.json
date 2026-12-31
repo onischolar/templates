@@ -1,0 +1,377 @@
+{
+  "id": "medical-principles-and-practice-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《医学原理与实践》投稿稿",
+    "en": "Medical Principles and Practice Submission"
+  },
+  "description": {
+    "zh": "适用于 Medical Principles and Practice 的临床及实验研究、综述、系统综述、简报和来信。",
+    "en": "Clinical and laboratory investigations, reviews, systematic reviews, brief reports and letters for Medical Principles and Practice."
+  },
+  "reference": {
+    "label": "Medical Principles and Practice Author Guidelines",
+    "url": "https://academic.oup.com/MPP/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-principles-and-practice-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Choose main, revised manuscript, separate title page and statements, graphics, or supporting material. Anonymity switch controls identities.",
+        "zh": "选择主稿、修订稿、题名页与声明、图件或补材料；匿名开关仅控制署名及私有内容。"
+      },
+      "options": [
+        "initial",
+        "revision",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "initial": {
+          "zh": "初投稿（含图表）",
+          "en": "Initial complete manuscript"
+        },
+        "revision": {
+          "zh": "独立图件主稿",
+          "en": "Main with separate artwork"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "en": "Trial registry and registration number; shown in named ethics statement, withheld for anonymous review.",
+        "zh": "注册名称及编号；在具名伦理声明中印出，匿名时隐藏。"
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "clinical",
+      "options": [
+        "clinical",
+        "laboratory",
+        "review",
+        "systematic-review",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "en": "Clinical investigation",
+          "zh": "临床研究"
+        },
+        "laboratory": {
+          "en": "Laboratory investigation",
+          "zh": "实验研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Research and reviews normally 5000 words; brief reports 3000; letters 1000. Research abstract 250 words.",
+        "zh": "研究与综述通常5000词，简报3000、来信1000；研究摘要250词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40字符的短题名。",
+        "en": "Running title, no more than 40 characters."
+      }
+    },
+    "equal_role": {
+      "type": "string",
+      "label": {
+        "zh": "同贡作者角色",
+        "en": "Equal contribution role"
+      },
+      "options": [
+        "dual-first",
+        "co-senior"
+      ],
+      "optionLabels": {
+        "dual-first": {
+          "zh": "共同第一作者",
+          "en": "Dual first authors"
+        },
+        "co-senior": {
+          "zh": "共同资深作者",
+          "en": "Co-senior authors"
+        }
+      },
+      "default": "dual-first",
+      "description": {
+        "zh": "勾选同等贡献的两位作者共同承担的角色。",
+        "en": "Role of the two authors marked as contributing equally."
+      }
+    },
+    "abstract_label": {
+      "type": "string",
+      "label": {
+        "zh": "摘要首栏",
+        "en": "First abstract heading"
+      },
+      "options": [
+        "Introduction",
+        "Objective",
+        "Objectives"
+      ],
+      "default": "Introduction",
+      "optionLabels": {
+        "Introduction": {
+          "en": "Introduction",
+          "zh": "Introduction"
+        },
+        "Objective": {
+          "en": "Objective",
+          "zh": "Objective"
+        },
+        "Objectives": {
+          "en": "Objectives",
+          "zh": "Objectives"
+        }
+      },
+      "description": {
+        "en": "Current linked Word uses Introduction; recent research also uses Objective or Objectives.",
+        "zh": "官方Word用Introduction，近期原刊也使用Objective或Objectives。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "未获得研究资助时勾选。",
+        "en": "Select when no funding was received."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "conclusion",
+    "consent-publication",
+    "consent-publication-blind",
+    "limitations",
+    "supplement-description",
+    "lay-summary",
+    "graphical-abstract",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "data-identifier",
+    "reporting-checklist",
+    "highlights",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "consent-publication",
+      "ai-methods"
+    ]
+  }
+}

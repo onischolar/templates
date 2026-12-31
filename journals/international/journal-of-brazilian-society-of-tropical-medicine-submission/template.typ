@@ -196,6 +196,21 @@
     if mode=="review-copy"{part("author-contributions",[Authors’ contributions])}
   }
   let declaration()=if named{title-line();author-line();part("author-declaration",[Author declaration]);part("cover-letter",[Cover letter])}
+  let body-with-ethics()={
+    let b=slot("body")
+    let parts=b.at("children",default:(b,))
+    let method(n)=n.func()==heading and lower(number-text(n.body)) in ("methods","materials and methods","material and methods","methodology","métodos","materiais e métodos","material e métodos","metodologia")
+    let has-method=parts.any(method)
+    let done=false
+    for e in parts{
+      if not has-method and not done and has("ethics-statement") and e.func()==heading and lower(number-text(e.body)) in ("results","discussion","resultados","discussão"){
+        heading(numbering:none,tr("Methods","Métodos"));heading(level:2,numbering:none,tr("Ethical Considerations","Considerações éticas"));slot("ethics-statement");done=true
+      }
+      e
+      if not done and has("ethics-statement") and method(e){heading(level:2,numbering:none,tr("Ethical Considerations","Considerações éticas"));slot("ethics-statement");done=true}
+    }
+    if not done and has("ethics-statement"){heading(numbering:none,tr("Methods","Métodos"));heading(level:2,numbering:none,tr("Ethical Considerations","Considerações éticas"));slot("ethics-statement")}
+  }
   let inline-notes(content)={
     show footnote:f=>context {pdf.artifact([#metadata(f.location())<export-hidden-note>]); [ (#f.body)]}
     content
@@ -218,11 +233,10 @@
     abstracts()
     part("abbreviations",[Abbreviations])
     if mode=="manuscript"{
-      inline-notes(source-art({slot("body");slot("tables");slot("figures");appendix()},inline-cues:true))
+      inline-notes(source-art({body-with-ethics();slot("tables");slot("figures");appendix()},inline-cues:true))
     }else{
-      inline-notes({slot("body");part("tables",[Tables]);part("figures",[Figures]);appendix()})
+      inline-notes({body-with-ethics();part("tables",[Tables]);part("figures",[Figures]);appendix()})
     }
-    part("ethics-statement",tr("Ethics approval","Aprovação ética"))
     part("data-availability",tr("Data Availability Statement","Disponibilidade dos dados"))
     part("ai-disclosure",[Declaration of the use of generative AI and AI-assisted technologies in the writing process])
     if mode=="review-copy" and named{part("acknowledgements",[Acknowledgments])}else{part("acknowledgements-blind",[Acknowledgments]);part("competing-interests-blind",[Conflict of interest]);part("funding-blind",[Financial support])}

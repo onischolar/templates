@@ -1,0 +1,223 @@
+{
+  "id": "lasers-in-surgery-and-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Lasers in Surgery and Medicine Manuscript",
+    "zh": "《外科与医学激光》投稿稿"
+  },
+  "description": {
+    "en": "Original reports, reviews, invited case reports and letters for Lasers in Surgery and Medicine, using the journal’s revision format.",
+    "zh": "适用于《外科与医学激光》的原创报告、综述、约稿病例及来信，按修订稿规范排版。"
+  },
+  "reference": {
+    "label": "Lasers in Surgery and Medicine Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969101/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript: tables after references, legends before appendices. Separate title page, figures and supporting files available.",
+        "zh": "主稿表格在参考文献后、图题在附录前；可单导题页、图及补材。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "case",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original report",
+          "zh": "原创报告"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Invited case report",
+          "zh": "约稿病例"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "读者来信"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original/review use a four-part abstract and 3–5 Key Findings; case reports are by invitation.",
+        "zh": "原创和综述四段摘要及3–5项关键发现；病例报告仅约稿。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title of fewer than 40 characters.",
+        "zh": "短标题少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "key-findings",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "permission-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "suggested-reviewers"
+    ]
+  }
+}

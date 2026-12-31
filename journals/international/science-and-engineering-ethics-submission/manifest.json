@@ -1,0 +1,132 @@
+{
+  "id": "science-and-engineering-ethics-submission",
+  "name": {
+    "en": "Science and Engineering Ethics manuscript",
+    "zh": "《科学与工程伦理学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles and commentaries for Science and Engineering Ethics, with APA 7 references and double-blind review title page.",
+    "zh": "适用于 Science and Engineering Ethics 的原创文章与评论投稿稿，支持APA 7引文和双盲评审题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-and-engineering-ethics-submission/citation.csl",
+  "reference": {
+    "label": "Science and Engineering Ethics Instructions for Authors",
+    "url": "https://link.springer.com/journal/11948/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, unstructured; 4–6 keywords. Title page contains authors, acknowledgements, disclosures and funding.",
+        "zh": "非结构式摘要150–250词，关键词4–6个；题页包含作者、致谢、声明及基金。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original Article",
+      "setup": true,
+      "options": [
+        "Original Article",
+        "Commentary"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "原创文章"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Original Article (including review): up to 10,000 words. Commentary: up to 3,000. Both count footnotes and exclude references.",
+        "zh": "原创文章（含综述）最多10000词；评论最多3000词。均含脚注，不含参考文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

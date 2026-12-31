@@ -1,0 +1,206 @@
+{
+  "id": "journal-of-policy-and-practice-in-intellectual-disabilities-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal of Policy and Practice in Intellectual Disabilities Manuscript",
+    "zh": "《智力障碍政策与实践杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, brief reports, hypothesis or position papers, and book reviews for Journal of Policy and Practice in Intellectual Disabilities.",
+    "zh": "适用于《智力障碍政策与实践杂志》的研究、简报、观点和书评。"
+  },
+  "reference": {
+    "label": "Journal of Policy and Practice in Intellectual Disabilities Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17411130/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Blind main: anonymise self-citations as Author, date and omit their reference entries. Export the named title page separately.",
+        "zh": "匿名主稿将自引改为 Author, date 并从文献表移除；具名题页另导。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "position",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "position": {
+          "en": "Hypothesis / position paper",
+          "zh": "假设或观点"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": {
+        "en": "Research ≤6000 words, brief/position ≤3000 including references and displays, book reviews ≤500.",
+        "zh": "研究6000词、简报/观点3000词（含文献图表）；书评500词。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title for the title page and manuscript.",
+        "zh": "题页和正文首页短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "suggested-reviewers"
+    ]
+  }
+}

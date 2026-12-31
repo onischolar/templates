@@ -1,0 +1,252 @@
+{
+  "id": "journal-of-venomous-animals-and-toxins-including-tropical-diseases-manuscript-submission",
+  "name": {
+    "zh": "《有毒动物与毒素及热带疾病杂志》投稿稿",
+    "en": "Journal of Venomous Animals and Toxins including Tropical Diseases Manuscript"
+  },
+  "description": {
+    "zh": "适用于《有毒动物与毒素及热带疾病杂志》英文原著、短篇、综述、病例及通信投稿。",
+    "en": "Research, short reports, reviews, case reports and letters submitted to Journal of Venomous Animals and Toxins including Tropical Diseases."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-venomous-animals-and-toxins-including-tropical-diseases-manuscript-submission/references.csl",
+  "reference": {
+    "label": "JVATiTD — Guide for Authors",
+    "url": "https://www.jvat.org/index.php/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、完整稿、图件、表格、图题、附加文件或投稿信。",
+        "en": "Main, title page, complete manuscript, figures, tables, captions, additional files or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "选择投稿类型。摘要最多300词、关键词4–10个。",
+        "en": "Choose article type. Abstract up to 300 words and 4–10 keywords."
+      },
+      "default": "Research",
+      "options": [
+        "Research",
+        "Short Report",
+        "Review",
+        "Case Report",
+        "Letter to Editor"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "团体作者",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "研究团队或协作组名称。",
+        "en": "Name of the collaborative research group."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿正文连续行号。",
+        "en": "Continuous line numbers in the manuscript."
+      }
+    },
+    "large_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "表格集中排文末",
+        "en": "Tables at end"
+      },
+      "default": false,
+      "description": {
+        "zh": "含较大表格时将表格集中排正文文件末尾。",
+        "en": "For large tables, place tables together at the end of the manuscript."
+      }
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理审批不适用",
+        "en": "Ethics not applicable"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅研究未涉及人或动物数据时选择。",
+        "en": "Select when no human or animal data were used."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "ai-methods",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "bibliography",
+    "consortium-authors",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "consortium-authors"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author"
+    ]
+  }
+}

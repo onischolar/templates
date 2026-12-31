@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-futures-markets-submission",
+  "name": {
+    "en": "Journal of Futures Markets submission",
+    "zh": "《期货市场杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Futures Markets research manuscripts with a separate title page, plain language summary, optional inline figures, legends and supporting exports.",
+    "zh": "适用于《期货市场杂志》研究稿，支持独立题名页、通俗摘要、图件编排和补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Futures Markets Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969934/homepage/ForAuthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Separate supporting information",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research manuscript, separate title page, cover letter, graphics and supporting information.",
+        "zh": "研究主稿、独立题名页、投稿信、图件和补充材料。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures",
+          "zh": "正文图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "图件另交"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "plain-language-summary",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "graphical-abstract",
+    "cover-letter",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "permission"
+    ],
+    "privateFields": [
+      "running_title"
+    ]
+  }
+}

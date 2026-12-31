@@ -4,6 +4,9 @@
   show: oni-academic-defaults
   let s(k) = slots.at(if meta.is_blind and k in ("data-availability","ethics-statement","funding","consent","ai-declaration","competing-interests") {k+"-blind"} else {k}, default: [])
   let g(k, d: "") = meta.at(k, default: d)
+  let profile=g("journal_profile",d:"gene-therapy")
+  let bmt=profile=="bone-marrow-transplantation"
+  let gi=profile=="genes-immunity"
   let has(x) = x not in (none, "", [], (), [ ])
   let a = if meta.is_blind { () } else { meta.authors }
   set document(title: if has(meta.title) { meta.title } else { "Manuscript" }, author: a.map(x => x.name))
@@ -44,9 +47,16 @@
       if a.any(x=>x.at("equal_contribution",default:false)){block([#text("*") These authors contributed equally to this work.])}
     }
     contact()
+    if gi and has(g("running_title")){block([#strong[Running title:] #g("running_title")])}
+    if bmt{
+      heading(numbering:none)[Competing interests]
+      if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{[The authors declare no competing interests.]}
+      heading(numbering:none)[Funding]
+      if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[No specific funding was received.]}
+    }
   }
   set page(paper:"a4",margin:3cm,numbering:"1",number-align:center)
-  set text(font:("Arial","Helvetica")+latin-sans,hyphenate:false,size:12pt,top-edge:.85em,bottom-edge:-.15em)
+  set text(font:if bmt or gi{latin-sans}else{("Arial","Helvetica")+latin-sans},hyphenate:false,size:12pt,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -219,11 +229,13 @@
       heading(numbering:none)[Author Contributions]
       s("author-contributions")
     }
-    heading(numbering:none)[Funding]
-    if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[No specific funding was received.]}
+    if not bmt{
+      heading(numbering:none)[Funding]
+      if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[No specific funding was received.]}
+    }
     heading(numbering:none)[Ethical Approval]
     s("ethics-statement")
-    competing()
+    if not bmt{competing()}
     if part=="main"{
       context if query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none)[Figure legends];separate-art(image,legends:true);s("figure-legends")}
       if has(s("graphical-abstract")) or has(s("graphical-summary")){block([The graphical abstract is supplied separately.])}

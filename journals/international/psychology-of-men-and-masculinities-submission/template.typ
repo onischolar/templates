@@ -114,13 +114,24 @@
     let k=p.position(x=>x.func()==heading and x.body in ([Discussion],[DISCUSSION],[General Discussion]))
     let end=if k==none{p.len()}else{range(k+1,p.len()).find(j=>p.at(j).func()==heading and p.at(j).at("depth",default:1)==1)}
     let stop=if end==none{p.len()}else{end}
-    bodyflow(p.slice(0,stop).join())
+    let ai=s("ai-declaration")
+    let method=p.position(x=>x.func()==heading and lower(number-text(x.body)).contains("method"))
+    let early=p.slice(0,stop)
+    if has(ai) and method!=none and method < stop{
+      bodyflow(early.slice(0,method+1).join())
+      block([*AI disclosure:* #ai])
+      bodyflow(early.slice(method+1).join())
+    }else if has(ai){
+      heading(numbering:none)[Method]
+      block([*AI disclosure:* #ai])
+      bodyflow(early.join())
+    }else{bodyflow(early.join())}
     if available("constraints-on-generality"){heading(level:2,numbering:none)[Constraints on Generality];s("constraints-on-generality")}
     bodyflow(p.slice(stop).join())
   }
   s("tables");s("figures")
   sect("Ethics statement","ethics");sect("Informed consent","consent-participate")
-  if not named{sect("Data availability","data-availability")};sect("AI disclosure","ai-declaration")
+  if not named{sect("Data availability","data-availability")}
   refs();appendix()
   if mode=="complete"{
     sect("Supplementary material","supplement");if available("code"){pagebreak(weak:true);codeblock()}

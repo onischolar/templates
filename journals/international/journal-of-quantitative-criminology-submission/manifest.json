@@ -1,0 +1,192 @@
+{
+  "id": "journal-of-quantitative-criminology-submission",
+  "name": {
+    "en": "Journal of Quantitative Criminology",
+    "zh": "《定量犯罪学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of Quantitative Criminology and Trends in Organized Crime.",
+    "zh": "适用于 Journal of Quantitative Criminology 与 Trends in Organized Crime 研究论文投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-quantitative-criminology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Quantitative Criminology submission guidelines",
+    "url": "https://link.springer.com/journal/10940/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Title page and submission manuscript. Separate supplementary material. Figures and tables inline.",
+        "zh": "题名页、投稿正文与独立补材；图表正文内排。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "jqc",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "jqc",
+        "toc"
+      ],
+      "optionLabels": {
+        "jqc": {
+          "en": "Journal of Quantitative Criminology",
+          "zh": "定量犯罪学杂志"
+        },
+        "toc": {
+          "en": "Trends in Organized Crime",
+          "zh": "有组织犯罪趋势"
+        }
+      },
+      "description": {
+        "en": "JQC: 250-word structured abstract, 4–5 keywords, numbered sections. TOC: 150–250 words (up to 450 if needed), 4–6 keywords.",
+        "zh": "JQC结构摘要≤250词、4–5关键词、章节编号；TOC摘要150–250词（需要时≤450）、4–6关键词。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Suggested running head",
+        "zh": "建议短题"
+      },
+      "description": {
+        "en": "JQC: fewer than 80 characters including spaces.",
+        "zh": "JQC短题少于80字符（含空格）。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact postal address",
+        "zh": "校样联系人邮址"
+      },
+      "description": {
+        "en": "JQC: complete mailing address for the author reviewing proofs.",
+        "zh": "JQC校样联系人完整邮寄地址。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact telephone",
+        "zh": "校样联系人电话"
+      },
+      "description": {
+        "en": "JQC: phone number of the author reviewing proofs.",
+        "zh": "JQC校样联系人联系电话。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

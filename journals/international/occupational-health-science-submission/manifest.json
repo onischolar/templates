@@ -1,0 +1,161 @@
+{
+  "id": "occupational-health-science-submission",
+  "name": {
+    "en": "Occupational Health Science",
+    "zh": "职业健康科学期刊投稿稿"
+  },
+  "description": {
+    "en": "Review, empirical, brief, practitioner and alternative-format submissions for Occupational Health Science with separate title page.",
+    "zh": "适用于 Occupational Health Science 的综述、实证研究、简报、实务报告及其他稿型。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Occupational Health Science — Submission guidelines",
+    "url": "https://link.springer.com/journal/41542/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "APA 7, title-page Funding and Competing interests. Recommended body words: review/empirical/alternative 6–7k; brief/practitioner 3k.",
+        "zh": "APA7，题名页基金与竞争利益必填。正文建议：综述/实证/其他6–7千词；简报/实务3千词。"
+      }
+    },
+    "ethics_scope": {
+      "type": "string",
+      "default": "none",
+      "label": {
+        "en": "Research participants",
+        "zh": "研究对象"
+      },
+      "options": [
+        "none",
+        "human",
+        "animal",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "en": "No human or animal subjects",
+          "zh": "不涉及人或动物"
+        },
+        "human": {
+          "en": "Human subjects",
+          "zh": "人体研究"
+        },
+        "animal": {
+          "en": "Animal subjects",
+          "zh": "动物研究"
+        },
+        "both": {
+          "en": "Human and animal subjects",
+          "zh": "人及动物研究"
+        }
+      },
+      "description": {
+        "en": "Human or animal studies require ethics approval or exemption. Human studies also require consent to participate.",
+        "zh": "涉及人或动物的研究须有伦理批准或豁免；人体研究还须声明参与同意。"
+      }
+    },
+    "identifiable_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Identifiable participant data",
+        "zh": "可辨识个体资料"
+      },
+      "description": {
+        "en": "Enable when identifiable participant details, images or videos require consent for publication.",
+        "zh": "若稿中有须经同意发表的可辨识个体信息、图像或视频，启用。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

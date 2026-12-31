@@ -1,0 +1,171 @@
+{
+  "id": "journal-of-refractive-surgery-submission",
+  "name": {
+    "en": "Journal of Refractive Surgery",
+    "zh": "《屈光手术杂志》投稿"
+  },
+  "description": {
+    "en": "Research, biomechanics, review, therapeutic refractive surgery, translational science and brief reports for Journal of Refractive Surgery.",
+    "zh": "适用于《屈光手术杂志》的研究、生物力学、综述、治疗性屈光手术、转化研究和报告。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Refractive Surgery – Information for Authors",
+    "url": "https://journals.healio.com/journal/jrs/information-for-authors"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main file includes title page, body, references, figure captions and final tables; original figures upload separately.",
+        "zh": "主稿含题名页、正文、参考、图题及文末表；原始图件另交。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research abstract 250 words; case/technique report 150 words. Use Case Report or Surgical Technique heading for reports.",
+        "zh": "研究摘要250词；病例/技术报告150词，正文采用Case Report或Surgical Technique标题。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "biomechanics",
+        "review",
+        "therapeutic",
+        "translational",
+        "case",
+        "technique"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "biomechanics": {
+          "en": "Biomechanics",
+          "zh": "生物力学"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "therapeutic": {
+          "en": "Therapeutic refractive surgery",
+          "zh": "治疗性屈光手术"
+        },
+        "translational": {
+          "en": "Translational science",
+          "zh": "转化研究"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "technique": {
+          "en": "Surgical technique report",
+          "zh": "手术技术报告"
+        }
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Up to three academic degrees per author; separate authors with semicolons.",
+        "zh": "每位作者最多三个学位缩写；作者之间以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "disclaimers",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "author-note",
+      "disclaimers",
+      "data-availability",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

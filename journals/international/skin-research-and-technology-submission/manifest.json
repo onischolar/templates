@@ -1,0 +1,330 @@
+{
+  "id": "skin-research-and-technology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《皮肤研究与技术》投稿稿",
+    "en": "Skin Research and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于 Skin Research and Technology 的研究论文、综述、系统综述、荟萃分析及病例报告。",
+    "en": "Original articles, reviews, systematic reviews, meta-analyses and case reports for Skin Research and Technology."
+  },
+  "reference": {
+    "label": "Skin Research and Technology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000846/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含正文图表；独立补充材料含附录，完整核对稿可看全部。",
+        "en": "Main includes artwork; appendices and supplements have a separate export. Complete proof includes all material."
+      },
+      "options": [
+        "initial",
+        "revision",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "initial": {
+          "zh": "初投稿（含图表）",
+          "en": "Initial complete manuscript"
+        },
+        "revision": {
+          "zh": "独立图件主稿",
+          "en": "Main with separate artwork"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic-review",
+        "meta-analysis",
+        "case",
+        "invited-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "meta-analysis": {
+          "en": "Systematic review and meta-analysis",
+          "zh": "系统综述与荟萃分析"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "invited-review": {
+          "en": "Invited review",
+          "zh": "邀请综述"
+        }
+      },
+      "description": {
+        "zh": "研究摘要分段至多300词；综述至多250词；关键词4–10个。",
+        "en": "Original article structured abstract up to 300 words; review up to 250; 4–10 keywords."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40字符的短题名。",
+        "en": "Running title, no more than 40 characters."
+      }
+    },
+    "equal_role": {
+      "type": "string",
+      "label": {
+        "zh": "同贡作者角色",
+        "en": "Equal contribution role"
+      },
+      "options": [
+        "dual-first",
+        "co-senior"
+      ],
+      "optionLabels": {
+        "dual-first": {
+          "zh": "共同第一作者",
+          "en": "Dual first authors"
+        },
+        "co-senior": {
+          "zh": "共同资深作者",
+          "en": "Co-senior authors"
+        }
+      },
+      "default": "dual-first",
+      "description": {
+        "zh": "勾选同等贡献的两位作者共同承担的角色。",
+        "en": "Role of the two authors marked as contributing equally."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "conclusion",
+    "consent-publication",
+    "consent-publication-blind",
+    "limitations",
+    "permission",
+    "permission-blind",
+    "preregistration",
+    "preregistration-blind",
+    "analysis-plan",
+    "analysis-plan-blind",
+    "reporting-guideline",
+    "reporting-guideline-blind",
+    "supplement-description",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "consent-publication",
+      "permission",
+      "preregistration",
+      "analysis-plan",
+      "reporting-guideline"
+    ]
+  }
+}

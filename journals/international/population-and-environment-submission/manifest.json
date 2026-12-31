@@ -1,0 +1,126 @@
+{
+  "id": "population-and-environment-submission",
+  "name": {
+    "en": "Population and Environment",
+    "zh": "《人口与环境》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Population and Environment, with displays after references and placement marks in the text.",
+    "zh": "适用于《人口与环境》研究稿投稿，图表统一文末并在正文标示位置。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/population-and-environment-submission/citation.csl",
+  "reference": {
+    "label": "Population and Environment submission guidelines",
+    "url": "https://link.springer.com/journal/11111/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "declarations",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Double-spaced, 150–250 word abstract, 4–6 keywords. Figures and tables after references; placements marked in text.",
+        "zh": "全文双倍行距，摘要150–250词、关键词4–6；图表文末排印，正文标示位置。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Clinical trial number and date",
+        "zh": "临床试验注册号和日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，适用时注明回顾性注册；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "author-biography",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "author-biography",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "archives-of-sexual-behavior-submission",
+  "name": {
+    "en": "Archives of Sexual Behavior",
+    "zh": "性行为档案期刊投稿稿"
+  },
+  "description": {
+    "en": "Research articles, Brief Reports and Letters for Archives of Sexual Behavior using APA 7 and independent title pages.",
+    "zh": "适用于 Archives of Sexual Behavior 研究论文、简报及读者来信投稿，采用APA 7版式和独立题名页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Archives of Sexual Behavior — Submission guidelines",
+    "url": "https://link.springer.com/journal/10508/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover-letter",
+        "declarations",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Abstract preferably ≤250 words; 4–5 keywords. Main has a title-only first page when anonymous; named title page is a separate upload.",
+        "zh": "摘要建议≤250词，关键词4–5个。匿名主稿首页只印题名；具名题页单独上传。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Research article",
+      "setup": true,
+      "options": [
+        "Research article",
+        "Brief Report",
+        "Letter to the Editor"
+      ],
+      "description": {
+        "en": "Brief Report: 3,500–4,000 words, excluding abstract, references and captions. Research/letters have no word limit.",
+        "zh": "简报3500–4000词，不含摘要、文献及图表题；原著及来信不限词数。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Highest degree per author, in author order, separated by semicolons, e.g. PhD; MD; MSc.",
+        "zh": "按作者顺序填最高学位，以分号隔开，如 PhD; MD; MSc。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "data-availability-blind",
+    "conflicts-blind",
+    "code-availability",
+    "code-availability-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "code-availability"
+    ],
+    "privateFields": [
+      "author_degrees"
+    ]
+  }
+}

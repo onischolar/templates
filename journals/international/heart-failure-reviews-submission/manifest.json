@@ -1,0 +1,197 @@
+{
+  "id": "heart-failure-reviews-submission",
+  "name": {
+    "en": "Heart Failure Reviews",
+    "zh": "《心力衰竭综述》投稿稿"
+  },
+  "description": {
+    "en": "Reviews, mini reviews, consensus papers, clinical updates and study protocols for Heart Failure Reviews.",
+    "zh": "适用于《心力衰竭综述》的综述、短综述、共识、临床更新及研究方案。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/heart-failure-reviews-submission/citation.csl",
+  "reference": {
+    "label": "Heart Failure Reviews submission guidelines",
+    "url": "https://link.springer.com/journal/10741/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Title page with unnumbered affiliation/funding footnote; individual disclosures immediately before references.",
+        "zh": "题页无编号单位与资助脚注；每位作者披露声明紧接文献前。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "review",
+        "mini",
+        "consensus",
+        "highlight",
+        "primer",
+        "debate",
+        "protocol",
+        "curriculum",
+        "meeting"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "State-of-the-art review",
+          "zh": "前沿综述"
+        },
+        "mini": {
+          "en": "Mini review",
+          "zh": "短综述"
+        },
+        "consensus": {
+          "en": "Consensus article",
+          "zh": "共识"
+        },
+        "highlight": {
+          "en": "Research highlight",
+          "zh": "研究亮点"
+        },
+        "primer": {
+          "en": "Primer",
+          "zh": "临床导读"
+        },
+        "debate": {
+          "en": "Debate",
+          "zh": "争鸣"
+        },
+        "protocol": {
+          "en": "Study protocol",
+          "zh": "研究方案"
+        },
+        "curriculum": {
+          "en": "Curriculum in Heart Failure",
+          "zh": "心衰课程"
+        },
+        "meeting": {
+          "en": "Meeting report",
+          "zh": "会议报道"
+        }
+      },
+      "description": {
+        "en": "Review ≤5000 words; mini 2000–2500; highlight/primer/debate/curriculum 1000–1500; protocol 4000–5000.",
+        "zh": "综述≤5000词；短综述2000–2500；亮点等1000–1500；方案4000–5000。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "All authors have nothing to disclose",
+        "zh": "所有作者均无披露事项"
+      },
+      "default": false,
+      "description": {
+        "en": "Select when every author declares no disclosures; otherwise provide individual statements in Disclosures.",
+        "zh": "每位作者均无披露事项时选择；否则在披露栏逐人填写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

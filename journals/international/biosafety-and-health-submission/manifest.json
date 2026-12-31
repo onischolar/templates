@@ -1,0 +1,252 @@
+{
+  "id": "biosafety-and-health-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Biosafety and Health manuscript",
+    "zh": "《生物安全与健康》英文投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, perspective and short report manuscripts for Biosafety and Health. Includes structured highlights, supplementary methods and editable-table export layout.",
+    "zh": "适用于《生物安全与健康》英文版研究、综述、观点和短报稿件，支持四段研究亮点、详细方法补充材料和独立表格。"
+  },
+  "reference": {
+    "label": "Biosafety and Health Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/biosafety-and-health/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biosafety-and-health-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main, full preview, title page, four-part highlights, tables or supplementary detailed methods. Upload editable source files.",
+        "zh": "主稿、完整稿、题名页、四段亮点、表格或详细方法补材。投稿需上传可编辑源文件。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "FSI: Genetics 投稿主稿必须开启；其他期刊按须知选择。",
+        "en": "Required for Forensic Science International: Genetics main manuscripts. Enable as required by the target journal."
+      },
+      "default": false,
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "perspective",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "short": {
+          "en": "Short Report",
+          "zh": "短报"
+        }
+      },
+      "description": {
+        "en": "Original 5000 words / abstract 250; Review 4000/250; Perspective 3000/200; Short report 2000/200.",
+        "zh": "原创5000词／摘要250；综述4000／250；观点3000／200；短报2000／200。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "scientific-questions",
+    "evidence-before-study",
+    "new-findings",
+    "study-significance",
+    "graphical-abstract",
+    "detailed-methods",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "ethics",
+      "consent"
+    ]
+  }
+}

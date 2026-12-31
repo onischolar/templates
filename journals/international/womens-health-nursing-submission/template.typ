@@ -8,10 +8,10 @@
   let a=if meta.is_blind{()}else{meta.authors}
   set document(title:meta.title,author:a.map(x=>x.name))
   let ko=meta.lang_code=="ko"
-  let lead=if ko{7.25pt}else{15.6pt}
-  let sz=if ko{10pt}else{12pt}
-  set page(paper:"a4",margin:if ko{25mm}else{1in},numbering:"1",number-align:bottom+center)
-  set text(font:if ko{("Malgun Gothic",)+latin-sans}else{("Times New Roman",)+latin-serif},size:sz,lang:if ko{"ko"}else{"en"},hyphenate:false,top-edge:.85em,bottom-edge:-.15em)
+  let lead=15.6pt
+  let sz=12pt
+  set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
+  set text(font:("Times New Roman",)+latin-serif,size:sz,lang:if ko{"ko"}else{"en"},hyphenate:false,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:sz,weight:"bold")
@@ -56,8 +56,8 @@
     if has(s("contact-details")){s("contact-details")}
   }
   let article=g("article_type",d:"research")
-  let methods-labels=("methods","materials and methods","material and methods","patients and methods")
-  let is-methods(n)=n.func()==heading and lower(n.body.at("text",default:"")) in methods-labels
+  let methods-labels=("methods","materials and methods","material and methods","patients and methods","연구방법","연구 방법","방법")
+  let is-methods(n)=n.func()==heading and lower(number-text(n.body)) in methods-labels
   let nodes=s("body").at("children",default:(s("body"),))
   let has-methods=nodes.any(is-methods)
   let ai-disclosure()=if has(s("ai-declaration")){block(width:100%,[*Declaration of AI-assisted technologies:* #s("ai-declaration")])}
@@ -85,7 +85,7 @@
     if not meta.is_blind and has(s("disclaimer")){parbreak();s("disclaimer")}
   }
   let title-page()={
-    set page(margin:25mm)
+    set page(margin:1in)
     title();if ko and has(g("title_en")){block(width:100%,strong(g("title_en")))}
     if has(g("short_title")){block(width:100%,[*Running head:* #g("short_title")])}
     identities()

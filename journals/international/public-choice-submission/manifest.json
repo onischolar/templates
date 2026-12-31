@@ -1,0 +1,137 @@
+{
+  "id": "public-choice-submission",
+  "name": {
+    "en": "Public Choice",
+    "zh": "公共选择期刊投稿稿"
+  },
+  "description": {
+    "en": "Research articles and literature surveys for Public Choice in Springer Humanities author-date format.",
+    "zh": "适用于 Public Choice 的原始研究及文献综述投稿，采用 Springer 人文学科著者—出版年格式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-choice-submission/citation.csl",
+  "reference": {
+    "label": "Public Choice — Submission guidelines",
+    "url": "https://link.springer.com/journal/11127/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "10pt Times-style text, up to three numbered heading levels, 150–250 abstract words and 4–6 keywords.",
+        "zh": "10磅衬线字，最多三级编号标题；摘要150–250词，关键词4–6个。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "Research: ≤10,000 words excluding appendices and a mandatory Data availability statement. Turn off for literature surveys (no word limit).",
+        "zh": "研究稿不超过1万词（附录不计），须数据可用性声明；文献综述可关闭，无字数上限。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature classification, e.g. D72, H11.",
+        "zh": "经济学文献分类号，例如 D72、H11。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

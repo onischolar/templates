@@ -1,0 +1,160 @@
+{
+  "id": "cellular-oncology-submission",
+  "name": {
+    "en": "Cellular Oncology",
+    "zh": "《细胞肿瘤学》投稿稿"
+  },
+  "description": {
+    "en": "Cellular Oncology research articles, reviews, brief reports, comments, correspondence and research highlights.",
+    "zh": "适用于《细胞肿瘤学》研究、综述、简报、评论、来信及研究亮点。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cellular-oncology-submission/citation.csl",
+  "reference": {
+    "label": "Cellular Oncology submission guidelines",
+    "url": "https://link.springer.com/journal/13402/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Structured abstract 150–250 words (Purpose, Methods, Results, Conclusion); 4–6 keywords.",
+        "zh": "结构摘要150–250词（目的、方法、结果、结论），关键词4–6个。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "short",
+        "comment",
+        "correspondence",
+        "highlights"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "来信"
+        },
+        "highlights": {
+          "en": "Research highlights",
+          "zh": "研究亮点"
+        }
+      },
+      "description": {
+        "en": "Research/review unrestricted; brief report ≤1,000 words, no section headings; comment ≈1,500; correspondence ≤1,000; highlights ≤1,000.",
+        "zh": "研究及综述不限；简报≤1000词且无分节标题；评论约1500词；来信及亮点≤1000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

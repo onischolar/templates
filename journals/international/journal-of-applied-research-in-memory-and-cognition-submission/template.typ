@@ -112,11 +112,13 @@
   if available("body"){
     pagebreak(weak:true);title();if not named{wordcounts()};bodyflow(s("body"))
   }
-  s("tables");s("figures")
   sect("Ethics statement","ethics");sect("Informed consent","consent-participate")
   sect("Constraints on Generality","constraints-on-generality")
   if not named{sect("Data availability","data-availability")};sect("AI disclosure","ai-declaration")
-  refs();appendix()
+  refs()
+  if available("tables"){pagebreak(weak:true);s("tables")}
+  if available("figures"){pagebreak(weak:true);s("figures")}
+  appendix()
   if mode=="complete"{
     sect("Supplementary material","supplement");if available("code"){pagebreak(weak:true);codeblock()}
     if named{sect("Cover letter","cover-letter");sect("Badge disclosure","badge-disclosure");sect("Open science badge eligibility","badge-eligibility")}

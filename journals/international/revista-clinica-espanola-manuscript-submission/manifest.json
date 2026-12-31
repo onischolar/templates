@@ -1,0 +1,252 @@
+{
+  "id": "revista-clinica-espanola-manuscript-submission",
+  "name": {
+    "en": "Revista Clínica Española Manuscript",
+    "zh": "《西班牙临床杂志》投稿稿"
+  },
+  "description": {
+    "en": "Spanish-language submission manuscript for research articles and brief original articles, reviews and consensus summaries in Revista Clínica Española.",
+    "zh": "适用于《西班牙临床杂志》西班牙语原著、简报、综述与共识摘要投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-clinica-espanola-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Revista Clínica Española — Normas para autores",
+    "url": "https://static.elsevier.es/norm_orga/065normas.pdf#page=1"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main, complete, title page, figures, table pages, captions, supplement, cover letter, graphical abstract or highlights.",
+        "zh": "主稿、完整稿、题页、图件、表页、图题、补充材料、投稿信、图文摘要或亮点。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical",
+        "highlights"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Select the manuscript article type.",
+        "zh": "选择稿件类型。"
+      },
+      "default": "Original",
+      "options": [
+        "Original",
+        "Original breve",
+        "Revisión",
+        "Artículo especial",
+        "Resumen ejecutivo"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No external funding",
+        "zh": "无外部资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when this research received no external funding.",
+        "zh": "仅在本研究无外部资助时选中。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English translation of the manuscript title.",
+        "zh": "论文题名的英文译文。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "description": {
+        "en": "Up to six British English keywords, separated with semicolons.",
+        "zh": "不超过6个英式英语关键词，以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "abstract-en",
+    "highlights",
+    "abbreviations",
+    "reporting-checklist",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

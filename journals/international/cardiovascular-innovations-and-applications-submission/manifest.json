@@ -1,0 +1,336 @@
+{
+  "id": "cardiovascular-innovations-and-applications-submission",
+  "name": {
+    "en": "Cardiovascular Innovations and Applications Submission",
+    "zh": "《心血管创新与应用》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, case, protocol, commentary, letter, and clinical image manuscripts for Cardiovascular Innovations and Applications.",
+    "zh": "适用于 Cardiovascular Innovations and Applications 研究、综述、病例、方案及其他稿型。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiovascular-innovations-and-applications-submission/references.csl",
+  "reference": {
+    "label": "Cardiovascular Innovations and Applications Instructions to Authors",
+    "url": "https://cvia-journal.org/instructions-to-authors/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes figures and tables; research/review graphical abstract separate (1328×531px, 300 dpi); Chinese translation separate.",
+        "zh": "主稿含正文图表；原创/综述图文摘要另交（1328×531像素、300dpi）；中文摘要译文另导。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "supplement-review",
+        "cover-letter",
+        "graphical",
+        "abstract-zh"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "supplement-review": {
+          "en": "Supplementary data for review",
+          "zh": "审稿数据附件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "独立图文摘要"
+        },
+        "abstract-zh": {
+          "en": "Chinese abstract translation",
+          "zh": "中文摘要译文"
+        }
+      }
+    },
+    "appendix_kind": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "online"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Printed appendix",
+          "zh": "随文附录"
+        },
+        "online": {
+          "en": "Online supplement",
+          "zh": "在线附录"
+        }
+      },
+      "description": {
+        "en": "Printed appendix continues figure numbering; online supplementary figures use SI1, SI2.",
+        "zh": "随文附录图沿正文顺序编号，在线附录图用SI1、SI2。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research ≤5000 words; review 10000; case/video 1200; protocol 7000; commentary/editorial 2000; letter 1000; image 500.",
+        "zh": "原创≤5000词，综述10000，病例/视频1200，方案7000，评论/社论2000，来信1000，图像500。"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "state-of-art",
+        "case",
+        "protocol",
+        "commentary",
+        "letter",
+        "research-letter",
+        "guideline",
+        "video-report",
+        "editorial",
+        "image"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "state-of-art": {
+          "en": "State-of-the-art review (commissioned)",
+          "zh": "特约前沿综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例"
+        },
+        "protocol": {
+          "en": "Study protocol",
+          "zh": "研究方案"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "来信"
+        },
+        "research-letter": {
+          "en": "Research letter",
+          "zh": "研究来信"
+        },
+        "guideline": {
+          "en": "Consensus/guideline",
+          "zh": "共识指南"
+        },
+        "video-report": {
+          "en": "Video report",
+          "zh": "视频报告"
+        },
+        "editorial": {
+          "en": "Editorial (invited)",
+          "zh": "特约社论"
+        },
+        "image": {
+          "en": "Image in cardiovascular medicine",
+          "zh": "心血管图像"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed, or enter a Conflict of Interest Statement. ICMJE disclosure forms are separate.",
+        "zh": "确认无则选无，否则填写利益冲突声明；ICMJE披露表另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "No more than 50 characters.",
+        "zh": "不超过50字符。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Exact public trial registry URL and unique identifier (on title page).",
+        "zh": "填写公开试验注册网址及编号（题页）。"
+      }
+    },
+    "review_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Review registration",
+        "zh": "综述注册"
+      },
+      "description": {
+        "en": "Systematic review registration identifier (last line of abstract).",
+        "zh": "系统综述注册号（摘要末行）。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific grant",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select if confirmed that no specific grant was received.",
+        "zh": "确认未获得专项基金时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "competing-interests-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "cover-letter",
+    "abstract-zh",
+    "graphical-abstract",
+    "highlights",
+    "in-brief",
+    "scientific-question",
+    "novel-finding",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "search-strategy",
+    "search-strategy-blind",
+    "data-software",
+    "data-software-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "consent-to-participate",
+      "data-availability",
+      "ethics-approval",
+      "ai-declaration",
+      "consent-to-publish",
+      "cover-letter",
+      "reporting-guidelines",
+      "search-strategy",
+      "data-software"
+    ]
+  },
+  "requires": "0.19.0"
+}

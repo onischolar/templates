@@ -1,0 +1,133 @@
+{
+  "id": "basic-research-in-cardiology-submission",
+  "name": {
+    "en": "Basic Research in Cardiology",
+    "zh": "《心脏病学基础研究》投稿稿"
+  },
+  "description": {
+    "en": "Basic Research in Cardiology research and review manuscripts, with journal-specific numbered references and declarations.",
+    "zh": "适用于《心脏病学基础研究》研究与综述稿，采用期刊规定的编号文献及声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/basic-research-in-cardiology-submission/citation.csl",
+  "reference": {
+    "label": "Basic Research in Cardiology submission guidelines",
+    "url": "https://link.springer.com/journal/395/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. Include trial registration when applicable.",
+        "zh": "摘要150–250词，关键词4–6个；临床试验适用时填写注册号及日期。"
+      }
+    },
+    "institutional_email": {
+      "type": "string",
+      "label": {
+        "en": "Institutional email",
+        "zh": "机构邮箱"
+      },
+      "default": "",
+      "description": {
+        "en": "Additional institutional email for corresponding author verification.",
+        "zh": "通讯作者另一个机构邮箱，用于身份核验。"
+      }
+    },
+    "preprint_reference": {
+      "type": "string",
+      "label": {
+        "en": "Preprint reference",
+        "zh": "预印本信息"
+      },
+      "default": "",
+      "description": {
+        "en": "Preprint citation including DOI, if applicable.",
+        "zh": "如已有预印本，填写完整引文及DOI。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

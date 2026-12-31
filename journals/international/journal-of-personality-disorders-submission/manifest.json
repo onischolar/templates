@@ -1,0 +1,230 @@
+{
+  "id": "journal-of-personality-disorders-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Personality Disorders Submission",
+    "zh": "《人格障碍杂志》投稿稿"
+  },
+  "description": {
+    "en": "Regular articles, invited essays and brief reports for Journal of Personality Disorders in APA 7 style.",
+    "zh": "适用于 Journal of Personality Disorders APA 7常规论文、特约文章及简报。"
+  },
+  "reference": {
+    "label": "Journal of Personality Disorders Information for Authors",
+    "url": "https://guilfordjournals.com/journal/pedi/authors"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title page, text, end tables and figure caption list; figures separately; complete proof retains all content.",
+        "zh": "主稿含题页、正文、文末表和图说明；图件另交，完整核对稿保留全部内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed, or write the title-page statement covering all authors.",
+        "zh": "确认无则选无，否则填写所有作者的题页声明。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "special",
+        "brief"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular article",
+          "zh": "常规论文"
+        },
+        "special": {
+          "en": "Invited essay / special article",
+          "zh": "特约文章"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Regular ≤30 pages normally; invited essay/special ≤40; brief ≤20. Include figures, tables, and references in the total.",
+        "zh": "常规通常≤30页，特约≤40，简报≤20；包含图表及文献。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title, at most 50 characters (APA 7).",
+        "zh": "APA 7页眉短标题，不超过50字符。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm no specific funding was received.",
+        "zh": "作者确认未获专项经费时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "phone",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate"
+    ]
+  }
+}

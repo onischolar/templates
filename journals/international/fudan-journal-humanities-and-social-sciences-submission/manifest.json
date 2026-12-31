@@ -1,0 +1,159 @@
+{
+  "id": "fudan-journal-humanities-and-social-sciences-submission",
+  "name": {
+    "en": "Fudan Journal of the Humanities and Social Sciences",
+    "zh": "《复旦人文社会科学论丛》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Fudan Journal of the Humanities and Social Sciences and Chinese Political Science Review.",
+    "zh": "适用于 Fudan Journal of the Humanities and Social Sciences 及 Chinese Political Science Review 投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fudan-journal-humanities-and-social-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Fudan Journal of the Humanities and Social Sciences submission guidelines",
+    "url": "https://link.springer.com/journal/40647/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. CPSR uses Purpose, Methods, Results and Conclusion.",
+        "zh": "摘要150–250词、关键词4–6个；CPSR摘要分目的、方法、结果、结论。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Book review essay",
+          "zh": "书评论文"
+        }
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "setup": true,
+      "default": "fudan",
+      "options": [
+        "fudan",
+        "cpsr"
+      ],
+      "optionLabels": {
+        "fudan": {
+          "en": "Fudan Journal of the Humanities and Social Sciences",
+          "zh": "复旦人文社会科学论丛"
+        },
+        "cpsr": {
+          "en": "Chinese Political Science Review",
+          "zh": "中国政治学评论"
+        }
+      },
+      "description": {
+        "en": "Fudan research 6,000–10,000 words incl. notes/references, book review essay 2,000–2,500. CPSR requires a structured abstract.",
+        "zh": "复旦研究论文6000–10000词、书评2000–2500词；CPSR须结构式摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

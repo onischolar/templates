@@ -185,6 +185,7 @@
     show footnote:f=>context {[(#f.body)#metadata(f.location())<inline-body-note>]}
     s("body")
   }
+  if part=="highlights"{title-line();sec("highlights",[Highlights]);return}
   if part=="title-page"{title-page();return}
   if part=="cover-letter"{cover();return}
   if part in ("figures","tables","captions","supplement"){
@@ -205,9 +206,10 @@
   sec("plain-language-summary",[Public Interest Summary])
   if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
   source-art({manuscript-body();s("tables");s("figures");render-appendix()},main:true)
+  if part!="preview" and has(s("highlights")){block([Highlights are supplied separately.])}
   sec("data-availability",[Data availability])
   sec("ai-declaration",[Declaration of AI-assisted technologies])
   bib([References],10pt,13pt)
-  if part=="preview"{separate-art(table,tail:true);separate-art(image,tail:true);sec("figure-legends",[Additional figure legends]);sec("supplementary",[Supplementary material]);if not meta.is_blind and ("cover-letter","cover-file-software","cover-proprietary","cover-sponsors","cover-sponsor-independence").any(k=>has(s(k))){pagebreak(weak:true);cover()}}
+  if part=="preview"{sec("highlights",[Highlights]);separate-art(table,tail:true);separate-art(image,tail:true);sec("figure-legends",[Additional figure legends]);sec("supplementary",[Supplementary material]);if not meta.is_blind and ("cover-letter","cover-file-software","cover-proprietary","cover-sponsors","cover-sponsor-independence").any(k=>has(s(k))){pagebreak(weak:true);cover()}}
   else if has(s("supplementary")){block([Supplementary material is supplied separately.])}
 }

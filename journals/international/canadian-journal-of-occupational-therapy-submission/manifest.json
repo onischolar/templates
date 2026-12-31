@@ -1,0 +1,214 @@
+{
+  "id": "canadian-journal-of-occupational-therapy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-CA",
+  "name": {
+    "en": "Canadian Journal of Occupational Therapy research manuscript",
+    "zh": "《加拿大职业治疗杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research and brief reports for Canadian Journal of Occupational Therapy / Revue canadienne d’ergothérapie, in English or French.",
+    "zh": "适用于加拿大职业治疗杂志原著和简报投稿，支持英语或法语。"
+  },
+  "reference": {
+    "label": "CJOT / RCE Author Guidelines / Directives à l’intention des auteurs",
+    "url": "https://journals.sagepub.com/author-instructions/CJO"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "key-messages",
+    "third-language-abstract",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_social"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "author-credentials",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "disclosures"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "disclosures": {
+          "en": "Acknowledgments and disclosures",
+          "zh": "致谢和声明"
+        }
+      },
+      "description": {
+        "en": "Export main named or anonymous via the anonymity switch; figures, tables, disclosures and supplements are separate files.",
+        "zh": "主稿署名由匿名开关决定；图、表、声明及补材独立导出。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "en": "Corresponding author’s address, telephone and email.",
+        "zh": "通讯作者地址、电话及电子邮箱。"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "brief"
+      ],
+      "optionLabels": {
+        "full": {
+          "en": "Full-length research",
+          "zh": "完整原著"
+        },
+        "brief": {
+          "en": "Brief research report",
+          "zh": "研究简报"
+        }
+      },
+      "description": {
+        "en": "Full body/total 5000/7000 words, ≤6 displays; brief 3400/4000, ≤2. Abstract EN200/FR240; French body and key messages +20%.",
+        "zh": "原著5000/7000词，图表6项；简报3400/4000词、2项；英/法摘要200/240词，法语正文增20%。"
+      }
+    },
+    "third_language_title": {
+      "type": "string",
+      "label": {
+        "en": "Third-language summary title",
+        "zh": "第三语种摘要题名"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No conflict confirmed",
+          "zh": "确认无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Disclosure for all authors.",
+        "zh": "全体作者的利益冲突声明。"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "springer-philosophy-apa-submission",
+  "name": {
+    "zh": "Springer 哲学、语言学与教育研究期刊投稿稿",
+    "en": "Springer Philosophy, Linguistics and Education Research Manuscripts"
+  },
+  "description": {
+    "zh": "适用于已核对的 Springer 哲学、语言学及教育学期刊，APA 7 引文和十进位标题。",
+    "en": "APA 7 research manuscripts with decimal headings for the verified Springer philosophy, linguistics and education journals."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-philosophy-apa-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Agricultural and Environmental Ethics submission guidelines",
+    "url": "https://link.springer.com/journal/10806/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words (EJPS up to 450 if necessary). JAGE: 5 keywords; others 4–6.",
+        "zh": "摘要150–250词（EJPS必要时450）；JAGE关键词5个，其余4–6个。"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "Journal of Agricultural and Environmental Ethics",
+      "setup": true,
+      "options": [
+        "Journal of Agricultural and Environmental Ethics",
+        "Synthese",
+        "Philosophical Studies",
+        "Education and Information Technologies",
+        "Argumentation",
+        "Phenomenology and the Cognitive Sciences",
+        "European Journal for Philosophy of Science",
+        "Foundations of Science",
+        "Morphology",
+        "Linguistics and Philosophy",
+        "Journal of Logic, Language and Information"
+      ],
+      "description": {
+        "en": "Words: JAGE ≤8k; Syn 15–30 journal pp; PS ≤10k; Arg 8–10k; PCS ~9k; EJPS 5–15k. Other targets: no stated cap.",
+        "zh": "词数：JAGE≤8千；Syn15–30页；PS≤1万；Arg8–10千；PCS约9千；EJPS5–15千。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "For applicable clinical trials: registration number and date; note “retrospectively registered” if relevant.",
+        "zh": "适用临床试验填写注册号及日期；回顾性注册请注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "author-bio"
+    ]
+  }
+}

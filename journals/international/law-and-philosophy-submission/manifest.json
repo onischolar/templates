@@ -1,0 +1,160 @@
+{
+  "id": "law-and-philosophy-submission",
+  "name": {
+    "en": "Law and Philosophy manuscript",
+    "zh": "《法律与哲学》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Law and Philosophy, with legal footnote citations and separate figure files.",
+    "zh": "适用于 Law and Philosophy 的研究论文投稿稿，支持法律脚注引文及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/law-and-philosophy-submission/citation.csl",
+  "reference": {
+    "label": "Law and Philosophy Instructions for Authors",
+    "url": "https://link.springer.com/journal/10982/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Data availability is required. Figure legends and tables at the end; author details, contributions and interests are entered in SNAPP.",
+        "zh": "研究稿须填数据可用性；图题和表格在文末，作者资料、贡献及利益冲突供SNAPP录入。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional designation, e.g. Research Article.",
+        "zh": "选填稿件类型，如Research Article。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "The journal prefers articles shorter than 10,000 words. Abstract 100–150 words.",
+        "zh": "期刊偏好少于10000词的论文，摘要100–150词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写简短页眉题名。",
+        "en": "A shortened title for the running head."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "填写通讯作者的联系电话。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "source-note-blind",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent",
+    "consent-blind",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "id": "annals-of-coloproctology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Annals of Coloproctology Manuscript",
+    "zh": "《结直肠肛门病学年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, guidelines and clinical submissions for Annals of Coloproctology.",
+    "zh": "适用于《结直肠肛门病学年鉴》研究、综述、指南及技术稿。"
+  },
+  "reference": {
+    "label": "Annals of Coloproctology Instructions for Authors (2025 revision)",
+    "url": "https://www.coloproctol.org/file/acp_Instructions_for_authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-coloproctology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Separate title page; main includes abstract, references, tables and figure legends on separate sections.",
+        "zh": "独立题页；主稿摘要、文献、表格和图说明分节。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "systematic",
+        "review",
+        "guideline",
+        "technical",
+        "brief",
+        "editorial",
+        "letter",
+        "video"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "review": {
+          "en": "Invited Review",
+          "zh": "邀约综述"
+        },
+        "guideline": {
+          "en": "Guideline",
+          "zh": "指南"
+        },
+        "technical": {
+          "en": "Technical Note",
+          "zh": "技术报告"
+        },
+        "brief": {
+          "en": "Brief Communication",
+          "zh": "简报"
+        },
+        "editorial": {
+          "en": "Invited Editorial",
+          "zh": "邀约述评"
+        },
+        "letter": {
+          "en": "Letter to Editor",
+          "zh": "致编者信"
+        },
+        "video": {
+          "en": "Video",
+          "zh": "视频稿"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original/systematic abstract: Purpose, Methods, Results, Conclusion. Technical/brief/editorial/letter/video have no required abstract.",
+        "zh": "原著及系统综述四段；技术、简报、述评、来信、视频无强制摘要。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "Letter"
+        }
+      },
+      "default": "a4",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

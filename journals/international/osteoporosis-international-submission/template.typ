@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots={
     let out=slots
-    for (k,safe) in (("consent-to-participate","consent-to-participate-blind"), ("data-availability","data-availability-blind"), ("ethics-approval","ethics-approval-blind"),) {
+    for (k,safe) in (("consent-to-participate","consent-to-participate-blind"), ("data-availability","data-availability-blind"), ("ethics-approval","ethics-approval-blind"),("ai-declaration","ai-declaration-blind"),("consent-to-publish","consent-to-publish-blind"),("competing-interests","competing-interests-blind"),) {
       let v=slots.at(safe,default:none)
       if meta.is_blind {out.insert(k,v)}
       else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
@@ -23,12 +23,11 @@
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and mode != "supplement-review"
+  let named = not meta.is_blind
   let author-list = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = author-list.map(units).flatten().dedup()
-  let degrees = str(get("author_degrees", default: "")).split(";")
   let aff-mark(n) = str(n)
   let part(k, title, level: 1, fresh: false, allow: true) = {
     if allow and has(k) {
@@ -53,7 +52,7 @@
   let abstract-parts = (("abstract-purpose", "Purpose"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusion", "Conclusion"), ("abstract-trial-registration", "Trial registration"),)
   let has-abstract = has("abstract") or abstract-parts.any(x => has(x.first()))
   let has-main = ("body","introduction","methods","results","discussion","bibliography","figures","tables","appendix").any(has)
-  set document(title: meta.title, author: author-list.map(a => a.name))
+  set document(title: if meta.title==""{"Manuscript"}else{meta.title}, author: author-list.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom+right)
   set text(font: latin-serif, size: 10pt, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, justify: false, leading: 10pt, spacing: 13pt)
@@ -69,10 +68,49 @@
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
+  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.caption: it=>context {
+    let mark=if it.numbering==none{[]}else{strong[#it.supplement #it.counter.display(it.numbering)]}
+    block(width:100%, sticky:it.position==top, align(left,[#if mark!=[]{mark;h(.7em)}#it.body]))
+  }
   show figure: set block(above: 18pt, below: 18pt)
   set table(align: left + top, inset: (x: 4pt, y: 5pt))
-  show table.cell: set par(first-line-indent: 0pt, leading: 10pt, spacing: 12pt, justify: false)
+  show table.cell: set par(first-line-indent: 0pt, leading: 13pt, spacing: 13pt, justify: false)
+  show footnote.entry:f=>context {if not query(<oi-table-note>).any(m=>m.value.loc==f.note.location()){f}}
+  let table-body(body)=context {
+    let start=here()
+    counter("oi-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("oi-table-note").step()
+        context{
+          let n=counter("oi-table-note").get().first()
+          let mark=numbering("a",n)
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<oi-table-note>]
+        }
+      }
+      body
+    }
+    context {
+      for m in query(selector(<oi-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  show: oni-figures.with(layout:p=>{
+    if p.kind==table{
+      p.words
+      if p.above{p.captions;v(5pt,weak:true)}
+      table-body(p.body)
+      if not p.above{v(5pt,weak:true);p.captions}
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+    }else{oni-figure-layout(p)}
+  })
+  show figure.where(kind:table):f=>{
+    pagebreak(weak:true)
+    f
+    pagebreak(weak:true)
+  }
   set math.equation(numbering: "(1)")
   show math.equation.where(block: true): set block(above: 16pt, below: 16pt)
   show footnote.entry: set text(size: 10pt)
@@ -137,19 +175,30 @@
       else { slot("bib_manual") }
     }
   }
-  let print-supplement() = {
-    if has("appendix") {
-      part("appendix", "Supplementary material")
+  let online=get("appendix_kind",default:"print")=="online"
+  let journal=if get("journal_name",default:"oi")=="ao"{[Archives of Osteoporosis]}else{[Osteoporosis International]}
+  let print-appendix()={
+    if has("appendix"){
+      counter(heading).update(0)
+      set heading(numbering:(..n)=>if n.pos().len()==1{[Appendix #numbering("A",n.pos().first())]}else{numbering("A",n.pos().first())+"."+n.pos().slice(1).map(str).join(".")},supplement:[Appendix])
+      part("appendix","Appendix")
     }
+  }
+  let print-supplement()={
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    set figure(numbering:n=>"SI"+str(n))
+    if online{part("appendix","Supplementary material")}
+    part("supplementary","Supplementary information")
   }
   if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
     part("tables", "Tables")
   } else if mode in ("supplement", "supplement-review") {
-    if named { print-title(); [Osteoporosis International]; parbreak() }
+    if named { print-title(); journal; parbreak() }
     else if meta.title != "" { block(below: 10pt, text(size: 14pt, weight: "bold", meta.title)) }
-    if has("appendix") { print-supplement() }
+    if has("supplementary") or (online and has("appendix")) { print-supplement() }
     else {
       if has("body") { slot("body"); parbreak() }
       part("tables", "Tables")
@@ -165,22 +214,25 @@
     print-keywords()
     part("introduction", "Introduction")
     part("methods", "Methods")
+    part("ai-declaration", "AI-assisted methods")
     part("results", "Results")
     if has("body") { slot("body"); parbreak() }
     part("discussion", "Discussion")
     part("conclusions", "Conclusions")
-    part("competing-interests", "Conflict of interest", allow: named)
+    part("competing-interests", "Conflict of interest")
     part("ethics-approval", "Ethics approval")
     part("consent-to-participate", "Consent to participate")
+    part("consent-to-publish", "Consent to publish")
     part("data-availability", "Data availability")
     part("author-contributions", "Author contributions", allow: named)
+    if not online{print-appendix()}
     print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { print-supplement() } else {
-      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    if not is-main{print-supplement()}else{
+      if has("supplementary") or (online and has("appendix")){
+        block(width:100%,above:6pt,below:6pt,text(style:"italic",export-notice("Online supplementary material is supplied as a separate file.","在线补充材料另交。","線上補充材料另交。")))
       }
     }
   }

@@ -1,0 +1,287 @@
+{
+  "id": "cancer-genomics-and-proteomics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Cancer Genomics & Proteomics Submission",
+    "zh": "《癌症基因组学与蛋白质组学》投稿稿"
+  },
+  "description": {
+    "en": "Clinical, experimental, epidemiological and review manuscripts for Cancer Genomics & Proteomics (IIAR).",
+    "zh": "适用于 Cancer Genomics & Proteomics 的临床、实验、流行病学及综述稿。"
+  },
+  "reference": {
+    "url": "https://iiar-anticancer.org/instructions-for-authors/",
+    "label": "Cancer Genomics & Proteomics Instructions for Authors 2026"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-genomics-and-proteomics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes all tables, figure legends and figures at the end. Supplementary material is for reviewers only.",
+        "zh": "主稿文末依次排表、图说明及图；附加材料仅另交审稿人。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or provide the conflicts declaration.",
+        "zh": "确认无则选无，否则填写利益冲突声明。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "experimental",
+      "options": [
+        "experimental",
+        "clinical",
+        "epidemiological",
+        "review"
+      ],
+      "optionLabels": {
+        "experimental": {
+          "en": "Experimental",
+          "zh": "实验研究"
+        },
+        "clinical": {
+          "en": "Clinical",
+          "zh": "临床研究"
+        },
+        "epidemiological": {
+          "en": "Epidemiological",
+          "zh": "流行病学"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Title ≤15 words; structured abstract ≤280 words. Reviews should be discussed with the editor before submission.",
+        "zh": "标题最多15词、结构摘要最多280词；综述投稿前需联系编辑确认选题。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 10 words, in title case.",
+        "zh": "最多10词，按标题式大小写。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Date of submission",
+        "zh": "投稿日期"
+      },
+      "description": {
+        "en": "Month Day, Year, e.g. December 31, 2026.",
+        "zh": "月 日, 年，例如 December 31, 2026。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number, if appropriate.",
+        "zh": "如适用，填写试验注册号。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI usage"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No AI",
+          "zh": "未使用"
+        },
+        "declared": {
+          "en": "AI used",
+          "zh": "已使用"
+        }
+      },
+      "description": {
+        "en": "Select no AI if confirmed, or enter the tools, scope and purpose in the AI disclosure section.",
+        "zh": "确认未用则选择未使用，否则在AI披露栏填写工具、范围及用途。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "statistical-analysis",
+    "statistical-analysis-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary-links",
+    "supplementary",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "statistical-analysis"
+    ]
+  }
+}

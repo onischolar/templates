@@ -1,0 +1,172 @@
+{
+  "id": "constitutional-political-economy-submission",
+  "name": {
+    "en": "Constitutional Political Economy manuscript",
+    "zh": "《宪政政治经济学》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Constitutional Political Economy with APA 7 citations, JEL classification and decimal headings.",
+    "zh": "适用于 Constitutional Political Economy 的研究论文投稿稿，支持APA 7引文、JEL分类号和十进制标题。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/constitutional-political-economy-submission/citation.csl",
+  "reference": {
+    "label": "Constitutional Political Economy submission guidelines",
+    "url": "https://link.springer.com/journal/10602/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords. Include JEL codes, competing interests and a data availability statement.",
+        "zh": "摘要150–250词，关键词4–6个。填写JEL分类号、利益冲突及数据可用性声明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature classification codes, e.g. D72; H11.",
+        "zh": "经济学文献杂志分类号，例如D72；H11。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "Constitutional Political Economy",
+      "setup": true,
+      "options": [
+        "Constitutional Political Economy",
+        "European Journal of Law and Economics",
+        "The Review of International Organizations"
+      ]
+    },
+    "author_order": {
+      "type": "string",
+      "label": {
+        "en": "RIO author order statement",
+        "zh": "RIO作者次序声明"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "alphabetical",
+        "contribution",
+        "unrelated"
+      ],
+      "optionLabels": {
+        "alphabetical": {
+          "en": "Alphabetical",
+          "zh": "按字母排序"
+        },
+        "contribution": {
+          "en": "Reflects contribution",
+          "zh": "按贡献大小"
+        },
+        "unrelated": {
+          "en": "Does not reflect contribution",
+          "zh": "不反映贡献大小"
+        },
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        }
+      },
+      "description": {
+        "en": "For RIO only, select the statement describing the order of multiple authors.",
+        "zh": "仅RIO多作者稿：选择实际作者排序依据。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "research-design-contributions",
+    "statistical-analysis-contributions",
+    "writing-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "research-design-contributions",
+      "statistical-analysis-contributions",
+      "writing-contributions"
+    ]
+  }
+}

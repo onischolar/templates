@@ -1,0 +1,225 @@
+{
+  "id": "electronic-markets-submission",
+  "name": {
+    "en": "Electronic Markets",
+    "zh": "《电子市场》投稿稿"
+  },
+  "description": {
+    "en": "Electronic Markets research, case study, position and fundamentals manuscripts, with the journal’s 2026 manuscript and title-page layouts.",
+    "zh": "适用于《电子市场》研究、案例、立场与基础论文，采用官方2026年主稿和题名页格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Electronic Markets submission guidelines",
+    "url": "https://link.springer.com/journal/12525/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Research ~10,000; position ~8,000; fundamentals ~5,000 words. Abstract about 150 words; up to six keywords.",
+        "zh": "研究约10000词，立场约8000词，基础约5000词。摘要约150词，关键词不超过6个。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle",
+        "zh": "可填写论文副标题。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "For example, L86, M15",
+        "zh": "如 L86、M15。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "For example, 8,240",
+        "zh": "如 8240。"
+      }
+    },
+    "processing_software": {
+      "type": "string",
+      "label": {
+        "en": "Word processing software",
+        "zh": "文字处理软件"
+      },
+      "default": "",
+      "description": {
+        "en": "Software name and version",
+        "zh": "软件名称与版本号。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Date of submission",
+        "zh": "论文投稿日期。"
+      }
+    },
+    "related_links": {
+      "type": "string",
+      "label": {
+        "en": "Related links",
+        "zh": "相关链接"
+      },
+      "default": "",
+      "description": {
+        "en": "Institution, CV, or project links",
+        "zh": "机构、个人履历或项目链接。"
+      }
+    },
+    "contact_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Corresponding author fax number",
+        "zh": "通讯作者传真号码。"
+      }
+    },
+    "publish_email": {
+      "type": "string",
+      "label": {
+        "en": "Publish email address",
+        "zh": "公开邮箱"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "en": "Not specified",
+          "zh": "未选择"
+        },
+        "yes": {
+          "en": "Yes",
+          "zh": "同意"
+        },
+        "no": {
+          "en": "No",
+          "zh": "不同意"
+        }
+      },
+      "description": {
+        "en": "Consent to publish the corresponding email with the abstract.",
+        "zh": "是否同意论文摘要旁公开通讯邮箱。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "author-bio"
+    ]
+  }
+}

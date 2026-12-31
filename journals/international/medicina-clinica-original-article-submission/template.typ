@@ -213,7 +213,7 @@
     return
   }
   first-page()
-  let ab=(("abstract-objective",tr([Objective],[Objetivo])),("abstract-methods",tr([Patients and Methods],[Pacientes y métodos])),("abstract-results",tr([Results],[Resultados])),("abstract-conclusions",tr([Conclusions],[Conclusiones])))
+  let ab=(("abstract-objective",tr([Introduction and Objectives],[Introducción y objetivos])),("abstract-methods",tr([Patients or Materials and Methods],[Pacientes o materiales y métodos])),("abstract-results",tr([Results],[Resultados])),("abstract-conclusions",tr([Conclusions],[Conclusiones])))
   if has(s("abstract")) or ab.any(x=>has(s(x.first()))) or has(g("trial_registration")){
     heading(numbering:none,tr([Abstract],[Resumen]))
     if has(s("abstract")){s("abstract");parbreak()}

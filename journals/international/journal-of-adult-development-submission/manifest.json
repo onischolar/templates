@@ -1,0 +1,211 @@
+{
+  "id": "journal-of-adult-development-submission",
+  "name": {
+    "en": "Journal of Adult Development",
+    "zh": "《成人发展杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research submissions for Journal of Adult Development and Cognitive Therapy and Research, with separate declarations and artwork.",
+    "zh": "适用于《成人发展杂志》《认知治疗与研究》投稿，支持独立声明与图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-adult-development-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Adult Development submission guidelines",
+    "url": "https://link.springer.com/journal/10804/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover-letter",
+        "declarations",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Title about 15 words, abstract about 250, 4–6 keywords. Separate submission declarations and figure files. AI disclosure in main.",
+        "zh": "题名约15词、摘要约250、关键词4–6；投稿声明、图件另交；主稿AI说明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Research",
+      "setup": true,
+      "options": [
+        "Research",
+        "Brief Report",
+        "Review"
+      ],
+      "description": {
+        "en": "JAD: Research; CTR: Research, Brief Report, or Review.",
+        "zh": "JAD原创研究；CTR研究、简报或综述。"
+      }
+    },
+    "artwork_position": {
+      "type": "string",
+      "label": {
+        "en": "Figures in manuscript",
+        "zh": "主稿图件"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "en": "Separate figure files",
+          "zh": "独立图件"
+        },
+        "inline": {
+          "en": "Inline figures (initial only)",
+          "zh": "初投稿正文图件"
+        }
+      },
+      "description": {
+        "en": "Initial submission may include figures in the manuscript file; revised submissions need separate source figures.",
+        "zh": "初投稿可在稿件文件中排图；修订稿需独立原图。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Clinical trial number and date",
+        "zh": "临床试验注册号和日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，适用时注明回顾性注册；摘要末行。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "jad",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "jad",
+        "ctr"
+      ],
+      "optionLabels": {
+        "jad": {
+          "en": "Journal of Adult Development",
+          "zh": "成人发展杂志"
+        },
+        "ctr": {
+          "en": "Cognitive Therapy and Research",
+          "zh": "认知治疗与研究"
+        }
+      },
+      "description": {
+        "en": "JAD uses a narrative abstract; CTR requires Background, Methods (if applicable), Results and Conclusions.",
+        "zh": "JAD非结构式摘要；CTR需背景、方法（适用时）、结果、结论。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "author-biography",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "author-biography",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

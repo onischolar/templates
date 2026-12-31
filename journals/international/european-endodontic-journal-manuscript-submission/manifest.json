@@ -1,0 +1,252 @@
+{
+  "id": "european-endodontic-journal-manuscript-submission",
+  "name": {
+    "zh": "《欧洲牙髓病学杂志》投稿稿",
+    "en": "European Endodontic Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于《欧洲牙髓病学杂志》原著、综述、病例报告和病例系列投稿。支持独立题名页及图件。",
+    "en": "Original articles, reviews, case reports and case series for European Endodontic Journal."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "European Endodontic Journal — Author Guidelines",
+    "url": "https://eurendodj.com/index.php/pub/instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, figures, tables, figure legends, supplement, cover letter or complete manuscript.",
+        "zh": "主稿、题页、图件、表格、图题、补材、投稿信或完整稿。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original: 3,500 words, abstract 350, 40 refs; review: 5,000/350; case report: 1,000/200/25.",
+        "zh": "原著正文3500词、摘要350词、40条文献；综述5000/350；病例报告1000/200/25。"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Case Report",
+        "Case Series",
+        "Letter to the Editor"
+      ],
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "zh": "按作者顺序填写各自最高学位，例如 MD；PhD。",
+        "en": "Highest academic degree for each author in order, for example MD; PhD."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running head for the title page.",
+        "zh": "题名页的简短页眉标题。"
+      }
+    },
+    "correspondence_mobile": {
+      "type": "string",
+      "label": {
+        "en": "Mobile phone",
+        "zh": "手机号码"
+      },
+      "description": {
+        "en": "Corresponding author mobile phone number.",
+        "zh": "通讯作者手机号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "main-points",
+    "reporting-guidelines",
+    "statistical-analysis",
+    "reporting-checklist",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "correspondence_mobile"
+    ]
+  }
+}

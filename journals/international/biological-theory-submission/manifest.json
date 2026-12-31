@@ -1,0 +1,141 @@
+{
+  "id": "biological-theory-submission",
+  "name": {
+    "en": "Biological Theory — submission manuscript",
+    "zh": "Biological Theory 投稿稿"
+  },
+  "description": {
+    "en": "Research articles, perspectives, historical essays, and reviews for Biological Theory.",
+    "zh": "适用于 Biological Theory 研究稿、观点、历史论述及综述。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biological-theory-submission/citation.csl",
+  "reference": {
+    "label": "Biological Theory submission guidelines",
+    "url": "https://link.springer.com/journal/13752/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords; section headings are unnumbered.",
+        "zh": "摘要150–250词；关键词4–6个；章节标题不编号。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original article",
+      "setup": true,
+      "options": [
+        "Original article",
+        "Perspective",
+        "Historical essay",
+        "Critical concept",
+        "Review article",
+        "Book review",
+        "Target article",
+        "Commentary",
+        "Reply"
+      ],
+      "description": {
+        "en": "Word caps excl. refs: original/history/review/target 7000; perspective 5000; concept/book 3000; commentary/reply 2000.",
+        "zh": "字限不含文献：研究/历史/综述/目标稿7000；观点5000；概念/书评3000；评论/回复2000。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter manuscript word count excluding references, e.g. 4820.",
+        "zh": "填写稿件字数（不含参考文献），例如4820。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

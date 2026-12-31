@@ -1,0 +1,153 @@
+{
+  "id": "neuroethics-submission",
+  "name": {
+    "en": "Neuroethics",
+    "zh": "《神经伦理学》投稿稿"
+  },
+  "description": {
+    "en": "For research, reviews, brief correspondence and comments submitted to Neuroethics using the journal’s numbered house style.",
+    "zh": "适用于《神经伦理学》研究、综述、简短通信与评论，采用期刊数字引文格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuroethics-submission/citation.csl",
+  "reference": {
+    "label": "Neuroethics submission guidelines",
+    "url": "https://link.springer.com/journal/12152/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. Use the anonymous review switch when appropriate.",
+        "zh": "摘要150–250词，关键词4–6个。需匿名审稿时开启软件匿名开关。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Correspondence",
+          "zh": "简短通信"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Research/review ≤10,000 words; brief correspondence/comments ≤3,000, excluding references.",
+        "zh": "研究及综述≤1万词，简短通信及评论≤3千词，均不含参考文献。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "For clinical trials: registry number and registration date; add “retrospectively registered” if applicable.",
+        "zh": "临床试验填写注册号及日期；回顾性注册请注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

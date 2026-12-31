@@ -1,0 +1,235 @@
+{
+  "id": "the-american-journal-of-cardiology-manuscript-submission",
+  "name": {
+    "zh": "《美国心脏病学杂志》投稿稿",
+    "en": "The American Journal of Cardiology Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国心脏病学杂志》原著、综述、病例与短篇报告投稿。",
+    "en": "Original research, reviews, case reports and brief reports for The American Journal of Cardiology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-american-journal-of-cardiology-manuscript-submission/references.csl",
+  "reference": {
+    "label": "The American Journal of Cardiology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-american-journal-of-cardiology/publish/guide-for-authors?via%3Dihub="
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、完整稿、中央示意图、图、表、图题、亮点、补材或投稿信。",
+        "en": "Main, title, complete manuscript, central illustration, figures, tables, captions, highlights, supplement, or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "highlights",
+        "central"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "central": {
+          "zh": "中央示意图",
+          "en": "Central illustration"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著5000词，综述7000词，病例2000词，短篇或社论1000词。",
+        "en": "Original: 5,000 words; review: 7,000; case: 2,000; brief or editorial: 1,000."
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review",
+        "Case Report",
+        "Brief Report",
+        "Editorial",
+        "Applied Clinical Evidence"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "团体作者",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "研究团队或协作组名称。",
+        "en": "Name of the collaborative research group."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "highlights",
+    "central-illustration",
+    "body",
+    "clinical-perspectives",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "consortium-authors",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "consortium-authors"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author"
+    ]
+  }
+}

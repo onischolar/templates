@@ -1,0 +1,128 @@
+{
+  "id": "empirical-economics-submission",
+  "name": {
+    "en": "Empirical Economics",
+    "zh": "实证经济学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Empirical Economics with a data and computer code availability section.",
+    "zh": "适用于《实证经济学》投稿，参考文献前含数据和计算机代码可用性声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/empirical-economics-submission/citation.csl",
+  "reference": {
+    "label": "Empirical Economics — Submission guidelines",
+    "url": "https://link.springer.com/journal/181/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "Decimal headings, every page numbered; 150–250-word abstract, 4–6 keywords; data and code availability before references.",
+        "zh": "十进制标题，每页页码，摘要150–250词、关键词4–6个；文献前印数据及代码可用性声明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature codes, e.g. R11, O31, D83.",
+        "zh": "JEL分类例：R11、O31、D83。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability",
+    "code-availability",
+    "data-availability-blind",
+    "code-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

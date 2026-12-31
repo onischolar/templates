@@ -1,0 +1,164 @@
+{
+  "id": "cellular-and-molecular-neurobiology-submission",
+  "name": {
+    "en": "Cellular and Molecular Neurobiology",
+    "zh": "《细胞与分子神经生物学》投稿稿"
+  },
+  "description": {
+    "en": "Cellular and Molecular Neurobiology research and review manuscripts, with journal-specific declarations and citation style.",
+    "zh": "适用于《细胞与分子神经生物学》研究与综述稿，采用期刊规定的声明和引文格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cellular-and-molecular-neurobiology-submission/citation.csl",
+  "reference": {
+    "label": "Cellular and Molecular Neurobiology submission guidelines",
+    "url": "https://link.springer.com/journal/10571/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "description": {
+        "en": "All submissions: graphical abstract 8×4 cm, short title and ~50-word description. Corresponding author uses institutional email.",
+        "zh": "所有投稿需8×4厘米图形摘要、短题及约50词说明；通讯作者使用机构邮箱。"
+      }
+    },
+    "graphical_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Graphical abstract title",
+        "zh": "图形摘要题名"
+      },
+      "description": {
+        "en": "Short descriptive title for graphical abstract.",
+        "zh": "图形摘要的简短题名。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "commentary",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original paper",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review paper",
+          "zh": "综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短报"
+        }
+      },
+      "description": {
+        "en": "Short communication ≤1,500 words and ≤3 figures/tables total.",
+        "zh": "短报不超过1500词，图表合计不超过3个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

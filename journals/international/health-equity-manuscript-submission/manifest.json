@@ -1,0 +1,235 @@
+{
+  "id": "health-equity-manuscript-submission",
+  "name": {
+    "en": "Health Equity Manuscript",
+    "zh": "《健康公平》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, narrative reviews, short reports and perspectives for Health Equity.",
+    "zh": "适用于《健康公平》的原创研究、综述、叙述综述、简报及观点。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-equity-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Health Equity — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/heq"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes body, figures, tables and statements. Upload original artwork and export supplements separately.",
+        "zh": "主稿含正文、图表和声明；原图上传，补材单独导出。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "方法中的伦理信息",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "涉及人体的研究，在方法及声明两处提供真实伦理审批信息。",
+        "en": "For applicable human research, also include approval information in Methods."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Narrative Review",
+        "Short Report",
+        "Perspective",
+        "Book Review",
+        "Editorial",
+        "Letter to the Editor"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Structured abstract: original 250, review 400, narrative review 300, short report 100 words. Perspective unstructured 100.",
+        "zh": "结构式摘要原著250、综述400、叙述综述300、简报100词；观点非结构式100词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "abstract-health-equity-implications",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "health-equity-implications",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

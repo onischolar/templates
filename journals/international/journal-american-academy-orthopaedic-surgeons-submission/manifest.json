@@ -1,0 +1,196 @@
+{
+  "id": "journal-american-academy-orthopaedic-surgeons-submission",
+  "name": {
+    "en": "Journal of the American Academy of Orthopaedic Surgeons (JAAOS)",
+    "zh": "《美国骨科医师学会杂志》投稿"
+  },
+  "description": {
+    "en": "Research articles and approved review, surgical technique, training room and orthopaedic advances manuscripts for JAAOS, with masked review, title page and figure files.",
+    "zh": "适用于JAAOS原著及已获准的综述、手术技术、训练室、骨科进展稿，支持匿名评审、独立题名页及图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "JAAOS – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jaaos/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-american-academy-orthopaedic-surgeons-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript has page and line numbers, with figure legends and tables at the end; title page and figures export separately.",
+        "zh": "主稿有页码和行号，文末图题及表，题名页和原图另件。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research 300-word structured abstract; review/technique/advances 200-word narrative abstract; letters no abstract.",
+        "zh": "原著300词结构摘要；综述、技术、进展200词非结构摘要；致编信不设摘要。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "training-research",
+        "training-review",
+        "technique",
+        "advances",
+        "horizon",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Standard review",
+          "zh": "常规综述"
+        },
+        "training-research": {
+          "en": "Training Room research",
+          "zh": "训练室研究"
+        },
+        "training-review": {
+          "en": "Training Room review",
+          "zh": "训练室综述"
+        },
+        "technique": {
+          "en": "Surgical technique",
+          "zh": "手术技术"
+        },
+        "advances": {
+          "en": "Orthopaedic Advances",
+          "zh": "骨科进展"
+        },
+        "horizon": {
+          "en": "On the Horizon from ORS",
+          "zh": "ORS前沿"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "致编辑信"
+        }
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Degree and professional credentials for each author; semicolon-separated.",
+        "zh": "按作者填写学位及专业资格缩写，分号分隔。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title, no more than 40 characters including spaces.",
+        "zh": "含空格不超过40字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript word count excluding references, tables, figures and legends.",
+        "zh": "正文词数，不含参考、图表与图题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "disclaimers",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "author-note",
+      "disclaimers",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

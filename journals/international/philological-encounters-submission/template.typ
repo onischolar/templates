@@ -149,7 +149,12 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,[\[#tr("Table","Tabla") #n #tr("about here","aproximadamente aquí")\]])}
-          else{block(width:100%,above:6pt,below:6pt,[\[#tr("Figure","Figura") #n #tr("supplied separately","se entrega por separado")\]])}
+          else{
+            block(width:100%,above:6pt,below:6pt,[\[#tr("Figure","Figura") #n #tr("about here","aproximadamente aquí")\]])
+            let cap=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+            if cap!=none{block(width:100%,sticky:true,[#f.supplement #n. #cap])}
+            if p!=none{if p.translated!=none{block(p.translated)};if p.note!=none{block(p.note)}}
+          }
         }
       }else if not source-only{f}
     }
@@ -198,10 +203,10 @@
   }
   let title-block()=title()
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
-  let captions()={deferred(image,captions-only:true);section("Additional figure captions","figure-legends")}
+  let captions()={deferred(image,captions-only:true);deferred(table,captions-only:true);section("Additional figure captions","figure-legends");section("Table notes","table-legends")}
   if mode in ("artwork","captions","tables"){
     title(t:if mode=="tables"{[Tables]}else if mode=="captions"{[Illustration captions]}else{[Illustrations]})
-    capture(main-text(),source-only:true,tables:mode=="tables",images:mode!="tables")
+    capture(main-text(),source-only:true,tables:mode in ("tables","captions"),images:mode!="tables")
     if mode=="tables"{deferred(table);section("Table notes","table-legends")}
     else if mode=="captions"{captions();if not meta.is_blind{section("Permissions","permissions")}}
     else{deferred(image,artwork:true)}
@@ -213,7 +218,7 @@
   else{
     title-block();if named{identity()}
     abstract()
-    main-text()
+    if mode=="complete"{main-text()}else{capture(main-text())}
     if named{if mode=="complete"{section("Acknowledgements","acknowledgements")}else if present("acknowledgements"){notice("Acknowledgements appear on the separate title page.","致谢见独立题页。","致謝見獨立題頁。")};section("Funding","funding");if mode=="complete"{coi()};section("Author contributions","author-contributions");section("Author biography","biography");section("Data availability","data-availability")}else{section("Author contributions","author-contributions-blind");section("Data availability","data-availability-blind")}
     if named{section(tr("AI disclosure","Declaración de IA"),"ai-use")}else{section(tr("AI disclosure","Declaración de IA"),"ai-use-blind")}
     section(tr("Replication data","Datos de replicación"),"replication-data")

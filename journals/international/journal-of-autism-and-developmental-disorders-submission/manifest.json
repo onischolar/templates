@@ -1,0 +1,203 @@
+{
+  "id": "journal-of-autism-and-developmental-disorders-submission",
+  "name": {
+    "en": "Journal of Autism and Developmental Disorders",
+    "zh": "自闭症与发育障碍期刊投稿稿"
+  },
+  "description": {
+    "en": "Articles, brief reports, commentaries and letters for Journal of Autism and Developmental Disorders.",
+    "zh": "适用于 Journal of Autism and Developmental Disorders 的研究论文、简报、评论及读者来信。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Autism and Developmental Disorders — Submission guidelines and checklist",
+    "url": "https://link.springer.com/journal/10803/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title and abstract pages",
+          "zh": "题页和摘要页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate structured abstract",
+          "zh": "独立结构摘要"
+        }
+      },
+      "description": {
+        "en": "12pt Times, 1-inch margins and double spacing. Named title/declarations and abstract pages separate from blinded main manuscript.",
+        "zh": "12点Times、1英寸边距、双倍行距。具名题页及声明、摘要页与匿名主稿分开。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Suggested running head",
+        "zh": "建议短标题"
+      },
+      "description": {
+        "en": "Running head shown in title/body page header; use a concise shortened title.",
+        "zh": "填写简短题名，用于题页及正文页眉。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact postal address",
+        "zh": "校样联系人地址"
+      },
+      "description": {
+        "en": "Full mailing address for the author designated to review proofs.",
+        "zh": "填写负责核对校样作者的完整邮寄地址。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact telephone",
+        "zh": "校样联系人电话"
+      },
+      "description": {
+        "en": "Telephone number for the author designated to review proofs.",
+        "zh": "填写负责核对校样作者的联系电话。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "research",
+        "special-issue",
+        "brief",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "special-issue": {
+          "en": "Special issue article",
+          "zh": "专刊论文"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Research normally 20–23 text pages; total ≤40. Brief about 8 pages. Commentary/letter ≤6 pages. Letter uses a distinct format.",
+        "zh": "研究正文通常20–23页、合计≤40页；简报约8页；评论/来信≤6页，来信用专门版式。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registration number and date; indicate retrospective registration when applicable.",
+        "zh": "注册编号和日期；如为回顾性注册，注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "endnotes",
+    "vested-interest"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "group-authorship",
+      "vested-interest"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "requires": "0.19.0"
+}

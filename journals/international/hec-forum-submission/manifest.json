@@ -1,0 +1,143 @@
+{
+  "id": "hec-forum-submission",
+  "name": {
+    "en": "HEC Forum manuscript",
+    "zh": "《医疗伦理委员会论坛》投稿稿"
+  },
+  "description": {
+    "en": "Research, Analysis, Debate and Correspondence for HEC Forum, with APA 7 references and distinct manuscript and submission-information exports.",
+    "zh": "适用于 HEC Forum 的研究、分析、辩论与通讯投稿稿，支持APA 7引文及独立投稿资料导出。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hec-forum-submission/citation.csl",
+  "reference": {
+    "label": "HEC Forum Instructions for Authors",
+    "url": "https://link.springer.com/journal/10730/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover-letter",
+        "declarations",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Abstract about 250 words; 4–6 keywords. Include a neutral AI Use Disclosure in the manuscript and private declarations in SNAPP.",
+        "zh": "摘要约250词，关键词4–6个；主稿AI说明需可匿名，具名声明由SNAPP录入。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Research",
+      "setup": true,
+      "options": [
+        "Research",
+        "Analysis",
+        "Debate",
+        "Correspondence"
+      ],
+      "description": {
+        "en": "Select the accepted article category.",
+        "zh": "选择稿件类型。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "author-biography",
+    "suggested-reviewers",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "author-biography",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

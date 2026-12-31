@@ -1,0 +1,263 @@
+{
+  "id": "eye-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Eye research article",
+    "zh": "《眼科》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Eye (Royal College of Ophthalmologists) original research manuscripts, with separate figures, editable-table proofs and supplements.",
+    "zh": "适用于英国皇家眼科学院期刊 Eye 原创研究论文投稿，支持图件、表格核对稿和补充材料分件。"
+  },
+  "reference": {
+    "label": "Eye Guide to Authors",
+    "url": "https://www.nature.com/eye/authors-and-referees/gta"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eye-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Research text ≤3,500 words. Main includes legends; original figures and editable tables separate. Summary box is for the submission form.",
+        "zh": "正文不超过3500词。主稿保留图注；原图和可编辑表格另交；研究总结栏供投稿表单使用。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "summary-box"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "summary-box": {
+          "en": "Submission summary box",
+          "zh": "投稿表单总结"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "show_keywords": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿关键词",
+        "en": "Keywords in main"
+      },
+      "default": false,
+      "description": {
+        "en": "Include keywords in the main manuscript only when requested; entered terms remain in the complete proof.",
+        "zh": "仅在须知要求时将关键词排入主稿；已填内容在完整稿保留。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式投稿必须保留行号；仅为无障碍阅览副本关闭。",
+        "en": "Required for submission; turn off only for an accessible reading copy."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "No more than 50 characters, without abbreviations.",
+        "zh": "不超过50字符，不使用缩略词。"
+      },
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI declaration",
+        "zh": "AI声明"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "另填声明"
+        },
+        "none": {
+          "en": "Confirm no AI use",
+          "zh": "确认未使用AI"
+        }
+      },
+      "description": {
+        "en": "All manuscripts require an AI statement, even if no AI tools were used. Enter as a declaration or confirm no use.",
+        "zh": "所有投稿均需AI声明；填写声明或确认未使用AI。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "plain-language-summary",
+    "summary-known-before",
+    "summary-study-adds",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "data-verification",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "data-verification",
+      "reviewer-response"
+    ]
+  }
+}

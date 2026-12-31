@@ -1,0 +1,188 @@
+{
+  "id": "environmental-and-resource-economics-submission",
+  "name": {
+    "en": "Environmental and Resource Economics",
+    "zh": "环境与资源经济学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Environmental and Resource Economics.",
+    "zh": "适用于 Environmental and Resource Economics 的研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-and-resource-economics-submission/citation.csl",
+  "reference": {
+    "label": "Environmental and Resource Economics — Submission guidelines",
+    "url": "https://link.springer.com/journal/10640/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Separate title page; ERE abstract 150–250, up to450 if needed; other targets 150–250 words. RWE ≤30 manuscript pages.",
+        "zh": "独立题页；ERE摘要150–250词、必要时450词；其余150–250词；RWE稿件不超过30页。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "ere",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "ere",
+        "jfsr",
+        "ecr",
+        "ebr",
+        "rwe"
+      ],
+      "optionLabels": {
+        "ere": {
+          "en": "Environmental and Resource Economics",
+          "zh": "Environmental and Resource Economics"
+        },
+        "jfsr": {
+          "en": "Journal of Financial Services Research",
+          "zh": "Journal of Financial Services Research"
+        },
+        "ecr": {
+          "en": "Economic Change and Restructuring",
+          "zh": "Economic Change and Restructuring"
+        },
+        "ebr": {
+          "en": "Eurasian Business Review",
+          "zh": "Eurasian Business Review"
+        },
+        "rwe": {
+          "en": "Review of World Economics",
+          "zh": "Review of World Economics"
+        }
+      },
+      "description": {
+        "en": "ERE: legends after references. Other targets: decimal headings, JEL, inline captions. ECR data sharing encouraged, not required.",
+        "zh": "ERE图说明在文献后；其余目标十进制标题、JEL、随图题；ECR数据分享为建议。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL分类代码"
+      },
+      "description": {
+        "en": "Except ERE, provide appropriate Journal of Economic Literature codes, e.g. G21, G28.",
+        "zh": "除ERE外填写JEL分类代码，例如G21、G28。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "For EBR and RWE, original research requires a Data availability statement; turn off for non-research manuscripts.",
+        "zh": "EBR和RWE的原始研究须含数据可用性声明；非原创研究可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

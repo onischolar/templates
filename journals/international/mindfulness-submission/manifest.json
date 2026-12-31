@@ -1,0 +1,149 @@
+{
+  "id": "mindfulness-submission",
+  "name": {
+    "en": "Mindfulness",
+    "zh": "《正念》期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Mindfulness, with structured abstracts and double-spaced text.",
+    "zh": "适用于 Mindfulness 研究及综述投稿，采用结构式摘要与双倍行距。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mindfulness-submission/citation.csl",
+  "reference": {
+    "label": "Mindfulness submission guidelines",
+    "url": "https://link.springer.com/journal/12671/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter and reviewer details",
+          "zh": "投稿信及审稿人资料"
+        }
+      },
+      "description": {
+        "en": "Up to 45 double-spaced pages including all material; 250-word structured abstract, 4–6 keywords. No text footnotes.",
+        "zh": "全稿双倍行距，全部内容最多45页；结构式摘要最多250词，关键词4–6个；正文不用脚注。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "cover-letter",
+    "suggested-reviewers",
+    "excluded-reviewers",
+    "consent-participate",
+    "consent-publication",
+    "code-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "cover-letter",
+      "suggested-reviewers",
+      "excluded-reviewers",
+      "consent-participate",
+      "consent-publication",
+      "code-availability"
+    ]
+  }
+}

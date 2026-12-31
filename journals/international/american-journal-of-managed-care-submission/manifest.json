@@ -1,0 +1,308 @@
+{
+  "id": "american-journal-of-managed-care-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "The American Journal of Managed Care Manuscript",
+    "zh": "《美国管理医疗杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, trends and correspondence for The American Journal of Managed Care.",
+    "zh": "适用于《美国管理医疗杂志》原创、综述、趋势及来信投稿。"
+  },
+  "reference": {
+    "label": "The American Journal of Managed Care Manuscript Specifications",
+    "url": "https://www.ajmc.com/about/ajmc/manuscript-specifications"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Use the anonymity switch for named or blinded title page and cover letter. Main includes end tables and figures; eAppendix is separate.",
+        "zh": "题页及投稿信随匿名开关；主稿文末图表、电子附录独立。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original-clinical",
+        "original-managerial",
+        "original-policy",
+        "original-methods",
+        "research-letter",
+        "trends",
+        "review",
+        "commentary",
+        "editorial",
+        "letter"
+      ],
+      "optionLabels": {
+        "original-clinical": {
+          "en": "Original Research – Clinical",
+          "zh": "临床研究"
+        },
+        "original-managerial": {
+          "en": "Original Research – Managerial",
+          "zh": "管理研究"
+        },
+        "original-policy": {
+          "en": "Original Research – Policy",
+          "zh": "政策研究"
+        },
+        "original-methods": {
+          "en": "Original Research – Methods",
+          "zh": "方法研究"
+        },
+        "research-letter": {
+          "en": "Research Letter",
+          "zh": "研究来信"
+        },
+        "trends": {
+          "en": "Trends From the Field",
+          "zh": "实践趋势"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "editorial": {
+          "en": "Invited Editorial",
+          "zh": "邀约述评"
+        },
+        "letter": {
+          "en": "Letter to Editor",
+          "zh": "致编者信"
+        }
+      },
+      "default": "original-clinical",
+      "setup": true,
+      "description": {
+        "en": "All abstracts <250 words; research uses Objectives, Study Design, Methods, Results, Conclusions.",
+        "zh": "所有摘要少于250词；原创研究用五段式摘要。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Brief running title. Full title should be fewer than 10 words.",
+        "zh": "简短页眉题名；正式题名少于10词。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Page count",
+        "zh": "页数"
+      },
+      "description": {
+        "en": "Manuscript page count.",
+        "zh": "填写稿件页数。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "文献数量"
+      },
+      "description": {
+        "en": "Manuscript reference count.",
+        "zh": "填写稿件文献数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数量"
+      },
+      "description": {
+        "en": "Manuscript figure count.",
+        "zh": "填写稿件图数量。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数量"
+      },
+      "description": {
+        "en": "Manuscript table count.",
+        "zh": "填写稿件表数量。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Manuscript word count. Exclude references, tables, figures.",
+        "zh": "填写稿件词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "precis",
+    "takeaway-points",
+    "abstract",
+    "background",
+    "study-design",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "cover-letter-blind",
+    "funding-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

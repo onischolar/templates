@@ -1,0 +1,149 @@
+{
+  "id": "political-behavior-submission",
+  "name": {
+    "en": "Political Behavior",
+    "zh": "政治行为期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Political Behavior.",
+    "zh": "适用于 Political Behavior 的研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/political-behavior-submission/citation.csl",
+  "reference": {
+    "label": "Political Behavior — Submission guidelines",
+    "url": "https://link.springer.com/journal/11109/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "preregistration"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Online appendix",
+          "zh": "在线附录"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "preregistration": {
+          "en": "Anonymized preregistration plan",
+          "zh": "匿名预注册方案"
+        }
+      },
+      "description": {
+        "en": "Export title page with statements separately. Supplemental material is an online appendix; anonymized preregistration plan is separate.",
+        "zh": "另导题页及声明。补充材料为独立在线附录；匿名预注册方案另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "description": {
+        "en": "Up to 9,000 words: main body, notes, table/figure titles and captions, excluding abstract, references and supplements.",
+        "zh": "正文、注释及图表题和说明最多9000词，不含摘要、参考文献及补充资料。"
+      },
+      "default": ""
+    },
+    "preregistration_status": {
+      "type": "string",
+      "label": {
+        "en": "Preregistration status",
+        "zh": "预注册状态"
+      },
+      "description": {
+        "en": "State whether the study was preregistered, and where deviations are discussed; write without identifying details.",
+        "zh": "说明是否预注册及偏离计划的讨论位置，不含可识别作者的信息。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "preregistration-plan",
+    "replication-limitation",
+    "ethics-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

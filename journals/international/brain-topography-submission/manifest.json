@@ -1,0 +1,117 @@
+{
+  "id": "brain-topography-submission",
+  "name": {
+    "en": "Brain Topography",
+    "zh": "《脑地形图》投稿稿"
+  },
+  "description": {
+    "en": "Original articles and brief communications for Brain Topography, with end tables and figure legends.",
+    "zh": "适用于《脑地形图》原创研究和简报，文末表格及图例。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brain-topography-submission/citation.csl",
+  "reference": {
+    "label": "Brain Topography submission guidelines",
+    "url": "https://link.springer.com/journal/10548/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords; brief communications ≤10,000 characters and ≤2 displays. Tables and legends after references.",
+        "zh": "摘要150–250词，关键词4–6；正文嵌图，文末列出表格、图例。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Clinical trial number and date",
+        "zh": "临床试验注册号和日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，适用时注明回顾性注册；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "data-availability-blind",
+    "source-note",
+    "code-availability",
+    "supplementary-caption",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "code-availability-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "source-note",
+      "code-availability"
+    ]
+  }
+}

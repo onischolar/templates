@@ -1,0 +1,237 @@
+{
+  "id": "child-care-health-and-development-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Child: Care, Health and Development Manuscript",
+    "zh": "《儿童：照护、健康与发展》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews, short communications, letters and editorials for Child: Care, Health and Development.",
+    "zh": "适用于《儿童：照护、健康与发展》的原创论文、综述、短篇通讯、来信及社论。"
+  },
+  "reference": {
+    "label": "Child: Care, Health and Development Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652214/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Export title page, manuscript, figures, tables, figure legends, article appendix or supporting files independently.",
+        "zh": "题页、主稿、图、表、图题、正文附录或补材可独立导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "appendix"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate article appendix",
+          "zh": "独立附录"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "short",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短篇通讯"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original/review use structured abstracts up to 300 words; short communications use a brief abstract.",
+        "zh": "原创及综述300词结构摘要，短篇用简短摘要。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial (inline artwork)",
+          "zh": "初投（图表随文）"
+        },
+        "revision": {
+          "en": "Revision (separate artwork)",
+          "zh": "修订（图表另交）"
+        }
+      },
+      "description": {
+        "en": "Initial allows a combined manuscript; revision requires figures and tables separately. Both include a figure legend list.",
+        "zh": "初投可合稿，修订图表分别提交；均含图题清单。"
+      },
+      "default": "initial"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "key-messages",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "permission-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "suggested-reviewers"
+    ]
+  }
+}

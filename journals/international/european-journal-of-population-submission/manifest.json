@@ -1,0 +1,139 @@
+{
+  "id": "european-journal-of-population-submission",
+  "name": {
+    "en": "European Journal of Population",
+    "zh": "欧洲人口学期刊投稿稿"
+  },
+  "description": {
+    "en": "Original articles, brief reports and research notes for European Journal of Population with numbered figure/table placement markers.",
+    "zh": "适用于 European Journal of Population 原著、简报及研究短文投稿，支持图表原位编号提示。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-population-submission/citation.csl",
+  "reference": {
+    "label": "European Journal of Population — Submission guidelines",
+    "url": "https://link.springer.com/journal/10680/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover-letter",
+        "declarations",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter and biographies",
+          "zh": "投稿信及简介"
+        },
+        "declarations": {
+          "en": "Submission statements",
+          "zh": "独立投稿声明"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords; max six figures/tables together. Additional essential items may be online appendix material.",
+        "zh": "摘要150–250词、关键词4–6个；图表共最多6件，额外重要项可独立在线附录。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original article",
+      "setup": true,
+      "options": [
+        "Original article",
+        "Brief report",
+        "Research note",
+        "Research comment"
+      ],
+      "description": {
+        "en": "Text limits excluding abstract, refs, tables and illustrations: original 8,000; brief 5,000; note/comment 3,000 words.",
+        "zh": "正文限原著8000词、简报5000词、研究短文或评论3000词；不含摘要文献图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "cover-letter",
+    "data-availability-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "cover-letter"
+    ]
+  }
+}

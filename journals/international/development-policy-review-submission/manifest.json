@@ -1,0 +1,130 @@
+{
+  "id": "development-policy-review-submission",
+  "name": {
+    "en": "Development Policy Review submission",
+    "zh": "《发展政策评论》投稿稿"
+  },
+  "description": {
+    "en": "Development Policy Review research article in APA reference style, with structured abstract and separate artwork exports.",
+    "zh": "适用于《发展政策评论》研究论文，支持 APA 引文、结构式摘要与独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Development Policy Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14677679/homepage/ForAuthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "separate"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Separate supporting information",
+          "zh": "独立补充材料"
+        },
+        "separate": {
+          "en": "Manuscript with separate artwork",
+          "zh": "图表另交稿"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Structured abstract: Motivation, Purpose, Approach and methods, Findings, Policy implications. Article up to 8,000 words.",
+        "zh": "摘要300词以内，分研究动机、目的、方法、发现、政策意义五部分。"
+      }
+    },
+    "previous_publication": {
+      "type": "string",
+      "label": {
+        "en": "Prior publication",
+        "zh": "既往发表"
+      },
+      "description": {
+        "en": "Previous working-paper or discussion-paper citation and URL, if applicable.",
+        "zh": "曾以工作论文等形式发表时填写书目信息和链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-motivation",
+    "abstract-purpose",
+    "abstract-approach-and-methods",
+    "abstract-findings",
+    "abstract-policy-implications",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

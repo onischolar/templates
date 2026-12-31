@@ -1,0 +1,119 @@
+{
+  "id": "epma-journal-submission",
+  "name": {
+    "en": "EPMA Journal",
+    "zh": "《EPMA期刊》投稿稿"
+  },
+  "description": {
+    "en": "EPMA Journal research and position-paper manuscripts, with the compulsory separate PPPM Innovation Highlights document.",
+    "zh": "适用于《EPMA期刊》研究及立场论文，支持必需的PPPM创新要点独立文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/epma-journal-submission/citation.csl",
+  "reference": {
+    "label": "EPMA Journal submission guidelines",
+    "url": "https://link.springer.com/journal/13167/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "pppm-highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "pppm-highlights": {
+          "en": "PPPM Innovation Highlights",
+          "zh": "PPPM创新要点"
+        }
+      },
+      "description": {
+        "en": "Required PPPM highlights: working hypothesis; innovation in prediction, targeted prevention, personalisation; advance beyond state of art.",
+        "zh": "必需PPPM创新要点：工作假设；预测、针对性预防、个性化三项创新；相对现有研究的突破。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "pppm-hypothesis",
+    "pppm-prediction",
+    "pppm-prevention",
+    "pppm-personalisation",
+    "pppm-advance"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

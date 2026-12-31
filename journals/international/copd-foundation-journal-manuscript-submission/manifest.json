@@ -1,0 +1,259 @@
+{
+  "id": "copd-foundation-journal-manuscript-submission",
+  "name": {
+    "en": "Chronic Obstructive Pulmonary Diseases: Journal of the COPD Foundation Manuscript",
+    "zh": "《慢性阻塞性肺疾病：COPD基金会杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, perspective and brief reports for Chronic Obstructive Pulmonary Diseases: Journal of the COPD Foundation.",
+    "zh": "适用于《慢性阻塞性肺疾病：COPD基金会杂志》的原创研究、综述、观点及简报。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of the COPD Foundation — Submission Guidelines",
+    "url": "https://journal.copdfoundation.org/submit-a-manuscript"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript includes legends followed by tables. Upload original figures separately.",
+        "zh": "主稿含图题及随后表格，原图另交。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original/systematic review: structured abstract up to 250 words; narrative review/perspective: unstructured.",
+        "zh": "原著及系统综述结构式摘要最多250词；叙述综述及观点非结构式。"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Systematic Review",
+        "Narrative Review",
+        "Perspective",
+        "Brief Report",
+        "Letter to the Editor"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running head, no more than 50 characters.",
+        "zh": "短标题，最多50字符。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要格式",
+        "en": "Abstract format"
+      },
+      "description": {
+        "en": "Structured for original and systematic review; narrative for perspective or narrative review.",
+        "zh": "原著及系统综述选结构式，叙述综述和观点选非结构式。"
+      },
+      "default": "structured",
+      "options": [
+        "narrative",
+        "structured"
+      ]
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author credentials",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Credentials ordered as authors, separated by semicolons, e.g. MD; PhD.",
+        "zh": "按作者顺序填学位或资格，以分号分隔。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abbreviations",
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-sharing",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-sharing"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  }
+}

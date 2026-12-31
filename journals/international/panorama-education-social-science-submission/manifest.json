@@ -1,0 +1,226 @@
+{
+  "id": "panorama-education-social-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Panorama (Politécnico Grancolombiano)",
+    "zh": "《全景》（哥伦比亚）投稿"
+  },
+  "description": {
+    "en": "Empirical research, reviews, theoretical reflections and educational experience systematizations for Panorama, with trilingual front matter and separate author information.",
+    "zh": "适用于哥伦比亚《全景》的实证研究、文献综述、理论反思和教育经验系统化投稿，支持三语题名摘要及独立作者资料。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Panorama",
+    "url": "https://revistas.poligran.edu.co/index.php/panorama/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "authors",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "authors": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript and author information",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "empirical",
+      "options": [
+        "empirical",
+        "review",
+        "reflection",
+        "experience"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "en": "Empirical research",
+          "zh": "实证研究"
+        },
+        "review": {
+          "en": "Literature review",
+          "zh": "文献综述"
+        },
+        "reflection": {
+          "en": "Theoretical reflection",
+          "zh": "理论反思"
+        },
+        "experience": {
+          "en": "Educational experience systematization",
+          "zh": "教育经验系统化"
+        }
+      },
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "en": "Typeface",
+        "zh": "字体"
+      },
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "en": "Times New Roman 12 pt",
+          "zh": "Times New Roman 12磅"
+        },
+        "arial": {
+          "en": "Arial 11 pt",
+          "zh": "Arial 11磅"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title, up to 15 words.",
+        "zh": "西语题名，最多15词。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "description": {
+        "en": "English title, up to 15 words.",
+        "zh": "英语题名，最多15词。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese title, up to 15 words.",
+        "zh": "葡语题名，最多15词。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "3–5 UNESCO thesaurus terms separated by semicolons.",
+        "zh": "3–5个联合国教科文组织词表主题词，分号隔开。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "3–5 UNESCO thesaurus terms separated by semicolons.",
+        "zh": "3–5个联合国教科文组织词表主题词，分号隔开。"
+      }
+    },
+    "author_ids": {
+      "type": "string",
+      "label": {
+        "en": "Author IDs",
+        "zh": "作者证件号"
+      },
+      "description": {
+        "en": "Colombian national IDs, in author order, separated by semicolons.",
+        "zh": "哥伦比亚作者证件号，按作者顺序用分号分隔。"
+      }
+    },
+    "author_cvlac": {
+      "type": "string",
+      "label": {
+        "en": "CvLAC links",
+        "zh": "CvLAC链接"
+      },
+      "description": {
+        "en": "CvLAC links for Colombian authors, in author order, separated by semicolons.",
+        "zh": "哥伦比亚作者CvLAC链接，按作者顺序用分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "author-bio",
+    "project-info",
+    "reviewer-recommendations"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "project-info",
+      "reviewer-recommendations",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "author_ids",
+      "author_cvlac"
+    ]
+  }
+}

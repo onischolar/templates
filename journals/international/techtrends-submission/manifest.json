@@ -1,0 +1,138 @@
+{
+  "id": "techtrends-submission",
+  "name": {
+    "en": "TechTrends",
+    "zh": "《教育技术趋势》投稿"
+  },
+  "description": {
+    "en": "Practical research, exemplary practice, critical reviews and perspectives for TechTrends, with its numbered manuscript and separate final table and figure caption pages.",
+    "zh": "适用于《教育技术趋势》的实践研究、创新案例、评述与观点，支持本刊页眉页码及文末表图题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "TechTrends – Submission guidelines",
+    "url": "https://link.springer.com/journal/11528/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/techtrends-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript follows the journal’s final table/caption/unnumbered figure sequence. Complete copy also includes supplements.",
+        "zh": "主稿按本刊文末表、图题和无页码图页顺序排；完整稿另含补材。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title and declarations",
+          "zh": "题名页与声明"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "en": "Body font",
+        "zh": "正文字体"
+      },
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "en": "Times New Roman",
+          "zh": "Times New Roman"
+        },
+        "sans": {
+          "en": "Arial",
+          "zh": "Arial"
+        }
+      },
+      "description": {
+        "en": "Both fonts use 12 point.",
+        "zh": "两种字体均12磅。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Abbreviated title, at most 50 characters including spaces and punctuation.",
+        "zh": "含空格及标点不超过50字符的短题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-note",
+    "author-bio",
+    "bibliography",
+    "recommended-readings",
+    "appendix",
+    "tables",
+    "figures",
+    "table-legends",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "author-note",
+      "author-bio"
+    ]
+  }
+}

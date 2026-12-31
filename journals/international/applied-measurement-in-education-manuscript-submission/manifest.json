@@ -1,0 +1,166 @@
+{
+  "id": "applied-measurement-in-education-manuscript-submission",
+  "name": {
+    "zh": "《实用教育测量》投稿稿",
+    "en": "Applied Measurement in Education Manuscript"
+  },
+  "description": {
+    "zh": "适用于《实用教育测量》应用教育测量研究、创新测量方法与整合性综述投稿。",
+    "en": "Applied educational measurement research, innovative measurement strategies and integrative reviews for Applied Measurement in Education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Buros Center for Testing — Applied Measurement in Education Instructions for Authors",
+    "url": "https://buros.org/resources/applied-measurement-education-journal/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "选择主稿、完整稿、单独题页、补材、投稿信或独立图表。",
+        "en": "Main manuscript, complete manuscript, separate title page, supplement, cover letter, or independent figures and tables."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "40字符以内（含空格）。",
+        "en": "A shortened title of up to 40 characters, including spaces."
+      },
+      "setup": false
+    },
+    "reprint_contact": {
+      "type": "string",
+      "label": {
+        "zh": "索取单行本联系人",
+        "en": "Reprint contact"
+      },
+      "description": {
+        "zh": "填写联系人姓名和地址。",
+        "en": "Name and postal address for reprint requests."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "biography",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "biography"
+    ],
+    "privateFields": [
+      "reprint_contact"
+    ]
+  }
+}

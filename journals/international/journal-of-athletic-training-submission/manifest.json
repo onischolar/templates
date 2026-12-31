@@ -1,0 +1,258 @@
+{
+  "id": "journal-of-athletic-training-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Athletic Training Submission",
+    "zh": "《运动训练杂志》投稿稿"
+  },
+  "description": {
+    "en": "Quantitative and qualitative research, systematic reviews, clinical CASE reports, and quality improvement submissions for Journal of Athletic Training.",
+    "zh": "适用于 Journal of Athletic Training 定量、定性研究、系统综述、临床病例及质量改进投稿。"
+  },
+  "reference": {
+    "label": "Journal of Athletic Training Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JAT"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-athletic-training-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "consent-publication",
+    "consent-publication-blind",
+    "review-registration",
+    "review-registration-blind",
+    "reporting-checklist",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-interventions",
+    "abstract-outcomes",
+    "abstract-data-collection",
+    "abstract-data-sources",
+    "abstract-study-selection",
+    "abstract-data-extraction",
+    "abstract-data-synthesis",
+    "key-points",
+    "case-presentation",
+    "clinical-bottom-line",
+    "local-problem",
+    "measurement",
+    "strategy",
+    "lessons-limitations"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication",
+      "review-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双盲投稿选择匿名主稿和具名题页；图件、图题单独导出。完整稿供核对。",
+        "en": "For double-anonymous review export a blind main and named title page; separate artwork/captions. Complete proof retains all content."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "qualitative",
+        "systematic",
+        "case",
+        "quality"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Quantitative original research",
+          "zh": "定量研究"
+        },
+        "qualitative": {
+          "en": "Qualitative original research",
+          "zh": "定性研究"
+        },
+        "systematic": {
+          "en": "Systematic review / meta-analysis",
+          "zh": "系统综述"
+        },
+        "case": {
+          "en": "Clinical CASE report",
+          "zh": "临床病例"
+        },
+        "quality": {
+          "en": "Quality improvement",
+          "zh": "质量改进"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Quantitative 4000/30 refs; qualitative 5000/30; systematic 5000; CASE 2000/15. Abstract 300 structured, CASE/quality 150 unstructured.",
+        "zh": "定量4000词30篇，定性5000词30篇，系统综述5000词，病例2000词15篇。结构摘要300词，非结构150词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系方式。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words, e.g. 250.",
+        "zh": "词数，例如 250。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Number of words, e.g. 250.",
+        "zh": "词数，例如 250。"
+      }
+    }
+  }
+}

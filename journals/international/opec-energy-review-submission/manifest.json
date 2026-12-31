@@ -1,0 +1,124 @@
+{
+  "id": "opec-energy-review-submission",
+  "name": {
+    "en": "OPEC Energy Review submission",
+    "zh": "《石油输出国组织能源评论》投稿稿"
+  },
+  "description": {
+    "en": "OPEC Energy Review research article in APA reference style, with structured abstract and separate artwork exports.",
+    "zh": "适用于《石油输出国组织能源评论》研究论文，支持 APA 引文、结构式摘要与独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "OPEC Energy Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17530237/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Separate supporting information",
+          "zh": "独立补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Structured abstract: Introduction, Methods, Results, Conclusion. Article up to 8,000 words.",
+        "zh": "结构式摘要：引言、方法、结果、结论；全文至多8000词。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Journal of the American Academy of Orthopaedic Surgeons (current author instructions)</title>
+    <title-short>JAAOS</title-short>
+    <id>http://www.zotero.org/styles/jaaos-current</id>
+    <link href="http://www.zotero.org/styles/jaaos-current" rel="self"/>
+    <link href="http://www.zotero.org/styles/nature" rel="template"/>
+    <link href="http://www.jaaos.org/site/misc/authinst.pdf" rel="documentation"/>
+    <author>
+      <name>Charles Parnot</name>
+      <uri>http://twitter.com/cparnot</uri>
+      <email>charles.parnot@gmail.com</email>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <issn>1067-151X</issn>
+    <updated>2012-09-27T22:06:38+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="en"><terms><term name="et-al">et al</term></terms></locale>
+  <macro name="title">
+    <choose>
+      <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name sort-separator=" " delimiter=", " initialize-with="" delimiter-precedes-last="never" name-as-sort-order="all"/>
+      <et-al/>
+    </names>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="volume"/>
+      <else-if variable="DOI">
+        <text variable="DOI" prefix="doi:"/>
+      </else-if>
+      <else-if variable="URL">
+        <text term="at"/>
+        <text variable="URL" prefix=" &lt;" suffix="&gt;"/>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="issuance">
+    <choose>
+      <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <group prefix=" (" suffix=").">
+          <text variable="publisher" suffix=": "/>
+          <text variable="publisher-place" suffix=", "/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+        </group>
+      </if>
+      <else>
+        <date prefix=" " suffix=";" variable="issued">
+          <date-part name="year"/>
+        </date>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout vertical-align="sup" delimiter=",">
+      <group><text variable="citation-number"/><group prefix="(" suffix=")" delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush" entry-spacing="0">
+    <layout>
+      <text variable="citation-number" suffix="."/>
+      <group delimiter=": " suffix=". ">
+        <text macro="author"/>
+        <text macro="title"/>
+      </group>
+      <choose>
+        <if type="chapter paper-conference" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text term="in" text-case="lowercase"/>
+              <names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label form="short" strip-periods="true" prefix=", " suffix=":"/></names>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+            <choose><if variable="edition"><group delimiter=" "><text term="edition" form="short" strip-periods="true"/><number variable="edition"/></group></if></choose>
+          </group>
+          <group prefix=". " delimiter=", ">
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <date variable="issued"><date-part name="year"/></date>
+            <group delimiter=" "><label variable="volume" form="short" strip-periods="true"/><text variable="volume"/></group>
+            <group delimiter=" "><label variable="page" form="short" strip-periods="true"/><text variable="page"/></group>
+          </group>
+        </if>
+        <else-if type="book report thesis" match="any">
+          <group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/><date variable="issued"><date-part name="year"/></date><group delimiter=" "><label variable="page" form="short" strip-periods="true"/><text variable="page"/></group></group>
+        </else-if>
+        <else-if type="article-journal">
+          <group delimiter=" ">
+            <text variable="container-title" font-style="italic" form="short" strip-periods="true"/>
+            <group delimiter=";">
+              <date variable="issued"><date-part name="year"/></date>
+              <group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group>
+            </group>
+          </group>
+          <choose><if variable="volume" match="none"><text variable="DOI" prefix=". doi:"/></if></choose>
+        </else-if>
+        <else>
+          <group delimiter=". "><text variable="URL"/><date variable="accessed" prefix="Accessed "><date-part name="month" suffix=" "/><date-part name="day" suffix=", "/><date-part name="year"/></date></group>
+        </else>
+      </choose>
+      <text value="."/>
+    </layout>
+  </bibliography>
+</style>

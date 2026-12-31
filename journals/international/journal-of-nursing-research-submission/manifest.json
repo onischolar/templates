@@ -1,0 +1,237 @@
+{
+  "id": "journal-of-nursing-research-submission",
+  "name": {
+    "en": "The Journal of Nursing Research (Taiwan)",
+    "zh": "《護理研究》（台灣）投稿"
+  },
+  "description": {
+    "en": "Original research, meta-analysis and brief reports for The Journal of Nursing Research, with separate title page, structured abstract, figures, tables and supplementary materials.",
+    "zh": "適用於《護理研究》原著、統合分析及簡報投稿，支援獨立題名頁、結構式摘要、圖表及補充資料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "The Journal of Nursing Research – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jnr/accounts/ifauth.htm"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "匯出文件"
+      },
+      "description": {
+        "en": "Complete copy shows all content; manuscript, title page and displays are also available separately.",
+        "zh": "完整稿保留全部；可分別匯出主稿、題名頁和圖表。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核對稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "題名頁"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "獨立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "獨立圖件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "補充資料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "論文類型"
+      },
+      "description": {
+        "en": "Original 4,500 words/40 refs; meta 50 refs; brief 1,500 words/15 refs and abstract up to 200 words.",
+        "zh": "原著4500詞/40文獻；統合分析50文獻；簡報1500詞/15文獻、摘要200詞。"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "meta",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原著研究"
+        },
+        "meta": {
+          "en": "Meta-analysis",
+          "zh": "統合分析"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "研究簡報"
+        }
+      }
+    },
+    "author_display_names": {
+      "type": "string",
+      "label": {
+        "en": "Author display names",
+        "zh": "作者署名"
+      },
+      "description": {
+        "en": "Names in author order, surnames in uppercase, separated by semicolons.",
+        "zh": "按作者順序列姓名，姓全大寫，以分號分隔。"
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Author credentials",
+        "zh": "作者學歷"
+      },
+      "description": {
+        "en": "Credentials in author order, separated by semicolons.",
+        "zh": "按作者順序列學歷，以分號分隔。"
+      }
+    },
+    "author_countries": {
+      "type": "string",
+      "label": {
+        "en": "Author countries",
+        "zh": "作者國家"
+      },
+      "description": {
+        "en": "Country of each author in author order, separated by semicolons.",
+        "zh": "按作者順序列國家，以分號分隔。"
+      }
+    },
+    "correspondence_cell": {
+      "type": "string",
+      "label": {
+        "en": "Mobile phone",
+        "zh": "聯絡手機"
+      },
+      "description": {
+        "en": "Corresponding author mobile phone.",
+        "zh": "通訊作者手機號碼。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "傳真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通訊作者傳真號碼。"
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利害衝突狀態"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts of interest.",
+        "zh": "沒有利益衝突時選「無」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以聲明為準"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "無"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "conception-design",
+    "data-collection",
+    "data-analysis",
+    "drafting",
+    "critical-revision",
+    "author-contributions",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_display_names",
+      "author_credentials",
+      "author_countries",
+      "correspondence_cell",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "conception-design",
+      "data-collection",
+      "data-analysis",
+      "drafting",
+      "critical-revision",
+      "author-contributions",
+      "ethics",
+      "ai-declaration",
+      "data-availability"
+    ]
+  }
+}

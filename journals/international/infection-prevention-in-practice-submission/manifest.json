@@ -1,0 +1,304 @@
+{
+  "id": "infection-prevention-in-practice-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Infection Prevention in Practice Submission",
+    "zh": "《感染预防实践》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, short reports, case/outbreak reports, quality improvement and correspondence for Infection Prevention in Practice.",
+    "zh": "适用于 Infection Prevention in Practice 研究、综述、短报、病例与暴发、质改及通信稿。"
+  },
+  "reference": {
+    "label": "Infection Prevention in Practice Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/infection-prevention-in-practice/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/infection-prevention-in-practice-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes end Roman-numbered tables and final caption list; figures separate; complete proof includes all content.",
+        "zh": "主稿含文末罗马编号表和最终图说明；图件另交，完整核对稿含全部内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or write the declaration. Submit the official competing-interests .docx separately.",
+        "zh": "确认无则选无，否则填写声明；官方利益申报DOCX另交。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "research-short",
+        "review",
+        "systematic-review",
+        "short-report",
+        "short-form",
+        "case",
+        "outbreak",
+        "quality-improvement",
+        "clinical-audit",
+        "protocol",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "research-short": {
+          "en": "Short original research",
+          "zh": "短篇研究"
+        },
+        "review": {
+          "en": "General review",
+          "zh": "普通综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "short-report": {
+          "en": "Short report",
+          "zh": "短报"
+        },
+        "short-form": {
+          "en": "Short-form article",
+          "zh": "短文"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例"
+        },
+        "outbreak": {
+          "en": "Outbreak report",
+          "zh": "暴发报告"
+        },
+        "quality-improvement": {
+          "en": "Quality improvement",
+          "zh": "质量改进"
+        },
+        "clinical-audit": {
+          "en": "Clinical audit",
+          "zh": "临床审核"
+        },
+        "protocol": {
+          "en": "Clinical trial protocol",
+          "zh": "临床试验方案"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Original/review ≤4000 words; short report 1500, short-form 2500, letter 800. Structured summary ≤250, case unstructured 200.",
+        "zh": "原创/综述≤4000词，短报1500、短文2500、来信800；结构摘要≤250，病例非结构摘要≤200。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "No more than 40 characters including spaces.",
+        "zh": "不超过40字符，含空格。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "confirmed_case_consent": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Written consent retained",
+        "zh": "已留存书面同意"
+      },
+      "description": {
+        "en": "For case reports, select only if written informed consent was obtained and retained.",
+        "zh": "病例报告已取得并留存书面知情同意时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "case-consent",
+    "case-consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "case-consent",
+      "consent-participate",
+      "consent-publication",
+      "data-availability"
+    ]
+  }
+}

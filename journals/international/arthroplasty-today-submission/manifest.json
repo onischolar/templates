@@ -1,0 +1,293 @@
+{
+  "id": "arthroplasty-today-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Arthroplasty Today Manuscript",
+    "zh": "《今日关节成形术》投稿稿"
+  },
+  "description": {
+    "en": "Research, systematic reviews, clinical cases, techniques, white papers and other manuscript types for Arthroplasty Today.",
+    "zh": "适用于《今日关节成形术》研究、系统综述、病例、技术、白皮书及其他稿型。"
+  },
+  "reference": {
+    "label": "Arthroplasty Today Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/arthroplasty-today/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arthroplasty-today-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named title page with acknowledgments and funding; body can be anonymized. Main includes tables and figure legends.",
+        "zh": "题页含致谢和资助，主稿署名由匿名开关控制；含表格与图说明。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "ajrr-original",
+        "systematic-review",
+        "case-report",
+        "rare-condition",
+        "surgical-technique",
+        "office-tip",
+        "white-paper",
+        "brief-communication",
+        "viewpoint",
+        "editorial",
+        "letter",
+        "response"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original",
+          "zh": "原始研究"
+        },
+        "ajrr-original": {
+          "en": "Ajrr Original",
+          "zh": "AJRR原始研究"
+        },
+        "systematic-review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "rare-condition": {
+          "en": "Rare Condition",
+          "zh": "罕见病关节成形术"
+        },
+        "surgical-technique": {
+          "en": "Surgical Technique",
+          "zh": "手术技术"
+        },
+        "office-tip": {
+          "en": "Office Tip",
+          "zh": "实务技巧"
+        },
+        "white-paper": {
+          "en": "White Paper",
+          "zh": "白皮书"
+        },
+        "brief-communication": {
+          "en": "Brief Communication",
+          "zh": "简短通讯"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "致编辑信"
+        },
+        "response": {
+          "en": "Response",
+          "zh": "来信回复"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Required for submission; disable only for accessible long-table review if necessary.",
+        "zh": "投稿要求连续行号；无障碍跨页表限制时可为核对关闭。"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        },
+        "one-half": {
+          "en": "1.5 lines",
+          "zh": "1.5 倍"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Country code, area code and number, e.g. +1 555 123 4567.",
+        "zh": "国家区号、地区区号及电话，如 +1 555 123 4567。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "key-points",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

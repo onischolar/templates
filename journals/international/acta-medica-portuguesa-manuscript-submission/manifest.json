@@ -1,0 +1,277 @@
+{
+  "id": "acta-medica-portuguesa-manuscript-submission",
+  "name": {
+    "zh": "《葡萄牙医学学报》投稿稿",
+    "en": "Acta Médica Portuguesa Manuscript"
+  },
+  "description": {
+    "zh": "适用于《葡萄牙医学学报》葡萄牙语或英语原著、叙述及系统综述、简报投稿。",
+    "en": "Portuguese or English original research, narrative and systematic reviews, and short reports for Acta Médica Portuguesa."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "pt-PT",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-medica-portuguesa-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Acta Médica Portuguesa — Publication Guidelines",
+    "url": "https://www.actamedicaportuguesa.com/revista/index.php/amp/normasdepublicacao"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、完整稿、题页、独立图表、图题、补材、图文摘要或投稿信。",
+        "en": "Main manuscript, complete manuscript, title page, figures, tables, captions, supplement, graphical abstract or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著与系统综述结构化摘要；叙述综述与简报非结构化。",
+        "en": "Structured abstract for original and systematic review; unstructured for narrative review and short report."
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Narrative Review",
+        "Systematic Review",
+        "Short Report"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when the study received no specific funding.",
+        "zh": "仅在研究确实无专项资助时选择。"
+      }
+    },
+    "title_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Other-language title"
+      },
+      "description": {
+        "zh": "葡文稿填英文题名，英文稿填葡文题名，120字符以内。",
+        "en": "English title for a Portuguese manuscript, or Portuguese title for an English manuscript; up to 120 characters."
+      },
+      "setup": false
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "40字符以内。",
+        "en": "Short title, up to 40 characters."
+      },
+      "setup": false
+    },
+    "keywords_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": {
+        "zh": "另一语种关键词，英文关键词使用MeSH，不超过5个。",
+        "en": "Keywords in the other language; English keywords must be MeSH, maximum five."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "graphical-abstract",
+    "key-messages",
+    "key-messages-secondary",
+    "abstract-secondary",
+    "abstract-secondary-background",
+    "abstract-secondary-objectives",
+    "abstract-secondary-methods",
+    "abstract-secondary-results",
+    "abstract-secondary-discussion",
+    "abstract-secondary-conclusions",
+    "search-strategy-link",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "ethical-confidentiality",
+    "ethical-confidentiality-blind",
+    "originality",
+    "previous-awards",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ethical-confidentiality",
+      "originality",
+      "previous-awards"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

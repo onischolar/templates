@@ -1,0 +1,168 @@
+{
+  "id": "liverpool-law-review-submission",
+  "name": {
+    "en": "Liverpool Law Review",
+    "zh": "《利物浦法律评论》投稿稿"
+  },
+  "description": {
+    "en": "For Liverpool Law Review research manuscripts, with separate author information, figure legends and original-figure upload workflow.",
+    "zh": "适用于《利物浦法律评论》研究稿，含作者信息、文末图例及修订稿原图另交流程。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/liverpool-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Liverpool Law Review submission guidelines",
+    "url": "https://link.springer.com/journal/10991/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information for submission system",
+          "zh": "投稿系统作者资料"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Figure preview (separate artwork)",
+          "zh": "独立图件预览"
+        }
+      },
+      "description": {
+        "en": "Abstract about 250 words, title around 15 words, 4–6 keywords. Author information belongs in the submission system.",
+        "zh": "摘要约250词，题名约15词，关键词4–6个。作者资料填入投稿系统。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript (inline figures)",
+          "zh": "初投（图件随文）"
+        },
+        "revision": {
+          "en": "Revised manuscript (separate raw figures)",
+          "zh": "修订（原图另交）"
+        }
+      },
+      "description": {
+        "en": "Figure legends appear after References. Revised submissions need each original figure file separately.",
+        "zh": "图例统一在参考文献后。修订稿须逐张上传原图。"
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "en": "AI use",
+        "zh": "AI 使用"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Provide disclosure",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No AI tools were used",
+          "zh": "未使用 AI 工具"
+        },
+        "used": {
+          "en": "AI tools were used",
+          "zh": "使用了 AI 工具"
+        }
+      },
+      "description": {
+        "en": "Select AI use, and provide details of tools, roles and verification in the AI declaration if applicable.",
+        "zh": "选择是否使用AI；如适用，在AI声明栏目填写工具、用途及核验情况。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

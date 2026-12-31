@@ -1,0 +1,163 @@
+{
+  "id": "arts-in-psychotherapy-submission",
+  "name": {
+    "en": "The Arts in Psychotherapy submission",
+    "zh": "《心理治疗艺术》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts for The Arts in Psychotherapy, with APA 7 references, double-spaced text, end tables and figure legends, and separate artwork.",
+    "zh": "适用于《心理治疗艺术》投稿，APA 7 引文、双倍行距、文末表格及图说明、独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arts-in-psychotherapy-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "The Arts in Psychotherapy Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-arts-in-psychotherapy/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "figures",
+        "captions",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "en": "Text up to 25 pages excluding artwork and references. Caption every table. Required highlights: 3–5 bullets, max 85 characters each.",
+        "zh": "正文至多25页，不计图表和文献；每张表须有表题。亮点必交：3–5条，每条至多85字符。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplement",
+    "highlights",
+    "graphical-abstract",
+    "group-authorship"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "group-authorship"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ]
+  },
+  "requires": "0.19.0"
+}

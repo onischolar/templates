@@ -1,0 +1,243 @@
+{
+  "id": "health-care-management-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Health Care Management Review Submission",
+    "zh": "《医疗管理评论》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review and critical advancement articles for Health Care Management Review.",
+    "zh": "适用于 Health Care Management Review 的原创、综述及批判性拓展论文。"
+  },
+  "reference": {
+    "label": "Health Care Management Review Instructions for Authors",
+    "url": "https://edmgr.ovid.com/hcmr/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-care-management-review-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named main includes the title page followed by blinded title page; check anonymity to see blinded title and main only.",
+        "zh": "具名主稿含具名题页和盲题页；匿名仅印盲题页及正文。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the declaration; disclose funding and conflicts on the named title page.",
+        "zh": "确认无则选无，否则填写声明；资助和冲突都在具名题页披露。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "critical"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "critical": {
+          "en": "Critical advancement",
+          "zh": "批判性拓展"
+        }
+      },
+      "description": {
+        "en": "Original/critical ≤26 pages, 40 refs; review ≤28 pages, 20 refs outside review. All ≤5 exhibits, abstract ≤250 words.",
+        "zh": "原创/拓展≤26页、40篇文献；综述≤28页、非综述文献20篇；均≤5图表、摘要250词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title of no more than 40 characters, including spaces.",
+        "zh": "页眉短标题最多40字符，含空格。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Word count of the structured abstract (maximum 250).",
+        "zh": "结构摘要词数（最多250）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-issue",
+    "abstract-critical-analysis",
+    "abstract-insight",
+    "abstract-practice-implications",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "practice-implications",
+    "theory",
+    "theoretical-analysis",
+    "theoretical-implications",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "phone",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate"
+    ]
+  }
+}

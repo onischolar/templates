@@ -42,7 +42,7 @@
   let aside(k,t)=section(t,s(k))
   set document(title:meta.title,author:a.map(x=>x.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right)
-  let face=latin-sans
+  let face=("Arial",)+latin-sans
   set text(font:face,size:11pt,lang:lang,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:15mm,all:true),leading:8pt,spacing:8pt,justify:true)
   set heading(numbering:none)

@@ -1,0 +1,204 @@
+{
+  "id": "nurse-educator-submission",
+  "name": {
+    "en": "Nurse Educator",
+    "zh": "《护理教育者》投稿"
+  },
+  "description": {
+    "en": "Research, reviews, educational innovations, perspectives and teaching tips for Nurse Educator, with separate title/author biography page, tables, figures and supplemental material.",
+    "zh": "适用于《护理教育者》的研究、综述、教学创新、观点和教学经验稿，支持独立题名作者简介页、图表及补充资料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Nurse Educator – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ne/accounts/ifauth.htm"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript contains abstract through references; title/biography, tables and figures export separately.",
+        "zh": "主稿从摘要至参考文献；题名作者简介、图表另件导出。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Featured articles ≤4000 words; perspectives ≤1300 words; teaching tips ≤250 words.",
+        "zh": "主文章≤4000词；观点≤1300词；教学技巧≤250词。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "innovation",
+        "perspective",
+        "tip"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "innovation": {
+          "en": "Educational project or innovation",
+          "zh": "教学项目或创新"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "tip": {
+          "en": "Teaching tip",
+          "zh": "教学经验"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest earned credential followed by RN, if applicable; use semicolons between authors.",
+        "zh": "填写最高学位及RN（适用时），作者之间分号分隔。"
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "en": "Author surnames",
+        "zh": "作者姓氏"
+      },
+      "description": {
+        "en": "Author names as cited after affiliations, e.g. Dr Doe; Ms Free.",
+        "zh": "机构后的作者姓名写法，例如 Dr Doe; Ms Free。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-problem",
+    "abstract-approach",
+    "abstract-outcomes",
+    "abstract-conclusions",
+    "body",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "author-bio",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "table-legends",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_credentials",
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-note",
+      "author-bio",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

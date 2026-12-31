@@ -1,0 +1,302 @@
+{
+  "id": "blood-transfusion-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《输血》投稿稿",
+    "en": "Blood Transfusion Submission"
+  },
+  "description": {
+    "zh": "适用于意大利和西班牙输血学会期刊 Blood Transfusion 的研究、综述、短报、病例、评论等投稿。",
+    "en": "Original articles, reviews, brief reports, cases and other submissions for Blood Transfusion (SIMTI/SETS)."
+  },
+  "reference": {
+    "label": "Blood Transfusion Author Guidelines",
+    "url": "https://www.bloodtransfusion.it/bt/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/blood-transfusion-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes numbered end tables and figure legends. Figures, supplemental files and short submission descriptions are separate.",
+        "zh": "主稿含文末罗马数字表及图说明。图片、补充材料和投稿简述另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "submission-description"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "submission-description": {
+          "en": "Submission description",
+          "zh": "投稿简述"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Complete address and email for corresponding author.",
+        "zh": "通讯作者完整邮政地址和邮箱。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写正文词数，投稿信会列出。",
+        "en": "Main text word count, also included in cover letter."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Choose none when there are no conflicts, or fill the competing interests section.",
+        "zh": "无利益冲突时选无，有则填写竞争利益栏目。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "case",
+        "commentary",
+        "editorial",
+        "guideline",
+        "allele",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review/meta-analysis",
+          "zh": "综述或荟萃分析"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "短报"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "guideline": {
+          "en": "Guideline/recommendation/position",
+          "zh": "指南建议立场"
+        },
+        "allele": {
+          "en": "New allele or antigen",
+          "zh": "新等位基因或抗原"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Original/Review: structured 300-word abstract. Other types require a separate short description.",
+        "zh": "原创与综述摘要四段，300词以内；其他稿型需另交简短说明。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Up to 60 characters including spaces.",
+        "zh": "含空格不超过60字符。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone.",
+        "zh": "填写通讯作者电话。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "abstract-objective",
+    "abbreviations",
+    "consent-publication",
+    "consent-publication-blind",
+    "submission-description",
+    "ai-methods",
+    "ai-methods-blind",
+    "novelty-impact-originality",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "reporting-guidelines",
+      "consent-publication",
+      "ai-methods",
+      "novelty-impact-originality",
+      "reviewer-suggestions"
+    ]
+  }
+}

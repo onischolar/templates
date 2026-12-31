@@ -1,0 +1,244 @@
+{
+  "id": "jtcvs-techniques-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "JTCVS Techniques original manuscript",
+    "zh": "JTCVS Techniques 原创论文投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for JTCVS Techniques, including central and graphical pictures and separate figure outputs.",
+    "zh": "适用于 JTCVS Techniques 原创研究投稿，支持核心图片、图形摘要与图表分件。"
+  },
+  "reference": {
+    "label": "JTCVS Techniques Information for Authors",
+    "url": "https://legacyfileshare.elsevier.com/promis_misc/xjtc-ifa.pdf"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Original manuscript ≤4,500 words; 250-word abstract, 40 references, 7 figures/tables; upload original figure files separately.",
+        "zh": "原创稿件4500词以内，摘要250词、文献40条、图表合计7项；原图另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "central-picture",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "central-picture": {
+          "en": "Central picture",
+          "zh": "核心图片"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "正式投稿必须保留行号；仅为无障碍阅览副本关闭。",
+        "en": "Required for submission; turn off only for an accessible reading copy."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Article word count",
+        "zh": "全文词数"
+      },
+      "description": {
+        "en": "Word count including all parts of the manuscript.",
+        "zh": "包含稿件所有部分的总词数。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abbreviations",
+    "central-picture",
+    "central-picture-legend",
+    "central-message",
+    "perspective-statement",
+    "graphical-abstract",
+    "graphical-abstract-legend",
+    "trial-registration",
+    "trial-registration-blind",
+    "author-degrees",
+    "author-degrees-blind",
+    "video-legends",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "data-verification",
+    "reviewer-response",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "data-verification",
+      "reviewer-response",
+      "trial-registration",
+      "consent-publication",
+      "author-degrees"
+    ]
+  }
+}

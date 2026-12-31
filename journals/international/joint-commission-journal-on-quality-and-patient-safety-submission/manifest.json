@@ -1,0 +1,337 @@
+{
+  "id": "joint-commission-journal-on-quality-and-patient-safety-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《联合委员会医疗质量与患者安全杂志》投稿稿",
+    "en": "The Joint Commission Journal on Quality and Patient Safety Submission"
+  },
+  "description": {
+    "zh": "适用于The Joint Commission Journal on Quality and Patient Safety 研究、改进报告、综述、观点和来信。",
+    "en": "Research, improvement articles, reviews, reports, commentary and correspondence for The Joint Commission Journal on Quality and Patient Safety."
+  },
+  "reference": {
+    "label": "The Joint Commission Journal on Quality and Patient Safety Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-joint-commission-journal-on-quality-and-patient-safety/publish/guide-for-authors?dgcid=author"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/joint-commission-journal-on-quality-and-patient-safety-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投正文及图表，定稿另件以及题名页、补材、投稿信可分别导出。",
+        "en": "Initial manuscript includes tables and figures. Revised manuscript, title page, supplements and artwork may be exported separately."
+      },
+      "options": [
+        "initial",
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "initial": {
+          "zh": "初投稿（含图表）",
+          "en": "Initial complete manuscript"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "improvement",
+        "research",
+        "conceptual",
+        "improvement-brief",
+        "innovation",
+        "research-letter",
+        "tutorial",
+        "review",
+        "conference",
+        "commentary",
+        "implementation",
+        "editorial",
+        "letter"
+      ],
+      "optionLabels": {
+        "improvement": {
+          "en": "Improvement Article",
+          "zh": "改进研究"
+        },
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "conceptual": {
+          "en": "Conceptual Article",
+          "zh": "概念论文"
+        },
+        "improvement-brief": {
+          "en": "Improvement Brief",
+          "zh": "改进简报"
+        },
+        "innovation": {
+          "en": "Innovation Report",
+          "zh": "创新报告"
+        },
+        "research-letter": {
+          "en": "Research Letter",
+          "zh": "研究来信"
+        },
+        "tutorial": {
+          "en": "Tool Tutorial",
+          "zh": "工具教程"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "conference": {
+          "en": "Conference Report",
+          "zh": "会议报告"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "implementation": {
+          "en": "Implementation Brief",
+          "zh": "实施简报"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "zh": "研究与改进类常用275词结构摘要；工具教程100词及综述275词连续摘要；部分短文无摘要。",
+        "en": "Research/improvement: structured ≤275 words; tutorials/reviews: unstructured. Short formats omit abstracts."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填摘要实际英文词数。",
+        "en": "Actual number of words in the abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "reporting-checklist",
+    "reproduction-permission",
+    "admin-contact",
+    "conclusion"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "reproduction-permission",
+      "admin-contact"
+    ]
+  }
+}

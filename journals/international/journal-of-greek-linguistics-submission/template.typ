@@ -108,7 +108,7 @@
   }
   let abstract()={
     section(tr([Abstract],[Resumen]),"abstract")
-    if meta.keywords_list.len()>0{block(width:100%,[#strong(tr([Keywords:],[Palabras clave:])) #meta.keywords_list.join(", ")])}
+    if meta.keywords_list.len()>0{block(width:100%,[#tr([Keywords:],[Palabras clave:]) #meta.keywords_list.join(", ")])}
 
   }
   let appendix()=if present("appendix"){

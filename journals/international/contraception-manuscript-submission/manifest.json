@@ -1,0 +1,250 @@
+{
+  "id": "contraception-manuscript-submission",
+  "name": {
+    "zh": "《避孕》投稿稿",
+    "en": "Contraception Manuscript"
+  },
+  "description": {
+    "zh": "适用于《避孕》的研究论文、综述及常规短篇投稿。",
+    "en": "Research, review and regular short-form submissions to Contraception."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contraception-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Contraception — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/contraception/publish/guide-for-authors?via%3Dihub="
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题名页、完整稿、图、表、图题、补材或投稿信。",
+        "en": "Main manuscript, title page, complete manuscript, figures, tables, captions, supplement or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "定量原著2500词、定性3500词、短篇1000词、病例700词；综述5000词。",
+        "en": "Original: 2,500 quantitative/3,500 qualitative words; brief: 1,000; case: 700; review: 5,000."
+      },
+      "default": "Original Research Article",
+      "options": [
+        "Original Research Article",
+        "Brief Research Article",
+        "Review Article",
+        "Case Report",
+        "Letter to Editor"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要格式"
+      },
+      "description": {
+        "zh": "按文章类型选择结构式或非结构式摘要。",
+        "en": "Select structured or unstructured abstract according to article type."
+      },
+      "default": "structured",
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "en": "Structured",
+          "zh": "结构化"
+        },
+        "unstructured": {
+          "en": "Unstructured",
+          "zh": "单段"
+        }
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "团体作者",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "研究团队或协作组名称。",
+        "en": "Name of the collaborative research group."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "translated-abstract",
+    "translated-keywords",
+    "body",
+    "implications-for-practice",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "consortium-authors",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "consortium-authors"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author"
+    ]
+  }
+}

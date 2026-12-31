@@ -1,0 +1,191 @@
+{
+  "id": "belitung-nursing-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Belitung Nursing Journal manuscript",
+    "zh": "《勿里洞护理学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research studies, systematic reviews, theory and case studies for the Belitung Nursing Journal.",
+    "zh": "适用于《勿里洞护理学杂志》的研究论文、系统综述、理论及病例研究。"
+  },
+  "reference": {
+    "label": "Belitung Nursing Journal author guidelines",
+    "url": "https://www.belitungraya.org/BRP/index.php/bnj/about/submissions"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Export the manuscript with the anonymity switch on for review; choose Title page with it off or a complete proof.",
+        "zh": "评审稿开启匿名；具名题页关闭匿名，完整稿供核对。"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "quantitative",
+        "qualitative",
+        "mixed",
+        "review",
+        "theory",
+        "case"
+      ],
+      "optionLabels": {
+        "quantitative": {
+          "en": "Quantitative research",
+          "zh": "定量研究"
+        },
+        "qualitative": {
+          "en": "Qualitative research",
+          "zh": "定性研究"
+        },
+        "mixed": {
+          "en": "Mixed methods",
+          "zh": "混合研究"
+        },
+        "review": {
+          "en": "Systematic/integrative/scoping review",
+          "zh": "系统或范围综述"
+        },
+        "theory": {
+          "en": "Theory and concept development",
+          "zh": "理论和概念发展"
+        },
+        "case": {
+          "en": "Case study",
+          "zh": "病例研究"
+        }
+      },
+      "default": "quantitative",
+      "setup": true,
+      "description": {
+        "en": "Abstract max 350 words; 3–10 MeSH keywords. Review abstracts include Design, Data Sources and Review Methods.",
+        "zh": "摘要最多350词，3–10个MeSH关键词。综述含设计、资料来源和综述方法。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "objective",
+    "design",
+    "data-sources",
+    "methods",
+    "review-methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "instrument-permission",
+    "instrument-permission-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "author-contributions",
+    "biography",
+    "ai-declaration",
+    "preprint-disclosure",
+    "apc-statement",
+    "contact-details",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "instrument-permission",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "acknowledgements",
+      "author-contributions",
+      "biography",
+      "ai-declaration",
+      "preprint-disclosure",
+      "apc-statement",
+      "contact-details",
+      "reviewer-response",
+      "trial-registration"
+    ]
+  }
+}

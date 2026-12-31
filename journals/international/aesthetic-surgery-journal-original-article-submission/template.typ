@@ -10,6 +10,7 @@
   let authors=if named{meta.authors}else{()}
   let mode=m("document_mode",default:"main")
   let kind=m("article_type",default:"original")
+  let open-forum=m("target_journal",default:"asj")=="open-forum"
   let lead=15.6pt
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:if mode=="figures"{none}else{"1"},number-align:bottom+right)
@@ -98,7 +99,7 @@
   let clean-body()=core-body()
   let cover-letter()=if named{
     field([Date:],m("cover_date"))
-    block(width:100%)[Editor-in-Chief, Aesthetic Surgery Journal]
+    block(width:100%)[Editor-in-Chief, #if open-forum{[ASJ Open Forum]}else{[Aesthetic Surgery Journal]}]
     title()
     s("cover-letter");parbreak()
     signatures()

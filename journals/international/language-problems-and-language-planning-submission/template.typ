@@ -39,6 +39,7 @@
   show figure.where(kind:image):set figure.caption(position:bottom)
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
+  show figure.caption:c=>block(width:100%,sticky:c.position==top,align(left,{if c.numbering!=none{strong([#c.supplement #context c.counter.display(c.numbering). ])};c.body}))
   show figure:set block(above:10pt,below:10pt)
   set table(align:left+top,inset:4pt)
   show table:set text(size:12pt)
@@ -181,7 +182,7 @@
     if captions-only and rows.len()>0 and mode!="captions"{pagebreak(weak:true);heading(numbering:none,if kind==image{[Figure captions]}else{[Table captions]})}
     for (i,r) in rows.enumerate(){
       if not captions-only and ((kind==table and i>0) or (artwork and i>0)){pagebreak(weak:true)}
-      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#r.supplement #r.n. #if r.title!=none{r.title}])}
+      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
       if captions-only{caption}else if kind==table{caption;table-body(r.body)}else if artwork{
         {
           set figure(supplement:r.supplement,numbering:_=>r.n,alt:if has(r.alt){r.alt}else{number-text(r.supplement)+" "+if r.n==none{""}else{str(r.n)}})

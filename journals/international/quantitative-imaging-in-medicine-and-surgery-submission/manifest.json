@@ -1,0 +1,364 @@
+{
+  "id": "quantitative-imaging-in-medicine-and-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《医学与外科定量影像》投稿稿",
+    "en": "Quantitative Imaging in Medicine and Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于 Quantitative Imaging in Medicine and Surgery 的研究论文、综述、病例、简报及其他稿件。",
+    "en": "Original articles, reviews, case reports, brief reports and other manuscripts for Quantitative Imaging in Medicine and Surgery."
+  },
+  "reference": {
+    "label": "Quantitative Imaging in Medicine and Surgery Guidelines for Authors",
+    "url": "https://qims.amegroups.org/pages/view/guidelines-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quantitative-imaging-in-medicine-and-surgery-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图说明，图表及附录补材可另行导出。",
+        "en": "Main includes figure legends; figures, tables, and supplementary appendix have separate exports."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research maximum 3,000 words.",
+        "zh": "原创研究稿最多3000词。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic-review",
+        "narrative-review",
+        "clinical-review",
+        "scoping-review",
+        "case",
+        "mini-review",
+        "brief",
+        "editorial",
+        "commentary",
+        "letter",
+        "surgical"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "narrative-review": {
+          "en": "Narrative review",
+          "zh": "叙述综述"
+        },
+        "clinical-review": {
+          "en": "Clinical practice review",
+          "zh": "临床实践综述"
+        },
+        "scoping-review": {
+          "en": "Scoping review",
+          "zh": "范围综述"
+        },
+        "case": {
+          "en": "Case description",
+          "zh": "病例描述"
+        },
+        "mini-review": {
+          "en": "Mini review",
+          "zh": "短综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        },
+        "surgical": {
+          "en": "Surgical/interventional technique",
+          "zh": "外科介入技术"
+        }
+      },
+      "description": {
+        "zh": "研究摘要四段200–500词，综述500词内；关键词3–5个。",
+        "en": "Original structured abstract 200–500 words, reviews up to 500; 3–5 keywords."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": "Up to 60 characters."
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": "Corresponding author fax number."
+    },
+    "art_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure/table count",
+        "zh": "图表数量"
+      },
+      "description": "Number of figures and tables."
+    },
+    "disclaimers": {
+      "type": "string",
+      "label": {
+        "en": "Disclaimers",
+        "zh": "免责声明"
+      },
+      "description": "Any applicable disclaimers."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members",
+    "abstract-background-objective",
+    "abstract-key-content",
+    "abstract-case-description",
+    "abstract-registration",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "video-legends",
+    "supplement-description",
+    "appendix-investigators"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "fax",
+      "disclaimers"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "group-authorship",
+      "group-members",
+      "reporting-guidelines",
+      "ethical-statement",
+      "appendix-investigators"
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "translational-behavioral-medicine-manuscript-submission",
+  "name": {
+    "en": "Translational Behavioral Medicine Manuscript",
+    "zh": "《转化行为医学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews and other manuscripts for Translational Behavioral Medicine, including separate cover page and implications.",
+    "zh": "适用于《转化行为医学》的研究、综述及其他稿件，含独立题页与启示文件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/translational-behavioral-medicine-manuscript-submission/citation.csl",
+  "reference": {
+    "label": "Translational Behavioral Medicine — General Instructions",
+    "url": "https://academic.oup.com/tbm/pages/general_instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "en": "Export a named cover page, main manuscript or separate files. Anonymity follows the anonymous-review switch.",
+        "zh": "导出具名题页、投稿主稿及单独文件；匿名由软件开关控制。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "implications",
+        "supplement",
+        "cover",
+        "coi-ethics",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "coi-ethics": {
+          "zh": "利益与伦理资料",
+          "en": "COI and ethics information"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "implications": {
+          "en": "Separate implications",
+          "zh": "独立启示"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "en": "Registry and registration number for named cover page; omit the identifying number from the review manuscript.",
+        "zh": "登记库及登记号印在具名题页，匿名主稿不印可识别的登记号。"
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "依作者顺序用分号分隔，如 PhD; RN。",
+        "en": "Degrees in author order, e.g., PhD; RN."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Review Article",
+        "Brief Report",
+        "Commentary/Position Paper",
+        "Practice and Public Health Policies",
+        "Null Results Research",
+        "Letter to the Editor"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Original and review manuscripts: at most 25 double-spaced pages; brief/null results: 15 pages.",
+        "zh": "原著和综述最多25页双倍行距；简报及阴性结果15页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "lay-summary",
+    "teaser",
+    "body",
+    "introduction",
+    "conceptual-framework",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "implications",
+    "implications-research",
+    "implications-practice",
+    "implications-policy",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "animal-welfare",
+    "conflict-of-interest",
+    "funding",
+    "funder-role",
+    "study-registration",
+    "analytic-plan-registration",
+    "data-availability",
+    "code-availability",
+    "materials-availability",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "anonymous-ai-disclosure",
+    "coi-ethical-adherence",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-welfare",
+      "conflict-of-interest",
+      "funding",
+      "funder-role",
+      "study-registration",
+      "analytic-plan-registration",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "ai-disclosure",
+      "coi-ethical-adherence",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address",
+      "trial_registration",
+      "author_degrees"
+    ]
+  },
+  "class": "article"
+}

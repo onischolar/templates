@@ -1,0 +1,152 @@
+{
+  "id": "bone-and-joint-research-submission",
+  "name": {
+    "en": "Bone & Joint Research original research",
+    "zh": "《骨与关节研究》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Bone & Joint Research with a structured abstract, three-part article summary and separate title page.",
+    "zh": "适用于《骨与关节研究》原创研究稿件，含结构摘要、三部分研究概要及独立题名页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Bone & Joint Research Instructions for Authors",
+    "url": "https://boneandjoint.org.uk/journal/BJR/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bone-and-joint-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main manuscript, separate title page, complete preview or supplement. Original image files are uploaded separately.",
+        "zh": "主稿、独立题名页、完整稿或补材；投稿应另交原图。"
+      },
+      "options": [
+        "submission",
+        "fields",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "fields": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including references (maximum 4,000; exclude table text).",
+        "zh": "含参考文献的字数，最多4000词，不计表内文字。"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": true,
+      "description": {
+        "en": "Enabled: double spacing. Disabled: 1.5 spacing. Both are permitted.",
+        "zh": "开启双倍，关闭1.5倍；两者均可。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "article-focus",
+    "key-messages",
+    "strengths-limitations",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "abbreviations",
+    "notes",
+    "author-details",
+    "author-note",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "funding",
+    "acknowledgements",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent",
+    "consent-publication",
+    "supplement",
+    "supplementary",
+    "supplement-references",
+    "figure-legends",
+    "table-legends",
+    "biography",
+    "archival-sources",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "trial-registration",
+      "author-details",
+      "author-note",
+      "ai-methods",
+      "biography",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

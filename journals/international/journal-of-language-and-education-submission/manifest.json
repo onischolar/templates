@@ -1,0 +1,258 @@
+{
+  "id": "journal-of-language-and-education-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal of Language and Education Manuscript",
+    "zh": "《语言与教育杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, scoping and systematic reviews, meta-analyses, perspectives and opinion papers for Journal of Language and Education.",
+    "zh": "适用于《语言与教育杂志》的研究、系统及范围综述、荟萃分析、观点和评论。"
+  },
+  "reference": {
+    "label": "Journal of Language and Education Guide for Authors",
+    "url": "https://jle.hse.ru/en/gfa"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "For double-blind review export the named title page and cover letter separately; manuscript includes all research content.",
+        "zh": "双盲时具名题页、投稿信另导；主稿保留研究内容。"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "cover",
+        "biography",
+        "contributions",
+        "response",
+        "supplement",
+        "preview"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main document",
+          "zh": "论文主稿"
+        },
+        "title-page": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "biography": {
+          "en": "Author biography",
+          "zh": "作者简介"
+        },
+        "contributions": {
+          "en": "Author contribution statement",
+          "zh": "作者贡献声明"
+        },
+        "response": {
+          "en": "Rebuttal letter",
+          "zh": "回复审稿人"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main"
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "description": {
+        "en": "Select the article type. Original research and review use structured abstracts; perspectives/opinions use a short abstract.",
+        "zh": "选择稿型。研究与综述结构摘要；观点和评论短摘要。"
+      },
+      "options": [
+        "original",
+        "systematic",
+        "scoping",
+        "meta-analysis",
+        "critical-review",
+        "perspective",
+        "opinion"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research Article",
+          "zh": "原创研究"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "scoping": {
+          "en": "Scoping Review",
+          "zh": "范围综述"
+        },
+        "meta-analysis": {
+          "en": "Meta-Analysis",
+          "zh": "荟萃分析"
+        },
+        "critical-review": {
+          "en": "Critical Review",
+          "zh": "批判性综述"
+        },
+        "perspective": {
+          "en": "Perspective Article",
+          "zh": "观点研究"
+        },
+        "opinion": {
+          "en": "Opinion Article",
+          "zh": "评论"
+        }
+      },
+      "default": "original"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title at most 50 characters including spaces.",
+        "zh": "短标题最多50字符（含空格）。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Degrees for each author in author order, separated by semicolons.",
+        "zh": "按署名次序以分号分隔学位。"
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "en": "Author positions",
+        "zh": "作者职务"
+      },
+      "description": {
+        "en": "Positions or academic ranks in author order, separated by semicolons.",
+        "zh": "按署名次序以分号分隔职务。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Corresponding author full postal address and professional contact details.",
+        "zh": "通讯作者完整机构邮址及联系方式。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Word count of the submitted article according to the article category.",
+        "zh": "按稿型规定填写文章字数。"
+      }
+    },
+    "file_summary": {
+      "type": "string",
+      "label": {
+        "en": "File summary",
+        "zh": "文件数量"
+      },
+      "description": {
+        "en": "Number of pages, tables, figures and supporting files.",
+        "zh": "页数、表数、图数及补材数量。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "purpose",
+    "methods",
+    "results",
+    "conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "cover-novelty",
+    "cover-disclaimer",
+    "cover-prior-contact",
+    "suggested-reviewers",
+    "cover-author-approval",
+    "author-biography",
+    "reviewer-response",
+    "reviewer-response-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "author_positions",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "ai-disclosure",
+      "contact-details",
+      "cover-letter",
+      "cover-novelty",
+      "cover-disclaimer",
+      "cover-prior-contact",
+      "suggested-reviewers",
+      "cover-author-approval",
+      "author-biography",
+      "reviewer-response"
+    ]
+  }
+}

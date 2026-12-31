@@ -226,7 +226,7 @@
   }else if mode=="response"{if named{title();section("Response to reviewers","reviewer-response")}}else{
     title-block()
     if named{identity()}
-    if mode=="complete"{abstract()}else if present("abstract") or meta.keywords_list.len()>0{notice("Abstract and keywords accompany the separate cover page.","摘要与关键词随独立题页另交。","摘要與關鍵詞隨獨立題頁另交。")}
+    abstract()
     if mode=="complete"{main-text()}else{capture(main-text(),tables:false)}
     section("Abbreviations","abbreviations")
     if named{coi();section("Funding","funding");section("Author contributions","author-contributions");if mode=="complete"{section("Author information","biography")}else if present("biography"){notice("Author biography accompanies the separate cover page.","作者简介随独立题页另交。","作者簡介隨獨立題頁另交。")}}

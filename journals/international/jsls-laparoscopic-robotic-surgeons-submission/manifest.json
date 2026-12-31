@@ -1,0 +1,283 @@
+{
+  "id": "jsls-laparoscopic-robotic-surgeons-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "JSLS: Journal of the Society of Laparoscopic & Robotic Surgeons Manuscript",
+    "zh": "《腹腔镜与机器人外科学会杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, case reports, operative techniques and other manuscript types for JSLS.",
+    "zh": "适用于该刊研究、综述、病例、手术技术及其他稿型。"
+  },
+  "reference": {
+    "label": "JSLS 2026 Guidelines for Authors",
+    "url": "https://jsls.sls.org/guidelines-for-authors/"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Separate title page; main manuscript includes tables at the end and figure legends. Complete proof preserves all entered material.",
+        "zh": "独立题页；主稿表格在文末并含图说明，完整核对稿保留全部填写内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "author-information",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "author-information": {
+          "en": "Authors’ information page",
+          "zh": "作者信息页"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "methodology",
+        "case-report",
+        "operative-technique",
+        "letter",
+        "special-communication"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "方法学"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "operative-technique": {
+          "en": "Operative Technique",
+          "zh": "手术技术"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "special-communication": {
+          "en": "Special Communication",
+          "zh": "特别通讯"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      },
+      "description": {
+        "en": "Date on which the manuscript is submitted.",
+        "zh": "稿件提交日期。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Exclude title, abstract, references, tables, figures and illustrations.",
+        "zh": "不含题名、摘要、文献、表格、图和插图。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Fax for the corresponding author.",
+        "zh": "通讯作者传真。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "database",
+    "case-description",
+    "technique-description",
+    "discussion-abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

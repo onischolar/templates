@@ -1,0 +1,148 @@
+{
+  "id": "society-journal-submission",
+  "name": {
+    "en": "Society — manuscript submission",
+    "zh": "《社会》期刊投稿稿"
+  },
+  "description": {
+    "en": "Research articles and comments for Society, covering the social sciences and humanities.",
+    "zh": "适用于《Society》社会科学和人文学科的研究论文与评论投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Society — Submission guidelines",
+    "url": "https://link.springer.com/journal/12115/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "biography",
+        "statements",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "biography": {
+          "en": "Separate author biography",
+          "zh": "独立作者简介"
+        }
+      },
+      "description": {
+        "en": "Use subject-specific headings. Author biography 50–70 words is a separate file; SNAPP collects certain declarations.",
+        "zh": "使用与主题相关的具体标题；作者简介50–70词另交；部分声明由SNAPP收集。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Research 5,000–10,000 words and requires a data availability statement; comments 2,500–5,000 words.",
+        "zh": "研究论文5000–10000词，需数据可用性声明；评论2500–5000词。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-biography",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "author-biography"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

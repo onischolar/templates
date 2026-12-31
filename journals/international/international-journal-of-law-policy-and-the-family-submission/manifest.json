@@ -1,0 +1,121 @@
+{
+  "id": "international-journal-of-law-policy-and-the-family-submission",
+  "name": {
+    "zh": "《国际法律、政策与家庭杂志》投稿稿",
+    "en": "International Journal of Law, Policy and the Family"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Law, Policy and the Family 的法律研究论文，采用独刊脚注、题名页与独立图表。",
+    "en": "Legal research manuscripts for International Journal of Law, Policy and the Family, with house-style notes, title page and separate artwork."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-law-policy-and-the-family-submission/citation.csl",
+  "reference": {
+    "label": "IJLPF – Instructions for Authors",
+    "url": "https://academic.oup.com/lawfam/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "abstract",
+        "complete",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿保留图表位置与题名，图表另档导出。匿名开关隐藏身份信息。",
+        "en": "Main manuscript retains artwork placement and captions. Export figures and tables separately. Anonymity hides author identities."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文词数，含脚注。",
+        "en": "Total word count, including notes."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

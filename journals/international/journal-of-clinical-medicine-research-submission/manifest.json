@@ -1,0 +1,266 @@
+{
+  "id": "journal-of-clinical-medicine-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Clinical Medicine Research Manuscript",
+    "zh": "《临床医学研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, review and other clinical papers for the Journal of Clinical Medicine Research (Elmer Press).",
+    "zh": "适用于Elmer Press《临床医学研究杂志》原创研究、综述等临床稿。"
+  },
+  "reference": {
+    "label": "Journal of Clinical Medicine Research Author Guidelines",
+    "url": "https://jocmr.elmerjournals.com/jocmr/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-clinical-medicine-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Separate title page; main includes abstract, references, tables and figure legends on separate sections.",
+        "zh": "独立题页；主稿摘要、文献、表格和图说明分节。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "short",
+        "review",
+        "case-report",
+        "editorial",
+        "letter",
+        "meeting",
+        "book",
+        "video"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article / Meta-analysis",
+          "zh": "原创研究／荟萃分析"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "述评"
+        },
+        "letter": {
+          "en": "Letter to Editor",
+          "zh": "致编者信"
+        },
+        "meeting": {
+          "en": "Meeting Summary",
+          "zh": "会议摘要"
+        },
+        "book": {
+          "en": "Book Review",
+          "zh": "书评"
+        },
+        "video": {
+          "en": "Video Data",
+          "zh": "视频数据"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Research abstract ≤350 words, four parts; review abstract ≤350 words. Letters and editorials do not need an abstract.",
+        "zh": "原创摘要四段≤350词，综述摘要≤350词；来信及述评不需摘要。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest academic degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序填写最高学位，用分号分隔。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone and mobile number for the corresponding author.",
+        "zh": "通讯作者电话及手机。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title, at most 45 characters including spaces. Full title is limited to 150 characters.",
+        "zh": "短题名最多45字符；正式题名最多150字符（含空格）。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Fax number of corresponding author.",
+        "zh": "通讯作者传真号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "grant-support",
+    "grant-support-blind",
+    "funding-blind",
+    "ethics-compliance",
+    "ethics-compliance-blind",
+    "trial-registration-blind",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "author_degrees",
+      "correspondence_phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "author-credentials",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "grant-support",
+      "ethics-compliance",
+      "trial-registration",
+      "suggested-reviewers"
+    ]
+  }
+}

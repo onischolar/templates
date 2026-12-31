@@ -1,0 +1,138 @@
+{
+  "id": "international-journal-of-marine-and-coastal-law-submission",
+  "name": {
+    "en": "International Journal of Marine and Coastal Law manuscript",
+    "zh": "国际海洋与海岸法期刊投稿稿"
+  },
+  "description": {
+    "en": "International Journal of Marine and Coastal Law submissions, with double-spaced text, single-spaced legal footnotes and separate figure and table files.",
+    "zh": "适用于《国际海洋与海岸法期刊》投稿稿，双倍正文、单倍法律脚注、图表独立导出。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-marine-and-coastal-law-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Marine and Coastal Law Instructions for Authors (2024)",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/ESTU.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Figures are supplied separately; tables appear on their own sheets after the manuscript, or can be exported separately.",
+        "zh": "图件另交；表格在主稿文末单独分页，也可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "developments"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "developments": {
+          "en": "Current Legal Developments",
+          "zh": "法律动态"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Full articles up to 10,000 words; Current Legal Developments up to 2,500 words.",
+        "zh": "研究论文不超过10000词，法律动态不超过2500词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

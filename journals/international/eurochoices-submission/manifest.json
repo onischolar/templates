@@ -1,0 +1,243 @@
+{
+  "id": "eurochoices-submission",
+  "name": {
+    "en": "EuroChoices submission",
+    "zh": "《欧洲选择》投稿稿"
+  },
+  "description": {
+    "en": "EuroChoices Main Article, Parlons Graphiques, Point de Vue, Counterpoint and Letter submissions, with end summary and Further Reading, separate title page and artwork.",
+    "zh": "适用于《欧洲选择》主文、图说、观点、回应和读者来信，文末总结、延伸阅读及独立题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "EuroChoices Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1746692x/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "summary",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "summary": {
+          "en": "Separate summary",
+          "zh": "独立总结"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Summary is at the end, without a separate abstract. The title page and artwork are separate files.",
+        "zh": "总结排文末，不另列摘要；题名页和图件独立导出。"
+      }
+    },
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "graphics",
+        "view",
+        "counterpoint",
+        "letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main Article",
+          "zh": "主文"
+        },
+        "graphics": {
+          "en": "Parlons Graphiques",
+          "zh": "图说"
+        },
+        "view": {
+          "en": "Point de Vue",
+          "zh": "观点"
+        },
+        "counterpoint": {
+          "en": "Counterpoint",
+          "zh": "回应"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "读者来信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main 3,000 words; view 2,500; counterpoint 1,250; graphics 400–550; letter 300–500.",
+        "zh": "主文3000词、观点2500、回应1250、图说400–550、来信300–500。"
+      }
+    },
+    "guidelines_confirmed": {
+      "type": "boolean",
+      "label": {
+        "en": "Guidelines followed",
+        "zh": "确认遵循须知"
+      },
+      "default": false,
+      "description": {
+        "en": "Select after all authors have read and followed the journal guidelines.",
+        "zh": "全体作者已读并遵循投稿须知时勾选。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费资助"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No specific funding",
+          "zh": "无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI use",
+        "zh": "AI 使用"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No AI requiring disclosure",
+          "zh": "无"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "abstract",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "author-contributions",
+    "author-note",
+    "cover-letter",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "guidelines_confirmed",
+      "funding_status",
+      "conflict_status",
+      "ai_status"
+    ]
+  }
+}

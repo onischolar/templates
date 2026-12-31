@@ -1,0 +1,244 @@
+{
+  "id": "journal-of-oral-and-facial-pain-and-headache-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《口腔面部疼痛与头痛杂志》投稿稿",
+    "en": "Journal of Oral & Facial Pain and Headache Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Oral & Facial Pain and Headache 的研究、综述、病例报告及其他稿型。",
+    "en": "Research, reviews, case reports and other manuscript types for Journal of Oral & Facial Pain and Headache."
+  },
+  "reference": {
+    "label": "OFPH Instructions for Authors",
+    "url": "https://www.jofph.com/for-authors/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-oral-and-facial-pain-and-headache-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含随文表及文末图说明；原图与图摘另行上传。完整稿保留所有内容。",
+        "en": "Main manuscript has tables and legends. Upload original images and graphical abstract separately; complete proof retains all content."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "mini-review",
+        "systematic-review",
+        "short-communication",
+        "case-report",
+        "letter",
+        "commentary",
+        "rapid-report",
+        "news",
+        "editorial",
+        "meeting-report"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original",
+          "zh": "原始研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "mini-review": {
+          "en": "Mini Review",
+          "zh": "小型综述"
+        },
+        "systematic-review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "short-communication": {
+          "en": "Short Communication",
+          "zh": "简短通讯"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "读者来信"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "rapid-report": {
+          "en": "Rapid Report",
+          "zh": "快速报道"
+        },
+        "news": {
+          "en": "News",
+          "zh": "新闻与观点"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "meeting-report": {
+          "en": "Meeting Report",
+          "zh": "会议报道"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "研究与系统综述四段摘要、病例三段；综述等不分段，来信新闻社论无需摘要。",
+        "en": "Four-part research and systematic review abstracts, three-part case abstracts; other types unstructured or omitted."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "cases",
+    "trial-registration",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "cover-letter",
+    "reviewer-response",
+    "contact-details",
+    "graphical-abstract",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

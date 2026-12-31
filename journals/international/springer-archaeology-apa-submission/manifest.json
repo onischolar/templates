@@ -1,0 +1,122 @@
+{
+  "id": "springer-archaeology-apa-submission",
+  "name": {
+    "en": "Springer archaeology research manuscript (APA 7)",
+    "zh": "Springer 考古学研究投稿稿（APA 7）"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of Archaeological Method and Theory and Journal of Paleolithic Archaeology. Select the target journal.",
+    "zh": "适用于 Journal of Archaeological Method and Theory 和 Journal of Paleolithic Archaeology 的研究投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-archaeology-apa-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Archaeological Method and Theory submission guidelines",
+    "url": "https://link.springer.com/journal/10816/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words and 4–6 keywords; original research requires a data availability statement.",
+        "zh": "摘要150–250词，关键词4–6个；研究稿须有数据可用性声明。"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "Journal of Archaeological Method and Theory",
+      "setup": true,
+      "options": [
+        "Journal of Archaeological Method and Theory",
+        "Journal of Paleolithic Archaeology"
+      ],
+      "description": {
+        "en": "JAMT permits footnotes; JPA requires notes in the text and acknowledgments before references.",
+        "zh": "JAMT允许脚注；JPA正文注文并入文字，致谢在文献前。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

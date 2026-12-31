@@ -1,0 +1,284 @@
+{
+  "id": "heart-lung-and-circulation-manuscript-submission",
+  "name": {
+    "zh": "《心脏、肺与循环》投稿稿",
+    "en": "Heart, Lung and Circulation Manuscript"
+  },
+  "description": {
+    "zh": "适用于《心脏、肺与循环》的原著、系统综述、叙述综述及短篇研究。",
+    "en": "Original research, systematic and narrative reviews, and focused research for Heart, Lung and Circulation."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-AU",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/heart-lung-and-circulation-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Heart, Lung and Circulation — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/heart-lung-and-circulation/publish/guide-for-authors?via%3Dihub="
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、完整稿、图表、图题、图形摘要、报告清单与流程图、补材或投稿信。",
+        "en": "Main, title, complete, figures, tables, captions, graphical abstract, reporting checklist or flow diagram, supplement, cover."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical",
+        "reporting",
+        "flow"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "reporting": {
+          "zh": "研究报告清单",
+          "en": "Reporting checklist"
+        },
+        "flow": {
+          "zh": "研究流程图",
+          "en": "Reporting flow diagram"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著4500词、系统综述6500词（含摘要/参考文献/图表折算）；短篇研究正文900词。",
+        "en": "Original: 4,500 words; systematic review: 6,500 incl. abstract, references and art allowances; focused report: 900 body words."
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Systematic Review and Meta-Analysis",
+        "Narrative Review",
+        "Scoping Review",
+        "Focused Research Report",
+        "How-To-Do-It",
+        "Image",
+        "Letter to Editor"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Medical or highest academic degrees of each author (e.g., MD, PhD).",
+        "zh": "各作者医学或最高学位，如 MD、PhD。"
+      }
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure and table count"
+      },
+      "description": {
+        "zh": "含补充材料中的图表，例如图3、表2、补图1。",
+        "en": "Count including supplements, for example 3 figures, 2 tables and 1 supplementary figure."
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "团体作者",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "研究团队或协作组名称。",
+        "en": "Name of the collaborative author group."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "reporting-flow-diagram",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "abbreviations",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "consortium-authors",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "consortium-authors"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "group_author"
+    ]
+  }
+}

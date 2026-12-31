@@ -1,0 +1,228 @@
+{
+  "id": "pediatrics-and-neonatology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Pediatrics & Neonatology original article",
+    "zh": "《儿科与新生儿学》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Pediatrics & Neonatology, official journal of the Taiwan Pediatric Association and Taiwan Society of Neonatology.",
+    "zh": "适用于台湾儿科医学会与新生儿科医学会期刊 Pediatrics & Neonatology 原创研究投稿。"
+  },
+  "reference": {
+    "label": "Pediatrics & Neonatology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/pediatrics-and-neonatology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatrics-and-neonatology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Original text ≤3,000 words; abstract ≤250, 40 references, 5 displays. Upload original figures separately; tables remain in main.",
+        "zh": "原创正文3000词以内，摘要250词、文献40条、图表5项；图原件另交、表保留主稿。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding phone",
+        "zh": "通信电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Include the international code where applicable.",
+        "zh": "需要时含国际区号。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通信传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Include the international code where applicable.",
+        "zh": "需要时含国际区号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "data-verification",
+    "reviewer-response",
+    "consent-publication",
+    "consent-publication-blind",
+    "group-authorship",
+    "group-members"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "data-verification",
+      "reviewer-response",
+      "group-authorship",
+      "group-members",
+      "trial-registration",
+      "consent-publication"
+    ]
+  }
+}

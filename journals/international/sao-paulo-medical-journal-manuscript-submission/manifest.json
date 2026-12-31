@@ -1,0 +1,218 @@
+{
+  "id": "sao-paulo-medical-journal-manuscript-submission",
+  "name": {
+    "zh": "《圣保罗医学杂志》投稿稿",
+    "en": "São Paulo Medical Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于《圣保罗医学杂志》英文原著、系统与叙述综述、简报和病例报告投稿。",
+    "en": "English-language research, systematic and narrative reviews, short communications and eligible case reports for São Paulo Medical Journal."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sao-paulo-medical-journal-manuscript-submission/references.csl",
+  "reference": {
+    "label": "São Paulo Medical Journal — Instructions for Authors",
+    "url": "https://www.scielo.br/journal/spmj/about/?ilang=en"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、完整稿、独立图表、补材核对或投稿信。",
+        "en": "Main manuscript, title page, complete manuscript, separate figures/tables, supplement copy or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "选择原著、综述、简报或符合公卫紧急情形的病例报告。",
+        "en": "Original, review, short communication or eligible emergency case report."
+      },
+      "default": "Original manuscript",
+      "options": [
+        "Original manuscript",
+        "Review or update manuscript",
+        "Short communication",
+        "Case report"
+      ],
+      "setup": true
+    },
+    "mesh_terms": {
+      "type": "string",
+      "label": {
+        "zh": "MeSH术语",
+        "en": "MeSH terms"
+      },
+      "description": {
+        "zh": "3–5个英文MeSH术语，用分号隔开。",
+        "en": "Three to five English MeSH terms, separated by semicolons."
+      },
+      "setup": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "无专项经费时勾选。",
+        "en": "Select when the study received no specific grant."
+      },
+      "default": false,
+      "setup": false
+    },
+    "supplement_url": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料链接",
+        "en": "Supplement link"
+      },
+      "description": {
+        "zh": "填公开仓储的完整访问网址或DOI。",
+        "en": "Full repository URL or DOI for supplementary material."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-design-setting",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "ai-abstract",
+    "trial-registration",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "biography",
+    "author-index-names",
+    "author-professional-background",
+    "study-institution",
+    "prior-presentation",
+    "publication-contact",
+    "suggested-reviewers",
+    "funding-role",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "biography",
+      "author-index-names",
+      "author-professional-background",
+      "study-institution",
+      "prior-presentation",
+      "publication-contact",
+      "suggested-reviewers",
+      "funding-role"
+    ],
+    "privateFields": []
+  }
+}

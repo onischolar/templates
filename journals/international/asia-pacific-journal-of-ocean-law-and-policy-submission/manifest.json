@@ -1,0 +1,88 @@
+{
+  "id": "asia-pacific-journal-of-ocean-law-and-policy-submission",
+  "name": {
+    "zh": "《亚太海洋法与政策学刊》投稿稿",
+    "en": "Asia-Pacific Journal of Ocean Law and Policy manuscript"
+  },
+  "description": {
+    "zh": "适用于 Asia-Pacific Journal of Ocean Law and Policy 研究论文、札记与书评。",
+    "en": "For research articles, notes, and book reviews submitted to the Asia-Pacific Journal of Ocean Law and Policy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Asia-Pacific Journal of Ocean Law and Policy Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/APOC.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-journal-of-ocean-law-and-policy-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "note",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "note": {
+          "zh": "札记",
+          "en": "Note"
+        },
+        "review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "札记和书评含脚注不超过3000词。",
+        "en": "Notes and book reviews have a 3,000-word limit including footnotes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "bibliography",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability"
+    ]
+  }
+}

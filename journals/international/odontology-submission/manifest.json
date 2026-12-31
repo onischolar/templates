@@ -1,0 +1,183 @@
+{
+  "id": "odontology-submission",
+  "name": {
+    "en": "Odontology Submission",
+    "zh": "《牙科学》投稿稿"
+  },
+  "description": {
+    "en": "Research and review submissions for Odontology, journal of the Society of the Nippon Dental University.",
+    "zh": "适用于日本齿科大学学会期刊 Odontology 研究及综述投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/odontology-submission/references.csl",
+  "reference": {
+    "label": "Odontology Submission Guidelines",
+    "url": "https://link.springer.com/journal/10266/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Manuscript, complete proof, separate supplementary file or cover letter; anonymous switch controls identity only.",
+        "zh": "投稿主稿、完整稿、独立补材或投稿信；匿名开关仅控制身份信息。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "supplement-review",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "supplement-review": {
+          "en": "Supplementary data for review",
+          "zh": "审稿数据附件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "appendix_kind": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "online"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Printed appendix",
+          "zh": "随文附录"
+        },
+        "online": {
+          "en": "Online supplement",
+          "zh": "在线附录"
+        }
+      },
+      "description": {
+        "en": "Printed appendix continues figure numbering; online supplementary figures use SI1, SI2.",
+        "zh": "随文附录图沿正文顺序编号，在线附录图用SI1、SI2。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research up to 4500 words; review 5000, excluding references. Unstructured abstract ≤250 words and 4–6 keywords.",
+        "zh": "研究4500词，综述5000词以内，不计文献；非结构摘要≤250词，4–6关键词。"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "competing-interests-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "cover-letter",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "consent-to-participate",
+      "data-availability",
+      "ethics-approval",
+      "ai-declaration",
+      "consent-to-publish",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

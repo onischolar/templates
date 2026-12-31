@@ -152,16 +152,19 @@
     if present("notation"){heading[Notation];[The following symbols are used in this paper:];parbreak();s("notation")}
     section("Supplemental Materials","supplemental-materials")
   }
-  let refs()={
-    section("List of Cases","list-of-cases")
-    section("List of Statutes","list-of-statutes")
+  let refs()=context{
+    let entries=query(<endnote>).map(m=>m.value)
+    if entries.len()>0 or ("list-of-cases","list-of-statutes","notes","additional-bibliography","bibliography","bib_manual").any(present){heading(numbering:none)[References]}
+    let group(t,k)=if present(k){heading(level:2,numbering:none,t);s(k);parbreak()}
+    group("List of Cases","list-of-cases")
+    group("List of Statutes","list-of-statutes")
     context{
       let entries=query(<endnote>).map(m=>m.value)
-      if entries.len()>0 or present("notes"){heading[Endnotes];for e in entries{block(width:100%,[#super(str(e.n)) #e.body])};s("notes")}
+      if entries.len()>0 or present("notes"){heading(level:2,numbering:none)[Endnotes];for e in entries{block(width:100%,[#super(str(e.n)) #e.body])};s("notes")}
     }
-    section("Bibliography","additional-bibliography")
+    group("Bibliography","additional-bibliography")
     if present("bibliography") or present("bib_manual"){
-      heading[Works Cited]
+      heading(level:2,numbering:none)[Works Cited]
       if present("bibliography"){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:.25in)}else{s("bib_manual")}
     }
   }

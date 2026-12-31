@@ -177,7 +177,7 @@
     if mode=="tables"{deferred(table);section("Table notes","table-legends")}
     else if mode=="captions"{captions();if not meta.is_blind{section("Permissions","permissions")}}
     else{deferred(image,artwork:true)}
-  }else if mode=="title"{title-block();identity();coi();if has(g("artwork_color")){block([Colour artwork: #g("artwork_color")])};if named{section("Acknowledgments","acknowledgements");section("Funding","funding")}}
+  }else if mode=="title"{title-block();identity();coi();if has(g("artwork_color")){block([Colour artwork: #g("artwork_color")])};if named{section("Acknowledgments","acknowledgements");section("Financial Support","funding")}}
   else if mode=="abstract-only"{title();abstract()}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");s("supplementary");section("Transcripts","transcripts")}
   else if mode=="cover"{if named{section("Cover letter","cover-letter")}}
@@ -188,7 +188,7 @@
     capture(main-text(),tables:true)
     section("Multimedia excerpts","multimedia")
     if present("transcripts"){if mode=="complete"{section("Transcripts","transcripts")}else{notice("Multimedia transcripts are supplied separately.","多媒体转录另交。","多媒體轉錄另交。")}}
-    if named{coi();section("Acknowledgments","acknowledgements");section("Funding","funding");section("AI disclosure","ai-use")}
+    if named{coi();section("Acknowledgments","acknowledgements");section("Financial Support","funding");section("AI disclosure","ai-use")}
     else{coi();section("AI disclosure","ai-use-blind")}
     if mode=="complete"{section("Supplementary material","supplement");s("supplementary");if named{section("Cover letter","cover-letter");section("Response to reviewers","reviewer-response")}}
     else if present("supplement") or present("supplementary"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}

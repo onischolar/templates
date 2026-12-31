@@ -34,7 +34,7 @@
   show figure.where(kind:image):set figure.caption(separator:[. ])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:tr([Figure],[Figura],[Figura],[Figure]))
-  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure.caption(position:top)
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
   show figure:set block(above:10pt,below:10pt)

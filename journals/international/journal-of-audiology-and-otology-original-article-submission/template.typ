@@ -59,23 +59,28 @@
   let render-structured-abs()={
     let legacy=s("abstract")
     let nodes=if has(legacy){legacy.at("children",default:(legacy,))}else{()}
-    let begins-abstract=nodes.any(e=>e.func()==heading and e.body==[Abstract])
-    if not begins-abstract{heading(numbering:none,[Abstract])}
-    let render-part(k,label,embedded:false)={
-      let v=s(k)
-      if has(v){
-        let items=v.at("children",default:(v,))
-        let own-heading=items.len()>0 and items.first().func()==heading and items.first().body==label
-        if embedded{if own-heading{items.slice(1).join()}else{v};parbreak()}
-        else if own-heading{[*#label:* #items.slice(1).join()];parbreak()}
-        else{field([#label:],v)}
+    let inline(v)=if has(v){for e in v.at("children",default:(v,)){if e.func()==parbreak{[ ]}else{e}}}
+    heading(numbering:none,[Abstract])
+    for e in nodes{
+      if e.func()==heading{
+        if e.body!=[Abstract]{
+          [#strong(e.body): ]
+          for (k,label) in abs-fields{if e.body==label and has(s(k)){
+            let items=s(k).at("children",default:(s(k),))
+            inline(if items.len()>0 and items.first().func()==heading and items.first().body==label{items.slice(1).join()}else{s(k)})
+          }}
+          [ ]
+        }
+      }else if e.func()==parbreak{[ ]}else{e}
+    }
+    for (k,label) in abs-fields{
+      if has(s(k)) and not nodes.any(e=>e.func()==heading and e.body==label){
+        let items=s(k).at("children",default:(s(k),))
+        [ #strong(label): ]
+        inline(if items.len()>0 and items.first().func()==heading and items.first().body==label{items.slice(1).join()}else{s(k)})
       }
     }
-    for e in nodes{e;if e.func()==heading{for (k,label) in abs-fields{if e.body==label{render-part(k,label,embedded:true)}}}}
-    if nodes.len()>0{parbreak()}
-    for (k,label) in abs-fields{
-      if not nodes.any(e=>e.func()==heading and e.body==label){render-part(k,label)}
-    }
+    parbreak()
   }
   let abstract()={
     if structured-abs(){render-structured-abs()}else{

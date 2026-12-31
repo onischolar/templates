@@ -85,21 +85,18 @@
   }
   let capture(body,source-only:false)={
     show figure:f=>context{
-      if f.kind in (image,table){
+      if f.kind==image or (source-only and f.kind==table){
         let p=oni-parts(f)
         let original=if p==none{f.body}else{p.body}
         let title=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
         let descriptions=graphic-alt(original).filter(a=>has(a) and a!=number-text(title))
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:original,title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
-        if not source-only{if f.kind==image{block(width:100%,above:6pt,below:6pt,[#strong[Figure #n.] #title\ #if descriptions.len()>0{[Alt text: #descriptions.join("; ")]}else{[Alt text: Add a distinct image description before submission.]}]);if p!=none{p.translated;p.note;p.footnotes}}else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Table #n here]))}}
+        if not source-only{if f.kind==image{block(width:100%,above:6pt,below:6pt,[Insert Figure #n here]);block(width:100%,above:6pt,below:6pt,[#strong[Figure #n.] #title\ #if descriptions.len()>0{[Alt text: #descriptions.join("; ")]}else{[Alt text: Add a distinct image description before submission.]}]);if p!=none{p.translated;p.note;p.footnotes}}else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Table #n here]))}}
       }else if not source-only{f}
     }
-    show table:t=>pdf.artifact([
-      #metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>
-      #if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[Insert table here]))}
-    ])
     if source-only{
+      show table:none
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect,pagebreak):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
       pdf.artifact(body)
@@ -168,7 +165,7 @@
     section("abstract",[Abstract])
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
     if has(g("jel_codes")){block([*JEL classification:* #g("jel_codes")])}
-    visible-alt(manuscript())
+    if mode=="complete"{visible-alt(manuscript())}else{capture(manuscript())}
     declarations()
     refs()
     section("figure-legends",[Additional figure legends])

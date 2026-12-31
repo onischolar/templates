@@ -1,0 +1,232 @@
+{
+  "id": "japan-and-the-world-economy-submission",
+  "name": {
+    "en": "Japan and the World Economy submission",
+    "zh": "《日本与世界经济》投稿稿"
+  },
+  "description": {
+    "en": "Japan and the World Economy submission manuscript, with numbered Elsevier references and separate highlights, artwork and graphical abstract exports.",
+    "zh": "适用于《日本与世界经济》研究论文，支持数字顺序引文、独立研究亮点、图件和图文摘要。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/japan-and-the-world-economy-submission/citation-locator.csl",
+  "reference": {
+    "label": "Japan and the World Economy Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/japan-and-the-world-economy/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "figures",
+        "captions",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "摘要至多250词、1–7关键词；研究亮点3–5条，每条至多85字符。",
+        "en": "Abstract up to 250 words, 1–7 keywords; Highlights 3–5 bullets, max 85 characters each."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": {
+        "zh": "JEL 分类代码，例如 D12、I21。",
+        "en": "JEL classification codes, e.g. D12, I21."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "separate",
+      "label": {
+        "zh": "主稿图件位置",
+        "en": "Figure placement"
+      },
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "inline": {
+          "zh": "正文内",
+          "en": "Embedded in text"
+        }
+      },
+      "description": {
+        "zh": "按目标期刊须知选择随文图件或另交，图题保留。",
+        "en": "Select embedded or separately submitted artwork as required by the journal."
+      }
+    },
+    "review_line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "审稿行距",
+        "en": "Review line spacing"
+      },
+      "options": [
+        "double",
+        "one-and-half",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-and-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      },
+      "description": {
+        "zh": "选择审稿稿件的正文行距。",
+        "en": "Choose the manuscript line spacing."
+      },
+      "default": "double",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplement",
+    "highlights",
+    "graphical-abstract",
+    "group-authorship"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "group-authorship"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ]
+  },
+  "requires": "0.19.0"
+}

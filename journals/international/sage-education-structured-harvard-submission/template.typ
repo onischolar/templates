@@ -195,6 +195,9 @@
         let state=(ethics:("ethics_na","Not applicable."),"consent-participate":("participate_na","Not applicable."),"consent-publication":("publication_na","Not applicable."),conflicts:("no_conflicts","The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article."),funding:("no_funding","The author(s) received no financial support for the research, authorship, and/or publication of this article."),"data-availability":("data_na","Not applicable."))
         let v=state.at(key,default:none)
         if v!=none and g(v.first(),d:false){block(v.last())}
+      }else{
+        [Not applicable]
+        parbreak()
       }
     }
     section("AI use disclosure","ai-declaration")

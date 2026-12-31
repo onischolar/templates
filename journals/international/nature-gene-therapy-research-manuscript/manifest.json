@@ -4,18 +4,18 @@
   "category": "journal",
   "lang": "en-US",
   "name": {
-    "zh": "Nature 基因治疗期刊投稿稿",
-    "en": "Nature Gene Therapy Research Manuscript"
+    "zh": "Nature 医学期刊 Vancouver 投稿稿",
+    "en": "Nature medical journals – Vancouver manuscript"
   },
   "description": {
-    "zh": "适用于 Gene Therapy 与 Cancer Gene Therapy 原著、综述及简报投稿，支持独立图表和图形摘要。",
-    "en": "For Gene Therapy and Cancer Gene Therapy research, reviews and brief communications, with separately supplied figures and tables."
+    "zh": "适用于 Gene Therapy、Cancer Gene Therapy、Bone Marrow Transplantation、Genes & Immunity 原著投稿，支持图表、图形摘要和补充材料分件。",
+    "en": "For original research in Gene Therapy, Cancer Gene Therapy, Bone Marrow Transplantation and Genes & Immunity, with separate figure, table and supplement outputs."
   },
   "reference": {
     "label": "Gene Therapy Guide to Authors",
     "url": "https://www.nature.com/gt/authors-and-referees/gta"
   },
-  "citationStyle": "nature-publishing-group-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nature-gene-therapy-research-manuscript/citation.csl",
   "requires": "0.19.0",
   "params": {
     "document_part": {
@@ -148,8 +148,8 @@
       },
       "default": false,
       "description": {
-        "zh": "Gene Therapy 不收录关键词；已填内容始终可在完整核对稿查阅。",
-        "en": "Gene Therapy does not collect keywords; entered terms remain visible in complete proof."
+        "en": "Add keywords to the main manuscript only when requested; entered terms remain in the complete proof.",
+        "zh": "仅在须知要求时将关键词排入主稿；完整核对稿保留已填词语。"
       }
     },
     "line_numbers": {
@@ -163,6 +163,50 @@
       "description": {
         "zh": "正式投稿必须保留行号；仅为无障碍阅览副本关闭。",
         "en": "Required for submission; turn off only for an accessible reading copy."
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "gene-therapy",
+      "setup": true,
+      "options": [
+        "gene-therapy",
+        "bone-marrow-transplantation",
+        "genes-immunity"
+      ],
+      "optionLabels": {
+        "gene-therapy": {
+          "en": "Gene Therapy / Cancer Gene Therapy",
+          "zh": "Gene Therapy / Cancer Gene Therapy"
+        },
+        "bone-marrow-transplantation": {
+          "en": "Bone Marrow Transplantation",
+          "zh": "Bone Marrow Transplantation"
+        },
+        "genes-immunity": {
+          "en": "Genes & Immunity",
+          "zh": "Genes & Immunity"
+        }
+      },
+      "description": {
+        "en": "BMT: text 3,000 words; Genes & Immunity: text 4,000 and graphical abstract required. Both: abstract 200, 8 display items, 80 references.",
+        "zh": "BMT正文3000词；Genes & Immunity正文4000词且必交图摘。两刊摘要200词，图表8项，文献80条。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Genes & Immunity requires a running title of no more than 50 characters, without abbreviations.",
+        "zh": "Genes & Immunity要求短标题不超过50字符，不使用缩略词。"
       }
     }
   },

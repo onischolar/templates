@@ -43,7 +43,7 @@
       show footnote:f=>context{
         c.step()
         context{let n=c.get().first()-1
-          let mark=("†","‡","§","¶").at(calc.rem(n,4))*(calc.floor(n/4)+1)
+          let mark=numbering("a",n+1)
           [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<cjp-table-note>#super(mark)]
         }
       }
@@ -134,7 +134,7 @@
   let render-doc(doc,new-pages:false)=if has(doc){
     for e in doc.at("children",default:(doc,)){
       if new-pages and e.func()==heading and e.depth==1{pagebreak(weak:true)}
-      if e.func()==table{table-body(e)}else{e}
+      e
     }
   }
   let appendix()=if has(s("appendix")){
@@ -158,7 +158,7 @@
     if has(s("body")){
       let doc=oni-run-in-headings(s("body"),levels:(4,5))
       for e in doc.at("children",default:(doc,)){
-        if e.func()==table{table-body(e)}else{e}
+        e
         if disclose and not found and e.func()==heading and e.depth==1 and lower(number-text(e.body)).contains("method"){
           methods-disclosures();found=true
         }
@@ -173,6 +173,28 @@
     let children=c.at("children",default:())
     if c.has("body"){children.push(c.body)}
     children.map(graphic-alt).flatten()
+  }
+  let collect-tables(doc)={
+    show figure.where(kind:table):f=>context{
+      let p=oni-parts(f)
+      let v=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      pdf.artifact([#metadata((n:n,body:v.body,title:v.title,translated:v.translated,note:v.note,footnotes:v.footnotes))<cjp-deferred-table>])
+      if n!=none{block([Table #n follows on a separate page.])}
+    }
+    show table:t=>pdf.artifact([#metadata((n:none,body:t,title:none,translated:none,note:none,footnotes:none))<cjp-deferred-table>])
+    doc
+  }
+  let separate-tables()=context{
+    for m in query(<cjp-deferred-table>){
+      let x=m.value
+      pagebreak(weak:true)
+      if x.n!=none{block(sticky:true,[*Table #x.n:* #if x.title!=none{x.title}])}
+      if x.translated!=none{block(sticky:true,x.translated)}
+      table-body(x.body)
+      if x.note!=none{block(x.note)}
+      if x.footnotes!=none{x.footnotes}
+    }
   }
   let capture(doc,only:false)={
     show figure.where(kind:image):f=>context{
@@ -215,11 +237,12 @@
     title()
     if named{ident()}
     abstract()
-    if mode=="main" and g("artwork_layout",d:"inline")=="separate"{capture(body())}else{body()}
+    if mode=="main" and g("artwork_layout",d:"inline")=="separate"{collect-tables(capture(body()))}else{collect-tables(body())}
     declarations();present-addresses()
     refs()
-    if mode=="main" and g("artwork_layout",d:"inline")=="separate"{capture(appendix());figures(artwork:false)}
-    else{section("figure-legends",[Additional figure legends]);appendix()}
+    if mode=="main" and g("artwork_layout",d:"inline")=="separate"{collect-tables(capture(appendix()));figures(artwork:false)}
+    else{section("figure-legends",[Additional figure legends]);collect-tables(appendix())}
+    separate-tables()
     if mode=="complete"{
       if has(s("supplement")){pagebreak(weak:true);section("supplement",[Supplemental material])}
       if has(s("plain-language-title")) or has(s("plain-language-summary")){pagebreak(weak:true);plain-language()}

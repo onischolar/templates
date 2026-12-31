@@ -43,7 +43,15 @@
       front(10pt,2pt,units.enumerate().map(((i,u))=>[#super(mark(i))#u]).join(linebreak()))
     }
   }
-  if "abstract" in slots{v(24pt);front(10pt,2pt,[*Abstract.* #slots.abstract],justify:true)}
+  let abstract-parts=(("abstract-purpose",[Purpose]),("abstract-approach",[Approach]),("abstract-results",[Results]),("abstract-conclusions",[Conclusions]))
+  if abstract-parts.any(((k,label))=>has(s(k))){
+    v(24pt)
+    front(10pt,2pt,{
+      strong[Abstract.]
+      if has(s("abstract")){s("abstract")}
+      for (k,label) in abstract-parts{if has(s(k)){parbreak();[#strong[#label:] #s(k)]}}
+    },justify:true)
+  }else if "abstract" in slots{v(24pt);front(10pt,2pt,[*Abstract.* #slots.abstract],justify:true)}
   if has(s("plain-language-summary")){v(8pt);front(10pt,2pt,[*Plain-language summary.* #s("plain-language-summary")],justify:true)}
   let keys=meta.at("keywords_list",default:())
   if keys.len()>0{v(8pt);front(10pt,2pt,[*Keywords:* #keys.join(", ").])}

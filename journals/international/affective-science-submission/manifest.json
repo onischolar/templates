@@ -1,0 +1,196 @@
+{
+  "id": "affective-science-submission",
+  "name": {
+    "en": "Affective Science",
+    "zh": "情感科学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research, brief reports, theoretical reviews, methodologies and commentaries for Affective Science.",
+    "zh": "适用于 Affective Science 的研究论文、简报、理论综述、方法及评论稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Society for Affective Science — Journal author guidelines",
+    "url": "https://society-for-affective-science.org/journal/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "description": {
+        "en": "APA 7, single-blind, abstract ≤250 words. Empirical papers require TOP II data, code, materials and both preregistration statements.",
+        "zh": "APA第7版，单盲评审，摘要至多250词。实证稿须声明数据、代码、材料及预注册。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Suggested running head",
+        "zh": "建议短标题"
+      },
+      "description": {
+        "en": "Concise running head, up to 50 characters.",
+        "zh": "填写不超过50字符的短页眉。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "review-short",
+        "review-long",
+        "methodology",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "研究简报"
+        },
+        "review-short": {
+          "en": "Short theoretical or review article",
+          "zh": "短理论或综述"
+        },
+        "review-long": {
+          "en": "Long theoretical or review article",
+          "zh": "长理论或综述"
+        },
+        "methodology": {
+          "en": "Methodology article",
+          "zh": "方法论文"
+        },
+        "commentary": {
+          "en": "Commentary or opinion",
+          "zh": "评论或观点"
+        }
+      },
+      "description": {
+        "en": "Research intro/discussion 2,000; Brief 750 (≤2 figures/tables, 20 refs); reviews 2,500/5,000; methods 5,000; commentary 2,500 words.",
+        "zh": "研究引言讨论2000词；简报750词、≤2图表/20参考文献；综述2500/5000，方法5000，评论2500。"
+      }
+    },
+    "empirical_methodology": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Empirical methodology",
+        "zh": "实证方法研究"
+      },
+      "description": {
+        "en": "For methodology articles, indicate whether the article reports empirical research subject to TOP disclosure.",
+        "zh": "方法类稿件如包含实证研究，按TOP要求填写公开性声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "study-preregistration",
+    "study-preregistration-blind",
+    "analysis-preregistration",
+    "analysis-preregistration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "materials-availability",
+      "code-availability",
+      "study-preregistration",
+      "analysis-preregistration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

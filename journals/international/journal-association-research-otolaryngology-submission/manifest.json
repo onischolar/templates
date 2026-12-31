@@ -1,0 +1,266 @@
+{
+  "id": "journal-association-research-otolaryngology-submission",
+  "name": {
+    "en": "Journal of the Association for Research in Otolaryngology (JARO)",
+    "zh": "《耳鼻喉科研究协会杂志》投稿"
+  },
+  "description": {
+    "en": "Original research, reviews, brief reports and perspectives for JARO, with current structured abstracts, numbered references and end-of-manuscript tables and figure legends.",
+    "zh": "适用于JARO的原著、综述、简报和观点，采用当前结构摘要、数字引文及文末图题、表格。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "JARO Author Instructions, August 2026",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/10162_JARO%20Author_Instructions_Aug_2026.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-association-research-otolaryngology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main manuscript includes figures’ legends and final tables; figures and supplements can export separately.",
+        "zh": "主稿含文末图题和表格；图件及补材可单独导出。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research abstract around 250 words; brief report unstructured ≤100 words; reviews and perspectives unstructured.",
+        "zh": "原著摘要约250词；简报无结构≤100词；综述、观点无结构。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "perspective",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "致编辑信"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费"
+      },
+      "description": {
+        "en": "Select No specific grant only when the study received no specific funding.",
+        "zh": "没有专项经费时选择无。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "No specific grant",
+          "zh": "无专项经费"
+        }
+      }
+    },
+    "code_status": {
+      "type": "string",
+      "label": {
+        "en": "Code availability",
+        "zh": "代码可用性"
+      },
+      "description": {
+        "en": "Select Not applicable only if no code was used.",
+        "zh": "未使用代码时选择不适用。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI use",
+        "zh": "AI使用"
+      },
+      "description": {
+        "en": "Select No AI used only when no AI was used in preparation or research.",
+        "zh": "研究和写稿都未使用AI时选择未使用。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "No AI used",
+          "zh": "未使用"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "disclaimers",
+    "title-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "code-availability",
+      "ai-declaration",
+      "ai-methods",
+      "ethics",
+      "author-note",
+      "title-note",
+      "disclaimers"
+    ]
+  }
+}

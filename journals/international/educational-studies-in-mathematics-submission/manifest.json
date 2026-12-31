@@ -1,0 +1,171 @@
+{
+  "id": "educational-studies-in-mathematics-submission",
+  "name": {
+    "en": "Educational Studies in Mathematics",
+    "zh": "《数学教育研究》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, book reviews and letters to the editors for Educational Studies in Mathematics.",
+    "zh": "适用于《Educational Studies in Mathematics》的研究论文、书评与编辑来信。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Educational Studies in Mathematics — Submission guidelines",
+    "url": "https://link.springer.com/journal/10649/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        }
+      },
+      "description": {
+        "en": "Single-anonymous review normally uses a named main manuscript. Body ≤7,000 words; letters and book reviews require no abstract.",
+        "zh": "单盲评审通常提交具名主稿；正文至多7000词，编辑来信和书评无需摘要。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资金情况"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Statement supplied or not yet filled",
+          "zh": "另填声明或尚未填写"
+        },
+        "not-applicable": {
+          "en": "No funding received",
+          "zh": "无资助"
+        }
+      },
+      "description": {
+        "en": "Select only when the stated condition is true; otherwise supply the corresponding statement.",
+        "zh": "符合所述情况时选择；否则填写对应声明。"
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "en": "Data availability status",
+        "zh": "数据情况"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Statement supplied or not yet filled",
+          "zh": "另填声明或尚未填写"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select only when the stated condition is true; otherwise supply the corresponding statement.",
+        "zh": "符合所述情况时选择；否则填写对应声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "code-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability"
+    ],
+    "privateFields": [
+      "funding_status",
+      "data_status"
+    ]
+  },
+  "requires": "0.19.0"
+}

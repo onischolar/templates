@@ -1,0 +1,138 @@
+{
+  "id": "asia-pacific-education-review-submission",
+  "name": {
+    "en": "Asia Pacific Education Review Manuscript",
+    "zh": "《亚太教育评论》投稿稿"
+  },
+  "description": {
+    "en": "APA 7 research manuscript format for Asia Pacific Education Review, with separate named title page and optional anonymous manuscript.",
+    "zh": "适用于《亚太教育评论》的APA第7版研究稿，支持独立题页及匿名主稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Asia Pacific Education Review Author Requirements",
+    "url": "https://link.springer.com/journal/12564"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, title page, complete proof or separate submission documents.",
+        "zh": "主稿、题页、完整核对稿及独立投稿文件。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充资料"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title, no more than 50 characters.",
+        "zh": "短题名不超过50字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count, excluding the reference list.",
+        "zh": "正文总词数，不含参考文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

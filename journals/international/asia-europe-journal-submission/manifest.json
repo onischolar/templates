@@ -1,0 +1,212 @@
+{
+  "id": "asia-europe-journal-submission",
+  "name": {
+    "en": "Asia Europe Journal",
+    "zh": "亚洲欧洲学刊投稿稿"
+  },
+  "description": {
+    "en": "Research papers, policy briefs and thought pieces for Asia Europe Journal.",
+    "zh": "适用于 Asia Europe Journal 的研究论文、政策简报和观点稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-europe-journal-submission/citation.csl",
+  "reference": {
+    "label": "Asia Europe Journal — Submission guidelines",
+    "url": "https://link.springer.com/journal/10308/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "Separate title and declarations; 10pt text, 150–250-word abstract, 4–6 keywords. Mineral Economics requires named title-page declarations.",
+        "zh": "独立题名页和声明；10磅字，摘要150–250词、关键词4–6个。Mineral题页须具名声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "research",
+        "policy",
+        "thought"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "policy": {
+          "en": "Policy brief",
+          "zh": "政策简报"
+        },
+        "thought": {
+          "en": "Thought piece",
+          "zh": "观点稿"
+        }
+      },
+      "description": {
+        "en": "AEJ: research ≤8,000 words incl. charts/notes/refs; policy or thought ≤5,000, nonblind editorial review. Other targets: choose research.",
+        "zh": "AEJ研究≤8000词（含图表注及文献），简报/观点≤5000、具名评审；其余目标选研究。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "aej",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "aej",
+        "jee",
+        "rrr",
+        "mineral",
+        "jpa"
+      ],
+      "optionLabels": {
+        "aej": {
+          "en": "Asia Europe Journal",
+          "zh": "Asia Europe Journal"
+        },
+        "jee": {
+          "en": "Journal of Evolutionary Economics",
+          "zh": "Journal of Evolutionary Economics"
+        },
+        "rrr": {
+          "en": "Review of Regional Research",
+          "zh": "Review of Regional Research"
+        },
+        "mineral": {
+          "en": "Mineral Economics",
+          "zh": "Mineral Economics"
+        },
+        "jpa": {
+          "en": "Journal of Productivity Analysis",
+          "zh": "Journal of Productivity Analysis"
+        }
+      },
+      "description": {
+        "en": "AEJ/Mineral unnumbered; JEE/RRR/JPA decimal headings; all except AEJ require JEL. Mineral funding and conflicts on title page.",
+        "zh": "AEJ/Mineral不编号；JEE/RRR/JPA数字编号；除AEJ须JEL。Mineral题页须资金和利益声明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Required except AEJ, e.g. R11; O31; D83.",
+        "zh": "除AEJ外必填，例如R11、O31、D83。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "Non-AEJ targets: Data availability mandatory for original research; disable for other article types.",
+        "zh": "非AEJ目标期刊的原始研究须数据声明；其他稿型可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "policy-implications"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

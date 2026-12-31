@@ -1,0 +1,206 @@
+{
+  "id": "cancer-nursing-submission",
+  "name": {
+    "en": "Cancer Nursing",
+    "zh": "《肿瘤护理》投稿"
+  },
+  "description": {
+    "en": "Original research and literature reviews for Cancer Nursing, with the separate title page, structured abstract, highlights, tables, and figures required by the journal.",
+    "zh": "适用于《肿瘤护理》的原著与文献综述投稿，支持独立题名页、结构摘要、研究亮点和图表文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Cancer Nursing – Instructions for Authors",
+    "url": "https://edmgr.ovid.com/cn/accounts/ifauth.htm"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Main file is body and references. Abstract, highlights, title page, tables, figures and supplements export separately.",
+        "zh": "主稿仅正文与文献；摘要、亮点、题名页、图表及补材均可独立导出。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "abstract",
+        "highlights",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "补充数字资料"
+        },
+        "abstract": {
+          "en": "Structured abstract",
+          "zh": "结构摘要"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research body ≤15 pages (about 4000 words); literature review ≤20 pages (about 5800 words).",
+        "zh": "原著正文≤15页（约4000词）；文献综述≤20页（约5800词）。"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict status",
+        "zh": "利益冲突状态"
+      },
+      "description": {
+        "en": "Select None declared only if there are no conflicts.",
+        "zh": "没有利益冲突时选「无」。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement",
+          "zh": "以声明为准"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "无"
+        }
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Academic degrees and licensure by author, separated by semicolons.",
+        "zh": "依作者顺序填写学位及执照缩写，分号分隔。"
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "en": "Author surnames",
+        "zh": "作者姓氏"
+      },
+      "description": {
+        "en": "Author surnames, separated by semicolons, to identify affiliations. Include initials when two surnames match.",
+        "zh": "按作者顺序填写姓氏；分号分隔；同姓加名首字母。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-implications",
+    "highlights",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "implications",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "disclaimers",
+    "posted-history",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_credentials",
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "author-note",
+      "disclaimers",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "posted-history"
+    ]
+  }
+}

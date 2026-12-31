@@ -1,0 +1,255 @@
+{
+  "id": "journal-of-clinical-monitoring-and-computing-submission",
+  "name": {
+    "en": "Journal of Clinical Monitoring and Computing Submission",
+    "zh": "《临床监测与计算》投稿稿"
+  },
+  "description": {
+    "en": "Original papers, narrative and systematic reviews, technological notes, and correspondence for Journal of Clinical Monitoring and Computing.",
+    "zh": "适用于 Journal of Clinical Monitoring and Computing 的原创、综述、技术短报及通信稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-clinical-monitoring-and-computing-submission/references.csl",
+  "reference": {
+    "label": "Journal of Clinical Monitoring and Computing Submission Guidelines",
+    "url": "https://link.springer.com/journal/10877/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Choose complete copy, manuscript or separate supplement. Use the anonymity switch for anonymous data.",
+        "zh": "可导完整稿、投稿正文或独立补材；匿名开关控制审稿数据身份。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "supplement-review",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "supplement-review": {
+          "en": "Supplementary data for review",
+          "zh": "审稿数据附件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "appendix_kind": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "online",
+      "options": [
+        "print",
+        "online"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Printed appendix",
+          "zh": "随文附录"
+        },
+        "online": {
+          "en": "Online supplement",
+          "zh": "在线附录"
+        }
+      },
+      "description": {
+        "en": "Printed appendix continues figure numbering; online supplementary figures use SI1, SI2.",
+        "zh": "随文附录图沿正文顺序编号，在线附录图用SI1、SI2。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Structured abstract 150–250 words, 4–6 keywords; Matter arising ≤800 words, reply ≤400, no abstract or keywords.",
+        "zh": "结构摘要150–250词、4–6关键词；发表后讨论≤800词、回复≤400，均无摘要或关键词。"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "technical",
+        "letter",
+        "matter-arising",
+        "reply",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original paper",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Narrative/systematic review",
+          "zh": "叙述或系统综述"
+        },
+        "technical": {
+          "en": "Technological note",
+          "zh": "技术短报"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "致编辑信"
+        },
+        "matter-arising": {
+          "en": "Matter arising",
+          "zh": "发表后讨论"
+        },
+        "reply": {
+          "en": "Reply",
+          "zh": "回复"
+        },
+        "editorial": {
+          "en": "Editorial/commentary",
+          "zh": "社论或评论"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "competing-interests-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "code-availability",
+    "code-availability-blind",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "consent-to-participate",
+      "data-availability",
+      "ethics-approval",
+      "ai-declaration",
+      "consent-to-publish",
+      "code-availability",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "requires": "0.19.0"
+}

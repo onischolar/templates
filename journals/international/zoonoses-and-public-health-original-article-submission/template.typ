@@ -96,6 +96,7 @@
     heading(numbering:none)[Summary]
     if has(s("abstract")){s("abstract");parbreak()}
     for (k,label) in (("abstract-introduction",[Introduction:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-conclusion",[Conclusions:])){field(label,s(k))}
+    field([Clinical trial registration:],safe("trial-registration"))
     if meta.keywords_list.len()>0{field([Keywords:],meta.keywords_list.sorted().join("; "))}
     heading(numbering:none)[Impacts]
     if has(s("impacts")){block(width:100%,stroke:.5pt,inset:8pt,s("impacts"));parbreak()}

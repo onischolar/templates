@@ -69,11 +69,13 @@
     set par(first-line-indent:0pt,leading:1.1pt,spacing:1.1pt,justify:true)
     let current=meta.lang_code.starts-with(lang)
     let vals=if current{("abstract","abstract-"+lang).filter(available).map(s)}else{("abstract-"+lang,).filter(available).map(s)}
-    let tags=(("abstract-purpose",if lang=="es" or lang=="pt"{"Propósito"}else{"Purpose"}),("abstract-methods",if lang=="es"{"Metodología"}else if lang=="pt"{"Metodologia"}else{"Methodology"}),("abstract-results",if lang=="es" or lang=="pt"{"Resultados"}else{"Results"}),("abstract-conclusions",if lang=="es"{"Conclusiones"}else if lang=="pt"{"Conclusões"}else{"Conclusions"}),("abstract-novelty",if lang=="es"{"Aportación original"}else if lang=="pt"{"Contributo original"}else{"Novelty"}))
-    if vals.len()>0 or current and tags.any(x=>available(x.first())){
+    let tags=((("abstract-purpose",),if lang=="es" or lang=="pt"{"Propósito"}else{"Purpose"}),(("abstract-methods",),if lang=="es"{"Metodología"}else if lang=="pt"{"Metodologia"}else{"Methodology"}),(("abstract-results","abstract-conclusions"),if lang=="es"{"Resultados y conclusiones"}else if lang=="pt"{"Resultados e conclusões"}else{"Results and Conclusions"}),(("abstract-novelty",),if lang=="es"{"Aportación original"}else if lang=="pt"{"Contributo original"}else{"Novelty"}))
+    if vals.len()>0 or current and tags.any(x=>x.first().any(available)){
       block(width:100%,sticky:true,text(weight:"bold",lab))
-      vals.join([ ])
-      if current{for (k,l) in tags{if available(k){[ #strong(l). #s(k)]}}}
+      let inline(c)=if c.func()==parbreak{[ ]}else if c.func()==par{inline(c.body)}else if c.has("children"){c.children.map(inline).join()}else{c}
+      let items=vals.map(inline)
+      if current{for (ks,l) in tags{let v=ks.filter(available).map(k=>inline(s(k)));if v.len()>0{items.push([#strong(l). #v.join([ ])])}}}
+      items.join([ ])
     }
     let key=g("keywords_"+lang)
     let words=if current{meta.keywords_list}else{()}

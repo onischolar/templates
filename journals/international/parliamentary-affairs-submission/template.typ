@@ -202,7 +202,7 @@
     }
   }
   let main-text()={
-    {set heading(numbering:"1.1");show heading.where(level:1):h=>if lower(number-text(h.body))=="introduction"{[]}else{h};s("body")}
+    {set heading(numbering:"1.1");show heading.where(level:1):h=>if lower(number-text(h.body))=="introduction"{counter(heading).update(0);[]}else{h};s("body")}
     s("figures");s("tables");appendix()
   }
   if mode=="title"{title();if has(g("short_title")){block([Running head: #g("short_title")])};block([Article category: #if g("article_type")=="commentary"{[Commentary]}else if g("article_type")=="invited-review"{[Invited Review]}else if g("article_type")=="book-review"{[Book Review]}else{[Original Article]}]);identity();if named{if has(g("word_count")){block([*Word count:* #g("word_count")])};declarations();section("Author biography","author-biography")}}

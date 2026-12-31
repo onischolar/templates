@@ -19,7 +19,7 @@
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,leading:7pt,justify:false)
   show heading.where(level:1):set text(weight:"bold")
   show heading.where(level:2):set text(style:"italic")
-  show heading.where(level:3):h=>emph([#h.body. ])
+  show heading.where(level:3):set text(style:"italic",weight:"regular")
   show heading.where(level:4):h=>emph([#h.body. ])
   show heading.where(level:5):h=>emph([#h.body. ])
   set figure(gap:8pt)

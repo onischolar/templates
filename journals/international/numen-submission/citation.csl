@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
  <info><title>Numen</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/numen-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/numen-submission/citation.csl" rel="self"/><link href="https://brill.com/fileasset/downloads_products/Author_Instructions/NU.pdf" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-30T00:00:00+00:00</updated></info>
  <locale><style-options punctuation-in-quote="true"/><terms><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale>
- <macro name="author"><names variable="author"><name initialize="false" name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+ <macro name="author"><names variable="author"><name initialize="false" name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"><name initialize="false" name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" prefix=". (" suffix=")"/></names><text variable="title" form="short"/></substitute></names></macro>
  <macro name="short"><names variable="author"><name form="short" and="text" delimiter=", "/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
  <macro name="original-year"><date variable="original-date"><date-part name="year"/></date></macro>

@@ -1,0 +1,169 @@
+{
+  "id": "inflammation-research-submission",
+  "name": {
+    "en": "Inflammation Research",
+    "zh": "《炎症研究》投稿稿"
+  },
+  "description": {
+    "en": "Inflammation Research original research, reviews, short communications, commentaries and history articles, with double-spaced manuscripts.",
+    "zh": "适用于《炎症研究》原创、综述、短报、评论及历史稿；全文双倍行距。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/inflammation-research-submission/citation.csl",
+  "reference": {
+    "label": "Inflammation Research submission guidelines",
+    "url": "https://link.springer.com/journal/11/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Original structured abstract 150–200 words and 4–6 keywords; all text, tables, captions and references double spaced.",
+        "zh": "原创研究六段结构摘要150–200词、关键词4–6个；正文、图题、表格及文献均双倍行距。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "short",
+        "commentary",
+        "history"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短报"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "history": {
+          "en": "History of inflammation",
+          "zh": "炎症史"
+        }
+      },
+      "description": {
+        "en": "Original ≤8 printed pages; review ≤10; short ≤1,200 words+1 figure/table; commentary ≤2,000+2; history ≤5,000 words.",
+        "zh": "原创≤8刊页、综述≤10；短报≤1200词加1图表；评论≤2000加2图表；历史≤5000词。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Fax number of corresponding author, if available.",
+        "zh": "通讯作者传真号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective-design",
+    "abstract-material-subjects",
+    "abstract-treatment",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

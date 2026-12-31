@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-academic-ethics-submission",
+  "name": {
+    "en": "Journal of Academic Ethics",
+    "zh": "《学术伦理学刊》投稿稿"
+  },
+  "description": {
+    "en": "For research, review and opinion manuscripts submitted to the Journal of Academic Ethics with separate author and declaration files.",
+    "zh": "适用于《学术伦理学刊》研究、综述及观点稿，含独立题名页和匿名声明文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Academic Ethics submission guidelines",
+    "url": "https://link.springer.com/journal/10805/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "statements": {
+          "en": "Anonymous statements and declarations",
+          "zh": "匿名声明文件"
+        }
+      },
+      "description": {
+        "en": "The anonymous statements file uses the masked declaration fields. Named title page and complete copy retain author information.",
+        "zh": "匿名声明文件使用匿名声明栏目；具名题名页和完整稿保留作者资料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "opinion": {
+          "en": "Opinion article",
+          "zh": "观点文章"
+        }
+      },
+      "description": {
+        "en": "Research/review usually 8,000–10,000 words inclusive; opinion about 2,000. Abstract 150–250 words; 4–6 keywords.",
+        "zh": "研究及综述通常8千至1万词（含文献图表）；观点约2千词。摘要150–250词，关键词4–6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

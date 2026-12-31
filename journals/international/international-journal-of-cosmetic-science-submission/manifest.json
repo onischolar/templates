@@ -1,0 +1,252 @@
+{
+  "id": "international-journal-of-cosmetic-science-submission",
+  "name": {
+    "en": "International Journal of Cosmetic Science Submission",
+    "zh": "《国际化妆品科学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles and review submissions for the International Journal of Cosmetic Science.",
+    "zh": "适用于 International Journal of Cosmetic Science 的原创研究及综述稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-cosmetic-science-submission/references.csl",
+  "reference": {
+    "label": "International Journal of Cosmetic Science Author Instructions",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682494/homepage/forauthors.html"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Choose complete copy, manuscript or separate supplement. Use the anonymity switch for anonymous data.",
+        "zh": "可导完整稿、投稿正文或独立补材；匿名开关控制审稿数据身份。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "supplement-review",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "supplement-review": {
+          "en": "Supplementary data for review",
+          "zh": "审稿数据附件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "appendix_kind": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "online"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Printed appendix",
+          "zh": "随文附录"
+        },
+        "online": {
+          "en": "Online supplement",
+          "zh": "在线附录"
+        }
+      },
+      "description": {
+        "en": "Printed appendix continues figure numbering; online supplementary figures use SI1, SI2.",
+        "zh": "随文附录图沿正文顺序编号，在线附录图用SI1、SI2。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Abstract ≤350 words: original structured Objective, Methods, Results, Conclusion; review unstructured. Up to six keywords.",
+        "zh": "摘要最多350词，原创按四项结构，综述不分项。关键词最多6个。"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed, or enter a Conflict of Interest Statement. ICMJE disclosure forms are separate.",
+        "zh": "确认无则选无，否则填写利益冲突声明；ICMJE披露表另交。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "First author contact telephone.",
+        "zh": "第一作者联系电话。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "First author contact fax.",
+        "zh": "第一作者传真。"
+      }
+    },
+    "meeting": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Meeting presentation",
+        "zh": "会议说明"
+      },
+      "description": {
+        "en": "Date and place if the work was presented at a scientific meeting.",
+        "zh": "如曾在学术会议报告，填写会议日期和地点。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "competing-interests",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "competing-interests-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "meeting"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "consent-to-participate",
+      "data-availability",
+      "ethics-approval",
+      "ai-declaration",
+      "consent-to-publish",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

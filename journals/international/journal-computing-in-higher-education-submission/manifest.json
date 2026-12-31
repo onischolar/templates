@@ -1,0 +1,113 @@
+{
+  "id": "journal-computing-in-higher-education-submission",
+  "name": {
+    "en": "Journal of Computing in Higher Education",
+    "zh": "《高等教育计算技术杂志》投稿"
+  },
+  "description": {
+    "en": "APA 7 research manuscripts for Journal of Computing in Higher Education, with separate title information, abstract and anonymous review.",
+    "zh": "适用于《高等教育计算技术杂志》的APA 7研究稿，支持独立题名资料、摘要及匿名评审。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of Computing in Higher Education – Submission guidelines",
+    "url": "https://link.springer.com/journal/12528/submission-guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Abstract 150–250 words, up to 450 when reporting guidelines require it. APA 7 throughout.",
+        "zh": "摘要150–250词；报告规范要求时可至450词。全文APA 7。"
+      },
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title and declarations",
+          "zh": "题名页与声明"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short APA running title, up to 50 characters including spaces.",
+        "zh": "APA页眉短题，含空格≤50字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-note",
+    "title-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "author-note",
+      "title-note"
+    ]
+  }
+}

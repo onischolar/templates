@@ -1,0 +1,146 @@
+{
+  "id": "journal-of-economic-inequality-submission",
+  "name": {
+    "en": "The Journal of Economic Inequality",
+    "zh": "经济不平等期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for The Journal of Economic Inequality, with separate replication-resource information.",
+    "zh": "适用于《经济不平等期刊》的投稿稿件，支持单独导出复现资料清单。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-economic-inequality-submission/citation.csl",
+  "reference": {
+    "label": "The Journal of Economic Inequality — Submission guidelines",
+    "url": "https://link.springer.com/journal/10888/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements",
+        "replication"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        },
+        "replication": {
+          "en": "Replication resources",
+          "zh": "复现资料清单"
+        }
+      },
+      "description": {
+        "en": "10pt, decimal headings, 150–250-word abstract; export replication resources and data-access details for accepted empirical work.",
+        "zh": "10磅字、十进制标题、摘要150–250词；实证稿接收后另导复现资源清单及访问说明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature codes, e.g. R11, O31, D83.",
+        "zh": "JEL分类例：R11、O31、D83。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "Original research requires a Data availability statement; turn off for non-research articles.",
+        "zh": "原始研究须数据可用性声明；非原创研究可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "replication-resources",
+    "replication-access"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "replication-resources",
+      "replication-access"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

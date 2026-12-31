@@ -1,0 +1,332 @@
+{
+  "id": "pain-practice-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《疼痛实践》投稿稿",
+    "en": "Pain Practice Submission"
+  },
+  "description": {
+    "zh": "适用于世界疼痛研究所 Pain Practice 的研究、综述、教程、病例及读者来信。",
+    "en": "Research, reviews, tutorials, cases and correspondence for Pain Practice."
+  },
+  "reference": {
+    "label": "Pain Practice Instructions for Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15332500/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pain-practice-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Select main, separate named title page, captions, figures, tables, or supplement. Anonymity controls details.",
+        "zh": "可导主稿、具名题页、图说明、图件、表格或补材。匿名开关控制个人信息。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "checklist"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "checklist": {
+          "en": "Author checklist",
+          "zh": "作者核对表"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Full postal address and email of one corresponding author.",
+        "zh": "一位通讯作者完整邮政地址及邮箱。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Word count of main manuscript body.",
+        "zh": "正文词数。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Choose none when there are no conflicts, or fill the competing interests section.",
+        "zh": "无利益冲突时选无，有则填写竞争利益栏目。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "en": "Registry name, registration ID, direct record URL and public data repository URL; PROSPERO ID and date for systematic review.",
+        "zh": "试验登记名称、编号、记录及数据网址；综述填写PROSPERO编号和日期。"
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "tutorial",
+        "case",
+        "editorial",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "tutorial": {
+          "en": "Tutorial",
+          "zh": "教程"
+        },
+        "case": {
+          "en": "Case/technical report",
+          "zh": "病例或技术报告"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "述评"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Suggested body limits: research 5000, review 15000, tutorial 20000, cases/editorial 3000, letters 500 words.",
+        "zh": "建议正文：研究5000、综述15000、教程20000、病例和述评3000、来信500词。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Telephone for the title page.",
+        "zh": "填写题名页联系电话。"
+      }
+    },
+    "reprint_contact": {
+      "type": "string",
+      "label": {
+        "en": "Reprint requests",
+        "zh": "索取重印本"
+      },
+      "description": {
+        "en": "Name and mailing address or indicate that reprints are unavailable.",
+        "zh": "填写联系人与邮寄地址，或说明无法提供重印本。"
+      }
+    },
+    "phase": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial free format",
+          "zh": "初次投稿"
+        },
+        "revision": {
+          "en": "Formatted revision",
+          "zh": "修回格式"
+        }
+      },
+      "description": {
+        "en": "Initial supports inline artwork; revision uses end tables without page numbers and separate figure legends.",
+        "zh": "初投稿可随文排图表；修回表在文末且表页无页码、图说明另交。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "abstract-registration",
+    "data-identifier",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "abstract-objective",
+    "abbreviations",
+    "consent-publication",
+    "consent-publication-blind",
+    "helsinki-statement",
+    "helsinki-statement-blind",
+    "animal-ethics",
+    "animal-ethics-blind",
+    "reproduction-permission",
+    "reproduction-permission-blind",
+    "authors-checklist",
+    "authors-checklist-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "reprint_contact"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "sponsor-role",
+      "reporting-guidelines",
+      "consent-publication",
+      "helsinki-statement",
+      "animal-ethics",
+      "reproduction-permission",
+      "authors-checklist"
+    ]
+  }
+}

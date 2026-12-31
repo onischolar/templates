@@ -1,0 +1,190 @@
+{
+  "id": "environmental-economics-and-policy-studies-submission",
+  "name": {
+    "en": "Environmental Economics and Policy Studies",
+    "zh": "环境经济与政策研究期刊投稿稿"
+  },
+  "description": {
+    "en": "Initial and accepted manuscripts for Environmental Economics and Policy Studies, with journal-specific JEL classifications and final manuscript layout.",
+    "zh": "适用于 Environmental Economics and Policy Studies 初次投稿和录用终稿，支持JEL分类及两阶段版式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-economics-and-policy-studies-submission/citation.csl",
+  "reference": {
+    "label": "Environmental Economics and Policy Studies — Submission guidelines and accepted manuscript instructions",
+    "url": "https://link.springer.com/journal/10018/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "description": {
+        "en": "Separate title page, main or full manuscript. Abstract ≤200 words, ≤5 keywords, JEL classification numbers required.",
+        "zh": "支持题名页、主稿和完整稿；摘要≤200词、关键词≤5个，须填JEL分类号。"
+      }
+    },
+    "phase": {
+      "type": "string",
+      "default": "initial",
+      "setup": true,
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用终稿"
+        }
+      },
+      "description": {
+        "en": "Initial 10pt; accepted manuscript 12pt double-spaced with correspondence footnote, acknowledgments before references.",
+        "zh": "初稿10磅；终稿12磅双倍行距，通讯作者信息置脚注，致谢在参考文献前。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature codes, for example Q50; Q58; D61.",
+        "zh": "填写JEL分类号，如Q50；Q58；D61。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not yet declared",
+          "zh": "尚未声明"
+        },
+        "none": {
+          "en": "No conflict of interest",
+          "zh": "无利益冲突"
+        },
+        "disclosed": {
+          "en": "Disclose in manuscript",
+          "zh": "稿中声明"
+        }
+      },
+      "description": {
+        "en": "Select no conflict only if the authors have confirmed this; otherwise supply the conflict-of-interest statement.",
+        "zh": "只有无利益冲突时选无；存在冲突时在相应栏目说明。"
+      }
+    },
+    "experiments": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Experimental research",
+        "zh": "实验研究"
+      },
+      "description": {
+        "en": "Experiments require the relevant ethical standards and compliance statement.",
+        "zh": "实验研究须说明伦理规范及合规情况。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

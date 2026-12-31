@@ -1,0 +1,147 @@
+{
+  "id": "geroscience-submission",
+  "name": {
+    "en": "GeroScience",
+    "zh": "《老年科学》投稿稿"
+  },
+  "description": {
+    "en": "GeroScience research manuscripts, initial submissions with embedded tables and separate figures, and revised manuscripts with ordered end matter.",
+    "zh": "适用于《老年科学》研究稿，初投稿正文内表格及另交图片，修订稿按规定文末排列。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geroscience-submission/citation.csl",
+  "reference": {
+    "label": "GeroScience submission guidelines",
+    "url": "https://link.springer.com/journal/11357/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "visual-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Figure file",
+          "zh": "图片文件"
+        },
+        "visual-abstract": {
+          "en": "Visual abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "description": {
+        "en": "Main manuscript, figure file, visual abstract, supplement or complete copy. Figures uploaded separately; visual abstract optional.",
+        "zh": "主稿、图片文件、图形摘要、补材或完整稿；图片另交；图形摘要可选。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised / accepted manuscript",
+          "zh": "修订或接收稿"
+        }
+      },
+      "description": {
+        "en": "Initial keeps tables in body; revision places tables after references and figure legends. Figures exported separately.",
+        "zh": "初投稿表格留正文；修订稿表格排在文献和图题后；图片另交文件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}
