@@ -1,0 +1,120 @@
+{
+  "id": "sociology-lens-submission",
+  "name": {
+    "en": "Sociology Lens manuscript",
+    "zh": "Sociology Lens 投稿稿"
+  },
+  "description": {
+    "en": "Research and review submissions to Sociology Lens, with double-spaced text, single-spaced endnotes, and a separate title page.",
+    "zh": "适用于 Sociology Lens 研究与综述稿，双倍正文、单倍尾注及独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociology-lens-submission/citation.csl",
+  "reference": {
+    "label": "Sociology Lens – Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2832580x/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题页与声明"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research revisions usually 7,500–8,000 words; reviews ≤5,000. Data availability required; submit editable Word.",
+        "zh": "研究修回稿通常7500–8000词，综述≤5000词。必填数据可得性声明；投稿用Word。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "permission",
+    "trial-registration",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "permission",
+      "trial-registration"
+    ]
+  }
+}

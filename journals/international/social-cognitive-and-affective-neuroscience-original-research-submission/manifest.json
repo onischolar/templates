@@ -1,0 +1,204 @@
+{
+  "id": "social-cognitive-and-affective-neuroscience-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Social Cognitive and Affective Neuroscience Research",
+    "zh": "Social Cognitive and Affective Neuroscience 原创研究投稿稿"
+  },
+  "description": {
+    "en": "Neuroscience and non-neuroscience original research manuscripts for Social Cognitive and Affective Neuroscience.",
+    "zh": "适用于 Social Cognitive and Affective Neuroscience 神经科学及非神经科学原创研究投稿稿。"
+  },
+  "reference": {
+    "label": "Author guidelines",
+    "url": "https://academic.oup.com/scan/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-cognitive-and-affective-neuroscience-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "related-publications"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "related-publications"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes figure captions and visible Alt text. Tables, original artwork, supplement and cover letter are separate.",
+        "zh": "主稿含图题及Alt文字；表、原图、补材及投稿信另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title up to 40 characters, including spaces; full article title up to 50.",
+        "zh": "短题最多40字符，完整题名最多50字符，均含空格。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "填写真实投稿日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Abstract and text combined, excluding references, tables and figure legends. Research maximum: 5,000.",
+        "zh": "摘要与正文合计，不含文献、表和图题；研究稿最多5000词。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验登记号"
+      },
+      "description": {
+        "en": "Public trial registration identifier, if applicable.",
+        "zh": "如适用，填写公开注册标识。"
+      }
+    },
+    "dataset_identifier": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Dataset registration",
+        "zh": "数据集标识"
+      },
+      "description": {
+        "en": "Persistent data identifier, repository name and number, if applicable. Appears at end of abstract.",
+        "zh": "如适用，填写持久数据标识及仓库名称、编号；印在摘要末。"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "journal-of-the-history-of-sexuality-submission",
+  "name": {
+    "en": "Journal of the History of Sexuality manuscript",
+    "zh": "Journal of the History of Sexuality 投稿稿"
+  },
+  "description": {
+    "en": "Journal of the History of Sexuality research manuscripts, with double-spaced text, Chicago 18 footnotes and artwork embedded for review.",
+    "zh": "适用于 Journal of the History of Sexuality 投稿稿，双倍正文、Chicago18脚注，初投图表原位。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-history-of-sexuality-submission/citation.csl",
+  "reference": {
+    "label": "JHS Author Guidelines",
+    "url": "https://jhistsex.org/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Initial anonymous PDF: embedded figures/tables and abstract entered in OJS. Submit long block quotes (100+ words) with 1-in inset.",
+        "zh": "初投匿名PDF，图表原位，摘要录OJS；≥100词块引文左缩1英寸。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Ideally ≤10,000 words excluding notes; all text is double-spaced. Register a roughly 100-word biography with OJS.",
+        "zh": "建议不超过10000词不含注；正文双倍；投稿系统简介约100词。"
+      }
+    },
+    "note_spacing": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Footnote spacing",
+        "zh": "脚注行距"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "en": "Double (copyediting)",
+          "zh": "双倍（编辑）"
+        },
+        "single": {
+          "en": "Single (initial review allowed)",
+          "zh": "单倍（初审允许）"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "journal-of-international-students-submission",
+  "name": {
+    "en": "Journal of International Students manuscript",
+    "zh": "《国际学生杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and research briefs for Journal of International Students, following its 2027 Word layout and APA 7 citations.",
+    "zh": "适用于国际学生杂志研究论文及研究简报，依据2027官方Word版式和APA7引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of International Students Author Guidelines and Template",
+    "url": "https://www.ojed.org/jis/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "description": {
+        "en": "Research 4,500–7,500 words; briefs ≤3,000. Abstract 120–250 words, 5–7 alphabetical keywords, maximum four tables/figures.",
+        "zh": "研究稿4500–7500词、简报≤3000词，摘要120–250词、5–7个字母序关键词、图表合计不超过4。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Article",
+      "options": [
+        "Article",
+        "Research in Brief"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "Article": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "Research in Brief": {
+          "en": "Research in Brief",
+          "zh": "研究简报"
+        }
+      }
+    },
+    "publication_details": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Publication details",
+        "zh": "出版信息"
+      },
+      "description": {
+        "en": "Volume, issue, year and pages only when assigned by the journal.",
+        "zh": "仅刊方已分配时填卷、期、年、页。"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "DOI",
+        "zh": "DOI"
+      },
+      "description": {
+        "en": "Only fill if the journal has assigned a DOI.",
+        "zh": "仅填刊方已分配的DOI。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "present-address",
+    "ethics-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "author-biography",
+    "notes",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter",
+      "present-address",
+      "author-biography"
+    ]
+  },
+  "requires": "0.18.4"
+}

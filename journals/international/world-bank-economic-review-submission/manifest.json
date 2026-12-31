@@ -1,0 +1,126 @@
+{
+  "id": "world-bank-economic-review-submission",
+  "name": {
+    "en": "The World Bank Economic Review manuscript",
+    "zh": "《世界银行经济评论》投稿稿"
+  },
+  "description": {
+    "en": "For The World Bank Economic Review articles and short papers, with JEL codes, Chicago author-date and visible figure alt text.",
+    "zh": "适用于《世界银行经济评论》常规及短文，JEL分类、芝加哥引文、数据声明和图替代文字。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "The World Bank Economic Review Author Guidelines",
+    "url": "https://academic.oup.com/wber/pages/author_guidelines"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Standard ≤40 pages. Short paper <7,000 words, abstract ≤150, ≤5 exhibits. Main includes core appendices; provide each figure's Alt text.",
+        "zh": "常规稿含所有内容≤40页；短文正文<7000词、摘要≤150词、图表≤5项。正文附录保留，每图填写替代文字。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Online supplementary material",
+          "zh": "在线补充材料"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification codes"
+      },
+      "description": {
+        "zh": "填写JEL分类号，如 O15; I21。",
+        "en": "JEL classifications, e.g. O15; I21."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "notes",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "reproducibility-note",
+    "cover-letter",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "permissions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "data-restrictions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "permissions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "data-restrictions"
+    ]
+  }
+}

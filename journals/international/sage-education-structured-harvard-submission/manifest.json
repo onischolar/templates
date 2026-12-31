@@ -1,0 +1,251 @@
+{
+  "id": "sage-education-structured-harvard-submission",
+  "name": {
+    "en": "Sage structured Harvard manuscript",
+    "zh": "Sage Harvard结构摘要投稿稿"
+  },
+  "description": {
+    "en": "Sage Harvard research submissions with structured abstracts, separate title page and double-anonymous review.",
+    "zh": "适用于Sage Harvard、结构摘要、独立题页及双匿名审稿的研究稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/PFE"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Separate named title page and masked main. Follow the current article-length limits of the selected journal.",
+        "zh": "独立具名题页及匿名主稿；稿件词数按对应期刊须知。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count; follow the selected journal’s limits.",
+        "zh": "稿件词数，按所选期刊要求。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, enter registry name, URL and number at the end of the abstract.",
+        "zh": "适用时填写注册平台名、网址及编号，印于摘要末。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "education",
+      "setup": true,
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "options": [
+        "education",
+        "history-of-psychiatry"
+      ],
+      "optionLabels": {
+        "education": {
+          "en": "Education journals",
+          "zh": "教育期刊"
+        },
+        "history-of-psychiatry": {
+          "en": "History of Psychiatry",
+          "zh": "History of Psychiatry"
+        }
+      },
+      "description": {
+        "en": "Education journals: 200-word abstract; History of Psychiatry: 120 words. At least five keywords.",
+        "zh": "教育期刊结构摘要200词；History of Psychiatry 120词；至少5个关键词。"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    },
+    "participate_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data availability not applicable",
+        "zh": "数据声明不适用"
+      },
+      "description": {
+        "en": "History of Psychiatry: enable only if accurate; any written statement takes precedence.",
+        "zh": "仅History of Psychiatry适用。确认真实后开启；已填声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind",
+    "consent-publication",
+    "consent-blind",
+    "translated-abstract",
+    "plain-language-summary"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "consent-publication"
+    ]
+  }
+}

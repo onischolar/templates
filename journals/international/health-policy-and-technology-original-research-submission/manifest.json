@@ -1,0 +1,247 @@
+{
+  "id": "health-policy-and-technology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Health Policy and Technology Original Research",
+    "zh": "Health Policy and Technology 原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts and separate submission files for Health Policy and Technology.",
+    "zh": "适用于 Health Policy and Technology 原创研究投稿稿及独立附件。"
+  },
+  "reference": {
+    "label": "Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/health-policy-and-technology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-policy-and-technology-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Double-anonymous review: export the title page named and main manuscript anonymous. Tables, figures and captions are separate.",
+        "zh": "双匿名审稿：具名标题页与匿名主稿分别导出。表、图及说明另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Original research: at most 4,500 words and 40 references.",
+        "zh": "原著最多4500词与40篇参考文献。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Up to 45 characters including spaces.",
+        "zh": "至多45字符（含空格）。"
+      }
+    },
+    "no_ethics_required": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethical approval not required",
+        "zh": "无需伦理审批"
+      },
+      "description": {
+        "en": "Enable only if the authors confirm no ethical approval is required.",
+        "zh": "仅作者确认无需伦理审批时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "cover-file-software",
+    "cover-proprietary",
+    "cover-sponsors",
+    "cover-sponsor-independence",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "plain-language-summary",
+    "body",
+    "ethics-statement",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "fax",
+      "phone"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "cover-file-software",
+      "cover-proprietary",
+      "cover-sponsors",
+      "cover-sponsor-independence",
+      "ethics-statement",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "journal-of-radiation-research-regular-paper-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Radiation Research》原著投稿稿",
+    "en": "Journal of Radiation Research Regular Paper"
+  },
+  "description": {
+    "zh": "放射研究原著，具名及匿名主稿、独立图表与在线附录。",
+    "en": "Regular paper with named or blinded manuscript, separate figures, tables and online appendices."
+  },
+  "reference": {
+    "label": "Journal of Radiation Research — Author instructions",
+    "url": "https://academic.oup.com/jrr/pages/Instructions_For_Authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-radiation-research-regular-paper-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "prior_presentation"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿匿名时不印题页，具名含题页。图表、附录可分件。",
+        "en": "Anonymous main omits title page; named main includes it. Export artwork, tables and appendix independently."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "题名页的短题。",
+        "en": "Short title on the cover page."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "prior_presentation": {
+      "type": "string",
+      "label": {
+        "zh": "会议报告",
+        "en": "Conference presentation"
+      },
+      "default": "",
+      "description": {
+        "zh": "会议报告信息。",
+        "en": "Conference presentation details."
+      }
+    }
+  }
+}

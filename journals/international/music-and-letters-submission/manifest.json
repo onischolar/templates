@@ -1,0 +1,185 @@
+{
+  "id": "music-and-letters-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Music & Letters manuscript",
+    "zh": "Music & Letters 投稿稿"
+  },
+  "description": {
+    "en": "For Music & Letters articles and review articles, with native source footnotes, separate title page, artwork, tables and captions.",
+    "zh": "适用于 Music & Letters 研究与综述论文，采用本刊脚注文献格式、独立题页、图表及题注。"
+  },
+  "reference": {
+    "label": "Music & Letters — Information for Authors",
+    "url": "https://academic.oup.com/ml/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/music-and-letters-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Anonymous main document, named title page, artwork and full captions are separate editable submissions. This PDF is a layout proof.",
+        "zh": "匿名正文、具名题页、图表与完整题注分别交可编辑原稿；此PDF为排版核对。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure and table captions",
+          "zh": "图表题注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Manually entered references",
+          "zh": "手录参考文献"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "illustration_label": {
+      "type": "string",
+      "label": {
+        "en": "Illustration label",
+        "zh": "插图标记"
+      },
+      "default": "Fig.",
+      "options": [
+        "Fig.",
+        "Ex.",
+        "Pl."
+      ],
+      "optionLabels": {
+        "Fig.": {
+          "en": "Fig. (diagrams)",
+          "zh": "Fig.（图）"
+        },
+        "Ex.": {
+          "en": "Ex. (examples)",
+          "zh": "Ex.（示例）"
+        },
+        "Pl.": {
+          "en": "Pl. (plates)",
+          "zh": "Pl.（图版）"
+        }
+      },
+      "description": {
+        "en": "For a manuscript using one illustration category. For mixed categories, enter the original numbered captions separately.",
+        "zh": "单一插图类别使用此标记；混用时可另填原编号完整题注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "author-biographies",
+    "author-current-position",
+    "table-legends",
+    "illustrative-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biographies",
+      "author-current-position"
+    ]
+  }
+}

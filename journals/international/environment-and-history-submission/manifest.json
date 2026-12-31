@@ -1,0 +1,213 @@
+{
+  "id": "environment-and-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Environment and History manuscript",
+    "zh": "Environment and History 投稿稿"
+  },
+  "description": {
+    "en": "For Environment and History research articles, with the journal’s footnote references, separate artwork and manuscript review format.",
+    "zh": "适用于 Environment and History 研究论文，按本刊脚注格式、初投稿版式与独立图表排版。"
+  },
+  "reference": {
+    "label": "Environment and History — Style Guide",
+    "url": "https://www.whp-journals.co.uk/EH/styleguide"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environment-and-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main text excludes acknowledgments for review; separate artwork and editor comments are required. Complete proof retains all content.",
+        "zh": "审稿主文不排致谢，图表及编辑部留言另交；完整核对稿保留所有内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure and table captions",
+          "zh": "图表题注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Editor comments / cover letter",
+          "zh": "编辑部留言与投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Manually entered references",
+          "zh": "手录参考文献"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "illustration_label": {
+      "type": "string",
+      "label": {
+        "en": "Illustration label",
+        "zh": "插图标记"
+      },
+      "default": "Figure",
+      "options": [
+        "Figure",
+        "Map"
+      ],
+      "optionLabels": {
+        "Figure": {
+          "en": "Figure",
+          "zh": "图"
+        },
+        "Map": {
+          "en": "Map",
+          "zh": "地图"
+        }
+      },
+      "description": {
+        "en": "Use the appropriate label for a single illustration category; original numbered captions may be supplied separately for mixed illustrations.",
+        "zh": "单类插图用相应标记；混用时可另填原编号完整题注。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI-use declaration"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No use"
+        },
+        "used": {
+          "zh": "已使用并说明",
+          "en": "Used; declaration supplied"
+        }
+      },
+      "description": {
+        "en": "The publisher requires AI use or no use to be declared in the comments to editor. Supply the actual details if used.",
+        "zh": "投稿须在给编辑的留言中说明AI使用或未使用。使用时请填写真实细节。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "author-biographies",
+    "author-current-position",
+    "table-legends",
+    "illustrative-material",
+    "transliteration-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone",
+      "ai_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biographies",
+      "author-current-position"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "field-methods-submission",
+  "name": {
+    "en": "Field Methods manuscript",
+    "zh": "Field Methods 投稿稿"
+  },
+  "description": {
+    "en": "For Field Methods ASA research articles, named title and text in one manuscript, with endnotes and no submission keywords.",
+    "zh": "适用于 Field Methods 研究稿，ASA 引文、具名同份主稿、尾注，不设投稿关键词。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "Official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/fmx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Named manuscript includes the authors. No submission keywords; supplied keywords appear only in the complete checking copy.",
+        "zh": "主稿包含具名作者；投稿不印关键词，完整核对稿保留已填关键词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Original Article - Brief",
+        "Short Takes"
+      ],
+      "description": {
+        "en": "Original: 3,000–6,000 words; Brief: under 3,000; Short Takes: up to 1,500 excluding abstract, artwork and references.",
+        "zh": "普通稿3000–6000词，短研究稿不足3000，Short Takes正文≤1500词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract up to 150 words; count each smaller or larger figure/table as 300 or 500 words respectively.",
+        "zh": "摘要≤150词，小或大图表分别按300或500词计。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "author-note",
+    "biography",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "biography",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "anuario-iehs-submission",
+  "name": {
+    "en": "Anuario IEHS Submission",
+    "zh": "IEHS历史社会研究年刊投稿稿"
+  },
+  "description": {
+    "en": "Anuario IEHS research manuscripts with bilingual title and abstract, single spacing, footnotes, and ISO 690 author-date references.",
+    "zh": "IEHS历史社会研究年刊投稿，双语题名摘要、单倍行距、脚注及ISO690作者年文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anuario-iehs-submission/citation.csl",
+  "reference": {
+    "label": "Anuario IEHS Directrices",
+    "url": "https://ojs2.fch.unicen.edu.ar/ojs-3.1.0/index.php/anuario-ies/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "≤60,000 nonspace characters; both abstracts 100–150 words; 3–5 keywords. Email editable files and separate original figures.",
+        "zh": "文章≤60000非空字符；双摘要各100–150词、关键词3–5；原图另交，通过邮箱提交可编辑稿。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "replication-data"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

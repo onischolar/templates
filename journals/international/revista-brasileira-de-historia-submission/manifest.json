@@ -1,0 +1,208 @@
+{
+  "id": "revista-brasileira-de-historia-submission",
+  "name": {
+    "en": "Revista Brasileira de História Submission",
+    "zh": "巴西历史学期刊投稿稿"
+  },
+  "description": {
+    "en": "Revista Brasileira de História ordinary historical research articles and reviews in Portuguese, Spanish or English.",
+    "zh": "巴西历史学期刊葡语、西语、英语历史研究论文及书评。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Revista Brasileira de História — Instruções para os autores",
+    "url": "https://www.scielo.br/journal/rbh/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-historia-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": {
+        "zh": "非葡语稿件的葡语题名。",
+        "en": "Portuguese title for a non-Portuguese manuscript."
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非英语稿件的英语题名。",
+        "en": "English title for a non-English manuscript."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非西语稿件的西语题名。",
+        "en": "Spanish title for a non-Spanish manuscript."
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": {
+        "en": "Three Portuguese keywords separated by semicolons; Portuguese/English articles require both languages.",
+        "zh": "3个葡语关键词，分号分隔；葡语或英语稿需双语。"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "en": "Three Spanish keywords separated by semicolons; Spanish articles require English as well.",
+        "zh": "3个西语关键词，分号分隔；西语稿还需英文。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": {
+        "en": "Research articles 7,000–8,500 words including notes and references; reviews 2,000–4,000; invited interviews as permitted.",
+        "zh": "研究论文7000–8500词含注释及文献；书评2000–4000词；访谈按邀请。"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "interview",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "interview": {
+          "zh": "访谈",
+          "en": "Interview"
+        },
+        "review": {
+          "zh": "书评",
+          "en": "Review"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Anonymous manuscript plus separate declarations as needed. Abstract 100–250 words and three keywords in both required languages.",
+        "zh": "匿名主稿及独立必要声明；两种规定语言摘要100–250词、3关键词。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "support"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete preview"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "support": {
+          "zh": "补充声明",
+          "en": "Supporting declarations"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-information",
+    "open-science",
+    "supplementary",
+    "translation-declaration",
+    "authorship-agreement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-information",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "open-science",
+      "translation-declaration",
+      "authorship-agreement"
+    ]
+  }
+}

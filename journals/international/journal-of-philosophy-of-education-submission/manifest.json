@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-philosophy-of-education-submission",
+  "name": {
+    "en": "Journal of Philosophy of Education manuscript",
+    "zh": "Journal of Philosophy of Education 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts with Oxford HUMSOC author-date references, separate tables and figures, a confidential title page and visible alt text.",
+    "zh": "适用 JOPE 研究稿，Oxford HUMSOC作者年份引文、独立题页图表及可见图替代文字。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-philosophy-of-education-submission/citation.csl",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://academic.oup.com/jope/pages/general-instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Normally ≤8,000 words; abstract ≤250, six keywords. Longer work needs a cover letter rationale. Tables and originals separate.",
+        "zh": "通常不超过8000词；摘要≤250词、六关键词；超长稿需投稿信说明；图表另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count.",
+        "zh": "稿件总词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "acknowledgements-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication",
+      "author-positions"
+    ]
+  }
+}

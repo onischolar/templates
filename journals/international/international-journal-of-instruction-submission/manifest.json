@@ -1,0 +1,129 @@
+{
+  "id": "international-journal-of-instruction-submission",
+  "name": {
+    "en": "International Journal of Instruction manuscript",
+    "zh": "International Journal of Instruction 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts following the official compact text block, single-spaced 10-point text, 9-point tables and APA references.",
+    "zh": "适用 International Journal of Instruction 研究稿，官方窄版心、10磅单倍正文、9磅表格与APA文献。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://www.e-iji.net/index.php?Itemid=970&id=330&lang=en&option=com_content&view=article"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Title up to 14 words; maximum 17 pages including references; 150–200-word abstract, 5–7 keywords. Disclose any AI use.",
+        "zh": "题名最多14词，全文含文献不超过17页；摘要150–200词、5–7关键词。披露AI使用。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": ""
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Author running head",
+        "zh": "作者页眉"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional author surnames in the named running head; always omitted when anonymous.",
+        "zh": "可填具名页眉作者姓氏；匿名时不显示。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind",
+    "previous-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "previous-presentation"
+    ]
+  }
+}

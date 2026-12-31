@@ -1,0 +1,241 @@
+{
+  "id": "jor-spine-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "JOR SPINE 投稿稿",
+    "en": "JOR SPINE Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究、短报与获准综述，Letter纸双倍行距、临床意义及独立图文摘要。",
+    "en": "Research, short reports and approved reviews with double-spaced US Letter, clinical significance and graphical abstract."
+  },
+  "reference": {
+    "label": "JOR SPINE official Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/25721143/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "statement-of-clinical-significance",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "retrospective-registration-explanation",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ai-research",
+    "ai-research-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "supporting-caption",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter",
+    "cover-transfer-response",
+    "cover-questions",
+    "cover-preprints",
+    "response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "ai-research",
+      "cover-preprints",
+      "cover-questions",
+      "cover-transfer-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "graphical",
+        "cover",
+        "response",
+        "captions"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含题页、摘要、文后表与图题；图文目录、原图及附录补材另交。",
+        "en": "Main includes title page, abstract, end tables and legends. Graphical TOC, artwork, appendices and supporting files separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在每位作者均确认无利益冲突时勾选。",
+        "en": "Select only if every author confirms absence of potential conflicts."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "预询批准的综述",
+          "en": "Approved Review"
+        },
+        "short": {
+          "zh": "短报",
+          "en": "Short Report"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "摘要≤250词，可非结构或推荐四段；4–5关键词、如适用临床意义、必交图文目录。综述先提交提案。",
+        "en": "Abstract ≤250; unstructured or four-part. 4–5 keywords, clinical significance if applicable, graphical TOC. Review proposal first."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题页短题名。",
+        "en": "Title-page running title."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main-text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "引言起至讨论末，不含摘要、图表和文献。",
+        "en": "From the beginning of Introduction to the end of Discussion; exclude abstract, tables, figures and references."
+      }
+    }
+  }
+}

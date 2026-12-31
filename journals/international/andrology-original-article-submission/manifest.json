@@ -1,0 +1,259 @@
+{
+  "id": "andrology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《男科学》原著投稿稿",
+    "en": "Andrology Original Article"
+  },
+  "description": {
+    "zh": "适用于该刊原著及独立图表、投稿信和补材。",
+    "en": "Andrology research manuscripts with journal-specific abstracts, disclosures and separate artwork."
+  },
+  "reference": {
+    "label": "Andrology — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20472927/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "response",
+    "supporting-caption",
+    "abstract-background",
+    "abstract-discussion",
+    "trial-explanation",
+    "trial-explanation-blind",
+    "cover-justification"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "trial-explanation",
+      "cover-justification"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "initial",
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "initial": {
+          "zh": "初投稿（合并图表）",
+          "en": "Initial with artwork"
+        },
+        "submission": {
+          "zh": "投稿主稿（图另交）",
+          "en": "Manuscript (separate figures)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含尾表和图题；原图、附录补材另交；完整稿核对。",
+        "en": "Main contains end tables and figure legends. Original artwork and supporting information are supplied separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "brief": {
+          "zh": "快速通讯",
+          "en": "Rapid Communication"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著六段摘要200词；参考文献一般≤75。快速通讯≤3000词、50文献。",
+        "en": "Original six-part abstract ≤200 words, usually ≤75 references. Rapid Communication ≤3000 words and 50 references."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "标题页短题≤50字符；主标题≤120字符。",
+        "en": "Running title ≤50 characters; manuscript title ≤120 characters."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    }
+  }
+}

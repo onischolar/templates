@@ -1,0 +1,104 @@
+{
+  "id": "journal-of-egyptian-history-submission",
+  "name": {
+    "en": "Journal of Egyptian History manuscript",
+    "zh": "《埃及史杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Egyptian History research manuscripts with short notes, full bibliography, separate title page and manuscript illustrations.",
+    "zh": "适用于《埃及史杂志》研究稿，短文献脚注、完整书目、独立题页及插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-egyptian-history-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Egyptian History Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JEH.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Double-spaced main text; title page has author details, acknowledgements, abstract and keywords; use five keywords separated by en dashes.",
+        "zh": "正文双倍行距；题页含作者信息、致谢、摘要和关键词；两条关键词要求交集为5个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use"
+    ]
+  }
+}

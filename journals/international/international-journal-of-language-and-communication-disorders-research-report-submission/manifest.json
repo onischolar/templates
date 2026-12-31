@@ -1,0 +1,258 @@
+{
+  "id": "international-journal-of-language-and-communication-disorders-research-report-submission",
+  "name": {
+    "en": "International Journal of Language & Communication Disorders Research Report",
+    "zh": "International Journal of Language & Communication Disorders 研究论文投稿"
+  },
+  "description": {
+    "en": "Research reports for IJLCD, with a five-part abstract, clinical implications and separate author details.",
+    "zh": "适用于 IJLCD 研究报告投稿，五段结构摘要、临床意义及独立作者题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-language-and-communication-disorders-research-report-submission/wiley-harvard.csl",
+  "reference": {
+    "label": "Current Wiley Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14606984/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main document includes author details when named; title page and artwork separately available. Use anonymized main for double-blind review.",
+        "zh": "双盲审稿使用匿名主稿；题页与图表可另交。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title of at most 50 characters, including spaces.",
+        "zh": "短题不超过50字符（含空格）。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-figures",
+        "separate-all",
+        "tail-tables"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        },
+        "tail-tables": {
+          "zh": "文末逐页表格、独立图件",
+          "en": "Tables after references, separate figures"
+        }
+      },
+      "description": {
+        "en": "Initial submissions permit inline artwork; at revision choose separate figures and tables.",
+        "zh": "初稿允许随文图表；修回须选图表均分件。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "abstract_kind": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Report",
+          "zh": "研究报告"
+        },
+        "review": {
+          "en": "Review / Discussion",
+          "zh": "综述／讨论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research reports use five clinical abstract headings; reviews and discussions use their own five headings.",
+        "zh": "研究报告及综述／讨论分别采用本刊规定的五段摘要标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "already-known",
+    "study-adds",
+    "clinical-implications",
+    "reviewer-nominations",
+    "cover-confirmations",
+    "editor-addressed"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration",
+      "reviewer-nominations",
+      "cover-confirmations",
+      "editor-addressed"
+    ]
+  }
+}

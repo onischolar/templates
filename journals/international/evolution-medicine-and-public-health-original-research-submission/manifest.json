@@ -1,0 +1,255 @@
+{
+  "id": "evolution-medicine-and-public-health-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Evolution, Medicine, and Public Health》原著投稿稿",
+    "en": "Evolution, Medicine, and Public Health Original Research"
+  },
+  "description": {
+    "zh": "原著投稿，包括结构摘要、通俗摘要及初稿和修回文档。",
+    "en": "Original research with structured and lay abstracts; initial format-free and revised manuscript modes."
+  },
+  "reference": {
+    "label": "Evolution, Medicine, and Public Health — Preparing your manuscript",
+    "url": "https://academic.oup.com/emph/pages/Manuscript_Preparation"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/evolution-medicine-and-public-health-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "lay-summary",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter",
+      "ai-disclosure",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "review-response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "初稿主文件包含图表；修回原图可另导，投稿信补材另交。",
+        "en": "Initial main includes figures and tables; revision can supply separate art. Cover letter and supplements are separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题不超过60字符。",
+        "en": "Running title ≤60 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "revision": {
+          "zh": "修回稿",
+          "en": "Revision"
+        }
+      },
+      "description": {
+        "zh": "初稿单文件带连续行号；修回按杂志格式，行号由系统加。",
+        "en": "Initial: single file with continuous line numbers. Revision: journal format, system adds line numbers."
+      },
+      "setup": true
+    },
+    "line_numbers_control": {
+      "type": "boolean",
+      "label": {
+        "zh": "初稿行号",
+        "en": "Initial line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "初稿要求连续行号，核对可关闭。修回无行号。",
+        "en": "Required on initial submission, may disable for proof review. Revision omits line numbers."
+      }
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页统计。",
+        "en": "Title-page count."
+      }
+    },
+    "main_words": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页统计。",
+        "en": "Title-page count."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Table count"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页统计。",
+        "en": "Title-page count."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Figure count"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页统计。",
+        "en": "Title-page count."
+      }
+    },
+    "box_count": {
+      "type": "string",
+      "label": {
+        "zh": "说明框数",
+        "en": "Explanatory box count"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页统计。",
+        "en": "Title-page count."
+      }
+    }
+  }
+}

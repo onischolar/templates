@@ -1,0 +1,213 @@
+{
+  "id": "journal-of-comparative-neurology-research-article-submission",
+  "name": {
+    "en": "Journal of Comparative Neurology Research Article",
+    "zh": "Journal of Comparative Neurology 研究论文投稿"
+  },
+  "description": {
+    "en": "Research articles for Journal of Comparative Neurology with structured or standard abstracts, key points and separate revision artwork.",
+    "zh": "适用于 Journal of Comparative Neurology 原著，摘要、要点及修回图表分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current Wiley Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969861/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main includes authors and acknowledgments; title, artwork and graphical TOC separate. Revision: separate figures and tables.",
+        "zh": "主稿含作者和致谢；题页、图表、图文目次另有导出，修回须分件。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "toc"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "toc": {
+          "zh": "图文目录摘要",
+          "en": "Graphical TOC entry"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title below 40 characters.",
+        "zh": "短题少于40字符。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-figures",
+        "separate-all",
+        "tail-tables"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        },
+        "tail-tables": {
+          "zh": "文末逐页表格、独立图件",
+          "en": "Tables after references, separate figures"
+        }
+      },
+      "description": {
+        "en": "Initial submissions permit inline artwork; at revision choose separate figures and tables.",
+        "zh": "初稿允许随文图表；修回须选图表均分件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "key-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "toc-text",
+    "toc-graphic"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration"
+    ]
+  }
+}

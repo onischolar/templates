@@ -1,0 +1,173 @@
+{
+  "id": "journal-of-nippon-medical-school-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Nippon Medical School》原著投稿稿",
+    "en": "Journal of Nippon Medical School Original Article"
+  },
+  "description": {
+    "zh": "医学原著，结构摘要、题页和图表。",
+    "en": "Original article with structured abstract, title page, tables and figures."
+  },
+  "reference": {
+    "label": "Journal of Nippon Medical School — Authors instructions",
+    "url": "https://www.nms.ac.jp/sh/jnms/insttoa.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nippon-medical-school-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "graphical-abstract",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿含文末图表，图形摘要和补材可分件。",
+        "en": "Main manuscript includes end artwork; graphical abstract and supplements are separate files."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过40字符（含空格）。",
+        "en": "Running title at most 40 characters including spaces."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者传真号。",
+        "en": "Corresponding author fax number."
+      }
+    }
+  }
+}

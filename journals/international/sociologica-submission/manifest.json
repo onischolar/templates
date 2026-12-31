@@ -1,0 +1,110 @@
+{
+  "id": "sociologica-submission",
+  "name": {
+    "en": "Sociologica manuscript",
+    "zh": "Sociologica 投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts with APA 6 references, numbered headings, endnotes and inline illustrations.",
+    "zh": "适用于 Sociologica 研究与综述稿，APA 6引文、数字编号标题、尾注和原位图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://sociologica.unibo.it/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "metadata",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "metadata": {
+          "en": "Submission metadata",
+          "zh": "投稿元数据"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Title case; 150–200-word abstract, five semicolon-separated keywords; mask self-citations as ***. Submit original numbered images in a ZIP.",
+        "zh": "标题用Title Case；摘要150–200词、5个关键词；自引改***。按序号提交原图ZIP。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

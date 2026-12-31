@@ -33,8 +33,8 @@
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
   let priv(k)=s(if named{k}else{k+"-blind"})
-  let conflict-value=if has(priv("competing-interests")){priv("competing-interests")}else if g("conflict_status")=="none"{[The authors declare no conflicts of interest.]}
-  let fund=if has(priv("funding")){priv("funding")}else if g("funding_status")=="none"{[This research received no external funding.]}
+  let conflict-value=if has(priv("competing-interests")){priv("competing-interests")}else if named and g("conflict_status")=="none"{[The authors declare no conflicts of interest.]}
+  let fund=if has(priv("funding")){priv("funding")}else if named and g("funding_status")=="none"{[This research received no external funding.]}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,[References])
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead)}else{s("bib_manual")}
@@ -51,12 +51,13 @@
       let degrees=g("author_degrees").split(regex("\s*;\s*"))
       let changed=authors.find(a=>a.name==g("present_address_author"))
       if authors.len()>0{
-        authors.enumerate().map(((i,a))=>[#author-name(a,i)#if has(degrees.at(i,default:"")){[, #degrees.at(i)]}#if units(a).len()>0{super(units(a).map(u=>numbering("1",orgs.position(x=>x==u)+1)).join(","))}#if a==changed and has(g("present_address")){footnote(numbering:n=>"*",g("present_address"))}]).join([, ])
+        authors.enumerate().map(((i,a))=>[#author-name(a,i)#if has(degrees.at(i,default:"")){[, #degrees.at(i)]}#if units(a).len()>0{super(units(a).map(u=>numbering("1",orgs.position(x=>x==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote(numbering:n=>"*",a.present_address)}#if a==changed and has(g("present_address")) and g("present_address")!=a.at("present_address",default:""){footnote(numbering:n=>"*",g("present_address"))}]).join([, ])
         parbreak()
       }
       if changed==none{pair([Present address],g("present_address"))}
       for (i,u) in orgs.enumerate(){[#super(numbering("1",i+1)) #u];parbreak()}
       let corresponding=authors.filter(a=>a.at("corresponding",default:false))
+      if corresponding.len()==0{let eligible=authors.filter(a=>has(a.at("email",default:"")));corresponding=eligible.slice(0,calc.min(1,eligible.len()))}
       pair([Corresponding author],corresponding.map(a=>a.name).join(", "))
       let mail=if has(g("correspondence_email")){g("correspondence_email")}else{corresponding.at(0,default:(:)).at("email",default:"")}
       pair([Email],mail)
@@ -66,6 +67,12 @@
       pair([Meeting presentation],g("meeting"))
       field([Acknowledgments],s("acknowledgements"))
       field([Funding],fund)
+      field([Conflicts of Interest],conflict-value)
+      field([Data Availability Statement],s("data-availability"))
+      field([Ethics approval],s("ethics"))
+      field([Patient consent statement],s("consent"))
+      field([Clinical trial registration],s("trial-registration"))
+      field([Permission to reproduce material],s("permission"))
     }
     pair([Keywords],meta.keywords_list.join("; "))
   }
@@ -81,8 +88,7 @@
   let declarations()={
     if not named{field([Funding],fund)}
     if named{field([Author Contributions],s("author-contributions"))}
-    field([Conflicts of Interest],conflict-value)
-    field([Data Availability Statement],priv("data-availability"))
+    if not named{field([Conflicts of Interest],conflict-value);field([Data Availability Statement],priv("data-availability"))}
     field([AI use],priv("ai-declaration"))
     field([Abbreviations],s("abbreviations"))
   }
@@ -119,11 +125,11 @@
   let combined()={sections();s("tables");s("figures")}
   let art-data(f)=context{
     let p=oni-parts(f)
-    if p==none{return}
+    let p=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[here — exported separately in Table file.]}else{[here — see Figure Legends and the separate figure file.]}
+  let destination(k)=if mode=="complete"{[appears after references.]}else if k==table{[is supplied in a separate tables file.]}else{[is supplied separately; the legend follows the references.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -135,6 +141,7 @@
       #if not source-only{block(width:100%,above:6pt,[[Unnumbered table] #destination(table)])}
     ])
     if source-only{
+      set heading(bookmarked:false,outlined:false)
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
       pdf.artifact(content)
@@ -208,7 +215,7 @@
   if mode=="title-page"{title-page()}
   else if mode=="cover-letter"{title();if named{s("cover-letter")}}
   else if mode=="conflict"{title();field([Declaration of competing interests],conflict-value)}
-  else if mode=="supplement"{title();appendices();supplement();refs()}
+  else if mode=="supplement"{title();supplement();refs()}
   else if mode in ("tables","figures","legends"){
     capture(combined(),source-only:true)
     if mode=="tables"{replay(table)}
@@ -229,10 +236,11 @@
       replay(image,legends:mode!="complete")
       field([Additional figure captions],s("figure-legends"))
     }
-    if mode=="complete"{appendices();supplement()}
-    else if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){
+    appendices()
+    if mode=="complete"{supplement()}
+    else if has(s("supplementary")) or has(s("supplementary-caption")){
       field([Supplementary captions],s("supplementary-caption"))
-      [Supplementary files and appendices are submitted separately.]
+      [Supplementary files are submitted separately.]
     }
   }
 }

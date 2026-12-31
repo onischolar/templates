@@ -1,0 +1,245 @@
+{
+  "id": "journal-of-brazilian-society-of-tropical-medicine-submission",
+  "name": {
+    "en": "Journal of the Brazilian Society of Tropical Medicine Submission",
+    "zh": "巴西热带医学会期刊投稿稿"
+  },
+  "description": {
+    "en": "Journal of the Brazilian Society of Tropical Medicine research, brief communications and invited reviews; separate title/figures/tables.",
+    "zh": "巴西热带医学会期刊研究、短文及获邀综述；独立题页、图件和表格。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-brazilian-society-of-tropical-medicine-submission/citation.csl",
+  "reference": {
+    "label": "RSBMT Instructions for Authors",
+    "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=en"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Originals/reviews ≤3,500 words; mini-reviews ≤3,000; brief communications ≤2,000, excluding abstract, title, refs and illustrations.",
+        "zh": "原创/综述≤3500词，微综述≤3000，短文≤2000；不含摘要、标题、图表及文献。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Anonymous main with figure/table titles; separate title, CRediT, images, tables and signed official cover letter; certificate required.",
+        "zh": "匿名主稿及图表题；另交实名题页、CRediT、图表、签署投稿信及语言证书。"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "author-declaration",
+        "response",
+        "contributions"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "author-declaration": {
+          "zh": "独立作者声明",
+          "en": "Separate author declaration"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "contributions": {
+          "en": "CRediT contributions",
+          "zh": "独立CRediT贡献"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "en": "At most 100 characters. Full article title at most 250 characters.",
+        "zh": "短题≤100字符；全题≤250字符。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract words"
+      },
+      "description": {
+        "en": "Original 250 words, short communication 100; Background, Methods, Results, Conclusions. Invited review unstructured ≤250.",
+        "zh": "原创≤250词，短讯≤100；背景/方法/结果/结论；获邀综述非结构≤250。"
+      }
+    },
+    "table_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Tables and figures"
+      },
+      "description": {
+        "zh": "分别填写表格及图件数量。",
+        "en": "Enter the number of tables and figures separately."
+      }
+    },
+    "index_institution": {
+      "type": "string",
+      "label": {
+        "zh": "索引机构",
+        "en": "Indexing institution"
+      },
+      "description": {
+        "zh": "用于MEDLINE索引的研究机构或科室、城市、国家。",
+        "en": "Department or institution, city and country for MEDLINE indexing."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "brief": {
+          "en": "Short communication",
+          "zh": "短通讯"
+        }
+      },
+      "default": "original",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-sources",
+    "abstract-summary",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "correspondence",
+    "prepublication-contact",
+    "author-credentials",
+    "author-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-declaration",
+    "supplementary",
+    "supplement",
+    "cover-letter",
+    "reviewer-response",
+    "acknowledgements-blind",
+    "potential-reviewers",
+    "competing-interests-blind",
+    "funding-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "index_institution"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "prepublication-contact",
+      "author-credentials",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-declaration",
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-response",
+      "potential-reviewers"
+    ]
+  },
+  "requires": "0.18.4"
+}

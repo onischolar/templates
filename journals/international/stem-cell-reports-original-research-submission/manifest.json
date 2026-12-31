@@ -1,0 +1,227 @@
+{
+  "id": "stem-cell-reports-original-research-submission",
+  "name": {
+    "en": "Stem Cell Reports Research Manuscript",
+    "zh": "《干细胞报告》研究论文"
+  },
+  "description": {
+    "en": "Original research and resource articles for Stem Cell Reports, including STAR Methods and separate artwork.",
+    "zh": "适用于《干细胞报告》原创研究及资源论文投稿，支持STAR方法与独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/stem-cell-reports-original-research-submission/citation.csl",
+  "reference": {
+    "label": "2026 ISSCR publication requirements and STAR Methods",
+    "url": "https://www.isscr.org/isscr-news/stem-cell-reports-strengthens-commitment-to-scientific-rigor-with-new-publication-standards"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "en": "Optional continuous line numbers for review. Page numbers are retained.",
+        "zh": "审稿可选连续行号；始终保留页码。"
+      },
+      "default": false,
+      "setup": true
+    },
+    "cell_final_files": {
+      "type": "boolean",
+      "label": {
+        "zh": "图件另交",
+        "en": "Separate figure files"
+      },
+      "description": {
+        "en": "Separate original figures in Manuscript output; legends and tables remain in the manuscript.",
+        "zh": "主稿原图另交，图题与表格保留于主稿。"
+      },
+      "default": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "initial",
+        "final",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "methods",
+        "key-resources",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿（沿用旧图件设置）",
+          "en": "Manuscript"
+        },
+        "initial": {
+          "en": "Initial manuscript (STAR optional)",
+          "zh": "初投稿（STAR可选）"
+        },
+        "final": {
+          "en": "Final manuscript (STAR required)",
+          "zh": "正式稿（STAR必需）"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Figure legends"
+        },
+        "methods": {
+          "zh": "独立STAR方法",
+          "en": "STAR Methods"
+        },
+        "key-resources": {
+          "zh": "独立关键资源表",
+          "en": "Key resources table"
+        },
+        "highlights": {
+          "zh": "亮点与简介",
+          "en": "Highlights and In Brief"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Figures separate. STAR Methods optional initially, required before acceptance. Human stem-cell studies need the separate ISSCR checklist.",
+        "zh": "原图另交；初投稿STAR方法可选，接收前必需。人干细胞研究另交ISSCR检查表。"
+      }
+    },
+    "separate_krt": {
+      "type": "boolean",
+      "label": {
+        "zh": "关键资源表另交",
+        "en": "Separate KRT"
+      },
+      "default": false,
+      "description": {
+        "en": "The key resources table is mandatory before acceptance; use a separate editable file only when requested.",
+        "zh": "接收前须有关键资源表；按编辑要求另交可编辑文件。"
+      }
+    },
+    "separate_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "STAR方法另交",
+        "en": "Separate STAR Methods"
+      },
+      "default": false,
+      "description": {
+        "en": "STAR Methods must be included before acceptance. Leave in main unless the editor requests a separate editable file.",
+        "zh": "接收前必须提供STAR方法；仅编辑要求独立可编辑文件时另交。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅全部作者已确认无冲突时勾选；已填真实声明优先。",
+        "en": "Select only after all authors confirm no competing interests; an entered declaration takes precedence."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": "Short title; historical guide recommends at most 50 characters."
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "body",
+    "limitations",
+    "resource-availability",
+    "lead-contact",
+    "materials-availability",
+    "data-availability",
+    "acknowledgements",
+    "credit",
+    "author-contributions",
+    "competing-interests",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "tables",
+    "figures",
+    "key-resources-table",
+    "star-methods",
+    "model-details",
+    "method-details",
+    "statistics",
+    "additional-resources",
+    "supplementary-information",
+    "supplement-legend",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "in-brief",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "resource-availability",
+      "lead-contact",
+      "acknowledgements",
+      "credit",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "reviewer-response",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  }
+}

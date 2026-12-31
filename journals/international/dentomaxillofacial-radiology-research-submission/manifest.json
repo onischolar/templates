@@ -1,0 +1,195 @@
+{
+  "id": "dentomaxillofacial-radiology-research-submission",
+  "name": {
+    "zh": "《牙颌面放射学》研究论文投稿稿",
+    "en": "Dentomaxillofacial Radiology Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于牙颌面放射学研究论文、题页和独立投稿文件。",
+    "en": "Research article manuscript, title page and separate submission files for Dentomaxillofacial Radiology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dentomaxillofacial-radiology-research-submission/references.csl",
+  "reference": {
+    "label": "Dentomaxillofacial Radiology Instructions to Authors",
+    "url": "https://academic.oup.com/dmfr/pages/general-instructions"
+  },
+  "params": {
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degrees in author-list order, separated by semicolons.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short running title.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Main manuscript word count.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Abstract word count.",
+      "default": ""
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿文末表格、图题及Alt；图件以原图独立上传。匿名开关仅控制身份。",
+        "en": "Main ends with tables, figure legends and Alt text; submit original figures separately. Anonymity controls identity only."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover",
+        "artwork"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "图表核对稿",
+          "en": "Artwork review copy"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Research Article (7000 words), structured abstract 250 words, 3–10 keywords.",
+      "default": "Research Article"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "trial-registration",
+    "anonymous-trial-registration",
+    "anonymous-ai-disclosure",
+    "ethics",
+    "consent",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "abstract-advances",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "conflict-of-interest",
+      "consent",
+      "credit",
+      "data-availability",
+      "ethics",
+      "funding",
+      "acknowledgements",
+      "ai-disclosure",
+      "trial-registration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

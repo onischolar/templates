@@ -1,0 +1,218 @@
+{
+  "id": "journal-of-periodontology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Periodontology Original Research Manuscript",
+    "zh": "《牙周病学杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions for Journal of Periodontology, with plain-language summary, structured abstract and separate revision artwork.",
+    "zh": "适用于《牙周病学杂志》原创研究，含通俗摘要、结构摘要与独立修订图件。"
+  },
+  "reference": {
+    "label": "Journal of Periodontology Author Guidelines",
+    "url": "https://aap.onlinelibrary.wiley.com/hub/journal/19433670/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-periodontology-original-research-submission/jper.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial manuscript includes figures/tables; revision separates them. Supporting information and revision graphical abstract are separate.",
+        "zh": "初稿含图表，修订图表另件；补充材料与修订阶段图形摘要均单独输出。"
+      },
+      "options": [
+        "main",
+        "revision",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修订主稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title of fewer than 40 characters.",
+        "zh": "短题名少于40字符。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Author-confirmed absence of conflicts; leave off if disclosures are needed.",
+        "zh": "仅在作者确认没有冲突时勾选。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "default": "",
+      "description": {
+        "en": "Academic degrees by author-list order, separated by semicolons; maximum four degrees per author.",
+        "zh": "按作者顺序以分号分隔学位，每人至多四项。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Original manuscript: up to 4000 main-text words.",
+        "zh": "原创稿正文上限4000词。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of figures.",
+        "zh": "图件数量。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of tables.",
+        "zh": "表格数量。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "文献数"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of references; original articles allow a maximum of 50.",
+        "zh": "文献数量，原创稿上限50。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "plain-language-finding",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "plain-language-summary",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "video-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

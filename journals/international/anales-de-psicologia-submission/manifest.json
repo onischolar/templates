@@ -1,0 +1,177 @@
+{
+  "id": "anales-de-psicologia-submission",
+  "name": {
+    "en": "Anales de Psicología / Annals of Psychology Submission",
+    "zh": "心理学年鉴期刊投稿稿"
+  },
+  "description": {
+    "en": "Anales de Psicología anonymous manuscript and authorship letter, bilingual title and abstracts, APA 7 and final artwork list.",
+    "zh": "心理学年鉴匿名主稿及作者信；双语题名摘要、APA7、文末图表标题清单。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Anales de Psicología Author Guidelines",
+    "url": "https://revistas.um.es/analesps/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Authorship letter",
+          "zh": "作者信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Anonymous main with both abstracts ≤200 words each, 4–8 keywords per language; authorship letter with signed original agreement separately.",
+        "zh": "匿名主稿双语摘要各≤200词、每语种4–8词；作者信与本人签署官方协议另交。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "译文题名"
+      },
+      "description": {
+        "en": "English or Spanish translation of the manuscript title.",
+        "zh": "对应英语或西语译文题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Four to eight Spanish keywords, input separated by semicolons; outputs periods.",
+        "zh": "4–8个西语关键词，输入分号分隔，输出点分隔。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "提交日期"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "author-contributions",
+    "translation-tools",
+    "data-availability",
+    "data-availability-blind",
+    "suggested-reviewers",
+    "license-agreement"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "author-contributions",
+      "translation-tools",
+      "data-availability",
+      "suggested-reviewers",
+      "license-agreement"
+    ],
+    "privateFields": [
+      "submission_date"
+    ]
+  }
+}

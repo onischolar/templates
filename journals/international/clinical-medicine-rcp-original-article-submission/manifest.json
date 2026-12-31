@@ -1,0 +1,230 @@
+{
+  "id": "clinical-medicine-rcp-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Clinical Medicine (RCP) 投稿稿",
+    "en": "Clinical Medicine (RCP) Manuscript"
+  },
+  "description": {
+    "zh": "适用于英国皇家内科医师学会该刊原著和综述，八段摘要、编号章节及独立图文摘要。",
+    "en": "Original research and reviews with eight-part abstract, numbered sections, separate highlights and graphical abstract."
+  },
+  "reference": {
+    "label": "Clinical Medicine (RCP) official Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/clinical-medicine/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-medicine-rcp-original-article-submission/clinme.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-study-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-interventions",
+    "abstract-measures",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "key-practice-implications",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funder-role",
+    "funder-role-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "supporting-caption",
+    "graphical-abstract",
+    "highlights",
+    "cover-letter",
+    "response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "funder-role",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "graphical",
+        "highlights",
+        "supplement",
+        "cover",
+        "response",
+        "captions"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含题页和正文、文后表图题；原图、亮点、图文摘要和补材另交。匿名投稿隐藏身份。",
+        "en": "Main contains front title, body, end tables and captions. Artwork, highlights, graphical abstract and supplement separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在每位作者均确认无利益冲突时勾选。",
+        "en": "Select only if every author confirms absence of potential conflicts."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著250词八段摘要、3000词、30篇文献；综述150词、3000词、50篇文献，必有实践要点框。",
+        "en": "Original: eight-part abstract ≤250 words, 3000 words, 30 refs; review: abstract 150, 3000 words, 50 refs and practice box."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main-text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "引言起至讨论末，不含摘要、图表和文献。",
+        "en": "From the beginning of Introduction to the end of Discussion; exclude abstract, tables, figures and references."
+      }
+    }
+  }
+}

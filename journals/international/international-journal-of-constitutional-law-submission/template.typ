@@ -1,91 +1,97 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
-#let oni-template(meta: (:), slots: (:)) = {
+#let oni-template(meta: (:), slots: (:))={
   show: oni-academic-defaults
-  let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
+  let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ])
-  let image-alts(c,t)={
-    if c==none{return ()}
-    if c.func()==image {
-      let a=c.at("alt",default:none)
-      return (if has(a) and a!=number-text(t){a}else{none},)
-    }
-    let result=()
-    if c.has("children"){for x in c.children{result+=image-alts(x,t)}}
-    if c.has("body"){result+=image-alts(c.body,t)}
-    result
-  }
-  let real-alt(p)=if p==none{()}else{image-alts(p.body,p.title)}
-  let alt-line(values)={
-    let supplied=values.filter(v=>v!=none)
-    if supplied.len()>0{[Alt text: #supplied.join("; ")]}
-    if supplied.len()==0 or values.any(v=>v==none){
-      if supplied.len()>0{linebreak()}
-      [Alt text: Add a distinct image description before submission.]
-    }
-  }
-  let mode = g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("title","review-copy","accepted","cover-letter","cv", "manuscript")
-  let authors=if named{g("authors",d:())}else{()}
-  let title=g("title")
-  let aff(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
-  set document(title:title,author:authors.map(a=>a.name))
-  let leading=15.6pt
+  let available(k)=has(s(k))
+  let mode=g("document_part",d:"manuscript")
+  let named=not meta.is_blind
+  let authors=if named{meta.authors}else{()}
+  set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(leading:leading,spacing:leading,justify:false,first-line-indent:0.5in)
+  set par(first-line-indent:0.5in,leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set text(size:12pt,weight:"bold")
-  show heading.where(level:2): set text(weight:"bold",style:"italic")
-  show heading.where(level:3): set text(weight:"regular",style:"italic")
-  show heading.where(level:4): set text(weight:"regular",style:"normal")
-  show heading: set block(width:100%,above:0pt,below:0pt,sticky:true)
-  show heading: set par(first-line-indent:0pt)
-  show figure.caption: set block(width:100%,below:4pt)
-  show figure.where(kind:table): set figure.caption(position:top)
+  show heading:set par(first-line-indent:0pt,leading:15.6pt,justify:false)
+  show heading:set text(size:12pt,weight:"bold")
+  show heading.where(level:2):set text(weight:"bold",style:"italic")
+  show heading.where(level:3):set text(weight:"regular",style:"italic")
+  show heading.where(level:4):set text(weight:"regular",style:"normal")
+  show heading:set block(width:100%,above:0pt,below:0pt,sticky:true)
   set figure(gap:6pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
   set table(align:left+top,inset:(x:4pt,y:3pt))
-  show table.cell: set par(leading:leading,spacing:leading,first-line-indent:0pt)
-  show footnote.entry: set text(size:12pt,top-edge:1em,bottom-edge:0pt)
-  show footnote.entry: set par(leading:leading,spacing:leading,first-line-indent:0pt)
-  show quote.where(block:true):set par(leading:leading,spacing:leading)
-  set math.equation(numbering:"(1)")
-  show raw.where(block:true): oni-raw-block
-  show figure.where(kind:image):f=>context {
-    let p=oni-parts(f)
-    let values=real-alt(p)
-    show figure.caption:c=>[#c#linebreak()#alt-line(values)]
-    f
-  }
-  let section(t,k) = {
-    if has(s(k)) {
-      heading(numbering:none,t)
-      s(k)
-      parbreak()
-    }
-  }
-  let front-title(t:title) = if has(t) {block(width:100%,above:0pt,below:8.7pt,sticky:true,align(left,strong(t)))}
-  let authors-block() = {
-    set par(first-line-indent:0pt)
-    for a in authors {
-      let ids = aff(a)
-      block(width:100%,sticky:true,[#a.name#if ids.len()>0 {[ — #ids.join("; ")]}])
-      if a.at("corresponding",default:false) {block([Corresponding author])}
-      for field in (a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:""),a.at("phone",default:"")) {
-        if has(field) {block(field)}
+  show table.cell:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+  set math.equation(numbering:"(1)",number-align:right)
+  show footnote.entry:set text(size:12pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+  set footnote.entry(gap:7pt,clearance:12pt)
+  let es=meta.lang_code.starts-with("es")
+  let tr(en,sp)=if es{sp}else{en}
+  let title()=if has(meta.title){block(width:100%,below:12pt,sticky:true,align(left,strong(meta.title)))}
+  let sect(l,k)=if available(k){heading(numbering:none,l);s(k);parbreak()}
+  let ident()=if named{
+    set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+    for a in authors{
+      block(strong(a.name))
+      let units=a.affiliation_list.map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has)
+      if units.len()>0{block(units.join("; "))}
+      for (label,k) in (("Department","department"),("Location","location"),("Address","address"),("Telephone","phone"),("Email","email"),("ORCID","orcid"),("Present address","present_address"),("Author note","note")){
+        let v=a.at(k,default:"")
+        if has(v){block([#label: #v])}
       }
+      if a.at("corresponding",default:false){block([Corresponding author])}
     }
+    if has(g("short_title")){block([Short title: #g("short_title")])}
+    if has(g("word_count")){block([Word count: #g("word_count")])}
+    sect("Contact details","contact-details")
   }
-  let private()={
-    section("Acknowledgements","acknowledgements")
-    section("Funding","funding")
-    section("Competing interests","conflicts")
-    section("Author biographies","author-bios")
+  let front()={
+    sect(tr("Abstract","Resumen"),"abstract")
+    if meta.keywords_list.len()>0{block(width:100%,[#emph[#tr("Keywords:","Palabras clave:")] #meta.keywords_list.join(", ")])}
   }
-  let refs()=if has(s("bib_manual")){
-    block(width:100%,[This journal requires references in footnotes rather than a separate bibliography. These manually entered references are retained below for editing before submission.])
+  let private()=if named{
+    sect("Author note","author-note")
+    sect("Acknowledgments","acknowledgements")
+    sect("Funding","funding")
+    sect("Competing interests","conflicts")
+    sect("Author contributions","author-contributions")
+    sect("AI use disclosure","ai-disclosure")
+    sect("AI use statement","ai-declaration")
+    sect("Author biography","biography")
+    sect("Author biographies","author-bios")
+  }
+  let public()={
+    sect(tr("Ethics statement","Declaración ética"),if named{"ethics"}else{"ethics-blind"})
+    sect(tr("Data availability","Disponibilidad de datos"),if named{"data-availability"}else{"data-availability-blind"})
+    sect(tr("Data access restrictions","Restricciones de acceso a datos"),if named{"data-restriction"}else{"data-restriction-blind"})
+    if not named{sect(tr("AI use disclosure","Declaración de uso de IA"),"ai-declaration-blind");sect(tr("Competing interests","Conflictos de interés"),"conflicts-blind")}
+  }
+  let manual()=if available("bib_manual"){
+    heading(numbering:none,tr("Additional references","Referencias adicionales"))
     s("bib_manual")
+  }
+  let graphic-alt(c)={
+    if c==none{return ()}
+    if c.func()==image{return (c.at("alt",default:none),)}
+    let children=c.at("children",default:())
+    if c.has("body"){children.push(c.body)}
+    children.map(graphic-alt).flatten()
+  }
+  let image-layout(p)={
+    p.body
+    p.words
+    p.captions
+    let raw-values=graphic-alt(p.body)
+    let values=raw-values.filter(v=>has(v) and number-text(v)!=number-text(p.title) and number-text(v)!="Figure").dedup()
+    if values.len()>0{block(width:100%,[#strong[Alt text:] #values.join("; ")])}
+    if values.len()==0 or raw-values.any(v=>not has(v) or number-text(v)==number-text(p.title) or number-text(v)=="Figure"){
+      block(width:100%,[#strong[Alt text:] #tr("Image description required.","Se requiere una descripción de la imagen.")])
+    }
+    if p.note!=none{block(p.note)}
+    p.footnotes
   }
   let appendix() = if has(s("appendix")) {
     counter(heading).update(0)
@@ -109,27 +115,49 @@
     }
     contents
   }
-  let abstract()=if has(s("abstract")){
-    section("Abstract","abstract")
-    let kw=g("keywords")
-    if has(kw) {block([#strong[Keywords:] #kw])}
+
+  if mode=="title"{title();ident();if named{private();public()}}
+  else if mode=="abstract"{title();front()}
+  else if mode in ("cover","cover-letter"){
+    if named{title();ident();sect("Cover letter","cover-letter");sect("Response to reviewers","response-to-reviewers");sect("Competing interests","conflicts")}
+    else{block(tr("The identifying cover letter is omitted from the anonymous copy.","La carta identificativa se omite de la copia anónima."))}
   }
-  if mode=="title"{
-    front-title()
-    if named{authors-block();private()}
+  else if mode=="cv"{
+    if named{title();if available("author-bios") or available("curriculum-vitae"){heading(numbering:none,tr("Curriculum vitae","Currículum vitae"));s("author-bios");s("curriculum-vitae")}}
+    else{block(tr("Identifying curricula vitae are omitted from the anonymous copy.","Los currículos identificativos se omiten de la copia anónima."))}
   }
-  else if mode=="abstract"{front-title();abstract()}
-  else if mode=="cover-letter"{front-title(t:[Cover letter]);s("cover-letter");if named{authors-block();section("Competing interests","conflicts")}}
-  else if mode=="cv"{front-title(t:[Curricula vitae]);s("author-bios")}
+  else if mode=="supplement"{title();sect("Supplementary material","supplement");public();manual()}
   else{
-    front-title()
-    if named{authors-block()}
-    if mode=="review-copy"{abstract()}else if has(s("abstract")){block(emph[The abstract is submitted separately. Select Abstract under Export file.])}
-    s("body")
-    appendix()
-    section("Figures","figures")
-    section("Tables","tables")
-    if named{private()}
-    refs()
+    title()
+    if named{ident();private()}
+    if mode=="review-copy"{front()}
+    else if available("abstract") or meta.keywords_list.len()>0{block(width:100%,[#tr("Abstract supplied separately.","Resumen entregado por separado.")])}
+    show:oni-figures.with(layout:p=>if p.kind==image{image-layout(p)}else{oni-figure-layout(p)})
+    let body=s("body")
+    let ai=if named{s("ai-methods")}else{s("ai-methods-blind")}
+    if has(body) and has(ai){
+      let children=body.at("children",default:(body,))
+      let j=children.position(x=>x.func()==heading and ("method","métod").any(v=>lower(number-text(x.body)).contains(v)))
+      if j==none{body;block([#tr("AI use in methods:","Uso de IA en métodos:") #ai])}
+      else{children.slice(0,j+1).join();block([#tr("AI use in methods:","Uso de IA en métodos:") #ai]);children.slice(j+1).join()}
+    }else{body}
+    s("tables")
+    s("figures")
+    if available("notes"){block(width:100%,[#strong[Additional explanatory material:] #s("notes")])}
+    public()
+    manual()
+    if available("appendix"){pagebreak(weak:true);appendix()}
+    if mode=="review-copy"{
+      if available("supplement"){pagebreak(weak:true);sect("Supplementary material","supplement")}
+      if named and ("cover-letter","response-to-reviewers","curriculum-vitae").any(available){
+        pagebreak(weak:true)
+        sect("Cover letter","cover-letter")
+        sect("Response to reviewers","response-to-reviewers")
+        sect("Curriculum vitae","curriculum-vitae")
+      }
+    }else{
+      if available("supplement"){block(width:100%,text(size:10pt,style:"italic",[Supporting material is supplied separately.]))}
+      if named and ("cover-letter","curriculum-vitae","author-bios").any(available){block(width:100%,text(size:10pt,style:"italic",[Cover letter and curriculum vitae are supplied separately.]))}
+    }
   }
 }

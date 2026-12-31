@@ -1,0 +1,139 @@
+{
+  "id": "journal-of-religion-in-japan-submission",
+  "name": {
+    "en": "Journal of Religion in Japan Manuscript",
+    "zh": "Journal of Religion in Japan 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Religion in Japan research articles with author-date references, native notes and independent title page and artwork.",
+    "zh": "Journal of Religion in Japan 研究论文，作者年引文、页脚注与独立题页、图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-religion-in-japan-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Religion in Japan Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JRJ.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Submit anonymous manuscript and named title page independently; supply original image files and separate captions.",
+        "zh": "匿名正文与实名题页分交；图件原件和图题另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research 6,000–10,000 words including notes and references; abstract ≤150 words, 4–6 keywords.",
+        "zh": "论文6000–10000词含注与文献；摘要≤150词，关键词4–6。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

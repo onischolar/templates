@@ -1,0 +1,235 @@
+{
+  "id": "clinical-implant-dentistry-and-related-research-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Clinical Implant Dentistry and Related Research 投稿稿",
+    "en": "Clinical Implant Dentistry and Related Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊原著及经批准的综述，题页声明、相关数据处理及修回图文摘要。",
+    "en": "Original articles and approved reviews with title-page declarations, correlated data section and revision graphical abstract."
+  },
+  "reference": {
+    "label": "CIDRR official Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17088208/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-participant-procedure-count",
+    "body",
+    "handling-correlated-data",
+    "reporting-compliance",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "response",
+    "supporting-caption",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-known-novel",
+    "cover-sample-size"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "cover-known-novel",
+      "cover-sample-size"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "initial",
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover",
+        "response",
+        "graphical",
+        "graphical-text",
+        "captions"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "initial": {
+          "zh": "初投稿（合并图表）",
+          "en": "Initial with artwork"
+        },
+        "submission": {
+          "zh": "投稿主稿（图另交）",
+          "en": "Manuscript (separate figures)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        },
+        "graphical": {
+          "zh": "独立图文摘要图",
+          "en": "Graphical abstract image"
+        },
+        "graphical-text": {
+          "zh": "独立图文摘要说明",
+          "en": "Graphical abstract text"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初投可合图表；修回图表独立，图文摘要图与两句说明必交，补材另交。",
+        "en": "Initial may combine artwork. Revision separates tables and artwork, requires graphical abstract image and two-sentence text."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "所有作者确认确实无冲突时勾选，题页印官规声明。",
+        "en": "Select only if all authors confirm there is no relevant conflict of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "预审通过的综述",
+          "en": "Approved Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著临床病例报告参与者及操作数；综述须先经编辑部评估。结构或非结构摘要，≤7关键词。",
+        "en": "Clinical abstracts give participant and procedure counts. Reviews require presubmission assessment. Structured or unstructured; ≤7 keywords."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "retrospective_trial": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "试验延迟注册",
+        "en": "Retrospective registration"
+      },
+      "description": {
+        "zh": "试验注册晚于招募和随机分配开始时才勾选，摘要附期刊规定声明。",
+        "en": "Select only if trial registration was after recruitment and randomization started. Adds the required disclosure."
+      }
+    }
+  }
+}

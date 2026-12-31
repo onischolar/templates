@@ -1,0 +1,141 @@
+{
+  "id": "duke-press-short-notes-journal-submission",
+  "name": {
+    "en": "Duke Press short-note journals",
+    "zh": "Duke Press 短尾注期刊投稿稿"
+  },
+  "description": {
+    "en": "For Social Text, Comparative Studies of South Asia, Africa and the Middle East, and Radical History Review (Chicago 18 notes).",
+    "zh": "适用于Social Text、CSSAAME及Radical History Review，Chicago18短尾注与完整书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/duke-press-short-notes-journal-submission/citation.csl",
+  "reference": {
+    "label": "Duke Press – CSSAAME Style Guide",
+    "url": "https://assets-us-01.kc-usercontent.com/f7ca9afb-82c2-002a-a423-84e111d5b498/f46b6e7e-9c12-41fe-a523-f5ef8f8de28f/CSSAAME_Style_Guide.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题页与声明"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Word submission. Social Text ≤8,000 words; CSSAAME ≤11,000 incl. notes and references, anonymous manuscript.",
+        "zh": "投稿Word。Social Text≤8000词；CSSAAME含尾注、书目≤11000词，须匿名主稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "radical-history-review"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Social Text / CSSAAME",
+          "zh": "Social Text / CSSAAME"
+        },
+        "radical-history-review": {
+          "en": "Radical History Review",
+          "zh": "Radical History Review"
+        }
+      },
+      "description": {
+        "en": "RHR thematic research articles: about 200-word abstract, 3–5 keywords, acknowledgements as the first unnumbered note, max 35–40 pages.",
+        "zh": "RHR专主题文章：约200词摘要、3–5关键词，致谢为首条不编号尾注，最多35–40页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind",
+    "epigraph"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

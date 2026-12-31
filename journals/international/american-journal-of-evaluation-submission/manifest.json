@@ -1,0 +1,288 @@
+{
+  "id": "american-journal-of-evaluation-submission",
+  "name": {
+    "en": "American Journal of Evaluation manuscript",
+    "zh": "《美国评估杂志》投稿稿"
+  },
+  "description": {
+    "en": "American Journal of Evaluation research submissions using APA 7, double-spaced manuscript layout and separate artwork.",
+    "zh": "适用于美国评估杂志研究投稿，APA7、双倍行距及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "American Journal of Evaluation Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/aje"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Ordinary research generally 20–30 double-spaced pages; abstract up to 150 words, 4–5 keywords. Submit native figure files separately.",
+        "zh": "一般研究稿20–30双倍行距页，摘要≤150词，4–5关键词；另交原始图件。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "abstract",
+        "biography",
+        "permissions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biography"
+        },
+        "permissions": {
+          "en": "Permissions documentation",
+          "zh": "版权许可文件"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "separate_artwork": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表另交",
+        "en": "Separate tables and figures"
+      },
+      "default": false,
+      "description": {
+        "zh": "主稿原位置保留图表编号和去向，图表由独立文件导出。完整核对稿仍在参考文献后排图表。",
+        "en": "Mark the original positions in the manuscript and export tables and figures separately. The complete copy includes end artwork."
+      }
+    },
+    "separate_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "摘要另交",
+        "en": "Separate abstract"
+      },
+      "default": false,
+      "description": {
+        "zh": "投稿主稿不印摘要，选择独立摘要导出；完整核对稿保留摘要。",
+        "en": "Export the abstract as a separate file. The complete checking copy retains it."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Manuscript word count"
+      },
+      "default": ""
+    },
+    "conflict_heading": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突标题",
+        "en": "Conflict declaration heading"
+      },
+      "default": "declaration",
+      "options": [
+        "declaration",
+        "conflicts"
+      ],
+      "optionLabels": {
+        "declaration": {
+          "zh": "利益冲突声明",
+          "en": "Declaration of conflicting interest"
+        },
+        "conflicts": {
+          "zh": "利益冲突",
+          "en": "Conflicts of Interest"
+        }
+      }
+    },
+    "ai_on_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "AI说明放投稿信",
+        "en": "AI disclosure in cover letter"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求披露AI使用情况的投稿信时开启。",
+        "en": "Print the author-provided AI disclosure in the cover letter when the journal requires it."
+      }
+    },
+    "biography_separate": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者简介另交",
+        "en": "Separate biography"
+      },
+      "default": false,
+      "description": {
+        "zh": "作者简介不在题名页内，独立简介文件。",
+        "en": "Provide the author biography as a separate file rather than on the title page."
+      }
+    },
+    "required_declarations": {
+      "type": "boolean",
+      "label": {
+        "zh": "保留全部声明栏目",
+        "en": "Mandatory declarations"
+      },
+      "default": false,
+      "description": {
+        "zh": "如须知要求六项声明标题均出现，空项印 Not applicable。",
+        "en": "Keep all six required declaration headings; empty fields read Not applicable."
+      }
+    },
+    "conflicts_before_references": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿文末利益声明",
+        "en": "Conflicts before references"
+      },
+      "default": false,
+      "description": {
+        "zh": "在参考文献前印作者提供的利益冲突声明；匿名稿使用匿名声明。",
+        "en": "Print the author-provided conflict statement before the references, using the anonymized version in masked review."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册机构、网址和编号；无则留空。",
+        "en": "Registry name, URL and number, if applicable."
+      }
+    },
+    "title_page_keywords": {
+      "type": "boolean",
+      "label": {
+        "zh": "题名页关键词",
+        "en": "Keywords on title page"
+      },
+      "default": false,
+      "description": {
+        "zh": "须知要求独立题名页包含关键词时开启；主稿摘要页仍保留关键词。",
+        "en": "Enable if the journal requires keywords on the separate title page. The main abstract retains them."
+      }
+    },
+    "ai_in_methods": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文方法部分 AI 声明",
+        "en": "AI disclosure in Methods"
+      },
+      "default": false,
+      "description": {
+        "zh": "须知要求在正文方法部分披露 AI 使用时开启；匿名稿仅印匿名 AI 声明。",
+        "en": "Enable when the statement belongs in Methods. Anonymous manuscripts use only the anonymized statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "preregistration",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-biography",
+    "anonymous-conflicts",
+    "writing-assistance",
+    "anonymous-data-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-biography",
+      "writing-assistance"
+    ]
+  }
+}

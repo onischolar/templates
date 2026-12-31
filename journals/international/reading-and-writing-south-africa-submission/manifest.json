@@ -1,0 +1,147 @@
+{
+  "id": "reading-and-writing-south-africa-submission",
+  "name": {
+    "en": "Reading & Writing (South Africa) manuscript",
+    "zh": "Reading & Writing（南非）投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Reading & Writing, with a six-part abstract, Harvard references, 1.5 spacing and declarations.",
+    "zh": "适用南非 Reading & Writing 研究稿，六段结构摘要、Harvard文献、1.5倍行距与声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/reading-and-writing-south-africa-submission/citation.csl",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://rw.org.za/index.php/rw/pages/view/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Original research ≤6,000 words excluding abstract/art/references; six-part abstract ≤250, eight keywords. Signed official form separate.",
+        "zh": "研究稿正文≤6000词，六段摘要≤250词、8关键词；官方签署表格另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count.",
+        "zh": "稿件词数。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disabling is only for checking accessibility of long tables.",
+        "zh": "投稿须连续行号；长表无障碍检查时可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-contribution",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "ethics-blind",
+    "acknowledgements-blind",
+    "disclaimer",
+    "disclaimer-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "cover-letter",
+      "author-positions",
+      "disclaimer"
+    ]
+  }
+}

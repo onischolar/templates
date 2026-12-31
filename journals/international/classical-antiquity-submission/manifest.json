@@ -1,0 +1,144 @@
+{
+  "id": "classical-antiquity-submission",
+  "name": {
+    "en": "Classical Antiquity Manuscript",
+    "zh": "Classical Antiquity 投稿稿"
+  },
+  "description": {
+    "en": "Classical Antiquity articles with author-year notes, bibliography, double spacing and inline accessible illustrations.",
+    "zh": "适用于 Classical Antiquity 投稿稿，作者年脚注与文献表、双倍行距及原位附替代文字插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/classical-antiquity-submission/citation.csl",
+  "reference": {
+    "label": "Classical Antiquity Instructions to Contributors",
+    "url": "https://online.ucpress.edu/ca/pages/submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous complete article with illustrations and visible alt text; named cover letter; original final images separately.",
+        "zh": "匿名稿含原位图像与替代文字；实名投稿信，最终图件原件另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "At least 10,000 words including notes, normally below 25,000 excluding bibliography; abstract 150–300 words.",
+        "zh": "正文至少10000词通常少于25000词（含注不含文献）；摘要150–300词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "clinical-medicine-and-research-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Clinical Medicine & Research》原著投稿稿",
+    "en": "Clinical Medicine & Research Original Research"
+  },
+  "description": {
+    "zh": "医学原著，结构摘要、具名与匿名主稿、图件独立。",
+    "en": "Original research with structured abstract, named and anonymous manuscript and separate artwork."
+  },
+  "reference": {
+    "label": "Clinical Medicine & Research — Author instructions",
+    "url": "https://www.clinmedres.org/site/misc/Info-for-Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-medicine-and-research-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "cover-key-points",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "cover-letter",
+      "cover-key-points"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "具名与匿名分别由匿名开关决定。文末表与图题、独立图件。",
+        "en": "Anonymity is controlled independently. Tables and figure legends at the end, original images separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "运行页脚不超过50字符（含空格）。",
+        "en": "Running footer ≤50 characters including spaces."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "main_text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "不含摘要、图表、图题和文献。",
+        "en": "Text word count excluding abstract, tables, figures, legends and references."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "不含摘要小标题。",
+        "en": "Abstract word count excluding headings."
+      }
+    },
+    "artwork_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figures and tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写图和表各自数量。",
+        "en": "Number of figures and tables separately."
+      }
+    }
+  }
+}

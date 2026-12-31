@@ -1,0 +1,176 @@
+{
+  "id": "texas-law-review-submission",
+  "name": {
+    "en": "Texas Law Review manuscript",
+    "zh": "《德克萨斯法律评论》投稿稿"
+  },
+  "description": {
+    "en": "Texas Law Review articles, reviews and student notes, with native legal notes and separate author sheet.",
+    "zh": "适用于Texas Law Review论文、评论及学生札记；原生法律脚注及独立作者表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Current submission requirements",
+    "url": "https://texaslawreview.org/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "preemption"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "preemption": {
+          "en": "Preemption check",
+          "zh": "查重性研究说明"
+        }
+      },
+      "description": {
+        "en": "Editable Word submission. Student package includes abstract, preemption check and separate author sheet.",
+        "zh": "Word投稿；学生稿含摘要、前置查重说明及独立作者表。"
+      },
+      "setup": true
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类别"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "review",
+        "online",
+        "student"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Outside article",
+          "zh": "普通论文"
+        },
+        "review": {
+          "en": "Review or essay",
+          "zh": "评论或随笔"
+        },
+        "online": {
+          "en": "Online contribution",
+          "zh": "在线论文"
+        },
+        "student": {
+          "en": "Student note",
+          "zh": "学生札记"
+        }
+      },
+      "description": {
+        "en": "Student notes typically 8,000–12,000 words including footnotes; reviews usually ≤10,000; online 3,000–11,000.",
+        "zh": "学生札记通常8000–12000词；书评通常≤10000；在线稿3000–11000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including footnotes.",
+        "zh": "总字数含脚注。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for Texas student notes.",
+        "zh": "学生札记必须有目录。"
+      }
+    }
+  },
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "biography",
+    "preemption-check",
+    "preemption-check-blind",
+    "prior-submissions",
+    "other-notes",
+    "prior-publications",
+    "ut-eligibility",
+    "seminar-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note",
+      "biography",
+      "preemption-check",
+      "prior-submissions",
+      "other-notes",
+      "prior-publications",
+      "ut-eligibility",
+      "seminar-details"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "new-literary-history-submission",
+  "name": {
+    "en": "New Literary History Submission",
+    "zh": "新文学史投稿稿"
+  },
+  "description": {
+    "en": "New Literary History essays with Chicago endnotes, anonymous manuscript, abstract and separate cover letter.",
+    "zh": "新文学史论文，Chicago尾注、匿名主稿、摘要及独立投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "New Literary History Submissions",
+    "url": "https://newliteraryhistory.org/contact/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "6–10k words. Anonymous manuscript with abstract and concise Chicago endnotes; cover letter supplied separately as a Word submission.",
+        "zh": "6000–10000词；匿名稿含摘要及简洁Chicago尾注；投稿信另交，提交Word。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "6,000–10,000 words for regular essays.",
+        "zh": "普通论文6000–10000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

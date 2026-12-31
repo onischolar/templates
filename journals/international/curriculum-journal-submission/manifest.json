@@ -1,0 +1,127 @@
+{
+  "id": "curriculum-journal-submission",
+  "name": {
+    "en": "The Curriculum Journal manuscript",
+    "zh": "The Curriculum Journal 投稿稿"
+  },
+  "description": {
+    "en": "Single-spaced original and review articles for The Curriculum Journal, with APA references and a separate confidential title page.",
+    "zh": "适用于 The Curriculum Journal 原创及综述稿，单倍行距、APA引文和独立题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://bera-journals.onlinelibrary.wiley.com/hub/journal/14693704/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Separate named title page and masked main manuscript. Original/review articles normally 5,000–8,000 words.",
+        "zh": "具名题页与匿名主稿分开；原创及综述通常5000–8000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main manuscript word count. Abstract about 250 words; up to four keywords.",
+        "zh": "稿件词数；摘要约250词，关键词至多4个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "permission",
+    "geolocation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "permission",
+      "geolocation"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "exercise-immunology-review-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Exercise Immunology Review Manuscript",
+    "zh": "《运动免疫学评论》投稿稿"
+  },
+  "description": {
+    "en": "Review and original-data manuscripts for Exercise Immunology Review, with an introduction outline and alphabetical numeric references.",
+    "zh": "适用于《运动免疫学评论》综述及原始数据论文，含引言节次提纲、字母序编号书目。"
+  },
+  "reference": {
+    "label": "Exercise Immunology Review Author Instructions",
+    "url": "https://exerciseimmunology.com/author-instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/exercise-immunology-review-manuscript-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Complete manuscript includes all text and artwork. Other outputs are optional checks for authored figures, tables, or supporting content.",
+        "zh": "完整投稿稿含正文及图表；其他输出用于核对独立图表及补材。"
+      },
+      "options": [
+        "manuscript",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Complete manuscript",
+          "zh": "完整投稿稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补充材料"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Author-confirmed absence of conflicts; leave off if disclosures are needed.",
+        "zh": "仅在作者确认没有冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无经费支持"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no financial support.",
+        "zh": "仅作者确认没有经费支持时勾选。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "The short running head appears directly after the manuscript title.",
+        "zh": "短题名置于论文题名之后。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "review",
+      "description": {
+        "en": "Select a review or a paper combining original data with an extended review discussion.",
+        "zh": "选择综述或含原始数据的长讨论研究稿。"
+      },
+      "options": [
+        "review",
+        "research"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "research": {
+          "en": "Original data and extended review",
+          "zh": "原始数据及综述讨论"
+        }
+      }
+    },
+    "auto_review_outline": {
+      "type": "boolean",
+      "label": {
+        "en": "Automatic section outline",
+        "zh": "自动节次提纲"
+      },
+      "default": true,
+      "description": {
+        "en": "For reviews with at least three main sections, list their actual headings at the end of Introduction; disable if already written.",
+        "zh": "综述至少三个主节时自动在引言末列提纲；若正文已有可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "review-outline",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "permissions",
+      "ai-declaration"
+    ]
+  }
+}

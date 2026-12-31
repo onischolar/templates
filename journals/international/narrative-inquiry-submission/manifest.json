@@ -1,0 +1,111 @@
+{
+  "id": "narrative-inquiry-submission",
+  "name": {
+    "en": "Narrative Inquiry manuscript",
+    "zh": "Narrative Inquiry 投稿稿"
+  },
+  "description": {
+    "en": "For Narrative Inquiry articles, unnumbered four-level headings, double spacing, footnotes and the journal's author–date style.",
+    "zh": "适用于 Narrative Inquiry 文章，双倍行距、不编号标题、脚注和专刊作者年份引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/narrative-inquiry-submission/citation.csl",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://benjamins.com/catalog/ni/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "About 8,000 words including references, abstract up to 150 words and up to ten keywords; use anonymous review for the main manuscript.",
+        "zh": "约8000词（含参考文献）；摘要≤150词，至多10关键词，主稿须匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "ai-declaration",
+    "cover-letter",
+    "ai-declaration-blind",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "id": "paediatric-and-perinatal-epidemiology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《儿科与围产流行病学》原著投稿稿",
+    "en": "Paediatric and Perinatal Epidemiology Original Article"
+  },
+  "description": {
+    "zh": "适用于该刊原著及独立图表、投稿信和补材。",
+    "en": "Paediatric and Perinatal Epidemiology research manuscripts with journal-specific abstracts, disclosures and separate artwork."
+  },
+  "reference": {
+    "label": "Paediatric and Perinatal Epidemiology — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13653016/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/paediatric-and-perinatal-epidemiology-original-article-submission/ppe.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "response",
+    "supporting-caption",
+    "social-quote",
+    "synopsis-question",
+    "synopsis-known",
+    "synopsis-adds",
+    "abstract-background",
+    "abstract-data-sources",
+    "abstract-selection",
+    "abstract-synthesis",
+    "cohort-selection",
+    "exposures",
+    "outcomes",
+    "statistical-analysis",
+    "missing-data",
+    "sensitivity",
+    "permissions",
+    "permissions-blind",
+    "principal-findings",
+    "strengths",
+    "limitations",
+    "interpretation",
+    "conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "permissions"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "social_handle"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "initial",
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "initial": {
+          "zh": "初投稿（合并图表）",
+          "en": "Initial with artwork"
+        },
+        "submission": {
+          "zh": "投稿主稿（图另交）",
+          "en": "Manuscript (separate figures)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含尾表和图题；原图、附录补材另交；完整稿核对。",
+        "en": "Main contains end tables and figure legends. Original artwork and supporting information are supplied separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯机构",
+        "en": "Correspondence affiliation"
+      },
+      "default": "",
+      "setup": false,
+      "description": {
+        "zh": "部门、机构、城市、州及国家，不写街道地址。",
+        "en": "Department, institution, city, state, country; no street address."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic review/meta-analysis"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著/方法3500词、60篇文献；简报1500词、30篇；综述4500词、75篇。摘要300词。",
+        "en": "Original 3500 words/60 refs; brief 1500/30; systematic review 4500/75. Abstract up to 300 words."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "不计摘要、图表和文献。",
+        "en": "Exclude abstract, tables, figures and references."
+      }
+    },
+    "social_handle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "社交账号",
+        "en": "Social media handle"
+      },
+      "description": {
+        "zh": "X或Bluesky账号，如有。",
+        "en": "X or Bluesky account, if available."
+      }
+    },
+    "social_artwork": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "宣传图表",
+        "en": "Social media figure/table"
+      },
+      "description": {
+        "zh": "指定用于宣传的一幅图或小表。",
+        "en": "Identify one figure or small table to accompany the quote."
+      }
+    }
+  }
+}

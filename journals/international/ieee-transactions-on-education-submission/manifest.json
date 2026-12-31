@@ -1,0 +1,180 @@
+{
+  "id": "ieee-transactions-on-education-submission",
+  "name": {
+    "en": "IEEE Transactions on Education manuscript",
+    "zh": "IEEE Transactions on Education 投稿稿"
+  },
+  "description": {
+    "en": "IEEE Transactions on Education research manuscripts for application, discovery and integration scholarship with structured abstracts.",
+    "zh": "适用于 IEEE Transactions on Education 应用、发现与综合研究稿，含分轨结构摘要。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Transactions on Education Author Resources",
+    "url": "https://ieee-edusociety.org/publication/toe/toe-author-resources"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Single-anonymous review, named main. Export cover letter, reviewer response and supplements separately.",
+        "zh": "单匿名评审，具名主稿；投稿信、审稿回复及补材分别导出。"
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "discovery",
+      "setup": true,
+      "label": {
+        "en": "Scholarship area",
+        "zh": "研究方向"
+      },
+      "options": [
+        "application",
+        "discovery",
+        "integration"
+      ],
+      "optionLabels": {
+        "application": {
+          "en": "Application",
+          "zh": "应用研究"
+        },
+        "discovery": {
+          "en": "Discovery",
+          "zh": "发现研究"
+        },
+        "integration": {
+          "en": "Integration",
+          "zh": "综合研究"
+        }
+      },
+      "description": {
+        "en": "Application/Discovery up to 8 pages; Integration up to 10. Structured abstract no more than 250 words, without references.",
+        "zh": "应用/发现≤8页，综合≤10页；结构摘要≤250词，不含参考文献。"
+      }
+    },
+    "include_biographies": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿作者简介",
+        "en": "Author biographies in manuscript"
+      },
+      "description": {
+        "zh": "期刊不刊登作者简介时关闭；完整核对稿保留。",
+        "en": "Disable for journals that omit biographies. Complete proof retains them."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-contribution",
+    "abstract-background",
+    "abstract-intended-outcomes",
+    "abstract-application-design",
+    "abstract-research-questions",
+    "abstract-methodology",
+    "abstract-findings",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

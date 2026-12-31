@@ -1,0 +1,239 @@
+{
+  "id": "prostate-international-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Prostate International 投稿稿",
+    "en": "Prostate International Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊原著和受邀综述，双匿名、独立题页、文后表及图题。",
+    "en": "Original articles and invited reviews with separate title page, anonymized main manuscript, end tables and figure legends."
+  },
+  "reference": {
+    "label": "Prostate International official Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/prostate-international/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/prostate-international-original-article-submission/prostate.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-degrees",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "supporting-caption",
+    "cover-letter",
+    "cover-authorship-originality",
+    "response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "author-degrees",
+      "cover-authorship-originality"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式主稿自摘要第1页起，文后表与图题，双匿名提交；题页、原图、补材和投稿信独立。",
+        "en": "Official main starts page 1 at abstract; tables and legends at end. Use anonymous review. Title, artwork, supplement and cover separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在每位作者均确认无利益冲突时勾选。",
+        "en": "Select only if every author confirms absence of potential conflicts."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "受邀综述",
+          "en": "Invited Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著3000词、35文献、300词四段摘要；受邀综述3500词、100文献，摘要不分段。",
+        "en": "Original ≤3000 words, 35 references, structured abstract ≤300. Invited review ≤3500, 100 references, unstructured abstract."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题页短题不超过30字符。",
+        "en": "Title-page running title ≤30 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main-text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "引言起至讨论末，不含摘要、图表和文献。",
+        "en": "From the beginning of Introduction to the end of Discussion; exclude abstract, tables, figures and references."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "jma-journal-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《JMA Journal》原著投稿稿",
+    "en": "JMA Journal Original Research"
+  },
+  "description": {
+    "zh": "临床原著投稿稿，结构摘要、题页及独立图表。",
+    "en": "Original research with structured abstract, title page and separate artwork."
+  },
+  "reference": {
+    "label": "JMA Journal — Author instructions",
+    "url": "https://www.jmaj.jp/instruction.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jma-journal-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "data-sharing-statement",
+    "data-sharing-statement-blind",
+    "irb-title-page",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "data-sharing-statement",
+      "irb-title-page"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿、独立题页、完整核对稿及艺术图件。",
+        "en": "Main manuscript, independent title page, complete review copy and artwork."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    },
+    "main_text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "仅统计正文，不含摘要和参考文献。",
+        "en": "Main text word count only; exclude the abstract and references."
+      }
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figures and tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写图和表各自数量。",
+        "en": "Number of figures and tables, separately."
+      }
+    }
+  }
+}

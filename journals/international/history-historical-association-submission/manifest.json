@@ -1,0 +1,113 @@
+{
+  "id": "history-historical-association-submission",
+  "name": {
+    "en": "History (Historical Association) manuscript",
+    "zh": "《历史》（历史学会）投稿稿"
+  },
+  "description": {
+    "en": "History: The Journal of the Historical Association, with a title and abstract page, double-spaced text and documentary footnotes.",
+    "zh": "适用于英国历史学会《历史》，独立题摘页、双倍行距和文献脚注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/history-historical-association-submission/citation.csl",
+  "reference": {
+    "label": "History Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1468229x/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "description": {
+        "en": "Article normally 8,000–10,000 words; State of the Field 6,000–8,000. The journal uses an anonymous Word manuscript and an AI-use form.",
+        "zh": "文章一般8000–10000词，综述领域6000–8000词；匿名Word稿，另填AI使用表。"
+      }
+    },
+    "bibliography_mode": {
+      "type": "string",
+      "label": {
+        "en": "Bibliography",
+        "zh": "书目"
+      },
+      "default": "notes-only",
+      "options": [
+        "notes-only",
+        "full"
+      ],
+      "optionLabels": {
+        "notes-only": {
+          "en": "Notes and manual bibliography",
+          "zh": "脚注及手录书目"
+        },
+        "full": {
+          "en": "Notes and full bibliography",
+          "zh": "脚注及完整书目"
+        }
+      },
+      "description": {
+        "en": "References are primarily in footnotes. Manually entered references always print.",
+        "zh": "文献以脚注为主；手录文献始终保留。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use"
+    ]
+  }
+}

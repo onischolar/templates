@@ -1,0 +1,281 @@
+{
+  "id": "asia-pacific-journal-of-oncology-nursing-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Asia-Pacific Journal of Oncology Nursing Original Article",
+    "zh": "Asia-Pacific Journal of Oncology Nursing 原著"
+  },
+  "description": {
+    "en": "Original articles for Asia-Pacific Journal of Oncology Nursing, with review line numbering and separate submission files.",
+    "zh": "适用于 Asia-Pacific Journal of Oncology Nursing 原著，支持连续行号与独立分件。"
+  },
+  "reference": {
+    "label": "Current official Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/asia-pacific-journal-of-oncology-nursing/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-journal-of-oncology-nursing-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial PDF includes all tables, figures and captions, originals separately. Complete preview also includes ancillary files.",
+        "zh": "投稿主稿含图表及题注，原件另交；完整核对含其他附件。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "conflict"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "conflict": {
+          "en": "Declaration draft",
+          "zh": "利益冲突声明草稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "The journal requires no more than 7,000 words.",
+        "zh": "本刊要求全文不超过7000词。"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "审稿需双倍行距时启用。",
+        "en": "Enable for a double-spaced review manuscript if requested."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "审稿需1.5倍行距时启用。",
+        "en": "Enable for 1.5 line spacing if requested; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "普通或结构摘要。",
+        "en": "Choose the manuscript’s standard or structured abstract."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for peer review; disable only for private checking.",
+        "zh": "同行评审须连续行号；仅内部核对可关闭。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Only select if all authors confirm; the official declaration DOCX must still be submitted.",
+        "zh": "全体作者确认后方可勾选；仍须另交官方声明DOCX。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Only if the authors confirm no funding was received.",
+        "zh": "仅作者确认未获资助时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "For clinical trials, enter registry and number, printed at abstract end.",
+        "zh": "临床试验填写注册库及编号，显示于摘要末。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "sponsor-role",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent",
+      "sponsor-role"
+    ]
+  }
+}

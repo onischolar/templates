@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="en-GB" page-range-format="chicago-16" initialize-with=". ">
+  <info>
+    <title>German History</title>
+    <id>https://onischolar.com/styles/german-history</id>
+    <link href="https://onischolar.com/styles/german-history" rel="self"/>
+    <link href="https://www.cambridge.org/core/journals/german-history/information/author-instructions/preparing-your-materials" rel="documentation"/>
+    <category citation-format="note"/>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="en"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
+  <macro name="author"><names variable="author"><name and="text" delimiter=", " initialize-with=". "/><substitute><names variable="editor"><name and="text" initialize-with=". "/><label form="short" prefix=" (" suffix=")"/></names><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", "/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="date"><date variable="issued" form="text"/></macro>
+  <macro name="title"><choose><if type="article-journal article-magazine chapter paper-conference thesis manuscript report entry-encyclopedia" match="any"><text variable="title" quotes="true"/></if><else><text variable="title" font-style="italic"/></else></choose></macro>
+  <macro name="short-title"><choose><if type="article-journal article-magazine chapter paper-conference thesis manuscript report entry-encyclopedia" match="any"><text variable="title" form="short" quotes="true"/></if><else><text variable="title" form="short" font-style="italic"/></else></choose></macro>
+  <macro name="locator"><choose><if variable="locator"><choose><if locator="page"><text variable="locator"/></if><else><text variable="locator"/></else></choose></if><else><text variable="page"/></else></choose></macro>
+  <macro name="publisher"><group delimiter=", " prefix="(" suffix=")"><text variable="publisher-place"/><text macro="year"/></group></macro>
+  <macro name="editor"><names variable="editor"><name and="text" delimiter=", " initialize-with=". "/></names></macro>
+  <macro name="full">
+    <choose>
+      <if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><text macro="title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=" "><choose><if variable="volume"><text variable="volume"/></if><else><text variable="issue" prefix="no. "/></else></choose><text macro="year" prefix="(" suffix=")"/></group><text macro="locator"/></group><group delimiter=", "><date variable="accessed" form="text" prefix="accessed "/><choose><if variable="DOI"><text variable="DOI" prefix="doi:"/></if><else><text variable="URL"/></else></choose></group></group></if>
+      <else-if type="chapter paper-conference entry-encyclopedia" match="any"><group delimiter=", "><text macro="author"/><text macro="title"/><group delimiter=" "><group delimiter=", " prefix="in "><text variable="container-title" font-style="italic"/><text macro="editor" prefix="ed. "/></group><text macro="publisher"/></group><text macro="locator"/></group></else-if>
+      <else-if type="article-newspaper"><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="date"/><text macro="locator"/></group></else-if>
+      <else-if type="manuscript"><group delimiter=", "><text macro="author"/><text macro="title"/><text variable="genre"/><text macro="date"/><text variable="archive_location"/><text variable="collection-title"/><text variable="archive"/><text variable="archive-place"/><text macro="locator"/></group></else-if><else-if type="thesis report" match="any"><group delimiter=", "><group delimiter=" "><group delimiter=", "><text macro="author"/><text macro="title"/></group><group prefix="(" suffix=")" delimiter=", "><group delimiter=" "><text variable="genre"/><text variable="publisher"/></group><text macro="year"/></group></group><text macro="locator"/></group></else-if>
+      <else-if type="webpage post-weblog" match="any"><group delimiter=", "><text variable="title"/><text variable="URL"/><date variable="accessed" form="text" prefix="(accessed " suffix=")"/><text macro="locator"/></group></else-if>
+      <else><group delimiter=", "><group delimiter=" "><group delimiter=", "><text macro="author"/><text macro="title"/><choose><if is-numeric="edition"><number variable="edition" form="ordinal" suffix=" ed."/></if><else><text variable="edition" suffix=" ed."/></else></choose></group><text macro="publisher"/></group><text macro="locator"/></group></else>
+    </choose>
+  </macro>
+  <citation >
+    <layout delimiter="; " suffix="."><choose><if position="subsequent ibid ibid-with-locator" match="any"><group delimiter=", "><text macro="author-short"/><text macro="short-title"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></if><else><text macro="full"/></else></choose></layout>
+  </citation>
+  <bibliography  hanging-indent="true"><sort><key macro="author-short"/><key variable="issued"/></sort><layout suffix="."><text macro="full"/></layout></bibliography>
+</style>

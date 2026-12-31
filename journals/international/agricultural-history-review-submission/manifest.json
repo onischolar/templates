@@ -1,0 +1,147 @@
+{
+  "id": "agricultural-history-review-submission",
+  "name": {
+    "en": "Agricultural History Review Manuscript",
+    "zh": "Agricultural History Review 投稿稿"
+  },
+  "description": {
+    "en": "Agricultural History Review articles and abstract proposals with house-style endnotes and end-of-manuscript illustrations.",
+    "zh": "适用于 Agricultural History Review 论文及摘要提议，刊定尾注、图表排于文末。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agricultural-history-review-submission/citation.csl",
+  "reference": {
+    "label": "Agricultural History Review Instructions for Authors",
+    "url": "https://www.bahs.org.uk/AGHR/AGHR_style.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "proposal",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "proposal": {
+          "en": "Abstract proposal",
+          "zh": "摘要提议"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Send abstract first for editorial consideration. Submit full text followed by notes and illustrations.",
+        "zh": "先送摘要供编辑判断，正式及修回稿正文、尾注、图表依次排列。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles normally 9,000–11,000 words including notes and illustration allowance; revised abstract and author biography each ≤150 words.",
+        "zh": "正文通常9000–11000词含尾注及图表；修回摘要和作者简介各≤150词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "the-anatomical-record-research-article-submission",
+  "name": {
+    "en": "The Anatomical Record Research Article",
+    "zh": "The Anatomical Record 研究论文投稿"
+  },
+  "description": {
+    "en": "Research articles for The Anatomical Record with APA references, title-page declarations and initial or revised artwork layout.",
+    "zh": "适用于 The Anatomical Record 原著投稿，APA引文、题页声明及初投稿/修回图表编排。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current Wiley Author Guidelines",
+    "url": "https://anatomypubs.onlinelibrary.wiley.com/hub/journal/19328494/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Initial figures/tables inline; revision artwork separate. Appendices/supporting files separate; title includes declarations.",
+        "zh": "初投稿图表可随文，修回须分件。附录与支持材料另交；题页含声明。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short running title.",
+        "zh": "可选的短题名。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-all"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        }
+      },
+      "description": {
+        "en": "Initial submission may be inline or separate. At revision select separate figures and tables.",
+        "zh": "初投稿可随文或分件；修回时选图表均另交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "graphical-abstract",
+    "preprint-reference",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration",
+      "preprint-reference",
+      "ai-disclosure"
+    ]
+  }
+}

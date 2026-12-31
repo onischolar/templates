@@ -1,0 +1,156 @@
+{
+  "id": "historia-y-comunicacion-social-submission",
+  "name": {
+    "en": "Historia y Comunicación Social Submission",
+    "zh": "历史与社会传播投稿稿"
+  },
+  "description": {
+    "en": "Historia y Comunicación Social articles with bilingual summaries, double-spaced body, single-spaced endnotes and house Harvard references.",
+    "zh": "历史与社会传播投稿，双语摘要、双倍正文、单倍尾注与本刊Harvard文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/historia-y-comunicacion-social-submission/citation.csl",
+  "reference": {
+    "label": "Historia y Comunicación Social Directrices",
+    "url": "https://revistas.ucm.es/index.php/HICS/es/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "30,000–50,000 characters including spaces; two abstracts 500–800 characters, ≤5 keywords; biography 500–800 characters.",
+        "zh": "正文总30000–50000含空字符，双摘要500–800字符、≤5关键词；作者简介500–800字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Ideally ≤10,000 words excluding notes and tables; include abstract ≤250 words and brief author biography.",
+        "zh": "建议≤10000词，不含注和表；摘要≤250词、简短作者简介。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "web-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

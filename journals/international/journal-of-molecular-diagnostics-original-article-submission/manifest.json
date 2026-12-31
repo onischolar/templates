@@ -1,0 +1,305 @@
+{
+  "id": "journal-of-molecular-diagnostics-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "The Journal of Molecular Diagnostics Manuscript",
+    "zh": "The Journal of Molecular Diagnostics 原著投稿稿"
+  },
+  "description": {
+    "en": "Regular Articles and Technical Advances for The Journal of Molecular Diagnostics, including revision format.",
+    "zh": "适用于该刊原创研究和技术进展稿，含初投稿及返修格式。"
+  },
+  "reference": {
+    "label": "Official Guide for Authors, revised April 2026",
+    "url": "https://www.sciencedirect.com/journal/the-journal-of-molecular-diagnostics/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-molecular-diagnostics-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial: inline artwork. Revised: tail tables and captions. Submit cover, original images and supplemental files separately.",
+        "zh": "初稿可随文图表，返修主稿文末表和图题；投稿信、原图及补材另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "label": {
+        "zh": "合作团体",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "如有团体作者，填写其名称。成员名单可写在独立栏目。",
+        "en": "Enter a collaborative author group name when applicable; list members in the dedicated slot."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running head, maximum 40 characters. Plain abstract no more than 220 words.",
+        "zh": "短题最多40字符；普通摘要不超过220英文词。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投稿"
+        },
+        "revised": {
+          "en": "Revised submission",
+          "zh": "返修稿"
+        }
+      },
+      "default": "initial",
+      "setup": true,
+      "description": {
+        "en": "Initial: flexible format. Revised: title and plain abstract on separate pages, tables and legends at end.",
+        "zh": "初投稿格式灵活；返修题页和普通摘要另页，表和图题置于文末。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Preferred for initial and required for revised manuscripts; keep enabled for journal submission.",
+        "zh": "初投建议连续行号，返修必须开启。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Text pages",
+        "zh": "正文页数"
+      },
+      "description": {
+        "en": "Enter the actual count required on the revised title page.",
+        "zh": "返修题页填写真实数量。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Enter the actual count required on the revised title page.",
+        "zh": "返修题页填写真实数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Enter the actual count required on the revised title page.",
+        "zh": "返修题页填写真实数量。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "key-points",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "consortium-members",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "sponsor-role",
+    "prior-presentation",
+    "graphical-abstract",
+    "guarantor",
+    "guarantor-blind",
+    "cover-disclosures"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consortium-members",
+      "consent",
+      "sponsor-role",
+      "prior-presentation",
+      "guarantor",
+      "cover-disclosures"
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "international-journal-of-art-and-design-education-submission",
+  "name": {
+    "en": "International Journal of Art & Design Education manuscript",
+    "zh": "International Journal of Art & Design Education 投稿稿"
+  },
+  "description": {
+    "en": "Art and design education manuscripts with Harvard references, separate abstract, numbered captions and author biographies.",
+    "zh": "适用于艺术与设计教育研究稿，含Harvard引文、独立摘要、图题和作者简介。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-art-and-design-education-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Art & Design Education Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14768070/homepage/ForAuthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "title",
+        "cover",
+        "figures",
+        "captions",
+        "biography",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "独立图题"
+        },
+        "biography": {
+          "en": "Author biography",
+          "zh": "独立简介"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "4,000–6,000 words; separate abstract 150–250 words, ≤6 keywords. Main masked; separate figures and captions.",
+        "zh": "4000–6000词；独立摘要150–250词、关键词≤6。匿名主稿、独立图件与图题。"
+      }
+    },
+    "author_biographies": {
+      "type": "string",
+      "label": {
+        "en": "Author biographies",
+        "zh": "作者简介"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter biographies in author order, one per line, each up to 120 words.",
+        "zh": "按作者顺序逐行填写简介，每人≤120词。"
+      }
+    },
+    "biography_number": {
+      "type": "string",
+      "label": {
+        "en": "Biography author number",
+        "zh": "简介作者序号"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the author’s 1-based position for an individual biography file; blank includes all authors.",
+        "zh": "独立简介填写作者顺序号（从1开始）；空值包含全体。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication",
+      "author-positions"
+    ],
+    "privateFields": [
+      "author_biographies",
+      "biography_number"
+    ]
+  }
+}

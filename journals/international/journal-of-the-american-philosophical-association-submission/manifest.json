@@ -1,0 +1,182 @@
+{
+  "id": "journal-of-the-american-philosophical-association-submission",
+  "name": {
+    "en": "Journal of the American Philosophical Association Submission",
+    "zh": "美国哲学协会期刊投稿稿"
+  },
+  "description": {
+    "en": "Journal of the American Philosophical Association original articles with Harvard-style citations, title page and optional separate artwork.",
+    "zh": "适用于美国哲学协会期刊原创论文，Harvard式引文、独立题页及可选图件另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-american-philosophical-association-submission/citation.csl",
+  "reference": {
+    "label": "Journal of the American Philosophical Association Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-the-american-philosophical-association/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous main text and separate named title page with competing interests and acknowledgments. Abstract ≤150 words.",
+        "zh": "匿名主稿及独立实名题页（含利益冲突及致谢）；摘要≤150词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "No more than 10,000 words including notes and references. Use Word or accepted LaTeX for submission.",
+        "zh": "全文≤10000词含注与书目；正式提交Word或期刊接受的LaTeX。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "setup": true,
+      "default": "inline",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "正文原位"
+        },
+        "separate": {
+          "en": "Separate complex artwork",
+          "zh": "复杂图件另交"
+        }
+      },
+      "description": {
+        "en": "Keep normal diagrams in the manuscript. For complex artwork, submit original high-resolution TIFF/EPS separately.",
+        "zh": "普通图表正文原位，复杂插图选独立并另交高清TIFF/EPS原件。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors declare no competing interests; otherwise enter the declaration.",
+        "zh": "所有作者均声明无竞争利益时选择，否则填写利益声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "no_competing_interests"
+    ]
+  }
+}

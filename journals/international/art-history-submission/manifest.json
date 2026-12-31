@@ -1,0 +1,157 @@
+{
+  "id": "art-history-submission",
+  "name": {
+    "en": "Art History Initial Submission",
+    "zh": "Art History 初投稿"
+  },
+  "description": {
+    "en": "Art History initial essays with anonymous Word manuscript layout, embedded figures, tail tables, visible alt text and separate cover letter.",
+    "zh": "适用于 Art History 初投论文，匿名主稿、原位插图、文末表格、Alt与独立投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Art History Author Instructions",
+    "url": "https://academic.oup.com/ARTHISTORY/pages/general-instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Accepted illustrations",
+          "zh": "接收后独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous Word main with embedded figures/tail tables; separate title & cover (ACK/COI/related work). Original art after acceptance.",
+        "zh": "初投匿名Word稿，图原位、表文末；独立题页和投稿信；接收后方交独立原图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Essays 8,000–12,000 words including notes; unstructured abstract ≤150 English words, up to 16 images.",
+        "zh": "论文8000–12000词含注；英文非结构摘要≤150词，图像最多16幅。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Provide the separate title page with a short running head of at most 50 characters.",
+        "zh": "独立题页短题名不得超过50字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works"
+    ],
+    "privateFields": []
+  }
+}

@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots={
     let out=slots
-    for (k,safe) in (("consent","consent-blind"), ("consent-publication","consent-publication-blind"), ("data-availability","data-availability-blind"), ("ethics","ethics-blind"),) {
+    for (k,safe) in (("consent","consent-blind"), ("consent-publication","consent-publication-blind"), ("data-availability","data-availability-blind"), ("ethics","ethics-blind"), ("ai-disclosure","ai-disclosure-blind"),) {
       let v=slots.at(safe,default:none)
       if meta.is_blind {out.insert(k,v)}
       else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
@@ -37,6 +37,7 @@
   show figure.caption.where(position: top): set block(sticky: true, below: 5pt)
   set table(align: left + top, inset: (x: 5pt, y: 4pt))
   show table.cell: set par(justify: false, leading: 15.6pt, first-line-indent: 0pt)
+  show table.cell: c=>{show strong:x=>x.body;set text(weight:"regular");c}
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 4pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
@@ -47,9 +48,7 @@
       parbreak()
     }
   }
-  let pair(label, value) = {
-    if has(value) { [*#label:* #value]; parbreak() }
-  }
+  let pair(label, value) = if has(value) { [*#label:* #value]; parbreak() }
   let refs() = {
     if has(s("bibliography")) or has(s("bib_manual")) {
       heading(numbering: none, outlined: false)[References]
@@ -58,20 +57,22 @@
     }
   }
   let title-page() = {
-    if has(meta.title) { block(width: 100%, sticky: true, below: 12pt, text(size: 16pt, weight: "bold", meta.title)) }
+    if has(meta.title) { block(width: 100%, sticky: true, below: 12pt, text(size: 16pt, weight: "bold", [#meta.title#if (main or complete) and has(s("abbreviations")){footnote(s("abbreviations"))}])) }
     let degrees = meta.at("author_degrees", default: "").split(";")
     let jobtitles = meta.at("author_titles", default: "").split(";")
     if authors.len() > 0 {
       for (i, a) in authors.enumerate() {
         let tags = units(a).map(u => numbering("a",orgs.position(v => v == u) + 1)).join(",")
         let degree = degrees.at(i, default: "")
-        [#a.name#if has(degree) { [, #degree] }#if has(tags) { super(tags) }]
+        [#a.name#if has(degree) { [, #degree] }#if has(tags) { super(tags) }#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if has(a.at("note",default:"")){footnote(a.note)}]
         let job = jobtitles.at(i, default: "")
         if has(job) { [, #job] }
         parbreak()
       }
       for (i,u) in orgs.enumerate() { [#super(numbering("a",i + 1)) #u]; parbreak() }
-      for a in authors.filter(a => a.at("corresponding", default:false)) {
+      let corr=authors.find(a=>a.at("corresponding",default:false))
+      if corr==none{corr=authors.find(a=>has(a.at("email",default:"")))}
+      for a in if corr==none{()}else{(corr,)} {
         pair([Correspondence], [#a.name#if has(a.at("email", default:"")) { [, #a.email] }])
       }
       if authors.any(a => has(a.at("orcid", default:""))) {
@@ -79,10 +80,11 @@
       }
     }
     if named {
+      pair([Collaborative author group],s("study-group"))
       for (k,l) in (("correspondence_address",[Address]),("correspondence_phone",[Telephone]),("running_title",[Running title]),("word_count",[Word count]),("abstract_word_count",[Abstract word count]),("figure_table_count",[Figures and tables]),("reference_count",[Number of references])) {
         pair(l, meta.at(k, default:""))
       }
-      if mode=="title-page" { pair([Acknowledgments],s("acknowledgements")); pair([Funding],s("funding")); pair([Declaration of competing interests],s("conflict-of-interest")); pair([Author contributions],s("author-contributions")); pair([CRediT],s("credit")) }
+      if mode=="title-page" { pair([Funding],s("funding")); pair([Declaration of competing interests],s("conflict-of-interest")); pair([Author contributions],s("author-contributions")); pair([CRediT],s("credit")) }
     }
   }
   let abstract-block() = {
@@ -150,9 +152,7 @@
       if ns.len()==1 { "Appendix "+numbering("A",ns.first()) }
       else { numbering("A.1",..ns) }
     },supplement:[Appendix])
-    let reset() = {
-      for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
-    }
+    let reset() = for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
     let part(run) = if run.len()>0 { context {
       let prefix=numbering("A",calc.max(1,counter(heading).get().first()))
       let num(n)=prefix+"."+str(n)
@@ -232,7 +232,7 @@
     abstract-block()
     if has(s("highlights")) {
       if complete { field([Highlights],s("highlights")) }
-      else { block(above:8pt)[Select Export mode → Highlights to export the separate research highlights.] }
+      else { block(above:8pt)[Research highlights are supplied separately.] }
     }
     print-body()
     field([Consent for publication],s("consent-publication"))
@@ -249,8 +249,8 @@
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) {if complete{field([Cover letter], s("cover-letter"))}else{block(above:8pt)[Cover letter is supplied separately.]}}
   }
 }

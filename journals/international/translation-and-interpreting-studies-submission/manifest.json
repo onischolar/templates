@@ -1,0 +1,163 @@
+{
+  "id": "translation-and-interpreting-studies-submission",
+  "name": {
+    "en": "Translation and Interpreting Studies manuscript",
+    "zh": "Translation and Interpreting Studies 投稿稿"
+  },
+  "description": {
+    "en": "For TIS articles, translations of scholarship and review essays, double spacing, numbered endnotes and Chicago author-date references.",
+    "zh": "适用于 TIS 研究、学术译文及综述稿，双倍行距、尾注、Chicago作者年份。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Official TIS author guidelines",
+    "url": "https://benjamins.com/catalog/tis/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Articles 5,000–6,500 words excl. bibliography; review essays 1,000–3,000. One-paragraph abstract and about five keywords.",
+        "zh": "研究及学术译文5000–6500词不含书目，综述1000–3000词；摘要一段，约5关键词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "en": "Heading style",
+        "zh": "标题样式"
+      },
+      "setup": true,
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "en": "Numbered research headings",
+          "zh": "研究稿编号标题"
+        },
+        "unnumbered": {
+          "en": "Unnumbered essay headings",
+          "zh": "综述稿无编号标题"
+        }
+      },
+      "description": {
+        "en": "Numbered research headings follow formatting rules; unnumbered short headings follow additional essay guidance.",
+        "zh": "研究稿按分级编号规则，综述稿按附加规范使用无编号短标题。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Suggested running title for cover sheet, up to 55 characters; no running heads in manuscript.",
+        "zh": "建议页眉短题≤55字符，仅题页记录，正文不加页眉。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "table-legends",
+    "figure-legends",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "ethics",
+    "consent",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "notes",
+    "biography",
+    "translator-introduction",
+    "source-text",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "biography",
+      "permissions"
+    ]
+  }
+}

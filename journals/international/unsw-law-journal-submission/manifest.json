@@ -1,0 +1,138 @@
+{
+  "id": "unsw-law-journal-submission",
+  "name": {
+    "en": "University of New South Wales Law Journal Manuscript",
+    "zh": "《新南威尔士大学法律期刊》论文投稿"
+  },
+  "description": {
+    "en": "Print articles and Forum manuscripts for UNSW Law Journal with AGLC4 footnotes and its own author and heading styles.",
+    "zh": "适用于《新南威尔士大学法律期刊》印刷论文及论坛稿，AGLC4脚注和本刊标题格式。"
+  },
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/unsw-law-journal-submission/citation.csl",
+  "reference": {
+    "label": "UNSW Law Journal Submission Guidelines",
+    "url": "https://www.unsw.edu.au/research/unswlawjournal/submission"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Word submission requires a signed separate author agreement. Choose anonymous for peer review. Print 7,000–13,000 words excluding notes.",
+        "zh": "Word投稿须另交签署的作者协议；评审请匿名。印刷论文7000–13000词，不含脚注。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Main text word count, excluding footnotes.",
+        "zh": "正文总字数，不含脚注。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "forum"
+      ],
+      "optionLabels": {
+        "print": {
+          "en": "Print article",
+          "zh": "印刷论文"
+        },
+        "forum": {
+          "en": "Forum",
+          "zh": "论坛稿"
+        }
+      },
+      "description": {
+        "en": "Forum written submissions must be under 5,000 words.",
+        "zh": "论坛书面稿须少于5000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

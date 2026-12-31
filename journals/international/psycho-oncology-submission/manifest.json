@@ -1,0 +1,167 @@
+{
+  "id": "psycho-oncology-submission",
+  "name": {
+    "en": "Psycho-Oncology Research Manuscript",
+    "zh": "《心理肿瘤学》研究论文投稿"
+  },
+  "description": {
+    "en": "Original papers, reviews and brief reports for Psycho-Oncology, with structured summaries and initial or revised artwork placement.",
+    "zh": "适用于《心理肿瘤学》原研、综述及简报，结构摘要及初投或修订图表模式。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psycho-oncology-submission/citation.csl",
+  "reference": {
+    "label": "Psycho-Oncology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991611/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Original papers, reviews and brief reports. Appendices accompany the submission separately.",
+        "zh": "原研、综述及简报。附录独立提交。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission — inline artwork",
+          "zh": "初投（图表随文）"
+        },
+        "revision": {
+          "en": "Revision — separate artwork",
+          "zh": "修订（图表独立）"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-objective",
+    "abstract-objectives",
+    "abstract-method",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "figure-legends",
+    "table-legends",
+    "tables",
+    "figures",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "trial-registration",
+      "consent-participate",
+      "consent-publication",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

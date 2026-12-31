@@ -1,0 +1,185 @@
+{
+  "id": "aesthetic-surgery-journal-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Aesthetic Surgery Journal 原著投稿稿",
+    "en": "Aesthetic Surgery Journal Original Article"
+  },
+  "description": {
+    "zh": "适用于该刊原著和初步报告，双匿名分件、五段摘要、图题替代文本。",
+    "en": "Original articles and preliminary reports with five-part abstracts, separate blinded files, and figure alt text."
+  },
+  "reference": {
+    "label": "Aesthetic Surgery Journal official Instructions to Authors",
+    "url": "https://academic.oup.com/asj/pages/general_instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aesthetic-surgery-journal-original-article-submission/asj.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_social"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "author-credentials",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿含图题和替代文本，题页、图题文档、表、原图及补材独立；正式投稿须用可编辑Word。",
+        "en": "Main has captions and alt text; title page, legends, tables, artwork and supplements are separate. Submit editable Word."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "options": [
+        "original",
+        "preliminary"
+      ],
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "preliminary": {
+          "zh": "初步报告",
+          "en": "Preliminary Report"
+        }
+      },
+      "description": {
+        "zh": "摘要250词，原著通常4000–5000词，文献≤100篇，表≤5、图≤8。",
+        "en": "Five-part abstract ≤250 words. Originals usually 4000–5000 words; ≤100 references, ≤5 tables and ≤8 figures."
+      }
+    },
+    "correspondence_social": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者社交账号",
+        "en": "Corresponding author social media"
+      }
+    }
+  }
+}

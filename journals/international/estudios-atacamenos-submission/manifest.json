@@ -1,0 +1,148 @@
+{
+  "id": "estudios-atacamenos-submission",
+  "name": {
+    "en": "Estudios Atacameños Submission",
+    "zh": "阿塔卡梅尼奥斯研究投稿稿"
+  },
+  "description": {
+    "en": "Estudios Atacameños research manuscripts with bilingual title and abstracts, named author file, inline figures and tables, and separate captions.",
+    "zh": "阿塔卡梅尼奥斯研究投稿，双语题名摘要、独立作者资料、原位图表和独立题注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/estudios-atacamenos-submission/citation.csl",
+  "reference": {
+    "label": "Estudios Atacameños 2025 Normas Editoriales",
+    "url": "https://estudiosatacamenos.ucn.cl/index.php/estudios-atacamenos/norma-editorial"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure and table captions",
+          "zh": "图表题注清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Review commitment letter",
+          "zh": "审稿承诺函"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        },
+        "reviewers": {
+          "en": "Suggested reviewers",
+          "zh": "建议审稿人"
+        }
+      },
+      "description": {
+        "en": "≤15,000 words; two abstracts ≤200, 3–5 keywords each; anonymous main, named title; separate figures/captions; signed review commitment.",
+        "zh": "≤15000词，两摘要≤200及3–5关键词；主稿匿名题页实名，原图及题注另交，承诺函本人签署。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "replication-data",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "suggested-reviewers"
+    ]
+  }
+}

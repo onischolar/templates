@@ -1,0 +1,309 @@
+{
+  "id": "acta-orthopaedica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Acta Orthopaedica Manuscript",
+    "zh": "《骨科学学报》投稿稿"
+  },
+  "description": {
+    "en": "Manuscript for Acta Orthopaedica: research, reviews and other applicable article types.",
+    "zh": "适用于《骨科学学报》论文投稿。"
+  },
+  "reference": {
+    "label": "Instructions for authors",
+    "url": "https://actaorthop.org/actao/instructionsforauthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-orthopaedica-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Line-numbered main manuscript with tail tables and figures; title, declarations, supplement and complete reading copy.",
+        "zh": "主稿、独立图表、补材与完整核对稿。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        },
+        "declarations": {
+          "en": "Declarations",
+          "zh": "声明页"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short title.",
+        "zh": "可选短题名。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "review",
+        "educational",
+        "case",
+        "editorial",
+        "perspective",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "educational": {
+          "en": "Educational",
+          "zh": "教育文章"
+        },
+        "case": {
+          "en": "Case/technical report",
+          "zh": "病例或技术报告"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "致编辑信"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors confirm that no funding was received.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "按实际填写。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required for submission; turn off only for a reading copy.",
+        "zh": "投稿要求行号；关闭仅供核对。"
+      }
+    },
+    "introduction_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Introduction word count",
+        "zh": "引言词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-verified introduction word count (maximum 300).",
+        "zh": "引言词数上限300。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "credit",
+    "supplement-legends",
+    "cover-letter",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "author-contributions-blind",
+    "credit-blind",
+    "supplement-list",
+    "preprint-disclosure",
+    "preprint-disclosure-blind",
+    "abstract-aim",
+    "abstract-case",
+    "statistics",
+    "data-sharing-plan",
+    "data-sharing-plan-blind",
+    "patient-involvement",
+    "patient-involvement-blind",
+    "study-registration",
+    "study-registration-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "trial-registration",
+      "credit",
+      "cover-letter",
+      "consent",
+      "consent-publication",
+      "ethics-methods",
+      "preprint-disclosure",
+      "data-sharing-plan",
+      "patient-involvement",
+      "study-registration"
+    ]
+  }
+}

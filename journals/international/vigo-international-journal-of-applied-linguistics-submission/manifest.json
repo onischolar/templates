@@ -1,0 +1,198 @@
+{
+  "id": "vigo-international-journal-of-applied-linguistics-submission",
+  "name": {
+    "en": "VIAL – Vigo International Journal of Applied Linguistics",
+    "zh": "《维戈国际应用语言学期刊》研究稿"
+  },
+  "description": {
+    "en": "Original empirical research manuscripts for VIAL, with translated abstracts, numbered endnotes, inline figures and APA 7 references.",
+    "zh": "适用于《维戈国际应用语言学期刊》实证研究稿，译摘要、尾注、随文图表与APA7。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "VIAL Author Guidelines",
+    "url": "https://revistas.uvigo.es/index.php/vial/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Empirical research ≤10,000 words. English abstract exactly 200 words; translated abstract and five keywords in Spanish, German or French.",
+        "zh": "实证原研≤10000词，英文摘要恰200词；西、德、法择一译摘要，两语各5关键词。"
+      },
+      "setup": true
+    },
+    "translation_language": {
+      "type": "string",
+      "label": {
+        "en": "Translation language",
+        "zh": "摘要译文语种"
+      },
+      "default": "es",
+      "options": [
+        "es",
+        "de",
+        "fr"
+      ],
+      "optionLabels": {
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        }
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Five translated keywords separated by semicolons, in the selected translation language.",
+        "zh": "选定语种译文5关键词，分号分隔。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial or under review",
+          "zh": "初投或审稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Acknowledgments are withheld until acceptance; the complete checking copy retains supplied acknowledgments.",
+        "zh": "录用前不印致谢；完整核对稿保留已填致谢。"
+      }
+    },
+    "statistical_output_url": {
+      "type": "string",
+      "label": {
+        "en": "Statistical outputs URL",
+        "zh": "统计输出链接"
+      },
+      "default": "",
+      "description": {
+        "en": "Required anonymized outputs, with tests and model results. Use an anonymized sharing URL.",
+        "zh": "必需匿名统计输出、检验与模型结果；填匿名共享链接。"
+      }
+    },
+    "analysis_data_url": {
+      "type": "string",
+      "label": {
+        "en": "Data analysis file URL",
+        "zh": "数据分析文件链接"
+      },
+      "default": "",
+      "description": {
+        "en": "Required anonymized full data file with data, code, formulas or analysis methods. Use an anonymized sharing URL.",
+        "zh": "必需匿名完整数据分析文件（数据、代码、公式或方法）；填匿名共享链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-de",
+    "abstract-fr",
+    "abstract-translation",
+    "body",
+    "data-analysis-links",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

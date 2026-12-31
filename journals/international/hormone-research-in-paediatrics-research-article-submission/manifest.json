@@ -1,0 +1,249 @@
+{
+  "id": "hormone-research-in-paediatrics-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《儿科激素研究》原著投稿稿",
+    "en": "Hormone Research in Paediatrics Research Article"
+  },
+  "description": {
+    "zh": "适用于本刊原始研究稿、题页及独立图表和补材。",
+    "en": "Hormone Research in Paediatrics research manuscript with author details, figures, tables and supplements."
+  },
+  "reference": {
+    "label": "Hormone Research in Paediatrics — Author guidelines",
+    "url": "https://academic.oup.com/hrp/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hormone-research-in-paediatrics-research-article-submission/hrp.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-degrees",
+    "equal-contribution",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-presentations",
+    "cover-conflicts",
+    "cover-ai",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-degrees",
+      "equal-contribution",
+      "ethics",
+      "consent",
+      "conflict-of-interest",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-disclosure",
+      "cover-presentations",
+      "cover-conflicts",
+      "cover-ai",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文与图，表文末；题页、图摘要及补材可独立导出。",
+        "en": "Main includes text and inline figures; tables follow references. Separate title details, artwork, graphical abstract and supplements."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "需要时填写实际短题。",
+        "en": "Supply the short title if applicable."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Target journal"
+      },
+      "default": "hrp",
+      "options": [
+        "hrp",
+        "ajn",
+        "neo",
+        "skpp",
+        "ndd",
+        "kdd",
+        "drm",
+        "dig",
+        "psp"
+      ],
+      "optionLabels": {
+        "hrp": {
+          "zh": "儿科激素研究",
+          "en": "Hormone Research in Paediatrics"
+        },
+        "ajn": {
+          "zh": "美国肾脏病学杂志",
+          "en": "American Journal of Nephrology"
+        },
+        "neo": {
+          "zh": "新生儿学",
+          "en": "Neonatology"
+        },
+        "skpp": {
+          "zh": "皮肤药理学与生理学",
+          "en": "Skin Pharmacology and Physiology"
+        },
+        "ndd": {
+          "zh": "神经退行性疾病",
+          "en": "Neurodegenerative Diseases"
+        },
+        "kdd": {
+          "en": "Kidney Diseases",
+          "zh": "肾脏疾病"
+        },
+        "drm": {
+          "en": "Dermatology",
+          "zh": "皮肤病学"
+        },
+        "dig": {
+          "en": "Digestion",
+          "zh": "消化"
+        },
+        "psp": {
+          "en": "Psychopathology",
+          "zh": "精神病理学"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "九刊普通非试验原著共用格式；设置投稿信期刊名。",
+        "en": "Shared non-trial research manuscript format for these nine journals; selects the cover-letter journal name."
+      }
+    }
+  }
+}

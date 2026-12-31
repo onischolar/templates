@@ -1,0 +1,166 @@
+{
+  "id": "global-policy-submission",
+  "name": {
+    "en": "Global Policy Submission",
+    "zh": "《全球政策》投稿稿"
+  },
+  "description": {
+    "en": "Research and policy analysis manuscripts for Global Policy, including policy implications and revised separate artwork.",
+    "zh": "适用于《全球政策》研究及政策分析稿、政策启示和修订分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-policy-submission/references.csl",
+  "reference": {
+    "label": "Global Policy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17585899/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修订主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "description": {
+        "en": "Initial manuscript includes figures and tables; revision uses separate artwork and the manuscript’s figure legend list.",
+        "zh": "初投含图表；修订主稿保留图题清单，另交图表。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Enter the manuscript word count."
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all original illustrations; a positive number selects one illustration.",
+      "default": 0,
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "policy-analysis"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "policy-analysis": {
+          "en": "Policy Analysis",
+          "zh": "政策分析"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "policy-implications",
+    "permission",
+    "permission-blind",
+    "abstract-intro",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "permission"
+    ]
+  },
+  "requires": "0.19.0"
+}

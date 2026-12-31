@@ -1,0 +1,271 @@
+{
+  "id": "american-journal-of-rhinology-and-allergy-original-research-submission",
+  "name": {
+    "en": "American Journal of Rhinology & Allergy Original Research",
+    "zh": "American Journal of Rhinology & Allergy 原著投稿稿"
+  },
+  "description": {
+    "en": "Original research for American Journal of Rhinology & Allergy, with five-part abstract, anonymous review and separate title page.",
+    "zh": "适用于该刊原著，五段摘要、匿名评审、独立题页。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-rhinology-and-allergy-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Current official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/AJR"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main contains text, end tables and figure legends. Use anonymous review for submission; title, artwork and supplements are separate.",
+        "zh": "主稿含正文、尾表和图题；投稿匿名，题页、原图与补材独立。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "conflict",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Telephone including country and area codes."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this is true.",
+        "zh": "作者确认属实时才勾选。"
+      }
+    },
+    "participate_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this is true.",
+        "zh": "作者确认属实时才勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this is true.",
+        "zh": "作者确认属实时才勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "nih-funding",
+    "prior-presentation",
+    "author-degrees",
+    "cover-letter",
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "credit",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "reporting-note",
+    "writing-assistance",
+    "writing-assistance-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "writing-assistance",
+      "consent-for-publication",
+      "credit",
+      "author-degrees",
+      "prior-presentation",
+      "nih-funding"
+    ]
+  },
+  "class": "article"
+}

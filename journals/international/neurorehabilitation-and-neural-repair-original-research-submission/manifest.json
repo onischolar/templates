@@ -1,0 +1,276 @@
+{
+  "id": "neurorehabilitation-and-neural-repair-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Neurorehabilitation and Neural Repair Original Research",
+    "zh": "《神经康复与神经修复》原著投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscript for Neurorehabilitation and Neural Repair.",
+    "zh": "适用于该刊普通原始研究投稿。"
+  },
+  "reference": {
+    "label": "Neurorehabilitation and Neural Repair — Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/NNR"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "abstract-background",
+    "abstract-discussion",
+    "trial-explanation",
+    "trial-explanation-blind",
+    "cover-justification",
+    "author-degrees",
+    "cover-assurances",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "trial-explanation",
+      "cover-justification",
+      "author-degrees",
+      "cover-assurances",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "submission": {
+          "zh": "投稿主稿（图另交）",
+          "en": "Manuscript (separate figures)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main contains text, end tables and figure legends; upload editable table files and original artwork separately.",
+        "zh": "主稿含正文、尾表和图题；另交可编辑表件及原图。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running title ≤42 letters and spaces, top right.",
+        "zh": "首页右上短题≤42字符。"
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "abstract_structure": {
+      "type": "string",
+      "label": {
+        "en": "Abstract structure",
+        "zh": "摘要结构"
+      },
+      "default": "five",
+      "options": [
+        "five",
+        "four"
+      ],
+      "optionLabels": {
+        "five": {
+          "en": "Background / Objective / Methods / Results / Conclusions",
+          "zh": "背景／目的／方法／结果／结论"
+        },
+        "four": {
+          "en": "Introduction / Methods / Results / Discussion",
+          "zh": "引言／方法／结果／讨论"
+        }
+      },
+      "description": {
+        "en": "The Files section specifies five headings; the general formatting section also lists four. Use the appropriate structure.",
+        "zh": "文件细则列五段，一般格式列四段；按编辑要求选择。"
+      }
+    },
+    "main_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main text ≤4500 words, excluding abstract, references, tables and legends.",
+        "zh": "正文≤4500词，不计摘要、文献、表和图题。"
+      }
+    },
+    "art_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure and table count",
+        "zh": "图表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Combined maximum of six figures and tables.",
+        "zh": "图表合计最多6项。"
+      }
+    }
+  }
+}

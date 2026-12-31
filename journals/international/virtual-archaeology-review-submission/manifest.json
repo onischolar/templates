@@ -1,0 +1,203 @@
+{
+  "id": "virtual-archaeology-review-submission",
+  "name": {
+    "en": "Virtual Archaeology Review manuscript",
+    "zh": "《Virtual Archaeology Review》论文投稿"
+  },
+  "description": {
+    "en": "Virtual Archaeology Review English and Spanish manuscripts, with two-column Arial layout, APA 6 and independent covering letter.",
+    "zh": "适用于 Virtual Archaeology Review 英语及西语论文，Arial双栏、APA第6版及独立投稿信。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "VAR Author Guidelines and official template",
+    "url": "https://www.polipapers.upv.es/index.php/var/Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title sheet",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Submit anonymous Word manuscript in the journal template, separate cover letter and original supplementary files.",
+        "zh": "提交期刊模板匿名Word稿、独立投稿信和补充材料原件。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Required with a Spanish-language manuscript.",
+        "zh": "西语正文时必填。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Recommended with an English-language manuscript.",
+        "zh": "英文正文时建议填写。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "3–6 keywords, separated by semicolons. Spanish manuscript requires English keywords.",
+        "zh": "3–6个关键词，分号隔开；西语稿必填英文关键词。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "3–6 keywords, separated by semicolons. Complete all translated front fields together.",
+        "zh": "3–6个关键词，分号隔开；翻译前置项请一并填写。"
+      }
+    },
+    "research_status": {
+      "type": "string",
+      "label": {
+        "en": "Research status",
+        "zh": "研究身份"
+      },
+      "default": "",
+      "description": {
+        "en": "Specify each author’s research status for the cover letter.",
+        "zh": "填写投稿信各作者研究身份。"
+      }
+    },
+    "submission_number": {
+      "type": "string",
+      "label": {
+        "en": "Submission number",
+        "zh": "投稿编号"
+      },
+      "default": "",
+      "description": {
+        "en": "When assigned by the journal.",
+        "zh": "期刊已分配时填写。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Recommended at least 5,000 words including references.",
+        "zh": "建议至少5000词（含参考文献）。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "For the cover letter.",
+        "zh": "用于投稿信。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "extended-abstract",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplementary-note",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind",
+    "contact-details",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-use",
+      "cover-letter",
+      "contact-details",
+      "data-availability",
+      "conflicts"
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "social-history-of-medicine-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Social History of Medicine manuscript",
+    "zh": "Social History of Medicine 投稿稿"
+  },
+  "description": {
+    "en": "For Social History of Medicine research articles, with Arial 12-point double spacing, native footnotes and a separate author title page.",
+    "zh": "适用于 Social History of Medicine 论文，Arial12磅双倍行距、脚注和独立题名页。"
+  },
+  "reference": {
+    "label": "Social History of Medicine — Author guidelines",
+    "url": "https://academic.oup.com/shm/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-history-of-medicine-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Submit a named title page and anonymous Word manuscript separately; this output is for layout checking.",
+        "zh": "具名题名页与匿名Word主稿分交，本输出为排版核对。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Manually entered references",
+          "zh": "手录参考文献"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "author-biographies",
+    "author-current-position"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biographies",
+      "author-current-position"
+    ]
+  }
+}

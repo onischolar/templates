@@ -1,0 +1,184 @@
+{
+  "id": "zoonoses-and-public-health-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Zoonoses and Public Health Original Article",
+    "zh": "Zoonoses and Public Health 原著投稿稿"
+  },
+  "description": {
+    "en": "Original articles for Zoonoses and Public Health with structured Summary, Impacts box, APA 6 references and continuous line numbering.",
+    "zh": "适用于 Zoonoses and Public Health 原著投稿，结构摘要、必填Impacts、APA6及连续行号。"
+  },
+  "reference": {
+    "label": "Current Wiley Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18632378/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "impacts",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "supplementary-readme",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "permission"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main: continuous lines, end tables and legends. Original figures, appendices and supplements separate. Complete retains all content.",
+        "zh": "主稿含连续行号、文末表和图说明，原图、附录及补材另交，完整稿保全文。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在全部作者确认没有相关利益冲突时勾选。",
+        "en": "Select only if all authors confirm there are no relevant conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Optional running title.",
+        "zh": "可选短题名。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required in the main manuscript. Disable only for a separate clean review copy when necessary.",
+        "zh": "正式主稿须连续行号，仅清洁核对稿必要时关闭。"
+      }
+    }
+  }
+}

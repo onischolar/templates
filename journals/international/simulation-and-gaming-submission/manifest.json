@@ -1,0 +1,157 @@
+{
+  "id": "simulation-and-gaming-submission",
+  "name": {
+    "en": "Simulation & Gaming manuscript",
+    "zh": "Simulation & Gaming 投稿稿"
+  },
+  "description": {
+    "en": "Research articles, short reports, theoretical articles and simulations ready to use for Simulation & Gaming; structured abstract and APA 7 references.",
+    "zh": "适用于 Simulation & Gaming 研究、短报告、理论及模拟教学稿，结构摘要与APA第7版。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/SAG"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Separate named title page and masked main. Research 7,000 words; short 3,000; theory/simulation 5,000, excluding references.",
+        "zh": "独立具名题页及匿名主稿。研究7000、短稿3000、理论或模拟稿5000词，不含文献。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count excluding references. Structured abstract 200–300 words; at least three keywords.",
+        "zh": "词数不含文献。结构摘要200–300词，至少3个关键词。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, enter registry name, URL and number at the end of the abstract.",
+        "zh": "适用时填写注册平台名、网址及编号，印于摘要末。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Show continuous line numbers on the review manuscript; complete copy has no line numbers.",
+        "zh": "审稿主稿连续行号；完整核对稿无行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "consent-publication"
+    ]
+  }
+}

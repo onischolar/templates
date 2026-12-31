@@ -1,0 +1,141 @@
+{
+  "id": "journal-of-the-economic-and-social-history-of-the-orient-submission",
+  "name": {
+    "en": "JESHO Social Sciences Manuscript",
+    "zh": "JESHO 社会科学稿"
+  },
+  "description": {
+    "en": "Journal of the Economic and Social History of the Orient, social-sciences research format with author-date citations and bilingual abstracts.",
+    "zh": "适用于 JESHO 社会科学研究稿，著者年代引文、完整文献表及英法双语摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-economic-and-social-history-of-the-orient-submission/citation.csl",
+  "reference": {
+    "label": "JESHO Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JESH.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Social sciences author-date format; separate named title page with English/French abstracts ≤100 words each and five English keywords.",
+        "zh": "社会科学著者年代制；实名题页含英法摘要各≤100词及5个英文关键词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Normally ≤10,000 words excluding bibliography. Submit artwork separately, at least 300 dpi (600 dpi line drawings).",
+        "zh": "通常≤10000词不含书目；图件另交，照片≥300dpi、线图≥600dpi。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

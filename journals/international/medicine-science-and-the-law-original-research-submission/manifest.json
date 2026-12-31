@@ -1,0 +1,283 @@
+{
+  "id": "medicine-science-and-the-law-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Medicine, Science and the Law Original Research",
+    "zh": "Medicine, Science and the Law 原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts and supplementary submission files for Medicine, Science and the Law.",
+    "zh": "适用于 Medicine, Science and the Law 原创研究投稿稿及独立附件。"
+  },
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/msl"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medicine-science-and-the-law-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript includes the six declarations and captioned figures in a separate export; complete copy includes all material.",
+        "zh": "主稿含六项声明，图件另交；完整核对稿包括全部材料。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "consent-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "consent-letter": {
+          "en": "Consent confirmation letter",
+          "zh": "同意发表确认信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Maximum 5,000 words including the abstract. Up to six tables and figures in total.",
+        "zh": "最多5000词，含摘要；表图合计至多6个。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Enable only if the authors confirm that this declaration is not applicable.",
+        "zh": "仅在作者确认该声明确实不适用时勾选。"
+      }
+    },
+    "participation_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Enable only if the authors confirm that this declaration is not applicable.",
+        "zh": "仅在作者确认该声明确实不适用时勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Enable only if the authors confirm that this declaration is not applicable.",
+        "zh": "仅在作者确认该声明确实不适用时勾选。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data statement not applicable",
+        "zh": "数据声明不适用"
+      },
+      "description": {
+        "en": "Enable only if the authors confirm that this declaration is not applicable.",
+        "zh": "仅在作者确认该声明确实不适用时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "consent-confirmation-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details",
+      "consent-for-publication",
+      "writing-assistance",
+      "cover-letter",
+      "consent-confirmation-letter"
+    ]
+  }
+}

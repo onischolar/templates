@@ -1,0 +1,251 @@
+{
+  "id": "yonsei-medical-journal-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Yonsei Medical Journal 原著投稿稿",
+    "en": "Yonsei Medical Journal Original Article"
+  },
+  "description": {
+    "zh": "适用于该刊英文原著研究投稿。",
+    "en": "For original research manuscripts submitted to Yonsei Medical Journal."
+  },
+  "reference": {
+    "label": "Current official Information for Contributors",
+    "url": "https://www.eymj.org/index.php?body=instruction"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/yonsei-medical-journal-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-positions",
+    "author-degrees",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-summary",
+    "cover-originality",
+    "cover-preprint",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "co_first_name",
+      "correspondence_fax",
+      "presentation"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-summary",
+      "cover-letter",
+      "author-degrees",
+      "cover-originality",
+      "cover-preprint",
+      "author-positions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "bibliography": {
+          "en": "References file",
+          "zh": "参考文献"
+        }
+      },
+      "description": {
+        "en": "Main contains text and end tables/legends. Original figure and graphical abstract files are separate. Complete includes all parts.",
+        "zh": "主稿含正文及尾表图题；原图及图形摘要单交，完整稿含全部。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title shorter than 50 characters including spaces.",
+        "zh": "短题名少于50字符（含空格）。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "description": {
+        "zh": "仅全部作者已确认该项确实不存在时勾选。",
+        "en": "Select only if all authors confirm that this declaration is true."
+      }
+    },
+    "co_first_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者姓名",
+        "en": "Co-first author name"
+      },
+      "description": {
+        "zh": "如有，仅填一名共同第一作者，须与作者名单中的姓名一致。",
+        "en": "If applicable, specify one co-first author by exact author name."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    },
+    "registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration number",
+        "zh": "试验注册号"
+      },
+      "description": {
+        "en": "Required for applicable registered trials.",
+        "zh": "适用于须注册临床试验。"
+      }
+    },
+    "presentation": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Prior presentation",
+        "zh": "既往会议报告"
+      },
+      "description": {
+        "en": "Where and when any part was previously presented.",
+        "zh": "如有，注明先前报告地点和时间。"
+      }
+    }
+  }
+}

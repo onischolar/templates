@@ -1,0 +1,154 @@
+{
+  "id": "young-nordic-journal-youth-research-submission",
+  "name": {
+    "en": "YOUNG manuscript",
+    "zh": "YOUNG 投稿稿"
+  },
+  "description": {
+    "en": "Youth research manuscripts with APA references, endnotes before references, separate artwork and tables, and a confidential title page.",
+    "zh": "适用 YOUNG 青年研究稿，APA引文、书目前尾注、独立图表及具名题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/you"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "独立图题"
+        }
+      },
+      "description": {
+        "en": "5,000–8,000 words incl. references, excl. abstract. Abstract 150–200 words; 6–10 keywords. Title page includes 50–100-word biographies.",
+        "zh": "正文含文献5000–8000词，不含摘要；摘要150–200词、6–10关键词；题页每人简介50–100词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title, if supplied.",
+        "zh": "可填写短标题。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, registry name, URL and number at the end of the abstract.",
+        "zh": "如适用，摘要末填写注册机构、网址和编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

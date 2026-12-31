@@ -1,0 +1,183 @@
+{
+  "id": "muqarnas-submission",
+  "name": {
+    "en": "Muqarnas manuscript",
+    "zh": "Muqarnas 投稿稿"
+  },
+  "description": {
+    "en": "Muqarnas research articles and Notes and Sources, with numbered endnotes, separate illustrations, abstract and CV.",
+    "zh": "适用于 Muqarnas 研究论文及 Notes and Sources，含尾注、独立插图、摘要和简历。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/muqarnas-submission/citation.csl",
+  "reference": {
+    "label": "Muqarnas November 2026 Submission Guidelines and Style Sheet",
+    "url": "https://agakhan.fas.harvard.edu/sites/g/files/omnuum9891/files/2026-12/Muqarnas%20submission%20guidelines%20and%20style%20sheet%20Nov%202026.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "CV and author details",
+          "zh": "简历与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Submit the manuscript, abstract, and illustration/caption PDF separately. Revised caption list and author CV also have separate outputs.",
+        "zh": "初投正文、带题注图件、摘要关键词及简历分开。接收稿另交图题清单及原图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count excluding notes",
+        "zh": "不含注词数"
+      },
+      "default": "",
+      "description": {
+        "en": "≤15,000 words excluding endnotes; up to 30 illustrations. Abstract 150–200 words; 12 keywords.",
+        "zh": "≤15000词不含尾注，图件≤30；摘要150–200词，12个关键词。"
+      }
+    },
+    "word_count_with_notes": {
+      "type": "string",
+      "label": {
+        "en": "Word count including notes",
+        "zh": "含注词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter author-checked count including notes.",
+        "zh": "填写作者核实的含注总词数。"
+      }
+    },
+    "author_surname": {
+      "type": "string",
+      "label": {
+        "en": "Surname for revised page header",
+        "zh": "返修页眉姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the surname to print with the page number on the accepted manuscript only.",
+        "zh": "接收稿页码旁的作者姓氏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "author-note",
+    "publications",
+    "dissertation-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "author-note",
+      "publications",
+      "dissertation-details"
+    ],
+    "privateFields": [
+      "author_surname"
+    ]
+  }
+}

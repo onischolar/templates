@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" demote-non-dropping-particle="sort-only">
+ <info><title>Digestive Endoscopy numeric Chicago</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/digestive-endoscopy-original-research-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/digestive-endoscopy-original-research-submission/citation.csl" rel="self"/><link href="https://onlinelibrary.wiley.com/page/journal/14431661/homepage/forauthors.html" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-29T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights></info>
+ <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="always"/><substitute><names variable="editor"/><names variable="translator"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="doi-url"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=" "><text variable="URL"/><date variable="accessed" prefix="(accessed " suffix=")" form="text"/></group></else-if></choose></macro>
+ <macro name="editors"><names variable="editor"><name initialize-with=". " delimiter=", " and="text" prefix="edited by "/></names></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush" entry-spacing="0">
+  <layout>
+   <text variable="citation-number" suffix="."/>
+   <group delimiter=", ">
+    <text macro="author"/>
+    <choose>
+     <if type="article-journal article-magazine article-newspaper" match="any">
+      <group delimiter=" ">
+       <text variable="title" quotes="true" suffix=","/>
+       <group delimiter=", "><group delimiter=" "><text variable="container-title" font-style="italic"/><text variable="volume"/></group><text variable="issue" prefix="no. "/></group>
+       <group delimiter=": "><text macro="year" prefix="(" suffix=")"/><choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose></group>
+      </group>
+     </if>
+     <else-if type="chapter paper-conference" match="any">
+      <group delimiter=", "><text variable="title" quotes="true"/><text variable="container-title" font-style="italic" prefix="in "/><text macro="editors"/><text variable="volume" prefix="vol. "/><group delimiter=": "><text macro="year" prefix="(" suffix=")"/><text variable="page"/></group><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></group>
+     </else-if>
+     <else-if type="patent">
+      <group delimiter=", "><text variable="title" quotes="true"/><text variable="number"/><text macro="year"/></group>
+     </else-if>
+     <else>
+      <group delimiter=", "><text variable="title" font-style="italic"/><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group>
+     </else>
+    </choose>
+   </group>
+   <text macro="doi-url" prefix=", " suffix="."/>
+  </layout>
+ </bibliography>
+</style>

@@ -1,0 +1,212 @@
+{
+  "id": "postgraduate-medical-journal-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Postgraduate Medical Journal Original Research",
+    "zh": "Postgraduate Medical Journal 原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Postgraduate Medical Journal, with key messages and separate submission files.",
+    "zh": "适用于 Postgraduate Medical Journal 原创研究投稿稿、Key Messages及独立附件。"
+  },
+  "reference": {
+    "label": "Instructions to Authors",
+    "url": "https://academic.oup.com/pmj/pages/general-instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/postgraduate-medical-journal-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-patients",
+    "abstract-interventions",
+    "abstract-outcome",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main includes end tables and figure legends with Alt text. Original images, supplements and cover letter are separate.",
+        "zh": "主稿含尾表与带Alt的图题，原图、补材和投稿信另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head up to 50 characters including spaces.",
+        "zh": "短题最多50字符（含空格）。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "填写真实投稿日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "study_type": {
+      "type": "string",
+      "setup": true,
+      "default": "observational",
+      "label": {
+        "en": "Study type",
+        "zh": "研究类型"
+      },
+      "options": [
+        "observational",
+        "trial"
+      ],
+      "optionLabels": {
+        "observational": {
+          "en": "Experimental or observational",
+          "zh": "实验或观察研究"
+        },
+        "trial": {
+          "en": "RCT or meta-analysis",
+          "zh": "随机试验或荟萃分析"
+        }
+      }
+    },
+    "conflict_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Enable only if all authors confirm that there are no competing interests.",
+        "zh": "仅全体作者确认无竞争利益时勾选。"
+      }
+    }
+  }
+}

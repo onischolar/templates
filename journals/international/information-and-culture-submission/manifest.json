@@ -1,0 +1,175 @@
+{
+  "id": "information-and-culture-submission",
+  "name": {
+    "en": "Information & Culture manuscript",
+    "zh": "Information & Culture 投稿稿"
+  },
+  "description": {
+    "en": "Information & Culture articles with 1.5 spacing, Chicago 17 numbered endnotes, separate artwork and abstract submission files.",
+    "zh": "适用于 Information & Culture 研究稿，1.5倍行距、Chicago17编号尾注及独立图件摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/information-and-culture-submission/citation.csl",
+  "reference": {
+    "label": "Information & Culture Submission Requirements",
+    "url": "https://infoculturejournal.org/submission-requirements"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author cover sheet",
+          "zh": "作者封面"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter and suggested reviewers",
+          "zh": "投稿信与审稿建议"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "1.5-spaced text; no identifying details in blind review. Abstract ≤100 words and 3–5 keywords via OJS; figures/tables each a separate file.",
+        "zh": "全文1.5倍；盲稿无身份。摘要≤100词、3–5关键词录入OJS，图表分件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles usually 6,000–10,000 words; author biography ≤50 words. Provide at least two suggested reviewers.",
+        "zh": "通常6000–10000词；作者简介≤50词，建议至少两名审稿人。"
+      }
+    },
+    "caption_placement": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Figure captions",
+        "zh": "图题位置"
+      },
+      "default": "tail",
+      "options": [
+        "tail",
+        "separate"
+      ],
+      "optionLabels": {
+        "tail": {
+          "en": "After endnotes",
+          "zh": "尾注后"
+        },
+        "separate": {
+          "en": "Separate caption file",
+          "zh": "独立图题文件"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "suggested-reviewers"
+    ]
+  }
+}

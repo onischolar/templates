@@ -1,0 +1,135 @@
+{
+  "id": "persoonia-submission",
+  "name": {
+    "en": "Persoonia Submission",
+    "zh": "《Persoonia》真菌学投稿稿"
+  },
+  "description": {
+    "en": "Research and taxonomic manuscripts for Persoonia, with single-spaced British English text, author–date references and separate artwork and editable tables.",
+    "zh": "适用于《Persoonia》真菌系统学及分类学研究投稿，单倍行距、著者年份引文，文末图表题及独立表格校对。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/persoonia-submission/citation.csl",
+  "reference": {
+    "label": "Persoonia Instructions to Authors and manuscript template",
+    "url": "https://www.persoonia.org/authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文含文末图表说明。图原件与表格编辑文件另交。",
+        "en": "The main text includes end captions. Supply original figures and editable tables separately."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "表格核对稿",
+          "en": "Tables proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Article short title for the front-matter running-title field.",
+        "zh": "填写供页眉使用的论文短题名。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "填写声明",
+          "en": "Provide a statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict of interest"
+        }
+      },
+      "description": {
+        "en": "Select no conflict only when all authors confirm. Otherwise provide the declaration.",
+        "zh": "全体作者确认无利益冲突后选择无，否则填写声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "taxonomic-novelties",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "taxonomy",
+    "discussion",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "supplementary-legends",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

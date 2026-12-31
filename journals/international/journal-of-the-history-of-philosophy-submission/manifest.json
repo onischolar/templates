@@ -1,0 +1,159 @@
+{
+  "id": "journal-of-the-history-of-philosophy-submission",
+  "name": {
+    "en": "Journal of the History of Philosophy Manuscript",
+    "zh": "Journal of the History of Philosophy 投稿稿"
+  },
+  "description": {
+    "en": "Journal of the History of Philosophy research manuscripts with abbreviated Chicago 18 endnotes after the bibliography.",
+    "zh": "适用于 Journal of the History of Philosophy 研究论文，Chicago18短尾注置于文献表后。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-history-of-philosophy-submission/citation.csl",
+  "reference": {
+    "label": "JHP Author Style Sheet (October 2024)",
+    "url": "https://jhp.wisc.edu/JHP_Style_Sheet-2024-final.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "abstract-bio",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "abstract-bio": {
+          "en": "Abstract and biography",
+          "zh": "摘要与简介"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous manuscript and named submission letter. Endnotes follow the bibliography; acknowledgements in final note.",
+        "zh": "匿名主稿、实名投稿信；尾注在文献后，致谢为末条尾注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles 10,000–14,000 words including notes and references; each endnote <350 words; abstract about 100.",
+        "zh": "论文10000–14000词含注和文献，每尾注<350词，摘要约100词。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Abbreviated title for recto pages.",
+        "zh": "印刷奇数页用短题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

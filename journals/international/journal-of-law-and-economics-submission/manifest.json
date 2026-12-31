@@ -1,0 +1,148 @@
+{
+  "id": "journal-of-law-and-economics-submission",
+  "name": {
+    "en": "Journal of Law and Economics manuscript",
+    "zh": "Journal of Law and Economics 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for The Journal of Law and Economics, including its Chicago 16 accepted-paper format.",
+    "zh": "适用于 The Journal of Law and Economics 研究论文初稿及录用稿的Chicago16格式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-law-and-economics-submission/citation.csl",
+  "reference": {
+    "label": "The Journal of Law and Economics – Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/jle/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "complete",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图题与说明"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "appendix": {
+          "en": "Online appendix",
+          "zh": "在线附录"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial submission PDF accepted; abstract ≤150 words. Each coauthor must separately supply the journal's original JLE disclosure form.",
+        "zh": "初投稿可用PDF，摘要≤150词；每位作者必须另交本刊原版JLE利益与IRB声明表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count, if required.",
+        "zh": "需要时填写稿件词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

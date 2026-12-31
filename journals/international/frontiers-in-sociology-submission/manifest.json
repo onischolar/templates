@@ -1,0 +1,189 @@
+{
+  "id": "frontiers-in-sociology-submission",
+  "name": {
+    "en": "Frontiers in Sociology manuscript",
+    "zh": "Frontiers in Sociology 投稿稿"
+  },
+  "description": {
+    "en": "Frontiers Sociology research manuscripts with named author information, end-position tables and captions, and separate artwork.",
+    "zh": "适用于 Frontiers in Sociology 研究稿，具名作者信息、文末表格及图题、独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "frontiers",
+  "reference": {
+    "label": "Official submission guidelines",
+    "url": "https://www.frontiersin.org/journals/sociology/for-authors/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Original research ≤12,000 words, 5–8 keywords; original figure files submitted separately, tables and captions at the end.",
+        "zh": "研究稿≤12000词，5–8个关键词；原图另交，主稿表格与图题置于文末。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title, if supplied.",
+        "zh": "可填写短标题。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, registry name, URL and number at the end of the abstract.",
+        "zh": "如适用，摘要末填写注册机构、网址和编号。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Required for review. Disable only for an accessibility proof.",
+        "zh": "审稿需要行号，仅在无障碍核对稿时关闭。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count of main text, footnotes and citations, excluding abstract, captions, declarations and references.",
+        "zh": "正文、脚注及引用字数，不含摘要、图表题、声明及文末参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Systematic Review",
+        "Methods",
+        "Brief Research Report",
+        "Review",
+        "Perspective"
+      ],
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "methods-ethics",
+    "methods-ethics-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "scope-statement"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication",
+      "methods-ethics",
+      "ai-methods",
+      "scope-statement"
+    ]
+  }
+}

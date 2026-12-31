@@ -1,0 +1,155 @@
+{
+  "id": "iowa-law-review-submission",
+  "name": {
+    "en": "Iowa Law Review Manuscript",
+    "zh": "《爱荷华法律评论》论文投稿"
+  },
+  "description": {
+    "en": "Iowa Law Review articles and essays with its Bluebook 22 footnotes, numbered heading hierarchy and native table of contents.",
+    "zh": "适用于《爱荷华法律评论》论文和随笔投稿，本刊Bluebook 22脚注、标题层级与目录。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/iowa-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Iowa Law Review Author Guidelines",
+    "url": "https://ilr.law.uiowa.edu/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Word preferred. Print articles have no fixed length; essays usually under 15,000 words.",
+        "zh": "优先Word；印刷论文无固定字数限制，随笔通常少于15000词。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total word count, including footnotes.",
+        "zh": "全文总字数，含脚注。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "essay",
+        "online"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Print article",
+          "zh": "印刷论文"
+        },
+        "essay": {
+          "en": "Print essay",
+          "zh": "印刷随笔"
+        },
+        "online": {
+          "en": "Online article or essay",
+          "zh": "在线论文或随笔"
+        }
+      },
+      "description": {
+        "en": "Online submissions typically 4,000–8,000 words, and under 15,000 including notes.",
+        "zh": "在线稿通常4000–8000词，含注须少于15000词。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": true,
+      "description": {
+        "en": "Include a numbered outline with Introduction and Conclusion unnumbered.",
+        "zh": "显示目录，引言与结语不编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

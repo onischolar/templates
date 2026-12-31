@@ -1,0 +1,260 @@
+{
+  "id": "the-neuroscientist-review-submission",
+  "name": {
+    "en": "The Neuroscientist Review",
+    "zh": "The Neuroscientist 综述投稿稿"
+  },
+  "description": {
+    "en": "For reviews, updates and hypothesis articles submitted to The Neuroscientist.",
+    "zh": "适用于该刊综述、研究进展及假说稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-neuroscientist-review-submission/citation.csl",
+  "reference": {
+    "label": "Current official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/nro"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes text, end tables and legends. Original art and supplement have independent outputs; Complete preserves all content.",
+        "zh": "主稿含正文、尾表、图题；原图补材独立，完整稿保全部。"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者姓名 | 现址，多人以分号分隔。",
+        "en": "Author name | present address; separate multiple authors with a semicolon."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认无利益冲突时选择无。",
+        "en": "Select no competing interests only if applicable."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Review",
+      "options": [
+        "Review",
+        "Update",
+        "Hypothesis",
+        "Neuroscience and Society",
+        "Progress in Clinical Neuroscience",
+        "Disease Mechanisms",
+        "History of Neuroscience"
+      ],
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Review 4,500–5,500 words; Update 1,000–2,500. See journal limits for other article types.",
+        "zh": "综述4500–5500词，进展1000–2500词；其他稿型按须知。"
+      }
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only if all authors confirm this statement.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "participation_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Select only if all authors confirm this statement.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "publication_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Select only if all authors confirm this statement.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if all authors confirm this statement.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "body",
+    "box-1",
+    "box-2",
+    "acknowledgements",
+    "ethical-considerations",
+    "ethical-considerations-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "ethical-considerations",
+      "consent-participate",
+      "consent-publication"
+    ]
+  },
+  "class": "article"
+}

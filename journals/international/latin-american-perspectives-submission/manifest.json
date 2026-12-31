@@ -1,0 +1,159 @@
+{
+  "id": "latin-american-perspectives-submission",
+  "name": {
+    "en": "Latin American Perspectives Submission",
+    "zh": "拉丁美洲展望投稿稿"
+  },
+  "description": {
+    "en": "Latin American Perspectives article manuscripts; double spacing, separate author page and artwork, endnotes and Chicago author-date references.",
+    "zh": "拉丁美洲展望论文投稿，双倍行距、实名资料与图表分件、尾注及Chicago作者年。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/latin-american-perspectives-submission/citation.csl",
+  "reference": {
+    "label": "LAP Instructions for Authors 2025",
+    "url": "https://latinamericanperspectives.com/wp-content/uploads/2025/07/Author-Instructions-2025-English.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Submit DOC/DOCX, not PDF. Separate named title page, main and original artwork; English manuscripts need a translated abstract.",
+        "zh": "须交DOC/DOCX而非PDF；实名题页、正文及原图分件；英语稿另摘要译文。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "≤8,000 words including notes and references. Use a ≤100-word abstract (SAGE); the journal's detailed guide allows 150.",
+        "zh": "≤8000词含注及文献；按SAGE摘要≤100词，本刊详细指南允许150。"
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "alternate-contact",
+    "interview-context"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "alternate-contact",
+      "interview-context"
+    ]
+  }
+}

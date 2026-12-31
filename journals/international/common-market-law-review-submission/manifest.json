@@ -1,0 +1,137 @@
+{
+  "id": "common-market-law-review-submission",
+  "name": {
+    "en": "Common Market Law Review manuscript",
+    "zh": "《Common Market Law Review》论文投稿"
+  },
+  "description": {
+    "en": "Articles and case annotations for Common Market Law Review, with OSCOLA 5 citation notes and anonymous review.",
+    "zh": "适用于 Common Market Law Review 论文和案例评注，OSCOLA第5版脚注及匿名评审。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/common-market-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Common Market Law Review House Rules (2026)",
+    "url": "https://assets.contenthub.wolterskluwer.com/api/public/content/fea17382703c4e3fa43e489fe0985233"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover and declarations",
+          "zh": "题页与声明"
+        }
+      },
+      "description": {
+        "en": "Submit an anonymous Word manuscript. The PDF provides layout and citation review; declarations may accompany submission.",
+        "zh": "匿名Word投稿；PDF供版式及引文核对，提交声明可单独导出。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "default": "articles",
+      "label": {
+        "en": "Journal section",
+        "zh": "文章类别"
+      },
+      "options": [
+        "articles",
+        "case-annotations"
+      ],
+      "optionLabels": {
+        "articles": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "case-annotations": {
+          "en": "Case annotation",
+          "zh": "案例评注"
+        }
+      },
+      "description": {
+        "en": "Article preferably 12,000–15,000 words and about 150-word abstract; case annotation about 8,000 words; footnotes included.",
+        "zh": "论文宜12000–15000词、150词左右摘要；案例评注约8000词，均含脚注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including footnotes.",
+        "zh": "含脚注字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "originality",
+    "originality-blind",
+    "open-access",
+    "open-access-blind",
+    "supplement",
+    "supplementary",
+    "data-references",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ai-use",
+      "originality",
+      "open-access",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

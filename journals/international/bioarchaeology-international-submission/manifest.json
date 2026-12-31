@@ -1,0 +1,153 @@
+{
+  "id": "bioarchaeology-international-submission",
+  "name": {
+    "en": "Bioarchaeology International Manuscript",
+    "zh": "《生物考古国际》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and required separate submission materials for Bioarchaeology International.",
+    "zh": "适用于《生物考古国际》研究论文初投稿及修订分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bioarchaeology-international-submission/references.csl",
+  "reference": {
+    "label": "Bioarchaeology International Author Guidelines",
+    "url": "https://journals.upress.ufl.edu/bioarchaeology/guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "figures",
+        "revision",
+        "tables",
+        "legends"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "revision": {
+          "zh": "修订正文",
+          "en": "Revised text"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "description": {
+        "zh": "初稿采用一体稿；修订另交图表原件。",
+        "en": "Initial composite manuscript; revised text with separate editable tables and original figures."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "At most 70 characters."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Enter the manuscript word count."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author’s fax number, when available."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "supplement-legends",
+    "cover-letter",
+    "abstract-translated",
+    "keywords-translated"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

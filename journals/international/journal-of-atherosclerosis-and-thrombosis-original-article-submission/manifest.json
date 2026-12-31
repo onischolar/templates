@@ -1,0 +1,182 @@
+{
+  "id": "journal-of-atherosclerosis-and-thrombosis-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Atherosclerosis and Thrombosis》原著投稿稿",
+    "en": "Journal of Atherosclerosis and Thrombosis Original Article"
+  },
+  "description": {
+    "zh": "原著投稿，双倍行距、题页及结构摘要，文末表图。",
+    "en": "Original article with double spacing, title page, structured abstract and end artwork."
+  },
+  "reference": {
+    "label": "Journal of Atherosclerosis and Thrombosis — Instructions for Authors",
+    "url": "https://www.j-athero.org/jat/jat/instructions.pdf#page=1"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-atherosclerosis-and-thrombosis-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "cover-letter",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter",
+      "ai-disclosure"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿按规定次序含文末表图；原始图片及补材可单独导出。",
+        "en": "Main contains ordered end matter. Original artwork and supplementary files can be exported separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题不超过40字符。",
+        "en": "Running title ≤40 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "注册号，显示在摘要末。",
+        "en": "Registration number at end of abstract."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "default": "Original Article (Clinical Investigation)",
+      "options": [
+        "Original Article (Clinical Investigation)",
+        "Original Article (Basic Research)"
+      ],
+      "optionLabels": {
+        "Original Article (Clinical Investigation)": {
+          "zh": "临床研究原著",
+          "en": "Original Article (Clinical Investigation)"
+        },
+        "Original Article (Basic Research)": {
+          "zh": "基础研究原著",
+          "en": "Original Article (Basic Research)"
+        }
+      }
+    }
+  }
+}

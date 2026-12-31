@@ -1,0 +1,156 @@
+{
+  "id": "tel-aviv-archaeology-journal-submission",
+  "name": {
+    "en": "Tel Aviv: Journal of the Institute of Archaeology Manuscript",
+    "zh": "《特拉维夫考古学期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts and original illustration proofs for Tel Aviv: Journal of the Institute of Archaeology of Tel Aviv University.",
+    "zh": "适用于《特拉维夫大学考古学研究所期刊》研究论文投稿及原始插图分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tel-aviv-archaeology-journal-submission/references.csl",
+  "reference": {
+    "label": "Tel Aviv Journal Author Resources",
+    "url": "https://en-humanities.tau.ac.il/node/3303"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "figures",
+        "text-only",
+        "legends"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "text-only": {
+          "zh": "正文与图题稿",
+          "en": "Text and figure captions"
+        }
+      },
+      "description": {
+        "zh": "主稿保留图表；正文稿与独立图件支持编辑部原图提交。",
+        "en": "Composite manuscript or text-and-caption proof with separately supplied original illustration files."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "At most 70 characters."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Enter the manuscript word count."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author’s fax number, when available."
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all original illustrations; a positive number selects one illustration.",
+      "default": 0,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "supplement-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

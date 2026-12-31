@@ -1,0 +1,118 @@
+{
+  "id": "voluntas-submission",
+  "name": {
+    "en": "Voluntas research manuscript",
+    "zh": "《志愿行动》研究投稿稿"
+  },
+  "description": {
+    "en": "For Voluntas research submissions, with double-anonymous review, house author-date references and lettered table notes.",
+    "zh": "适用于《志愿行动》研究投稿，双匿名审核、本刊作者年引文及字母表注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Voluntas author guidelines",
+    "url": "https://www.cambridge.org/core/journals/voluntas/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/voluntas-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Research ≤8,000 words excluding references; abstract 100–150 words; 4–5 keywords. Named title file includes declarations.",
+        "zh": "研究稿≤8000词（不含参考文献）；摘要100–150词，关键词4–5；具名题页含声明。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "notes",
+    "author-note",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-biography",
+    "contact-details",
+    "present-address",
+    "permissions",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-biography",
+      "contact-details",
+      "present-address",
+      "permissions",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

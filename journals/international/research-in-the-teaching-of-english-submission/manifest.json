@@ -1,0 +1,144 @@
+{
+  "id": "research-in-the-teaching-of-english-submission",
+  "name": {
+    "en": "Research in the Teaching of English manuscript",
+    "zh": "Research in the Teaching of English 投稿稿"
+  },
+  "description": {
+    "en": "For Research in the Teaching of English articles, APA 7 without automatic DOIs, with inline figures and tables.",
+    "zh": "适用于 Research in the Teaching of English，APA7不印DOI，正文内排图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/research-in-the-teaching-of-english-submission/citation.csl",
+  "reference": {
+    "label": "NCTE Submission Guidelines",
+    "url": "https://ncte.org/resources/journals/research-in-the-teaching-of-english/write-for-us/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "figures",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Anonymous submission has no title page. Supply anonymous self-citations; abstract ≤200 words, 4–5 keywords.",
+        "zh": "匿名投稿不含题页。按须知填写匿名自引，摘要≤200词、4–5关键词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title, if supplied.",
+        "zh": "可填写短标题。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript words, including references, notes and tables; excluding abstract and keywords.",
+        "zh": "全文词数含文献、注释及表格，不含摘要和关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

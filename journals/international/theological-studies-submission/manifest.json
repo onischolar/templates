@@ -1,0 +1,270 @@
+{
+  "id": "theological-studies-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Theological Studies manuscript",
+    "zh": "《神学研究》投稿稿"
+  },
+  "description": {
+    "en": "Theological Studies research articles with Chicago 17 footnotes, double spacing and a separate author declaration title page.",
+    "zh": "适用于《神学研究》论文，芝加哥17脚注、双倍行距与独立作者声明题页。"
+  },
+  "reference": {
+    "label": "Theological Studies author guide",
+    "url": "https://theologicalstudies.net/writers/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/theological-studies-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Anonymous Word submission: ~150-word abstract, 4–10 alphabetical keywords. Notes, no automatic bibliography.",
+        "zh": "匿名Word投稿：摘要约150词，4–10关键词按字母序；脚注，不列自动书目。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Ethical approval",
+        "zh": "伦理审批"
+      },
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "not-required": {
+          "en": "Not required",
+          "zh": "不需要审批"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No conflicts declared",
+          "zh": "确认无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Funding",
+        "zh": "资助"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No funding received",
+          "zh": "确认未接受资助"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Enable only if true; written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "participate_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Enable only if true; written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Enable only if true; written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data availability not applicable",
+        "zh": "数据声明不适用"
+      },
+      "description": {
+        "en": "Enable only if true; written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-biography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "consent-participate",
+      "consent-publication",
+      "author-biography"
+    ]
+  }
+}

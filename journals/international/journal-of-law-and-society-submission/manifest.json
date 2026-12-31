@@ -1,0 +1,112 @@
+{
+  "id": "journal-of-law-and-society-submission",
+  "name": {
+    "en": "Journal of Law and Society Manuscript",
+    "zh": "《法律与社会期刊》论文投稿"
+  },
+  "description": {
+    "en": "Journal of Law and Society articles with its documentary footnotes, italic abstract and first-page author and acknowledgement note.",
+    "zh": "适用于《法律与社会期刊》研究论文投稿，本刊引文脚注、斜体摘要及首页作者和致谢注。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-law-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Law and Society Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14676478/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Word-only anonymised submission; 12,000 words including footnotes. Abstract 100–150 words; acknowledgements up to 50–60 words.",
+        "zh": "Word匿名投稿，含注至12000词；摘要100–150词，致谢至50–60词。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total words including footnotes.",
+        "zh": "总字数，含脚注。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

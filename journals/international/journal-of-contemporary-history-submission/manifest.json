@@ -1,0 +1,243 @@
+{
+  "id": "journal-of-contemporary-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal of Contemporary History manuscript",
+    "zh": "Journal of Contemporary History 投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Contemporary History articles, with house-style footnotes, anonymous manuscript and separate illustrations and tables.",
+    "zh": "适用于 Journal of Contemporary History 论文，专用脚注、匿名主稿和独立图表。"
+  },
+  "reference": {
+    "label": "Journal of Contemporary History — Submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JCH"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-contemporary-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Separate named title page, anonymous main manuscript and original figures/tables. Article text uses [line break] instead of headings.",
+        "zh": "具名题名页、匿名主稿及原始图表分交；正文用[line break]分段，不设小标题。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "double",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "options": [
+        "double",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        },
+        "one-and-half": {
+          "en": "1.5 lines",
+          "zh": "1.5倍"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Ethical approval",
+        "zh": "伦理审批"
+      },
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not applicable / not specified",
+          "zh": "不适用或未填写"
+        },
+        "not-required": {
+          "en": "Not required",
+          "zh": "不需要审批"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not applicable / not specified",
+          "zh": "不适用或未填写"
+        },
+        "none": {
+          "en": "No conflicts declared",
+          "zh": "确认无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Funding",
+        "zh": "资助"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not applicable / not specified",
+          "zh": "不适用或未填写"
+        },
+        "none": {
+          "en": "No funding received",
+          "zh": "确认未接受资助"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "clinical-registration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

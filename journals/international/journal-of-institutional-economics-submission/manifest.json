@@ -1,0 +1,126 @@
+{
+  "id": "journal-of-institutional-economics-submission",
+  "name": {
+    "en": "Journal of Institutional Economics manuscript",
+    "zh": "《制度经济学杂志》投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Institutional Economics research articles with Harvard references, total word count and appendices.",
+    "zh": "适用于《制度经济学杂志》研究论文投稿，Harvard著者年份引文、总字数声明和附录。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-institutional-economics-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Institutional Economics Author Guidelines",
+    "url": "https://www.cambridge.org/core/journals/journal-of-institutional-economics/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main article ≤10,000 words inclusive; exceptional reviews ≤12,000. Abstract ≤200 words and 3–5 keywords.",
+        "zh": "常规稿含所有内容≤10000词；特例综述≤12000词；摘要≤200词、3–5关键词。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Online supplementary material",
+          "zh": "在线补充材料"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "总字数"
+      },
+      "description": {
+        "en": "Include abstract, notes, refs and exhibits; count each page of tables and figures as 500 words.",
+        "zh": "含摘要、注释、参考文献与图表；图表按每页500词折算。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "notes",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "reproducibility-note",
+    "cover-letter",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "permissions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "data-restrictions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "permissions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "data-restrictions"
+    ]
+  }
+}

@@ -66,7 +66,7 @@
         set figure(numbering:n=>[#letter#n])
         set math.equation(numbering:n=>[(#letter#n)])
         set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{[Appendix #letter]}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-        if cuts.len()==0{heading([])}
+        if cuts.len()==0{heading(numbering:none)[Appendix #letter]}
         bits.slice(start,stop).join()
       }
     }

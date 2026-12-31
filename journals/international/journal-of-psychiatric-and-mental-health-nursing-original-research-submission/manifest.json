@@ -1,0 +1,255 @@
+{
+  "id": "journal-of-psychiatric-and-mental-health-nursing-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Psychiatric and Mental Health Nursing Original Research",
+    "zh": "《精神科与心理健康护理杂志》原著投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscript for Journal of Psychiatric and Mental Health Nursing.",
+    "zh": "适用于该刊普通原始研究投稿。"
+  },
+  "reference": {
+    "label": "Journal of Psychiatric and Mental Health Nursing — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652850/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "abstract-background",
+    "abstract-discussion",
+    "trial-explanation",
+    "trial-explanation-blind",
+    "cover-justification",
+    "consent-publication",
+    "consent-publication-blind",
+    "abstract-limitations",
+    "abstract-implications",
+    "abstract-recommendations",
+    "accessible-originality",
+    "accessible-significance",
+    "accessible-rigour",
+    "relevance-statement",
+    "relevance-statement-blind",
+    "rigour-statement",
+    "conflict-form",
+    "conflict-form-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "trial-explanation",
+      "cover-justification",
+      "consent-publication",
+      "relevance-statement",
+      "conflict-form"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "initial",
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover",
+        "relevance",
+        "conflict"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "initial": {
+          "zh": "初投稿（合并图表）",
+          "en": "Initial with artwork"
+        },
+        "submission": {
+          "zh": "投稿主稿（图另交）",
+          "en": "Manuscript (separate figures)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "relevance": {
+          "zh": "相关性声明",
+          "en": "Relevance statement"
+        },
+        "conflict": {
+          "zh": "利益冲突声明草稿",
+          "en": "Conflict statement draft"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、图表、补材和相关性说明。正式冲突表单由作者另交。",
+        "en": "Main, title, artwork, supplements and relevance statement. Upload the official conflict form separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题页短题少于40字符。",
+        "en": "Title-page running title fewer than 40 characters."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  }
+}

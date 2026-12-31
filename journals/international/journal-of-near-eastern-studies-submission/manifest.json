@@ -1,0 +1,160 @@
+{
+  "id": "journal-of-near-eastern-studies-submission",
+  "name": {
+    "en": "Journal of Near Eastern Studies Submission",
+    "zh": "近东研究期刊投稿稿"
+  },
+  "description": {
+    "en": "Journal of Near Eastern Studies manuscripts with double spacing, numbered short Chicago footnotes and Works Cited.",
+    "zh": "近东研究期刊投稿：双倍行距、Chicago短式编号脚注和引用书目。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-near-eastern-studies-submission/citation.csl",
+  "reference": {
+    "label": "JNES Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/jnes/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Captioned illustration PDF",
+          "zh": "插图及图题合一PDF"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous initial manuscript; abstract about 200 words, separate cover letter and figures. Short notes and Works Cited for final style.",
+        "zh": "匿名初投；摘要约200词，投稿信及图件另交；正式稿用短脚注和Works Cited。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 12,000 words; preserve Unicode transliterations. For substantial translated texts, supply original Word and PDF separately.",
+        "zh": "上限12000词；保留Unicode转写；大段转写及译文另交Word和PDF。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Supply a key word from the article title for every page header.",
+        "zh": "填写题名关键词作逐页页眉。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

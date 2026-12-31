@@ -1,0 +1,153 @@
+{
+  "id": "early-medieval-europe-submission",
+  "name": {
+    "en": "Early Medieval Europe Submission",
+    "zh": "Early Medieval Europe 投稿稿"
+  },
+  "description": {
+    "en": "Early Medieval Europe articles with double-spaced text and footnotes, first-note AI disclosure, tail artwork and separate revision files.",
+    "zh": "Early Medieval Europe 投稿，双倍正文及脚注、首注AI披露、文末图表与修订分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/early-medieval-europe-submission/citation.csl",
+  "reference": {
+    "label": "Early Medieval Europe Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680254/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "appendices"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Separate figure preview",
+          "zh": "独立图件预览"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "appendices": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Initial text/tables/figures may be integrated at end; revision figures/tables and all appendices separately; anonymous main, named title.",
+        "zh": "初投图表可文末随稿；返修图表及全部附录另交；匿名正文及实名题页。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "6,000–10,000 words including notes; abstract <100 words, notes ≤20% of text; disclose any AI use in first footnote.",
+        "zh": "6000–10000词含脚注；摘要少于100词，脚注通常≤20%；AI使用须首注披露。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

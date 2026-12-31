@@ -1,0 +1,214 @@
+{
+  "id": "tradumatica-submission",
+  "name": {
+    "en": "Tradumàtica Research Manuscript",
+    "zh": "《Tradumàtica》教育研究稿"
+  },
+  "description": {
+    "en": "Research and short manuscripts for Tradumàtica in Catalan, Spanish or English, with bilingual front matter and journal references.",
+    "zh": "适用于《Tradumàtica》加泰语、西语或英语研究及短稿，双语摘要与期刊引文体例。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tradumatica-submission/citation.csl",
+  "reference": {
+    "label": "Tradumàtica Author Guidelines",
+    "url": "https://revistes.uab.cat/tradumatica/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Research up to 7,500 words, short articles up to 3,000; abstracts up to 50 words, 4–8 keywords. Supply original images separately.",
+        "zh": "研究稿最多7500词、短稿3000词；摘要50词、关键词4–8个；原始图另交。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "ca",
+        "en"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "ca": {
+          "en": "Catalan",
+          "zh": "加泰语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        }
+      },
+      "description": {
+        "en": "Select Catalan explicitly if the software document language does not offer it.",
+        "zh": "软件文档语言无加泰语时，请选加泰语。"
+      }
+    },
+    "title_ca": {
+      "type": "string",
+      "label": {
+        "en": "Catalan title",
+        "zh": "加泰语题名"
+      },
+      "default": ""
+    },
+    "keywords_ca": {
+      "type": "string",
+      "label": {
+        "en": "Catalan keywords",
+        "zh": "加泰语关键词"
+      },
+      "default": ""
+    },
+    "show_email": {
+      "type": "boolean",
+      "label": {
+        "en": "Display author email",
+        "zh": "显示作者邮箱"
+      },
+      "default": true,
+      "description": {
+        "en": "Authors may choose whether their email appears in the article.",
+        "zh": "作者可选择文章中是否显示邮箱。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-ca",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

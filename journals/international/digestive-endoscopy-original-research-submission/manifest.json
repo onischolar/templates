@@ -1,0 +1,275 @@
+{
+  "id": "digestive-endoscopy-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Digestive Endoscopy Original Research",
+    "zh": "《消化内镜》原著投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscript for Digestive Endoscopy.",
+    "zh": "适用于该刊普通原创研究投稿。"
+  },
+  "reference": {
+    "label": "Digestive Endoscopy — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14431661/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/digestive-endoscopy-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "abstract-background",
+    "trial-explanation",
+    "trial-explanation-blind",
+    "cover-justification",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "human-rights",
+    "human-rights-blind",
+    "title-author-contributions",
+    "collaborators",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "preprint",
+    "cover-preprint"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "trial-explanation",
+      "cover-justification",
+      "consent-publication",
+      "animal-studies",
+      "human-rights",
+      "title-author-contributions",
+      "collaborators",
+      "preprint",
+      "cover-preprint"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "initial",
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "initial": {
+          "zh": "初投稿（合并图表）",
+          "en": "Initial with artwork"
+        },
+        "submission": {
+          "zh": "投稿主稿（含图表）",
+          "en": "Submission manuscript (all artwork)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Journal order: legends, tables, figures. Export original artwork, graphical abstract, cover and supplements separately.",
+        "zh": "主稿按顺序含图题、表及图；原图、图摘、投稿信和补材可另导。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名。",
+        "en": "Running title."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "with_video": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "With video",
+        "zh": "有附加视频"
+      },
+      "description": {
+        "en": "Use only if supporting information includes a video; appends the required title suffix.",
+        "zh": "仅补材含视频时选中，在题名末添加规定后缀。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "en": "Confirm only if no specific funding was received.",
+        "zh": "仅确实未获专项资助时勾选。"
+      }
+    }
+  }
+}

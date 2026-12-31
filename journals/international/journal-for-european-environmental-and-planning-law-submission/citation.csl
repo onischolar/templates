@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-GB" and="symbol" delimiter-precedes-last="never" et-al-min="4" et-al-use-first="1">
+<info><title>Journal for European Environmental &amp; Planning Law</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-for-european-environmental-and-planning-law-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-for-european-environmental-and-planning-law-submission/citation.csl" rel="self"/><link href="https://brill.com/fileasset/downloads_products/Author_Instructions/JEEP.pdf" rel="documentation"/><category citation-format="note"/><updated>2026-12-31T00:00:00+00:00</updated></info>
+<macro name="author"><names variable="author"><name initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" text-case="title"/></substitute></names></macro>
+<macro name="short"><names variable="author"><name form="short" and="symbol"/><substitute><text variable="title" form="short"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="pages"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></macro>
+<macro name="first-page"><group delimiter=" "><text term="page" form="short"/><text variable="page-first"/></group></macro>
+<macro name="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></macro>
+<macro name="full"><choose>
+<if type="article-journal"><group delimiter=", "><text macro="author"/><text variable="title" text-case="title"/><group delimiter=" "><text variable="container-title" form="short"/><text macro="year"/><text variable="volume" prefix="(" suffix=")"/></group><group delimiter=", "><text macro="first-page"/><text variable="locator"/></group></group></if>
+<else-if type="chapter paper-conference" match="any"><group delimiter=", "><text macro="author"/><text variable="title" text-case="title"/><group delimiter=" " prefix="in: "><names variable="editor"><name initialize-with=". " and="symbol"/><label form="short" prefix=" (" suffix=")"/></names><text variable="container-title"/></group><text macro="year"/><text macro="first-page"/><text variable="locator"/></group></else-if>
+<else-if type="book"><group delimiter=", "><text macro="author"/><text variable="title" text-case="title"/><text macro="edition"/><text macro="year"/><text macro="pages"/></group></else-if>
+<else-if type="article-newspaper"><group delimiter=", "><text macro="author" font-style="italic"/><text variable="title" text-case="title"/><text variable="container-title" font-style="italic"/><date variable="issued" form="text"/><text macro="pages"/></group></else-if>
+<else-if type="legal_case"><group delimiter=", "><text variable="number" prefix="Case "/><text variable="title" text-case="title"/><group delimiter=" "><text macro="year" prefix="[" suffix="]"/><text variable="container-title"/><text variable="page"/></group><text macro="pages"/></group></else-if>
+<else-if type="legislation treaty regulation" match="any"><group delimiter=", "><text variable="title" text-case="title"/><text variable="number"/><text variable="container-title"/><text macro="year"/><text macro="pages"/></group></else-if>
+<else><group delimiter=", "><text macro="author"/><text variable="title" text-case="title"/><text variable="container-title"/><text macro="year"/><text macro="pages"/><text variable="URL"/></group></else>
+</choose></macro>
+<citation><layout delimiter="; " suffix="."><choose><if position="ibid-with-locator"><group delimiter=" "><text value="Id. at"/><text macro="pages"/></group></if><else-if position="ibid"><text value="Id"/></else-if><else-if position="subsequent"><group delimiter=" "><text macro="short" suffix=","/><text value="supra note"/><text variable="first-reference-note-number"/><text macro="pages" prefix="at "/></group></else-if><else><text macro="full"/></else></choose></layout></citation>
+<bibliography><sort><key macro="author"/><key macro="year"/></sort><layout suffix="."><text macro="full"/></layout></bibliography>
+</style>

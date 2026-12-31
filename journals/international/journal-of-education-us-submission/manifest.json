@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-education-us-submission",
+  "name": {
+    "en": "Journal of Education manuscript",
+    "zh": "Journal of Education 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Education (Boston University) research and theory manuscripts, APA 7 and end-of-manuscript artwork.",
+    "zh": "适用于波士顿大学 Journal of Education 研究及理论稿，APA第7版与文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jex"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "artwork",
+        "figures",
+        "tables",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Tables and figures",
+          "zh": "图表文件"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Separate named cover page and masked main. Replace identifying self-citations with Author(s) in citations and references.",
+        "zh": "独立具名题页、匿名主稿；源稿中用Author(s)替代可识别自引及参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "theory"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "theory": {
+          "en": "Explication of theory",
+          "zh": "理论阐释"
+        }
+      },
+      "description": {
+        "en": "Quantitative research and theory ≤25 pages; qualitative research ≤30. Research abstract ≤100 words, unstructured.",
+        "zh": "定量研究和理论≤25页；定性研究≤30页。原创研究非结构式摘要≤100词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication",
+      "author-positions"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "music-analysis-submission",
+  "name": {
+    "en": "Music Analysis Submission",
+    "zh": "Music Analysis 投稿稿"
+  },
+  "description": {
+    "en": "Music Analysis articles with author-date citations, endnotes, separate examples, figures, plates and tables, and an ordered caption list.",
+    "zh": "Music Analysis 投稿稿，著者年代引文、尾注，独立谱例、图、图版、表及题注清单。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/music-analysis-submission/citation.csl",
+  "reference": {
+    "label": "Music Analysis Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682249/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "abstract-bio",
+        "artwork",
+        "complete",
+        "supplement",
+        "cover",
+        "response",
+        "revised",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "独立题页",
+          "en": "Title sheet"
+        },
+        "abstract-bio": {
+          "zh": "摘要与简介",
+          "en": "Abstract and biography"
+        },
+        "artwork": {
+          "zh": "图表与乐谱",
+          "en": "Illustrative materials"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订稿"
+        },
+        "captions": {
+          "en": "Caption list",
+          "zh": "题注清单"
+        }
+      },
+      "description": {
+        "en": "Submit anonymous text, named title page, abstract and contributor note, separate original art and caption list. Word required.",
+        "zh": "匿名正文、实名题页、摘要简介、原始图件与题注清单；正式Word投稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Typically 5,000–10,000 words excluding notes and references; abstract 150–250, bio 100–150. Examples 600 dpi original.",
+        "zh": "正文通常5000–10000词不含尾注书目；摘要150–250、简介100–150；原谱例600dpi。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "music-examples",
+    "plates",
+    "appendix",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "example-legends",
+    "plate-legends",
+    "biography",
+    "contact-details",
+    "present-address",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "biography",
+      "contact-details",
+      "present-address",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "ai-use",
+      "cover-letter",
+      "reviewer-response",
+      "permissions"
+    ]
+  }
+}

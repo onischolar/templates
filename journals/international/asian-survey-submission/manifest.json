@@ -1,0 +1,134 @@
+{
+  "id": "asian-survey-submission",
+  "name": {
+    "en": "Asian Survey Research Manuscript",
+    "zh": "《亚洲研究》研究论文投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Asian Survey with Chicago 18 author-date citations, explanatory footnotes and embedded tables.",
+    "zh": "适用于《亚洲研究》论文投稿，芝加哥第18版著者年份制、说明性脚注和随文表格。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-survey-submission/citation.csl",
+  "reference": {
+    "label": "Asian Survey Author Guidelines (November 2026)",
+    "url": "https://docs.google.com/document/d/1sihIuMSFxXmZ08MvFTRHjP72B8_t9jOjfMMotOB0bK8/edit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Initial review: embed artwork. Accepted manuscript: supply original image files separately. Abstract up to 150 words; five keywords.",
+        "zh": "初投稿图表随文，录用稿原图另交；摘要最多150词，关键词五个。"
+      },
+      "options": [
+        "manuscript",
+        "accepted",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count including references, notes, figures and tables.",
+        "zh": "含文献、注释和图表的总字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-degree",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "replication-data",
+    "replication-data-blind",
+    "supplement-link",
+    "supplement-link-blind",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "replication-data",
+      "supplement-link"
+    ],
+    "privateFields": []
+  }
+}

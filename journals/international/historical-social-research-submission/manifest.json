@@ -1,0 +1,120 @@
+{
+  "id": "historical-social-research-submission",
+  "name": {
+    "en": "Historical Social Research manuscript",
+    "zh": "Historical Social Research 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Historical Social Research, using its author–date references and decimal section numbering.",
+    "zh": "适用于 Historical Social Research 研究论文投稿，采用本刊作者年代引文及十进制章节编号。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/historical-social-research-submission/citation.csl",
+  "reference": {
+    "label": "Historical Social Research – Guidelines for Manuscripts",
+    "url": "https://www.gesis.org/en/hsr/publish-with-us/manuscript-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题页与声明"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main text ≥20,000 characters; total ≤90,000. English abstract 900–1,300 characters, 3–8 English keywords. Editable Word.",
+        "zh": "正文≥2万字符，总长≤9万；英文摘要900–1300字符、3–8英文关键词。投稿用Word。"
+      }
+    },
+    "title_de": {
+      "type": "string",
+      "label": {
+        "en": "German title",
+        "zh": "德文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Provide the German title when possible, in addition to the English title.",
+        "zh": "在英文题名之外尽可能填写德文题名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

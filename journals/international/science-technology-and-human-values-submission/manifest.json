@@ -1,0 +1,155 @@
+{
+  "id": "science-technology-and-human-values-submission",
+  "name": {
+    "en": "Science, Technology, & Human Values manuscript",
+    "zh": "《科学、技术与人类价值》投稿稿"
+  },
+  "description": {
+    "en": "For Science, Technology, & Human Values research and review essays, with Chicago 16 author-date, endnotes and end-position artwork.",
+    "zh": "适用于《科学、技术与人类价值》研究和综述稿，Chicago 16作者年引文、尾注及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-technology-and-human-values-submission/citation.csl",
+  "reference": {
+    "label": "Science, Technology, & Human Values submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/STH"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Original articles ≤8,000 words excluding abstract, notes and references; review essays ≤5,000. Abstract ≤200 words; five keywords.",
+        "zh": "原研≤8000词（不含摘要、尾注及文献）；综述≤5000词。摘要≤200词，关键词5个。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "包括尾注及参考文献的全文字数。",
+        "en": "Word count including notes and references."
+      }
+    },
+    "author_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-specific fax information, if applicable; include each author’s name when supplying several numbers.",
+        "zh": "适用时填写作者传真；多位作者时写明对应姓名。"
+      }
+    },
+    "permanent_email": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding permanent email",
+        "zh": "通讯作者永久邮箱"
+      },
+      "default": "",
+      "description": {
+        "en": "Non-institutional permanent contact email for the designated corresponding author.",
+        "zh": "按刊方要求填写已指定通讯作者的非机构永久联系邮箱。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "contact-details",
+    "present-address",
+    "trial-registration",
+    "trial-registration-blind",
+    "figure-legends",
+    "consent-blind",
+    "consent-publication-blind",
+    "ethics-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "present-address",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "permanent_email",
+      "author_fax"
+    ]
+  }
+}

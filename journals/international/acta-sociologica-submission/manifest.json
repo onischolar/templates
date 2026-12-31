@@ -1,0 +1,161 @@
+{
+  "id": "acta-sociologica-submission",
+  "name": {
+    "en": "Acta Sociologica manuscript",
+    "zh": "《社会学学报》投稿稿"
+  },
+  "description": {
+    "en": "For Acta Sociologica ordinary research manuscripts, with Sage Harvard references, endnotes, anonymized data statements and separate title details.",
+    "zh": "适用于《社会学学报》常规研究稿，Sage Harvard引文、尾注、匿名数据声明及独立题名信息。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Acta Sociologica submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ASJ"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "title": {
+          "en": "Title information",
+          "zh": "题名信息"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Long articles 5,000–10,000 words; short ≤5,000. Abstract 150–200; 5–8 keywords. Registered Reports have separate guidelines.",
+        "zh": "长文5000–10000词，短文≤5000；摘要150–200词，关键词5–8个。注册报告另有专规。"
+      },
+      "setup": true
+    },
+    "supplement_placement": {
+      "type": "string",
+      "label": {
+        "en": "Supporting material",
+        "zh": "补充材料位置"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "en": "Separate file",
+          "zh": "独立文件"
+        },
+        "inline": {
+          "en": "End of manuscript",
+          "zh": "主稿文末"
+        }
+      },
+      "description": {
+        "en": "Supporting materials can be appended to the manuscript or supplied separately. Complete checking copy includes all supplied content.",
+        "zh": "补充材料可附主稿文末或独立提交；完整核对稿保留所有材料。"
+      }
+    },
+    "preregistered_record": {
+      "type": "string",
+      "label": {
+        "en": "Preregistration record",
+        "zh": "预注册记录"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional named link or registration details. For an anonymous manuscript, put an anonymous link in the anonymous data availability slot.",
+        "zh": "可填具名预注册链接或注册信息。匿名稿请填写匿名数据声明中的安全链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "preregistered_record"
+    ]
+  }
+}

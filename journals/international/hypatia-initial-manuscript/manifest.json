@@ -1,0 +1,208 @@
+{
+  "id": "hypatia-initial-manuscript",
+  "name": {
+    "en": "Hypatia Initial Manuscript",
+    "zh": "Hypatia 初投稿"
+  },
+  "description": {
+    "en": "Hypatia initial original articles and Musings, with sans-serif double-spaced text, anonymous response and separate original artwork.",
+    "zh": "适用于 Hypatia 原创论文与Musings初投，无衬线双倍行距、匿名回复及图件另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Hypatia Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/hypatia/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Anonymous response",
+          "zh": "匿名审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous initial manuscript (Word/PDF), separate named title page with conflicts, and anonymous response. Abstract ≤200 words.",
+        "zh": "匿名初投Word/PDF、实名题页利益声明、匿名回复；摘要≤200词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Original article body ≤10,000 words; footnotes ≤2,000. Musings ≤4,000 including notes; references excluded.",
+        "zh": "原著正文≤10000词、脚注≤2000；Musings含注≤4000词，不含书目。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "setup": true,
+      "default": "inline",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "正文原位"
+        },
+        "separate": {
+          "en": "Separate complex artwork",
+          "zh": "复杂图件另交"
+        }
+      },
+      "description": {
+        "en": "Upload all original high-resolution artwork at submission. Keep line/colour content unchanged; separate preview is available.",
+        "zh": "初投须另交全部高清原始图件；保留原线条与颜色，可导出独立核对。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors declare no competing interests; otherwise enter the declaration.",
+        "zh": "所有作者均声明无竞争利益时选择，否则填写利益声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "default": "article",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "article",
+        "musing"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Original article",
+          "zh": "原创论文"
+        },
+        "musing": {
+          "en": "Musing",
+          "zh": "Musings学术短文"
+        }
+      },
+      "description": {
+        "en": "Initial format only; use one consistent citation style (Chicago author-date here). No invited reviews or translation proposals.",
+        "zh": "仅初投版式；参考格式可任选一致样式，本卡Chicago著者年代。非特邀综述或翻译提案。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "no_competing_interests"
+    ]
+  }
+}

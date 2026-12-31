@@ -1,0 +1,147 @@
+{
+  "id": "helios-classics-submission",
+  "name": {
+    "en": "Helios Initial Submission",
+    "zh": "Helios 古典学投稿稿"
+  },
+  "description": {
+    "en": "Helios initial essays, with double spacing, numbered pages and anonymous submission. Chicago footnotes and references.",
+    "zh": "Helios 古典学投稿稿，双倍行距、页码和匿名主稿，Chicago脚注及参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/helios-classics-submission/citation.csl",
+  "reference": {
+    "label": "Helios Submissions",
+    "url": "https://www.ttupress.org/journals/helios/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Article: 12-point Times double spacing including notes and references; about 100-word abstract, 5–8 keywords; submit Word and PDF.",
+        "zh": "论文12pt Times全双倍，摘要约100词，关键词5–8，Word与PDF同时交。"
+      }
+    },
+    "numbered_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Numbered headings",
+        "zh": "标题编号"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "replication-data",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "id": "new-global-studies-submission",
+  "name": {
+    "en": "New Global Studies Submission",
+    "zh": "新全球研究投稿稿"
+  },
+  "description": {
+    "en": "New Global Studies research manuscripts with Chicago author-date references, page footnotes and optional separate artwork.",
+    "zh": "新全球研究稿：Chicago著者年代引文、页下注及可选独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "NGS Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/NGS/downloadAsset/NGS_Instructions%20for%20Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Captioned illustration PDF",
+          "zh": "插图及图题合一PDF"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Research main and accompanying figures/captions; appendix precedes symbol explanations and references.",
+        "zh": "研究主稿及图件/图题；附录在符号说明及参考文献之前。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles ≤15,000 words including footnotes. Submit original English research; no AI-generated images.",
+        "zh": "原著≤15000词含脚注；英文原创研究；不接受AI生成图像。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "optionLabels": {
+        "inline": {
+          "en": "Inline and separate originals",
+          "zh": "正文原位与独立原件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "原图另交"
+        }
+      },
+      "description": {
+        "en": "The guide also describes figure-only separation; both export modes retain captions and original image files.",
+        "zh": "官规兼述图件独立提交；两种导出模式均保留图题，原图文件另交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions",
+    "symbols",
+    "ethics",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions",
+      "ethics"
+    ],
+    "privateFields": []
+  }
+}

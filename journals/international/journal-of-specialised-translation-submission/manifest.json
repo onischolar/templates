@@ -1,0 +1,132 @@
+{
+  "id": "journal-of-specialised-translation-submission",
+  "name": {
+    "en": "Journal of Specialised Translation manuscript",
+    "zh": "Journal of Specialised Translation 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for JoSTrans, with bilingual front matter, APA 7 references, endnotes and named/anonymous copies.",
+    "zh": "适用于 JoSTrans 研究稿，双语题摘要、APA第7版、尾注及具名/匿名版本。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://www.jostrans.org/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Ordinary submissions require full named and anonymous copies. Articles 6,000–8,000 words including notes and references; abstract 150–200.",
+        "zh": "普通稿具名及匿名两版；文章6000–8000词含尾注和文献；摘要150–200词。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "For non-English papers, enter the English title.",
+        "zh": "非英文论文填写英文题名。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "For non-English manuscripts, enter five to ten English keywords.",
+        "zh": "非英文稿填写5–10个英文关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions"
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "agricultural-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Agricultural History manuscript",
+    "zh": "Agricultural History 投稿稿"
+  },
+  "description": {
+    "en": "For Agricultural History research articles, with double-spaced endnotes, Works Cited and separate figure and table files.",
+    "zh": "适用于 Agricultural History 研究论文，双倍行距、尾注、完整文献表及独立图表。"
+  },
+  "reference": {
+    "label": "Agricultural History — Submission guidelines",
+    "url": "https://www.dukeupress.edu/agricultural-history"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agricultural-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Submit an anonymous editable Word manuscript, a separate named title page and separate original illustrations and tables.",
+        "zh": "匿名Word主稿、具名题名页及原始图表应分别提交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "AI disclosure status",
+        "zh": "AI使用声明"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author statement",
+          "zh": "作者填写声明"
+        },
+        "none": {
+          "en": "Confirmed no AI use",
+          "zh": "确认未使用AI"
+        }
+      },
+      "description": {
+        "en": "The journal asks for AI disclosure in the submission cover letter. Only choose no AI if true.",
+        "zh": "投稿信须声明AI使用情况，仅在确实未使用时选择无。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "endnotes"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "ai_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

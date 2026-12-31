@@ -1,0 +1,126 @@
+{
+  "id": "journal-of-the-royal-anthropological-institute-submission",
+  "name": {
+    "en": "Journal of the Royal Anthropological Institute manuscript",
+    "zh": "Journal of the Royal Anthropological Institute 投稿稿"
+  },
+  "description": {
+    "en": "For JRAI articles, 12-point double spacing, journal-specific author–date references, endnotes and reviewer response.",
+    "zh": "适用于 JRAI 研究稿，12磅双倍行距、专刊作者年份书目、尾注和返修回复。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-royal-anthropological-institute-submission/citation.csl",
+  "reference": {
+    "label": "Official JRAI author guidelines",
+    "url": "https://jrai.net/author-guidelines/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "response",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Reviewer response",
+          "zh": "审稿回复"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Articles up to 10,000 words including references and notes; abstract up to 200 words. No keywords required. Anonymous main and response.",
+        "zh": "研究稿≤10000词含注释书目；摘要≤200词，关键词非必需。主稿及回复须匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "table-legends",
+    "figure-legends",
+    "supplement",
+    "contact-details",
+    "present-address",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "ethics",
+    "consent",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "cover-letter",
+    "revision-letter",
+    "ethics-blind",
+    "consent-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "revision-letter-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "revision-letter"
+    ]
+  }
+}

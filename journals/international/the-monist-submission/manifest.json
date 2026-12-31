@@ -1,0 +1,144 @@
+{
+  "id": "the-monist-submission",
+  "name": {
+    "en": "The Monist manuscript",
+    "zh": "《The Monist》论文投稿"
+  },
+  "description": {
+    "en": "Manuscripts for The Monist thematic issues, with double spacing, author-year or endnotes, and separate artwork.",
+    "zh": "适用于 The Monist 专题论文，双倍行距、著者年代或尾注、独立图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-monist-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "The Monist manuscript Author Guidelines",
+    "url": "https://academic.oup.com/monist/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Select the required manuscript or separate file. Original artwork can be supplied independently.",
+        "zh": "选择所需稿件或分件，原始图件另交。"
+      }
+    },
+    "bibliography_mode": {
+      "type": "string",
+      "label": {
+        "en": "Reference mode",
+        "zh": "参考文献模式"
+      },
+      "default": "author-date",
+      "options": [
+        "author-date",
+        "notes-only"
+      ],
+      "optionLabels": {
+        "author-date": {
+          "en": "Author-year and references",
+          "zh": "著者年代及书目"
+        },
+        "notes-only": {
+          "en": "Endnotes only",
+          "zh": "仅尾注"
+        }
+      },
+      "description": {
+        "en": "For notes-only, select Chicago Notes and Bibliography. Author-supplied reference text is always retained.",
+        "zh": "尾注模式请选择芝加哥注释和书目引文样式；手录参考文献始终保留。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

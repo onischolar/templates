@@ -1,0 +1,194 @@
+{
+  "id": "journal-of-infusion-nursing-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Infusion Nursing Research Manuscript",
+    "zh": "《输液护理杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for the Journal of Infusion Nursing, with separate title page and artwork.",
+    "zh": "适用于《输液护理杂志》研究论文，含独立题页及图表。"
+  },
+  "reference": {
+    "label": "Journal Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jin/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-infusion-nursing-research-article-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title, abstract, text and legends. Title page, original artwork, editable tables, supplements and response are separate.",
+        "zh": "主稿含题名、摘要、正文和图表说明；题页、原图、可编辑表、补材及回复另件。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Line numbers are required in the main manuscript; complete review copy may omit them.",
+        "zh": "投稿主稿要求行号；完整核对稿可不印行号。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "default": "",
+      "description": {
+        "en": "Author credentials in author-list order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔填写作者资格及学位。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      }
+    },
+    "author_roles": {
+      "type": "string",
+      "label": {
+        "en": "Professional titles",
+        "zh": "专业职务"
+      },
+      "default": "",
+      "description": {
+        "en": "Professional title for each author in author-list order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔填写专业职务。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "author-biosketches",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends",
+    "response",
+    "response-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "author_roles"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biosketches",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ai-declaration",
+      "response"
+    ]
+  }
+}

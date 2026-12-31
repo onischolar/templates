@@ -36,7 +36,7 @@
   let address-linked=has(g("present_address")) and has(address-owner) and authors.filter(a=>a.name==address-owner).len()==1
   let author-line()={
     if authors.len()>0{
-      authors.enumerate().map(((i,a))=>[#a.name#if has(a.at("orcid",default:"")){[ (#a.orcid)]}#if a.at("corresponding",default:false){super("*")}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if address-linked and a.name==address-owner{footnote([Present address: #g("present_address")])}]).join([, ])
+      authors.enumerate().map(((i,a))=>[#a.name#if has(a.at("orcid",default:"")){[ (#a.orcid)]}#if a.at("corresponding",default:false){super("*")}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if address-linked and a.name==address-owner and g("present_address")!=a.at("present_address",default:""){footnote([Present address: #g("present_address")])}]).join([, ])
       parbreak()
     }
     for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
@@ -108,7 +108,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table or mode=="complete"{[is presented after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -203,7 +203,7 @@
   }else{
     title-page()
     abstract-page()
-    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
+    if mode=="complete"{field([Highlights],s("highlights"))}else if has(s("highlights")){[Highlights are submitted separately.];parbreak()}
     capture(combined())
     declarations()
     capture({if named{field([Group members],s("group-members"))};appendices()})
@@ -216,9 +216,9 @@
       replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement();if has(s("graphical-abstract")){pagebreak(weak:true);graph()};if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")){[Supporting material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
-      if has(s("graphical-abstract")){[The graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")){parbreak();[Supporting material is submitted separately.];parbreak()}
+      if has(s("graphical-abstract")){parbreak();[The graphical abstract is submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){parbreak();[The cover letter is submitted separately.];parbreak()}
     }
   }
 }

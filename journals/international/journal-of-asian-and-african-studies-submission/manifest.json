@@ -1,0 +1,154 @@
+{
+  "id": "journal-of-asian-and-african-studies-submission",
+  "name": {
+    "en": "Journal of Asian and African Studies manuscript",
+    "zh": "Journal of Asian and African Studies 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts with Sage Harvard references, double-spaced separate tables, original figures and a confidential title page.",
+    "zh": "适用本刊研究稿，Sage Harvard引文，双倍独立表格、图件及具名题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jas"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "独立图题"
+        }
+      },
+      "description": {
+        "en": "Full paper ≤8,000 words including all elements; about 100-word abstract, six keywords. Title page includes all author biographies.",
+        "zh": "全文含全部组成≤8000词，摘要约100词、六关键词；题页提供全体作者简介。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title, if supplied.",
+        "zh": "可填写短标题。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, registry name, URL and number at the end of the abstract.",
+        "zh": "如适用，摘要末填写注册机构、网址和编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

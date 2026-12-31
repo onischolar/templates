@@ -1,0 +1,150 @@
+{
+  "id": "saeculum-world-history-submission",
+  "name": {
+    "en": "Saeculum World History Manuscript",
+    "zh": "世界史年鉴 Saeculum 投稿稿"
+  },
+  "description": {
+    "en": "Saeculum submission in its consolidated-bibliography option, with plain short footnotes and bilingual abstracts.",
+    "zh": "Saeculum世界史投稿稿，适用官方集中书目制、简短脚注及双语摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "de-DE",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/saeculum-world-history-submission/citation.csl",
+  "reference": {
+    "label": "Saeculum Official Guidelines",
+    "url": "https://www.uni-goettingen.de/en/558929.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Captioned illustration PDF",
+          "zh": "插图及图题合一PDF"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Consolidated bibliography option; German and English/other-language abstracts. Original grayscale images ≥300 dpi separately.",
+        "zh": "集中书目制；德文及英文或其他语言摘要；原始灰度图≥300dpi另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Character count",
+        "zh": "字符数"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum normally 80,000 characters including spaces and footnotes.",
+        "zh": "通常最多80000字符，含空格和脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-de",
+    "abstract-other",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

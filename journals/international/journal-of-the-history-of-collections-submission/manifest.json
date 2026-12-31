@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-the-history-of-collections-submission",
+  "name": {
+    "en": "Journal of the History of Collections Submission",
+    "zh": "Journal of the History of Collections 投稿稿"
+  },
+  "description": {
+    "en": "Journal of the History of Collections articles with anonymous main text, numbered notes and references, captions and separate originals.",
+    "zh": "Journal of the History of Collections 投稿，匿名、编号尾注、图题与独立原图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-history-of-collections-submission/citation.csl",
+  "reference": {
+    "label": "Journal of the History of Collections Author Instructions",
+    "url": "https://academic.oup.com/jhc/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Original illustrations",
+          "zh": "独立原图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous editable main, no embedded figures, tables at end, separate title & original graphics.",
+        "zh": "匿名可编辑主稿，图独立、表文末；另交题页及原图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles usually 8,000 words, max 10,000 including abstract, acknowledgments and notes; normally up to eight figures.",
+        "zh": "论文通常8000词，最多10000含摘要致谢注；通常最多8图。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Optional short title for author records.",
+        "zh": "可选短题名。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "default": "Original article",
+      "label": {
+        "en": "Article category",
+        "zh": "文章类别"
+      },
+      "description": {
+        "en": "Original research article; book reviews only by arrangement.",
+        "zh": "原创研究；书评须事先约定。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

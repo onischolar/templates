@@ -1,0 +1,183 @@
+{
+  "id": "estudos-ibero-americanos-submission",
+  "name": {
+    "en": "Estudos Ibero-Americanos Submission",
+    "zh": "伊比利亚美洲研究期刊投稿稿"
+  },
+  "description": {
+    "en": "Estudos Ibero-Americanos anonymous history and humanities submissions in Portuguese, Spanish or English; separate original artwork.",
+    "zh": "伊比利亚美洲研究期刊葡/西/英语文史哲投稿；匿名主稿、独立原始图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/estudos-ibero-americanos-submission/citation.csl",
+  "reference": {
+    "label": "Estudos Ibero-Americanos Diretrizes para Autores",
+    "url": "https://revistaseletronicas.pucrs.br/iberoamericana/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Anonymous main with artwork locations/captions. Submit named official title sheet, AI declaration, Open Science form and original artwork.",
+        "zh": "匿名主稿保图表位置与图题；另交官方实名题页、AI声明、开放科学表、原始图表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Character count",
+        "zh": "总字符数"
+      },
+      "default": "",
+      "description": {
+        "en": "Ordinary articles 40,000–70,000 characters including spaces; reviews 7,000–25,000; artwork must fit 15–25 pages.",
+        "zh": "普通论文4–7万字符（含空格）；书评7000–25000；图表原件排入后15–25页。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "译文题名"
+      },
+      "description": {
+        "en": "Translated title in Portuguese, English or Spanish, where applicable.",
+        "zh": "按需填写葡语、英语或西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Optional translated keywords separated by semicolons.",
+        "zh": "译文关键词，以分号分隔。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Optional translated keywords separated by semicolons.",
+        "zh": "译文关键词，以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "documentary-sources",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "abstract-pt",
+    "open-science"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "open-science"
+    ]
+  }
+}

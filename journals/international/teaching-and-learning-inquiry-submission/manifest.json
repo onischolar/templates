@@ -1,0 +1,121 @@
+{
+  "id": "teaching-and-learning-inquiry-submission",
+  "name": {
+    "en": "Teaching & Learning Inquiry manuscript",
+    "zh": "Teaching & Learning Inquiry 投稿稿"
+  },
+  "description": {
+    "en": "For Teaching & Learning Inquiry articles and SoTL in Process submissions, with its Chicago author-date variant.",
+    "zh": "适用于 Teaching & Learning Inquiry 研究论文及 SoTL in Process 短稿，采用本刊芝加哥著者年份变体。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/teaching-and-learning-inquiry-submission/citation.csl",
+  "reference": {
+    "label": "Teaching & Learning Inquiry Style Guide",
+    "url": "https://journalhosting.ucalgary.ca/index.php/TLI/style-guide"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Word submission. Articles 5,000–8,000 words; SoTL in Process 2,000–3,000. Supply AI disclosure even if no AI was used.",
+        "zh": "投稿Word；长稿5000–8000词，SoTL短稿2000–3000词；未用AI也需作者明确说明。"
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸型"
+      },
+      "default": "letter",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "en": "US Letter",
+          "zh": "美国信纸"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "consent"
+    ]
+  }
+}

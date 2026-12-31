@@ -1,0 +1,130 @@
+{
+  "id": "reading-in-a-foreign-language-submission",
+  "name": {
+    "en": "Reading in a Foreign Language manuscript",
+    "zh": "Reading in a Foreign Language 投稿稿"
+  },
+  "description": {
+    "en": "For RFL articles and discussion papers, APA 7 double-spacing, author biographies and AI declaration before references.",
+    "zh": "适用于 RFL 研究与讨论稿，APA第七版、双倍行距、作者简介及文献前AI声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://www.nflrc.hawaii.edu/rfl/submission-guidelines/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤150 words; 5–7 keywords; biographies ≤50 words each. If AI assisted writing, disclose it in manuscript and cover letter.",
+        "zh": "摘要≤150词，5–7关键词，每位简介≤50词。如使用AI辅助写作，主稿及投稿信均须声明。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "Article",
+      "options": [
+        "Article",
+        "Discussion Forum"
+      ],
+      "description": {
+        "en": "Article up to 8,500 words excluding appendices; Discussion Forum usually up to 4,000 words.",
+        "zh": "文章≤8500词（不含附录）；讨论论坛稿通常≤4000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "ai-declaration",
+    "cover-letter",
+    "ai-declaration-blind",
+    "publication-status",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "publication-status"
+    ]
+  }
+}

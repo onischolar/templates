@@ -1,0 +1,215 @@
+{
+  "id": "early-american-studies-submission",
+  "name": {
+    "en": "Early American Studies manuscript",
+    "zh": "《早期美国研究》投稿稿"
+  },
+  "description": {
+    "en": "Submissions and accepted manuscripts for Early American Studies, with separate cover sheet, endnotes and artwork.",
+    "zh": "适用于 Early American Studies 投稿及录用稿，含独立题页、尾注和图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/early-american-studies-submission/citation.csl",
+  "reference": {
+    "label": "Early American Studies – Author Guidelines (2025)",
+    "url": "https://dhjhkxawhe8q4.cloudfront.net/penn-university-press/wp-content/uploads/sites/2/2025/02/24140304/EAS-Author-Guide-2025.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Initial text: no abstract; cover sheet: 150–200 words, 10–15 keywords. Artwork separate. Submit Word files.",
+        "zh": "初投正文无摘要；题页摘要150–200词、关键词10–15个。图表另交，提交Word文件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research typically 9,000–11,000; source 5,000–7,000; field 5,000–10,000 including notes.",
+        "zh": "研究稿通常9000–11000词，资料分析5000–7000词，综述5000–10000词，均含尾注。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "source",
+        "field"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "source": {
+          "en": "Consider the Source",
+          "zh": "资料分析"
+        },
+        "field": {
+          "en": "From the Field",
+          "zh": "领域综述"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副题"
+      },
+      "default": ""
+    },
+    "running_surname": {
+      "type": "string",
+      "label": {
+        "en": "Running surname",
+        "zh": "页眉姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "Author surname as it should appear in the accepted manuscript header.",
+        "zh": "录用稿页眉所用作者姓氏。"
+      }
+    },
+    "preferred_pronouns": {
+      "type": "string",
+      "label": {
+        "en": "Pronouns",
+        "zh": "称谓代词"
+      },
+      "default": ""
+    },
+    "home_address": {
+      "type": "string",
+      "label": {
+        "en": "Home address",
+        "zh": "家庭邮寄地址"
+      },
+      "default": ""
+    },
+    "office_address": {
+      "type": "string",
+      "label": {
+        "en": "Office address",
+        "zh": "办公邮寄地址"
+      },
+      "default": ""
+    },
+    "social_handles": {
+      "type": "string",
+      "label": {
+        "en": "Social handles",
+        "zh": "社交账号"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent"
+    ]
+  }
+}

@@ -4,6 +4,10 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let part=meta.at("document_part",default:"main")
+  let jbji=get("journal_profile")=="jbji"
+  show footnote.entry:f=>context {
+    if not jbji or not query(<jbji-table-note>).any(m=>m.value.loc==f.note.location()){f}
+  }
   let slot(k)=slots.at(k,default:none)
   let has(k)=slot(k) not in (none,[],[ ])
   let authors=if meta.is_blind{()}else{meta.authors}
@@ -22,7 +26,7 @@
     header:none,footer-descent:17pt,numbering:none,footer:context align(center,text(font:latin-serif,size:12pt,str(counter(page).get().first()))))
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,justify:true,leading:8.7pt,spacing:8.7pt)
-  set par.line(numbering:n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]},
+  set par.line(numbering:if jbji and not meta.at("jbji_line_numbers",default:true){none}else{n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]}},
     number-margin:left,number-clearance:11.35pt,number-align:right,numbering-scope:"document")
   let head-text(body,sz,lead,before,after,bold:false)=block(width:100%,above:before,below:after,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -84,6 +88,34 @@
   show footnote.entry:set par(leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)
   show math.equation.where(block:true):set align(left)
+  let letter-table(body)=context {
+    let start=here()
+    counter("jbji-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("jbji-table-note").step()
+        context {
+          let mark=numbering("a",counter("jbji-table-note").get().first())
+          [#super(mark)#metadata((loc:f.location(),mark:mark,body:f.body))<jbji-table-note>]
+        }
+      }
+      body
+    }
+    context {
+      for m in query(selector(<jbji-table-note>).after(start).before(here())) {
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  show: if jbji{oni-figures.with(layout:p=>{
+    if p.kind==table{
+      p.words
+      if p.above{p.captions;v(4pt,weak:true)}
+      letter-table(p.body)
+      if not p.above{v(4pt,weak:true);p.captions}
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+    }else{oni-figure-layout(p)}
+  })}else{it=>it}
   slots.body
   if "appendix" in slots{
     counter(heading).update(0)
@@ -121,9 +153,10 @@
     }else if required or body!=""{note(title,body)}
   }
   for (title,key) in (([Statement on inclusion in global research],if meta.is_blind{"inclusion-statement-blind"}else{"inclusion-statement"}),
+      ([Ethical statement],if meta.is_blind{"ethics-blind"}else{"ethics"}),
       ([Disclaimer],if meta.is_blind{"disclaimer-blind"}else{"disclaimer"})){
     let body=slots.at(key,default:none)
-    if body!=none and body!=[]{note(title,body)}
+    if (key in ("ethics","ethics-blind") and (jbji or meta.at("require_ethical_statement",default:false))) or (body!=none and body!=[]){note(title,body)}
   }
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     note([Acknowledgements],{

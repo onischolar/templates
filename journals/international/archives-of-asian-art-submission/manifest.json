@@ -1,0 +1,183 @@
+{
+  "id": "archives-of-asian-art-submission",
+  "name": {
+    "en": "Archives of Asian Art Submission",
+    "zh": "Archives of Asian Art 投稿稿"
+  },
+  "description": {
+    "en": "Archives of Asian Art articles with double-spaced text, Chicago 18 short endnotes, bibliography first, and separate abstracts and images.",
+    "zh": "Archives of Asian Art 投稿，双倍、Chicago18短尾注、文献在前、独立摘要与图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-asian-art-submission/citation.csl",
+  "reference": {
+    "label": "Archives of Asian Art Author Instructions",
+    "url": "https://www.dukeupress.edu/aaa"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "abstract",
+        "transliteration"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustration preview",
+          "zh": "独立原图预览"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract, keywords and biography",
+          "zh": "摘要、关键词与简介"
+        },
+        "transliteration": {
+          "en": "Diacritic word list",
+          "zh": "变音符号词表"
+        }
+      },
+      "description": {
+        "en": "Text, bibliography and notes; separate abstract/keywords/biography, images and captions. No bold or hanging indents.",
+        "zh": "主稿含文献再尾注；独立摘要/关键词/简介、插图、图题；不粗体或悬挂。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Provide total words; abstract ≤250, four to six keywords not already in title; keep CJK and transliteration as supplied.",
+        "zh": "填写总词数；摘要≤250词、4–6关键词不重复题名；保原文中日韩字及音译。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Supply the short running head on the separate title page.",
+        "zh": "独立题页提供短题名。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "default": "Original article",
+      "label": {
+        "en": "Article category",
+        "zh": "文章类别"
+      },
+      "description": {
+        "en": "Scholarly research article in English.",
+        "zh": "英文研究论文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "diacritic-list",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

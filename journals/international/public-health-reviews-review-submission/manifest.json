@@ -1,0 +1,197 @@
+{
+  "id": "public-health-reviews-review-submission",
+  "name": {
+    "en": "Public Health Reviews Review",
+    "zh": "Public Health Reviews 综述投稿稿"
+  },
+  "description": {
+    "en": "Review submission for Public Health Reviews, with anonymous manuscript, figure captions, end tables and separate supplement.",
+    "zh": "适用于该刊综述投稿，含匿名主稿、尾表、图题及独立补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-health-reviews-review-submission/citation.csl",
+  "reference": {
+    "label": "Public Health Reviews Author Guidelines",
+    "url": "https://www.ssph-journal.org/journals/public-health-reviews/for-authors/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "en": "Anonymize manuscript and separate files for submission. Named copy is for checking; original artwork is supplied separately.",
+        "zh": "投稿稿与各分件应匿名。具名稿供核对；原图另交。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "supplement",
+        "field-statement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "field-statement": {
+          "en": "Contribution to the field",
+          "zh": "领域贡献说明"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多5个英文单词。",
+        "en": "Up to five words."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "正式主稿应保留行号；无障碍阅读副本可关闭。",
+        "en": "Keep continuous line numbers in the submission manuscript; switch off only for an accessible reading copy."
+      },
+      "default": true,
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "systematic",
+      "setup": true,
+      "label": {
+        "en": "Review type",
+        "zh": "综述类型"
+      },
+      "options": [
+        "systematic",
+        "review",
+        "narrative",
+        "mini",
+        "guidance"
+      ],
+      "optionLabels": {
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "narrative": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "mini": {
+          "en": "Mini Review",
+          "zh": "短综述"
+        },
+        "guidance": {
+          "en": "Guidance",
+          "zh": "指导性文章"
+        }
+      },
+      "description": {
+        "en": "Structured review abstract up to 180 words; narrative usually unstructured, mini review up to 120 words.",
+        "zh": "系统及普通综述180词结构摘要；叙述综述通常非结构，短综述120词。"
+      }
+    },
+    "figures_in_pdf": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "en": "Figures at end of PDF",
+        "zh": "文末附图"
+      },
+      "description": {
+        "en": "For a LaTeX-style submission PDF or checking; other submissions supply individual original anonymized artwork.",
+        "zh": "用于含图的LaTeX式投稿PDF或核对；其他投稿应单独交匿名原图。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "abbreviations",
+    "contribution-to-field",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-disclosure-blind",
+    "acknowledgements-blind"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  }
+}

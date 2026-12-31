@@ -151,7 +151,8 @@
         show enum:none
         show parbreak:none
         show pagebreak:none
-        pdf.artifact(body)
+        show image:none
+        body
       }else{body}
     }else{body}
   }

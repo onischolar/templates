@@ -1,0 +1,166 @@
+{
+  "id": "burlington-magazine-submission",
+  "name": {
+    "en": "Burlington Magazine Submission",
+    "zh": "Burlington Magazine 投稿稿"
+  },
+  "description": {
+    "en": "The Burlington Magazine article proposal and manuscript with house-style footnotes, source list and separate illustration document.",
+    "zh": "Burlington Magazine 投稿提案及主稿，本刊脚注、插图来源表及独立图集。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/burlington-magazine-submission/citation.csl",
+  "reference": {
+    "label": "The Burlington Magazine Submission and House Style",
+    "url": "https://burlington.org.uk/about-us/submit-an-article"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "proposal"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Separate illustration document preview",
+          "zh": "独立低分辨率图集预览"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "proposal": {
+          "en": "Pre-submission synopsis",
+          "zh": "预投稿提案"
+        }
+      },
+      "description": {
+        "en": "First send English synopsis ≤150 words and word count; formal editable text with footnotes/source list and separate low-res image file.",
+        "zh": "先交≤150词英文提案及词数；正式可编辑稿用脚注和图片来源表，低分图集另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles normally 3,000, max 5,000 words incl. notes; shorter notices ≤1,500. Footnotes for references only; appendix for transcriptions.",
+        "zh": "论文约3000词、最多5000（含注）；短札记≤1500。脚注用于引文，未刊文献转写入附录。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Optional brief title for author information.",
+        "zh": "作者信息可选短题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions",
+    "proposal"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

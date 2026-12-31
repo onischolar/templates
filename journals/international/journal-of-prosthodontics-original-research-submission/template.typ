@@ -16,7 +16,7 @@
   set par(leading:lead,spacing:lead,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading.where(level:1):h=>context if h.body not in ([Introduction],[INTRODUCTION],[introduction]){block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#upper(h.body)]))}
+  show heading.where(level:1):h=>context {block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#upper(h.body)]))}
   show heading.where(level:2).or(heading.where(level:3),heading.where(level:4),heading.where(level:5),heading.where(level:6)):h=>context block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#if h.level==2{h.body}else if h.level==3{text(weight:"regular",style:"italic",h.body)}else{text(weight:"regular",style:"italic",h.body)}]))
   set figure(gap:6pt)
   show figure.where(kind:image):set figure(supplement:[Figure])
@@ -129,6 +129,7 @@
     for a in authors{
       [#a.name#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(x=>x==u)+1)).join(","))}]
       if has(a.at("orcid",default:"")){[ — ORCID: #a.at("orcid")]}
+      if has(a.at("present_address",default:"")){footnote([Present address (#a.name): #a.present_address])}
       parbreak()
       pair([Email],a.at("email",default:""))
     }
@@ -156,8 +157,8 @@
       s("abstract")
       pair([Purpose],[#s(keys.at(0)) #s(keys.at(1))]);pair([Materials and Methods],s(keys.at(2)));pair([Results],s(keys.at(3)));pair([Conclusions],s(keys.at(4)))
     }
+    if has(g("trial_registration")){[(#g("trial_registration"))];parbreak()}
     pair([Keywords],meta.keywords_list.join("; "))
-    if has(g("trial_registration")){[(#g("trial_registration"))]}
   }
   let sections()={
     let body=s("body")

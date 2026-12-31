@@ -1,0 +1,130 @@
+{
+  "id": "current-anthropology-submission",
+  "name": {
+    "en": "Current Anthropology Research Manuscript",
+    "zh": "《当代人类学》研究论文投稿"
+  },
+  "description": {
+    "en": "Major articles and reports for Current Anthropology, with author-date references, sequential endnotes and separate image files.",
+    "zh": "适用于《当代人类学》长论文与研究报告，著者年份制、连续尾注、图件另交。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-anthropology-submission/citation.csl",
+  "reference": {
+    "label": "Current Anthropology Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/ca/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Major articles 6,000–10,000 words/12 illustrations; reports 3,000–5,000/4. Abstract ≤200. Original figures separate; final tables end pages.",
+        "zh": "长论文6000–10000词、图表至多12；报告3000–5000词、至多4；摘要至多200词。原图另交，录用表另页。"
+      },
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count including references, notes, figures and tables.",
+        "zh": "含文献、注释和图表的总字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-degree",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "figure-legends",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "response-to-reviewers"
+    ],
+    "privateFields": []
+  }
+}

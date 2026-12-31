@@ -1,0 +1,171 @@
+{
+  "id": "gender-and-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "name": {
+    "en": "Gender & History manuscript",
+    "zh": "Gender & History 投稿稿"
+  },
+  "description": {
+    "en": "For Gender & History research articles, with double-spaced text and Chicago 18 source endnotes, complete figure legends and separate files.",
+    "zh": "适用于 Gender & History 研究论文，全文双倍行距、Chicago 18尾注，图题清单及独立图表。"
+  },
+  "reference": {
+    "label": "Gender & History — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680424/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gender-and-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Initial submissions may include artwork; accepted manuscripts require separate artwork. Endnotes, no automatic bibliography.",
+        "zh": "初投稿图表可随文；接收稿图表分件。文献采用尾注，不另列自动书目。"
+      },
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure and table captions",
+          "zh": "图表题注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Manually entered references",
+          "zh": "手录参考文献"
+        },
+        "revision": {
+          "en": "Accepted manuscript, separate artwork",
+          "zh": "接收稿，图表分件"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Normally 10,000 words including notes; abstract 150–200 words, 4–8 keywords.",
+        "zh": "通常10000词含尾注；摘要150–200词，4–8个关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "author-biographies",
+    "author-current-position",
+    "table-legends",
+    "endnotes"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biographies",
+      "author-current-position"
+    ]
+  }
+}

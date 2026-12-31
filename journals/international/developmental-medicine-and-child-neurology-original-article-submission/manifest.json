@@ -1,0 +1,240 @@
+{
+  "id": "developmental-medicine-and-child-neurology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Developmental Medicine & Child Neurology 投稿稿",
+    "en": "Developmental Medicine & Child Neurology Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊原著及系统或范围综述，四段摘要、研究要点、参与经历声明和图文摘要。",
+    "en": "Original articles and systematic or scoping reviews with four-part abstract, key findings, lived experience and graphical abstract."
+  },
+  "reference": {
+    "label": "DMCN official Author Guidelines (November 2026)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14698749/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/developmental-medicine-and-child-neurology-original-article-submission/dmcn.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-appointments",
+    "abstract",
+    "abstract-aims",
+    "abstract-method",
+    "abstract-results",
+    "abstract-interpretation",
+    "what-this-paper-adds",
+    "abbreviations",
+    "body",
+    "lived-experience",
+    "protocol",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "online-appendix",
+    "supplementary",
+    "supplementary-references",
+    "supporting-caption",
+    "graphical-abstract",
+    "toc-summary",
+    "cover-letter",
+    "cover-authorship-confirmation",
+    "cover-data-access",
+    "response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "response",
+      "author-appointments",
+      "cover-authorship-confirmation",
+      "cover-data-access"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_name"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "graphical",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿文末含表、图题与短附录；图、图文摘要和仅在线补材另交。",
+        "en": "Main contains end tables, legends and short appendices; figures, graphical abstract and online-only supporting files separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在每位作者均确认无利益冲突时勾选。",
+        "en": "Select only if every author confirms absence of potential conflicts."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "systematic",
+        "scoping"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "scoping": {
+          "zh": "范围综述",
+          "en": "Scoping Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著3000词、30篇参考文献；三种均200词结构摘要、1–5要点、必有经历参与声明及图文摘要。",
+        "en": "Original ≤3000 words and 30 references. All three types use a 200-word abstract, 1–5 points, lived experience and graphical abstract."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "摘要页短题最多6词且原著不超过45字符，用作页脚。",
+        "en": "Running footer up to six words and no more than 45 characters for originals."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main-text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "引言起至讨论末，不含摘要、图表和文献。",
+        "en": "From the beginning of Introduction to the end of Discussion; exclude abstract, tables, figures and references."
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究组名称",
+        "en": "Study group name"
+      },
+      "description": {
+        "zh": "作者超过10名时填组名；题页列前9名及组名，其余成员列于致谢。",
+        "en": "For >10 authors, enter the group name. First nine and group appear on title; remaining members in Acknowledgements."
+      }
+    }
+  }
+}

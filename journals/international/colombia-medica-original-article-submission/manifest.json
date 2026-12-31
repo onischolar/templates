@@ -1,0 +1,265 @@
+{
+  "id": "colombia-medica-original-article-submission",
+  "name": {
+    "en": "Colombia Médica Original Article Submission",
+    "zh": "哥伦比亚医学原著投稿稿"
+  },
+  "description": {
+    "en": "Colombia Médica original research manuscripts, structured abstracts, author summary, numbered lines and tables after references.",
+    "zh": "哥伦比亚医学原著投稿：结构摘要、通俗摘要、连续行号及文献后表格。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/colombia-medica-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Colombia Médica Original Articles",
+    "url": "https://colombiamedica.univalle.edu.co/index.php/comedica/originalarticles"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "No fixed limit; typical 3,000–5,000 words excluding abstract, references and figures; at most six tables and figures combined.",
+        "zh": "无硬上限；通常3000–5000词，不含摘要、文献、图；图表合计≤6。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes title page, tables and legends; submit original artwork and signed official copyright/COI/CRediT forms separately.",
+        "zh": "主稿含题页、表及图题；另交原始图件及作者签署的官方版权、COI、CRediT表。"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "author-declaration",
+        "response"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "author-declaration": {
+          "zh": "独立作者声明",
+          "en": "Separate author declaration"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过50字符（含空格）。",
+        "en": "At most 50 characters, including spaces."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract words"
+      },
+      "description": {
+        "en": "≤250 words; Introduction, Methods, Results, Conclusions, optional Aim; 3–6 MeSH keywords. Author summary 150–200 words.",
+        "zh": "≤250词；引言、方法、结果、结论，可选目的；3–6词；通俗摘要150–200词。"
+      }
+    },
+    "table_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Tables and figures"
+      },
+      "description": {
+        "zh": "分别填写表格及图件数量。",
+        "en": "Enter the number of tables and figures separately."
+      }
+    },
+    "index_institution": {
+      "type": "string",
+      "label": {
+        "zh": "索引机构",
+        "en": "Indexing institution"
+      },
+      "description": {
+        "zh": "用于MEDLINE索引的研究机构或科室、城市、国家。",
+        "en": "Department or institution, city and country for MEDLINE indexing."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Original research article.",
+        "zh": "原始研究论文。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required on manuscript; turn off only for accessibility checking or review copy.",
+        "zh": "主稿必须开启；仅无障碍检查或核对时关闭。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "译文题名"
+      }
+    },
+    "keywords_translated": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-sources",
+    "abstract-summary",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "correspondence",
+    "prepublication-contact",
+    "author-credentials",
+    "author-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-declaration",
+    "supplementary",
+    "supplement",
+    "cover-letter",
+    "reviewer-response",
+    "acknowledgements-blind",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "abstract-background",
+    "abstract-translated",
+    "author-summary",
+    "funding-blind",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "index_institution"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "prepublication-contact",
+      "author-credentials",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-declaration",
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  },
+  "requires": "0.18.4"
+}

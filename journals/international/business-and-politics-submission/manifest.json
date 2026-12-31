@@ -1,0 +1,123 @@
+{
+  "id": "business-and-politics-submission",
+  "name": {
+    "en": "Business and Politics submission manuscript",
+    "zh": "《商业与政治》投稿稿"
+  },
+  "description": {
+    "en": "For Business and Politics articles, with anonymous main text, separate abstract and title, and author-date footnotes.",
+    "zh": "适用于《商业与政治》投稿，独立摘要与题名页、双匿名正文及作者年页下注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Business and Politics author guidelines",
+    "url": "https://www.cambridge.org/core/journals/business-and-politics/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/business-and-politics-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main text starts with Introduction. Enter abstract <200 words (article) or <80 (note) in the portal; export its separate copy.",
+        "zh": "正文始于引言；期刊系统另录摘要（研究稿<200词，短文<80词），可导出摘要副本。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "abstract",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "abstract": {
+          "en": "Abstract and keywords copy",
+          "zh": "摘要与关键词副本"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "notes",
+    "author-note",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-biography",
+    "contact-details",
+    "present-address",
+    "permissions",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-biography",
+      "contact-details",
+      "present-address",
+      "permissions",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

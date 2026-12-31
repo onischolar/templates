@@ -1,0 +1,298 @@
+{
+  "id": "journal-of-empirical-research-on-human-research-ethics-submission",
+  "name": {
+    "en": "Journal of Empirical Research on Human Research Ethics manuscript",
+    "zh": "《人类研究伦理实证研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research submissions with APA references, endnotes, separate figures and tables, and the three required practical sections.",
+    "zh": "研究稿，APA引文、尾注、独立图表、三项实践启示栏目。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Empirical Research on Human Research Ethics Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jre"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Research around 4,000 words, abstract up to 150 (older linked preparation guide says 120), 5–9 keywords; independent tables and figures.",
+        "zh": "研究稿约4000词，摘要现≤150词（旧链接写120），5–9关键词；图表另件。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "data-readme",
+        "cover",
+        "biography"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "data-readme": {
+          "zh": "独立数据复制说明",
+          "en": "Separate replication README"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "not-required": {
+          "zh": "确认无需伦理审批",
+          "en": "Confirm ethics approval not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注编号",
+        "en": "Table note markers"
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Arabic numerals"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      },
+      "description": {
+        "zh": "按所投期刊须知选择表注标记。",
+        "en": "Choose the table-note marker style specified by the journal."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Text only, excluding abstract, acknowledgements and references.",
+        "zh": "仅正文，排除摘要、致谢与参考文献。"
+      }
+    },
+    "author_fax": {
+      "type": "string",
+      "label": {
+        "en": "Author fax details",
+        "zh": "作者传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Author names and their fax numbers where required. This information is excluded from anonymous manuscripts.",
+        "zh": "按需填写具体作者及传真号；匿名时不印。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "description": "Running head up to 40 characters."
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数量"
+      },
+      "description": "Number of figures in the manuscript."
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Table count",
+        "zh": "表数量"
+      },
+      "description": "Number of tables in the manuscript."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "translated-keywords",
+    "trial-registration",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "replication-readme",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication",
+    "anonymous-data-availability",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "cover-letter",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "best-practices",
+    "research-agenda",
+    "educational-implications",
+    "notes",
+    "disclaimers",
+    "permissions",
+    "reviewer-nomination"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "ai-declaration",
+      "disclaimers",
+      "permissions",
+      "reviewer-nomination"
+    ],
+    "privateFields": [
+      "author_fax"
+    ]
+  },
+  "class": "article"
+}

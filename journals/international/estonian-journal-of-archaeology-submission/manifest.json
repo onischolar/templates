@@ -1,0 +1,194 @@
+{
+  "id": "estonian-journal-of-archaeology-submission",
+  "name": {
+    "en": "Estonian Journal of Archaeology manuscript",
+    "zh": "《Estonian Journal of Archaeology》论文投稿"
+  },
+  "description": {
+    "en": "English and German articles for Estonian Journal of Archaeology, with author-year citations, cover letter and Estonian summary.",
+    "zh": "适用于 Estonian Journal of Archaeology 英文与德文论文，著者年代引用、投稿信及爱沙尼亚语总结。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/estonian-journal-of-archaeology-submission/citation.csl",
+  "reference": {
+    "label": "Estonian Journal of Archaeology Author Guidelines",
+    "url": "https://kirj.ee/estonian-journal-of-archaeology-guidelines-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Covering letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Illustration captions",
+          "zh": "图题清单"
+        }
+      },
+      "description": {
+        "en": "Submit Word text plus complete PDF, covering letter, original artwork/table files and illustration captions.",
+        "zh": "提交Word正文、完整PDF、投稿信、图表原件及图题清单。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "default": "articles",
+      "label": {
+        "en": "Journal section",
+        "zh": "文章类别"
+      },
+      "options": [
+        "articles",
+        "review"
+      ],
+      "optionLabels": {
+        "articles": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Research manuscripts preferably within 30 double-spaced pages, including references, figures and summary.",
+        "zh": "研究稿通常不超过30双倍行距页，含参考文献、图表及总结。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Generally no more than 50 characters.",
+        "zh": "通常不超过50字符。"
+      }
+    },
+    "confirm_originality": {
+      "type": "boolean",
+      "label": {
+        "en": "Originality confirmed",
+        "zh": "原创性确认"
+      },
+      "default": false,
+      "description": {
+        "en": "All manuscript content is not under consideration or published elsewhere.",
+        "zh": "仅在属实时确认。"
+      }
+    },
+    "confirm_authors": {
+      "type": "boolean",
+      "label": {
+        "en": "All authors approve",
+        "zh": "作者同意"
+      },
+      "default": false,
+      "description": {
+        "en": "All authors have approved the manuscript and its submission.",
+        "zh": "仅在属实时确认。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm no conflict only if true; otherwise enter your declaration.",
+        "zh": "仅在属实时确认。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "summary",
+    "summary-en",
+    "summary-de",
+    "summary-et",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "publication-costs",
+    "supplementary-note",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind",
+    "suggested-reviewers",
+    "conflicts",
+    "conflicts-blind",
+    "preprint",
+    "ai-use",
+    "ai-use-blind",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "data-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "publication-costs",
+      "cover-letter",
+      "suggested-reviewers",
+      "conflicts",
+      "preprint",
+      "ai-use",
+      "author-contributions",
+      "contact-details",
+      "author-note",
+      "data-availability"
+    ]
+  }
+}

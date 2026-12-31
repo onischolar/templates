@@ -1,0 +1,300 @@
+{
+  "id": "personal-relationships-submission",
+  "name": {
+    "en": "Personal Relationships manuscript",
+    "zh": "《人际关系》投稿稿"
+  },
+  "description": {
+    "en": "Personal Relationships original research, reviews and brief reports, with APA7, relevance statement and end-positioned tables and figures.",
+    "zh": "适用于《人际关系》研究、综述及简报，APA7、研究意义声明及文末图表。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Personal Relationships author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14756811/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Original 9,000, Review 12,000, Brief 3,000 words including all. Abstract ≤200, 2–7 keywords; relevance statement ≤75 words below abstract.",
+        "zh": "研究9000、综述12000、简报3000词含全部内容。摘要≤200词、关键词2–7个、研究意义≤75词。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "data-readme",
+        "cover",
+        "biography"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "data-readme": {
+          "zh": "独立数据复制说明",
+          "en": "Separate replication README"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "not-required": {
+          "zh": "确认无需伦理审批",
+          "en": "Confirm ethics approval not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注编号",
+        "en": "Table note markers"
+      },
+      "default": "letter",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Arabic numerals"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      },
+      "description": {
+        "zh": "按所投期刊须知选择表注标记。",
+        "en": "Choose the table-note marker style specified by the journal."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the final manuscript word count according to the journal’s counting rules.",
+        "zh": "按照目标期刊的计数规则填写最终稿字数。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Fewer than 50 characters.",
+        "zh": "少于50个字符。"
+      }
+    },
+    "correspondence_home_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Home telephone",
+        "zh": "住宅电话"
+      },
+      "description": {
+        "en": "Corresponding author's optional contact details.",
+        "zh": "通讯作者联系资料。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author's optional contact details.",
+        "zh": "通讯作者联系资料。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "translated-keywords",
+    "trial-registration",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "replication-readme",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication",
+    "anonymous-data-availability",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "cover-letter",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "notes",
+    "trial-registration-blind",
+    "ai-declaration-blind",
+    "manuscript-history",
+    "permissions",
+    "statement-of-relevance",
+    "acknowledgements-blind",
+    "positionality",
+    "positionality-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "ai-declaration",
+      "trial-registration",
+      "manuscript-history",
+      "permissions",
+      "positionality"
+    ],
+    "privateFields": [
+      "author_fax",
+      "correspondence_home_phone",
+      "correspondence_fax"
+    ]
+  },
+  "class": "article"
+}

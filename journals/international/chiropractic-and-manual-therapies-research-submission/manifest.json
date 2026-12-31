@@ -1,0 +1,180 @@
+{
+  "id": "chiropractic-and-manual-therapies-research-submission",
+  "name": {
+    "zh": "《脊椎指压与手法治疗》研究论文修回稿",
+    "en": "Chiropractic & Manual Therapies Research Revision Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊普通研究论文修回稿，支持必需研究起止日期和独立修回清单。",
+    "en": "Revision research manuscripts for Chiropractic & Manual Therapies, with study dates and a separate revision checklist."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chiropractic-and-manual-therapies-research-submission/citation.csl",
+  "reference": {
+    "label": "Chiropractic & Manual Therapies 2026 manuscript revision checklist",
+    "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12998-026-00678-4/MediaObjects/12998_2026_678_MOESM1_ESM.pdf"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "结构摘要最多350词，含研究/数据起止日期。",
+        "en": "Structured abstract maximum 350 words, including study/data collection start and end dates."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "修回稿独立提交填写的编辑清单；研究起止日期在摘要和Methods同时显示。",
+        "en": "The filled revision checklist is a separate file. Study/data collection dates are repeated in the abstract and Methods."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "checklist"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "checklist": {
+          "zh": "修回清单",
+          "en": "Revision checklist"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": "List only inapplicable declaration headings, separated by semicolons. E.g. Consent for publication; Acknowledgements.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "declaration-of-generative-ai",
+    "anonymous-declaration-of-generative-ai",
+    "study-dates",
+    "anonymous-trial-registration",
+    "supplementary",
+    "revision-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "trial-registration",
+      "declaration-of-generative-ai",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "authors-information",
+      "revision-checklist",
+      "correspondence"
+    ]
+  },
+  "requires": "0.18.4"
+}

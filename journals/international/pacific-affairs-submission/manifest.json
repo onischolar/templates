@@ -1,0 +1,138 @@
+{
+  "id": "pacific-affairs-submission",
+  "name": {
+    "en": "Pacific Affairs Manuscript",
+    "zh": "《太平洋事务》论文投稿"
+  },
+  "description": {
+    "en": "Research articles and Perspectives for Pacific Affairs with Chicago 18 author-date references and explanatory footnotes.",
+    "zh": "适用于《太平洋事务》研究论文及观点文章，芝加哥18著者年份引文及解释性页下注。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pacific-affairs-submission/citation.csl",
+  "reference": {
+    "label": "Pacific Affairs Submission Guidelines and Style Guide",
+    "url": "https://pacificaffairs.ubc.ca/submissions/guidelines/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Research articles 8,000–9,000 words; Perspectives about 4,500, including references/notes; abstract 250 words and 5–8 keywords.",
+        "zh": "研究论文8000–9000词，观点文章约4500词（含书目、脚注）；摘要250词及5–8关键词。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Word count including notes and references, excluding title and abstract.",
+        "zh": "字数含脚注和书目，不含题名及摘要。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction",
+      "ai-methods",
+      "consent-participate"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

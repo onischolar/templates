@@ -1,0 +1,120 @@
+{
+  "id": "middle-east-policy-submission",
+  "name": {
+    "en": "Middle East Policy manuscript",
+    "zh": "《中东政策》投稿稿"
+  },
+  "description": {
+    "en": "Middle East Policy articles with Chicago footnotes, separate title page, end-of-text tables and independent figures and appendices.",
+    "zh": "适用于《中东政策》论文投稿，芝加哥文献脚注、独立题页、文末表格及单独图件与附录。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Middle East Policy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14754967/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "≤9,500 words incl notes; up to seven keywords. Figures and appendices separate; funding must also be entered in submission system.",
+        "zh": "全文≤9500词含注，≤7关键词；图、附录独立，资助还须在投稿系统填写。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters; appears on the separate title page.",
+        "zh": "少于40字符，显示在单独题页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "present-address"
+    ]
+  }
+}

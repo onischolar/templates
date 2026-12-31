@@ -1,0 +1,131 @@
+{
+  "id": "issues-in-educational-research-submission",
+  "name": {
+    "en": "Issues in Educational Research manuscript",
+    "zh": "Issues in Educational Research 投稿稿"
+  },
+  "description": {
+    "en": "Issues in Educational Research single-spaced manuscript and accepted revision, with inline artwork, endnotes and author biographies.",
+    "zh": "适用于 Issues in Educational Research 单倍行距投稿及录用修订稿，原位图表、尾注和作者简介。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Issues in Educational Research Notes for Authors",
+    "url": "https://www.iier.org.au/iier-submissions.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Single manuscript",
+          "zh": "单件投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Submit one named Word manuscript; the editor masks identity. Cover letter information belongs in the submission email.",
+        "zh": "单件具名Word稿，编辑部处理匿名；投稿信内容放在邮件正文。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "accepted"
+      ],
+      "optionLabels": {
+        "submission": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "accepted": {
+          "en": "Accepted revision",
+          "zh": "录用修订稿"
+        }
+      },
+      "description": {
+        "en": "Abstract 100–200 words; about 7,500 words excluding appendices; author biographies up to 50 words each.",
+        "zh": "摘要100–200词，全文约7500词不含附录，每位作者简介最多50词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

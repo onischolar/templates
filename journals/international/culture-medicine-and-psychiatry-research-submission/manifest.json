@@ -1,0 +1,167 @@
+{
+  "id": "culture-medicine-and-psychiatry-research-submission",
+  "name": {
+    "zh": "《文化、医学与精神病学》研究论文",
+    "en": "Culture, Medicine, and Psychiatry Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊社会科学、混合方法和档案研究原著及案例研究投稿。",
+    "en": "Social-science, mixed-methods, archival research and case studies for Culture, Medicine, and Psychiatry."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Culture, Medicine, and Psychiatry Submission Guidelines",
+    "url": "https://culturemedicinepsychiatry.com/submission-guidelines/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "匿名主稿不含身份信息；作者声明填入系统。单独导出作者资料及投稿信。",
+        "en": "Masked main excludes identities. Enter author details in the submission portal; export portal information and cover separately."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "投稿系统作者资料",
+          "en": "Portal author information"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original Research Article",
+      "setup": true,
+      "options": [
+        "Original Research Article",
+        "Clinical Case Study",
+        "Cultural Case Study"
+      ],
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "Original Research Article": {
+          "zh": "原创研究",
+          "en": "Original Research Article"
+        },
+        "Clinical Case Study": {
+          "zh": "临床案例",
+          "en": "Clinical Case Study"
+        },
+        "Cultural Case Study": {
+          "zh": "文化案例",
+          "en": "Cultural Case Study"
+        }
+      },
+      "description": {
+        "zh": "原著8000词（另加参考文献），临床案例8000，文化案例8500（含脚注与文献）。",
+        "en": "Research 8000 words plus references; clinical case 8000 and cultural case 8500 including footnotes and references."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Address"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "permission"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "code-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "permission"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  },
+  "class": "article"
+}

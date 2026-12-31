@@ -1,0 +1,153 @@
+{
+  "id": "phronesis-submission",
+  "name": {
+    "en": "Phronesis Submission",
+    "zh": "Phronesis 投稿稿"
+  },
+  "description": {
+    "en": "Phronesis ancient-philosophy articles with author-date references, native footnotes, wide margins, English abstract and anonymous review.",
+    "zh": "适用于 Phronesis 古代哲学论文，著者年代引文、页下注、宽页边、英文摘要与匿名审稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/phronesis-submission/citation.csl",
+  "reference": {
+    "label": "Phronesis Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/PHRO.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous manuscript and named title page; English abstract ≤100 words and 2–6 English keywords even for other manuscript languages.",
+        "zh": "匿名主稿及实名题页；非英文论文亦需英文摘要≤100词、英文关键词2–6。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Use Unicode Greek and Latin text; block quotes of ancient sources normally include original and translation. Embed all fonts.",
+        "zh": "用Unicode希腊文、拉丁文；古文块引用通常含原文及译文，须嵌入全部字体。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "Required English translation when the manuscript title is not in English.",
+        "zh": "非英语题名须提供英文译题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "sociological-forum-submission",
+  "name": {
+    "en": "Sociological Forum manuscript",
+    "zh": "Sociological Forum 投稿稿"
+  },
+  "description": {
+    "en": "For Sociological Forum research and review manuscripts, Chicago author–date references and initial/revised artwork handling.",
+    "zh": "适用于 Sociological Forum 研究及综述稿，Chicago作者年份引文及初投/修回图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociological-forum-submission/citation.csl",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15737861/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research/review up to 12,000 words, The Forum up to 2,000, all inclusive. Revised abstract up to 200 words and 3–6 keywords.",
+        "zh": "研究/综述≤12000词，论坛≤2000词，均含全稿。修回摘要≤200词，3–6关键词。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "setup": true,
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript",
+          "zh": "初投"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "返修"
+        }
+      },
+      "description": {
+        "en": "Initial may include artwork; revision requires each table and figure separately, with position markers in the manuscript.",
+        "zh": "初投可图表随文；修回每个图表另件，正文保留原位标识。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods"
+    ]
+  }
+}

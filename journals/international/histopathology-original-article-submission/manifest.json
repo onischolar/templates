@@ -1,0 +1,288 @@
+{
+  "id": "histopathology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Histopathology 原著投稿稿",
+    "en": "Histopathology Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊原著、短报及综述，含三段摘要、具体伦理和图文摘要。",
+    "en": "Original articles, short reports and reviews with journal-specific abstract, ethics and separate graphical abstract."
+  },
+  "reference": {
+    "label": "Histopathology official Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652559/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/histopathology-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-methods-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "permissions",
+    "permissions-blind",
+    "supporting-caption",
+    "graphical-abstract",
+    "cover-letter",
+    "response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "sponsor-role",
+      "permissions",
+      "cover-letter",
+      "response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone",
+      "ethics_reference",
+      "ethics_date"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "graphical",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "revision": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿文末列独立分页表及图题，图和图文摘要另交；修回表可另交。",
+        "en": "Main: end tables and figure legends; upload graphical abstract first and figures separately. Revision separates tables."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在每位作者均确认无利益冲突时勾选。",
+        "en": "Select only if every author confirms absence of potential conflicts."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短报",
+          "en": "Short Report"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著正文2500词；短报1500词、最多2图表；摘要≤250词，综述可非结构。",
+        "en": "Original text ≤2500 words; short reports ≤1500 and 2 displays; abstract ≤250, unstructured allowed for reviews."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名不超过50字符（含空格）。",
+        "en": "Maximum 50 characters including spaces."
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "通常最多两位共同第一作者，准确姓名用分号分隔。",
+        "en": "Normally up to two joint first authors; enter exact names separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main-text word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "引言起至讨论末，不含摘要、图表和文献。",
+        "en": "From the beginning of Introduction to the end of Discussion; exclude abstract, tables, figures and references."
+      }
+    },
+    "ethics_reference": {
+      "type": "string",
+      "label": {
+        "zh": "伦理批号",
+        "en": "Ethics reference"
+      },
+      "default": "",
+      "description": {
+        "zh": "实际伦理审批编号。如无需审批，请填写伦理声明说明情况。",
+        "en": "Actual committee approval reference; if approval was unnecessary explain in the ethics statement."
+      }
+    },
+    "ethics_date": {
+      "type": "string",
+      "label": {
+        "zh": "伦理批准日期",
+        "en": "Ethics approval date"
+      },
+      "default": ""
+    }
+  }
+}

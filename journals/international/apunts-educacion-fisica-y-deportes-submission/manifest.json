@@ -1,0 +1,179 @@
+{
+  "id": "apunts-educacion-fisica-y-deportes-submission",
+  "name": {
+    "en": "Apunts Educación Física y Deportes Submission",
+    "zh": "体育教育与运动期刊投稿稿"
+  },
+  "description": {
+    "en": "Apunts Physical Education and Sports research, scientific notes and review manuscripts in Spanish, Catalan or English; APA 7.",
+    "zh": "Apunts体育教育和运动期刊研究、科学短文及综述投稿，西语、加泰罗尼亚语或英文，APA7。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Apunts Publication Standards",
+    "url": "https://revista-apunts.com/normas-de-publicacion/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Title ≤15 words; abstract ≤250; ≤6 keywords; research/reviews ≤4000 words, 35 references; notes 1500 words, 20 references; ≤8 items.",
+        "zh": "题名≤15词、摘要≤250词、关键词≤6；研究综述4000词35文献；短文1500词20文献，图表≤8。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research, review, or scientific note (notes are in English only).",
+        "zh": "研究、综述或科学短文（仅英文）。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Journal section",
+        "zh": "投稿栏目"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for main manuscripts; disable only for checking copies.",
+        "zh": "主稿必须连续行号，只有核对稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "translated-manuscript",
+    "acknowledgements-blind",
+    "funding-blind",
+    "researcher-identifiers",
+    "originality",
+    "previous-publication",
+    "simultaneous-review",
+    "author-approval",
+    "copyright-transfer"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "researcher-identifiers",
+      "originality",
+      "previous-publication",
+      "simultaneous-review",
+      "author-approval",
+      "copyright-transfer"
+    ]
+  }
+}

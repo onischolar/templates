@@ -1,0 +1,163 @@
+{
+  "id": "laboratory-investigation-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Laboratory Investigation Research Article Manuscript",
+    "zh": "《Laboratory Investigation》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Laboratory Investigation, with four-part abstract, integrated initial figures/tables and independent artwork options.",
+    "zh": "适用于《Laboratory Investigation》原创研究，含四段摘要、初稿随文图表及独立图件。"
+  },
+  "reference": {
+    "label": "Laboratory Investigation Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/laboratory-investigation/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/laboratory-investigation-research-article-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial manuscript includes inline artwork and supplements. Separate-artwork manuscript and individual supplemental files are available.",
+        "zh": "初稿含随文图表及补材；亦可选择独立图表主稿及各补充文件。"
+      },
+      "options": [
+        "main",
+        "separate-main",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "highlights",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Initial manuscript (all content)",
+          "zh": "完整初投稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "separate-main": {
+          "en": "Manuscript with separate artwork",
+          "zh": "图表另件主稿"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
+        },
+        "disclosure": {
+          "en": "Detailed disclosures",
+          "zh": "详细利益披露"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Author-confirmed absence of conflicts; leave off if disclosures are needed.",
+        "zh": "仅在作者确认没有冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无经费支持"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no financial support.",
+        "zh": "仅作者确认没有经费支持时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "consortium-members",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends",
+    "highlights",
+    "cover-letter",
+    "approval-confirmation",
+    "submission-status",
+    "detailed-disclosures"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "acknowledgements",
+      "consortium-members",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "approval-confirmation",
+      "submission-status",
+      "detailed-disclosures"
+    ]
+  }
+}

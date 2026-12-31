@@ -1,0 +1,163 @@
+{
+  "id": "southern-california-law-review-submission",
+  "name": {
+    "en": "Southern California Law Review manuscript",
+    "zh": "《南加州法律评论》投稿稿"
+  },
+  "description": {
+    "en": "Southern California Law Review articles and Postscript contributions, using Bluebook legal notes and separate curriculum vitae.",
+    "zh": "适用于 Southern California Law Review 论文与 Postscript 稿，Bluebook脚注和独立简历。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Current SCLR submission requirements",
+    "url": "https://southerncalifornialawreview.com/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "cv"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人简历"
+        }
+      },
+      "description": {
+        "en": "Submit a Word manuscript via Scholastica; exceptional email submissions include CV. Postscript also requires cited source files in a ZIP.",
+        "zh": "Scholastica交Word稿；特殊邮件投稿附简历。Postscript另交引用资料原件ZIP。"
+      },
+      "setup": true
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类别"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "postscript"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "postscript": {
+          "en": "Postscript",
+          "zh": "Postscript短文"
+        }
+      },
+      "description": {
+        "en": "Articles preferably below 35,000 words including footnotes; Postscript below 2,000 words. Bluebook 22 required.",
+        "zh": "论文宜少于35000词含脚注；Postscript少于2000词，要求Bluebook第22版。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including footnotes.",
+        "zh": "总字数含脚注。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": false,
+      "description": {
+        "en": "Recommended for student manuscripts.",
+        "zh": "学生稿建议列目录。"
+      }
+    }
+  },
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "biography",
+    "cover-letter",
+    "cover-letter-blind",
+    "curriculum-vitae"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note",
+      "biography",
+      "cover-letter",
+      "curriculum-vitae"
+    ]
+  }
+}

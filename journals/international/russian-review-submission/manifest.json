@@ -1,0 +1,162 @@
+{
+  "id": "russian-review-submission",
+  "name": {
+    "en": "The Russian Review Submission",
+    "zh": "俄罗斯研究评论投稿稿"
+  },
+  "description": {
+    "en": "The Russian Review research manuscripts with modified Chicago footnotes and separate detailed author title page.",
+    "zh": "俄罗斯研究评论投稿：本刊脚注与独立具名详细题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/russian-review-submission/citation.csl",
+  "reference": {
+    "label": "The Russian Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679434/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Original figure preview",
+          "zh": "独立图件预览"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous main with abstract ≤250 words and embedded images; separate title page with each author's bio, ORCID and discipline.",
+        "zh": "匿名主稿，摘要≤250词、图原位；具名题页附各作者简介、ORCID及学科。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles target 9,000 words, including abstract, notes, figure captions and tables.",
+        "zh": "正文目标9000词（含摘要、脚注、图题和表格）。"
+      }
+    },
+    "disciplines": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Disciplines",
+        "zh": "学科"
+      },
+      "description": {
+        "en": "Enter the research discipline or disciplines on the separate author title page.",
+        "zh": "在独立具名题页填写一个或多个研究学科。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": [
+      "disciplines"
+    ]
+  }
+}

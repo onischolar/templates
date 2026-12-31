@@ -1,0 +1,226 @@
+{
+  "id": "seminars-in-thrombosis-and-hemostasis-submission",
+  "name": {
+    "en": "Seminars in Thrombosis and Hemostasis Manuscript",
+    "zh": "Seminars in Thrombosis and Hemostasis 投稿稿"
+  },
+  "description": {
+    "en": "Original and review articles for Seminars in Thrombosis and Hemostasis; initial and revised submission files.",
+    "zh": "适用于该刊原创及综述论文，支持初稿与返修分件。"
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/seminars-in-thrombosis-and-hemostasis-submission/citation.csl",
+  "reference": {
+    "label": "Current official author instructions (13 pages)",
+    "url": "https://cdn.sanity.io/files/8egl0zzn/production/54fd8274729bda2b7d371124c1c9049793edd267.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "description": {
+        "en": "Initial complete includes all content. Revised main includes title page, end figure legends and tables; original figures separate.",
+        "zh": "初投稿含全文；返修主稿含题页、文末图题和表，原图另交。"
+      },
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "supplement",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Revised main manuscript",
+          "zh": "返修主稿"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "en": "Initial / complete manuscript",
+          "zh": "初投完整稿"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Original ≤6,000 words; Review ≤7,000. Both have plain abstract ≤250 words and 3–5 keywords.",
+        "zh": "原著≤6000词；综述≤7000词；均非结构摘要≤250词，3–5关键词。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "适用时填写注册机构、编号及链接。",
+        "en": "Registry, identifier and URL if applicable."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在全体作者确认没有利益冲突时勾选。",
+        "en": "Select only if all authors confirm they have no conflicts to declare."
+      }
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding author degree"
+      }
+    },
+    "correspondence_position": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者职务",
+        "en": "Corresponding author position"
+      }
+    },
+    "correspondence_department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者部门",
+        "en": "Corresponding author department"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No generative AI used",
+        "zh": "未使用生成式AI"
+      },
+      "description": {
+        "en": "Select only if the authors confirm this statement; otherwise enter the actual AI use declaration.",
+        "zh": "作者确认未使用时勾选；否则填写实际AI声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "author-details",
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "video-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_degree",
+      "correspondence_position",
+      "correspondence_department",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "author-details",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "die-rehabilitation-original-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "de-DE",
+  "name": {
+    "zh": "《康复》原著及综述",
+    "en": "Die Rehabilitation Original and Review Articles"
+  },
+  "description": {
+    "zh": "适用于Die Rehabilitation德语或英语原著及综述投稿，支持双语元数据和独立图表。",
+    "en": "German or English research and review manuscripts for Die Rehabilitation with bilingual metadata and separate figures and tables."
+  },
+  "reference": {
+    "label": "Die Rehabilitation – Autorenrichtlinien",
+    "url": "https://connect.thieme.com/en/journals/die-rehabilitation/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/die-rehabilitation-original-review-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "cover-letter",
+    "reviewer-response",
+    "abstract-translated",
+    "abstract-background-translated",
+    "abstract-methods-translated",
+    "abstract-results-translated",
+    "abstract-conclusions-translated",
+    "key-message"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "phone"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "zh": "原著或综述含参考文献3–3.5万字符，图表共4件，原著30条参考文献。",
+        "en": "30,000–35,000 characters including references; 4 figures/tables. Original articles: no more than 30 references."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "first-page",
+        "figures",
+        "tables",
+        "figure-legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "first-page": {
+          "zh": "双语元数据及附信",
+          "en": "Bilingual portal metadata and cover"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figure-legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "zh": "匿名主稿不含题名和摘要，双语元数据用于投稿系统，图表原件独立交。",
+        "en": "Anonymous main excludes title and abstract; use the bilingual front page for portal fields. Original artwork is submitted separately."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字符数（含空格）",
+        "en": "Characters incl. spaces"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence phone",
+        "zh": "通讯电话"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": false,
+      "description": {
+        "zh": "如编辑要求，可选连续行号。",
+        "en": "Optional continuous line numbering if requested by the editor."
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "default": "de",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Title in other language"
+      },
+      "description": {
+        "zh": "德英题名各最多200字符。",
+        "en": "Provide the other-language title; maximum 200 characters in each language."
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Keywords in other language"
+      },
+      "description": {
+        "zh": "德英各3–6个关键词。",
+        "en": "Provide 3–6 keywords in each language."
+      }
+    }
+  }
+}

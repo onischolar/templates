@@ -1,0 +1,212 @@
+{
+  "id": "journal-of-traumatic-stress-submission",
+  "name": {
+    "en": "Journal of Traumatic Stress Manuscript",
+    "zh": "《创伤应激杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews and brief reports for Journal of Traumatic Stress, following its APA manuscript style.",
+    "zh": "适用于《创伤应激杂志》研究、综述与简报，APA投稿格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Traumatic Stress Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15736598/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Separate title page, figures, appendix and supporting information are available. Use the software anonymous switch for peer review.",
+        "zh": "提供独立题名页、图件、附录和补材；双盲评审由软件匿名开关控制。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "appendix",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "appendix": {
+          "en": "Appendix",
+          "zh": "独立附录"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写少于40字符的短题。",
+        "en": "Running title shorter than 40 characters."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "tail-tables",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-figures",
+        "separate-all",
+        "tail-tables"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        },
+        "tail-tables": {
+          "zh": "文末逐页表格、独立图件",
+          "en": "Tables after references, separate figures"
+        }
+      },
+      "description": {
+        "en": "Journal style: tables after references and figures separate. Free-format initial submission may embed artwork.",
+        "zh": "期刊格式：文献后逐页表格，图件另交；自由格式初稿可随文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplement-legends",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration",
+      "consent",
+      "permission",
+      "author-note"
+    ]
+  }
+}

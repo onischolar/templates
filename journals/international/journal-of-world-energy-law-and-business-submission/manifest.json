@@ -1,0 +1,153 @@
+{
+  "id": "journal-of-world-energy-law-and-business-submission",
+  "name": {
+    "en": "Journal of World Energy Law & Business Manuscript",
+    "zh": "《世界能源法与商业期刊》论文投稿"
+  },
+  "description": {
+    "en": "Journal of World Energy Law & Business articles and briefs, with OSCOLA notes, artwork and individual table sheets.",
+    "zh": "适用于《世界能源法与商业期刊》论文及简报投稿，OSCOLA脚注、独立原图和单独表页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-world-energy-law-and-business-submission/citation.csl",
+  "reference": {
+    "label": "Journal of World Energy Law & Business Author Guidelines",
+    "url": "https://academic.oup.com/JWELB/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        },
+        "tables": {
+          "en": "Separate table sheets",
+          "zh": "独立表页"
+        }
+      },
+      "description": {
+        "en": "Word/RTF submission; illustrations are separate, captions and Alt text in manuscript; each table on its own sheet.",
+        "zh": "Word/RTF投稿；插图独立提交，主稿保留图题与替代文字；每表独页。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "default": "articles",
+      "label": {
+        "en": "Journal section",
+        "zh": "文章类别"
+      },
+      "options": [
+        "articles",
+        "briefs"
+      ],
+      "optionLabels": {
+        "articles": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "briefs": {
+          "en": "Brief",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Articles typically 4,000–8,000 words, abstract ≤200; briefs up to 2,000 words, abstract ≤100.",
+        "zh": "论文通常4000–8000词、摘要≤200；简报至2000词、摘要≤100。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words, including footnotes.",
+        "zh": "总字数，含脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "data-references",
+    "biography",
+    "important-publications",
+    "website-references",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "biography",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

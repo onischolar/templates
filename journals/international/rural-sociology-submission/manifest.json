@@ -1,0 +1,163 @@
+{
+  "id": "rural-sociology-submission",
+  "name": {
+    "en": "Rural Sociology research manuscript",
+    "zh": "《农村社会学》投稿稿"
+  },
+  "description": {
+    "en": "For Rural Sociology research articles and research notes, with ASA references, anonymous review and revision artwork files.",
+    "zh": "适用于《农村社会学》研究稿、研究短文，ASA引文、匿名审核及修回图表分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Rural Sociology author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15490831/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rural-sociology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Research ≤8,000 body words/9,500 total; research notes ≤4,000 total. Up to seven keywords.",
+        "zh": "研究正文≤8000词、总≤9500词；研究短文总≤4000词。关键词≤7个。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "appendix",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "default": "initial",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial (inline figures and tables)",
+          "zh": "初投（图表随稿）"
+        },
+        "revision": {
+          "en": "Revision (separate figures and tables)",
+          "zh": "修回（独立图表）"
+        }
+      },
+      "description": {
+        "en": "ASA references in both stages; initial permits consistent free format. Revision supplies separate figures/tables and captions.",
+        "zh": "两阶段均用ASA；初投允许一致的自由格式，修回图表及图题分别提交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "notes",
+    "author-note",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "author-biography",
+    "contact-details",
+    "present-address",
+    "permissions",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "ai-methods",
+      "data-availability",
+      "author-note",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-biography",
+      "contact-details",
+      "present-address",
+      "permissions",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "the-reading-teacher-submission",
+  "name": {
+    "en": "The Reading Teacher manuscript",
+    "zh": "The Reading Teacher 投稿稿"
+  },
+  "description": {
+    "en": "The Reading Teacher research-in-action and classroom-practice manuscripts, with Chicago author-date citations and separate title page.",
+    "zh": "适用于 The Reading Teacher 研究实践与教学实践投稿，芝加哥作者年引文及独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "The Reading Teacher Author Guidelines",
+    "url": "https://ila.onlinelibrary.wiley.com/hub/journal/19362714/author-guidelines.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "figures",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Separate title page; anonymized main file includes figures and tables. Use author-written anonymous citation placeholders where needed.",
+        "zh": "独立题页，匿名主稿含图表；可能暴露身份的自引由作者改用匿名占位。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "practice"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research in Action",
+          "zh": "研究实践"
+        },
+        "practice": {
+          "en": "Teaching and Learning in Practice",
+          "zh": "教学实践"
+        }
+      },
+      "description": {
+        "en": "Research in Action: 4,000–6,000 words. Teaching and Learning in Practice: 1,500–2,500, including references.",
+        "zh": "研究实践4000–6000词；教学实践1500–2500词，含参考。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

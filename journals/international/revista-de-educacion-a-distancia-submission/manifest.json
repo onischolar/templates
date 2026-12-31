@@ -1,0 +1,153 @@
+{
+  "id": "revista-de-educacion-a-distancia-submission",
+  "name": {
+    "en": "Revista de Educación a Distancia (RED) manuscript",
+    "zh": "《远程教育杂志》研究稿"
+  },
+  "description": {
+    "en": "For Revista de Educación a Distancia (RED) research manuscripts in Spanish or English, with bilingual abstracts and APA 7.",
+    "zh": "适用于《远程教育杂志》西语或英语研究稿，双语摘要及APA7参考文献。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "RED Author Guidelines",
+    "url": "https://revistas.um.es/red/information/authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "10–35 pages (at least 10 or fraction per author); bilingual abstracts ≤200 words, 3–5 keywords each. Submit DOCX.",
+        "zh": "10–35页（每作者至少10页或余数），双语摘要≤200词，各3–5关键词。提交DOCX。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript completion date",
+        "zh": "定稿日期"
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short footer title",
+        "zh": "页脚短题名"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

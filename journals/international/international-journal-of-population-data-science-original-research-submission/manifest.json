@@ -1,0 +1,274 @@
+{
+  "id": "international-journal-of-population-data-science-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "International Journal of Population Data Science 原著",
+    "en": "International Journal of Population Data Science Original Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IJPDS 原著投稿，包含五段摘要、必要声明及正文图表。",
+    "en": "IJPDS original research manuscripts, with the five-part abstract, required declarations and embedded artwork."
+  },
+  "reference": {
+    "label": "IJPDS Author Guidelines",
+    "url": "https://ijpds.org/index.php/ijpds/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-population-data-science-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留图表；补充附录可独立，完整稿供核对。",
+        "en": "Main includes figures and tables; supplementary appendices may be exported separately. Complete copy for checking."
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "conflict",
+        "checklist"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "conflict": {
+          "en": "Declaration draft",
+          "zh": "利益冲突声明草稿"
+        },
+        "checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写实际正文词数，按稿件类型限制。",
+        "en": "Enter the actual main-text word count for this article type."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记名称、网址和注册号。",
+        "en": "Name and URL of registry and registration number, if applicable."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required in submission manuscripts; disable only for internal checking.",
+        "zh": "投稿主稿必须；仅内部核对可关闭。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the authors confirm no funding was received.",
+        "zh": "仅在作者确认无资助时勾选。"
+      }
+    },
+    "art_position": {
+      "type": "string",
+      "default": "inline",
+      "options": [
+        "inline",
+        "tail"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文原位",
+          "en": "Embedded in text"
+        },
+        "tail": {
+          "zh": "参考文献后",
+          "en": "At manuscript end"
+        }
+      },
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork placement"
+      },
+      "description": {
+        "zh": "详细作者指南要求正文原位；投稿检查表要求尾部时可选。",
+        "en": "Detailed author instructions require embedded artwork; tail option addresses the submission checklist wording."
+      },
+      "setup": true
+    },
+    "no_ai": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "未用生成式AI",
+        "en": "No generative AI use"
+      },
+      "description": {
+        "zh": "仅作者确认确实未使用时勾选。",
+        "en": "Select only if authors confirm no generative AI tools were used."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "abbreviations",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "appendix-summary",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "reporting-checklist",
+    "declaration-detail"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "fax",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "consent-participate",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "declaration-detail"
+    ]
+  }
+}

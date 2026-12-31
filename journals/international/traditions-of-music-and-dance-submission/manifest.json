@@ -1,0 +1,166 @@
+{
+  "id": "traditions-of-music-and-dance-submission",
+  "name": {
+    "en": "Traditions of Music and Dance Manuscript",
+    "zh": "Traditions of Music and Dance 投稿稿"
+  },
+  "description": {
+    "en": "Traditions of Music and Dance (formerly Yearbook for Traditional Music) articles with unified figure numbering and author-date references.",
+    "zh": "适用于 Traditions of Music and Dance（原Yearbook）论文，图表统一编号及作者年引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/traditions-of-music-and-dance-submission/citation.csl",
+  "reference": {
+    "label": "Traditions of Music and Dance Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/traditions-of-music-and-dance/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "glossary"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "glossary": {
+          "en": "Glossary",
+          "zh": "术语表"
+        }
+      },
+      "description": {
+        "en": "Title page includes competing interests; figures and tables all share one sequence. Original artwork and glossary are separate.",
+        "zh": "题页含利益声明；图表统一序列，原图及术语表另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "≤10,000 words including notes and refs; English abstract <100 words, optional local-language abstract ≤200; bio ≤70.",
+        "zh": "≤10000词含注与参；英文摘要<100词，本国语言摘要≤200；简介≤70词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have no relevant competing interests.",
+        "zh": "仅当所有作者均无应披露的利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-local",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "music-examples",
+    "acknowledgements",
+    "funding",
+    "biography",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "multimedia-sources",
+    "ethnographic-interviews",
+    "glossary",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

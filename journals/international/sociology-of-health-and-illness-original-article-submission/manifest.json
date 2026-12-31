@@ -1,0 +1,163 @@
+{
+  "id": "sociology-of-health-and-illness-original-article-submission",
+  "name": {
+    "en": "Sociology of Health & Illness Original Article",
+    "zh": "Sociology of Health & Illness 原著投稿"
+  },
+  "description": {
+    "en": "Original articles for Sociology of Health & Illness, with anonymous review, Harvard references and endnotes.",
+    "zh": "适用于 Sociology of Health & Illness 原著，双盲审稿、Harvard引文及尾注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociology-of-health-and-illness-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Current Wiley Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679566/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "title",
+        "cover",
+        "supplement",
+        "tables",
+        "legends"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Anonymous main for review; named title contains ethics, CRediT and all declarations. Authors must anonymize identifying self-citations.",
+        "zh": "匿名主稿送审；具名题页含伦理、作者贡献及声明。本人负责匿名自引。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main-body count including notes, bibliography and 250 words per half-page figure or table; maximum 9000 for original articles.",
+        "zh": "原著上限9000词，含注释、参考文献及每半页图表折合250词。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract must be 100–200 words; enter actual count.",
+        "zh": "摘要100–200词，填实际词数。"
+      }
+    },
+    "revision_status": {
+      "type": "string",
+      "label": {
+        "en": "Resubmission / manuscript ID",
+        "zh": "再投稿／编号"
+      },
+      "default": "",
+      "description": {
+        "en": "State whether resubmission; if yes, give previous manuscript ID.",
+        "zh": "填写是否再投稿；如是请填原稿编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "permission",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "permission",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "revision_status"
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "utilitas-author-date-submission",
+  "name": {
+    "en": "Utilitas Initial Submission",
+    "zh": "Utilitas 初投稿"
+  },
+  "description": {
+    "en": "Utilitas initial articles, replies and reviews with author-date references, anonymous main text and separate named title page.",
+    "zh": "适用于 Utilitas 初投论文、回复和书评，著者年代体、匿名主稿与实名题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/utilitas-author-date-submission/citation.csl",
+  "reference": {
+    "label": "Utilitas Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/utilitas/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised review manuscript",
+          "zh": "外审修回稿（非接收稿）"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial submissions permit any standard reference system. Accepted papers need the journal’s MHRA style. Abstract ≤150 words.",
+        "zh": "初投引文体系自由；接收后须按本刊MHRA规范调整。摘要≤150词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles ≤10,000 words (higher standard over 8,000); replies ≤4,500 including notes. Corresponding author ORCID in submission.",
+        "zh": "论文≤10000词（8000以上从严）；回复≤4500词含注；投稿系统填ORCID。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "setup": true,
+      "default": "inline",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "正文原位"
+        },
+        "separate": {
+          "en": "Separate complex artwork",
+          "zh": "复杂图件另交"
+        }
+      },
+      "description": {
+        "en": "Keep normal diagrams in the manuscript. For complex artwork, submit original high-resolution TIFF/EPS separately.",
+        "zh": "普通图表正文原位，复杂插图选独立并另交高清TIFF/EPS原件。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors declare no competing interests; otherwise enter the declaration.",
+        "zh": "所有作者均声明无竞争利益时选择，否则填写利益声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "options": [
+        "article",
+        "reply",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "reply": {
+          "en": "Reply",
+          "zh": "回复"
+        },
+        "review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      }
+    },
+    "section_numbering": {
+      "type": "string",
+      "default": "none",
+      "label": {
+        "en": "Heading numbering",
+        "zh": "标题编号"
+      },
+      "options": [
+        "none",
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "none": {
+          "en": "Unnumbered",
+          "zh": "不编号"
+        },
+        "arabic": {
+          "en": "Arabic",
+          "zh": "阿拉伯数字"
+        },
+        "roman": {
+          "en": "Roman",
+          "zh": "罗马数字"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "reviewed-work",
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "no_competing_interests"
+    ]
+  }
+}

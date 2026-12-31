@@ -1,0 +1,145 @@
+{
+  "id": "icsid-review-submission",
+  "name": {
+    "en": "ICSID Review manuscript",
+    "zh": "《ICSID Review》论文投稿"
+  },
+  "description": {
+    "en": "Articles, notes and case comments for ICSID Review, with OSCOLA 4 notes and anonymous review.",
+    "zh": "适用于 ICSID Review 论文、札记和案例评论，OSCOLA第4版脚注及匿名评审。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/icsid-review-submission/citation.csl",
+  "reference": {
+    "label": "ICSID Review Instructions to Authors",
+    "url": "https://academic.oup.com/icsidreview/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        }
+      },
+      "description": {
+        "en": "Word/RTF submission; anonymous manuscript omits author identity. Figures need separate originals and Alt text.",
+        "zh": "Word/RTF投稿；匿名主稿隐藏姓名，插图须另交原件并填写替代文字。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "default": "articles",
+      "label": {
+        "en": "Journal section",
+        "zh": "文章类别"
+      },
+      "options": [
+        "articles",
+        "notes",
+        "case-comments"
+      ],
+      "optionLabels": {
+        "articles": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "notes": {
+          "en": "Note",
+          "zh": "札记"
+        },
+        "case-comments": {
+          "en": "Case comment",
+          "zh": "案例评论"
+        }
+      },
+      "description": {
+        "en": "Article: 7,500–12,000 words and abstract ≤200. Note ≤7,500; case comment ≤2,500. Notes are excluded from limits.",
+        "zh": "论文7500–12000词摘要≤200，札记≤7500，案例评论≤2500；不计脚注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count excluding footnotes.",
+        "zh": "不含脚注的字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "disputes-involvement",
+    "disputes-involvement-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "data-references",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "disputes-involvement",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

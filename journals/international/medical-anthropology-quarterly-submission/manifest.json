@@ -1,0 +1,142 @@
+{
+  "id": "medical-anthropology-quarterly-submission",
+  "name": {
+    "en": "Medical Anthropology Quarterly Research Manuscript",
+    "zh": "《医学人类学季刊》研究论文投稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Medical Anthropology Quarterly with separate title and abstract pages, endnotes, and end artwork.",
+    "zh": "适用于《医学人类学季刊》研究稿与综述，独立题页摘要页、尾注及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-anthropology-quarterly-submission/citation.csl",
+  "reference": {
+    "label": "Medical Anthropology Quarterly Information for Authors",
+    "url": "https://medanthro.net/maq-journal/information-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Up to 8,500 words incl. abstract, notes, references and artwork. Abstract ≤150 words and 3–5 keywords; images separate.",
+        "zh": "全文至多8500词（含摘要、尾注、文献和图表），摘要150词以内、3–5关键词，原图另交。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count including references, notes, figures and tables.",
+        "zh": "含文献、注释和图表的总字数。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to 50 characters including spaces.",
+        "zh": "最多50字符，含空格。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-degree",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "figure-legends",
+    "response-to-reviewers",
+    "supplementary-material-list",
+    "suggested-reviewers",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "response-to-reviewers",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ],
+    "privateFields": []
+  }
+}

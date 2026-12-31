@@ -1,0 +1,205 @@
+{
+  "id": "archaeology-in-oceania-submission",
+  "name": {
+    "en": "Archaeology in Oceania manuscript",
+    "zh": "《大洋洲考古》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and reports for Archaeology in Oceania, with English/French abstracts, APA 7 and separate revision artwork.",
+    "zh": "适用于 Archaeology in Oceania 研究稿，含英法摘要、APA7引文和返修图表分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Archaeology in Oceania manuscript Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18344453/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "revision",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "返修主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        }
+      },
+      "description": {
+        "en": "Use the appropriate manuscript and separate files; upload original artwork to the journal.",
+        "zh": "按期刊要求选择稿件、分件并提交原图。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if true.",
+        "zh": "仅属实时确认。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "research-report",
+        "comment",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "research-report": {
+          "en": "Research report",
+          "zh": "研究报告"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Abstract limits: articles 200 words; reports 150; comments 100; no abstract required for book reviews.",
+        "zh": "摘要字数：论文200、报告150、评论100；书评可不填。"
+      }
+    },
+    "confirm_originality": {
+      "type": "boolean",
+      "label": {
+        "en": "Original submission",
+        "zh": "原创投稿确认"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if true.",
+        "zh": "仅属实时确认。"
+      }
+    },
+    "confirm_authors": {
+      "type": "boolean",
+      "label": {
+        "en": "All authors approve",
+        "zh": "全体作者同意"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if true.",
+        "zh": "仅属实时确认。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "consent",
+    "consent-blind",
+    "data-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

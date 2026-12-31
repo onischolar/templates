@@ -14,7 +14,7 @@
   let mode=g("document_part",d:"complete")
   let type-name=g("article_type",d:"original")
   let article=("original":"Original Article","review":"Review Article","letter":"Letter to the Editor","editorial":"Editorial","commentary":"Commentary","guideline":"Clinical Practice Guideline","consensus":"Consensus Statement","brief":"Brief Communication","technique":"How I do it").at(type-name,default:"Original Article")
-  let named=not meta.is_blind and mode in ("complete","title","unblinded","main")
+  let named=not meta.is_blind and mode in ("complete","title","unblinded","main","cover-letter")
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
@@ -105,13 +105,29 @@
     pdf.artifact([#metadata((kind:f.kind,n:f.counter.at(f.location()).first(),numbering:f.numbering,supplement:f.supplement,body:d.body,title:d.title,translated:d.translated,note:d.note,footnotes:d.footnotes))<asian-art>])
   }
   let raw-data(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<asian-art>])
+  let notes-of(c)=if c==none{()}else if c.func()==footnote{(c.body,)}else{c.at("children",default:()).map(notes-of).flatten()+notes-of(c.at("body",default:none))}
+  let table-notes(body,note:none)={
+    let notes=notes-of(body)
+    {
+      counter("annals-table-notes").update(0)
+      show footnote:f=>{
+        counter("annals-table-notes").step()
+        context{[#super(numbering("a",counter("annals-table-notes").get().first()))#metadata(f.location())<annals-table-note-source>]}
+      }
+      body
+    }
+    if notes.len()>0 {counter(footnote).update(n=>calc.max(0,n - notes.len()))}
+    if note!=none{block(above:5pt,note)}
+    for (i,n) in notes.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #n])}
+  }
+  show:oni-figures.with(layout:p=>if p.kind==table{p.words;p.captions;table-notes(p.body,note:p.note);p.footnotes}else{oni-figure-layout(p)})
   let draw-art(item, legends:false)={
     let caption=if item.n!=none and item.numbering!=none {block(width:100%,above:6pt,below:5pt,sticky:item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
     if item.kind==table and not legends {caption}
-    if not legends {if item.kind==table {item.body} else {align(center,item.body)}}
+    if not legends {if item.kind==table {table-notes(item.body,note:item.note)} else {align(center,item.body)}}
     if item.kind==image {caption}
     if item.translated!=none {block(item.translated)}
-    if item.note!=none {block(item.note)}
+    if item.kind!=table and item.note!=none {block(item.note)}
     item.footnotes
   }
   let separate-art(kind)={
@@ -128,7 +144,7 @@
       draw-art(item)
     }
   }
-  show footnote.entry:e=>context if mode not in ("figures","tables") or not query(<asian-art-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if (mode not in ("figures","tables") or not query(<asian-art-note>).any(m=>m.value==e.note.location())) and not query(<annals-table-note-source>).any(m=>m.value==e.note.location()) {e}
   let record-art(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
@@ -145,6 +161,12 @@
       }
     }
   }
+  let cover()=if named{
+    heading(numbering:none)[Cover letter]
+    if has(meta.title){block(width:100%,strong(meta.title))}
+    if has(s("cover-letter")){s("cover-letter");parbreak()}
+  }
+  if mode=="cover-letter"{cover()}
   if mode=="title"{title-sheet()}
   if mode in ("complete","main","unblinded"){
     let main-content=has(s("abstract")) or has(s("body")) or has(s("bibliography")) or has(s("bib_manual")) or has(s("appendix"))
@@ -166,12 +188,12 @@
       if requires-abstract or mode=="complete"{
         heading(numbering:none)[Abstract]
         s("abstract");parbreak()
-      }else{block(width:100%,[An abstract is not required for this category. Review the complete copy or move relevant text to the manuscript.])}
+      }else{block(width:100%,[Abstract is not required for this article category; supplied in the complete review copy.])}
     }
     let terms=(meta.keywords_list+meta.keywords_en_list).dedup().sorted()
     if terms.len()>0{
       if requires-abstract or mode=="complete"{block(width:100%,[#strong[Keywords:] #terms.join("; ")])}
-      else{block(width:100%,[Keywords are not required for this category. Review the complete copy or move relevant terms to the manuscript.])}
+      else{block(width:100%,[Keywords are not required for this article category; supplied in the complete review copy.])}
     }
     if has(g("new_knowledge")) or has(g("clinical_implications")){
       heading(numbering:none)[CLINICAL IMPACT]
@@ -187,6 +209,7 @@
     if named and mode in ("unblinded","main"){
       for (k,label) in (("author-contributions","Author contributions"),("competing-interests","Conflict of interest"),("declaration","Declaration"),("funding","Funding"),("ethics-statement","Ethics approval")){section(k,label)}
     }
+    section(if named{"ai-disclosure"}else{"ai-disclosure-blind"},"AI disclosure")
     section("consent","Consent for publication")
     section("data-availability","Data availability")
     if has(s("appendix")){
@@ -211,6 +234,10 @@
     if has(s("supporting-information")){
       if mode=="complete"{pagebreak(weak:true);section("supporting-information","Supplementary material")}
       else{part-label(oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}
+    }
+    if named and has(s("cover-letter")){
+      if mode=="complete"{pagebreak(weak:true);cover()}
+      else{part-label([The cover letter is supplied separately.])}
     }
   }
   if mode=="supplement"{

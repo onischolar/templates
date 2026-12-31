@@ -1,0 +1,129 @@
+{
+  "id": "medieval-encounters-submission",
+  "name": {
+    "en": "Medieval Encounters manuscript",
+    "zh": "《中世纪交会》投稿稿"
+  },
+  "description": {
+    "en": "Medieval Encounters research manuscripts with documentary footnotes, optional bibliography, an English abstract and separate artwork.",
+    "zh": "适用于《中世纪交会》研究论文，文献脚注、可选书目、英文摘要及独立插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medieval-encounters-submission/citation.csl",
+  "reference": {
+    "label": "Medieval Encounters Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/ME.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "English abstract 100–150 words; editable Word and separately supplied illustrations. A named title page accompanies the anonymous article.",
+        "zh": "英文摘要100–150词，须交可编辑Word及原图；匿名正文另交具名题页。"
+      }
+    },
+    "bibliography_mode": {
+      "type": "string",
+      "label": {
+        "en": "Bibliography",
+        "zh": "书目"
+      },
+      "default": "notes-only",
+      "options": [
+        "notes-only",
+        "full"
+      ],
+      "optionLabels": {
+        "notes-only": {
+          "en": "Notes and manual bibliography",
+          "zh": "脚注及手录书目"
+        },
+        "full": {
+          "en": "Notes and full bibliography",
+          "zh": "脚注及完整书目"
+        }
+      },
+      "description": {
+        "en": "References are cited in footnotes; a full bibliography is optional. Manually entered references always print.",
+        "zh": "文献用脚注，完整书目可选；手录文献始终保留。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use"
+    ]
+  }
+}

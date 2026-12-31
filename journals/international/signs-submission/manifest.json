@@ -1,0 +1,169 @@
+{
+  "id": "signs-submission",
+  "name": {
+    "en": "Signs: Journal of Women in Culture and Society manuscript",
+    "zh": "《妇女文化与社会研究》投稿稿"
+  },
+  "description": {
+    "en": "Signs research manuscripts with Chicago author-date references, endnotes, anonymized separate citations and title page.",
+    "zh": "适用于Signs研究稿，Chicago作者年引文、尾注、匿名引用独件及题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/signs-submission/citation.csl",
+  "reference": {
+    "label": "Signs Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/signs/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement",
+        "identifying-references",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        },
+        "identifying-references": {
+          "en": "Separate identifying citations",
+          "zh": "身份引文另件"
+        },
+        "cover": {
+          "en": "Cover letter and reviewer response",
+          "zh": "投稿信及回复"
+        }
+      },
+      "description": {
+        "en": "≤10,000 words including references/notes; abstract ≤250; Word/RTF, not PDF. Use notes for >3 sources or archival/legal citations.",
+        "zh": "总词数≤10000含文献注释，摘要≤250；Word/RTF投稿，同处引文多于3项、档案法律引用用注释。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "≤7,000 words incl. notes/references but not abstract; each figure/table counts as 250. After first revision, up to 8,000.",
+        "zh": "通常≤7000词含注和文献不含摘要，图表各计250词；首次返修后可至8000。"
+      }
+    },
+    "artwork_count": {
+      "type": "string",
+      "label": {
+        "en": "Artwork count",
+        "zh": "图表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter total number of tables and figures for the cover sheet. Cite websites in numbered endnotes with access dates.",
+        "zh": "填写题页所需图表总数；网站引用应在编号尾注中写网址和访问日期。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "figure-credits",
+    "author-biography",
+    "notes",
+    "identifying-citations",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent",
+      "author-biography",
+      "identifying-citations",
+      "revision-letter"
+    ]
+  }
+}

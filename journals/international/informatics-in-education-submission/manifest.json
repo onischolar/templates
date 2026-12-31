@@ -1,0 +1,173 @@
+{
+  "id": "informatics-in-education-submission",
+  "name": {
+    "en": "Informatics in Education manuscript",
+    "zh": "Informatics in Education 投稿稿"
+  },
+  "description": {
+    "en": "Research, conceptual and review manuscripts for Informatics in Education, with structured abstract, contribution bullets and separate title page.",
+    "zh": "适用于 Informatics in Education 研究、理论及综述稿，结构摘要、贡献要点和独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://infedu.vu.lt/journal/INFEDU/information/instructions-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Initial review requires a masked manuscript PDF and named title page PDF. Final editable sources are submitted separately.",
+        "zh": "初投需匿名主稿和具名题页PDF；录用后另交可编辑源文件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Count introduction through conclusion including headings, citations, artwork text, notes and article appendices.",
+        "zh": "正文词数计入标题、引文、图表文字、注释和文内附录。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "conceptual",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "conceptual": {
+          "en": "Conceptual / theoretical",
+          "zh": "理论"
+        },
+        "review": {
+          "en": "Review / synthesis",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Changes the third abstract label; total abstract 150–250 words, no citations, and 4–6 keywords.",
+        "zh": "切换摘要第三段标题；摘要150–250词，不引文，关键词4–6。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-problem",
+    "abstract-approach",
+    "abstract-findings",
+    "abstract-conclusions",
+    "knowledge-contribution",
+    "educational-value",
+    "implications",
+    "conditions-limits",
+    "additional-contribution",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "privacy-protection",
+    "author-declaration",
+    "anonymisation-check",
+    "cover-note",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "privacy-protection",
+      "author-declaration",
+      "anonymisation-check",
+      "cover-note"
+    ]
+  }
+}

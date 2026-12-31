@@ -1,0 +1,138 @@
+{
+  "id": "china-perspectives-submission",
+  "name": {
+    "en": "China Perspectives manuscript",
+    "zh": "China Perspectives 投稿稿"
+  },
+  "description": {
+    "en": "Research articles for China Perspectives with its author–date citation variant, native footnotes and separately supplied artwork.",
+    "zh": "适用于 China Perspectives 研究论文投稿，采用本刊作者年代引文、页脚注与图表另件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/china-perspectives-submission/citation.csl",
+  "reference": {
+    "label": "China Perspectives – Format of articles",
+    "url": "https://www.cefc.com.hk/china-perspectives/submissions/style-guide/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "artwork",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "artwork": {
+          "en": "Tables and figures",
+          "zh": "图表合件"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "captions": {
+          "en": "Artwork captions",
+          "zh": "图表题注"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Research articles 8,800–9,200 words, abstract 5–10 lines, 5–10 keywords. Word and separate tables/figures file; original photos separately.",
+        "zh": "论文8800–9200词，摘要5–10行、关键词5–10个。投稿Word，图表合件及原始照片另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Exclude abstract, keywords, biography and acknowledgements.",
+        "zh": "不计入摘要、关键词、作者简介及致谢。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

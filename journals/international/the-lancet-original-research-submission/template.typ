@@ -23,7 +23,7 @@
   let americas = meta.at("journal_profile", default: "standard") == "regional-americas"
   let microbe = meta.at("journal_profile", default: "standard") == "microbe"
   let infectious = meta.at("journal_profile", default: "standard") == "infectious-diseases"
-  let specialty = meta.at("journal_profile", default: "standard") in ("gastroenterology-hepatology","oncology","rheumatology","haematology","hiv","psychiatry-300")
+  let specialty = meta.at("journal_profile", default: "standard") in ("gastroenterology-hepatology","oncology","rheumatology","haematology","hiv","psychiatry-300","diabetes-endocrinology","respiratory-medicine")
   let regional = meta.at("journal_profile", default: "standard") in ("regional-europe","regional-western-pacific")
   let new-profile = specialty or regional
   let has-slot(k) = slots.at(k,default:none) not in (none,[],[ ],"")

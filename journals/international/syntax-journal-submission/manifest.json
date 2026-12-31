@@ -1,0 +1,121 @@
+{
+  "id": "syntax-journal-submission",
+  "name": {
+    "en": "Syntax Research Manuscript",
+    "zh": "《句法学》论文投稿"
+  },
+  "description": {
+    "en": "Regular articles and Remarks for Syntax, with numbered sections, author-date citations, endnotes, and separate figures.",
+    "zh": "适用于《句法学》常规研究及短论，章节编号、作者年份引文、尾注及独立图件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/syntax-journal-submission/citation.csl",
+  "reference": {
+    "label": "Syntax Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679612/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "review-copy",
+        "supplement",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Regular articles ≤55 pages; Remarks ≤30. Abstract ≤200 words, about five keywords; appendices and figures supplied separately.",
+        "zh": "常规稿≤55页、短论≤30页；摘要≤200词，约5关键词。图与附录独立提交。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "en": "Running title, fewer than 40 characters.",
+        "zh": "短题少于40字符。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "figure-legends",
+    "table-legends",
+    "tables",
+    "figures",
+    "notes",
+    "ai-declaration-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

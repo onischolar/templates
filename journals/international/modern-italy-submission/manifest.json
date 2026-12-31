@@ -1,0 +1,160 @@
+{
+  "id": "modern-italy-submission",
+  "name": {
+    "en": "Modern Italy Manuscript",
+    "zh": "Modern Italy 投稿稿"
+  },
+  "description": {
+    "en": "Modern Italy submission and accepted articles with author-date citations, endnotes, separate title and artwork.",
+    "zh": "适用于 Modern Italy 投稿及接收稿，作者年引文、尾注、独立题页与图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/modern-italy-submission/citation.csl",
+  "reference": {
+    "label": "Modern Italy Style Guide (December 2020)",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5ff6e168d69c4c0b3d28eb8c/MI-Style-Guide-Dec-2020.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "accepted",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "appendix": {
+          "en": "Appendix",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Anonymous initial manuscript or final accepted article; supply original artwork and editable tables separately.",
+        "zh": "匿名初稿或接收稿；另交原始图件与可编辑表格。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles 6,000–8,500 words including references and notes; review article ≤5,000; abstract about 150 words.",
+        "zh": "论文6000–8500词含参考与尾注；综述≤5000词，摘要约150词。"
+      }
+    },
+    "table_group_rows": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Group large tables",
+        "zh": "大表五行分组"
+      },
+      "description": {
+        "en": "Adds extra space after each fifth data row in large tables.",
+        "zh": "大型表格每第五数据行后增加空距。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-it",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "biography",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

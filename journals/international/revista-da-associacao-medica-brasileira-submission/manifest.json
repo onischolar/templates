@@ -1,0 +1,231 @@
+{
+  "id": "revista-da-associacao-medica-brasileira-submission",
+  "name": {
+    "en": "Revista da Associação Médica Brasileira Submission",
+    "zh": "巴西医学会期刊投稿稿"
+  },
+  "description": {
+    "en": "Original and review article manuscripts for Revista da Associação Médica Brasileira, with separate title page and artwork.",
+    "zh": "巴西医学会期刊原创与综述，独立题页及图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-da-associacao-medica-brasileira-submission/citation.csl",
+  "reference": {
+    "label": "RAMB Instructions to Authors",
+    "url": "https://www.scielo.br/journal/ramb/about/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "≤2,800 words including abstract and references; ≤25 references (reviews ≤40), ≤3 illustrations.",
+        "zh": "≤2800词含摘要和文献；文献≤25（综述≤40），图表合计≤3。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Anonymous main includes figures/tables and separate footnote sheet; submit named title page, separate original artwork and signed forms.",
+        "zh": "匿名主稿含图表及独立脚注页；具名题页、原始图件及作者签署表格另交。"
+      },
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "tables-file",
+        "figures-file",
+        "legends-file",
+        "supplement",
+        "author-declaration",
+        "response"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary preview (not submitted)",
+          "zh": "补材核对稿（不投稿）"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "author-declaration": {
+          "zh": "独立作者声明",
+          "en": "Separate author declaration"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "en": "Optional short title. Full article title at most 75 characters or one line.",
+        "zh": "可选短题；正式题名不超过75字符或一行。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract words"
+      },
+      "description": {
+        "en": "≤250 words; objective, methods, results, conclusions; ≤6 keywords.",
+        "zh": "≤250词；目的、方法、结果、结论；关键词≤6。"
+      }
+    },
+    "table_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Tables and figures"
+      },
+      "description": {
+        "zh": "分别填写表格及图件数量。",
+        "en": "Enter the number of tables and figures separately."
+      }
+    },
+    "index_institution": {
+      "type": "string",
+      "label": {
+        "zh": "索引机构",
+        "en": "Indexing institution"
+      },
+      "description": {
+        "zh": "用于MEDLINE索引的研究机构或科室、城市、国家。",
+        "en": "Department or institution, city and country for MEDLINE indexing."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "default": "original",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-sources",
+    "abstract-summary",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "correspondence",
+    "prepublication-contact",
+    "author-credentials",
+    "author-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-declaration",
+    "supplementary",
+    "supplement",
+    "cover-letter",
+    "reviewer-response",
+    "acknowledgements-blind",
+    "footnotes"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "index_institution"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "prepublication-contact",
+      "author-credentials",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-declaration",
+      "ethics-statement",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  },
+  "requires": "0.18.4"
+}

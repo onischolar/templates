@@ -1,0 +1,97 @@
+{
+  "id": "east-central-europe-submission",
+  "name": {
+    "en": "East Central Europe manuscript",
+    "zh": "《东中欧》投稿稿"
+  },
+  "description": {
+    "en": "East Central Europe research articles with double-spaced text and notes, author–date citations and separate original illustrations.",
+    "zh": "适用于《东中欧》研究论文，正文脚注双倍行距，著者年代制及独立插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/east-central-europe-submission/citation.csl",
+  "reference": {
+    "label": "East Central Europe Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/ECEU.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Research article 8,000–10,000 words, paragraph abstract, 4–8 keywords. Submit .docx and original illustrations separately.",
+        "zh": "研究论文8000–10000词，单段摘要及4–8关键词；提交Word及独立原图。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use"
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "id": "paediatrics-and-child-health-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Paediatrics & Child Health Original Article",
+    "zh": "Paediatrics & Child Health 原著投稿稿"
+  },
+  "description": {
+    "en": "Original research for Canadian Paediatric Society’s Paediatrics & Child Health in English or French, with an English structured abstract.",
+    "zh": "适用于加拿大 Paediatrics & Child Health 原著投稿，英文或法文正文、英文结构摘要。"
+  },
+  "reference": {
+    "label": "Current Oxford Academic Author Guidelines",
+    "url": "https://academic.oup.com/pch/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/paediatrics-and-child-health-original-article-submission/pch.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "graphical-abstract",
+    "preprint-disclosure",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_qualifications"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "preprint-disclosure",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "description": {
+        "en": "Main includes tables and figure legends; original artwork and graphical abstract separate. Complete includes all supplied content.",
+        "zh": "主稿含表及图说明，原图和可选图摘独立。完整稿保留全部内容。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "填写真实投稿日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者学位资质"
+      },
+      "default": "",
+      "description": {
+        "en": "Qualifications in author order, separated by semicolons.",
+        "zh": "按作者顺序填写资质，以分号分隔。"
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "正文语言"
+      },
+      "default": "en",
+      "setup": true,
+      "options": [
+        "en",
+        "fr"
+      ],
+      "optionLabels": {
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        }
+      },
+      "description": {
+        "en": "Main text may be English or French; required structured abstract and keywords remain English.",
+        "zh": "正文可用英语或法语，必填结构摘要及关键词仍用英语。"
+      }
+    }
+  }
+}

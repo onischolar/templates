@@ -1,0 +1,139 @@
+{
+  "id": "student-success-submission",
+  "name": {
+    "en": "Student Success manuscript",
+    "zh": "Student Success 投稿稿"
+  },
+  "description": {
+    "en": "For Student Success research articles and practice reports in APA 7, with the author summary and artwork files.",
+    "zh": "适用于 Student Success 研究及实践报告稿，APA7，独立作者摘要页与图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official Student Success author guidelines",
+    "url": "https://studentsuccessjournal.org/index.php/studentsuccess/libraryFiles/downloadPublic/24"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Author summary",
+          "zh": "作者摘要页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures and tables",
+          "zh": "独立图表"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research: anonymize Word properties; named summary separate. Practice: named main. Submit Word; artwork and AI originals separately.",
+        "zh": "Word投稿：研究稿匿名文件属性，另交具名摘要；实践稿具名。图表及AI原件另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "practice"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究稿"
+        },
+        "practice": {
+          "en": "Practice report",
+          "zh": "实践报告"
+        }
+      },
+      "description": {
+        "en": "Research up to 12 pages (typically 5,500–6,500 words); practice up to 9 pages (4,500–5,000). Abstract up to 150 words.",
+        "zh": "研究≤12页；实践≤9页。摘要≤150词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "cover-letter",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "cover-letter",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "id": "pediatric-critical-care-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Pediatric Critical Care Medicine Research Manuscript",
+    "zh": "《儿科重症医学》研究投稿稿"
+  },
+  "description": {
+    "en": "Clinical and laboratory investigations for Pediatric Critical Care Medicine, with structured abstract, key points, and separate files.",
+    "zh": "适用于《儿科重症医学》临床与实验研究，含结构式摘要、研究要点及独立附件。"
+  },
+  "reference": {
+    "label": "PCCM Instructions for Authors",
+    "url": "https://journals.lww.com/pccmjournal/Documents/PCC_Inst_for_Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-critical-care-medicine-submission/pccm.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript contains text and figure legends. Submit original figures, separate tables, and supplemental digital content as required.",
+        "zh": "主稿含正文与图说明，另交原图、表格、补充材料。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover",
+        "summary"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "summary": {
+          "en": "Short summary",
+          "zh": "简短简介"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "Clinical Investigation",
+        "Laboratory Investigation"
+      ],
+      "default": "Clinical Investigation",
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Degrees and fellowships",
+        "zh": "作者学位及资质"
+      },
+      "default": "",
+      "description": {
+        "en": "Degrees and fellowship designations in author order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔学位和专业资质。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including abstract for a clinical research report.",
+        "zh": "临床研究报告的总词数（含摘要）。"
+      }
+    },
+    "reprints": {
+      "type": "string",
+      "label": {
+        "en": "Reprints",
+        "zh": "重印信息"
+      },
+      "default": "",
+      "description": {
+        "en": "Reprint address and whether reprints will be ordered, if requested.",
+        "zh": "需要时填写重印地址及是否订购。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "institution-where-work-performed",
+    "conflicts-of-interest-and-source-of-funding",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-patients-or-subjects",
+    "abstract-interventions",
+    "abstract-measurements-and-main-results",
+    "abstract-conclusions",
+    "research-in-context",
+    "body",
+    "what-this-study-means",
+    "at-the-bedside",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement-legends",
+    "supplementary",
+    "cover-letter",
+    "short-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "reprints"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "institution-where-work-performed",
+      "conflicts-of-interest-and-source-of-funding",
+      "acknowledgements",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "spine-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Spine Original Research Manuscript",
+    "zh": "《Spine》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original clinical and basic research papers for Spine, with six-part abstract, key points and a separate mini abstract.",
+    "zh": "适用于《Spine》临床和基础原创研究，含六段摘要、要点及独立短摘要。"
+  },
+  "reference": {
+    "label": "Spine Instructions for Authors",
+    "url": "https://edmgr.ovid.com/spine/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/spine-original-research-submission/spine.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title, abstract, mini abstract, text and legends. Editable tables, artwork, supplements and reviewer response separate.",
+        "zh": "主稿含题页、摘要、短摘要、正文及图说明；可编辑表、原图、补材和回复另件。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "mini-abstract",
+        "response"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "mini-abstract": {
+          "en": "Mini abstract / précis",
+          "zh": "独立短摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head, 3–5 words from the title only; do not include author names.",
+        "zh": "取题名中的3–5词，不含作者姓名。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Fax number of the corresponding author.",
+        "zh": "通讯作者传真。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required in the main manuscript. Separate files and complete review copy use no line numbers.",
+        "zh": "主稿须连续行号，独立文件及完整核对稿不显示行号。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Author-confirmed absence of conflicts; leave off if disclosures are needed.",
+        "zh": "仅在作者确认没有冲突时勾选。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "default": "",
+      "description": {
+        "en": "Highest degree for each author, separated by semicolons in author-list order.",
+        "zh": "按作者顺序填写最高学位，以分号分隔。"
+      }
+    },
+    "reprints": {
+      "type": "string",
+      "label": {
+        "en": "Reprint address",
+        "zh": "重印联系地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Reprint address only if different from the corresponding author.",
+        "zh": "与通讯作者地址不同的重印联系地址。"
+      }
+    },
+    "level_of_evidence": {
+      "type": "string",
+      "label": {
+        "en": "Level of evidence",
+        "zh": "证据等级"
+      },
+      "default": "",
+      "description": {
+        "en": "Oxford Centre for Evidence-Based Medicine level, as determined by the authors.",
+        "zh": "填写作者判定的Oxford循证医学证据等级。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "title-ethics",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "abstract",
+    "abstract-study-design",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "key-points",
+    "mini-abstract",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplement-legends",
+    "response",
+    "response-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_fax",
+      "reprints"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "title-ethics",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ai-declaration",
+      "response"
+    ]
+  }
+}

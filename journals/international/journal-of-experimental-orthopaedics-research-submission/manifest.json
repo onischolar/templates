@@ -1,0 +1,223 @@
+{
+  "id": "journal-of-experimental-orthopaedics-research-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Experimental Orthopaedics Research and Review",
+    "zh": "Journal of Experimental Orthopaedics 原著与综述"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Journal of Experimental Orthopaedics, with a separate title page and evidence level.",
+    "zh": "适用于 Journal of Experimental Orthopaedics 原著和综述，含独立题页、证据等级和图形摘要。"
+  },
+  "reference": {
+    "label": "Current author guidelines",
+    "url": "https://esskajournals.onlinelibrary.wiley.com/hub/journal/21971153/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-experimental-orthopaedics-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "abbreviations",
+    "level-of-evidence",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-summary",
+    "bibliography",
+    "cover-letter",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "review-response",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "data-availability",
+      "ai-disclosure"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "figure-legends",
+        "supplement",
+        "graphical-abstract",
+        "cover",
+        "graphical-summary"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题页"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figure-legends": {
+          "en": "Separate captions",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "cover": {
+          "en": "Cover and response",
+          "zh": "附信与回信"
+        },
+        "graphical-summary": {
+          "en": "Graphical abstract text",
+          "zh": "图形摘要说明"
+        }
+      },
+      "description": {
+        "en": "Main retains figures and tables; title page has author data. Graphical abstract text can be exported separately.",
+        "zh": "主稿保留图表；题页含作者资料，图形摘要说明可单独导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "systematic-review",
+        "narrative-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "narrative-review": {
+          "en": "Narrative review",
+          "zh": "叙述综述"
+        }
+      },
+      "description": {
+        "en": "Structured abstract up to 300 words; narrative review unstructured up to 350 words.",
+        "zh": "结构摘要最多300词；叙述综述非结构摘要最多350词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "正文字数"
+      },
+      "description": {
+        "en": "Article word count, excluding abstract and references.",
+        "zh": "正文词数，不计摘要和参考文献。"
+      }
+    },
+    "trial_registration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration date",
+        "zh": "试验注册日期"
+      },
+      "description": {
+        "en": "Date of registration. Indicate retrospective registration in the registration statement.",
+        "zh": "注册日期；若回顾注册，请在注册声明注明。"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "gms-journal-for-medical-education-submission",
+  "name": {
+    "en": "GMS Journal for Medical Education manuscript",
+    "zh": "GMS医学教育期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and review articles, project reports and short communications for GMS Journal for Medical Education.",
+    "zh": "适用于 GMS Journal for Medical Education 研究论文、综述、项目报告及短稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gms-journal-for-medical-education-submission/citation.csl",
+  "reference": {
+    "label": "GMS Journal for Medical Education Authors' Guidelines",
+    "url": "https://series.publisso.de/en/journals/jme/manuscript_guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "artwork",
+        "figures",
+        "tables",
+        "captions",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Tables and figures",
+          "zh": "图表合件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Artwork captions",
+          "zh": "图表题注"
+        }
+      },
+      "description": {
+        "en": "Word/RTF; artwork separate. Web, personal and unpublished sources belong in text, not References. Full articles ≤21,000 characters.",
+        "zh": "Word或RTF，图表另件；网页、个人通信、未发表内容写在正文，不列书目；长稿≤21000字符。"
+      }
+    },
+    "abstract_objective": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Objective",
+        "zh": "目的"
+      },
+      "description": {
+        "en": "Research and review abstracts use four sections; total ≤1,800 characters. Free-form prose can be placed in the abstract slot.",
+        "zh": "研究与综述四节摘要合计≤1800字符，也可直接填写摘要槽。"
+      }
+    },
+    "abstract_methodology": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Methodology",
+        "zh": "方法"
+      },
+      "description": {
+        "en": "Research and review abstracts use four sections; total ≤1,800 characters. Free-form prose can be placed in the abstract slot.",
+        "zh": "研究与综述四节摘要合计≤1800字符，也可直接填写摘要槽。"
+      }
+    },
+    "abstract_results": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Results",
+        "zh": "结果"
+      },
+      "description": {
+        "en": "Research and review abstracts use four sections; total ≤1,800 characters. Free-form prose can be placed in the abstract slot.",
+        "zh": "研究与综述四节摘要合计≤1800字符，也可直接填写摘要槽。"
+      }
+    },
+    "abstract_conclusion": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Conclusion",
+        "zh": "结论"
+      },
+      "description": {
+        "en": "Research and review abstracts use four sections; total ≤1,800 characters. Free-form prose can be placed in the abstract slot.",
+        "zh": "研究与综述四节摘要合计≤1800字符，也可直接填写摘要槽。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated title",
+        "zh": "译题"
+      },
+      "description": {
+        "en": "Optional author-provided translation for bilingual publication.",
+        "zh": "双语出版时可填写作者提供的译文。"
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "description": {
+        "en": "Optional author-provided translation for bilingual publication.",
+        "zh": "双语出版时可填写作者提供的译文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind",
+    "translation-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "cover-letter",
+      "consent",
+      "translation-declaration"
+    ]
+  }
+}

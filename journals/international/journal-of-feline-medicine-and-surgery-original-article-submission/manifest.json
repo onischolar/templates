@@ -1,0 +1,256 @@
+{
+  "id": "journal-of-feline-medicine-and-surgery-original-article-submission",
+  "name": {
+    "en": "Journal of Feline Medicine and Surgery Original Article",
+    "zh": "Journal of Feline Medicine and Surgery 原著投稿稿"
+  },
+  "description": {
+    "en": "Original articles for Journal of Feline Medicine and Surgery with SAGE Vancouver references, anonymous manuscript and separate title page.",
+    "zh": "适用于 Journal of Feline Medicine and Surgery 原著投稿，SAGE Vancouver引文、匿名主稿和独立题页。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-feline-medicine-and-surgery-original-article-submission/references.csl",
+  "reference": {
+    "label": "Current SAGE Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JFM"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Separate title page contains identifying declarations. Main is line numbered; optional lay summary is exported for the portal.",
+        "zh": "题页独立含身份声明；主稿连续行号；可选通俗摘要独立导出供系统填写。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "conflict",
+        "cover-letter",
+        "plain-language"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "plain-language": {
+          "en": "Plain language summary",
+          "zh": "通俗摘要"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Telephone including country and area codes."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "setup": true,
+      "default": true,
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for main manuscript. Disable only when checking the clean copy.",
+        "zh": "正式主稿须连续行号，仅核对时关闭。"
+      }
+    },
+    "correspondence_postnominals": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author post-nominals",
+        "zh": "通讯作者资质"
+      },
+      "description": {
+        "en": "Enter the actual post-nominal qualifications of the corresponding author.",
+        "zh": "填写通讯作者真实资质。"
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "plain-language-summary",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "credit",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "reporting-note",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "author-note",
+    "ethics-details",
+    "ethics-details-blind",
+    "consent-details",
+    "consent-details-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_postnominals"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "writing-assistance",
+      "consent-for-publication",
+      "credit",
+      "author-note",
+      "ethics-details",
+      "consent-details"
+    ]
+  },
+  "class": "article"
+}

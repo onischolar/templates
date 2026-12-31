@@ -1,0 +1,150 @@
+{
+  "id": "international-relations-submission",
+  "name": {
+    "en": "International Relations manuscript",
+    "zh": "《国际关系》投稿稿"
+  },
+  "description": {
+    "en": "International Relations research and review manuscripts, with full-name citation endnotes, title page and end-positioned artwork.",
+    "zh": "适用于 International Relations 研究及评论稿，全名引文尾注、独立题页、文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-relations-submission/citation.csl",
+  "reference": {
+    "label": "International Relations House Style and Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ire"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        }
+      },
+      "description": {
+        "en": "Main articles 8,000–10,000 words; review essays 6,000–8,000 including notes; abstract 100–150 words, 5–10 keywords. Artwork at end.",
+        "zh": "主稿8000–10000词，评论6000–8000词（含尾注），摘要100–150词，关键词5–10个，文末图表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including abstract, keywords, biographies and endnotes.",
+        "zh": "总词数，含摘要、关键词、作者简介和尾注。"
+      }
+    },
+    "artwork_count": {
+      "type": "string",
+      "label": {
+        "en": "Artwork count",
+        "zh": "图表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter total number of tables and figures for the cover sheet. Cite websites in numbered endnotes with access dates.",
+        "zh": "填写题页所需图表总数；网站引用应在编号尾注中写网址和访问日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "figure-credits",
+    "author-biography",
+    "notes",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent",
+      "author-biography",
+      "trial-registration"
+    ]
+  }
+}

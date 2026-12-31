@@ -1,0 +1,143 @@
+{
+  "id": "american-anthropologist-submission",
+  "name": {
+    "en": "American Anthropologist Research Manuscript",
+    "zh": "《美国人类学家》研究论文投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for American Anthropologist with Chicago author-date citations, endnotes and separate illustrations.",
+    "zh": "适用于《美国人类学家》研究稿，芝加哥著者年份引文、连续尾注及独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "American Anthropologist Submission Guidelines",
+    "url": "https://www.americananthropologist.org/how-to-submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Review: anonymize self-citations as Author year; omit those references. Separate title page. Final tables and figures separately supplied.",
+        "zh": "审稿时自引改Author年份并从书目去掉相应文献；另交具名题页，录用图表另件。"
+      },
+      "options": [
+        "manuscript",
+        "accepted",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research ≤8,000 words in review, excluding abstract (≤200 words) and transcriptions.",
+        "zh": "审稿研究≤8000词，不含摘要（≤200词）及转录材料。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "author-degree",
+    "present-address",
+    "data-availability-blind",
+    "ethics-blind",
+    "figure-legends",
+    "response-to-reviewers",
+    "land-acknowledgment",
+    "land-acknowledgment-blind",
+    "image-descriptions",
+    "alt-text-list",
+    "table-legends",
+    "video-descriptions",
+    "transcriptions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "author-degree",
+      "present-address",
+      "response-to-reviewers",
+      "land-acknowledgment"
+    ],
+    "privateFields": []
+  }
+}

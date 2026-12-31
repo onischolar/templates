@@ -175,6 +175,56 @@
         "en": "Main paper includes appendices. Separate supplements omit author/title metadata on the page. Short summary is for the upload form.",
         "zh": "附录保留在主稿。补充材料独立且不印题名作者。短摘要单独供投稿表单。"
       }
+    },
+    "require_ethical_statement": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Required ethical statement",
+        "zh": "必填伦理声明"
+      },
+      "description": {
+        "en": "Enable for journals requiring a separate ethical statement, including Geoscience Communication research articles.",
+        "zh": "要求独立伦理声明（如 Geoscience Communication 研究稿）时开启。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "standard",
+      "label": {
+        "en": "Journal profile",
+        "zh": "期刊版式"
+      },
+      "options": [
+        "standard",
+        "jbji"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard Copernicus",
+          "zh": "通用Copernicus"
+        },
+        "jbji": {
+          "en": "Journal of Bone and Joint Infection",
+          "zh": "骨关节感染杂志"
+        }
+      },
+      "description": {
+        "en": "JBJI uses an ethical statement and lowercase-letter table notes. Standard format is unchanged.",
+        "zh": "JBJI 必备伦理声明与小写字母表注；通用版不变。"
+      }
+    },
+    "jbji_line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "JBJI line numbers",
+        "zh": "JBJI行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Keep on for JBJI submission; disabling is only for an accessibility proof of manuscripts with long tables.",
+        "zh": "JBJI投稿保持开启；长表可访问性核对稿才关闭。"
+      }
     }
   },
   "review": {
@@ -196,7 +246,8 @@
       "declaration",
       "publications",
       "inclusion-statement",
-      "disclaimer"
+      "disclaimer",
+      "ethics"
     ]
   },
   "slotOrder": [
@@ -207,6 +258,8 @@
     "appendix",
     "inclusion-statement",
     "inclusion-statement-blind",
+    "ethics",
+    "ethics-blind",
     "disclaimer",
     "disclaimer-blind",
     "acknowledgements",

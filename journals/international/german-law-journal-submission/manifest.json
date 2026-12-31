@@ -1,0 +1,173 @@
+{
+  "id": "german-law-journal-submission",
+  "name": {
+    "en": "German Law Journal Manuscript",
+    "zh": "《德国法学期刊》论文投稿"
+  },
+  "description": {
+    "en": "Research articles for German Law Journal with its house-style Bluebook footnotes, initial and revised layouts, and separate artwork.",
+    "zh": "适用于《德国法学期刊》论文初投与修回，采用本刊 Bluebook 脚注和独立图表。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/german-law-journal-submission/citation.csl",
+  "reference": {
+    "label": "German Law Journal Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/german-law-journal/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Up to 12,000 words including 150 footnotes; abstract and five keywords. Upload each original editable artwork separately.",
+        "zh": "论文最多12000词、150条脚注；摘要及5个关键词。每幅可编辑图表原件独立上传。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total word count, including footnotes; up to 12,000 words and 150 notes.",
+        "zh": "全文总字数，含脚注；最多12000词、150条脚注。"
+      },
+      "default": ""
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "revision": {
+          "en": "Revised house style",
+          "zh": "修订稿"
+        }
+      },
+      "description": {
+        "en": "Initial manuscripts are left aligned; minor revisions follow the journal’s justified house style.",
+        "zh": "初稿左对齐；小修稿按期刊正式体例两端对齐。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "figure-legends",
+    "table-legends",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

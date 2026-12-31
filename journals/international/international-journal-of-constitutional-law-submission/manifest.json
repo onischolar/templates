@@ -9,13 +9,13 @@
     "en": "International Journal of Constitutional Law (I.CON) Manuscript"
   },
   "description": {
-    "zh": "适用于《国际宪法杂志》研究论文及其投稿所需独立文件。",
-    "en": "For research manuscripts and accompanying submission files for International Journal of Constitutional Law (I.CON)."
+    "en": "Articles for I.CON with OSCOLA footnotes and separate abstract, title page, cover letter and curriculum vitae.",
+    "zh": "适用于《国际宪法杂志》论文投稿，OSCOLA脚注及独立摘要、题页、投稿信、履历。"
   },
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-constitutional-law-submission/style.csl",
   "reference": {
-    "label": "International Journal of Constitutional Law (I.CON) Author Instructions",
-    "url": "https://academic.oup.com/icon/pages/general_instructions"
+    "label": "I.CON General Instructions",
+    "url": "https://academic.oup.com/icon/pages/General_Instructions"
   },
   "params": {
     "document_part": {
@@ -32,43 +32,74 @@
         "accepted",
         "abstract",
         "cover-letter",
-        "cv"
+        "cv",
+        "cover",
+        "supplement"
       ],
       "optionLabels": {
         "manuscript": {
           "zh": "投稿主稿",
           "en": "Main manuscript"
         },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
         "title": {
           "zh": "具名题名页",
           "en": "Named title page"
         },
+        "cover": {
+          "en": "Cover letter (alias)",
+          "zh": "投稿信（兼容选项）"
+        },
+        "cv": {
+          "zh": "作者履历",
+          "en": "Curricula vitae"
+        },
         "review-copy": {
-          "zh": "完整具名核对稿",
-          "en": "Named review copy"
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
         },
         "accepted": {
           "zh": "录用稿",
           "en": "Accepted manuscript"
         },
-        "abstract": {
-          "zh": "独立摘要",
-          "en": "Abstract"
-        },
         "cover-letter": {
           "zh": "投稿信",
           "en": "Cover letter"
-        },
-        "cv": {
-          "zh": "作者履历",
-          "en": "Curricula vitae"
         }
       },
       "description": {
-        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
-        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+        "en": "Articles normally 10,000–14,000 words; abstract ≤200 words separate. Each author’s CV is a separate document, ≤2 pages.",
+        "zh": "论文通常10000–14000词；摘要最多200词另交。每位作者单独上传最多2页的履历。"
       },
       "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total word count, including footnotes.",
+        "zh": "全文总字数，含脚注。"
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -82,7 +113,27 @@
     "figures",
     "tables",
     "cover-letter",
-    "author-bios"
+    "author-bios",
+    "contact-details",
+    "author-note",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "conflicts-blind",
+    "curriculum-vitae",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
   ],
   "review": {
     "privateSlots": [
@@ -90,7 +141,19 @@
       "funding",
       "conflicts",
       "cover-letter",
-      "author-bios"
+      "author-bios",
+      "author-note",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction",
+      "ai-methods"
     ]
   }
 }

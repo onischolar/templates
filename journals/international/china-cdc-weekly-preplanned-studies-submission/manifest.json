@@ -1,0 +1,180 @@
+{
+  "id": "china-cdc-weekly-preplanned-studies-submission",
+  "name": {
+    "zh": "《中国疾病预防控制中心周报（英文）》预设研究投稿稿",
+    "en": "China CDC Weekly Preplanned Studies"
+  },
+  "description": {
+    "zh": "适用于 China CDC Weekly 预设研究报告，含摘要框、结构摘要、独立图表与文后尾注。",
+    "en": "Preplanned Studies for China CDC Weekly with three-part summary, structured abstract, separate artwork and plain endnotes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/china-cdc-weekly-preplanned-studies-submission/references.csl",
+  "reference": {
+    "label": "China CDC Weekly — Official author submission checklist",
+    "url": "https://weekly.chinacdc.cn/fileCCDCW/cms/news/info/upload/ea7646be-e932-460d-857e-38246f1acd4d.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含作者、三段概要、摘要、文后文献与尾注；图表及补材分件。",
+        "en": "Main contains author information, summary, abstract, references and endnotes. Graphics, tables and supplements are separate."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "tables",
+        "boxes",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "boxes": {
+          "en": "Separate boxes",
+          "zh": "独立框文"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按署名顺序用分号隔开，例如 MD; PhD。",
+        "en": "Separate academic degrees in byline order, e.g., MD; PhD."
+      }
+    },
+    "correspondence_phones": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding author phones"
+      },
+      "description": {
+        "zh": "依通讯作者出现顺序用分号分隔电话。",
+        "en": "Telephone numbers in corresponding-author order, separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "summary-box",
+    "summary-known",
+    "summary-added",
+    "summary-implications",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "group-members",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "contact-details",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "boxes",
+    "cover-letter",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_phones"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "group-members",
+      "cover-letter",
+      "ethics",
+      "ai-disclosure",
+      "contact-details"
+    ]
+  }
+}

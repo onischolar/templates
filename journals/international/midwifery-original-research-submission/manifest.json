@@ -1,0 +1,166 @@
+{
+  "id": "midwifery-original-research-submission",
+  "name": {
+    "zh": "Midwifery 原始研究投稿稿",
+    "en": "Midwifery Original Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Midwifery 普通原著，含研究意义三项表、公参与声明及匿名修回。",
+    "en": "Original research for Midwifery, including the significance table, public engagement, separate title page and anonymized response."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Midwifery Original Research Manuscript author instructions",
+    "url": "https://www.sciencedirect.com/journal/midwifery/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "checklist"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "captions": {
+          "zh": "图说明",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "匿名审稿回复",
+          "en": "Reviewer response"
+        },
+        "checklist": {
+          "zh": "报告指南清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "zh": "独立题页和图件按期刊规定另交，完整稿供核对。",
+        "en": "Export named title and the appropriate manuscript separately; complete copy retains all material."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full mailing address of corresponding author."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main-text word count"
+      },
+      "description": {
+        "zh": "填写实际正文词数。",
+        "en": "Enter the actual main-text word count."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和注册号码。",
+        "en": "Registry name, URL and registration number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance-problem",
+    "significance-known",
+    "significance-adds",
+    "body",
+    "public-engagement",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflicts",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "reviewer-response",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  },
+  "requires": "0.19.0"
+}

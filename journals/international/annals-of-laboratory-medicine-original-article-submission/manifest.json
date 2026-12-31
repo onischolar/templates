@@ -1,0 +1,281 @@
+{
+  "id": "annals-of-laboratory-medicine-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Annals of Laboratory Medicine 原著投稿稿",
+    "en": "Annals of Laboratory Medicine Original Article"
+  },
+  "description": {
+    "zh": "适用于该刊原著，A4双倍行距、连续行号、四段摘要与独立题页。",
+    "en": "Original articles with A4 double spacing, continuous line numbering, four-part abstract and separate title page."
+  },
+  "reference": {
+    "label": "Annals of Laboratory Medicine official manuscript instructions",
+    "url": "https://www.annlabmed.org/content/authors/prepare_your_manuscript.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-laboratory-medicine-original-article-submission/alm.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-degrees",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-summary",
+    "cover-originality",
+    "cover-preprint",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "co_first_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "cover-summary",
+      "cover-letter",
+      "author-degrees",
+      "cover-originality",
+      "cover-preprint"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿含摘要、正文、文后表图；匿名投稿需隐藏作者资料，题页和补材独立。",
+        "en": "Main contains abstract, text, end tables and figures. Set anonymous review for submission; title page and supplements are separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "正式题名超过50字符（含空格）时必填短题名。",
+        "en": "A running title is required when the full title exceeds 50 characters including spaces."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "research_area": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Subject area"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "Diagnostic Hematology",
+        "Clinical Chemistry",
+        "Clinical Microbiology",
+        "Diagnostic Immunology",
+        "Transfusion and Cell Therapy",
+        "Diagnostic Genetics",
+        "Laboratory Informatics",
+        "General Laboratory Medicine"
+      ],
+      "optionLabels": {
+        "Diagnostic Hematology": {
+          "zh": "Diagnostic Hematology",
+          "en": "Diagnostic Hematology"
+        },
+        "Clinical Chemistry": {
+          "zh": "Clinical Chemistry",
+          "en": "Clinical Chemistry"
+        },
+        "Clinical Microbiology": {
+          "zh": "Clinical Microbiology",
+          "en": "Clinical Microbiology"
+        },
+        "Diagnostic Immunology": {
+          "zh": "Diagnostic Immunology",
+          "en": "Diagnostic Immunology"
+        },
+        "Transfusion and Cell Therapy": {
+          "zh": "Transfusion and Cell Therapy",
+          "en": "Transfusion and Cell Therapy"
+        },
+        "Diagnostic Genetics": {
+          "zh": "Diagnostic Genetics",
+          "en": "Diagnostic Genetics"
+        },
+        "Laboratory Informatics": {
+          "zh": "Laboratory Informatics",
+          "en": "Laboratory Informatics"
+        },
+        "General Laboratory Medicine": {
+          "zh": "General Laboratory Medicine",
+          "en": "General Laboratory Medicine"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "description": {
+        "zh": "仅全部作者已确认该项确实不存在时勾选。",
+        "en": "Select only if all authors confirm that this declaration is true."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无研究资助",
+        "en": "No research funding"
+      },
+      "description": {
+        "zh": "仅全部作者已确认该项确实不存在时勾选。",
+        "en": "Select only if all authors confirm that this declaration is true."
+      }
+    },
+    "co_first_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者姓名",
+        "en": "Co-first author name"
+      },
+      "description": {
+        "zh": "如有，仅填一名共同第一作者，须与作者名单中的姓名一致。",
+        "en": "If applicable, specify one co-first author by exact author name."
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="en-GB" initialize-with=".">
+ <info>
+  <title>Journal of Law and Society documentary footnotes</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-law-and-society-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-law-and-society-submission/citation.csl" rel="self"/>
+  <link href="https://onlinelibrary.wiley.com/pb-assets/assets/14676478/JLS_Condensed_Style_Guide-1509472966000.pdf" rel="documentation"/>
+  <category citation-format="note"/><category field="law"/><updated>2026-12-30T00:00:00Z</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+ </info>
+ <locale><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term><term name="ibid">id.</term></terms></locale>
+ <macro name="author">
+  <names variable="author"><name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with="."/>
+   <substitute><names variable="editor"><name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with="."/><label prefix=" (" suffix=")" form="short"/></names><text variable="title"/></substitute>
+  </names>
+ </macro>
+ <macro name="short-author"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+ <macro name="year"><group delimiter=""><date variable="issued"><date-part name="year"/></date><text variable="year-suffix"/></group></macro>
+ <macro name="date"><date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></macro>
+ <macro name="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="edn."/></group></macro>
+ <macro name="book-year"><group prefix="(" suffix=")" delimiter=", "><text macro="year"/><text macro="edition"/></group></macro>
+ <macro name="editor"><names variable="editor"><label form="short" suffix=" "/><name and="text" initialize-with="." delimiter=", " delimiter-precedes-last="never"/></names></macro>
+ <macro name="access"><choose><if variable="URL"><text variable="URL" prefix="&lt;" suffix="&gt;"/></if><else-if variable="DOI"><text variable="DOI" prefix="&lt;https://doi.org/" suffix="&gt;"/></else-if></choose></macro>
+ <macro name="pin-short"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></macro>
+ <macro name="pin-book"><choose><if locator="page"><text variable="locator"/></if><else><text macro="pin-short"/></else></choose></macro>
+ <macro name="ref">
+  <choose>
+   <if type="article-journal">
+    <group delimiter=", "><text macro="author"/><group delimiter=" "><text variable="title" quotes="true"/><text macro="year" prefix="(" suffix=")"/><text variable="volume"/><text variable="container-title" form="short" font-style="italic"/><text variable="page-first"/><text macro="access"/></group><text macro="pin-book" prefix="at "/></group>
+   </if>
+   <else-if type="book">
+    <group delimiter=", "><text macro="author"/><group delimiter=" "><text variable="title" font-style="italic"/><text macro="book-year"/><text macro="pin-book"/><text macro="access"/></group></group>
+   </else-if>
+   <else-if type="chapter paper-conference" match="any">
+    <group delimiter=", "><text macro="author"/><group delimiter=", "><group delimiter=" "><text variable="title" quotes="true"/><text variable="container-title" prefix="in " font-style="italic"/></group><group delimiter=" "><text macro="editor"/><text macro="book-year"/><text variable="page-first"/></group></group><text macro="pin-short" prefix="at "/><text macro="access"/></group>
+   </else-if>
+   <else-if type="article-newspaper article-magazine" match="any">
+    <group delimiter=", "><text macro="author"/><group delimiter=" "><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/></group><text macro="date"/><text variable="page-first"/><text macro="pin-book" prefix="at "/><text macro="access"/></group>
+   </else-if>
+   <else-if type="legal_case">
+    <group delimiter=" "><text variable="title" font-style="italic"/><text macro="year" prefix="[" suffix="]"/><text variable="volume"/><text variable="container-title"/><text variable="page-first"/><text macro="pin-book"/><text macro="access"/></group>
+   </else-if>
+   <else-if type="legislation treaty bill" match="any">
+    <group delimiter=" "><text variable="title" font-style="italic"/><text macro="year"/><text variable="number"/><text variable="container-title"/><text variable="section"/><text macro="pin-book"/><text macro="access"/></group>
+   </else-if>
+   <else>
+    <group delimiter=", "><text macro="author"/><group delimiter=" "><text variable="title" font-style="italic"/><text macro="year" prefix="(" suffix=")"/><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text macro="pin-short"/><text macro="access"/></group></group>
+   </else>
+  </choose>
+ </macro>
+ <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+  <layout delimiter="; " suffix=".">
+   <choose>
+    <if position="ibid-with-locator"><group delimiter=" "><text term="ibid"/><text macro="pin-short"/></group></if>
+    <else-if position="ibid"><text term="ibid"/></else-if>
+    <else-if position="subsequent">
+     <group delimiter=", "><text macro="short-author"/><group delimiter=" "><text value="op. cit."/><choose><if disambiguate="true"><text macro="year" prefix="(" suffix=")"/></if></choose></group><text variable="first-reference-note-number" prefix="n. "/><text macro="pin-short"/></group>
+    </else-if>
+    <else><text macro="ref"/></else>
+   </choose>
+  </layout>
+ </citation>
+ <bibliography et-al-min="3" et-al-use-first="1"><layout suffix="."><text macro="ref"/></layout></bibliography>
+</style>

@@ -1,0 +1,151 @@
+{
+  "id": "language-and-literature-submission",
+  "name": {
+    "en": "Language and Literature Submission",
+    "zh": "语言与文学投稿稿"
+  },
+  "description": {
+    "en": "Language and Literature research manuscripts with unstructured abstract, Sage Harvard references and separate title information.",
+    "zh": "语言与文学研究投稿，非结构摘要、Sage Harvard引文、独立题页与声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Language and Literature Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/lal"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "7,500–10,000 words excluding abstract/refs; 250-word abstract, ≥4 keywords. Complete six declarations; state Not applicable if true.",
+        "zh": "原著7500–10000词（不含摘要和文献），摘要250词，≥4关键词；声明按真实情况填。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "replication-data",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "author-contributions",
+      "data-availability",
+      "trial-registration",
+      "ethics",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

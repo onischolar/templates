@@ -1,0 +1,298 @@
+{
+  "id": "journal-of-biomedical-informatics-research-submission",
+  "name": {
+    "zh": "《生物医学信息学杂志》研究论文",
+    "en": "Journal of Biomedical Informatics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊原创研究投稿，含研究意义表、图形摘要及独立分件。",
+    "en": "Original research for Journal of Biomedical Informatics, including Statement of Significance, graphical abstract and separate files."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-biomedical-informatics-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Biomedical Informatics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/guide-for-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "摘要300词，正文6000词，图表8件；意义表150词并独立交，图摘至少1328像素宽。",
+        "en": "Structured abstract 300 words, text 6000, 8 artworks. Significance ≤150 words: independent and in Introduction. Graphical abstract ≥1328 px."
+      },
+      "default": "manuscript",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "significance",
+        "conflict"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页与摘要",
+          "en": "Title page and abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "significance": {
+          "zh": "研究意义表",
+          "en": "Statement of Significance"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者姓名 | 现址，多人以分号分隔。",
+        "en": "Author name | present address; separate multiple authors with a semicolon."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认无利益冲突时选择无。",
+        "en": "Select no competing interests only if applicable."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "研究组名称",
+        "en": "Study group name"
+      },
+      "description": {
+        "zh": "作者署名中的研究组或协作组名称。",
+        "en": "Study or collaboration group name in the byline."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或已填写资助",
+          "en": "Not specified or funding entered"
+        },
+        "none": {
+          "zh": "没有专项资助",
+          "en": "No specific funding"
+        }
+      },
+      "description": {
+        "zh": "只有没有专项资助时选择无，其他情况填写资助栏目。",
+        "en": "Select no specific funding only when applicable; otherwise enter funding information."
+      }
+    },
+    "ethics_approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批日期",
+        "en": "Ethics approval date"
+      },
+      "description": {
+        "zh": "填写伦理审批日期，如适用。",
+        "en": "Date of the institutional ethics approval."
+      },
+      "default": ""
+    },
+    "ethics_approval_number": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批编号",
+        "en": "Ethics approval number"
+      },
+      "description": {
+        "zh": "填写伦理审批编号，如适用。",
+        "en": "Reference number issued by the ethics committee."
+      },
+      "default": ""
+    },
+    "ethics_exemption_reason": {
+      "type": "string",
+      "label": {
+        "zh": "无需审批说明",
+        "en": "Ethics exemption reason"
+      },
+      "description": {
+        "zh": "填写无需审批说明，如适用。",
+        "en": "Reason why the research does not require ethics approval."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "group-contributors",
+    "abstract",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "related-work",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "significance-problem",
+    "significance-known",
+    "significance-adds",
+    "significance-benefit",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address",
+      "group_name",
+      "ethics_approval_date",
+      "ethics_approval_number",
+      "ethics_exemption_reason"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "group-contributors",
+      "ethics",
+      "consent"
+    ]
+  },
+  "class": "article"
+}

@@ -9,6 +9,7 @@
   let au=if named{meta.authors}else{()}
   let mode=g("document_part",d:"submission")
   let main=mode in ("submission","complete")
+  let lity=g("journal_profile",d:"iral")=="linguistic-typology"
   let lead=8.7pt
   
   set document(title:meta.title,author:au.map(a=>a.name),keywords:meta.keywords_list)
@@ -37,7 +38,9 @@
     for a in au{
       let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
       block([#a.name#if a.at("corresponding",default:false){text("*")}#if units.len()>0{[: #units.join("; ")]}#if has(a.at("email",default:"")){[; #a.email]}#if has(a.at("address",default:"")){[; #a.address]}#if has(a.at("orcid",default:"")){[; ORCID: #a.orcid]}#if has(a.at("present_address",default:"")){[; present address: #a.present_address]}#if a.at("corresponding",default:false){[ (Correspondence)]}])
+      if lity{for (label,k) in (("Department","department"),("Location","location"),("Telephone","phone"),("Author note","note")){let v=a.at(k,default:"");if has(v){block([#label: #v])}}}
     }
+    if has(s("author-ipa")){sec("author-ipa",[IPA transcriptions of authors’ names])}
     s("author-details");s("author-note")
     
 
@@ -70,7 +73,10 @@
   }
   let source(note)=if has(note){note;parbreak()}
   show: oni-figures.with(layout:p=>{
-    if p.kind==table{p.words;p.captions;table-body(p.body);source(p.note);p.footnotes}
+    if p.kind==table{
+      if lity and main{context block(width:100%,sticky:true,[\[Place Table #counter(figure.where(kind:table)).get().first() near here\]])}
+      p.words;p.captions;table-body(p.body);source(p.note);p.footnotes
+    }
     else{p.body;p.captions;source(p.note);p.footnotes}
   })
   let render-appendix() = {
@@ -83,15 +89,20 @@
           let start=if i==0{0}else{starts.at(i)}
           let stop=starts.at(i+1,default:pieces.len())
           counter(heading).update(0)
-          counter(figure.where(kind:table)).update(0)
-          counter(figure.where(kind:image)).update(0)
-          counter(math.equation).update(0)
+          if not lity{
+            counter(figure.where(kind:table)).update(0)
+            counter(figure.where(kind:image)).update(0)
+            counter(math.equation).update(0)
+          }
           {
             set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else if n.pos().len()<=4{letter+"."+n.pos().slice(1).map(str).join(".")}else{none})
             show heading.where(level:1): h=>block(width:100%,above:lead+12pt,below:lead,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
-            show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
-            show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
-            set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+            show: if lity{it=>it}else{it=>{
+              show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
+              show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
+              set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+              it
+            }}
             if starts.len()==0{heading(level:1,[Appendix])}
             pieces.slice(start,stop).join()
           }
@@ -112,13 +123,14 @@
       if not only{block([\[Place table near here\]])}
     }
     if only{
+      set math.equation(alt:"Equation")
       show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<export-hidden-note>])}
-      pdf.artifact(content)
+      if lity{content}else{pdf.artifact(content)}
     }else{content}
   }
   let replay()=context{
-    let items=query(<export-art>).map(m=>m.value)
+    let items=query(<export-art>).map(m=>m.value).filter(x=>(mode!="tables" or x.kind==table) and (mode!="figures" or x.kind==image))
     for (i,x) in items.enumerate(){
       if i>0 or main{pagebreak(weak:true)}
       let cap=if x.title!=none{block(width:100%,below:6pt,sticky:true,[#strong[#if x.kind==table{[Table]}else{[Figure]} #x.n.] #x.title])}
@@ -126,7 +138,19 @@
       source(x.note);x.translated;x.footnotes
     }
   }
-  let contents()={s("body");s("tables");s("figures")}
+  let contents()={
+    let body=s("body")
+    let fields=if named{("ethics","consent","ai-methods")}else{("ethics-blind","consent-blind","ai-methods-blind")}
+    let method-info=(if lity{fields.slice(0,2)}else{()})+(fields.last(),)
+    let labels=("Research ethics","Informed consent","AI use in methods")
+    if has(body) and method-info.any(k=>has(s(k))){
+      let children=body.at("children",default:(body,))
+      let i=children.position(x=>x.func()==heading and lower(number-text(x.body)).contains("method"))
+      let statements={for (j,k) in fields.enumerate(){if k in method-info and has(s(k)){block(width:100%,[#strong[#labels.at(j):] #s(k)])}}}
+      if i==none{body;statements}else{children.slice(0,i+1).join();statements;children.slice(i+1).join()}
+    }else{body}
+    s("tables");s("figures")
+  }
   let statement-headings=(
     ("acknowledgements","Acknowledgments"),("ethics","Research ethics"),("consent","Informed consent"),
     ("author-contributions","Author contributions"),("ai-disclosure","Use of Large Language Models, AI and Machine Learning Tools"),
@@ -146,7 +170,7 @@
   let statement-list()={
     for (i,(k,t)) in statement-headings.enumerate(){
       let val=statement(k)
-      if has(val) or (i > 0 and i < 8){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
+      if has(val) or (not lity and i > 0 and i < 8){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
     }
   }
   let details()={
@@ -175,13 +199,12 @@
   if mode=="supplement"{title();sec("supplement",[Supplementary material]);return}
   if mode=="title"{title();identity();details();return}
   if mode=="cover"{title();if named{identity();sec("cover-letter",[Cover letter])};return}
-  if mode=="artwork"{set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay();return}
+  if mode in ("artwork","figures","tables"){set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay();return}
   title();identity();abstract();sec("abbreviations",[Abbreviations])
-  capture(contents())
-  capture(render-appendix())
+  if lity{contents();render-appendix()}else{capture(contents());capture(render-appendix())}
   statement-list()
   refs()
-  if main{replay()}
+  if main and not lity{replay()}
   if mode=="complete"{sec("supplement",[Supplementary material]);if named{sec("cover-letter",[Cover letter]);details()}}
   else{if has(s("supplement")){block([Supplementary material is supplied separately.])};if named and has(s("cover-letter")){block([The cover letter is supplied separately.])}}
 }

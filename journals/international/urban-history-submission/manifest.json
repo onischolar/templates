@@ -1,0 +1,164 @@
+{
+  "id": "urban-history-submission",
+  "name": {
+    "en": "Urban History Manuscript",
+    "zh": "Urban History 投稿稿"
+  },
+  "description": {
+    "en": "Urban History research manuscripts with house footnotes, 1.5 spacing and separate artwork, captions and editable tables.",
+    "zh": "适用于 Urban History 研究论文，专刊脚注、1.5倍行距及独立图件、图题和表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/urban-history-submission/citation.csl",
+  "reference": {
+    "label": "Urban History Manuscript Preparation",
+    "url": "https://www.cambridge.org/core/journals/urban-history/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "abstract-only",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "abstract-only": {
+          "en": "Summary",
+          "zh": "摘要文件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "1.5-spaced text and notes; caption list, original artwork and each editable table separate.",
+        "zh": "正文脚注1.5倍；图题、图原件及每份可编辑表格另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Normally ≤10,000 words including notes and tables; summary about 100 words supplied alongside.",
+        "zh": "通常≤10000词含注表；另附约100词摘要。"
+      }
+    },
+    "table_group_rows": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Wide/long table row groups",
+        "zh": "大表五行分组"
+      },
+      "description": {
+        "en": "For tables with many rows and columns, add extra space after every fifth data row.",
+        "zh": "大行列数表每五行增加一间距。"
+      }
+    },
+    "artwork_color": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Colour artwork",
+        "zh": "彩图方式"
+      },
+      "description": {
+        "en": "State online-only colour or online and print colour.",
+        "zh": "彩图仅在线或在线及印刷。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

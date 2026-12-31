@@ -1,0 +1,258 @@
+{
+  "id": "australian-new-zealand-journal-of-psychiatry-submission",
+  "name": {
+    "en": "Australian & New Zealand Journal of Psychiatry Manuscript",
+    "zh": "《澳大利亚与新西兰精神病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research and review articles for Australian & New Zealand Journal of Psychiatry, with SAGE Harvard citations and author declarations.",
+    "zh": "适用于《澳大利亚与新西兰精神病学杂志》原著、综述，SAGE Harvard引文与声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Australian & New Zealand Journal of Psychiatry Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ANP"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Main contains the manuscript and declarations. Supporting materials are submitted separately.",
+        "zh": "主稿含正文与必备声明；补材另交。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Research 4,000 words; review 6,000 words; structured abstract up to 250 words.",
+        "zh": "原著4000词，综述6000词，结构式摘要250词以内。"
+      },
+      "setup": true
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures in main",
+        "zh": "主稿图件"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures",
+          "zh": "随文图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Original artwork should fit 80, 118 or 169 mm publication width; main may embed figures or retain legends separately.",
+        "zh": "原图按80、118或169毫米出版宽度准备；主稿可随文或图题另列。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm none.",
+        "zh": "仅作者确认无冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no funding.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "ethics_not_required": {
+      "type": "boolean",
+      "label": {
+        "en": "Ethics not required",
+        "zh": "无需伦理审批"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the authors confirm approval was not required.",
+        "zh": "仅作者确认无需伦理审批时勾选。"
+      }
+    },
+    "participation_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Participation N/A",
+        "zh": "参与同意不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if consent to participate does not apply.",
+        "zh": "仅确认参与同意不适用时勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Publication N/A",
+        "zh": "出版同意不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if consent for publication does not apply.",
+        "zh": "仅确认出版同意不适用时勾选。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Data N/A",
+        "zh": "数据声明不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the data availability declaration does not apply.",
+        "zh": "仅确认数据声明不适用时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "review-registration",
+    "review-registration-blind",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "cover-letter",
+      "review-registration"
+    ]
+  }
+}

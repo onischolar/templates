@@ -1,0 +1,222 @@
+{
+  "id": "law-and-policy-submission",
+  "name": {
+    "en": "Law & Policy Research Manuscript",
+    "zh": "《法律与政策》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Law & Policy, with Chicago author-date references, practitioner points, and separate author and artwork files.",
+    "zh": "适用于《法律与政策》研究论文，Chicago著者年制、实践要点、独立题页与图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Law & Policy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679930/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Research 12,000–15,000 words incl. references; each author bio ≤50 words. Initial free format; revision figures/tables separate.",
+        "zh": "原研含参考文献12000–15000词；每位作者简介≤50词。初投自由格式，复审图表分别导出。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "appendix",
+        "supplement",
+        "cover",
+        "ai-disclosure"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "ai-disclosure": {
+          "en": "AI disclosure statement",
+          "zh": "独立 AI 声明"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title under 40 characters.",
+        "zh": "短题少于40字符。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "separate-figures",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate-all",
+        "separate-figures"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        },
+        "separate-all": {
+          "zh": "图表均另交",
+          "en": "Separate figures and tables"
+        }
+      },
+      "description": {
+        "en": "Initial figures may be inline or separate; revision requires separate figures and tables. Appendices and supporting files are separate.",
+        "zh": "初稿图件可随文或另交，复审图表均另交；附录和补材独立。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "practitioner-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "author-biography",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "consent-blind",
+    "ai-disclosure-detail"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration",
+      "author-biography",
+      "present-address",
+      "ai-disclosure-detail"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "journal-of-the-history-of-ideas-submission",
+  "name": {
+    "en": "Journal of the History of Ideas Submission",
+    "zh": "Journal of the History of Ideas 投稿稿"
+  },
+  "description": {
+    "en": "Journal of the History of Ideas articles with Chicago 18 footnotes, separate artwork, reviewer notes and review-essay proposal.",
+    "zh": "Journal of the History of Ideas 稿件，Chicago18页下注、图件与提案。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-history-of-ideas-submission/citation.csl",
+  "reference": {
+    "label": "Journal of the History of Ideas Author Guidelines",
+    "url": "https://www.pennpress.org/journals/journal/journal-of-the-history-of-ideas/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "reviewer-note",
+        "editor-note",
+        "proposal"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        },
+        "reviewer-note": {
+          "en": "Author’s note to reviewers",
+          "zh": "给审稿人说明"
+        },
+        "editor-note": {
+          "en": "Private note to editors",
+          "zh": "给编辑说明"
+        },
+        "proposal": {
+          "en": "Review essay proposal",
+          "zh": "综述提案"
+        }
+      },
+      "description": {
+        "en": "Anonymous Word manuscript; citations in 10pt single-spaced footnotes. Reviewer note ≤250 words; AI first footnote plus editor note.",
+        "zh": "匿名Word主稿；10pt单倍页下注；审稿说明≤250词；AI使用须首脚注及另交编辑说明。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles normally 5,000–9,000 words excluding notes. Review proposals ~250 words plus list of works; original TIFF images 300 dpi.",
+        "zh": "论文通常5000–9000词不含注；综述提案约250词加书目；独立TIFF原图300dpi。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "note-to-reviewers",
+    "ai-editor-note",
+    "proposal",
+    "proposed-works"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ai-editor-note",
+      "proposal",
+      "proposed-works"
+    ]
+  }
+}

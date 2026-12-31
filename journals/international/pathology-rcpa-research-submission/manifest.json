@@ -1,0 +1,205 @@
+{
+  "id": "pathology-rcpa-research-submission",
+  "name": {
+    "en": "Pathology (RCPA) Research Manuscript",
+    "zh": "Pathology（RCPA）研究论文"
+  },
+  "description": {
+    "en": "Original research and rapid communications for Pathology, the RCPA journal; separate artwork and complete manuscript.",
+    "zh": "适用于澳大利亚皇家病理学会 Pathology 原著及快速通讯；支持独立图件。"
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pathology-rcpa-research-submission/citation.csl",
+  "reference": {
+    "label": "Current official Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/pathology/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "description": {
+        "en": "Main: named manuscript with end tables and legends; original figures and supplements separately. Complete is a check copy.",
+        "zh": "主稿含作者、文末表与图题；原图和补材另交；可导完整核对稿。"
+      },
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "supplement",
+        "complete",
+        "cover",
+        "conflict"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "en": "Complete check copy",
+          "zh": "完整核对稿"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "conflict": {
+          "en": "Declaration draft",
+          "zh": "利益冲突声明草稿"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "Research Paper",
+      "options": [
+        "Research Paper",
+        "Rapid Communication"
+      ],
+      "optionLabels": {
+        "Research Paper": {
+          "en": "Research Paper",
+          "zh": "研究论文"
+        },
+        "Rapid Communication": {
+          "en": "Rapid Communication",
+          "zh": "快速通讯"
+        }
+      },
+      "description": {
+        "en": "Research: 5,000 words; rapid: 3,000. Both 40 references, abstract ≤250 words; 8 or 4 displays respectively.",
+        "zh": "研究5000词、快速通讯3000词；均40条文献，摘要≤250词；图表8或4项。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "适用时填写注册机构、编号及链接。",
+        "en": "Registry, identifier and URL if applicable."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅在全体作者确认没有利益冲突时勾选。",
+        "en": "Select only if all authors confirm they have no conflicts to declare."
+      }
+    },
+    "consortium_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Collaborative group",
+        "zh": "合作研究组"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding received",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅在作者确认后勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "statistical-methods",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "sponsor-role",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "video-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "sponsor-role"
+    ]
+  }
+}

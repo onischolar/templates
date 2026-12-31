@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="never" default-locale="pt-BR">
+  <info>
+    <title>Revista de Investigações Constitucionais (ABNT full notes)</title>
+    <title-short>ABNT</title-short>
+    <id>https://onischolar.com/styles/revista-de-investigacoes-constitucionais-submission</id>
+    <link href="https://onischolar.com/styles/revista-de-investigacoes-constitucionais-submission" rel="self"/>
+    <link href="https://revistas.ufpr.br/rinc/about/submissions" rel="documentation"/>
+    <author>
+      <name>Fabio Baqueiro Figueiredo</name>
+      <email>fabiobaq@gmail.com</email>
+    </author>
+    <contributor>
+      <name>Patrick O'Brien</name>
+    </contributor>
+    <category citation-format="note"/>
+    <category field="generic-base"/>
+    <summary>Full repeated ABNT footnotes and bibliography following RINC author guidelines.</summary>
+    <updated>2026-12-01T02:42:26+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <!-- ::  D E V    S E C T I O N   :: -->
+  <!-- non-breaking hyphen= &#8209; -->
+  <!-- non-breaking space= &#160; -->
+  <!-- ::  T E R M O S   L O C A I S  :: -->
+  <locale xml:lang="pt">
+    <terms>
+      <!-- RESPONSABILIDADES -->
+      <!-- organizadores (Editor) -->
+      <term name="editor" form="short">
+        <single>org.</single>
+        <multiple>orgs.</multiple>
+      </term>
+      <!-- editores (Book author) -->
+      <term name="container-author" form="short">
+        <single>ed.</single>
+        <multiple>eds.</multiple>
+      </term>
+      <!-- coordenadores (Series Editor) -->
+      <term name="collection-editor" form="short">
+        <single>coord.</single>
+        <multiple>coords.</multiple>
+      </term>
+      <term name="collection-editor" form="verb-short">coord.</term>
+      <!-- tradutores (Translator) -->
+      <term name="translator" form="short">
+        <single>trad.</single>
+        <multiple>trads.</multiple>
+      </term>
+      <term name="translator" form="verb-short">trad.</term>
+      <!-- LOCALIZADORES -->
+      <!-- volumes -->
+      <term name="volume" form="short">v.</term>
+      <!--números de edição -->
+      <term name="issue" form="short">n.</term>
+      <!-- páginas -->
+      <term name="page" form="short">p.</term>
+      <!-- capítulos -->
+      <term name="chapter" form="short">cap.</term>
+      <!-- MISC -->
+      <term name="and">; </term>
+      <term name="et-al">et al</term>
+      <term name="in">in</term>
+      <term name="ibid">ibid</term>
+      <term name="edition">ed</term>
+    </terms>
+  </locale>
+  <!-- :: M A C R O S :: -->
+  <!-- TÍTULOS -->
+  <!-- principal -->
+  <macro name="title">
+    <choose>
+      <if type="book thesis report motion_picture webpage" match="any">
+        <text variable="title" font-weight="bold"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title-short">
+    <choose>
+      <if type="book thesis report motion_picture webpage" match="any">
+        <text variable="title" form="short" font-weight="bold"/>
+      </if>
+      <else>
+        <text variable="title" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- da obra principal em caso de parte -->
+  <macro name="container">
+    <choose>
+      <if type="book thesis report motion_picture webpage" match="none">
+        <text variable="container-title" font-weight="bold"/>
+      </if>
+      <else>
+        <text variable="container-title"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- da coleção editorial -->
+  <macro name="collection">
+    <choose>
+      <if variable="collection-title">
+        <group delimiter=", ">
+          <text variable="collection-title"/>
+          <text variable="collection-number"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <!-- AUTORES -->
+  <!-- principais -->
+  <macro name="producers">
+    <names variable="author">
+      <name form="long" initialize="false" name-as-sort-order="all" sort-separator=", " delimiter="; ">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <et-al term="et-al" font-style="italic"/>
+      <substitute>
+        <text macro="container-producers"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="producers-short">
+    <names variable="author">
+      <name form="short">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <et-al term="et-al" font-style="italic"/>
+      <substitute>
+        <text macro="container-producers-short"/>
+      </substitute>
+    </names>
+  </macro>
+  <!-- da obra principal, em caso de parte -->
+  <macro name="container-producers">
+    <names variable="editor">
+      <name form="long" initialize="false" name-as-sort-order="all" sort-separator=", " delimiter="; ">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <et-al term="et-al" font-style="italic"/>
+      <label form="short" prefix=" (" suffix=")" text-case="capitalize-first"/>
+      <substitute>
+        <names variable="container-author"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="container-producers-short">
+    <names variable="editor">
+      <name form="short">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <et-al term="et-al" font-style="italic"/>
+      <label form="short" prefix=" (" suffix=")" text-case="capitalize-first"/>
+      <substitute>
+        <names variable="container-author"/>
+      </substitute>
+    </names>
+  </macro>
+  <!-- secundários (por ora, apenas tradutores, mais tipos podem ser incluídos aqui, como entrevistadores, destinatários etc.) -->
+  <macro name="secondary-producers">
+    <names variable="translator">
+      <label form="verb-short" suffix=" " text-case="capitalize-first"/>
+      <name form="long" delimiter=", "/>
+      <et-al term="et-al" font-style="italic"/>
+    </names>
+  </macro>
+  <!-- imprenta e localizadores fixos -->
+  <!-- data de lançamento: completa ou apenas o ano -->
+  <macro name="issued-parts">
+    <choose>
+      <!-- se o tipo for artigo de jornal ou revista, apresenta a data completa-->
+      <if type="article-magazine article-newspaper" match="any">
+        <date variable="issued">
+          <date-part name="day" form="numeric"/>
+          <date-part name="month" form="short"/>
+          <date-part name="year" form="long"/>
+        </date>
+      </if>
+      <!-- para qualquer outro tipo, apenas o ano -->
+      <else>
+        <date variable="issued">
+          <date-part name="year" form="long"/>
+        </date>
+      </else>
+    </choose>
+  </macro>
+  <!-- data de lançamento -->
+  <macro name="issued">
+    <choose>
+      <!-- se for uma data incerta, acrescenta colchetes -->
+      <if is-uncertain-date="issued">
+        <text macro="issued-parts" prefix="[" suffix="]"/>
+      </if>
+      <!-- caso contrário, apenas a data -->
+      <else>
+        <text macro="issued-parts"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- imprenta-->
+  <macro name="imprenta">
+    <group delimiter=", ">
+      <group delimiter=": ">
+        <choose>
+          <if variable="publisher-place">
+            <text variable="publisher-place"/>
+          </if>
+          <else>
+            <text value="[s.l.]"/>
+          </else>
+        </choose>
+        <choose>
+          <if variable="publisher">
+            <text variable="publisher"/>
+          </if>
+          <else>
+            <text value="[s.n.]"/>
+          </else>
+        </choose>
+      </group>
+      <choose>
+        <if variable="issued">
+          <text macro="issued"/>
+        </if>
+        <else>
+          <text term="no date"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <!-- imprenta e localizadores-->
+  <macro name="imprenta-locators">
+    <!--Número da edição, se houver-->
+    <choose>
+      <!--se o campo contiver um número, usa a forma padrão-->
+      <if is-numeric="edition">
+        <group delimiter=".&#160;">
+          <number variable="edition" form="numeric"/>
+          <label variable="edition" form="short"/>
+        </group>
+      </if>
+      <!--se o campo contiver algo que não seja um número, apresenta o que estiver lá-->
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+    <choose>
+      <!--Se for tese, apresenta tipo, universidade, cidade, ano-->
+      <if type="thesis" match="any">
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <text macro="issued"/>
+        </group>
+      </if>
+      <!--Se for outro tipo de monografia, apresenta cidade, editora, ano-->
+      <else-if type="book motion_picture report" match="any">
+        <text macro="imprenta"/>
+      </else-if>
+      <!--Se for capítulo, apresenta imprenta, volume, e paginação (se for o caso) -->
+      <else-if type="broadcast entry entry-dictionary entry-encyclopedia chapter paper-conference speech" match="any">
+        <text macro="imprenta"/>
+        <group prefix=", " delimiter="&#160;">
+          <text term="volume" form="short"/>
+          <text variable="volume"/>
+        </group>
+        <choose>
+          <!--Se houver localizador inserido diretamente na citação (on the fly)-->
+          <if variable="locator" match="any">
+            <choose>
+              <!-- se não for um número de página, exibe a paginação-->
+              <if locator="page" match="none">
+                <group prefix=", " delimiter="&#160;">
+                  <text term="page" form="short"/>
+                  <text variable="page"/>
+                </group>
+              </if>
+            </choose>
+          </if>
+          <!--Se não houver localizador inserido diretamente na citação (on the fly), exibe a paginação-->
+          <else>
+            <group prefix=", " delimiter="&#160;">
+              <text term="page" form="short"/>
+              <text variable="page"/>
+            </group>
+          </else>
+        </choose>
+      </else-if>
+      <!--Se for artigo, apresenta volume, número, paginação e ano-->
+      <else-if type="article article-magazine article-newspaper article-journal" match="any">
+        <group delimiter=", ">
+          <text variable="publisher-place"/>
+          <text variable="volume" prefix="vol. "/>
+          <text variable="issue" prefix="n. "/>
+          <text variable="page" prefix="p. "/>
+          <group delimiter=" ">
+            <date variable="issued"><date-part name="month" form="short" range-delimiter="/"/></date>
+            <date variable="issued"><date-part name="year"/></date>
+          </group>
+        </group>
+      </else-if>
+      <!--Se for webpage, deixa em branco-->
+      <else-if type="webpage" match="any"/>
+    </choose>
+  </macro>
+  <!-- internet-->
+  <macro name="access-info">
+    <group delimiter=". ">
+      <text variable="DOI" prefix="https://doi.org/"/>
+      <choose>
+      <if variable="URL">
+        <group delimiter=". ">
+          <group delimiter=": ">
+            <text term="available at" text-case="capitalize-first"/>
+            <text variable="URL" prefix="&lt;" suffix="&gt;."/>
+          </group>
+          <group delimiter=": ">
+            <text term="accessed" text-case="capitalize-first"/>
+            <date variable="accessed">
+              <date-part name="day" form="numeric" suffix="&#160;"/>
+              <date-part name="month" form="short" suffix="&#160;"/>
+              <date-part name="year" form="long"/>
+            </date>
+          </group>
+        </group>
+      </if>
+    </choose>
+    </group>
+  </macro>
+  <macro name="access-info-lowercase">
+    <choose>
+      <if variable="URL">
+        <group delimiter=". ">
+          <group delimiter=": ">
+            <text term="available at"/>
+            <text variable="URL" prefix="&lt;" suffix="&gt;."/>
+          </group>
+          <group delimiter=": ">
+            <text term="accessed"/>
+            <date variable="accessed">
+              <date-part name="day" form="numeric" suffix="&#160;"/>
+              <date-part name="month" form="short" suffix="&#160;"/>
+              <date-part name="year" form="long"/>
+            </date>
+          </group>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <!--localizadores inseridos diretamente na citação (on the fly)-->
+  <macro name="locators">
+    <group delimiter="&#160;">
+      <label variable="locator" form="short" text-case="lowercase"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+  <!-- :: C I T A T I O N   S T Y L E :: -->
+  <macro name="rinc-record">
+    <choose>
+      <if type="dataset">
+        <group delimiter=". ">
+          <text macro="producers"/>
+          <group delimiter=" "><text variable="title"/><text value="[dataset]"/></group>
+          <date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="short"/><date-part name="year"/></date>
+          <text variable="publisher"/>
+          <choose><if variable="DOI"><text variable="DOI" prefix="DOI: https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+        </group>
+      </if>
+      <else>
+      <!-- apresenta autores e título-->
+      <text macro="producers" suffix=". "/>
+      <text macro="title" suffix=". "/>
+      <choose>
+        <!-- se for artigo, apresenta o título da revista, vírgula-->
+        <if type="article article-magazine article-newspaper article-journal" match="any">
+          <text macro="container" suffix=", "/>
+        </if>
+        <!-- se for capítulo, apresenta autores e título do livro, ponto-->
+        <else-if type="broadcast entry entry-dictionary entry-encyclopedia chapter paper-conference speech" match="any">
+          <text term="in" text-case="capitalize-first" suffix=": "/>
+          <text macro="container-producers" suffix=". "/>
+          <text macro="container" suffix=". "/>
+        </else-if>
+        <!-- se for página da internet, apresenta o nome do site, ponto-->
+        <else-if type="webpage" match="any">
+          <text macro="container" suffix=". "/>
+        </else-if>
+      </choose>
+      <!-- informações sobre tradução-->
+      <text macro="secondary-producers" suffix=". "/>
+      <!-- imprenta-->
+      <text macro="imprenta-locators" suffix="."/>
+      <!-- número de volumes-->
+      <group>
+        <number variable="number-of-volumes" form="numeric" prefix=" "/>
+        <text term="volume" form="short"/>
+      </group>
+      <!-- informações sobre coleção-->
+      <text macro="collection" prefix=" " suffix="."/>
+      <!-- informações sobre acesso internet-->
+      <text macro="access-info" prefix=" " suffix="."/>
+      <!-- informações adicionais apenas para webpage-->
+      <choose>
+        <!-- se for webpage, apresenta informações de acesso e nota-->
+        <if type="webpage" match="any">
+          <text variable="note" prefix=" " suffix="." text-case="capitalize-first"/>
+        </if>
+      </choose>
+  
+      </else>
+    </choose>
+  </macro>
+  <citation name-delimiter="; " delimiter-precedes-last="never">
+    <layout delimiter="; " suffix="."><group delimiter=" "><text macro="rinc-record"/><text macro="locators"/></group></layout>
+  </citation>
+  <!-- :: B I B L I O G R A P H Y   S T Y L E :: -->
+  <bibliography hanging-indent="false" entry-spacing="0" name-delimiter="; " delimiter-precedes-last="never">
+    <sort>
+      <!--Classificado por autor e título-->
+      <key macro="producers"/>
+      <key macro="title"/>
+    </sort>
+    <layout>
+      <text macro="rinc-record"/>
+    </layout>
+  </bibliography>
+</style>

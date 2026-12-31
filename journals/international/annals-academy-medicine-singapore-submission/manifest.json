@@ -74,8 +74,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
-        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+        "zh": "主稿、完整稿、独立题页/图表/补材/投稿信；匿名开关仅控制身份。",
+        "en": "Export the manuscript or separate title, artwork, supplement and cover files. Anonymity controls identity only."
       },
       "options": [
         "complete",
@@ -83,7 +83,8 @@
         "title",
         "supplement",
         "figures",
-        "tables"
+        "tables",
+        "cover-letter"
       ],
       "optionLabels": {
         "complete": {
@@ -109,6 +110,10 @@
         "tables": {
           "zh": "独立表件",
           "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       },
       "default": "complete",
@@ -228,7 +233,10 @@
     "ethics-statement",
     "declaration",
     "data-availability",
-    "consent"
+    "consent",
+    "cover-letter",
+    "ai-disclosure",
+    "ai-disclosure-blind"
   ],
   "review": {
     "privateFields": [
@@ -244,7 +252,9 @@
       "ethics-statement",
       "declaration",
       "data-availability",
-      "consent"
+      "consent",
+      "cover-letter",
+      "ai-disclosure"
     ]
   }
 }

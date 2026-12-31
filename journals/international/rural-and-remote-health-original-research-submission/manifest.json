@@ -1,0 +1,151 @@
+{
+  "id": "rural-and-remote-health-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《Rural and Remote Health》原著投稿稿",
+    "en": "Rural and Remote Health Original Research"
+  },
+  "description": {
+    "zh": "适用于 Rural and Remote Health 原著，正文内图表、结构摘要及本刊顺序编码参考文献。",
+    "en": "Original Research for Rural and Remote Health with inline display items, structured abstract and journal-specific Vancouver references."
+  },
+  "reference": {
+    "label": "Rural and Remote Health — Information for Authors",
+    "url": "https://www.rrh.org.au/journal/information_for_authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rural-and-remote-health-original-research-submission/rrh.csl",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留正文内图表；投稿说明需时置首页。Word为官网要求。",
+        "en": "Main retains inline figures and tables; a supplied cover letter appears first. The journal requires Word."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author qualifications"
+      },
+      "default": "",
+      "description": {
+        "zh": "各作者最高学历，按顺序以分号隔开。",
+        "en": "Highest qualifications in author order; separate by semicolons."
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author positions"
+      },
+      "default": "",
+      "description": {
+        "zh": "各作者职位，按顺序以分号隔开。",
+        "en": "Position titles in author order; separate by semicolons."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿稿需行号。",
+        "en": "Line numbering is required for submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "author-contacts",
+    "support-title",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics",
+    "ethics-blind",
+    "knowledge-translation",
+    "key-messages",
+    "reflexivity",
+    "reflexivity-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_positions",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "author-contacts",
+      "support-title",
+      "conflict-of-interest",
+      "ai-methods",
+      "ethics",
+      "reflexivity",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  }
+}

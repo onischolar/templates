@@ -1,0 +1,252 @@
+{
+  "id": "games-for-health-journal-original-article-submission",
+  "name": {
+    "en": "Games for Health Journal Manuscript",
+    "zh": "Games for Health Journal 投稿稿"
+  },
+  "description": {
+    "en": "Original and review manuscripts for Games for Health Journal, with unstructured abstracts, Sage Vancouver citations and anonymous review.",
+    "zh": "适用于 Games for Health Journal 原著及综述，非结构摘要、Sage Vancouver引用及双盲稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/games-for-health-journal-original-article-submission/references.csl",
+  "reference": {
+    "label": "Current Sage Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/gfh"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Double-blind review: anonymized main and separate named title page; declarations on title page. Enter Not applicable only if true.",
+        "zh": "双盲送审：匿名主稿和独立具名题页；题页列声明，仅真实不适用时填写。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript words, excluding abstract, disclosures, acknowledgments, tables, legends and references.",
+        "zh": "不含摘要、声明、致谢、表格、图题、文献。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Custom disclosure",
+          "zh": "自填声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯邮址"
+      },
+      "default": ""
+    },
+    "supplementary_url": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary materials URL",
+        "zh": "补材网址"
+      },
+      "default": ""
+    },
+    "supplementary_url_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized supplementary URL",
+        "zh": "匿名补材网址"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "Review Article": {
+          "en": "Review Article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Original and review articles: 3000 body words, 250-word unstructured abstract, max 6 or 8 figures/tables respectively.",
+        "zh": "原著和综述正文3000词、非结构摘要250词；图表分别最多6或8件。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "For trials: registry name, URL, and registration number. Printed at abstract end.",
+        "zh": "临床试验填注册机构、网址和编号，印在摘要末。"
+      }
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymized trial registration",
+        "zh": "匿名试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "Anonymous-safe registry name, URL and registration number. No fallback to named field.",
+        "zh": "匿名可公开的注册机构、网址及编号，不回退具名值。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "credits",
+    "contact-details",
+    "correspondence",
+    "present-address",
+    "supplementary",
+    "supplementary-caption",
+    "author-biography",
+    "ethics-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "preregistration",
+    "preregistration-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "credit",
+    "figure-legends",
+    "consent-publication-blind",
+    "funding-blind",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "credits",
+      "contact-details",
+      "correspondence",
+      "present-address",
+      "author-biography",
+      "author-discipline",
+      "preregistration",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "ai-methods"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "supplementary_url",
+      "trial_registration",
+      "conflict_status"
+    ]
+  }
+}

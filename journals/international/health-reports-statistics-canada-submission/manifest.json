@@ -1,0 +1,282 @@
+{
+  "id": "health-reports-statistics-canada-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Health Reports Manuscript",
+    "zh": "《健康报告》（加拿大统计局）投稿稿"
+  },
+  "description": {
+    "en": "English and French research, health briefs, methodological insights and data resource profiles for Health Reports, Statistics Canada.",
+    "zh": "适用于《健康报告》（加拿大统计局）论文投稿。"
+  },
+  "reference": {
+    "label": "Instructions for authors",
+    "url": "https://www150.statcan.gc.ca/n1/pub/82-003-x/authors-auteurs-eng.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-reports-statistics-canada-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main Word-style manuscript, original artwork reading copies, supplementary materials and complete review copy.",
+        "zh": "主稿、独立图表、补材与完整核对稿。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        },
+        "declarations": {
+          "en": "Declarations",
+          "zh": "声明页"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional running title.",
+        "zh": "可选短标题。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "method",
+        "brief",
+        "profile"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "method": {
+          "en": "Methodological insights",
+          "zh": "方法研究"
+        },
+        "brief": {
+          "en": "Health brief",
+          "zh": "健康简报"
+        },
+        "profile": {
+          "en": "Statistics Canada data resource profile",
+          "zh": "数据资源概况"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors confirm that no funding was received.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied count for the title page.",
+        "zh": "题页填写作者核准的词数。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "按实际填写。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-verified count for title page.",
+        "zh": "填写核准数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-verified count for title page.",
+        "zh": "填写核准数量。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "credit",
+    "supplement-legends",
+    "cover-letter",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "author-contributions-blind",
+    "credit-blind",
+    "abstract-aim",
+    "already-known",
+    "study-adds",
+    "key-points"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "trial-registration",
+      "credit",
+      "cover-letter",
+      "consent",
+      "consent-publication",
+      "ethics-methods"
+    ]
+  }
+}

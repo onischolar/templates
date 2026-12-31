@@ -1,0 +1,136 @@
+{
+  "id": "journal-of-american-academy-psychiatry-and-law-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of the American Academy of Psychiatry and the Law Manuscript",
+    "zh": "《美国精神病学与法律学会杂志》投稿稿"
+  },
+  "description": {
+    "en": "Regular articles and Analysis and Commentary for JAAPL, with title page, citation style, and separate figure files.",
+    "zh": "适用于 JAAPL 常规论文及分析评论，含题名页、引文和独立图件。"
+  },
+  "reference": {
+    "label": "JAAPL Instructions for Authors",
+    "url": "https://www.aapl.org/docs/pdf/Instructions%20for%20Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-american-academy-psychiatry-and-law-submission/jaapl.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title and text, with legends and tables at the end; figures are separate. Supply the actual signed authorship form separately.",
+        "zh": "主稿含题名页和正文，文末图说明、表格，图件另交；作者实际签署的声明表须独立提交。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Separate figure legends",
+          "zh": "图说明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "Regular Article",
+        "Analysis and Commentary"
+      ],
+      "default": "Regular Article",
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "default": "",
+      "description": {
+        "en": "Degrees in author order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔。"
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "en": "Author positions",
+        "zh": "作者职位"
+      },
+      "default": "",
+      "description": {
+        "en": "Professional position titles in author order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔职位。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "funding",
+    "disclaimer",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "author_positions"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "funding",
+      "disclaimer",
+      "acknowledgements",
+      "ai-declaration",
+      "conflict-of-interest"
+    ]
+  }
+}

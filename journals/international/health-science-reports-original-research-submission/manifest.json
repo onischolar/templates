@@ -1,0 +1,169 @@
+{
+  "id": "health-science-reports-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Health Science Reports Original Research",
+    "zh": "Health Science Reports 原著投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions for Health Science Reports with named front declarations, structured abstract, editable tables and supporting material.",
+    "zh": "适用于 Health Science Reports 原著投稿，题前声明、结构摘要、可编辑表格及独立支持材料。"
+  },
+  "reference": {
+    "label": "Current Health Science Reports Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/23988835/homepage/forauthors"
+  },
+  "citationStyle": "harvard-cite-them-right",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "key-points",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "supplementary-readme"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes legends, tables and figures after references; appendix and supporting material are separate. Complete retains all content.",
+        "zh": "主稿文献后含图说明、表及图。附录、支持材料另交，完整稿保留全部。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在全部作者确认没有相关利益冲突时勾选。",
+        "en": "Select only if all authors confirm there are no relevant conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    }
+  }
+}

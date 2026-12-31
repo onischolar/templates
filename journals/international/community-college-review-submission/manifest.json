@@ -1,0 +1,176 @@
+{
+  "id": "community-college-review-submission",
+  "name": {
+    "en": "Community College Review manuscript",
+    "zh": "Community College Review 投稿稿"
+  },
+  "description": {
+    "en": "Community College Review research and conceptual manuscripts, with structured abstracts, APA references and endnotes.",
+    "zh": "适用于 Community College Review 研究及概念稿，结构摘要、APA参考文献与尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/community-college-review-submission/citation.csl",
+  "reference": {
+    "label": "Community College Review Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/crw"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "figures",
+        "title",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Double-anonymous review; separate title page and original figures. All six declarations must be completed by authors.",
+        "zh": "双匿名；独立题页及原始图件。作者须填写六项声明。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title, at most 50 characters.",
+        "zh": "页眉短题名，不超过50字符。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, registry name, URL and number at the end of the abstract.",
+        "zh": "如适用，摘要末填写注册机构、网址和编号。"
+      }
+    },
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "en": "Abstract type",
+        "zh": "摘要类型"
+      },
+      "default": "empirical",
+      "options": [
+        "empirical",
+        "conceptual"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "en": "Empirical research",
+          "zh": "实证研究"
+        },
+        "conceptual": {
+          "en": "Conceptual paper",
+          "zh": "概念论文"
+        }
+      },
+      "description": {
+        "en": "Up to 250 words and 5–6 keywords. Typical full manuscripts are 25–30 double-spaced pages.",
+        "zh": "摘要最多250词，5–6关键词；正文通常25–30双倍行距页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-purpose",
+    "abstract-argument",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication"
+    ]
+  }
+}

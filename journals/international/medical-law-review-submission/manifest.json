@@ -1,0 +1,260 @@
+{
+  "id": "medical-law-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Medical Law Review Manuscript",
+    "zh": "《医学法学评论》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, commentaries and book reviews for Medical Law Review, using OSCOLA footnotes.",
+    "zh": "适用于 Medical Law Review 原著、评论与书评投稿，使用 OSCOLA 脚注引文。"
+  },
+  "reference": {
+    "label": "Current Author Guidelines",
+    "url": "https://academic.oup.com/MEDLAW/pages/Author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-law-review-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Manuscript with tail tables and figure captions; separate named title page, artwork, permissions, cover and complete reading copy.",
+        "zh": "主稿文末表格和图说明，独立题页、原图、许可材料、附信及完整核对稿。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "commentary",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors confirm that no funding was received.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including footnotes: original articles up to 12,000; commentaries 3,000; book reviews 4,000.",
+        "zh": "含脚注词数：原著12000、评论3000、书评4000。"
+      }
+    },
+    "correspondence_name": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通讯作者"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the author title and initial(s) plus family name as required.",
+        "zh": "按实际填写。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Full corresponding author affiliation and postal address.",
+        "zh": "按实际填写。"
+      }
+    },
+    "book_details": {
+      "type": "string",
+      "label": {
+        "en": "Book details",
+        "zh": "书籍信息"
+      },
+      "default": "",
+      "description": {
+        "en": "Book author, title, publisher, date, binding, pages, illustrations, price and ISBN.",
+        "zh": "按实际填写。"
+      }
+    },
+    "heading_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Section numbering",
+        "zh": "章节编号"
+      },
+      "description": {
+        "en": "Roman, capital letter and Arabic section hierarchy, when required.",
+        "zh": "按需使用罗马数字、大写字母及阿拉伯数字编号。"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "credit",
+    "supplement-legends",
+    "cover-letter",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "author-contributions-blind",
+    "credit-blind",
+    "abstract-aim",
+    "acknowledgements-blind",
+    "permissions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_name",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "credit",
+      "cover-letter",
+      "consent",
+      "consent-publication",
+      "ethics-methods",
+      "permissions"
+    ]
+  }
+}

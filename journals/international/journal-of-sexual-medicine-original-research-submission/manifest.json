@@ -1,0 +1,258 @@
+{
+  "id": "journal-of-sexual-medicine-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "The Journal of Sexual Medicine Original Research",
+    "zh": "The Journal of Sexual Medicine 原著"
+  },
+  "description": {
+    "en": "Original research and systematic reviews for The Journal of Sexual Medicine, with separate title page, anonymous manuscript and artwork.",
+    "zh": "适用于 The Journal of Sexual Medicine 原著和系统综述，支持双匿名及独立文件。"
+  },
+  "reference": {
+    "label": "Current official Instructions to Authors",
+    "url": "https://academic.oup.com/jsm/pages/general-instructions"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "preprint-presentation",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "cover-overlap"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "preprint-presentation",
+      "cover-letter",
+      "cover-overlap"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "abstract": {
+          "en": "Independent abstract",
+          "zh": "独立摘要"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Separate named title page, anonymous main with line numbering, tables and original artwork separately; abstracts and cover are separate.",
+        "zh": "具名题页、匿名行号主稿及独立表图、摘要与投稿信。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original Research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "Original Research",
+        "Systematic Review"
+      ],
+      "optionLabels": {
+        "Original Research": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "Systematic Review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        }
+      },
+      "description": {
+        "en": "Original approximately 2,500 words; systematic reviews no length limit. Structured abstract ≤400; 4–10 keywords.",
+        "zh": "原著约2500词，系统综述不限；结构摘要≤400词，4–10关键词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Only if all authors confirm.",
+        "zh": "仅全体作者确认后勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Only if all authors confirm.",
+        "zh": "仅全体作者确认后勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry and registration number, if applicable; printed at abstract end.",
+        "zh": "适用时填写注册机构和编号，显示摘要末。"
+      }
+    },
+    "dataset_identifier": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Dataset identifier",
+        "zh": "数据集识别号"
+      },
+      "description": {
+        "en": "Repository name and persistent identifier for publicly deposited or secondary data; ensure no identifying information.",
+        "zh": "公开或二次分析数据的仓库及持久识别号，须确保不暴露作者信息。"
+      }
+    }
+  }
+}

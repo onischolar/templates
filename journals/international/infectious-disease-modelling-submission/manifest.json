@@ -1,0 +1,300 @@
+{
+  "id": "infectious-disease-modelling-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Infectious Disease Modelling Manuscript",
+    "zh": "Infectious Disease Modelling 投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews and short communications for Infectious Disease Modelling, with APA references and separate submission files.",
+    "zh": "适用于 Infectious Disease Modelling 原著、综述及短篇通讯，APA引文。"
+  },
+  "reference": {
+    "label": "Current official Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/infectious-disease-modelling/guide-for-authors/"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named manuscript with original artwork separately, cover letter and required declaration draft; complete is a check copy.",
+        "zh": "具名主稿、原图另交、投稿信与声明草稿；可导完整核对稿。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "conflict"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        },
+        "conflict": {
+          "en": "Competing interests draft",
+          "zh": "利益冲突声明草稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "需要双倍审稿行距时启用。",
+        "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "table_style": {
+      "type": "string",
+      "label": {
+        "zh": "表格线式",
+        "en": "Table rules"
+      },
+      "description": {
+        "zh": "按须知选择线式；Biomimetic Intelligence and Robotics 用三线表。",
+        "en": "Choose the required table rules. Biomimetic Intelligence and Robotics requires three-line tables."
+      },
+      "options": [
+        "horizontal",
+        "three-line"
+      ],
+      "optionLabels": {
+        "horizontal": {
+          "zh": "横线表",
+          "en": "Horizontal rules"
+        },
+        "three-line": {
+          "zh": "三线表",
+          "en": "Three-line tables"
+        }
+      },
+      "default": "horizontal",
+      "setup": false
+    },
+    "table_caption_position": {
+      "type": "string",
+      "default": "top",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption placement"
+      },
+      "optionLabels": {
+        "top": {
+          "zh": "表上方",
+          "en": "Above table"
+        },
+        "bottom": {
+          "zh": "表下方",
+          "en": "Below table"
+        }
+      },
+      "description": {
+        "zh": "Global Transitions 选择表下方；其他期刊按投稿须知。",
+        "en": "Choose below the table for Global Transitions; otherwise follow the target journal’s guide."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Original Research Paper",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "Original Research Paper",
+        "Review",
+        "Short Communication"
+      ],
+      "optionLabels": {
+        "Original Research Paper": {
+          "en": "Original Research Paper",
+          "zh": "原著"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Short Communication": {
+          "en": "Short Communication",
+          "zh": "短篇通讯"
+        }
+      },
+      "description": {
+        "en": "Concise factual abstract and no more than six keywords.",
+        "zh": "简明实质摘要，关键词不超过6个。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors confirm; the official declaration DOCX is still separately required.",
+        "zh": "全体作者确认后勾选，仍须另交官方声明DOCX。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "notation",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "editor-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "editor-suggestions"
+    ]
+  }
+}

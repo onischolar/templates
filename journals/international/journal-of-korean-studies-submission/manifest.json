@@ -1,0 +1,120 @@
+{
+  "id": "journal-of-korean-studies-submission",
+  "name": {
+    "en": "Journal of Korean Studies Manuscript",
+    "zh": "《韩国研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of Korean Studies, with Chicago 18 shortened endnotes and a works-cited list.",
+    "zh": "适用于《韩国研究杂志》研究稿，Chicago 18短尾注及引用文献表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-korean-studies-submission/citation.csl",
+  "reference": {
+    "label": "JKS Submission and Style Guide",
+    "url": "https://dukeupress.edu/journal-of-korean-studies"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        }
+      },
+      "description": {
+        "en": "Research article 7,000–10,000 words, including notes and references; abstract about 200 words, 3–5 keywords. Submit editable Word.",
+        "zh": "研究稿7000–10000词，包含注释和文献；摘要约200词、关键词3–5，提交可编辑Word。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including notes and references.",
+        "zh": "词数包括注释及文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

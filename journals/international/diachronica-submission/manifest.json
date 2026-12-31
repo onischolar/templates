@@ -1,0 +1,119 @@
+{
+  "id": "diachronica-submission",
+  "name": {
+    "en": "Diachronica manuscript",
+    "zh": "《历史语言学》Diachronica投稿稿"
+  },
+  "description": {
+    "en": "Diachronica research articles, with numbered headings, Unified Linguistics references and French and German abstracts in the final manuscript.",
+    "zh": "适用于Diachronica历史语言学稿，标题编号、统一语言学引文与终稿法德语译摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Diachronica submission and style guides",
+    "url": "https://benjamins.com/catalog/dia"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/diachronica-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "final",
+        "figures",
+        "complete",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Initial manuscript"
+        },
+        "final": {
+          "zh": "录用主稿",
+          "en": "Final manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "title": {
+          "en": "Author details",
+          "zh": "作者信息"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "First submission <15000 words. Final: editable file and PDF, English abstract first, French/German translations after appendices.",
+        "zh": "初稿少于15000词、格式统一；终稿交可编辑稿和PDF，英文摘要在前，法德译摘要置附录后。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "notes",
+    "bibliography",
+    "appendix",
+    "correspondence",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "abstract-en",
+    "abstract-fr",
+    "abstract-de",
+    "abbreviations",
+    "author-contributions",
+    "cover-letter",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "correspondence",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "cover-letter",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.19.0"
+}

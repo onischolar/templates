@@ -10,6 +10,10 @@
   let people=if blind{()}else{meta.authors}
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let orgs=people.map(units).flatten().dedup()
+  let designated=people.filter(a=>a.at("corresponding",default:false))
+  let explicit=people.filter(a=>a.name==m("corresponding_author"))
+  let email-bearing=people.filter(a=>has(a.at("email",default:"")))
+  let contact=if explicit.len()>0{explicit.first()}else if designated.len()>0{designated.first()}else if email-bearing.len()>0{email-bearing.first()}else{none}
   set document(title:meta.title,author:people.map(a=>a.name))
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+right)
@@ -26,22 +30,34 @@
   show table.cell:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show table:set par.line(numbering:none)
   show figure:set par.line(numbering:none)
-  show: oni-figures
+  show figure.where(kind:table):set figure.caption(position:top)
+  show footnote.entry:e=>context{if not query(<ric-table-note>).any(x=>x.value.loc==e.note.location()){e}}
+  let table-body(body)=context{
+    let start=here()
+    counter("ric-table-note").update(0)
+    {
+      show footnote:f=>{counter("ric-table-note").step();context{let mark=numbering("a",counter("ric-table-note").get().first());[#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<ric-table-note>]}}
+      body
+    }
+    context{for m in query(selector(<ric-table-note>).after(start).before(here())){block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}}
+  }
+  show: oni-figures.with(layout:p=>if p.kind==table{p.words;p.captions;table-body(p.body);if p.note!=none{block(width:100%,above:4pt,p.note)};p.footnotes}else{oni-figure-layout(p)})
   let field(label,c)=if has(c){heading(numbering:none,label);c;parbreak()}
   let safe(k)=if blind{s(k+"-blind")}else{s(k)}
   let front()={
     [Original Article]
     block(width:100%,above:12pt,below:12pt,strong(meta.title))
     if people.len()>0{
-      block(width:100%)[#people.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if a.name==m("corresponding_author") and has(m("present_address")){footnote([Present address: #m("present_address")])}]).join(", ")]
+      block(width:100%)[#people.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if a==contact{super("*")}#if has(a.at("present_address",default:"")) or has(a.at("note",default:"")){if a==contact{super(",")};footnote([#if has(a.at("present_address",default:"")){[Present address: #a.present_address]}#if has(a.at("note",default:"")){if has(a.at("present_address",default:"")){[; ]};a.note}])}]).join(", ")]
       for (i,u) in orgs.enumerate(){block(width:100%)[#super(numbering("a",i+1))#u]}
     }
     if not blind{
       if has(m("group_author")){block(width:100%)[On behalf of #m("group_author")]}
-      for (lab,k) in (([Corresponding author:],"corresponding_author"),([Postal address:],"corresponding_address"),([Telephone:],"corresponding_phone"),([Email:],"corresponding_email")){
-        if has(m(k)){block(width:100%)[#strong(lab) #m(k)]}
+      for (lab,k,ak) in (([Corresponding author:],"corresponding_author","name"),([Postal address:],"corresponding_address","address"),([Telephone:],"corresponding_phone","phone"),([Email:],"corresponding_email","email")){
+        let value=if has(m(k)){m(k)}else if contact!=none{contact.at(ak,default:"")}else{""}
+        if has(value){block(width:100%)[#strong(lab) #value]}
       }
-      if has(m("present_address")) and not people.any(a=>a.name==m("corresponding_author")){block(width:100%)[#strong[Present address:] #m("present_address")]}
+      if has(m("present_address")) and not people.any(a=>a.at("present_address",default:"")==m("present_address")){block(width:100%)[#strong[Present address:] #m("present_address")]}
     }
   }
   let abstract()={
@@ -117,7 +133,9 @@
     show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",calc.max(1,counter(heading).get().first()),n))
     show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",calc.max(1,counter(heading).get().first()),n))
     set math.equation(numbering:n=>[(#numbering("A.1",calc.max(1,counter(heading).get().first()),n))])
-    capture(s("appendix"))
+    let ap=s("appendix")
+    if not ap.at("children",default:(ap,)).any(h=>h.func()==heading and h.at("depth",default:1)==1){heading(level:1)[Supplementary details]}
+    capture(ap)
   }
   let supplementary()=if has(s("supplementary")){
     heading([Supplementary information])

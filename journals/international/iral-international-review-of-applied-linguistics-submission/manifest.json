@@ -5,8 +5,8 @@
     "en": "International Review of Applied Linguistics in Language Teaching (IRAL) manuscript"
   },
   "description": {
-    "zh": "适用于IRAL研究论文，Mouton引文、文末图表、独立标题页及伦理法律声明、补材。",
-    "en": "IRAL research manuscript with Mouton references, end artwork, separate title page, ethical and legal declarations and supplements."
+    "en": "IRAL and Linguistic Typology research manuscripts using Mouton references, journal-specific artwork and title-page profiles.",
+    "zh": "适用于IRAL和Linguistic Typology研究论文，Mouton引文及各刊图表、题页版式。"
   },
   "category": "journal",
   "class": "article",
@@ -25,8 +25,8 @@
       },
       "default": "submission",
       "description": {
-        "zh": "主稿含全部图表；题页、伦理法律声明、投稿信及补材可分别导出。",
-        "en": "The manuscript includes artwork. Export the title page, ethical and legal declarations, cover letter or supplement separately."
+        "en": "Choose manuscript, title, declarations, artwork or supplements. Linguistic Typology retains artwork inline and also exports it separately.",
+        "zh": "可导出正文、题页、声明、图表及补材。Linguistic Typology 图表随文并可另导。"
       },
       "options": [
         "submission",
@@ -35,7 +35,9 @@
         "cover",
         "artwork",
         "supplement",
-        "complete"
+        "complete",
+        "figures",
+        "tables"
       ],
       "optionLabels": {
         "submission": {
@@ -65,6 +67,14 @@
         "declarations": {
           "zh": "伦理法律声明",
           "en": "Ethical and legal declarations"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
         }
       },
       "setup": true
@@ -77,8 +87,8 @@
       },
       "default": "",
       "description": {
-        "zh": "不超过40字符（含空格）。",
-        "en": "Maximum 40 characters including spaces."
+        "en": "IRAL ≤40 characters; Linguistic Typology ≤50, including spaces.",
+        "zh": "IRAL≤40字符；Linguistic Typology≤50，均含空格。"
       }
     },
     "word_count": {
@@ -89,8 +99,8 @@
       },
       "default": "",
       "description": {
-        "zh": "不含题页、摘要、图表、书目、缩略语、附录和补材。",
-        "en": "Exclude title page, abstract, tables, figures, references, abbreviations, appendices and supplementary material."
+        "en": "IRAL excludes title, abstract, art, refs, abbreviations, appendix and supplement. LT ≤15,000 including examples, tables and references.",
+        "zh": "IRAL不含题页、摘要、图表、书目、缩略语、附录和补材；LT≤15000词，含例句、表与参考文献。"
       }
     },
     "table_count": {
@@ -186,6 +196,33 @@
         "zh": "确认对论文全部内容负责并批准投稿后，选择适用人数。",
         "en": "Choose the applicable wording only after the authors accept responsibility for the manuscript and approve its submission."
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal profile",
+        "zh": "期刊版式"
+      },
+      "default": "iral",
+      "options": [
+        "iral",
+        "linguistic-typology"
+      ],
+      "optionLabels": {
+        "iral": {
+          "en": "IRAL",
+          "zh": "IRAL"
+        },
+        "linguistic-typology": {
+          "en": "Linguistic Typology",
+          "zh": "Linguistic Typology"
+        }
+      },
+      "description": {
+        "en": "Linguistic Typology uses inline artwork, authors’ IPA names and Ethics/AI statements in the Methods section.",
+        "zh": "Linguistic Typology 图表随文、作者姓名国际音标、伦理及AI方法说明。"
+      },
+      "setup": true
     }
   },
   "slotOrder": [
@@ -222,7 +259,10 @@
     "supplement",
     "cover-letter",
     "author-details",
-    "author-note"
+    "author-note",
+    "author-ipa",
+    "ai-methods",
+    "ai-methods-blind"
   ],
   "review": {
     "privateSlots": [
@@ -244,7 +284,9 @@
       "trial-registration",
       "cover-letter",
       "author-details",
-      "author-note"
+      "author-note",
+      "author-ipa",
+      "ai-methods"
     ]
   },
   "requires": "0.19.0"

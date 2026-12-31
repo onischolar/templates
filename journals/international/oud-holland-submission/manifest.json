@@ -1,0 +1,174 @@
+{
+  "id": "oud-holland-submission",
+  "name": {
+    "en": "Oud Holland Submission",
+    "zh": "Oud Holland 投稿稿"
+  },
+  "description": {
+    "en": "Oud Holland initial and accepted research manuscripts with 1.5 spacing, embedded initial footnotes and separate accepted notes and artwork.",
+    "zh": "Oud Holland 初投及接收稿，1.5倍行距、初投页下注、接收尾注与独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oud-holland-submission/citation.csl",
+  "reference": {
+    "label": "Oud Holland Editor Submission Instructions",
+    "url": "https://oudholland.rkd.nl/index.php/submissions.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "accepted",
+        "accepted-notes",
+        "biography",
+        "english-summary",
+        "appendices"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Captioned illustration collection",
+          "zh": "带图题图集"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "accepted": {
+          "en": "Accepted main text",
+          "zh": "接收正文"
+        },
+        "accepted-notes": {
+          "en": "Accepted separate endnotes",
+          "zh": "接收独立尾注"
+        },
+        "biography": {
+          "en": "Independent biography",
+          "zh": "独立作者简介"
+        },
+        "english-summary": {
+          "en": "English summary",
+          "zh": "独立英文长摘要"
+        },
+        "appendices": {
+          "en": "Accepted separate appendices",
+          "zh": "接收独立附录"
+        }
+      },
+      "description": {
+        "en": "Initial Word with embedded notes and low-res captioned image file. Accepted: text, notes, appendix, summary and captions as separate files.",
+        "zh": "初投Word含嵌入脚注及独立带题低分图集；接收稿正文、尾注、附录、长摘要及图题另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles 2,500–7,500 words excl. notes/appendices; abstract ≤150; 6–8 keywords; summary EN 300/NL 600–800; bio ~100 incl. birth year.",
+        "zh": "2500–7500词不含注/附录；摘要≤150词、关键词6–8；英长摘要300/荷600–800，简介约100含出生年。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions",
+    "summary-en"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

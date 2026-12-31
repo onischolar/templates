@@ -1,0 +1,115 @@
+{
+  "id": "foreign-policy-analysis-submission",
+  "name": {
+    "en": "Foreign Policy Analysis manuscript",
+    "zh": "《外交政策分析》投稿稿"
+  },
+  "description": {
+    "en": "For Foreign Policy Analysis research articles and research notes, with Chicago 16 and visible figure alt text.",
+    "zh": "适用于《外交政策分析》研究论文与研究札记，芝加哥第16版引文及图替代文字。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/foreign-policy-analysis-submission/citation.csl",
+  "reference": {
+    "label": "Foreign Policy Analysis Author Guidelines",
+    "url": "https://academic.oup.com/fpa/pages/general_instructions"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Article ≤11,000 words; research note 3,000–6,000; both about 150-word abstract. Main includes core appendices.",
+        "zh": "研究论文≤11000词，研究札记3000–6000词，两类摘要约150词；正文附录保留。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Online supplementary material",
+          "zh": "在线补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "notes",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "reproducibility-note",
+    "cover-letter",
+    "contact-details",
+    "present-address",
+    "author-contributions",
+    "permissions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "data-restrictions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "present-address",
+      "author-contributions",
+      "permissions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "data-restrictions"
+    ]
+  }
+}

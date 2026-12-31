@@ -1,0 +1,130 @@
+{
+  "id": "journal-of-science-communication-submission",
+  "name": {
+    "en": "Journal of Science Communication manuscript",
+    "zh": "《科学传播杂志》投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Science Communication research manuscripts in its numbered, single-column author format, with APA 7 identifiers.",
+    "zh": "适用于《科学传播杂志》研究稿，单栏编号版式与APA7标识符引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-science-communication-submission/citation.csl",
+  "reference": {
+    "label": "JCOM — Guidelines for Authors",
+    "url": "https://jcom.sissa.it/site/authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "author-info",
+        "supplement",
+        "administrative",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "author-info": {
+          "en": "Author profile details",
+          "zh": "作者信息核对"
+        },
+        "supplement": {
+          "en": "Electronic supplementary material",
+          "zh": "独立电子补材"
+        },
+        "administrative": {
+          "en": "Administrative material",
+          "zh": "独立行政材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research 5,000–8,000 words; abstract 100–150. Select indexing keywords in the submission system. Submit editable files.",
+        "zh": "研究稿5000–8000词，摘要100–150词；索引关键词在投稿系统选择，另交可编辑稿。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Keep line numbers for submission.",
+        "zh": "投稿保持连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "software-availability",
+    "software-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "conflicts",
+    "conflicts-blind",
+    "bibliography",
+    "author-biography",
+    "contact-details",
+    "supplement",
+    "administrative-material",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-methods",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "software-availability",
+      "code-availability",
+      "ethics",
+      "conflicts",
+      "author-biography",
+      "contact-details",
+      "administrative-material",
+      "cover-letter"
+    ]
+  }
+}

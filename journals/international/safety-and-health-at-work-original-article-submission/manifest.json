@@ -1,0 +1,200 @@
+{
+  "id": "safety-and-health-at-work-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Safety and Health at Work》原著投稿稿",
+    "en": "Safety and Health at Work Original Article"
+  },
+  "description": {
+    "zh": "职业健康原著投稿，双倍行距、双匿名与独立题页、文末图表。",
+    "en": "Occupational health Original Articles with double spacing, double-anonymous manuscript and separate title page."
+  },
+  "reference": {
+    "label": "Safety and Health at Work — Author guidelines",
+    "url": "https://www.sciencedirect.com/journal/safety-and-health-at-work/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/safety-and-health-at-work-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "cover-letter",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter",
+      "ai-disclosure"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_degree",
+      "correspondence_fax",
+      "title_author_names",
+      "title_disclaimer"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "双匿名投稿选择主稿并启用匿名，另导具名题页、投稿信及原图。",
+        "en": "Use anonymous main and a separate named title page for review. Export cover letter and original artwork separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题不超过50字符。",
+        "en": "Running title ≤50 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding author degree"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写通讯作者最高学位。",
+        "en": "Highest academic degree of the corresponding author."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "title_author_names": {
+      "type": "string",
+      "label": {
+        "zh": "题页作者姓名",
+        "en": "Title-page author names"
+      },
+      "default": "",
+      "description": {
+        "zh": "按作者顺序分号分隔，姓用大写；留空保留已有姓名。",
+        "en": "Names in author order separated by semicolons; use uppercase surnames. Empty preserves entered author names."
+      }
+    },
+    "title_disclaimer": {
+      "type": "string",
+      "label": {
+        "zh": "免责声明",
+        "en": "Disclaimer"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页免责声明。",
+        "en": "Title-page disclaimer if applicable."
+      }
+    }
+  }
+}

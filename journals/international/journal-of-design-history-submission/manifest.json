@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-design-history-submission",
+  "name": {
+    "en": "Journal of Design History Submission",
+    "zh": "Journal of Design History 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Design History articles with double-spaced anonymous text, Chicago endnotes, figure legends and separate originals.",
+    "zh": "适用于 Journal of Design History 投稿，双倍行距、Chicago尾注、图题与独立原图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-design-history-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Design History Author Instructions",
+    "url": "https://academic.oup.com/jdh/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Original illustrations",
+          "zh": "独立原图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous editable main, no embedded figures, tables at end, separate title & original graphics.",
+        "zh": "匿名可编辑主稿，图独立、表文末；另交题页及原图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Original articles ≤8,000 words including notes, summary 200 words, six keywords (four from journal list), ≤8 figures.",
+        "zh": "原著≤8000词含注；摘要200词，6关键词（4个选自刊表），≤8图。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Supply the short running head on the separate title page.",
+        "zh": "独立题页提供短题名。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "default": "Original article",
+      "label": {
+        "en": "Article category",
+        "zh": "文章类别"
+      },
+      "description": {
+        "en": "Original article, Explorations, Archives/Collections/Curatorship, or another journal category.",
+        "zh": "原著、Explorations、档案馆藏类或其他本刊稿型。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

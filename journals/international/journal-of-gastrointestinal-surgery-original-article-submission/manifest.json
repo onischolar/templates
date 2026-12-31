@@ -1,0 +1,236 @@
+{
+  "id": "journal-of-gastrointestinal-surgery-original-article-submission",
+  "name": {
+    "en": "Journal of Gastrointestinal Surgery Original Article",
+    "zh": "Journal of Gastrointestinal Surgery 原著投稿"
+  },
+  "description": {
+    "en": "Research articles for Journal of Gastrointestinal Surgery, with structured abstracts, numbered citations, and end tables and figures.",
+    "zh": "适用于 Journal of Gastrointestinal Surgery 原著，结构摘要、数字引文与文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-gastrointestinal-surgery-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Current Elsevier Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-gastrointestinal-surgery/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main includes title, abstract, body, end tables and legends. Original figures separate; revision requires graphical abstract.",
+        "zh": "投稿稿含题页、摘要、双倍正文和文末表、图题；原图独立，修回须图形摘要。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract",
+        "permissions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "permissions": {
+          "en": "Permissions",
+          "zh": "许可文件"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "tail-tables",
+      "setup": true,
+      "options": [
+        "tail-tables",
+        "separate-all"
+      ],
+      "optionLabels": {
+        "tail-tables": {
+          "en": "Initial manuscript with end figures",
+          "zh": "初稿图表置后"
+        },
+        "separate-all": {
+          "en": "Revision with separate figures",
+          "zh": "修回原图另交"
+        }
+      },
+      "description": {
+        "en": "All tables remain after references. Initial places figures after legends; revision exports original figures separately.",
+        "zh": "表格始终在参考文献后，初稿图置图题后，修回独立原图。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "setup": true,
+      "default": true,
+      "description": {
+        "en": "Required for submitted manuscripts; disable only for a separate clean checking copy.",
+        "zh": "投稿稿须连续行号，仅清洁核对稿必要时关闭。"
+      }
+    },
+    "cofirst_refs": {
+      "type": "boolean",
+      "label": {
+        "en": "Shared first authors in references",
+        "zh": "参考文献共同第一作者"
+      },
+      "default": false,
+      "description": {
+        "en": "Enable only when author-provided references actually bold the shared first author names. Verify these in the editable file.",
+        "zh": "仅真实共一作者参考文献已加粗姓名时启用，作者核对可编辑源。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Include country and area code.",
+        "zh": "含国家区号及地区号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "graphical-abstract",
+    "revision-response",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "revision-response"
+    ]
+  }
+}

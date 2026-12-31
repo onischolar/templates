@@ -8,6 +8,7 @@
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
   let pap=g("journal_profile",d:"school-psychology")=="psychoanalytic-psychology"
+  let hop=g("journal_profile",d:"school-psychology")=="history-of-psychology"
   let named = not meta.is_blind and mode in ("title","review-copy","cover","biography","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -48,6 +49,7 @@
   } else {it}
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image): set figure.caption(position:top)
+  show image.where(alt:none):set image(alt:if hop{"Description not supplied."}else{none})
   set table(align:left+top,inset:(x:4pt,y:4pt))
   show table.cell: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   show table: set text(size:12pt)
@@ -99,6 +101,7 @@
         block(width:100%,align(center,[#if distinct{super(str(i+1))}#u]))
       }
     }
+    if hop and mode=="title" and has(g("submission_date")){block(width:100%,align(center,g("submission_date")))}
     if available("author-note") or available("contact-details") or available("prior-dissemination") or (pap and authors.any(a=>("present_address","note").any(k=>has(a.at(k,default:""))))) or (data-note and has(data-for-note())) or authors.any(a=>("email","orcid","phone","address").any(k=>has(a.at(k,default:"")))) {
         v(24pt)
         heading(numbering:none)[Author Note]
@@ -137,7 +140,7 @@
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
     if not data-note or mode=="cover"{section("Data availability","data-availability")}
-    if not pap or mode in ("title","cover"){section("AI use statement","ai-declaration")}
+    if not (pap or hop) or mode in ("title","cover"){section("AI use statement","ai-declaration")}
   }
   let suppl() = {
     first-title(t:[Supplementary material])
@@ -194,12 +197,12 @@
     let pos=bits.position(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1 and (x.body in ([Method],[Methods],[METHOD],[METHODS]) or (pap and x.body in ([Materials and Methods],[Materials and methods],[Methodology],[MATERIALS AND METHODS],[METHODOLOGY]))))
     let ai-key=if named{"ai-declaration"}else{"ai-declaration-blind"}
     let statements()={
-      if pap and available(ai-key){block([#strong[AI use:] #s(ai-key)]);parbreak()}
+      if (pap or hop) and available(ai-key){block([#strong[AI use:] #s(ai-key)]);parbreak()}
       section("Ethics approval","ethics-blind")
       section("Informed consent","consent-blind")
       if not data-note or not named{section("Data availability","data-availability-blind")}
     }
-    if pos!=none and ((pap and available(ai-key)) or available("ethics-blind") or available("consent-blind") or available("data-availability-blind")){
+    if pos!=none and (((pap or hop) and available(ai-key)) or available("ethics-blind") or available("consent-blind") or available("data-availability-blind")){
       let next=range(pos+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).depth==1)
       let at=if next==none{bits.len()}else{next}
       flow(bits.slice(0,at).join(),levels:(4,5))
@@ -209,7 +212,7 @@
     }
 
     if named{private()}
-    if not pap and available("ai-declaration-blind") and not named{section("AI use statement","ai-declaration-blind")}
+    if not (pap or hop) and available("ai-declaration-blind") and not named{section("AI use statement","ai-declaration-blind")}
     refs()
     if available("tables"){pagebreak(weak:true);s("tables")}
     if available("figures"){pagebreak(weak:true);s("figures")}
@@ -222,6 +225,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice(if hop{"Supplementary material is supplied separately."}else{"Supplementary material is not included in this main export. Select Supplementary material to view or export it."})}
   }
 }

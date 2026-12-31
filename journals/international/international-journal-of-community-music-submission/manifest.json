@@ -1,0 +1,153 @@
+{
+  "id": "international-journal-of-community-music-submission",
+  "name": {
+    "en": "International Journal of Community Music Manuscript",
+    "zh": "International Journal of Community Music 投稿稿"
+  },
+  "description": {
+    "en": "International Journal of Community Music articles with Intellect Harvard citations, endnotes, separate artwork and author details.",
+    "zh": "适用于本刊研究论文，Intellect Harvard 引文、尾注、独立插图与作者信息。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-community-music-submission/citation.csl",
+  "reference": {
+    "label": "IJCM Notes for Contributors (November 2025)",
+    "url": "https://www.intellectbooks.com/asset/98902/1/IJCM_NFC_Nov_25.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous main manuscript; supply original image files, Alt text form and contributor publishing agreement separately.",
+        "zh": "匿名主稿；原始图件、替代文字表及作者出版协议另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Article ≤7,000 words including notes, references, biography and summary; abstract 200 words, keywords 6–8.",
+        "zh": "论文≤7000词含注、文献、简介和摘要；摘要200词，关键词6–8。"
+      }
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only if ethics considerations and approvals genuinely are not applicable.",
+        "zh": "仅在伦理考量与审批确实均不适用时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "ethics-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "further-reading",
+    "figure-legends",
+    "table-legends",
+    "biography",
+    "permissions",
+    "multimedia",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "transcripts",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ethics"
+    ]
+  }
+}

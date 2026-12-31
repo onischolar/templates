@@ -1,0 +1,128 @@
+{
+  "id": "journal-of-spatial-information-science-submission",
+  "name": {
+    "en": "Journal of Spatial Information Science Submission",
+    "zh": "《空间信息科学期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts and separately supplied artwork and supporting-material proofs for the Journal of Spatial Information Science.",
+    "zh": "适用于《空间信息科学期刊》研究论文及独立图件、补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-spatial-information-science-submission/references.csl",
+  "reference": {
+    "label": "JOSIS Author Guidelines and linked template",
+    "url": "https://josis.org/index.php/josis/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        }
+      },
+      "description": {
+        "en": "Submit masked PDF; accepted originals are LaTeX with separate figures. Supporting materials must be supplied as a ZIP.",
+        "zh": "提交匿名PDF；录用交LaTeX源及原图，补材打包ZIP。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Concise running title; manuscript title maximum 20 words.",
+        "zh": "简明短题名；稿件主标题不超过20词。"
+      }
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all original illustrations; a positive number selects one illustration.",
+      "default": 0,
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review article",
+        "Short paper",
+        "Letter"
+      ],
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "figures",
+    "tables",
+    "supplementary",
+    "cover-letter",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

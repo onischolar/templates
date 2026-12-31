@@ -1,0 +1,120 @@
+{
+  "id": "linguistic-landscape-submission",
+  "name": {
+    "en": "Linguistic Landscape manuscript",
+    "zh": "Linguistic Landscape 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts with numbered headings, double spacing, endnotes and the journal’s author–date reference style.",
+    "zh": "适用 Linguistic Landscape 研究稿，双倍行距、编号标题、尾注及本刊作者年份引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/linguistic-landscape-submission/citation.csl",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://benjamins.com/catalog/ll/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "About 8,500 words; English abstract 100–150 words, 5–10 keywords. Mask identifying citations manually; supply original images.",
+        "zh": "约8500词，英文摘要100–150词，5–10关键词。匿名引文需作者处理，另交原图。"
+      }
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Additional abstract language",
+        "zh": "第二摘要语言"
+      },
+      "default": "",
+      "description": {
+        "en": "Accepted articles require an English and at least one additional-language abstract.",
+        "zh": "录用稿需英文及至少另一种语言的摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions"
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "journal-of-legal-affairs-and-dispute-resolution-in-engineering-and-construction-submission",
+  "name": {
+    "en": "ASCE Journal of Legal Affairs and Dispute Resolution manuscript",
+    "zh": "《工程建设法律事务与争议解决》投稿稿"
+  },
+  "description": {
+    "en": "ASCE Journal of Legal Affairs and Dispute Resolution in Engineering and Construction manuscripts, legal lists and endnotes.",
+    "zh": "适用于 ASCE 工程建设法律事务与争议解决期刊，法律资料列表与尾注。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-society-of-civil-engineers",
+  "reference": {
+    "label": "ASCE author instructions: legal reference elements",
+    "url": "https://ascelibrary.org/author-center/preparing-manuscript"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main manuscript with figure captions, tables after references and original figures separately.",
+        "zh": "主稿含图题、文献后表格；原图单独提交。"
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表页"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类别"
+      },
+      "default": "scholarly",
+      "description": {
+        "en": "Scholarly 4,250–9,750 words; legal notes 2,250–9,000; features 3,500–8,500; synopses 1,500–3,500.",
+        "zh": "学术论文4250–9750词、法律札记2250–9000、专题3500–8500、裁决摘要1500–3500。"
+      },
+      "options": [
+        "scholarly",
+        "legal-note",
+        "feature",
+        "case-study",
+        "synopsis"
+      ],
+      "optionLabels": {
+        "scholarly": {
+          "en": "Scholarly paper",
+          "zh": "学术论文"
+        },
+        "legal-note": {
+          "en": "Legal note",
+          "zh": "法律札记"
+        },
+        "feature": {
+          "en": "Feature",
+          "zh": "专题"
+        },
+        "case-study": {
+          "en": "Case study",
+          "zh": "案例研究"
+        },
+        "synopsis": {
+          "en": "Synopsis of court verdict",
+          "zh": "裁决摘要"
+        }
+      }
+    },
+    "omit_line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Omit line numbers",
+        "zh": "省略行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Use only for accessible working copy if line numbering interferes with PDF/UA.",
+        "zh": "仅在行号影响无障碍核对时关闭。"
+      }
+    },
+    "practical_applications": {
+      "type": "string",
+      "label": {
+        "en": "Practical applications",
+        "zh": "实际应用"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional plain-language summary, approximately 150–200 words.",
+        "zh": "可选通俗摘要150–200词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "disclaimer",
+    "disclaimer-blind",
+    "notation",
+    "list-of-cases",
+    "list-of-statutes",
+    "notes",
+    "additional-bibliography",
+    "bibliography",
+    "supplement",
+    "supplementary",
+    "supplemental-materials",
+    "contact-details",
+    "ai-use",
+    "ai-use-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "disclaimer",
+      "contact-details",
+      "ai-use"
+    ]
+  }
+}

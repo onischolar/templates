@@ -1,0 +1,165 @@
+{
+  "id": "economia-lacea-journal-submission",
+  "name": {
+    "en": "Economía LACEA Journal Submission",
+    "zh": "拉美与加勒比经济学期刊投稿稿"
+  },
+  "description": {
+    "en": "Economía LACEA Journal research manuscripts, Chicago 17 author-date, JEL codes, data accessibility and separate figures.",
+    "zh": "拉美与加勒比经济学期刊研究投稿，Chicago17作者年、JEL码、数据可访问声明与独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economia-lacea-journal-submission/citation.csl",
+  "reference": {
+    "label": "Economía LACEA Submission Guidelines",
+    "url": "https://economia.lse.ac.uk/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "≤10,000 words, abstract ≤200, ≤6 keywords, JEL codes; data statement (availability or reason); legends in text, original figures separate.",
+        "zh": "≤10000词，摘要≤200词、关键词≤6及JEL；数据可用或原因，图题原位、原图另交。"
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类码"
+      },
+      "description": {
+        "en": "Journal of Economic Literature classification codes.",
+        "zh": "经济学文献JEL分类码。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Enable only when all authors have confirmed no competing interests.",
+        "zh": "仅在所有作者确认无利益冲突后开启。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "replication-data",
+    "data-availability",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements-blind",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ethics",
+      "author-contributions"
+    ]
+  }
+}

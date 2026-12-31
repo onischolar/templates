@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-GB" page-range-format="expanded">
+<info><title>BMGN Low Countries Historical Review (notes)</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bmgn-low-countries-historical-review-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bmgn-low-countries-historical-review-submission/citation.csl" rel="self"/><link href="https://platform.openjournals.nl/index.php/bmgn/libraryFiles/downloadPublic/8" rel="documentation"/><category citation-format="note"/><issn>0165-0505</issn><eissn>2211-2898</eissn><updated>2026-12-30T00:00:00+00:00</updated></info>
+<locale xml:lang="en-GB"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term></terms></locale>
+<macro name="author"><names variable="author"><name and="text" initialize="false" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+<macro name="short"><names variable="author"><name form="short" and="text" delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+<macro name="author-bib"><names variable="author"><name and="text" initialize="false" name-as-sort-order="first"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="place-year"><group prefix="(" suffix=")" delimiter=" "><text variable="publisher-place"/><text macro="year"/></group></macro>
+<macro name="title"><choose><if type="article-journal article-magazine article-newspaper chapter webpage post-weblog paper-conference" match="any"><text variable="title" quotes="true"/></if><else><text variable="title" font-style="italic"/></else></choose></macro>
+<macro name="short-title"><choose><if type="article-journal article-magazine article-newspaper chapter webpage post-weblog paper-conference" match="any"><text variable="title" form="short" quotes="true"/></if><else><text variable="title" form="short" font-style="italic"/></else></choose></macro>
+<macro name="url"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+<macro name="details"><choose>
+<if type="article-journal"><group delimiter=" "><text macro="title" suffix=","/><text variable="container-title" font-style="italic"/><group delimiter=":"><text variable="volume"/><text variable="issue"/></group><text macro="year" prefix="(" suffix=")"/><text variable="page"/></group></if>
+<else-if type="chapter"><group delimiter=" "><text macro="title" suffix=","/><group prefix="in: " delimiter=", "><names variable="editor"><name and="text" initialize="false"/><label prefix=" (" suffix=")" form="short"/></names><text variable="container-title" font-style="italic"/></group><text macro="place-year"/><text variable="page"/></group></else-if>
+<else-if type="thesis manuscript" match="any"><group delimiter=" "><text macro="title"/><group prefix="(" suffix=")" delimiter="; "><text variable="genre"/><group delimiter=" "><text variable="publisher"/><text macro="year"/></group></group></group></else-if>
+<else-if type="webpage post-weblog article-newspaper article-magazine" match="any"><group delimiter=", "><text macro="title"/><text variable="container-title" font-style="italic"/><date variable="issued" form="text"/><date variable="accessed" form="text" prefix="accessed "/></group></else-if>
+<else><group delimiter=" "><text macro="title"/><text macro="place-year"/></group></else></choose></macro>
+<citation et-al-min="4" et-al-use-first="1"><layout delimiter="; " suffix="."><choose>
+<if position="ibid-with-locator"><group delimiter=", "><text term="ibid" text-case="capitalize-first"/><text variable="locator"/></group></if>
+<else-if position="ibid"><text term="ibid" text-case="capitalize-first"/></else-if>
+<else-if position="subsequent"><group delimiter=", "><text macro="short"/><text macro="short-title"/><text variable="locator"/></group></else-if>
+<else><group delimiter=", "><text macro="author"/><choose><if type="article-journal chapter" match="any"><group delimiter=", "><text macro="details"/><text variable="locator"/></group></if><else><group delimiter=" "><text macro="details"/><text variable="locator"/></group></else></choose><text macro="url"/></group></else>
+</choose></layout></citation>
+<bibliography hanging-indent="true"><sort><key macro="author-bib"/><key macro="year"/><key variable="title"/></sort><layout suffix="."><group delimiter=", "><text macro="author-bib"/><text macro="details"/><text macro="url"/></group></layout></bibliography></style>

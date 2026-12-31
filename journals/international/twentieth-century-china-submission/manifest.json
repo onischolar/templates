@@ -1,0 +1,129 @@
+{
+  "id": "twentieth-century-china-submission",
+  "name": {
+    "en": "Twentieth-Century China manuscript",
+    "zh": "《二十世纪中国》论文稿"
+  },
+  "description": {
+    "en": "Twentieth-Century China articles with double-spaced text and documentary notes, accepted-manuscript heading codes and separate artwork.",
+    "zh": "适用于《二十世纪中国》，全文含脚注双倍行距、录用稿编辑码以及独立图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/twentieth-century-china-submission/citation.csl",
+  "reference": {
+    "label": "Twentieth-Century China Author Guidelines",
+    "url": "https://www.press.jhu.edu/journals/twentieth-century_china"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "artwork",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        }
+      },
+      "description": {
+        "en": "≤10,000 words including notes, abstract ≤150 words and about six keywords. Editable manuscript/tables and original figures required.",
+        "zh": "全文含注≤10000词，摘要≤150词，约6关键词；提交可编辑稿和表格及原图。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Accepted manuscripts mark heading levels with <A>/<B>/<C>. Keep titles, abstracts, keywords and notes in romanized form, not Han characters.",
+        "zh": "录用稿显示<A>/<B>/<C>标题编辑码；题名、摘要、关键词、脚注用罗马字，不含汉字。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

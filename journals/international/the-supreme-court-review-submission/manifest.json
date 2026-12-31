@@ -1,0 +1,118 @@
+{
+  "id": "the-supreme-court-review-submission",
+  "name": {
+    "en": "The Supreme Court Review manuscript",
+    "zh": "《The Supreme Court Review》论文投稿"
+  },
+  "description": {
+    "en": "Manuscripts for The Supreme Court Review with Bluebook citation notes, artwork captions in manuscript and separate artwork proof.",
+    "zh": "适用于 The Supreme Court Review 论文投稿，Bluebook脚注、主稿图题及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "The Supreme Court Review Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/scr/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        }
+      },
+      "description": {
+        "en": "Editable accepted manuscripts follow Bluebook. Figure titles, legends and notes belong with text; original artwork supplied separately.",
+        "zh": "录用稿交可编辑文件并遵循Bluebook；文中保图题及图注，原图独立提交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count, if supplied.",
+        "zh": "选填字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "data-references",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

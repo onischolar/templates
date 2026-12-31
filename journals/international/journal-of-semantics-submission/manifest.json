@@ -1,0 +1,113 @@
+{
+  "id": "journal-of-semantics-submission",
+  "name": {
+    "en": "Journal of Semantics Manuscript",
+    "zh": "《语义学杂志》论文投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of Semantics, with its author-date reference style, footnotes, numbered sections, and artwork files.",
+    "zh": "适用于《语义学杂志》研究论文，作者年份引文、脚注、编号标题和独立图表。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-semantics-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Semantics Author Instructions",
+    "url": "https://academic.oup.com/jos/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Initial PDF or Word is allowed; after acceptance provide editable source and separate high-resolution artwork. Abstract about 200 words.",
+        "zh": "初投稿可PDF或Word；录用后交可编辑源文及独立高清图表。摘要约200词。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "preregistration",
+    "preregistration-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "notes",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "contact-details",
+      "ai-declaration",
+      "code-availability",
+      "preregistration"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

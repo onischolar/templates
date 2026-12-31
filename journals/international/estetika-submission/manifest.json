@@ -1,0 +1,159 @@
+{
+  "id": "estetika-submission",
+  "name": {
+    "en": "Estetika: The European Journal of Aesthetics Manuscript",
+    "zh": "Estetika: The European Journal of Aesthetics 投稿稿"
+  },
+  "description": {
+    "en": "Estetika research articles with Chicago notes and bibliography, anonymous manuscript and separate figures.",
+    "zh": "适用于 Estetika 研究论文、Chicago脚注及参考文献，主稿匿名、图件另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/estetika-submission/citation.csl",
+  "reference": {
+    "label": "Estetika Submission Guidelines",
+    "url": "https://www.estetikajournal.org/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "proposal",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "proposal": {
+          "en": "Submission abstract",
+          "zh": "投稿摘要"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous manuscript includes title, abstract, tables and bibliography; supply images and author details separately.",
+        "zh": "匿名主稿含摘要、原位表及书目，图像和作者信息各另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research ≤8,500 words including footnotes and references; state of art ≤5,000; abstract ≤250 words, 0–6 keywords.",
+        "zh": "研究≤8500词含注及文献；综述≤5000词；摘要≤250词，关键词最多6。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Select only if all authors declare no competing interests.",
+        "zh": "仅所有作者均确认无竞争利益时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "ethics",
+    "ethics-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

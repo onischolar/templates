@@ -1,0 +1,132 @@
+{
+  "id": "analysis-submission",
+  "name": {
+    "en": "Analysis Submission",
+    "zh": "Analysis 投稿稿"
+  },
+  "description": {
+    "en": "Analysis philosophy articles with anonymous initial submission, first-page AI disclosure and Chicago author-date references.",
+    "zh": "适用于 Analysis 哲学短论文，匿名初投、首页AI声明及Chicago著者年代引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Analysis Instructions to Authors",
+    "url": "https://academic.oup.com/analysis/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "cover",
+        "complete",
+        "accepted",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "cover": {
+          "en": "Editorial correspondence",
+          "zh": "编辑部通信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题页"
+        }
+      },
+      "description": {
+        "en": "Triple-anonymous manuscript; title page separate. Abstract ≤150 words and 4–6 keywords; disclose AI use on first page.",
+        "zh": "三匿名主稿及独立题页；摘要≤150词、关键词4–6；AI声明置首页。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "全文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 4,000 words including footnotes, excluding bibliography. Accepted manuscript has no page numbers.",
+        "zh": "最多4000词，含页下注、不含书目；接收稿不印页码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-objectives",
+    "abstract-background",
+    "abstract-method",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "notes",
+    "author-information",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "permissions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-information",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "permissions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

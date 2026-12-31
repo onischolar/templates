@@ -1,0 +1,182 @@
+{
+  "id": "metropolitan-museum-journal-submission",
+  "name": {
+    "en": "Metropolitan Museum Journal Submission",
+    "zh": "Metropolitan Museum Journal 投稿稿"
+  },
+  "description": {
+    "en": "Metropolitan Museum Journal articles and research notes with double-spaced text, author-date endnotes and four separate submission files.",
+    "zh": "Metropolitan Museum Journal 投稿，双倍、著者年代尾注与四独立文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/metropolitan-museum-journal-submission/citation.csl",
+  "reference": {
+    "label": "Metropolitan Museum Journal Author Instructions",
+    "url": "https://www.journals.uchicago.edu/journals/met/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "abstract",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Captioned collection of illustrations",
+          "zh": "插图、图题与来源合一"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "references": {
+          "en": "Separate references",
+          "zh": "独立参考文献"
+        }
+      },
+      "description": {
+        "en": "Anonymized editable manuscript/endnotes, separate 200-word abstract, references and low-resolution illustrations with captions and credits.",
+        "zh": "匿名主稿及尾注；独立200词摘要、文献与附题/来源低分辨率图集。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles ≤8,000 words including endnotes, 10–12 images; research notes ≤4,000, 4–6 images. Deadline September 15 for next volume.",
+        "zh": "论文≤8000词含尾注、10–12图；研究札记≤4000词、4–6图。次年卷9月15日前交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Supply the short running head on the separate title page.",
+        "zh": "独立题页提供短题名。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "default": "Original article",
+      "label": {
+        "en": "Article category",
+        "zh": "文章类别"
+      },
+      "description": {
+        "en": "Article or Research Note; indicate category in cover letter.",
+        "zh": "论文或研究札记；投稿信须注明稿型。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "funding-blind",
+    "related-works",
+    "acknowledgements-blind",
+    "author-positions"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "related-works",
+      "author-positions"
+    ],
+    "privateFields": []
+  }
+}

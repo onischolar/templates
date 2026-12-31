@@ -1,0 +1,203 @@
+{
+  "id": "philosophy-psychiatry-psychology-submission",
+  "name": {
+    "en": "Philosophy, Psychiatry & Psychology Submission",
+    "zh": "Philosophy, Psychiatry & Psychology 投稿稿"
+  },
+  "description": {
+    "en": "Philosophy, Psychiatry & Psychology submissions with APA references, double-spaced anonymous text, endnotes and named declarations.",
+    "zh": "Philosophy, Psychiatry & Psychology 稿件，APA引文、匿名、尾注与声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "PPP Author Guidelines",
+    "url": "https://www.press.jhu.edu/journals/philosophy-psychiatry-psychology"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Anonymous title/abstract page 1, body from page 2. Separate named declarations and original graphics. No Introduction heading or footnotes.",
+        "zh": "匿名题名摘要第1页，正文第2页；实名声明及原图另交，不用Introduction标题或页下注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Count abstract, notes and references. Title ≤120 characters, abstract 150–250 words, ≤6 keywords; no abstract for invited commentaries.",
+        "zh": "计摘要、注与书目；题≤120字符、摘要150–250词、关键词≤6；邀评无摘要。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "feature",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "feature",
+        "case",
+        "review",
+        "key-concepts",
+        "commentary",
+        "response"
+      ],
+      "optionLabels": {
+        "feature": {
+          "en": "Feature article",
+          "zh": "专题论文"
+        },
+        "case": {
+          "en": "Philosophical Case Conference",
+          "zh": "哲学案例讨论"
+        },
+        "review": {
+          "en": "Review (pre-approved)",
+          "zh": "综述（预批准）"
+        },
+        "key-concepts": {
+          "en": "Key Concepts",
+          "zh": "核心概念"
+        },
+        "commentary": {
+          "en": "Commentary (invited)",
+          "zh": "评论（邀稿）"
+        },
+        "response": {
+          "en": "Response to commentary (invited)",
+          "zh": "评论回复（邀稿）"
+        }
+      },
+      "description": {
+        "en": "Feature 3,000–7,000 words, ≤40 refs; Review 5,000–8,000. Key Concepts ≤4,000/15 refs; invited commentary 1,000–1,500/12 refs.",
+        "zh": "专题3000–7000词/40文献；综述5000–8000。概念≤4000/15文献；邀评1000–1500/12。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "author-qualifications",
+    "ethics",
+    "consent",
+    "ethics-blind",
+    "consent-blind",
+    "reference-accuracy",
+    "suggested-reviewers",
+    "opposed-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "author-qualifications",
+      "ethics",
+      "consent",
+      "reference-accuracy",
+      "suggested-reviewers",
+      "opposed-reviewers"
+    ],
+    "privateFields": []
+  }
+}

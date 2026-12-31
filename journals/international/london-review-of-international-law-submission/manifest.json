@@ -1,0 +1,147 @@
+{
+  "id": "london-review-of-international-law-submission",
+  "name": {
+    "en": "London Review of International Law manuscript",
+    "zh": "《伦敦国际法评论》投稿稿"
+  },
+  "description": {
+    "en": "London Review of International Law articles with its OSCOLA house footnotes, hierarchical headings, and separate cover page and artwork.",
+    "zh": "适用于《伦敦国际法评论》，本刊OSCOLA脚注、三级编号标题、独立题页和图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/london-review-of-international-law-submission/citation.csl",
+  "reference": {
+    "label": "London Review of International Law Instructions to Authors",
+    "url": "https://academic.oup.com/lril/pages/general_instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        }
+      },
+      "description": {
+        "en": "Articles ≤12,000 words without notes/15,000 total, abstract ≤150. Separate named cover page, original figures and Alt text in manuscript.",
+        "zh": "文章正文≤12000词，总计≤15000词，摘要≤150词；具名题页及原图独立，主稿图题下替代文字。"
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "default": "articles",
+      "label": {
+        "en": "Journal section",
+        "zh": "文章类别"
+      },
+      "options": [
+        "articles",
+        "review-essays",
+        "section-three"
+      ],
+      "optionLabels": {
+        "articles": {
+          "en": "Articles",
+          "zh": "研究论文"
+        },
+        "review-essays": {
+          "en": "Review essays",
+          "zh": "评论论文"
+        },
+        "section-three": {
+          "en": "Section three",
+          "zh": "第三栏目"
+        }
+      },
+      "description": {
+        "en": "Review essays ≤10,000 words, section three ≤5,000 including notes; their abstracts are optional.",
+        "zh": "评论论文≤10000词，第三栏目≤5000词，均含注；这两类摘要非必需。"
+      }
+    },
+    "url_check_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "URL check date",
+        "zh": "网址检查日期"
+      },
+      "description": {
+        "en": "If five or more URLs are cited, confirm date all URLs were checked (e.g. 30 December 2026).",
+        "zh": "引用5个及以上网址时，填全部网址实核日期，如30 December 2026。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "data-references",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

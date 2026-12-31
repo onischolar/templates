@@ -1,0 +1,175 @@
+{
+  "id": "journal-of-research-in-special-educational-needs-submission",
+  "name": {
+    "en": "Journal of Research in Special Educational Needs manuscript",
+    "zh": "Journal of Research in Special Educational Needs 投稿稿"
+  },
+  "description": {
+    "en": "Original research and review manuscripts for the Journal of Research in Special Educational Needs, with Harvard references and revised-manuscript Key Points.",
+    "zh": "适用于 Journal of Research in Special Educational Needs 研究及综述，Harvard文献及返修Key Points。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-research-in-special-educational-needs-submission/citation.csl",
+  "reference": {
+    "label": "Official manuscript preparation guidelines",
+    "url": "https://nasenjournals.onlinelibrary.wiley.com/hub/journal/14713802/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "abstract",
+        "artwork",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "abstract": {
+          "en": "Abstract sheet",
+          "zh": "独立摘要页"
+        },
+        "artwork": {
+          "en": "Figures and tables",
+          "zh": "图表文件"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Ordinary articles 6,000–8,000 words excluding title page, references and figures/tables. Separate named title and masked main.",
+        "zh": "普通稿6000–8000词，不含题页、参考文献及图表，独立具名题页和匿名主稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract 150–250 words, up to seven keywords. Count excludes title page, references and figures/tables.",
+        "zh": "摘要150–250词，关键词至多7个；正文词数不计题页、文献和图表。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "setup": true,
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript",
+          "zh": "初投"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "返修"
+        }
+      },
+      "description": {
+        "en": "Revision: separate abstract sheet, art position markers and up to four Key Points, ≤50 words each.",
+        "zh": "返修独立摘要页、图表原位提示；Key Points至多4条，各≤50词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-points",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "permission",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "permission",
+      "trial-registration"
+    ]
+  }
+}

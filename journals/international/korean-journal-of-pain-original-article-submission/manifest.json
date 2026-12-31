@@ -1,0 +1,227 @@
+{
+  "id": "korean-journal-of-pain-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Korean Journal of Pain Original Article",
+    "zh": "《韩国疼痛杂志》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Original research and review manuscripts for The Korean Journal of Pain, with separate title and figure files.",
+    "zh": "适用于《韩国疼痛杂志》原创研究及综述，题页和图件可分件。"
+  },
+  "reference": {
+    "label": "KJP Instructions for Authors",
+    "url": "https://www.epain.org/author/authors.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/korean-journal-of-pain-original-article-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main places tables after references and figures separately. Title, figures and supporting material separate; full review copy available.",
+        "zh": "主稿表格置于文献后、图件分交；可另出题页、图件及补材，完整核对稿保全。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title, no more than 45 characters including spaces.",
+        "zh": "短题名不超过45字符，含空格。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Line numbers are required in the main manuscript; complete review copy may omit them.",
+        "zh": "投稿主稿要求行号；完整核对稿可不印行号。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when all authors have confirmed that they have nothing to disclose.",
+        "zh": "仅所有作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "description": {
+        "en": "Select the abstract structure for the intended manuscript type.",
+        "zh": "按文章类型选择摘要结构。"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      }
+    },
+    "author_roles": {
+      "type": "string",
+      "label": {
+        "en": "Author positions",
+        "zh": "作者职务"
+      },
+      "default": "",
+      "description": {
+        "en": "Professional position for each author in author-list order, separated by semicolons.",
+        "zh": "按作者顺序以分号分隔填写职务。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Fax number of the corresponding author.",
+        "zh": "填写通讯作者传真。"
+      }
+    },
+    "previous_presentation": {
+      "type": "string",
+      "label": {
+        "en": "Previous presentation",
+        "zh": "既往会议报告"
+      },
+      "default": "",
+      "description": {
+        "en": "Conference title, date and location, if previously presented.",
+        "zh": "如曾会议报告，填写会议名、日期及地点。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors confirm that no funding was received.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence_fax",
+      "previous_presentation"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "data-availability",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

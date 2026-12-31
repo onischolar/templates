@@ -1,0 +1,142 @@
+{
+  "id": "societies-submission",
+  "name": {
+    "en": "Societies manuscript",
+    "zh": "Societies 投稿稿"
+  },
+  "description": {
+    "en": "MDPI numeric journal manuscript with independent identifying cover letter, inline art and anonymous-safe declarations.",
+    "zh": "适用于 Societies 数字引文投稿稿，含独立具名投稿信、原位图表及匿名安全声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/societies-submission/citation.csl",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://www.mdpi.com/journal/societies/instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Export a named cover letter and anonymous main manuscript. Cover letter includes all identifying material removed from the article.",
+        "zh": "分别导出具名投稿信及匿名主稿，投稿信保留主稿移除的识别作者信息。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Article",
+      "options": [
+        "Article",
+        "Review",
+        "Concept Paper"
+      ]
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Optional manuscript line numbers for review.",
+        "zh": "可启用审稿行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary-materials",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "author-note",
+    "biography",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "cover-letter",
+    "removed-identity-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent",
+      "consent-participate",
+      "consent-publication",
+      "removed-identity-text"
+    ]
+  }
+}

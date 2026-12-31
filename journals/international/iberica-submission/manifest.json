@@ -1,0 +1,180 @@
+{
+  "id": "iberica-submission",
+  "name": {
+    "en": "Ibérica Research Manuscript",
+    "zh": "《Ibérica》专门用途语言研究稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Ibérica, with translated abstracts, inline artwork, endnotes and journal-specific author-date references.",
+    "zh": "适用于《Ibérica》研究稿，译摘要、随文图表、尾注与本刊著者年制文献。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/iberica-submission/citation.csl",
+  "reference": {
+    "label": "Ibérica Author Guidelines",
+    "url": "https://www.revistaiberica.org/index.php/iberica/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "originality",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        },
+        "originality": {
+          "en": "Sworn statement",
+          "zh": "原创签署声明"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        }
+      },
+      "description": {
+        "en": "Research ≤8,000 words; notes ≤3,000. English abstract ≤250 words; second ES/DE/FR/PT, 5 keywords each; Spanish required on acceptance.",
+        "zh": "研究≤8000词、研究简报≤3000词；英文摘要≤250词，译文西德法葡择一，录用须西语；各5词。"
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "translation_language": {
+      "type": "string",
+      "label": {
+        "en": "Translation language",
+        "zh": "摘要译文语种"
+      },
+      "default": "es",
+      "options": [
+        "es",
+        "de",
+        "fr",
+        "pt"
+      ],
+      "optionLabels": {
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡萄牙语"
+        }
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to five keywords in the selected translation language.",
+        "zh": "选定语种译文最多5关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-de",
+    "abstract-fr",
+    "abstract-pt",
+    "abstract-translation",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "author-biography",
+    "originality",
+    "supplement",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biography",
+      "originality",
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

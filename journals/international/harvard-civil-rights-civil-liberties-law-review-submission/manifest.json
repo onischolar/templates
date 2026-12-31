@@ -1,0 +1,180 @@
+{
+  "id": "harvard-civil-rights-civil-liberties-law-review-submission",
+  "name": {
+    "en": "Harvard Civil Rights–Civil Liberties Law Review manuscript",
+    "zh": "《哈佛民权与公民自由法律评论》投稿稿"
+  },
+  "description": {
+    "en": "Harvard Civil Rights–Civil Liberties Law Review articles, student writing and Forum manuscripts, with Bluebook notes.",
+    "zh": "适用于 Harvard Civil Rights–Civil Liberties Law Review 普通论文、学生论文及Forum稿，Bluebook脚注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Current submission requirements",
+    "url": "https://journals.law.harvard.edu/crcl/submit/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "cv"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者资料"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人简历"
+        }
+      },
+      "description": {
+        "en": "Student writing uses Word and an anonymous cover letter; Forum requires Word and PDF. Outside articles include a CV.",
+        "zh": "学生稿Word及匿名投稿信，Forum交Word与PDF，普通论文须另附简历。"
+      },
+      "setup": true
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类别"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "student",
+        "forum"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Outside article",
+          "zh": "普通论文"
+        },
+        "student": {
+          "en": "Student writing",
+          "zh": "学生论文"
+        },
+        "forum": {
+          "en": "Forum article",
+          "zh": "Forum论文"
+        }
+      },
+      "description": {
+        "en": "Outside articles <30,000 words incl. notes, Bluebook 21; Forum typically 5,000–15,000, Bluebook 22.",
+        "zh": "普通论文少于30000词含注，Bluebook21；Forum通常5000–15000词，Bluebook22。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including footnotes.",
+        "zh": "总字数含脚注。"
+      }
+    },
+    "table_of_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "default": true,
+      "description": {
+        "en": "Recommended for student manuscripts.",
+        "zh": "学生稿建议列目录。"
+      }
+    }
+  },
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "biography",
+    "preemption-check",
+    "preemption-check-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "curriculum-vitae",
+    "advisor-comments",
+    "advisor-comments-blind",
+    "relied-on-sources",
+    "relied-on-sources-blind",
+    "expected-date",
+    "expected-date-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note",
+      "biography",
+      "preemption-check",
+      "cover-letter",
+      "curriculum-vitae",
+      "advisor-comments",
+      "relied-on-sources",
+      "expected-date"
+    ]
+  }
+}

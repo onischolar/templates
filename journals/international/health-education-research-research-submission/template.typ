@@ -73,6 +73,9 @@
         [#a.name#if has(degree) { [, #degree] }#if has(tags) { super(tags) }]
         let job = jobtitles.at(i, default: "")
         if has(job) { [, #job] }
+        let details=("department","location","address","email","phone","note").map(k=>a.at(k,default:"")).filter(has)
+        if details.len()>0{[ — #details.join("; ")]}
+        if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}
         parbreak()
       }
       for (i,u) in orgs.enumerate() { [#super(str(i + 1)) #u]; parbreak() }
@@ -85,14 +88,14 @@
     }
     if meta.keywords_list.len()>0 { pair([Keywords],meta.keywords_list.join("; ")) }
     if named {
-      for (k,l) in (("correspondence_address",[Address]),("correspondence_phone",[Telephone]),("running_title",[Running title]),("word_count",[Word count]),("abstract_word_count",[Abstract word count]),("figure_table_count",[Figures and tables])) {
+      for (k,l) in (("correspondence_address",[Address]),("correspondence_phone",[Telephone]),("running_title",[Running title]),("abstract_word_count",[Abstract word count]),("figure_table_count",[Figures and tables]),("word_count",[Word count])) {
         pair(l, meta.at(k, default:""))
       }
-      if not complete { pair([Acknowledgments], s("acknowledgements")) }
+      if mode=="title-page" { pair([Acknowledgments], s("acknowledgements")) }
       pair([Author contributions], s("author-contributions"))
       pair([CRediT], s("credit"))
       pair([Declaration of competing interests], s("conflict-of-interest"))
-      if not complete { pair([Funding],s("funding")) }
+      if mode=="title-page" { pair([Funding],s("funding"));pair([Data availability],s("data-availability"));pair([AI disclosure],s("ai-disclosure"));pair([Ethical considerations],s("ethics"));pair([Informed consent],s("consent"));pair([Consent for publication],s("consent-publication")) }
     }
   }
   let abstract-block() = {
@@ -106,7 +109,7 @@
   }
   let method-notes(level: 2) = {
     field([Ethical considerations],s(if not meta.is_blind {"ethics"} else {"anonymous-ethics"}),level:level)
-    field([Informed consent],s("consent"),level:level)
+    field([Informed consent],s(if named{"consent"}else{"consent-blind"}),level:level)
   }
   let print-body() = {
     let contents = s("body")
@@ -173,7 +176,7 @@
     }
     for k in ("tables","figures","figure-legends") { if has(s(k)) {s(k);parbreak()} }
   } else if mode == "cover" {
-    field([Cover letter], s("cover-letter"))
+    if named {field([Cover letter], s("cover-letter"));field([AI disclosure],s("ai-disclosure"))}
   } else if mode == "title-page" {
     title-page()
   } else {
@@ -181,16 +184,19 @@
       title-page()
       if has(s("abstract")) or has(s("body")) or has(s("abstract-background")) or has(s("abstract-objective")) { pagebreak(weak:true) }
     } else if has(meta.title) { block(width:100%, sticky:true, below:12pt,text(size:16pt, weight:"bold", meta.title)) }
-    if main and meta.keywords_list.len()>0 { pair([Keywords],meta.keywords_list.join("; ")) }
-    if main and has(meta.title) and (has(s("body")) or has(s("abstract")) or has(s("abstract-background"))) { pagebreak(weak:true) }
+    if not named and meta.keywords_list.len()>0 { pair([Keywords],meta.keywords_list.join("; ")) }
+    if not named and has(meta.at("running_title",default:"")){pair([Running title],meta.running_title)}
+    if not named and has(meta.title) and (has(s("body")) or has(s("abstract")) or has(s("abstract-background"))) { pagebreak(weak:true) }
     abstract-block()
     if has(s("body")) { pagebreak(weak:true) }
     print-body()
-    field([Consent for publication],s("consent-publication"))
-    field([Data availability],s("data-availability"))
-    field([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],s("ai-disclosure"))
+    field([Consent for publication],s(if named{"consent-publication"}else{"consent-publication-blind"}))
+    heading(numbering:none,outlined:false)[Data availability]
+    if named{s("data-availability")}else{s("data-availability-blind")}
+    parbreak()
+    field([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],s(if named{"ai-disclosure"}else{"ai-disclosure-blind"}))
     
-    if complete and named and (has(s("acknowledgements")) or has(s("funding"))) { pagebreak(weak:true); field([Funding],s("funding")); field([Acknowledgements],s("acknowledgements")) }
+    if named and (has(s("acknowledgements")) or has(s("funding"))) { pagebreak(weak:true); field([Funding],s("funding")); field([Acknowledgements],s("acknowledgements")) }
     refs()
     if has(s("tables")) {
       s("tables")
@@ -208,6 +214,6 @@
         supplement-content()
       } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
+    if named and has(s("cover-letter")) { if complete {field([Cover letter],s("cover-letter"))} else{block(above:8pt)[The cover letter is supplied separately.]} }
   }
 }

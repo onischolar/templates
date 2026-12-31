@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="es-ES" page-range-format="expanded" demote-non-dropping-particle="never">
+  <info><title>Historia Constitucional (documentary notes)</title><id>https://www.zotero.org/styles/historia-constitucional-oni</id><link href="https://www.historiaconstitucional.com/public/site/Hoja_estilo_HC.doc" rel="documentation"/><category citation-format="note"/><updated>2026-12-30T00:00:00+00:00</updated><rights license="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights></info>
+  <locale xml:lang="es"><terms><term name="open-quote">“</term><term name="close-quote">”</term><term name="editor" form="short">edit.</term></terms></locale>
+  <macro name="author"><names variable="author"><name initialize="false" delimiter=", " and="text"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="pages"><choose><if variable="locator"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></if><else><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></else></choose></macro>
+  <macro name="publisher"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+  <macro name="editor"><names variable="editor"><name initialize="false" delimiter=", " and="text"/><label form="short" prefix=" (" suffix=")"/></names></macro>
+  <macro name="title"><choose><if variable="author editor" match="any"><choose><if type="article-journal article-magazine article-newspaper chapter paper-conference" match="any"><text variable="title" quotes="true" font-style="italic"/></if><else><text variable="title" font-style="italic"/></else></choose></if></choose></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+  <macro name="full">
+    <group delimiter=", ">
+      <text macro="author"/><text macro="title"/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any"><text variable="container-title"/><text variable="volume"/><text variable="issue" prefix="nº "/><text macro="year"/></if>
+        <else-if type="chapter paper-conference" match="any"><group delimiter=" "><text term="in"/><text macro="editor"/></group><text variable="container-title" font-style="italic"/><text macro="publisher"/></else-if>
+        <else><text macro="publisher"/></else>
+      </choose>
+      <text macro="pages"/><text macro="access"/>
+    </group>
+  </macro>
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <choose><if position="first"><text macro="full"/></if><else><group delimiter=", "><text macro="author"/><text macro="title"/><text value="op. cit." font-style="italic"/><text macro="pages"/></group></else></choose>
+    </layout>
+  </citation>
+</style>

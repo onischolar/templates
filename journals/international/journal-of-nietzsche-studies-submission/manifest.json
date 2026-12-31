@@ -1,0 +1,183 @@
+{
+  "id": "journal-of-nietzsche-studies-submission",
+  "name": {
+    "en": "Journal of Nietzsche Studies Submission",
+    "zh": "Journal of Nietzsche Studies 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Nietzsche Studies initial and accepted articles with Chicago endnotes, works cited, anonymous review and separate artwork.",
+    "zh": "Journal of Nietzsche Studies 初投与接收稿，Chicago尾注、匿名及图件分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Journal of Nietzsche Studies Submissions",
+    "url": "https://warwick.ac.uk/fac/soc/philosophy/jns/submissions/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修回稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial: anonymous, abstract ≤150 words, ≤10,000 words and 30 pages. Accepted: abstract 150–200 words, 3–5 keywords, no page numbers.",
+        "zh": "初投匿名、摘要≤150词、≤1万词/30页；接收稿摘要150–200词、关键词3–5，无页码。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Explain all Nietzsche translations in one endnote at first citation; use official JNS abbreviations in the body.",
+        "zh": "首次引用尼采时在同一个尾注说明所有译本；正文使用本刊指定缩写。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "setup": true,
+      "default": "inline",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "正文原位"
+        },
+        "separate": {
+          "en": "Separate complex artwork",
+          "zh": "复杂图件另交"
+        }
+      },
+      "description": {
+        "en": "For accepted artwork, supply original 300-dpi files at least 2.25 inches wide, with alt text and extended descriptions if needed.",
+        "zh": "接收稿图件另交300dpi、宽至少2.25英寸原图，附Alt及必要扩展描述。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors declare no competing interests; otherwise enter the declaration.",
+        "zh": "所有作者均声明无竞争利益时选择，否则填写利益声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response"
+    ],
+    "privateFields": [
+      "no_competing_interests"
+    ]
+  }
+}

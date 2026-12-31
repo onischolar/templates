@@ -1,0 +1,295 @@
+{
+  "id": "global-qualitative-nursing-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Global Qualitative Nursing Research Manuscript",
+    "zh": "Global Qualitative Nursing Research 投稿稿"
+  },
+  "description": {
+    "en": "Qualitative and qualitatively driven mixed-method research for Global Qualitative Nursing Research, with separate title and artwork.",
+    "zh": "适用于 Global Qualitative Nursing Research 质性研究和质性主导混合研究。"
+  },
+  "reference": {
+    "label": "Current official Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/gqn"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "translated-title",
+    "translated-abstract",
+    "translated-keywords",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "research-technology",
+    "research-technology-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "biographies",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "supporting-caption",
+    "translated-article"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "research-technology",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "biographies",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "co_first_names",
+      "co_author_kind",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "translation"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "translation": {
+          "en": "Translated materials",
+          "zh": "译文分件"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Named title separately; anonymous main begins with its own abstract page. Use separate original figures and optional translations.",
+        "zh": "具名题页另交，匿名主稿首面仅摘要；原图另交，可导译文。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "zh": "仅在所有作者确认无利益冲突或财务披露时勾选。",
+        "en": "Select only if all authors confirm no financial disclosures or conflicts of interest."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Short title of no more than 50 characters, non-identifying, printed on all pages.",
+        "zh": "不超过50字符的非识别性短题，所有页面页眉使用。"
+      }
+    },
+    "co_first_names": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first author names"
+      },
+      "description": {
+        "zh": "共同第一或资深作者姓名，与作者名单完全一致，以分号分隔。",
+        "en": "Exact joint first or senior author names, separated by semicolons."
+      }
+    },
+    "co_author_kind": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者类别",
+        "en": "Joint authorship"
+      },
+      "default": "first",
+      "options": [
+        "first",
+        "senior"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Joint first authors"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Joint senior authors"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "table_placement": {
+      "type": "string",
+      "default": "inline",
+      "label": {
+        "en": "Table placement",
+        "zh": "表格位置"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline editable tables",
+          "zh": "随文表格"
+        },
+        "separate": {
+          "en": "Separate external tables",
+          "zh": "独立外部表件"
+        }
+      },
+      "description": {
+        "en": "Editable Word-style tables inline; externally prepared tables separate with placement marker.",
+        "zh": "可编辑表格随文，外部表格另交并保留原位标记。"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics approval not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this statement.",
+        "zh": "仅作者确认后勾选。"
+      }
+    },
+    "participation_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this statement.",
+        "zh": "仅作者确认后勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Select only after authors confirm this statement.",
+        "zh": "仅作者确认后勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only after authors confirm this statement.",
+        "zh": "仅作者确认后勾选。"
+      }
+    }
+  }
+}

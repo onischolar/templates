@@ -1,0 +1,165 @@
+{
+  "id": "revista-mediterranea-de-comunicacion-submission",
+  "name": {
+    "en": "Revista Mediterránea de Comunicación Manuscript",
+    "zh": "《地中海传播学杂志》研究稿"
+  },
+  "description": {
+    "en": "Spanish, English or Portuguese research manuscripts for Revista Mediterránea de Comunicación with bilingual abstracts and separate author data.",
+    "zh": "适用于《地中海传播学杂志》西语、英语或葡语研究稿，西英摘要与独立作者资料页。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mediterranea-de-comunicacion-submission/citation.csl",
+  "reference": {
+    "label": "RMC Author Guidelines",
+    "url": "https://www.mediterranea-comunicacion.org/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Author data sheet (Hoja de datos)",
+          "zh": "独立资料页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        }
+      },
+      "description": {
+        "en": "≤10,000 words excluding title/abstract/keywords; ES/EN abstracts 200–250 words, ≥6 keywords each, ≤8 figures/tables. Word + data sheet.",
+        "zh": "≤10000词（不计题摘词），西英摘要200–250词、关键词≥6，图表总数≤8。Word与资料页。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡文关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-novelty",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ai-declaration",
+    "ethics",
+    "consent",
+    "data-availability",
+    "data-availability-blind",
+    "additional-materials",
+    "questionnaire-url",
+    "consent-model-url",
+    "similarity-report",
+    "data-sharing-reasons",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "data-availability",
+      "additional-materials",
+      "questionnaire-url",
+      "consent-model-url",
+      "similarity-report",
+      "data-sharing-reasons",
+      "contact-details",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

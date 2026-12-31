@@ -1,0 +1,175 @@
+{
+  "id": "bjog-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "BJOG Research Article Manuscript",
+    "zh": "《BJOG》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Research articles and randomized trials for BJOG, with structured abstract, required declarations and separate tables and figures.",
+    "zh": "适用于《BJOG》原创研究及随机试验，含结构摘要、必备声明及独立图表。"
+  },
+  "reference": {
+    "label": "BJOG Preparing your Manuscript",
+    "url": "https://obgyn.onlinelibrary.wiley.com/hub/journal/14710528/preparing-your-manuscripts"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bjog-original-research-submission/bjog.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title page, text and legends. Tables, original figures and supporting information separate; review-only materials separate.",
+        "zh": "主稿含题名页、正文和图表说明；原图、可编辑表、线上补材及仅审阅材料另件。"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "review-supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补充材料"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-supplement": {
+          "en": "Review-only supplementary information",
+          "zh": "仅供审核的补充材料"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title, no more than 60 characters.",
+        "zh": "短题名不超过60字符。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required in main submission. Separate files and complete review copy remain unnumbered.",
+        "zh": "交稿主稿须连续行号，独立件及核对稿不加行号。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when the authors confirm no interests to disclose.",
+        "zh": "仅在作者确认无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-population",
+    "abstract-methods",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-funding",
+    "abstract-funding-blind",
+    "trial-registration",
+    "research-funding",
+    "research-funding-blind",
+    "body",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "supplement-legends",
+    "appendix",
+    "supplementary",
+    "review-supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "abstract-funding",
+      "research-funding",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "review-supplement",
+      "data-availability"
+    ]
+  }
+}

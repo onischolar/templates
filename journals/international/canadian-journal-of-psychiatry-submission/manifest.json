@@ -1,0 +1,267 @@
+{
+  "id": "canadian-journal-of-psychiatry-submission",
+  "name": {
+    "en": "The Canadian Journal of Psychiatry Manuscript",
+    "zh": "《加拿大精神病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "For The Canadian Journal of Psychiatry original research, trials and systematic reviews, with SAGE Vancouver citations and declarations.",
+    "zh": "适用于《加拿大精神病学杂志》原著、临床试验及系统综述，SAGE Vancouver引文及声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-journal-of-psychiatry-submission/references.csl",
+  "reference": {
+    "label": "The Canadian Journal of Psychiatry Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/cpa"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "figures",
+        "supplement",
+        "plain-language",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        },
+        "plain-language": {
+          "en": "Plain-language fields",
+          "zh": "通俗摘要字段"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Main keeps article content. Plain-language title and summary are entered in the submission form, not the manuscript.",
+        "zh": "主稿保留文章内容；通俗题名和摘要填写于投稿系统，可独立核对。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "trial",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "trial": {
+          "en": "Clinical Trial",
+          "zh": "临床试验"
+        },
+        "review": {
+          "en": "Systematic or Scoping Review",
+          "zh": "系统或范围综述"
+        }
+      },
+      "description": {
+        "en": "Original/trial 3,500 words; systematic/scoping review 5,000; structured abstract ≤300 words.",
+        "zh": "原著/试验3500词；系统或范围综述5000词；结构式摘要不超过300词。"
+      },
+      "setup": true
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures in main",
+        "zh": "主稿图件"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures",
+          "zh": "随文图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Keep artwork inline or collect it separately, preserving its captions.",
+        "zh": "图件随文或独立收集，保留图题。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm none.",
+        "zh": "仅作者确认无冲突时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if authors confirm no funding.",
+        "zh": "仅作者确认无资助时勾选。"
+      }
+    },
+    "ethics_not_required": {
+      "type": "boolean",
+      "label": {
+        "en": "Ethics not required",
+        "zh": "无需伦理审批"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the authors confirm approval was not required.",
+        "zh": "仅作者确认无需伦理审批时勾选。"
+      }
+    },
+    "participation_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Participation N/A",
+        "zh": "参与同意不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if consent to participate does not apply.",
+        "zh": "仅确认参与同意不适用时勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Publication N/A",
+        "zh": "出版同意不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if consent for publication does not apply.",
+        "zh": "仅确认出版同意不适用时勾选。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "label": {
+        "en": "Data N/A",
+        "zh": "数据声明不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the data availability declaration does not apply.",
+        "zh": "仅确认数据声明不适用时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "plain-language-title",
+    "plain-language-summary",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

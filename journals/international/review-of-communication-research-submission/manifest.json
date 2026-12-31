@@ -1,0 +1,135 @@
+{
+  "id": "review-of-communication-research-submission",
+  "name": {
+    "en": "Review of Communication Research manuscript",
+    "zh": "Review of Communication Research 投稿稿"
+  },
+  "description": {
+    "en": "Review and meta-analysis manuscripts for Review of Communication Research, with separate title page and embedded figures and tables.",
+    "zh": "适用于 Review of Communication Research 综述与元分析投稿，含独立题页及内嵌图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Review of Communication Research – Author Guidelines",
+    "url": "https://rcommunicationr.org/index.php/rcr/write-an-article/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Review 8,000–12,000 words; abstract ≤200, subfield and up to five keywords. Submit editable Word or RTF; reports are separate.",
+        "zh": "综述8000–12000词；摘要≤200词，子领域及最多5关键词。投稿用Word或RTF，查重报告另交。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短页眉"
+      },
+      "default": ""
+    },
+    "subfield": {
+      "type": "string",
+      "label": {
+        "en": "Subfield",
+        "zh": "子领域"
+      },
+      "default": ""
+    },
+    "literature_date": {
+      "type": "string",
+      "label": {
+        "en": "Latest literature search",
+        "zh": "文献最新检索日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Required for state-of-the-literature articles. Enter the latest literature search date.",
+        "zh": "文献现状综述必填最新检索日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "abbreviations",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "author-note",
+    "biography",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "author-note",
+      "biography",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

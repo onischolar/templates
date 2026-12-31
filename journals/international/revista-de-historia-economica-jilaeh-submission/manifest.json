@@ -1,0 +1,148 @@
+{
+  "id": "revista-de-historia-economica-jilaeh-submission",
+  "name": {
+    "en": "Revista de Historia Económica – JILAEH Manuscript",
+    "zh": "《经济史评论》论文投稿"
+  },
+  "description": {
+    "en": "Spanish and English research manuscripts for RHE-JILAEH, with bilingual abstracts, JEL codes, and its author-date style.",
+    "zh": "适用于《经济史评论》西英论文，双语摘要、JEL分类和本刊作者年份格式。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-historia-economica-jilaeh-submission/citation.csl",
+  "reference": {
+    "label": "RHE-JILAEH Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/revista-de-historia-economica-journal-of-iberian-and-latin-american-economic-history/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Both English and Spanish abstracts ≤150 words; 3–5 keywords and JEL codes. Upload editable Word and Excel data as required.",
+        "zh": "西英摘要各≤150词、关键词3–5及JEL分类；应交可编辑Word与所需Excel数据。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total words including footnotes, references and appendices; ≤12,000 research, ≤5,000 notes.",
+        "zh": "总字数含脚注、参考文献、附录，研究≤12000词；短论≤5000词。"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL分类"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "appendix",
+    "sources",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "supplement",
+    "notes",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "judgment-and-decision-making-submission",
+  "name": {
+    "en": "Judgment and Decision Making Submission",
+    "zh": "《判断与决策》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts and separate accepted artwork for Judgment and Decision Making.",
+    "zh": "适用于《判断与决策》研究论文及录用后独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Judgment and Decision Making: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/judgment-and-decision-making/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        }
+      },
+      "description": {
+        "en": "Submit a single manuscript with all text and figures; after acceptance also supply separate original image files.",
+        "zh": "初稿合一，录用后另交独立原图。"
+      },
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all original illustrations; a positive number selects one illustration.",
+      "default": 0,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

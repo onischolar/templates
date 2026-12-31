@@ -1,0 +1,148 @@
+{
+  "id": "soviet-and-post-soviet-review-submission",
+  "name": {
+    "en": "The Soviet and Post-Soviet Review manuscript",
+    "zh": "《苏联与后苏联评论》投稿稿"
+  },
+  "description": {
+    "en": "The Soviet and Post-Soviet Review articles with numbered sections, Chicago documentary notes, separate title page, biography and artwork.",
+    "zh": "适用于《苏联与后苏联评论》，编号章节、芝加哥文献脚注、独立题页、作者简介及插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "SPSR Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/SPSR.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "biography",
+        "artwork",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "biography": {
+          "en": "Author biography",
+          "zh": "作者简介"
+        }
+      },
+      "description": {
+        "en": "Articles 7,500–10,000 words, English abstract ≤150 words, 4–8 keywords. Named title page and author biography are separate files.",
+        "zh": "文章7500–10000词；英文摘要≤150词，4–8关键词，具名题页及作者简介独立。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Required alongside the original title of a Russian-language article.",
+        "zh": "俄文稿必须另有英文题名。"
+      }
+    },
+    "bibliography_mode": {
+      "type": "string",
+      "label": {
+        "en": "Bibliography",
+        "zh": "书目"
+      },
+      "default": "notes-only",
+      "options": [
+        "notes-only",
+        "full"
+      ],
+      "optionLabels": {
+        "notes-only": {
+          "en": "Notes and manual bibliography",
+          "zh": "脚注及手录书目"
+        },
+        "full": {
+          "en": "Notes and full bibliography",
+          "zh": "脚注及完整书目"
+        }
+      },
+      "description": {
+        "en": "Chicago documentary footnotes; manually entered references always print.",
+        "zh": "芝加哥文献脚注，手录文献始终保留。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

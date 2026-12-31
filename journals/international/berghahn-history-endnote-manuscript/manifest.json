@@ -1,0 +1,176 @@
+{
+  "id": "berghahn-history-endnote-manuscript",
+  "name": {
+    "en": "Berghahn History Endnote Manuscript",
+    "zh": "Berghahn 历史学尾注投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for verified Berghahn history journals using US Chicago-style numbered endnotes and separately submitted artworks.",
+    "zh": "适用于已核准 Berghahn 历史学期刊，采用美式Chicago编号尾注与图表分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/berghahn-history-endnote-manuscript/citation.csl",
+  "reference": {
+    "label": "Transfers Submission Guide",
+    "url": "https://www.berghahnbooks.com/journals/downloads/trans/transfers_style_guide.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        }
+      },
+      "description": {
+        "en": "Separate tables and figures, caption/source at each placement. Cover: 125-word abstract, 5–8 alphabetical keywords, 100-word biographies.",
+        "zh": "图表分件，正文原位保题注与来源；封面125词摘要、5–8关键词、每人简介约100词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter word count including notes. Transfers 6,000–8,000; Aspasia 8,000–10,000 (longer by editor approval).",
+        "zh": "填写含注实际词数。Transfers 6000–8000；Aspasia 8000–10000。"
+      }
+    },
+    "artwork_count": {
+      "type": "string",
+      "label": {
+        "en": "Artwork count",
+        "zh": "图表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Total count for cover; include each image caption, credit, permission and alternative description.",
+        "zh": "封面图表总数；每图填写题注、来源、许可和替代文字。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "default": "shared",
+      "options": [
+        "shared",
+        "transfers",
+        "aspasia"
+      ],
+      "optionLabels": {
+        "shared": {
+          "en": "Shared format (choose journal)",
+          "zh": "共同格式（请选择期刊）"
+        },
+        "transfers": {
+          "en": "Transfers",
+          "zh": "Transfers"
+        },
+        "aspasia": {
+          "en": "Aspasia",
+          "zh": "Aspasia"
+        }
+      },
+      "description": {
+        "en": "Transfers: 6,000–8,000 words, up to five subheads; flag rare diacritics in red. Aspasia: 8,000–10,000 words including notes.",
+        "zh": "Transfers：6000–8000词，≤5小标题；罕见变音符红标。Aspasia：8000–10000词含注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "figure-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent"
+    ]
+  }
+}

@@ -49,10 +49,8 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 22.6pt, below: 15.6pt, sticky: true)
   show heading.where(level: 2): set text(style: "italic")
-  show heading.where(level: 3): set text(weight: "regular", style: "italic")
-  show heading.where(level: 4): set text(weight: "regular")
-  show heading.where(level: 5): set text(weight: "regular", style: "italic")
-  show heading.where(level: 6): set text(weight: "regular")
+  show selector(heading.where(level: 3)).or(heading.where(level: 5)): set text(weight: "regular", style: "italic")
+  show selector(heading.where(level: 4)).or(heading.where(level: 6)): set text(weight: "regular")
   set figure(numbering: "1", gap: 5pt)
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
@@ -67,9 +65,7 @@
   show footnote.entry: set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
   set footnote.entry(clearance: 18pt, gap: 5pt)
   set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true)
-  show raw: set par.line(numbering: none)
-  show figure: set par.line(numbering: none)
-  show footnote.entry: set par.line(numbering: none)
+  show selector(raw).or(figure,footnote.entry): set par.line(numbering: none)
   let print-title(details: true) = {
     if meta.title != "" {
       block(width: 100%, below: 12pt, sticky: details and author-list.len() > 0,
@@ -185,6 +181,11 @@
   let manuscript-body(include-slots:true)={
     sections()
     part("acknowledgements","Acknowledgments",allow:named)
+    let ai-ack = if named {"ai-acknowledgments"}else{"ai-acknowledgments-blind"}
+    if has(ai-ack) {
+      if not named or not has("acknowledgements") {heading(numbering:none)[Acknowledgments]}
+      slot(ai-ack);parbreak()
+    }
     part("funding","Funding",allow:named)
     part("ethics-statement","Ethics statement")
     part("competing-interests","Conflict of interest",allow:named)

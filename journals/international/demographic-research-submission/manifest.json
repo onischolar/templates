@@ -1,0 +1,155 @@
+{
+  "id": "demographic-research-submission",
+  "name": {
+    "en": "Demographic Research manuscript",
+    "zh": "《人口研究》投稿稿"
+  },
+  "description": {
+    "en": "For Demographic Research articles, with structured abstract, house author-date references, data disclosures and no preprinted page numbers.",
+    "zh": "适用于《人口研究》投稿稿，六栏摘要、本刊作者年引文、数据披露及无预印页码。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Demographic Research submission guidelines",
+    "url": "https://www.demographic-research.org/authors/submissionguidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/demographic-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Abstract up to 250 words; Contribution required, others optional. Up to 10 keywords. PDF submissions must be anonymous.",
+        "zh": "摘要≤250词，Contribution必填，其余可选；关键词≤10。PDF投稿需匿名。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "readme",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Author information and metadata",
+          "zh": "作者与元数据页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting materials",
+          "zh": "独立补充材料"
+        },
+        "readme": {
+          "en": "Replication README copy",
+          "zh": "复制说明副本"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "default": ""
+    },
+    "word_count_main": {
+      "type": "string",
+      "label": {
+        "en": "Word count excluding notes and references",
+        "zh": "不含注释与文献词数"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-contribution",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "notes",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-publication",
+    "author-biography",
+    "academic-degrees",
+    "contact-details",
+    "present-address",
+    "permissions",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption",
+    "replication-readme"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "consent-participate",
+      "consent-publication",
+      "author-biography",
+      "academic-degrees",
+      "contact-details",
+      "present-address",
+      "permissions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

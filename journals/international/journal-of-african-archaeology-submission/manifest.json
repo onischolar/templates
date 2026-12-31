@@ -1,0 +1,131 @@
+{
+  "id": "journal-of-african-archaeology-submission",
+  "name": {
+    "en": "Journal of African Archaeology manuscript",
+    "zh": "《Journal of African Archaeology》论文投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of African Archaeology, with 1.5 spacing, separate title page and tables and figures after references.",
+    "zh": "适用于 Journal of African Archaeology 研究稿，1.5倍行距、独立题页、文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-african-archaeology-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of African Archaeology manuscript Author Guidelines",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JAA.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Select the required manuscript or separate file. Original artwork can be supplied independently.",
+        "zh": "选择所需稿件或分件，原始图件另交。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Reviewer line numbers",
+        "zh": "审稿行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Number main manuscript lines where possible, as requested by the journal.",
+        "zh": "按期刊要求尽可能列主稿行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

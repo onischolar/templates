@@ -1,0 +1,146 @@
+{
+  "id": "american-journal-of-international-law-submission",
+  "name": {
+    "en": "American Journal of International Law Manuscript",
+    "zh": "《美国国际法杂志》论文投稿"
+  },
+  "description": {
+    "en": "Articles, essays and current developments for American Journal of International Law with house-style Bluebook notes and separate artwork.",
+    "zh": "适用于《美国国际法杂志》论文、短论及最新动态投稿，Bluebook 本刊脚注及独立图表。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-international-law-submission/citation.csl",
+  "reference": {
+    "label": "AJIL Instructions and Style Guide 2026",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/6a631bba28c4041519fdedab/AJIL-Style-guide-Updated-2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Articles up to 30,000 words; essays/current developments up to 11,000 (including footnotes); abstract 150 words.",
+        "zh": "论文最多30000词，短论及最新动态最多11000词（含脚注）；摘要150词。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Total word count, including footnotes.",
+        "zh": "全文总字数，含脚注。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "figure-legends",
+    "table-legends",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

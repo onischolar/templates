@@ -1,0 +1,119 @@
+{
+  "id": "surveillance-and-society-submission",
+  "name": {
+    "en": "Surveillance & Society manuscript",
+    "zh": "Surveillance & Society 投稿稿"
+  },
+  "description": {
+    "en": "For Surveillance & Society articles, single-spaced manuscript with in-text artwork and the journal's modified Chicago author–date style.",
+    "zh": "适用于 Surveillance & Society 投稿，单倍行距、图表随文、专刊Chicago作者年份引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/surveillance-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Official author guidelines",
+    "url": "https://ojs.library.queensu.ca/index.php/surveillance-and-society/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous manuscript; abstract up to 250 words. Artwork separate. The journal prohibits generative AI research, analysis or writing.",
+        "zh": "匿名稿，摘要≤250词，图原件另交。本刊禁止生成式AI辅助研究、分析或写作。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "setup": true,
+      "default": "Article",
+      "options": [
+        "Article",
+        "Review article",
+        "Opinion piece / Research note",
+        "Response"
+      ],
+      "description": {
+        "en": "Article 4,000–8,000 words, review 2,000–5,000, opinion/response 1,000–3,000; references excluded.",
+        "zh": "研究稿4000–8000词，综述2000–5000，观点/回复1000–3000；不含参考文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent"
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "crisis-journal-research-submission",
+  "name": {
+    "en": "Crisis Manuscript",
+    "zh": "《危机》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, registered reports and brief articles for Crisis, with APA 7 references and separate title page and artwork.",
+    "zh": "适用于《危机》研究、综述、注册报告与短文，APA 7引文、独立题页和图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Crisis Instructions to Authors (June 2026)",
+    "url": "https://www.hogrefe.com/index.php?eID=dumpFile&f=10784&t=f&token=02260f03cbbef5baf04857f78591ccdb87d88170"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Separate title page, artwork, revision biographies and electronic supplements; submit editable tables and original figures.",
+        "zh": "题页、图表、修回稿作者简介和电子补材另交；表格须可编辑，图用原件。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "biographies"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "biographies": {
+          "en": "Author biographies",
+          "zh": "作者简介"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "en": "Choose None only when no funding was received. Otherwise supply the funding statement.",
+        "zh": "确无资助时选无，否则填写资助声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Original Research Article",
+      "options": [
+        "Original Research Article",
+        "Short Report",
+        "Registered Report",
+        "Systematic Review",
+        "Scoping Review",
+        "Practice and Policy Insights",
+        "Debate Article",
+        "Editorial",
+        "Viewpoint Article"
+      ]
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副题"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "transparency",
+    "transparency-blind",
+    "data-availability",
+    "data-availability-blind",
+    "preregistration",
+    "preregistration-blind",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement-legends",
+    "supplement",
+    "figure-legends",
+    "author-biographies",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "transparency",
+      "data-availability",
+      "preregistration",
+      "funding",
+      "ai-declaration",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}
