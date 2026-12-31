@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let s(k) = slots.at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else {k}, default: none)
+  let s(k) = slots.at(if meta.is_blind and k in ("ai-disclosure","ethics","data-availability") {k + "-blind"} else {k}, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let has(c) = c not in (none, "", [], [ ], ())
   let mode = g("document_mode", d: "manuscript")

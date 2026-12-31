@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let s(k) = slots.at(if meta.is_blind and k=="ai-disclosure" {"ai-disclosure-blind"} else {k}, default: none)
+  let s(k) = slots.at(if meta.is_blind and k in ("ai-disclosure","ethics","consent","data-availability") {k + "-blind"} else {k}, default: none)
   let has(v) = v not in (none, "", [], [ ], ())
   let mode = meta.at("document_mode", default: "manuscript")
   let named = not meta.is_blind and mode not in ("artwork","supplement","graphical","featured","response")
@@ -42,12 +42,10 @@
       parbreak()
     }
   }
-  let refs() = {
-    if has(s("bibliography")) or has(s("bib_manual")) {
-      heading[References]
-      if has(s("bibliography")) { render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt) }
-      else { s("bib_manual") }
-    }
+  let refs() = if has(s("bibliography")) or has(s("bib_manual")) {
+    heading[References]
+    if has(s("bibliography")) { render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt) }
+    else { s("bib_manual") }
   }
   let titlepage() = {
     if has(meta.title) {
@@ -73,9 +71,10 @@
     }
   }
   let abkeys = ("abstract","abstract-objective","abstract-design","abstract-setting","abstract-participants","abstract-methods","abstract-results","abstract-conclusions","abstract-conclusion",)
-  let ab-present = abkeys.any(k=>has(s(k))) or meta.keywords_list.len()>0
+  let trial = meta.at("trial_registration",default:"")
+  let ab-present = abkeys.any(k=>has(s(k))) or has(trial) or meta.keywords_list.len()>0
   let abstractpart() = {
-    if abkeys.any(k=>has(s(k))) {
+    if abkeys.any(k=>has(s(k))) or has(trial) {
       heading[Abstract]
       if has(s("abstract")) { s("abstract"); parbreak() }
       pair([Objective],s("abstract-objective"))
@@ -86,6 +85,7 @@
       pair([Results],s("abstract-results"))
       let endings=("abstract-conclusion","abstract-conclusions").filter(k=>has(s(k))).map(s)
       if endings.len()>0 { pair([Conclusions],endings.join([ ])) }
+      pair([Clinical trials identifier],trial)
     }
   }
   let record-art(f)=context {

@@ -165,6 +165,18 @@
         "en": "Details of any preliminary report or conference presentation."
       },
       "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "随机临床试验的注册平台、注册号及网址。",
+        "en": "Trial registry name, registration number and registry URL, when applicable."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -179,13 +191,16 @@
     "abstract-conclusions",
     "body",
     "ethics",
+    "ethics-blind",
     "consent",
+    "consent-blind",
     "ai-disclosure",
     "ai-disclosure-blind",
     "acknowledgements",
     "funding",
     "conflict-of-interest",
     "data-availability",
+    "data-availability-blind",
     "author-contributions",
     "bibliography",
     "appendix",
@@ -204,7 +219,10 @@
       "conflict-of-interest",
       "author-contributions",
       "cover-letter",
-      "ai-disclosure"
+      "ai-disclosure",
+      "ethics",
+      "consent",
+      "data-availability"
     ]
   }
 }

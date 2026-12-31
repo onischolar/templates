@@ -1,7 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
+  let slots = if meta.is_blind {
+    ("ai-disclosure","ethics","consent","consent-publication","data-availability").fold(slots,(out,key)=>out + ((key):slots.at(key+"-blind",default:none)))
+  } else {slots}
   show: oni-academic-defaults
   show: oni-figures
   let s(k) = slots.at(k, default: none)
@@ -24,6 +26,7 @@
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 17pt, below: 10pt, sticky: true)
+  show heading.where(level: 1): set align(center)
   show heading.where(level: 2): set text(style: "italic")
   show heading.where(level: 3): set text(style: "italic", weight: "regular")
   show heading.where(level: 4): set text(style: "italic", weight: "regular")
@@ -156,6 +159,52 @@
     if has(s("supplementary")) { s("supplementary"); parbreak() }
     field([Supplementary references], s("supplementary-references"))
   }
+  let capture-displays(content,hidden:false) = {
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context {
+      let p=oni-parts(f)
+      if p!=none {
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,num:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<jognn-display>])
+      }
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none,footnotes:[]))<jognn-display>])
+    if hidden{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,pagebreak): none
+      show footnote: none
+      pdf.artifact(content)
+    }else{content}
+  }
+  show footnote.entry:e=>context if not query(<jognn-table-note>).any(m=>m.value.loc==e.note.location()){e}
+  let display-body(body)=context {
+    let start=here()
+    counter("jognn-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("jognn-table-note").step()
+        context{
+          let mark=numbering("a",counter("jognn-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<jognn-table-note>]
+        }
+      }
+      body
+    }
+    context {
+      for m in query(selector(<jognn-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  let print-displays(artwork:false)=context {
+    let items=query(<jognn-display>).map(m=>m.value)
+    for (i,x) in (items.filter(v=>v.kind==table)+items.filter(v=>v.kind==image)).enumerate(){
+      if not artwork or i>0{pagebreak(weak:true)}
+      let caption=if has(x.num) or has(x.title){block(width:100%,sticky:x.kind==table,below:5pt,above:5pt)[#if has(x.supplement){strong([#x.supplement #x.num])}#if has(x.title){linebreak();emph(x.title)}]}
+      if x.kind==table{caption;display-body(x.body)}else{align(center,x.body);caption}
+      if has(x.translated){x.translated}
+      if has(x.note){x.note}
+      if has(x.footnotes){x.footnotes}
+    }
+  }
   let supplement-present = ("appendix","supplementary","supplementary-references").any(k => has(s(k)))
   if mode == "supplement" {
     heading(numbering: none, outlined:false)[Supplementary material]
@@ -163,33 +212,11 @@
     supplement-content()
     refs()
   } else if mode == "artwork" {
-    if has(meta.title) {strong(meta.title);parbreak()}
-    set footnote.entry(separator:none)
-    {
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,pagebreak): none
-      show footnote: f=>context {pdf.artifact([#metadata(f.location())<proof-hidden-note>])}
-      show figure.where(kind:image).or(figure.where(kind:table)):f=>context {
-        let p=oni-parts(f)
-        let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-        let item=(kind:f.kind,num:n,supplement:f.supplement,body:if p==none {f.body}else{p.body},title:if p!=none {p.title}else if f.caption!=none {f.caption.body},translated:if p!=none {p.translated},note:if p!=none {p.note})
-        pdf.artifact([#metadata(item)<artwork-proof>])
-      }
-      show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none))<artwork-proof>])
-      pdf.artifact({
-        print-body()
-        s("tables")
-        s("figures")
-      })
-    }
-    show footnote.entry:e=>context if not query(<proof-hidden-note>).any(m=>m.value==e.note.location()) {e}
-    context for (i,x) in query(<artwork-proof>).map(m=>m.value).enumerate() {
-      if i>0 {pagebreak(weak:true)}
-      let caption=if has(x.num) or has(x.title) {block(width:100%,sticky:x.kind==table,below:5pt)[#if has(x.supplement) {x.supplement;[ ]}#if has(x.num) {x.num;[. ]}#x.title]}
-      if x.kind==table {caption;x.body}else{align(center,x.body);caption}
-      if has(x.translated) {x.translated}
-      if has(x.note) {x.note}
-    }
-    if has(s("figure-legends")) {parbreak();s("figure-legends")}
+    show footnote.entry: none
+    if has(meta.title){strong(meta.title);parbreak()}
+    capture-displays({print-body();s("tables");s("figures")},hidden:true)
+    print-displays(artwork:true)
+    if has(s("figure-legends")){parbreak();s("figure-legends")}
   } else if mode == "cover" {
     title-page()
     field([Cover letter], s("cover-letter"))
@@ -209,28 +236,12 @@
       for (k,l) in callouts { pair(l,s(k)) }
     }
     if has(s("body")) { pagebreak(weak:true) }
-    print-body()
+    capture-displays({print-body();s("tables");s("figures")})
     field([Consent for publication],s("consent-publication"))
     field([Data availability],s("data-availability"))
     field([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],s("ai-disclosure"))
-    
     refs()
-    if has(s("tables")) {
-      pagebreak(weak:true)
-      {
-        show figure.where(kind:table): it => { pagebreak(weak:true); it }
-        s("tables")
-      }
-      parbreak()
-    }
-    if has(s("figures")) {
-      pagebreak(weak:true)
-      {
-        show figure.where(kind:image): it => { pagebreak(weak:true); it }
-        s("figures")
-      }
-      parbreak()
-    }
+    print-displays()
     field([Figure legends],s("figure-legends"))
     if supplement-present {
       if complete {

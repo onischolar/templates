@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
-  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
+  let slots = if meta.is_blind { ("ai-disclosure","ethics","consent").fold(slots, (out, key) => out + ((key): slots.at(key + "-blind", default: none))) } else { slots }
   show: oni-figures
   let s(k)=slots.at(k,default:none)
   let m(k,default:"")=meta.at(k,default:default)
