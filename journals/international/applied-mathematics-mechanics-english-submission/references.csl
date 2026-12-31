@@ -129,7 +129,7 @@
           </if>
           <else>
             <group delimiter=", ">
-              <text variable="publisher"/>
+              <choose><if type="paper-conference" variable="container-title" match="all"><text variable="container-title" prefix="In: "/></if></choose><text variable="publisher"/>
               <text variable="publisher-place"/>
               <text variable="page"/>
               <date variable="issued" prefix="(" suffix=")">

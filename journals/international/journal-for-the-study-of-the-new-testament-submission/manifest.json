@@ -1,0 +1,107 @@
+{
+  "id": "journal-for-the-study-of-the-new-testament-submission",
+  "name": {
+    "en": "Journal for the Study of the New Testament manuscript",
+    "zh": "《Journal for the Study of the New Testament》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for the Journal for the Study of the New Testament with its author-date style and full in-text figures and tables.",
+    "zh": "适用于《新约研究期刊》论文，本刊作者年引文及完整随文图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-for-the-study-of-the-new-testament-submission/citation.csl",
+  "reference": {
+    "label": "Journal for the Study of the New Testament Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jnt"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Abstract for OJS",
+          "zh": "投稿摘要"
+        }
+      },
+      "description": {
+        "en": "English research usually 5,000–10,000 words incl notes; abstract 100–150, 4–6 keywords alphabetically. Word/LaTeX.",
+        "zh": "英语研究通常5000–10000词含注；摘要100–150词，关键词4–6按字母序；Word/LaTeX。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "biography",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

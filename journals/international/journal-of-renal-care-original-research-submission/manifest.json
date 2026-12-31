@@ -1,0 +1,175 @@
+{
+  "id": "journal-of-renal-care-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Renal Care》原著投稿稿",
+    "en": "Journal of Renal Care Original Research"
+  },
+  "description": {
+    "zh": "适用原著投稿，独立题名页、结构式摘要、正文、声明和图表。",
+    "en": "Original research submission with separate title page, structured abstract, text, declarations and artwork."
+  },
+  "reference": {
+    "label": "Journal of Renal Care — Author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17556686/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-renal-care-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-participants",
+    "abstract-measurements",
+    "abstract-approach",
+    "abstract-results",
+    "abstract-findings",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "reporting-guideline",
+    "reporting-guideline-blind",
+    "key-points",
+    "implications",
+    "corresponding-biodata",
+    "corresponding-photograph",
+    "translated-abstract",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "corresponding-biodata",
+      "corresponding-photograph",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "reporting-guideline"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "local-abstract",
+        "biodata"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "local-abstract": {
+          "zh": "当地语言摘要",
+          "en": "Local-language abstract"
+        },
+        "biodata": {
+          "zh": "作者简介和照片",
+          "en": "Corresponding author biodata and photograph"
+        }
+      },
+      "description": {
+        "zh": "主稿含文末表格、图题；图件、题名页与补材另交，完整稿保全。",
+        "en": "Main contains end tables and legends. Title page, figures and supplements separate; Complete retains all."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "题名页的短题。",
+        "en": "Short title on the cover page."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    }
+  }
+}

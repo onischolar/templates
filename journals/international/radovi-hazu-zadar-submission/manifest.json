@@ -1,0 +1,173 @@
+{
+  "id": "radovi-hazu-zadar-submission",
+  "name": {
+    "en": "Radovi HAZU Zadar manuscript",
+    "zh": "《Radovi HAZU Zadar》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Radovi HAZU Zadar, with double spacing, journal-specific footnotes, Croatian summaries and sources.",
+    "zh": "适用于《Radovi HAZU Zadar》历史研究稿，双倍行距、本刊脚注、克罗地亚语摘要和史料。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "hr",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/radovi-hazu-zadar-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Radovi HAZU Zadar author instructions",
+    "url": "https://hrcak.srce.hr/upute/upute_autorima_Radovi_Zavoda_za_povijesne_znanosti_HAZU_u_Zadru.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions",
+        "summary"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        },
+        "summary": {
+          "en": "Croatian summary for translation",
+          "zh": "克语长摘要"
+        }
+      },
+      "description": {
+        "en": "Article ≤35 × 1800 non-space chars incl notes and extras; short abstract ≤70 words; Croatian summary 250–500. Figures ≤13 cm.",
+        "zh": "论文≤35×1800非空字符（含注附件）；短摘要≤70词、克语长摘要250–500词；图≤13cm。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_hr": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Croatian title",
+        "zh": "克罗地亚语题名"
+      },
+      "description": {
+        "en": "Enter the Croatian title for an article in another language.",
+        "zh": "其他语言稿件填写作者的克语题名。"
+      }
+    },
+    "keywords_hr": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Croatian keywords",
+        "zh": "克语关键词"
+      },
+      "description": {
+        "en": "Enter Croatian keywords for the Croatian abstract, if not already in the ordinary field.",
+        "zh": "普通关键词若非克语，填写克语摘要关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-hr",
+    "summary-hr",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions"
+    ]
+  }
+}

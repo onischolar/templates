@@ -1,0 +1,188 @@
+{
+  "id": "caspian-journal-of-internal-medicine-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Caspian Journal of Internal Medicine》原著投稿稿",
+    "en": "Caspian Journal of Internal Medicine Original Research"
+  },
+  "description": {
+    "zh": "医学原著投稿稿，结构摘要、题页、声明和图表。",
+    "en": "Original research with a structured abstract, title page, declarations and artwork."
+  },
+  "reference": {
+    "label": "Caspian Journal of Internal Medicine — Author instructions",
+    "url": "https://caspjim.com/page/21/Submission-Instruction"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/caspian-journal-of-internal-medicine-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "具名和匿名由匿名开关决定，原位图表；投稿信另件。",
+        "en": "Anonymity independent; inline figures and tables; covering letter separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "题名页的短题。",
+        "en": "Short title on the cover page."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    }
+  }
+}

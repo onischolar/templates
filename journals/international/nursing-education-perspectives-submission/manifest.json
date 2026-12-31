@@ -1,0 +1,194 @@
+{
+  "id": "nursing-education-perspectives-submission",
+  "name": {
+    "en": "Nursing Education Perspectives Manuscript",
+    "zh": "护理教育展望投稿稿"
+  },
+  "description": {
+    "en": "Nursing Education Perspectives Feature Articles, Research Briefs and Innovation Center articles with APA 7, title page and separate graphics.",
+    "zh": "适用于护理教育展望研究论文、研究简报及创新中心稿，含APA7、独立题名页及图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://edmgr.ovid.com/nep/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "highlights",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图片"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "feature",
+      "options": [
+        "feature",
+        "brief",
+        "innovation"
+      ],
+      "optionLabels": {
+        "feature": {
+          "en": "Feature article",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Research Brief",
+          "zh": "研究简报"
+        },
+        "innovation": {
+          "en": "Innovation Center",
+          "zh": "创新栏目"
+        }
+      },
+      "description": {
+        "en": "Feature: 6,000 words, 150-word structured abstract; Brief: 2,400 words; Innovation: 1,600 words; narrative abstracts ≤100 words.",
+        "zh": "研究6000词、结构摘要150词；简报2400词；创新1600词，叙述摘要100词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including references, excluding abstract and title page.",
+        "zh": "总词数含参考文献，不含摘要与题名页。"
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Author credentials",
+        "zh": "作者资历"
+      },
+      "default": "",
+      "description": {
+        "en": "For each author, up to five relevant credentials.",
+        "zh": "各作者最多五项相关资历。"
+      }
+    },
+    "editor_requested_graphics": {
+      "type": "boolean",
+      "label": {
+        "en": "Editor-requested graphics",
+        "zh": "编辑要求图表"
+      },
+      "default": false,
+      "description": {
+        "en": "For Research Briefs or Innovation Center articles, enable only when graphics have been requested.",
+        "zh": "简报或创新栏目仅在编辑要求图表时开启。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "endnotes",
+    "figure-captions",
+    "highlights",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "biography",
+    "dissertation-information",
+    "author-contributions",
+    "contact-details",
+    "ai-use",
+    "ai-use-blind",
+    "data-availability",
+    "supplement",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "biography",
+      "dissertation-information",
+      "author-contributions",
+      "contact-details",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

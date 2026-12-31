@@ -1,0 +1,163 @@
+{
+  "id": "sixteenth-century-journal-submission",
+  "name": {
+    "en": "The Sixteenth Century Journal manuscript",
+    "zh": "The Sixteenth Century Journal 投稿稿"
+  },
+  "description": {
+    "en": "For The Sixteenth Century Journal articles, double-spaced plain text, Chicago 18 footnotes, and individual artwork.",
+    "zh": "适用于 The Sixteenth Century Journal 投稿，双倍行距、Chicago18脚注及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sixteenth-century-journal-submission/citation.csl",
+  "reference": {
+    "label": "Official SCJ instructions and style sheet",
+    "url": "https://www.journals.uchicago.edu/journals/scj/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous plain main, abstract about 200 words, separate images. No generative AI-written manuscript content.",
+        "zh": "匿名简式主稿，约200词摘要，图件另交；不得使用生成式AI撰写论文内容。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Typically 9,000–10,000 words including notes; no fixed limit.",
+        "zh": "通常9000–10000词含脚注，无硬性篇幅上限。"
+      }
+    },
+    "separate_tables": {
+      "type": "boolean",
+      "label": {
+        "en": "Separate full-page tables",
+        "zh": "独立整页表格"
+      },
+      "default": false,
+      "description": {
+        "en": "Small tables may remain in text; select separate for full-page tables; supply a list of tables when more than two.",
+        "zh": "小表可随文；整页及以上表另交，超过两表需列出表目录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "table-list"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "glottometrics-submission",
+  "name": {
+    "en": "Glottometrics Submission",
+    "zh": "《Glottometrics》投稿稿"
+  },
+  "description": {
+    "en": "Glottometrics research manuscript in the current journal Word format with modified APA 7 references.",
+    "zh": "适用于Glottometrics现行Word版式研究稿，含调整APA7著录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/glottometrics-submission/references.csl",
+  "reference": {
+    "label": "Glottometrics Word Template",
+    "url": "https://glottometrics.iqla.org/wp-content/uploads/2026/11/Glottometrics_Template_new.docx"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Export once named and once with anonymity enabled. The manuscript contains all tables and figures in place.",
+        "zh": "分别导具名与匿名稿，图表均正文原位保留。"
+      },
+      "options": [
+        "manuscript",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Running author surnames",
+        "zh": "页眉作者姓"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter surnames exactly as intended for the running header; hidden during anonymous export.",
+        "zh": "按实际作者姓填写，匿名导出时隐藏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "international-journal-of-korean-history-submission",
+  "name": {
+    "en": "International Journal of Korean History Submission",
+    "zh": "《国际韩国历史学刊》投稿稿"
+  },
+  "description": {
+    "en": "English Korean history articles with Chicago 17 notes and bibliography, double spacing, and a separate title page.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-korean-history-submission/references.csl",
+  "reference": {
+    "url": "https://ijkh.khistory.org/authors/authors.php",
+    "label": "International Journal of Korean History author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export document",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立标题页"
+        }
+      },
+      "description": {
+        "en": "Use the blind-review switch for the manuscript; export the named title page separately. Complete copy retains all text.",
+        "zh": "匿名开关控制主稿署名，具名题页另导；完整核对稿保留原文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "author-contributions",
+    "figure-legends",
+    "image-credits",
+    "supplement",
+    "code",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "ai-methods",
+      "consent-participate",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-note",
+      "author-contributions",
+      "contact-details"
+    ]
+  }
+}

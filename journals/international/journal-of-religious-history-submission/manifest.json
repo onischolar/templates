@@ -1,0 +1,96 @@
+{
+  "id": "journal-of-religious-history-submission",
+  "name": {
+    "en": "Journal of Religious History manuscript",
+    "zh": "《Journal of Religious History》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Religious History research manuscripts with Chicago-based footnotes and an independent title page.",
+    "zh": "适用于《Journal of Religious History》研究稿，刊定Chicago脚注和独立题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-religious-history-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Religious History Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679809/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Initial article 5–10k words incl. notes; separate title page; abstract and keywords required. Do not submit AI-generated text.",
+        "zh": "初投稿5000–10000词含注；题页另交，摘要关键词必需；禁AI生成正文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "author-qualifications",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "contact-details",
+      "present-address",
+      "author-qualifications",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "revista-espanola-de-cardiologia-original-article-submission",
+  "name": {
+    "en": "Revista Española de Cardiología original article",
+    "zh": "《西班牙心脏病学杂志》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Revista Española de Cardiología original articles in Spanish or English, with bilingual title and structured abstracts.",
+    "zh": "适用于《西班牙心脏病学杂志》西语或英语原创论文，双语标题及结构式摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-espanola-de-cardiologia-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Revista Española de Cardiología — Instructions for Authors",
+    "url": "https://www.revespcardiol.org/en-guia-autores"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Submit one body language only: English or Spanish. Bilingual titles and abstracts and a central illustration are required.",
+        "zh": "正文只提交英或西语之一；双语标题、结构摘要及中心示意图必需。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "具名题页"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "≤5,000 words including abstract, body, key points, references and figure legends; exclude tables.",
+        "zh": "≤5000词，含摘要正文关键点参考文献图题，不含表格。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文标题"
+      },
+      "default": "",
+      "description": "English title, under 150 characters."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文标题"
+      },
+      "default": "",
+      "description": "Spanish title, under 150 characters."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": "3–10 keywords; at least three MeSH terms."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": "",
+      "description": "3–10 keywords; corresponding to English keywords."
+    },
+    "twitter": {
+      "type": "string",
+      "label": {
+        "en": "X account",
+        "zh": "X账号"
+      },
+      "default": "",
+      "description": "Optional personal or institutional X account."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验登记"
+      },
+      "default": "",
+      "description": "Registry and identification number, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-en",
+    "abstract-en-introduction",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "abstract-es",
+    "abstract-es-introduction",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusions",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "central-illustration",
+    "central-illustration-caption",
+    "key-points-known",
+    "key-points-added",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "twitter"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "cover-letter",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

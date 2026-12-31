@@ -1,0 +1,144 @@
+{
+  "id": "journal-of-risk-and-insurance-submission",
+  "name": {
+    "en": "Journal of Risk and Insurance submission",
+    "zh": "《风险与保险杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Risk and Insurance review manuscripts with separate title page, abstract-only first review page and integrated supporting material.",
+    "zh": "适用于《风险与保险杂志》匿名审稿，含独立题名页、摘要首页与随稿补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Journal of Risk and Insurance Author Guidelines and ARIA Submission Process",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15396975/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Review manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Prior-review cover letter",
+          "zh": "既往审稿投稿信"
+        },
+        "supplement": {
+          "en": "Separate post-acceptance supplement",
+          "zh": "录用后独立补材"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "First review page contains only title, abstract ≤150 words and keywords. Review includes supplementary material.",
+        "zh": "审稿首页仅题名、摘要至多150词及关键词；补材随审稿一起导出。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "provided",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter declaration",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "provided",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ai-declaration",
+    "author-note",
+    "cover-letter",
+    "prior-reviews",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "prior-reviews",
+      "response-to-reviewers"
+    ],
+    "privateFields": [
+      "conflict_status",
+      "funding_status"
+    ]
+  }
+}

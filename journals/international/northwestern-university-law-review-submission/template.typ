@@ -6,6 +6,7 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
+  let indiana=g("journal_profile",d:"northwestern")=="indiana"
   let named=not meta.is_blind and mode in ("manuscript","title","cover","cv","review-copy","supplement")
   let authors=if named{meta.authors}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -67,7 +68,7 @@
     s("bib_manual")
   }
   if mode=="title"{title();ident();front();if named{private();public()}}
-  else if mode=="cover"{if named{title();ident();sect("Cover letter","cover-letter");sect("Response to reviewers","response-to-reviewers")}}
+  else if mode=="cover"{if named{title();ident();sect("Cover letter","cover-letter");if indiana{sect("AI use disclosure","ai-disclosure");sect("AI use statement","ai-declaration")};sect("Response to reviewers","response-to-reviewers")}}
   else if mode=="cv"{if named{title();if authors.len()>0{block(authors.map(a=>a.name).join(", "))};sect("Curriculum vitae","curriculum-vitae")}}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");public();manual()}
   else{

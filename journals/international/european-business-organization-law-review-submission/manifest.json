@@ -1,0 +1,132 @@
+{
+  "id": "european-business-organization-law-review-submission",
+  "name": {
+    "en": "European Business Organization Law Review manuscript",
+    "zh": "欧洲商业组织法评论投稿稿"
+  },
+  "description": {
+    "en": "European Business Organization Law Review articles with decimal headings, short author-year footnotes and alphabetical references.",
+    "zh": "适用于《欧洲商业组织法评论》研究稿，十进制标题、著者年短脚注及字母顺序文献。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-business-organization-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Asser Press Author Guidelines, March 2026",
+    "url": "https://www.asser.nl/media/glghwf1p/authors-guidelines-journals-2026_march.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Choose main manuscript, title page, cover letter, complete checking copy or supplement.",
+        "zh": "主稿、题页、投稿信、完整核对稿或补充材料。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "3,000–7,500 words, excluding footnotes.",
+        "zh": "3000–7500词，不含脚注。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

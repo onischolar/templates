@@ -1,0 +1,151 @@
+{
+  "id": "magallania-submission",
+  "name": {
+    "en": "Magallania submission",
+    "zh": "《麦哲伦地区研究》投稿稿"
+  },
+  "description": {
+    "en": "Spanish and English bilingual front matter for Magallania research manuscripts.",
+    "zh": "适用于《麦哲伦地区研究》的西语投稿稿，西英双语题名、摘要和关键词。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-CL",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/magallania-submission/citation.csl",
+  "reference": {
+    "label": "Magallania Directrices para autores/as",
+    "url": "https://www.magallania.cl/index.php/magallania/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary materials",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        }
+      },
+      "description": {
+        "en": "Complete and anonymous manuscript versions use the same layout. Select the anonymous switch for peer review.",
+        "zh": "具名和匿名投稿版式一致；送审时开启匿名。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English translation of the Spanish title.",
+        "zh": "西语题名的英文译文。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "description": {
+        "en": "Three to five English keywords.",
+        "zh": "3至5个英文关键词。"
+      }
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "en": "Reference heading",
+        "zh": "文献标题"
+      },
+      "default": "bibliografía",
+      "options": [
+        "bibliografía",
+        "fuentes"
+      ],
+      "optionLabels": {
+        "bibliografía": {
+          "en": "Bibliografía",
+          "zh": "参考文献"
+        },
+        "fuentes": {
+          "en": "Fuentes de consulta",
+          "zh": "咨询资料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "archives",
+    "contact-details",
+    "present-address",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "data-availability"
+    ]
+  }
+}

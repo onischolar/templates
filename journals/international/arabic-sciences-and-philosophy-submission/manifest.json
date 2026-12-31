@@ -1,0 +1,143 @@
+{
+  "id": "arabic-sciences-and-philosophy-submission",
+  "name": {
+    "en": "Arabic Sciences and Philosophy manuscript",
+    "zh": "《Arabic Sciences and Philosophy》投稿稿"
+  },
+  "description": {
+    "en": "Arabic Sciences and Philosophy articles with full/short reference footnotes, bilingual summaries and separate artwork.",
+    "zh": "适用于《Arabic Sciences and Philosophy》论文，首全再短脚注、英法摘要与独立图表。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arabic-sciences-and-philosophy-submission/citation.csl",
+  "reference": {
+    "label": "Arabic Sciences and Philosophy 2026 Contributor Instructions (CNRS-ENS)",
+    "url": "https://revues.caphes.ens.fr/asp/instr_en.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Author contact details",
+          "zh": "作者联络信息"
+        }
+      },
+      "description": {
+        "en": "50–100k characters incl. notes; masked PDF; EN/FR summaries ≤1200 characters; ≤10 displays. Supply original art/table files separately.",
+        "zh": "50000–100000字符含注；匿名PDF，英法摘要各≤1200字符，图表最多10；原图表分别上传。"
+      },
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "en": "Display file index",
+        "zh": "图表文件序号"
+      },
+      "default": 0,
+      "description": {
+        "en": "0 for a combined checking copy; 1, 2... select a single figure or table. Submit original files with matching numbers.",
+        "zh": "0合并核对稿；1、2…选单个图或表。原件须编号分别上传。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "abstract-fr",
+    "abstract-en",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "permissions"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

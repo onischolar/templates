@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" page-range-format="expanded" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
   <info>
     <title>Entomological Society of America — CSE name-year</title>
@@ -99,6 +99,7 @@
         <else-if type="dataset"><group delimiter=". "><text variable="title"/><choose><if variable="publisher"><text variable="publisher" prefix="(" suffix=")"/></if><else><text variable="container-title" prefix="(" suffix=")"/></else></choose></group></else-if>
         <else-if type="book report" match="any"><group delimiter=". "><text variable="title"/><text macro="edition"/><text variable="publisher"/></group></else-if>
         <else-if type="chapter" match="any"><group delimiter=". "><text variable="title"/><text macro="editor" prefix="In: "/><text variable="container-title"/><text macro="edition"/><text variable="publisher"/><text variable="page" prefix="pp. "/></group></else-if>
+        <else-if type="paper-conference" match="all" variable="container-title"><group delimiter=". "><text variable="title"/><text macro="editor" prefix="In: "/><text variable="container-title"/><text macro="edition"/><text variable="publisher"/><text variable="page" prefix="pp. "/></group></else-if>
         <else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group delimiter="; "><text variable="event" prefix="Paper presented at: "/><date variable="event-date"><date-part name="year"/></date><text variable="event-place"/></group><text variable="publisher"/></group></else-if>
         <else-if type="patent"><group delimiter=". "><text variable="title"/><group delimiter=" "><text variable="jurisdiction"/><text variable="number"/></group></group></else-if>
         <else-if type="thesis"><group delimiter=". "><group delimiter=" "><text variable="title"/><text variable="genre" prefix="[" suffix="]"/></group><text variable="publisher"/></group></else-if>

@@ -1,0 +1,76 @@
+{
+  "id": "american-philosophical-quarterly-submission",
+  "name": {
+    "zh": "《美国哲学季刊》研究论文稿",
+    "en": "American Philosophical Quarterly – Research Article"
+  },
+  "description": {
+    "zh": "适用于 American Philosophical Quarterly 采用著者-出版年引文、参考文献表及尾注的研究论文稿。",
+    "en": "Research articles for American Philosophical Quarterly using author-date references and endnotes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-philosophical-quarterly-submission/apq.csl",
+  "reference": {
+    "label": "APQ Style Sheet (November 2025)",
+    "url": "https://files.press.uillinois.edu/other/Journals/Guidelines/Final_APQ%20style-guide.November.2025.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者单位邮寄地址。",
+        "en": "Corresponding author’s institutional postal address."
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "AI disclosure"
+      },
+      "description": {
+        "zh": "说明生成式 AI 的使用情况（如有）。",
+        "en": "Describe any use of generative AI, if applicable."
+      }
+    },
+    "heading_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "标题编号",
+        "en": "Number headings"
+      },
+      "description": {
+        "zh": "按稿件需要启用 1.、1.1 的标题编号。",
+        "en": "Number headings as 1., 1.1 when appropriate."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

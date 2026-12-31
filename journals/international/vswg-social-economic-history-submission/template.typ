@@ -191,7 +191,7 @@
     }
   }
   let main-text()={
-    s("body");s("figures");s("tables");appendix()
+    {set heading(numbering:(..ns)=>if ns.pos().len()==1{numbering("1.",..ns.pos())}else{numbering("1.1",..ns.pos())});s("body")};s("figures");s("tables");appendix()
   }
   let title-block()={title();if has(g("word_count")){block([Word count: #g("word_count")])};if has(g("running_title")){block([Running head: #g("running_title")])}}
   let coi()=if named{if present("conflicts"){section("Competing interests","conflicts")}else if g("no_competing_interests",d:false){heading(numbering:none)[Competing interests];block([The author(s) declare none.])}}else{section("Competing interests","conflicts-blind")}

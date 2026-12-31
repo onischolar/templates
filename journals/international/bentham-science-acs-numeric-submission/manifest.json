@@ -64,8 +64,8 @@
         }
       },
       "description": {
-        "en": "Main includes inline art; submit editable text and source files separately. GA 17 × 5 cm is required by Current Neuropharmacology.",
-        "zh": "主稿图表随文，另交可编辑原稿及原图。Current Neuropharmacology 须另交17×5厘米图文摘要。"
+        "en": "Main includes inline art; submit editable text and source files separately. Graphical abstract 17 × 5 cm is required.",
+        "zh": "主稿图表随文，另交可编辑原稿及原图。须另交17×5厘米图文摘要。"
       },
       "setup": true
     },
@@ -78,11 +78,14 @@
       },
       "options": [
         "Research Article",
-        "Review Article"
+        "Review Article",
+        "Mini-Review",
+        "Systematic Review",
+        "Meta-analysis"
       ],
       "description": {
-        "en": "Research body: Introduction, Materials and Methods, Results, Discussion, Conclusion.",
-        "zh": "研究稿正文：引言、材料与方法、结果、讨论、结论。"
+        "en": "Research body: Introduction, Materials and Methods, Results, Discussion, Conclusion. Choose Mini-Review or Systematic Review as appropriate.",
+        "zh": "研究稿正文为引言、材料与方法、结果、讨论、结论；可选短篇综述或系统综述。"
       }
     },
     "no_conflict": {
@@ -136,10 +139,35 @@
         "en": "Corresponding fax",
         "zh": "通讯传真"
       }
+    },
+    "review_registration": {
+      "type": "string",
+      "label": {
+        "en": "Review registration",
+        "zh": "综述注册号"
+      },
+      "default": "",
+      "description": {
+        "en": "Registration number of a systematic review, e.g., PROSPERO CRD42026000000; printed at the end of the abstract.",
+        "zh": "系统综述注册号，例如PROSPERO CRD42026000000，印在摘要末行。"
+      }
+    },
+    "consent_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "en": "Consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Choose only when consent for publication is not applicable; a written statement takes precedence.",
+        "zh": "发表同意不适用时选择，填写的声明优先。"
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-background",
     "abstract-objective",
     "abstract-methods",
     "abstract-results",

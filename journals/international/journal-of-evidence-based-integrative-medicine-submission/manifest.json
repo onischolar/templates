@@ -1,0 +1,255 @@
+{
+  "id": "journal-of-evidence-based-integrative-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Evidence-Based Integrative Medicine Submission",
+    "zh": "《循证整合医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, brief communications, correspondence, commentaries and letters for Journal of Evidence-Based Integrative Medicine.",
+    "zh": "适用于《循证整合医学杂志》原著、综述、简报、通信、评论及来信。"
+  },
+  "reference": {
+    "label": "Journal of Evidence-Based Integrative Medicine Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CHP"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-evidence-based-integrative-medicine-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "credit",
+    "consent-publication",
+    "consent-publication-blind",
+    "plain-language-summary",
+    "third-party-assistance",
+    "third-party-submission",
+    "comment-on"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter",
+      "credit",
+      "consent-publication",
+      "third-party-assistance",
+      "third-party-submission"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "pls"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "pls": {
+          "en": "Plain language summary",
+          "zh": "通俗摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Choose main, full, title page, graphics, supplement, cover or PLS. Blind switch hides identifying data; it does not change export part.",
+        "zh": "可选主稿、完整稿、题页、图件、补材、投稿信和通俗摘要；匿名开关仅控制身份信息。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "case",
+        "correspondence",
+        "commentary",
+        "letter",
+        "editorial",
+        "book-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Research Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Communication",
+          "zh": "简报"
+        },
+        "case": {
+          "en": "Case Report / Brief Communication",
+          "zh": "病例简报"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "commentary": {
+          "en": "Commentary (Invited)",
+          "zh": "特邀评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "book-review": {
+          "en": "Book Review",
+          "zh": "书评"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Unstructured abstract ≥150 words; commentary 150–200; brief 1,000–1,500 words; letters 500–800 words and no figures/research material.",
+        "zh": "非结构摘要≥150词（评论150–200）；简报1000–1500词；来信500–800词且无图及研究材料。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    },
+    "plain_language_title": {
+      "type": "string",
+      "label": {
+        "en": "Plain language title",
+        "zh": "通俗题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional non-technical title for the submission-system PLS field, about 50 words.",
+        "zh": "投稿系统通俗摘要栏的可选题名，约50词。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Institutional telephone, including country code.",
+        "zh": "机构联系号码（含国家区号）。"
+      }
+    }
+  }
+}

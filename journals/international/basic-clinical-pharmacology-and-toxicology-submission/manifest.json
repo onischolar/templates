@@ -1,0 +1,245 @@
+{
+  "id": "basic-clinical-pharmacology-and-toxicology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Basic & Clinical Pharmacology & Toxicology Submission",
+    "zh": "《基础与临床药理学及毒理学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, focused reviews, communications and other manuscripts for Basic & Clinical Pharmacology & Toxicology, with plain language summaries and separate figures.",
+    "zh": "适用于《基础与临床药理学及毒理学》原著、专题综述、短通讯及其他稿件，含通俗摘要及独立图件。"
+  },
+  "reference": {
+    "label": "Basic & Clinical Pharmacology & Toxicology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17427843/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/basic-clinical-pharmacology-and-toxicology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "plain-language-summary",
+    "body",
+    "introduction",
+    "methods",
+    "bcpt-policy-statement",
+    "natural-products-policy-statement",
+    "pharmacoepidemiology-policy-statement",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "disclosure-statement",
+    "disclosure-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "graphical-summary",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "disclosure-statement",
+      "data-availability",
+      "permission-to-reproduce",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes end tables; figures, appendices, supporting information and graphical abstract are separate. Complete shows all.",
+        "zh": "主稿含文末表格；图、附录、补材及图形摘要另交，完整稿查看全部内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running title, less than 40 characters.",
+        "zh": "短标题少于40字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "focused-review",
+        "short-communication",
+        "letter",
+        "reflective",
+        "hot-topics",
+        "editorial",
+        "obituary",
+        "announcement",
+        "policy-paper"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "focused-review": {
+          "en": "Focused Review",
+          "zh": "专题综述"
+        },
+        "short-communication": {
+          "en": "Short Communication",
+          "zh": "短通讯"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "reflective": {
+          "en": "Reflective Piece",
+          "zh": "述评"
+        },
+        "hot-topics": {
+          "en": "Hot Topics",
+          "zh": "热点"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "obituary": {
+          "en": "Obituary",
+          "zh": "讣告"
+        },
+        "announcement": {
+          "en": "Announcement",
+          "zh": "公告"
+        },
+        "policy-paper": {
+          "en": "Policy Paper",
+          "zh": "政策论文"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original/Focused Review: abstract ≤200 and plain summary ≤100 words; write applicable BCPT policy statements and citations in Methods.",
+        "zh": "原著/专题综述需≤200词摘要和≤100词通俗摘要；方法中写适用BCPT政策声明及引文。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts of interest.",
+        "zh": "全部作者均声明无利益冲突时勾选。"
+      }
+    }
+  }
+}

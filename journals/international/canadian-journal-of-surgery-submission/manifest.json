@@ -1,0 +1,223 @@
+{
+  "id": "canadian-journal-of-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Canadian Journal of Surgery Manuscript",
+    "zh": "《加拿大外科杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, narrative and systematic reviews, commentaries, surgical discussions and trial proposals for Canadian Journal of Surgery.",
+    "zh": "适用于《加拿大外科杂志》研究、综述、评论、外科讨论及试验方案投稿。"
+  },
+  "reference": {
+    "label": "CJS Overview for Authors",
+    "url": "https://www.canjsurg.ca/page/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-journal-of-surgery-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main manuscript, separate title page and abstract, plus display files. Research and reviews: abstract 150–250 words.",
+        "zh": "主稿、独立题页和摘要及图表分件。研究和综述摘要150–250词。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "abstract",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "abstract": {
+          "en": "Abstract only",
+          "zh": "独立摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "narrative-review",
+        "systematic-review",
+        "commentary",
+        "discussion",
+        "continuing-education",
+        "trial-proposal"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "narrative-review": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "systematic-review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "discussion": {
+          "en": "Discussion",
+          "zh": "外科讨论"
+        },
+        "continuing-education": {
+          "en": "Continuing Education",
+          "zh": "继续教育"
+        },
+        "trial-proposal": {
+          "en": "Trial Proposal",
+          "zh": "试验方案"
+        }
+      },
+      "default": "research",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "body",
+    "trial-registration",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "funding",
+    "competing-interests",
+    "conflicts-blind",
+    "acknowledgements",
+    "author-contributions",
+    "key-points",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-credentials",
+    "prior-presentation",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "sponsor-role",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "author-credentials",
+      "prior-presentation",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

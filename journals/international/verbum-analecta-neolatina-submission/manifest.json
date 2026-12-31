@@ -1,0 +1,163 @@
+{
+  "id": "verbum-analecta-neolatina-submission",
+  "name": {
+    "en": "Verbum – Analecta Neolatina manuscript",
+    "zh": "Verbum – Analecta Neolatina 投稿稿"
+  },
+  "description": {
+    "en": "Verbum – Analecta Neolatina research articles, with author–year references, bilingual abstracts, native footnotes and embedded figures.",
+    "zh": "适用于 Verbum – Analecta Neolatina 研究论文，作者年引文、双语摘要、脚注与原位图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/verbum-analecta-neolatina-submission/citation.csl",
+  "reference": {
+    "label": "Verbum Author Guidelines",
+    "url": "https://ojs.ppke.hu/verbum/en/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Submit editable anonymous manuscript and original figures; provide name, mailing address, affiliation and ORCID in the submission message.",
+        "zh": "匿名可编辑稿及原始图件；投稿留言交姓名、邮址、机构、ORCID。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Character count",
+        "zh": "字符数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research papers ≤40,000 characters including spaces; abstracts ≤150 words; 5–10 keywords per language.",
+        "zh": "研究稿含空格≤40000字符；双语摘要≤150词，每语言5–10关键词。"
+      }
+    },
+    "keywords_en": {
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "en": "5–10 English keywords for non-English papers; leave blank when English keywords already provided.",
+        "zh": "非英文稿5–10英文关键词；英文稿已有关键词无需重复。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

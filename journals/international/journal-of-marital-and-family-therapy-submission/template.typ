@@ -23,9 +23,9 @@
   show heading:set par(first-line-indent:0pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(size:12pt,style:"normal",weight:"bold")
-  show heading.where(level:3):set text(size:12pt,style:"normal",weight:"regular")
-  show heading.where(level:4):set text(style:"italic")
-  show heading.where(level:5):set text(style:"italic",weight:"regular")
+  show heading.where(level:3):set text(size:12pt,style:"italic",weight:"bold")
+  show heading.where(level:4):h=>strong([#h.body. ])
+  show heading.where(level:5):h=>strong(emph([#h.body. ]))
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
@@ -174,13 +174,13 @@
     let flush(node,markers)={
       block(width:100%,height:0pt,above:15.6pt,below:0pt,sticky:true,{show heading:_=>[];node})
       for marker in markers{marker}
-      if node.depth in (3,4,5){h(.5in)}
+      if node.depth in (4,5){h(.5in)}
       text(weight:"bold",style:if node.depth==5{"italic"}else{"normal"},node.body+[. ])
     }
     for part in body.at("children",default:(body,)){
       if part.func()==heading{
         if pending!=none{flush(pending,marks);parbreak();pending=none;marks=()}
-        if part.depth in (3,4,5){pending=part}else{part}
+        if part.depth in (4,5){pending=part}else{part}
       }else if pending!=none and part.func() in (parbreak,[ ].func()){}
       else if pending!=none and part.func() in ((context none).func(),metadata){marks.push(part)}
       else{if pending!=none{flush(pending,marks);pending=none;marks=()};part}

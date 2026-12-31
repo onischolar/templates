@@ -1,0 +1,137 @@
+{
+  "id": "indian-economic-social-history-review-submission",
+  "name": {
+    "en": "Indian Economic and Social History Review manuscript",
+    "zh": "Indian Economic and Social History Review 投稿稿"
+  },
+  "description": {
+    "en": "For IESHR articles, separate abstract and title pages, short-title endnotes, bibliography and end-positioned artwork.",
+    "zh": "适用于 IESHR 研究稿，独立题页与摘要页、短题名尾注、书目及末置图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/indian-economic-social-history-review-submission/citation.csl",
+  "reference": {
+    "label": "Official IESHR contributor guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/IER"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Abstract about 200 words, 4–5 keywords; headings unnumbered, level 3 run-in; figures and tables at end.",
+        "zh": "摘要200词、4–5关键词；标题不编号，三级行内，图表置末。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count, if required.",
+        "zh": "稿件词数（如需）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration"
+    ]
+  }
+}

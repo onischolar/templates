@@ -1,0 +1,196 @@
+{
+  "id": "eikon-imago-submission",
+  "name": {
+    "en": "Eikón Imago manuscript",
+    "zh": "《Eikón Imago》投稿稿"
+  },
+  "description": {
+    "en": "Eikón Imago articles with bilingual abstracts, numbered headings, inline artwork and Chicago 17A footnotes.",
+    "zh": "适用于《Eikón Imago》研究稿，双语摘要、编号标题、随文图表及Chicago 17A脚注。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eikon-imago-submission/citation.csl",
+  "reference": {
+    "label": "Eikón Imago Normas para autores",
+    "url": "https://revistas.ucm.es/index.php/EIKO/es/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Named identity sheet",
+          "zh": "具名身份页"
+        }
+      },
+      "description": {
+        "en": "Up to 25 pages / 75,000 characters; 150–200-word abstracts and 4–6 keywords each. Original language plus EN (ES if EN).",
+        "zh": "≤25页或约75000字符；摘要150–200词，4–6关键词；原语+英语（英语稿加西语）。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        },
+        "it": {
+          "en": "Italian",
+          "zh": "意大利语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript language.",
+        "zh": "选择稿件语言。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "sources",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "permissions"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB">
   <info>
     <title>The British Journal of Social Work – manuscript preparation</title>
@@ -166,6 +166,14 @@
             <text macro="pages"/>
           </else-if>
           <else-if type="chapter" match="any">
+            <group delimiter=" ">
+              <text term="in"/>
+              <text macro="editor"/>
+            </group>
+            <text variable="container-title" font-style="italic"/>
+            <text macro="publisher"/><text macro="pages"/>
+          </else-if>
+          <else-if type="paper-conference" match="all" variable="container-title">
             <group delimiter=" ">
               <text term="in"/>
               <text macro="editor"/>

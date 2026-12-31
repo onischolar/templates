@@ -195,7 +195,7 @@
   }
   let main-text()={if present("body"){run-in(s("body"))};s("figures");s("tables")}
   let notes()=context{
-    let entries=query(selector(<raj-note>).before(here()))
+    let entries=query(<raj-note>)
     if entries.len()>0{pagebreak(weak:true);heading(numbering:none)[ENDNOTES];for m in entries{block(width:100%,[#super(str(m.value.n)) #m.value.body])}}
   }
   let title-block()={
@@ -212,16 +212,20 @@
   if mode=="title"{
     title-block()
     if named{identity();author-statements()}
+    notes()
   }else if mode=="biographies"{
     title(t:[Author biographies])
     if named{title();section("Biographical sketches","biography")}
+    notes()
   }else if mode=="cover"{
     title(t:[Cover Letter]);title()
     if named{identity();section("Cover letter","cover-letter")}
+    notes()
   }else if mode=="response"{
     title(t:[Response to reviewers]);title()
     if named{identity();section("Response","revision-letter")}
     else{section("Response","revision-letter-blind")}
+    notes()
   }else if mode=="supplement"{
     title(t:[Supplementary material])
     if present("supplement-title"){s("supplement-title")}

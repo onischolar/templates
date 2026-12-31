@@ -1,0 +1,209 @@
+{
+  "id": "integrative-cancer-therapies-submission",
+  "name": {
+    "zh": "《整合癌症治疗》投稿稿",
+    "en": "Integrative Cancer Therapies Submission"
+  },
+  "description": {
+    "zh": "适用于Integrative Cancer Therapies原著、简报、综述、病例、教育文章和来信。",
+    "en": "Research, brief reports, reviews, case reports, educational articles and letters to Integrative Cancer Therapies."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/integrative-cancer-therapies-submission/references.csl",
+  "reference": {
+    "label": "Integrative Cancer Therapies Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ICT"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、补材和投稿信可单独导出；完整稿供核对。",
+        "en": "Export main, title page, supporting material or cover separately. Complete proof retains all."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "original",
+        "brief",
+        "review",
+        "case",
+        "educational",
+        "letter",
+        "commentary"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research Article",
+          "zh": "原著"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review Paper",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "educational": {
+          "en": "Educational Article",
+          "zh": "教育文章"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary (invited)",
+          "zh": "邀约评论"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "原著等非结构摘要不超过250词；邀约评论150–200词；来信摘要并入首段。",
+        "en": "Unstructured abstracts ≤250 words; invited commentary 150–200; letter abstract becomes its first paragraph."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Corresponding author’s full mailing address.",
+        "zh": "通讯作者完整邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "正文词数，不含摘要、声明、图表或参考文献。",
+        "en": "Word count excluding abstract, disclosures, contributions, funding, acknowledgments, artwork and references."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "author-contacts",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "third-party-assistance",
+    "comment-on",
+    "comment-on-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-contacts",
+      "third-party-assistance",
+      "comment-on"
+    ]
+  },
+  "requires": "0.19.0"
+}

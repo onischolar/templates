@@ -1,0 +1,150 @@
+{
+  "id": "pacific-historical-review-submission",
+  "name": {
+    "en": "Pacific Historical Review manuscript",
+    "zh": "Pacific Historical Review 投稿稿"
+  },
+  "description": {
+    "en": "Pacific Historical Review research articles with Chicago endnotes, anonymous double-spaced text, and separate illustrations and captions.",
+    "zh": "适用于 Pacific Historical Review 研究稿，Chicago尾注、匿名双倍正文及独立图表和图题。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Pacific Historical Review Submission Guidelines",
+    "url": "https://online.ucpress.edu/phr/pages/submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Enable blind review. Supply cover letter, original TIF/JPG figures ≥300 dpi, editable tables and numbered captions separately.",
+        "zh": "启用匿名，投稿信、≥300dpi TIF/JPG原图、可编辑表格及编号图表题另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "10,000–12,000 words maximum incl. abstract/notes/captions; abstract 125 words; notes ≤ half main-text word count.",
+        "zh": "含摘要、注、图题等≤10000–12000词；摘要125词，注≤正文词数一半。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

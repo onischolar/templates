@@ -7,6 +7,8 @@
   let authors = if meta.is_blind { () } else { meta.authors }
   let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
   let units=authors.map(author-units).flatten().dedup()
+  let present = authors.filter(a => a.at("present_address", default: "") not in (none,""))
+  let address-mark(i) = ("†","‡","§","¶","‖").at(calc.rem(i,5)) * (calc.floor(i/5)+1)
   let corresponding = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let gap = 18.4pt
   let wide = 527pt
@@ -66,7 +68,8 @@
         text(font: latin-sans, size: 10pt, authors.map(a => {
           let mark=author-units(a).map(u=>sn(units.position(x=>x==u)+1)).join(",")
           let star = if a.at("corresponding", default: false) { "*" } else { "" }
-          [#a.name#super(star + mark)]
+          let current = present.position(u=>u==a)
+          [#a.name#super(star + mark + if current!=none {address-mark(current)} else {""})]
         }).join([, ], last: [ and ]))
       }
       if "abstract" in slots { v(24pt); slots.abstract }
@@ -81,13 +84,14 @@
       front
     }
   }
-  if units.len() > 0 or corresponding.len() > 0 {
+  if units.len() > 0 or corresponding.len() > 0 or present.len() > 0 {
     place(bottom + left, scope: "parent", float: true, clearance: 8pt, block(width: 254pt, {
       set text(size: 7pt, style: "italic")
       set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt, justify: false)
       line(length: 100%, stroke: 0.3pt)
       for (i, u) in units.enumerate() { [#super(sn(i + 1)) #u]; parbreak() }
       for a in corresponding { [#super(text("*")) #a.name; E-mail: #link("mailto:" + a.email, a.email)]; parbreak() }
+      for (i,a) in present.enumerate(){ [#super(address-mark(i)) Present address (#a.name): #a.present_address];parbreak() }
     }))
   }
   set heading(numbering: "1.1")

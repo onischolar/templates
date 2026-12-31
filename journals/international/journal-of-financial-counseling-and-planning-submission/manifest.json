@@ -1,0 +1,185 @@
+{
+  "id": "journal-of-financial-counseling-and-planning-submission",
+  "name": {
+    "en": "Journal of Financial Counseling and Planning submission",
+    "zh": "《财务咨询与规划杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Financial Counseling and Planning manuscripts in APA format, including separate author page and end-of-manuscript artwork.",
+    "zh": "适用于《财务咨询与规划杂志》APA 格式投稿，含独立作者页及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JFCP Guidelines for Authors",
+    "url": "https://connect.springerpub.com/sites/default/files/Author%20Guidelines/JFCP-Submission-Guidelines.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Abstract ≤150 words; total manuscript ≤7,000 words. Anonymous review is set independently.",
+        "zh": "摘要至多150词，全文至多7000词；匿名由独立开关控制。"
+      }
+    },
+    "publication_status": {
+      "type": "string",
+      "label": {
+        "en": "Prior publication",
+        "zh": "既往出版"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "unpublished",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not selected",
+          "zh": "未选择"
+        },
+        "unpublished": {
+          "en": "Never published",
+          "zh": "未曾发表"
+        },
+        "disclosed": {
+          "en": "Disclosed in prior publication section",
+          "zh": "已在既往出版栏说明"
+        }
+      }
+    },
+    "submission_warranty": {
+      "type": "boolean",
+      "label": {
+        "en": "Submission assurances",
+        "zh": "投稿保证"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if the manuscript respects copyright and will not be submitted elsewhere during review.",
+        "zh": "仅在确认稿件不侵犯版权、审稿期间不另投时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No conflicts to declare",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "previous-work",
+    "contact-details",
+    "conflicts",
+    "ethics",
+    "consent",
+    "human-animal-rights",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "author-credentials"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "previous-work",
+      "contact-details",
+      "ai-declaration",
+      "conflicts",
+      "ethics",
+      "consent",
+      "human-animal-rights",
+      "cover-letter",
+      "author-credentials"
+    ],
+    "privateFields": [
+      "publication_status",
+      "submission_warranty",
+      "conflict_status",
+      "funding_status"
+    ]
+  }
+}

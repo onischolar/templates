@@ -36,7 +36,7 @@
   let address-linked=has(g("present_address")) and has(address-owner) and authors.filter(a=>a.name==address-owner).len()==1
   let author-line()={
     if authors.len()>0{
-      authors.enumerate().map(((i,a))=>[#a.name#if has(a.at("orcid",default:"")){[ (#a.orcid)]}#if a.at("corresponding",default:false){super("*")}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if address-linked and a.name==address-owner{footnote([Present address: #g("present_address")])}]).join([, ])
+      authors.enumerate().map(((i,a))=>[#a.name#if has(a.at("orcid",default:"")){[ (#a.orcid)]}#if a.at("corresponding",default:false){super("*")}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}#if address-linked and a.name==address-owner and g("present_address")!=a.at("present_address",default:""){footnote([Present address: #g("present_address")])}]).join([, ])
       parbreak()
     }
     for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}

@@ -1,0 +1,156 @@
+{
+  "id": "asian-theatre-journal-submission",
+  "name": {
+    "en": "Asian Theatre Journal manuscript",
+    "zh": "Asian Theatre Journal 投稿稿"
+  },
+  "description": {
+    "en": "Asian Theatre Journal articles and reports with double spacing, author–date page citations, endnotes and separate accepted illustrations.",
+    "zh": "适用于 Asian Theatre Journal 论文、报告，双倍行距、作者年页码、尾注及接收后独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-theatre-journal-submission/citation.csl",
+  "reference": {
+    "label": "Asian Theatre Journal Style Guide (Dec 2025)",
+    "url": "https://uhpress.hawaii.edu/wp-content/uploads/forms/ATJ_StyleGuide_D4.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "original-language",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "original-language": {
+          "en": "Original-language manuscript",
+          "zh": "原语言稿"
+        }
+      },
+      "description": {
+        "en": "Initial text excludes photographs. Submit named cover separately; original non-English text accompanies the English translation.",
+        "zh": "初投正文不含照片，实名封面另交；非英文原稿和英文译稿同交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles 6,000–8,000 including endnotes; reports 4,000–5,000; reviews 800–1,500 words.",
+        "zh": "论文6000–8000词含尾注；报告4000–5000词；评论800–1500词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "original-language-manuscript"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

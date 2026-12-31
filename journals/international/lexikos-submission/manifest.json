@@ -1,0 +1,205 @@
+{
+  "id": "lexikos-submission",
+  "name": {
+    "zh": "《Lexikos》词典学投稿稿",
+    "en": "Lexikos – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Lexikos 研究与综述稿，支持英语、南非荷兰语、荷兰语、法语、德语及双语题录。",
+    "en": "For Lexikos research and review manuscripts in English, Afrikaans, Dutch, French or German, with bilingual front matter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/lexikos-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Lexikos – Instructions to Authors",
+    "url": "https://lexikos.journals.ac.za/index.php/pub/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting materials"
+        }
+      },
+      "description": {
+        "zh": "主稿含双语摘要、图表与尾注；补材可独立导出。",
+        "en": "Export the manuscript with bilingual abstract, figures, tables, and endnotes or a separate supplement."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "研究、综述约8000词，书评约3000词。",
+        "en": "Research and review articles about 8,000 words; reviews about 3,000 words."
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "en",
+        "af",
+        "nl",
+        "fr",
+        "de"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "随稿件语言",
+          "en": "Document language"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "af": {
+          "zh": "南非荷兰语",
+          "en": "Afrikaans"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        }
+      }
+    },
+    "translation_language": {
+      "type": "string",
+      "label": {
+        "zh": "第二摘要语言",
+        "en": "Translation language"
+      },
+      "default": "af",
+      "options": [
+        "en",
+        "af",
+        "nl",
+        "fr",
+        "de"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "af": {
+          "zh": "南非荷兰语",
+          "en": "Afrikaans"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        }
+      },
+      "description": {
+        "zh": "英文稿可选第二语言；其他语言稿的第二摘要为英语。",
+        "en": "For English manuscripts choose the second language. Other manuscripts use English for the translation."
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "第二摘要使用的译文题名。",
+        "en": "Title translated into the language of the second abstract."
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "译文关键词约10个，用分号隔开。",
+        "en": "About ten keywords in the second language, separated by semicolons."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "author-note",
+    "notes",
+    "dictionaries",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "ai-methods",
+      "author-note"
+    ]
+  }
+}

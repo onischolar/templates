@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info><title>Ethics &amp; Bioethics in Central Europe</title><id>https://onischolar.com/styles/ethics-and-bioethics-central-europe-submission</id><link href="https://onischolar.com/styles/ethics-and-bioethics-central-europe-submission" rel="self"/><link href="https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/EBCE/Instructions_for_Authors.pdf" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-31T00:00:00+00:00</updated></info>
+  <macro name="author-cite"><names variable="author"><name form="short" and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"><name-part name="family" text-case="uppercase"/></name><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="title"><choose><if type="book report thesis" match="any"><text variable="title" font-style="italic"/></if><else><text variable="title"/></else></choose></macro>
+  <macro name="editors"><names variable="editor"><name initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"/><label form="short" prefix=" (" suffix="):"/></names></macro>
+  <macro name="imprint"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+  <macro name="website"><group delimiter=" "><text term="online" prefix="[" suffix="]"/><group prefix="[Retrieved " suffix="]"><date variable="accessed" form="text"/></group><text variable="URL" prefix="Available at: "/></group></macro>
+  <macro name="source"><choose>
+    <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="container-title" font-style="italic" prefix="In: "/><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text macro="pages"/></group></if>
+    <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any"><group delimiter=". "><group delimiter=" "><text term="in" text-case="capitalize-first" suffix=":"/><text macro="editors"/><text variable="container-title" font-style="italic"/></group><group delimiter=", "><text macro="imprint"/><text macro="pages"/></group></group></else-if>
+    <else-if type="webpage post-weblog post" match="any"><group delimiter=". "><group delimiter=", "><text variable="container-title" prefix="In: " font-style="italic"/><date variable="issued" delimiter=" "><date-part name="month" form="long"/><date-part name="day"/></date></group><text macro="website"/></group></else-if>
+    <else><group delimiter=", "><text macro="imprint"/><text macro="pages"/></group></else>
+  </choose></macro>
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true"><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="author-cite"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography hanging-indent="false" entry-spacing="0"><sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort><layout suffix="."><group delimiter=". "><group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix="):"/><text macro="title"/></group><text macro="source"/><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if></choose></group></layout></bibliography>
+</style>

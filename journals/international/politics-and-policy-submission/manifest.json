@@ -1,0 +1,218 @@
+{
+  "id": "politics-and-policy-submission",
+  "name": {
+    "en": "Politics & Policy Manuscript",
+    "zh": "Politics & Policy 投稿论文"
+  },
+  "description": {
+    "en": "Research manuscripts with Chicago author-date references, separate title information and graphical TOC entry.",
+    "zh": "适用本刊研究稿，Chicago著者年份引文、独立题页、图文目录摘要。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Politics & Policy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17471346/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover",
+        "toc"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "toc": {
+          "en": "Graphical TOC entry",
+          "zh": "图文目录摘要"
+        }
+      },
+      "description": {
+        "en": "TOC: ≤80 words or three sentences, graphic 50×60 mm; independent named title page includes abstract ≤150 words.",
+        "zh": "目录摘要≤80词或3句，图50×60毫米；独立实名题页含≤150词摘要。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图表编排"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "initial-inline",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial tables after references",
+          "zh": "初稿文末表格"
+        },
+        "initial-inline": {
+          "en": "Initial inline artwork",
+          "zh": "初稿随文图表"
+        },
+        "revision": {
+          "en": "Revision separate tables and figures",
+          "zh": "修回图表另件"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "commentary"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Comprehensive review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Original ≤9,500, review ≤6,000, brief ≤1,500, commentary 3,000–6,000. First three require abstract.",
+        "zh": "研究≤9500、综述≤6000、简报≤1500、评论3000–6000词；前三类须摘要。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent",
+    "permission",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "trial-registration",
+    "ethics-methods",
+    "ethics-blind",
+    "toc-text",
+    "toc-graphic"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration",
+      "ethics-methods"
+    ]
+  }
+}

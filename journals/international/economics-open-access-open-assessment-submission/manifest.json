@@ -1,0 +1,312 @@
+{
+  "id": "economics-open-access-open-assessment-submission",
+  "name": {
+    "en": "Economics: The Open-Access, Open-Assessment Journal submission",
+    "zh": "《经济学：开放获取与开放评估期刊》投稿稿"
+  },
+  "description": {
+    "en": "Economics research and review manuscripts with Chicago 18 author–date references, separate declarations, cover letter and artwork handling.",
+    "zh": "适用于《经济学：开放获取与开放评估期刊》研究与综述投稿，含芝加哥18版引文、独立声明、投稿信和图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economics-open-access-open-assessment-submission/references.csl",
+  "reference": {
+    "label": "Economics Instructions for Authors (May 2026)",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ECON/downloadAsset/ECON_ECON_Instruction%20for%20Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "manuscript",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "declarations",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿稿"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "declarations": {
+          "en": "Ethical and legal declarations",
+          "zh": "伦理与法律声明"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Abstract ≤200 words; up to five keywords. Submit declarations separately; revised high-resolution figures separately.",
+        "zh": "摘要至多200词，关键词至多5个；声明单独提交，修订稿图片另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Research Article",
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Mini-Review Article",
+        "Communication"
+      ],
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title for the manuscript and cover letter.",
+        "zh": "稿件和投稿信用的短标题。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "The journal requires line numbers. Disable only to export an accessible review copy when necessary.",
+        "zh": "须知要求行号；必要时关闭，以导出无障碍核对稿。"
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "en": "Research ethics",
+        "zh": "研究伦理"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "en": "Informed consent",
+        "zh": "知情同意"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI disclosure",
+        "zh": "AI 使用声明"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None declared",
+          "zh": "未使用"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No conflicts",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Research funding",
+        "zh": "研究资助"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    },
+    "cover_status": {
+      "type": "string",
+      "label": {
+        "en": "Submission status",
+        "zh": "投稿状态"
+      },
+      "options": [
+        "New",
+        "Reviewed",
+        "Accepted"
+      ],
+      "default": "New"
+    },
+    "prior_manuscript_id": {
+      "type": "string",
+      "label": {
+        "en": "Prior manuscript ID",
+        "zh": "原稿件编号"
+      }
+    },
+    "file_count": {
+      "type": "string",
+      "label": {
+        "en": "File count",
+        "zh": "附件数量"
+      }
+    },
+    "submission_warranty": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Submission assurance",
+        "zh": "投稿声明"
+      },
+      "description": {
+        "en": "Confirm only if neither this nor substantially similar work has been published or is under consideration elsewhere.",
+        "zh": "仅在稿件及实质相同研究未发表、未在其他期刊审稿时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abbreviations",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-captions",
+    "figures",
+    "tables",
+    "supplement",
+    "supporting-information",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "cover-letter",
+    "contact-details",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "response-to-reviewers"
+    ],
+    "privateFields": [
+      "cover_status",
+      "prior_manuscript_id",
+      "file_count",
+      "submission_warranty"
+    ]
+  }
+}

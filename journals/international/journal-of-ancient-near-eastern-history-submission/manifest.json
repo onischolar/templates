@@ -1,0 +1,196 @@
+{
+  "id": "journal-of-ancient-near-eastern-history-submission",
+  "name": {
+    "en": "Journal of Ancient Near Eastern History manuscript",
+    "zh": "Journal of Ancient Near Eastern History 投稿稿"
+  },
+  "description": {
+    "en": "For JANEH research and review manuscripts with Chicago author-date references and separate submission files.",
+    "zh": "适用于 JANEH 研究及综述稿，Chicago著者年引文与独立投稿分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Official JANEH Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/JANEH/downloadAsset/JANEH_JANEH%20Instructions%20for%20Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter or revision response",
+          "zh": "投稿信或修回回复"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main, separate title page, art and editable tables; research abstract ≤250 words, 3–6 keywords. EN/DE/FR.",
+        "zh": "匿名主稿、独立题页图件及可编辑表；研究摘要≤250词、3–6关键词；英德法。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Approximate main text: research 8000, review 6000, area review 3500 words; excluded front/end matter.",
+        "zh": "正文研究约8000、综述6000、领域综述3500词，不含前后附属内容。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head, maximum 50 characters including spaces.",
+        "zh": "页眉短题名，最多50字符含空格。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "supplementary_material": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary material",
+        "zh": "补充材料情况"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "english-title",
+    "english-abstract",
+    "english-keywords",
+    "author-responsibility",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "author-responsibility",
+      "revision-letter"
+    ]
+  }
+}

@@ -33,8 +33,8 @@
   set table(align:(x,y)=>if y==0{center+top}else if x==0{left+top}else{right+top},inset:4pt)
   show table:set text(size:12pt)
   show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead)
-  show footnote.entry:set text(size:10pt)
-  show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
+  show footnote.entry:set text(size:10pt,top-edge:1em,bottom-edge:0pt)
+  show footnote.entry:set par(leading:13pt,spacing:13pt,first-line-indent:0pt)
   set footnote(numbering:"1")
   set footnote.entry(gap:3pt)
   show:oni-figures
@@ -86,10 +86,9 @@
     counter(math.equation).update(save-e)
   }}
   let body-present=("body","tables","figures","appendix","bibliography","bib_manual","notes","supplement","supplementary").any(present)
-  title();abstract()
-  if body-present{pagebreak(weak:true);title()}
-  identity()
-  if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
+  if mode=="metadata"{title();abstract();if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])};return}
+  if mode=="complete"{title();abstract();if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])};if body-present{pagebreak(weak:true)}}
+  if named{identity()}
   s("body");s("tables");s("figures");appendix()
   if named{section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author contributions","author-contributions")}
   for (k,l) in (("conflicts","Competing interests"),("ethics","Ethics"),("data-availability","Data availability")){section(l,if named{k}else{k+"-blind"})}

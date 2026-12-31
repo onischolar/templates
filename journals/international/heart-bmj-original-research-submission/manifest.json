@@ -1,0 +1,285 @@
+{
+  "id": "heart-bmj-original-research-submission",
+  "name": {
+    "en": "Heart Research Manuscript",
+    "zh": "《Heart》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research and systematic reviews for Heart, with structured abstract, key messages and patient involvement.",
+    "zh": "适用于Heart原创研究及系统综述稿，含结构式摘要、关键消息、患者公众参与和补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/heart-bmj-original-research-submission/references.csl",
+  "reference": {
+    "label": "Heart — Author Instructions",
+    "url": "https://heart.bmj.com/pages/authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Submission manuscript, complete proof or separate artwork and supplemental files; the software controls anonymity.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Main text word count up to 3,000 (original research; see published limits for other types).",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry, registration number and link, when applicable.",
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "协作组名称",
+        "en": "Collaborative group"
+      },
+      "description": "Name of any study group or consortium credited as an author.",
+      "default": ""
+    },
+    "ppi_statement": {
+      "type": "string",
+      "label": {
+        "zh": "患者公众参与声明",
+        "en": "Patient and public involvement"
+      },
+      "description": "Required in Methods. Describe patient and public involvement in planning, conduct or dissemination.",
+      "default": ""
+    },
+    "data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性声明",
+        "en": "Data availability statement"
+      },
+      "description": "Data availability statement, if not entered in the dedicated manuscript section.",
+      "default": ""
+    },
+    "anonymous_consent_publication": {
+      "type": "string",
+      "label": {
+        "zh": "匿名出版同意",
+        "en": "Anonymous Consent for publication"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Structured abstract word count (up to 300 words).",
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figures and tables"
+      },
+      "description": "Total display items, up to 8; references up to 30 or 50 for meta-analysis.",
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous Ethics approval"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous Informed consent"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous Data availability"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_ppi": {
+      "type": "string",
+      "label": {
+        "zh": "匿名公众参与",
+        "en": "Anonymous patient involvement"
+      },
+      "description": "Patient and public involvement statement without identifying details.",
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "systematic-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        }
+      },
+      "description": "Original research and systematic review; meta-analysis may list up to 50 references."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "collaborators",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "consent-publication",
+    "patient-public-involvement",
+    "provenance",
+    "abbreviations",
+    "visual-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author",
+      "ppi_statement",
+      "data_statement"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "collaborators",
+      "cover-letter",
+      "patient-public-involvement",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "cell-transplantation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Cell Transplantation Submission",
+    "zh": "《细胞移植》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, case study, letter and commentary submissions to Cell Transplantation, including end tables and separate figure files.",
+    "zh": "适用于《细胞移植》原著、综述、病例、来信和评论投稿，支持文末表格及独立图件。"
+  },
+  "reference": {
+    "label": "Cell Transplantation Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/cll"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cell-transplantation-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "case-presentation",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "figures",
+    "tables",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-for-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes figure legends and end tables; select Figures for the artwork preview or Complete for all content.",
+        "zh": "主稿含图注及文末表格；选择独立图件核对图片，完整稿查看全部内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "填写页眉短标题。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "case-study",
+        "letter",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case-study": {
+          "en": "Case Study",
+          "zh": "病例"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research: Introduction, Materials and Methods, Results, Discussion; case studies: Introduction, Case Presentation, Discussion.",
+        "zh": "原著：引言、材料和方法、结果、讨论；病例：引言、病例介绍、讨论。"
+      }
+    }
+  }
+}

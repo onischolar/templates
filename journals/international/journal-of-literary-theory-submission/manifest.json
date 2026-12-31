@@ -1,0 +1,171 @@
+{
+  "id": "journal-of-literary-theory-submission",
+  "name": {
+    "en": "Journal of Literary Theory manuscript",
+    "zh": "Journal of Literary Theory 投稿稿"
+  },
+  "description": {
+    "en": "For JLT research articles, numbered headings, 12-point 1.5-spaced text and its own author-date references.",
+    "zh": "适用于 JLT 研究稿，编号标题、12磅1.5倍行距及本刊著者年引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-literary-theory-submission/citation.csl",
+  "reference": {
+    "label": "Official JLT submission guidelines",
+    "url": "https://jltonline.de/authors/jlt-submission-guidelines.en.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Research article; abstract about 300 words and five keywords. Anonymise self-citations before review.",
+        "zh": "研究稿；摘要约300词及5个关键词。送审前匿名化自引。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Actual manuscript word count, if provided.",
+        "zh": "如填写，显示实际稿件字数。"
+      }
+    },
+    "english_variety": {
+      "type": "string",
+      "label": {
+        "en": "English variety",
+        "zh": "英语拼写"
+      },
+      "default": "British English",
+      "options": [
+        "British English",
+        "American English"
+      ],
+      "description": {
+        "en": "Indicate the language variety used in the article.",
+        "zh": "注明稿件采用英式或美式英语。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "filmography",
+    "discography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

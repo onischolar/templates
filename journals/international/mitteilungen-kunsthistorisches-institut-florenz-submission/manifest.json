@@ -1,0 +1,201 @@
+{
+  "id": "mitteilungen-kunsthistorisches-institut-florenz-submission",
+  "name": {
+    "en": "Mitteilungen KHI Florenz manuscript",
+    "zh": "Mitteilungen KHI Florenz 投稿稿"
+  },
+  "description": {
+    "en": "For Mitteilungen art-history articles and notices, house footnotes and a separate illustration set with captions.",
+    "zh": "适用于佛罗伦萨艺术史研究所期刊论文及短稿，本刊脚注、独立插图及题注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mitteilungen-kunsthistorisches-institut-florenz-submission/citation.csl",
+  "reference": {
+    "label": "Official KHI editorial guidelines",
+    "url": "https://www.khi.fi.it/pdf/publikationen/mitteilungen/Guidelines_Mitteilungen_English.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Illustration set",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main; English summary 150–250 words; initial artwork includes captions. Accepted high-resolution images are separate.",
+        "zh": "匿名主稿；英语摘要150–250词；初投附题注图件，录用高分辨率原图另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "final"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投"
+        },
+        "final": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Initial illustration proof includes captions; accepted high-resolution source images supplied separately.",
+        "zh": "初投图件核对含题注，录用原高清图另交。"
+      }
+    },
+    "english_variety": {
+      "type": "string",
+      "label": {
+        "en": "English spelling",
+        "zh": "英语拼写"
+      },
+      "default": "British English",
+      "options": [
+        "British English",
+        "American English",
+        "Not applicable"
+      ],
+      "description": {
+        "en": "Specify British or American spelling for an English article.",
+        "zh": "英文稿注明英式或美式拼写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "photo-credits",
+    "article-genesis",
+    "postal-address",
+    "photo-credits-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "article-genesis",
+      "postal-address",
+      "photo-credits"
+    ]
+  }
+}

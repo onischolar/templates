@@ -11,9 +11,9 @@
   let authors=if named{meta.authors}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
-  set text(font:("Calibri",)+latin-sans,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt,hyphenate:revision)
+  set text(font:("Calibri",)+latin-sans,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt,hyphenate:false)
   set par(first-line-indent:0pt,leading:3.87pt,spacing:15.87pt,justify:revision)
-  show link:l=>if revision{l}else{l.body}
+  show link:l=>l.body
   set enum(numbering:"1.")
   set heading(numbering:(..ns)=>{
     let n=ns.pos()

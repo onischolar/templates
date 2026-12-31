@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="en-GB" page-range-format="minimal-two">
 <info><title>Historical Materialism (author-date footnotes)</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/historical-materialism-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/historical-materialism-submission/citation.csl" rel="self"/><link href="https://www.historicalmaterialism.org/instructions-for-authors/" rel="documentation"/><category citation-format="note"/><issn>1465-4466</issn><eissn>1569-206X</eissn><updated>2026-12-30T00:00:00+00:00</updated></info>
 <locale xml:lang="en-GB"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term></terms></locale>
@@ -11,6 +11,7 @@
 <if type="article-journal"><group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=": "><group delimiter=", "><text variable="volume"/><text variable="issue"/></group><text variable="page"/></group></group></if>
 <else-if type="chapter"><group prefix="In " delimiter=", "><names variable="editor"><label form="verb-short" suffix=" "/><name initialize="false" and="text"/></names><text variable="container-title" font-style="italic"/><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></group></else-if>
 <else-if type="thesis"><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/></group></else-if>
+<else-if type="paper-conference" variable="container-title" match="all"><group prefix="In " delimiter=", "><names variable="editor"><label form="verb-short" suffix=" "/><name initialize="false" and="text"/></names><text variable="container-title" font-style="italic"/><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text variable="page"/></group></else-if>
 <else-if type="paper-conference"><group delimiter=", "><text variable="event-title" prefix="Paper presented at "/><text variable="event-place"/><date variable="issued" form="text"/></group></else-if>
 <else-if type="webpage post-weblog article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="container-title" font-style="italic"/><date variable="issued" form="text"/><date variable="accessed" form="text" prefix="Accessed "/></group></else-if>
 <else><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></else></choose></macro>

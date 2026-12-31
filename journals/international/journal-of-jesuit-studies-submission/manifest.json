@@ -1,0 +1,117 @@
+{
+  "id": "journal-of-jesuit-studies-submission",
+  "name": {
+    "en": "Journal of Jesuit Studies Submission",
+    "zh": "《耶稣会研究》投稿稿"
+  },
+  "description": {
+    "en": "English articles with Chicago full and short notes, separate named title page, and full-page range plus pinpoint citations.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-jesuit-studies-submission/references.csl",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JJS.pdf",
+    "label": "Journal of Jesuit Studies author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main includes tables and end figures, no bibliography. Export named title and artwork separately; complete copy retains references.",
+        "zh": "主稿保表格及末尾图，不印自动书目；具名题页、原图可另导，完整稿保文献。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "references": {
+          "en": "References for checking",
+          "zh": "文献核对"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

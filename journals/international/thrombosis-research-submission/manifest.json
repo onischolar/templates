@@ -1,0 +1,264 @@
+{
+  "id": "thrombosis-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Thrombosis Research Submission",
+    "zh": "《血栓研究》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, correspondence, letters and editorials for Thrombosis Research.",
+    "zh": "适用于《血栓研究》原著、综述、简报、来信及其他稿件。"
+  },
+  "reference": {
+    "label": "Thrombosis Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/thrombosis-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/thrombosis-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "highlights",
+    "group-members",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-role",
+    "funding-role-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "group-members",
+      "consent-publication",
+      "funding-role"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_name",
+      "no_funding"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Highlights (required)",
+          "zh": "亮点（必填）"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes appendices, end tables and captions. Highlights required as separate file; separate artwork and supplementary material.",
+        "zh": "主稿含附录、文末表和图注；亮点必须单独导出，图件和补材独立。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short-review",
+        "correspondence",
+        "letter",
+        "editorial",
+        "meeting",
+        "news"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Full Length Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "short-review": {
+          "en": "Short Review",
+          "zh": "短综述"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "meeting": {
+          "en": "Scientific Meeting Report",
+          "zh": "会议报告"
+        },
+        "news": {
+          "en": "News or Announcement",
+          "zh": "新闻或公告"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Full article 5–6,000 words; review 6–7,000; letters/correspondence 1,500 words, max 2 tables/figures; abstract ≤250 words.",
+        "zh": "原著5000–6000词，综述6000–7000词，来信与通信1500词最多两个图表，摘要≤250词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Group or consortium",
+        "zh": "协作组名称"
+      },
+      "default": "",
+      "description": {
+        "en": "Named author group, if applicable, e.g. ABC Vaccine Consortium.",
+        "zh": "适用时填写合作作者组名称。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the research received no funding.",
+        "zh": "确无资助时勾选。"
+      }
+    },
+    "letter_no_ai": {
+      "type": "boolean",
+      "label": {
+        "en": "Confirm letter written without AI",
+        "zh": "来信未用AI确认"
+      },
+      "default": false,
+      "setup": false,
+      "description": {
+        "en": "For letters only: select after authors confirm the letter was written without generative AI assistance; adds required declaration.",
+        "zh": "来信专用：作者确认未使用生成式AI执笔后勾选，排出必需声明。"
+      }
+    }
+  }
+}

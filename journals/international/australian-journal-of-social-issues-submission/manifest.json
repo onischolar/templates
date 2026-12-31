@@ -1,0 +1,195 @@
+{
+  "id": "australian-journal-of-social-issues-submission",
+  "name": {
+    "en": "Australian Journal of Social Issues Manuscript",
+    "zh": "Australian Journal of Social Issues 投稿论文"
+  },
+  "description": {
+    "en": "Research and Forum manuscripts with Harvard references, sequential endnotes and separate revision artwork.",
+    "zh": "适用本刊研究与论坛稿，Harvard引文、连续尾注，修回独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/australian-journal-of-social-issues-submission/citation.csl",
+  "reference": {
+    "label": "Australian Journal of Social Issues Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18394655/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图件编排"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial end tables",
+          "zh": "初稿文末表格"
+        },
+        "revision": {
+          "en": "Revision separate artwork",
+          "zh": "修回独立图表"
+        }
+      },
+      "description": {
+        "en": "Initial: tables at end, figures separate. Revision: both separate; supply clean and tracked Word copies. Appendices separate.",
+        "zh": "初稿表格置文末、图件另交；修回图表均另交并提供清洁及修订标记原稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "forum"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research article",
+          "zh": "研究稿"
+        },
+        "forum": {
+          "en": "Forum article",
+          "zh": "论坛稿"
+        }
+      },
+      "description": {
+        "en": "Research up to 8,000 total words; Forum up to 5,000. Abstract ≤200, five keywords.",
+        "zh": "研究稿总≤8000词；论坛≤5000词。摘要≤200、关键词5。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "ethics-methods",
+    "ethics-blind",
+    "biography",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-methods",
+      "biography"
+    ]
+  }
+}

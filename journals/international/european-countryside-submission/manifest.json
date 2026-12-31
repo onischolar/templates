@@ -1,0 +1,125 @@
+{
+  "id": "european-countryside-submission",
+  "name": {
+    "en": "European Countryside Manuscript",
+    "zh": "European Countryside 投稿论文"
+  },
+  "description": {
+    "en": "One-file rural research manuscripts with Highlights, bilingual abstract option, academic references and other sources.",
+    "zh": "适用本刊研究投稿，单文件含图表、研究要点、可选双语摘要、学术文献与其他来源。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-countryside-submission/citation.csl",
+  "reference": {
+    "label": "European Countryside Instructions for Authors",
+    "url": "https://www.european-countryside.eu/submit/instructions_for_authors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "references",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "书目核对清单"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "One file, recommended ≤60,000 characters; abstract ≤800 characters, 3–8 keywords, 3–5 Highlights ≤85 characters each.",
+        "zh": "单文件建议≤60000字符，摘要≤800字符、关键词3–8、要点3–5条且每条≤85字符。"
+      }
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Additional abstract language",
+        "zh": "附加摘要语言"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary-caption",
+    "biography",
+    "highlights",
+    "translated-abstract",
+    "other-sources",
+    "author-degrees",
+    "funding-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "biography",
+      "author-degrees"
+    ],
+    "privateFields": []
+  }
+}

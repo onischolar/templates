@@ -28,7 +28,7 @@
   show heading.where(level:5):set text(style:"italic",weight:"bold")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure.caption(position:top)
   show figure.caption:it=>block(width:100%,sticky:true,align(left,{set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap);if it.numbering!=none{strong([#it.supplement #context it.counter.display(it.numbering)]);linebreak()};emph(it.body)}))
   show figure:set block(above:10pt,below:10pt)
   set table(align:left+top,inset:4pt,stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}))

@@ -1,0 +1,153 @@
+{
+  "id": "american-journal-of-philology-submission",
+  "name": {
+    "en": "American Journal of Philology manuscript",
+    "zh": "American Journal of Philology 投稿稿"
+  },
+  "description": {
+    "en": "For American Journal of Philology research articles, unnumbered cover/abstract pages and Chicago 16 author-date with endnotes.",
+    "zh": "适用于 American Journal of Philology 研究稿，封面摘要不编号、Chicago16著者年及尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-philology-submission/citation.csl",
+  "reference": {
+    "label": "Official Hopkins Press AJP author guidelines",
+    "url": "https://www.press.jhu.edu/journals/american-journal-philology"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Revision response or cover letter",
+          "zh": "修订回复或投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Single main manuscript, two unnumbered front pages then page 1; abstract ≤100 words. Keep identifying references anonymous.",
+        "zh": "单一主稿，前两页不编号、正文从1起；摘要≤100词，身份信息匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Ordinarily 20–30 double-spaced pages excluding notes and references; notes ≤20% overall.",
+        "zh": "一般正文20–30双倍行距页；注释≤总篇幅20%。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "translation-note",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "revision-letter"
+    ]
+  }
+}

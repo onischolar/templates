@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="es-ES" page-range-format="expanded">
   <info>
     <title>Perfiles Educativos</title>
@@ -74,6 +74,15 @@
         <text macro="pages"/>
       </if>
       <else-if type="chapter entry-encyclopedia entry-dictionary" match="any">
+        <text variable="title" quotes="true"/>
+        <text macro="editor" prefix="en "/>
+        <text variable="container-title" font-style="italic"/>
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+        <text macro="volume"/>
+        <text macro="pages"/>
+      </else-if>
+      <else-if type="paper-conference" match="all" variable="container-title">
         <text variable="title" quotes="true"/>
         <text macro="editor" prefix="en "/>
         <text variable="container-title" font-style="italic"/>

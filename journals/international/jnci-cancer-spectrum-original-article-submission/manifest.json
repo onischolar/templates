@@ -1,0 +1,278 @@
+{
+  "id": "jnci-cancer-spectrum-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《JNCI 癌症谱》原著",
+    "en": "JNCI Cancer Spectrum Original Article"
+  },
+  "description": {
+    "zh": "本刊原著研究投稿，结构摘要、具名主稿及独立材料。",
+    "en": "Original research with structured abstract, named manuscript and supporting files."
+  },
+  "reference": {
+    "label": "JNCI Cancer Spectrum — Author guidelines",
+    "url": "https://academic.oup.com/jncics/pages/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "data-availability-blind",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "context-implications",
+    "clinical-trial-protocol",
+    "clinical-trial-protocol-blind",
+    "graphical-abstract",
+    "statistical-analysis",
+    "funder-role",
+    "funder-role-blind",
+    "boxes",
+    "equal-contribution",
+    "related-manuscripts",
+    "permission-to-acknowledge"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "reporting-checklist",
+      "writing-assistance",
+      "clinical-trial-protocol",
+      "funder-role",
+      "equal-contribution",
+      "related-manuscripts",
+      "permission-to-acknowledge"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "correspondence_name"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "context-implications",
+        "clinical-trial-protocol",
+        "graphical-abstract",
+        "contributions-proof"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "context-implications": {
+          "zh": "背景与意义独件",
+          "en": "Context and Implications"
+        },
+        "clinical-trial-protocol": {
+          "zh": "临床试验方案",
+          "en": "Clinical trial protocol"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract proof"
+        },
+        "contributions-proof": {
+          "zh": "贡献核对",
+          "en": "Author contributions proof"
+        }
+      },
+      "description": {
+        "zh": "初投/修回结构摘要；主稿文末表格与图题，修回另交150词通俗意义。",
+        "en": "Structured abstract, tail tables and figure legends. Revised submissions need a separate ≤150-word Context and Implications."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "作者学位（据实填写）。",
+        "en": "Enter degrees in author-list order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_name": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": {
+        "zh": "通讯作者姓名（据实填写）。",
+        "en": "Indicate one corresponding author; if only one is marked, that person is used automatically."
+      },
+      "default": ""
+    }
+  }
+}

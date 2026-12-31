@@ -1,0 +1,156 @@
+{
+  "id": "children-and-society-submission",
+  "name": {
+    "en": "Children & Society Manuscript",
+    "zh": "Children & Society 投稿论文"
+  },
+  "description": {
+    "en": "Research manuscripts with title-page declarations, Harvard citations, inline or separate artwork and appendix exports.",
+    "zh": "适用本刊研究稿，题页声明、Harvard文献、随文或独立图表及附录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/children-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990860/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图表编排"
+      },
+      "default": "revision",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Inline initial manuscript",
+          "zh": "初稿图表随文"
+        },
+        "revision": {
+          "en": "Separate revision files",
+          "zh": "修回图表及附录另交"
+        }
+      },
+      "description": {
+        "en": "Initial submissions also permit separate files; revisions require separate artwork and appendices.",
+        "zh": "初稿亦可另交；修回稿图表及附录须独立。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "keyword-note",
+    "translated-abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent",
+    "permission",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

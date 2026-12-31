@@ -1,0 +1,250 @@
+{
+  "id": "british-journal-of-pain-manuscript-submission",
+  "name": {
+    "en": "British Journal of Pain Manuscript",
+    "zh": "《英国疼痛杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research and review manuscripts for the British Journal of Pain.",
+    "zh": "适用于《英国疼痛杂志》的研究原著及综述。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-pain-manuscript-submission/references.csl",
+  "reference": {
+    "label": "British Journal of Pain — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/BJP"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "具名题页含声明；匿名主稿另出，并填写期刊独立声明表。",
+        "en": "Export a named title page with declarations and blind main separately; complete the journal’s separate Declarations Form."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "方法中的伦理信息",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "涉及人体的研究，在方法及声明两处提供真实伦理审批信息。",
+        "en": "For applicable human research, also include approval information in Methods."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Review"
+      ],
+      "setup": true,
+      "description": {
+        "zh": "结构式摘要，至少4关键词。",
+        "en": "Structured abstract; at least four keywords."
+      }
+    },
+    "abstract_opening": {
+      "type": "string",
+      "label": {
+        "zh": "摘要首节名称",
+        "en": "Abstract first heading"
+      },
+      "default": "Introduction",
+      "options": [
+        "Introduction",
+        "Background",
+        "Objectives"
+      ],
+      "description": {
+        "zh": "按研究类型选择首节为背景或研究目的。",
+        "en": "Select Background or Objectives, as appropriate for the study."
+      }
+    },
+    "x_handle": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "X handle"
+      },
+      "description": {
+        "zh": "选填，仅题名页。",
+        "en": "Optional, title page only."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-publication",
+    "competing-interests",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address",
+      "x_handle"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

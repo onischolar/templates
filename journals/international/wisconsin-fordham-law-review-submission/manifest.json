@@ -1,0 +1,139 @@
+{
+  "id": "wisconsin-fordham-law-review-submission",
+  "name": {
+    "en": "Wisconsin and Fordham Law Review manuscript",
+    "zh": "威斯康星与福特汉姆法律评论投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Wisconsin Law Review and Fordham Law Review, with Bluebook 22 legal footnotes and separate optional cover letter and curriculum vitae.",
+    "zh": "适用于《威斯康星法律评论》与《福特汉姆法律评论》的研究论文，Bluebook 22 脚注，投稿信和履历可单独导出。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Wisconsin Law Review — Submission of Manuscripts",
+    "url": "https://wlr.law.wisc.edu/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "cv",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人履历"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Choose the main manuscript, optional title page, separate cover letter and CV, or complete checking copy.",
+        "zh": "选择主稿、题页、独立投稿信、履历或完整核对稿。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Wisconsin print prefers 20,000–30,000 words including footnotes; Fordham print sets no page limit.",
+        "zh": "威斯康星印刷刊优先20000–30000词（含注），福特汉姆印刷刊不限页数。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "curriculum-vitae",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

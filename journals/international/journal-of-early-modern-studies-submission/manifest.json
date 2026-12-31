@@ -1,0 +1,191 @@
+{
+  "id": "journal-of-early-modern-studies-submission",
+  "name": {
+    "en": "Journal of Early Modern Studies manuscript",
+    "zh": "Journal of Early Modern Studies 投稿稿"
+  },
+  "description": {
+    "en": "For JEMS research articles, Garamond manuscript style, author-date references and stage-specific artwork.",
+    "zh": "适用于 JEMS 研究稿，Garamond稿式、著者年引文及分阶段图表导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-early-modern-studies-submission/citation.csl",
+  "reference": {
+    "label": "Official Firenze UP JEMS author style sheet",
+    "url": "https://oajournals.fupress.net/index.php/bsfm-jems/libraryFiles/downloadPublic/51"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Initial artwork inline; final titles in text and original tables/figures separately. Abstract 100–200 words, 4–5 keywords.",
+        "zh": "初投图表随文；终稿题注原处、原图表另件。摘要100–200词，4–5关键词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Recommended maximum 10,000 words including footnotes and Works Cited.",
+        "zh": "建议最多10000词，含注释及书目。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "For running heads when the full title exceeds 20 characters.",
+        "zh": "题名超过20字符时填写页眉短题。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "final"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投"
+        },
+        "final": {
+          "en": "Final submission",
+          "zh": "终稿"
+        }
+      },
+      "description": {
+        "en": "Original figures and tables stay inline initially; final manuscript retains titles and separate original artwork.",
+        "zh": "初投原图表随文；终稿保留原位题注且图表独立。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

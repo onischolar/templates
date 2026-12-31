@@ -1,0 +1,348 @@
+{
+  "id": "journal-of-medical-screening-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《医学筛查杂志》投稿稿",
+    "en": "Journal of Medical Screening Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Medical Screening 原创研究、短报告、研究来信与通信。",
+    "en": "Original articles, short reports, research letters and correspondence for the Journal of Medical Screening."
+  },
+  "reference": {
+    "label": "Journal of Medical Screening — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/msc"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-medical-screening-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-setting",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "cover-authors-approval",
+    "cover-fast-track"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "writing-assistance",
+      "cover-authors-approval",
+      "cover-fast-track"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文及图表；标题页和投稿信用独立导出，补材另交。",
+        "en": "Main includes text and displays; export title page, cover letter and supplementary file separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "publication_consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意状态",
+        "en": "Consent for publication status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "data_availability_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享状态",
+        "en": "Data availability status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short",
+        "research-letter",
+        "letter",
+        "review",
+        "opinion"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "short": {
+          "zh": "短报告",
+          "en": "Short Report"
+        },
+        "research-letter": {
+          "zh": "研究来信",
+          "en": "Research Letter"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "opinion": {
+          "zh": "观点",
+          "en": "Opinion or Statistics"
+        }
+      },
+      "description": {
+        "zh": "原创稿用五段式摘要（250词），短报和研究来信用非结构摘要（200词）。",
+        "en": "Original uses five-part abstract (250 words); short report and research letter use unstructured abstract (200 words)."
+      },
+      "setup": true
+    }
+  }
+}

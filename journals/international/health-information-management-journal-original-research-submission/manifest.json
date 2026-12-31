@@ -1,0 +1,232 @@
+{
+  "id": "health-information-management-journal-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Health Information Management Journal》原著投稿稿",
+    "en": "Health Information Management Journal Original Research"
+  },
+  "description": {
+    "zh": "健康信息管理原著，六段摘要、指定页边距及具名或匿名稿。",
+    "en": "Original health information management research with six-part abstract, specified margins and named or masked review copies."
+  },
+  "reference": {
+    "label": "HIMJ — Submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/him"
+  },
+  "citationStyle": "sage-harvard",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-implications",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "conflict-of-interest-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "reporting-checklist",
+      "writing-assistance",
+      "prior-presentation"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "zh": "作者资料单独，匿名或具名主稿；原稿如来自会议，提交相关原件。",
+        "en": "Export title and review manuscripts separately. If extending a conference paper, provide the original published material."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实的短题。",
+        "en": "Provide an appropriate short title."
+      }
+    }
+  }
+}

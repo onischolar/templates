@@ -1,0 +1,108 @@
+{
+  "id": "bernoulli-statistics-submission",
+  "name": {
+    "zh": "《伯努利》投稿稿",
+    "en": "Bernoulli"
+  },
+  "description": {
+    "zh": "适用于Bernoulli研究论文投稿，采用现行官方作者版式。",
+    "en": "Research manuscripts for Bernoulli, following the current official author package."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bernoulli-statistics-submission/references.csl",
+  "reference": {
+    "label": "Bernoulli author package — current Bernoulli author package",
+    "url": "https://vtex-soft.github.io/texsupport.ims_supported-bj/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿、完整稿或单独在线补材。",
+        "en": "Main manuscript, complete manuscript, or separate supplement."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉用短题名。",
+        "en": "Short title for the running head."
+      },
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "页眉作者简称。",
+        "en": "Abbreviated authors for the running head."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-material",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "scientia-et-fides-submission",
+  "name": {
+    "en": "Scientia et Fides manuscript",
+    "zh": "《Scientia et Fides》投稿稿"
+  },
+  "description": {
+    "en": "Scientia et Fides research manuscripts with the journal Word styles, multilingual abstracts and Chicago author-date references.",
+    "zh": "适用于《Scientia et Fides》研究稿，刊定Word格式、多语摘要及Chicago作者年引文。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scientia-et-fides-submission/citation.csl",
+  "reference": {
+    "label": "Scientia et Fides Guidelines and official Word template",
+    "url": "https://apcz.umk.pl/SetF/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Preferred 30k characters; 200–250-word abstract, 3–8 keywords. Named and anonymized versions, original artwork files separately.",
+        "zh": "建议3万字符；摘要200–250词、3–8关键词；具名与匿名两份，原始图件另交。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "author-biography",
+    "permissions",
+    "present-address",
+    "contribution",
+    "contribution-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-biography",
+      "permissions",
+      "present-address",
+      "contribution"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

@@ -1,0 +1,167 @@
+{
+  "id": "apl-bioengineering-research-article-submission",
+  "name": {
+    "zh": "《APL 生物工程》原创研究论文",
+    "en": "APL Bioengineering Research Article"
+  },
+  "description": {
+    "zh": "适用于 APL Bioengineering 原创研究论文投稿，Methods 自动置正文末尾，含伦理声明及独立补材。",
+    "en": "Original research submissions to APL Bioengineering with Methods at the end of the main text, declarations and separate supporting files."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AIP Author Instructions — APL Bioengineering",
+    "url": "https://pubs.aip.org/pages/author-instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/apl-bioengineering-research-article-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文和图表。修回时导出替代文字清单，补材另交。",
+        "en": "Main manuscript embeds figures and tables. Export alt-text list for revision; supplement separately."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "alt-text",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplementary material"
+        },
+        "alt-text": {
+          "zh": "替代文字清单",
+          "en": "Alt-text list"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": {
+        "zh": "不涉及审批时明确选择“不需要”；其他情况填写审批声明。",
+        "en": "Confirm not required only if no approval applies; otherwise enter ethics approval and informed consent."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "不需要",
+          "en": "Not required (confirmed)"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“无”。",
+        "en": "Select None only if all authors confirm no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者邮寄地址。",
+        "en": "Corresponding author postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "title-note",
+    "author-notes",
+    "abstract",
+    "body",
+    "conclusion",
+    "methods",
+    "supplementary-material",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "alt-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-notes",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-approval",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

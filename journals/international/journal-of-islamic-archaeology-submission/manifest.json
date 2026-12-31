@@ -1,0 +1,151 @@
+{
+  "id": "journal-of-islamic-archaeology-submission",
+  "name": {
+    "en": "Journal of Islamic Archaeology manuscript",
+    "zh": "Journal of Islamic Archaeology 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Islamic Archaeology research articles, single spacing, author–year references and separate illustrations, tables and captions.",
+    "zh": "Journal of Islamic Archaeology 研究稿，单倍、作者年引文及独立图表题注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-islamic-archaeology-submission/citation.csl",
+  "reference": {
+    "label": "JIA Manuscript Guidelines",
+    "url": "https://equinoxreligionlibrary.com/system/resource/8/e/4/8e49ce7e-86c2-4b6d-a089-b2ff208143c9/attachment/6cc3ec0ca98f6e6ea66d666c7f59997e.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Named manuscript, separate pages for text, acknowledgements and references; original art and editable tables; caption Alt ≤125 characters.",
+        "zh": "实名稿正文、致谢、书目另起页；原图及可编辑表另交；图题Alt≤125字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles ≤10,000 words including references; abstract 250–300 words, up to six keywords. Essential footnotes only; no endnotes.",
+        "zh": "论文含书目≤10000词；摘要250–300词、最多6关键词；只保必要脚注、不用尾注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "bibliographic-abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

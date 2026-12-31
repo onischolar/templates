@@ -1,0 +1,234 @@
+{
+  "id": "south-african-journal-of-communication-disorders-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "South African Journal of Communication Disorders Original Research",
+    "zh": "《South African Journal of Communication Disorders》原著投稿稿"
+  },
+  "description": {
+    "en": "Original research with a six-part abstract, inline artwork, declarations and named or anonymous manuscript versions.",
+    "zh": "原著投稿稿，六段结构摘要、原位图表、声明及具名和匿名稿。"
+  },
+  "reference": {
+    "label": "South African Journal of Communication Disorders — Submission guidelines",
+    "url": "https://sajcd.org.za/index.php/sajcd/pages/view/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/south-african-journal-of-communication-disorders-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-contribution",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "disclaimer",
+    "disclaimer-blind",
+    "prior-dissemination",
+    "prior-dissemination-blind",
+    "reporting-checklist",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "funding-blind",
+    "author-contributions-blind",
+    "acknowledgements-blind",
+    "reporting-checklist-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "cover-letter",
+      "disclaimer",
+      "prior-dissemination",
+      "reporting-checklist"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信资料",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告规范清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "zh": "投稿需匿名和具名两份Word；本PDF核对稿图表原位，官方投稿表单须另填。",
+        "en": "Prepare named and blind copies; PDF proofs show inline displays. Submit editable Word and complete the official cover form separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "Funding状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "仅实际无时选择；否则填写真实声明。",
+        "en": "Select None only if true; otherwise enter the actual statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写利益冲突声明。",
+        "en": "Select the applicable status or provide a conflict of interest statement."
+      }
+    }
+  }
+}

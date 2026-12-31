@@ -1,0 +1,226 @@
+{
+  "id": "gaming-law-review-submission",
+  "name": {
+    "zh": "《博彩法评论》投稿稿",
+    "en": "Gaming Law Review: Economics, Regulation, Compliance, and Policy"
+  },
+  "description": {
+    "zh": "适用于 Gaming Law Review 的普通原创、学术论文、评论和简报投稿，采用 Bluebook 法律脚注及文末声明。",
+    "en": "Original and academic articles, commentaries and brief reports for Gaming Law Review, with Bluebook legal notes and end-of-manuscript declarations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Gaming Law Review Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/glr"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Choose full main manuscript, complete copy, title details, cover letter or supporting material. Named main always includes article text.",
+        "zh": "选择主稿、完整稿、题页、投稿信或补充资料；具名主稿仍包含全文。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Total word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Original 3–5k, Academic 10–12k, Commentary ≤1.5k, Brief 1–3k; appendices included, abstract/declarations/references excluded.",
+        "zh": "原创3–5千、学术1–1.2万、评论≤1500、简报1–3千词；含附录，不含摘要、声明等。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "If applicable, registry name, URL and registration number; appears at the end of the abstract.",
+        "zh": "如适用，填写注册库名称、网址和注册号，显示于摘要末。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助状态"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No specific funding",
+          "zh": "无专项资助"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "academic",
+        "original",
+        "commentary",
+        "brief-report"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术论文",
+          "en": "Academic article"
+        },
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "brief-report": {
+          "zh": "简报",
+          "en": "Brief report"
+        }
+      },
+      "default": "academic",
+      "setup": true,
+      "description": {
+        "zh": "原创、学术及简报摘要≤350词；评论如有摘要≤150词。至少4关键词。",
+        "en": "Abstract ≤350 words for original, academic and brief articles; commentary abstract ≤150 if applicable. At least four keywords."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-note",
+    "present-address",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "consent",
+      "consent-publication",
+      "present-address",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

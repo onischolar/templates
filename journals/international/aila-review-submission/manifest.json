@@ -1,0 +1,119 @@
+{
+  "id": "aila-review-submission",
+  "name": {
+    "en": "AILA Review Submission",
+    "zh": "《AILA评论》投稿稿"
+  },
+  "description": {
+    "en": "AILA Review open-issue research manuscript using current APA 7 and a corresponding-author page.",
+    "zh": "用于AILA Review开放期研究稿，APA7著录与通讯作者题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "url": "https://benjamins.com/catalog/aila/submission",
+    "label": "AILA Review Instructions for Authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Export the named title page separately when required. Complete copy includes supplied supplementary material.",
+        "zh": "按需另导具名题页，完整核对稿含已填补充材料。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Suggested running head, at most 55 characters.",
+        "zh": "建议短题名，不超过55字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "prior-dissemination",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "prior-dissemination",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ai-methods"
+    ]
+  }
+}

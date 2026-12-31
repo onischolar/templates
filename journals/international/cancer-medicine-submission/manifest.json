@@ -1,0 +1,228 @@
+{
+  "id": "cancer-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Cancer Medicine Submission",
+    "zh": "《癌症医学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, brief communications, reviews, methods papers and Registered Reports for Cancer Medicine, with its title page and end matter.",
+    "zh": "适用于《癌症医学》研究、简报、综述、方法及注册报告稿件，含专用题页和文末图表。"
+  },
+  "reference": {
+    "label": "Cancer Medicine Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20457634/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-medicine-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "third-party-submission",
+    "third-party-submission-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "third-party-submission",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes title page, literature cited, appendices, end tables and legends; figures and supporting information separately.",
+        "zh": "主稿含题页、参考文献、附录、文末表及图注；图片和支持材料另交。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review",
+        "methods",
+        "editorial",
+        "letter",
+        "registered-stage1",
+        "registered-stage2"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research Article",
+          "zh": "原著"
+        },
+        "brief": {
+          "en": "Brief Communication",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "methods": {
+          "en": "Methods Paper",
+          "zh": "方法论文"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "registered-stage1": {
+          "en": "Registered Report Stage 1",
+          "zh": "注册报告第一阶段"
+        },
+        "registered-stage2": {
+          "en": "Registered Report Stage 2",
+          "zh": "注册报告第二阶段"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Brief Communication: 100–150 word abstract; Registered Report Stage 1 uses planned methods and pilot results if applicable.",
+        "zh": "简报摘要100–150词；注册报告第一阶段写计划方法及适用的预研结果。"
+      }
+    },
+    "structured_abstract": {
+      "type": "boolean",
+      "label": {
+        "en": "Structured abstract",
+        "zh": "结构化摘要"
+      },
+      "default": true,
+      "description": {
+        "en": "Show section labels for abstract fields; turn off for an unstructured abstract.",
+        "zh": "摘要分栏显示标签；无结构摘要时关闭。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    }
+  }
+}

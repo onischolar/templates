@@ -1,0 +1,162 @@
+{
+  "id": "american-journal-of-law-and-medicine-submission",
+  "name": {
+    "en": "American Journal of Law & Medicine manuscript",
+    "zh": "《American Journal of Law & Medicine》投稿稿"
+  },
+  "description": {
+    "en": "American Journal of Law & Medicine submissions with Bluebook footnotes, separate cover and abstract pages, and separate artwork.",
+    "zh": "适用于《American Journal of Law & Medicine》投稿稿，Bluebook脚注、独立题页和摘要页及图表分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "AJLM author instructions and style guide",
+    "url": "https://www.cambridge.org/core/journals/american-journal-of-law-and-medicine/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cv",
+        "supplement",
+        "artwork",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Cover page",
+          "zh": "具名题页"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "独立简历"
+        }
+      },
+      "description": {
+        "en": "Word manuscript, separate cover and abstract pages, numbered illustrations/tables in original files, and CV.",
+        "zh": "Word主稿、独立题页与摘要页、带编号的原始图表及简历。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Aim for 20,000 words; longer or shorter pieces are considered. Abstract ≤200 words; 3–6 keywords.",
+        "zh": "建议20000词，长短稿均可考虑。摘要≤200词，关键词3–6个。"
+      }
+    },
+    "work_telephone": {
+      "type": "string",
+      "label": {
+        "en": "Work telephone",
+        "zh": "工作电话"
+      },
+      "default": ""
+    },
+    "home_telephone": {
+      "type": "string",
+      "label": {
+        "en": "Home telephone",
+        "zh": "家庭电话"
+      },
+      "default": ""
+    },
+    "mobile_telephone": {
+      "type": "string",
+      "label": {
+        "en": "Mobile telephone",
+        "zh": "移动电话"
+      },
+      "default": ""
+    },
+    "communication_preference": {
+      "type": "string",
+      "label": {
+        "en": "Communication preference",
+        "zh": "联系偏好"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "present-address",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "curriculum-vitae",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "present-address",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "curriculum-vitae",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

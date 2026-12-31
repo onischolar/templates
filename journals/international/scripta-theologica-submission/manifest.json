@@ -1,0 +1,224 @@
+{
+  "id": "scripta-theologica-submission",
+  "name": {
+    "en": "Scripta Theologica manuscript",
+    "zh": "《Scripta Theologica》投稿稿"
+  },
+  "description": {
+    "en": "Scripta Theologica research studies and notes, with Spanish and English abstracts, journal-specific footnotes and bibliography.",
+    "zh": "适用于《Scripta Theologica》研究论文及短论，西英语摘要、本刊专属脚注与参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scripta-theologica-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Scripta Theologica instructions for authors",
+    "url": "https://www.unav.edu/documents/29853/0/Scripta%2BInstrucciones%2BAutores/066b1547-f7d7-4464-bdf1-1ea1be6d8146"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions",
+        "cv"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        },
+        "cv": {
+          "en": "Author curriculum vitae",
+          "zh": "作者学术简历"
+        }
+      },
+      "description": {
+        "en": "Studies 9000–12000 words; notes 6000–9000 including footnotes. 100-word summary and 3 keywords in Spanish and English.",
+        "zh": "研究论文9000–12000词，短论6000–9000词（含脚注）；西英双语摘要100词及3关键词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "article_kind": {
+      "type": "string",
+      "default": "study",
+      "label": {
+        "en": "Contribution type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "study",
+        "note"
+      ],
+      "optionLabels": {
+        "study": {
+          "en": "Estudio / Study",
+          "zh": "研究论文"
+        },
+        "note": {
+          "en": "Nota / Note",
+          "zh": "短论"
+        }
+      },
+      "description": {
+        "en": "Standard research studies and notes only (not book reviews).",
+        "zh": "适用于一般研究论文及短论，不含书评。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西班牙语题名"
+      },
+      "description": {
+        "en": "Enter the author’s Spanish title; ordinary field is for the manuscript language.",
+        "zh": "填写作者西班牙语题名；普通栏用于正文语种。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西班牙语关键词"
+      },
+      "description": {
+        "en": "Enter the author’s Spanish keywords; ordinary field is for the manuscript language.",
+        "zh": "填写作者西班牙语关键词；普通栏用于正文语种。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "description": {
+        "en": "Enter the author’s English title; ordinary field is for the manuscript language.",
+        "zh": "填写作者英语题名；普通栏用于正文语种。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "description": {
+        "en": "Enter the author’s English keywords; ordinary field is for the manuscript language.",
+        "zh": "填写作者英语关键词；普通栏用于正文语种。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "author-biography",
+    "abstract-es",
+    "abstract-en",
+    "author-cv"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "author-biography",
+      "author-cv"
+    ]
+  }
+}

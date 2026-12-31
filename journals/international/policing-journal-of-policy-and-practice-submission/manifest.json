@@ -1,0 +1,87 @@
+{
+  "id": "policing-journal-of-policy-and-practice-submission",
+  "name": {
+    "zh": "《警务：政策与实践》投稿稿",
+    "en": "Policing: A Journal of Policy and Practice"
+  },
+  "description": {
+    "zh": "适用于 Policing: A Journal of Policy and Practice 的研究论文，含独刊 Harvard 引文、尾注、实践者简介和文末图表。",
+    "en": "Research articles for Policing: A Journal of Policy and Practice, with journal Harvard citations, endnotes, practitioner biography and deferred artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/policing-journal-of-policy-and-practice-submission/citation.csl",
+  "reference": {
+    "label": "Policing: Author guidelines",
+    "url": "https://academic.oup.com/policing/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "bio"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "bio": {
+          "zh": "实践者简介",
+          "en": "Practitioner biography"
+        }
+      },
+      "description": {
+        "zh": "主稿含文末图表及图题替代文字；实践者简介另交。匿名开关只控制身份信息。",
+        "en": "The main file includes artwork at the end with Alt text. Export practitioner biography separately. Anonymity hides identities."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ai-use",
+    "anonymous-ai-use",
+    "supplement",
+    "practitioner-biography",
+    "article-overview"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "practitioner-biography"
+    ]
+  }
+}

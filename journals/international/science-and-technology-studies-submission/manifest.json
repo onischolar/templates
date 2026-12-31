@@ -1,0 +1,67 @@
+{
+  "id": "science-and-technology-studies-submission",
+  "name": {
+    "en": "Science & Technology Studies manuscript",
+    "zh": "《科学与技术研究》投稿稿"
+  },
+  "description": {
+    "en": "Research and discussion papers for Science & Technology Studies, with SAGE Harvard citations, embedded tables and figures, and substantive endnotes.",
+    "zh": "适用于《科学与技术研究》研究及讨论论文，SAGE Harvard 引文、正文内图表与尾注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-and-technology-studies-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Science & Technology Studies – Preparation of Manuscripts",
+    "url": "https://sciencetechnologystudies.journal.fi/about/submissions"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "discussion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "discussion": {
+          "en": "Discussion paper",
+          "zh": "讨论论文"
+        }
+      },
+      "description": {
+        "en": "Research papers ≤10,000 words excluding references; discussion papers ≤4,000 words including references. Abstract ≤150 words; 3–6 keywords.",
+        "zh": "研究≤10000词（不含参考文献），讨论≤4000词（含文献）；摘要≤150词，关键词3至6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "notes",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

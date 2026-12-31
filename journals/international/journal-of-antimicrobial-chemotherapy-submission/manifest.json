@@ -5,8 +5,8 @@
     "zh": "《抗菌化疗杂志》原创研究投稿稿"
   },
   "description": {
-    "en": "Original research for Journal of Antimicrobial Chemotherapy and JAC-Antimicrobial Resistance, with structured synopsis, continuous line numbering, and supporting material.",
-    "zh": "适用于《抗菌化疗杂志》及 JAC 抗菌耐药性期刊原创研究投稿，含结构摘要、连续行号和补充材料。"
+    "zh": "适用于JAC及JAC-Antimicrobial Resistance原著投稿，共用结构摘要、连续行号及声明。",
+    "en": "Research submissions to Journal of Antimicrobial Chemotherapy and JAC-Antimicrobial Resistance with structured synopsis and declarations."
   },
   "class": "article",
   "category": "journal",
@@ -74,8 +74,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
-        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+        "zh": "两刊原著≤3500词、Synopsis≤250。投稿主稿、完整、独立题页、图表、投稿信及补材。",
+        "en": "Original articles ≤3500 words, synopsis ≤250; main, complete, title page, figures, tables, cover and supplement."
       },
       "setup": true,
       "default": "review-copy",
@@ -85,7 +85,10 @@
         "supplement",
         "figures-file",
         "tables-file",
-        "title-page"
+        "title-page",
+        "cover-letter",
+        "review-response",
+        "reporting-checklist"
       ],
       "optionLabels": {
         "review-copy": {
@@ -111,6 +114,18 @@
         "title-page": {
           "zh": "独立题名页",
           "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
         }
       }
     },
@@ -121,6 +136,58 @@
         "zh": "联系电话"
       },
       "description": "Enter the corresponding author’s phone number."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确实无（已确认）",
+          "en": "None (confirmed)"
+        }
+      },
+      "description": {
+        "zh": "无相关事项时明确选择；否则填写真实声明。",
+        "en": "Choose None only when confirmed; otherwise supply the actual statement."
+      }
+    },
+    "transparency_status": {
+      "type": "string",
+      "label": {
+        "zh": "透明度声明状态",
+        "en": "Transparency declaration status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确实无（已确认）",
+          "en": "None (confirmed)"
+        }
+      },
+      "description": {
+        "zh": "无相关事项时明确选择；否则填写真实声明。",
+        "en": "Choose None only when confirmed; otherwise supply the actual statement."
+      }
     }
   },
   "slotOrder": [
@@ -132,6 +199,12 @@
     "abstract-methods",
     "abstract-results",
     "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
     "introduction",
     "methods",
     "results",
@@ -139,7 +212,13 @@
     "discussion",
     "acknowledgements",
     "funding",
+    "funding-blind",
+    "prior-publication",
     "transparency-declarations",
+    "transparency-declarations-blind",
+    "author-contributions",
+    "writing-assistance",
+    "writing-assistance-blind",
     "ai-disclosure",
     "ai-disclosure-blind",
     "data-availability",
@@ -150,7 +229,12 @@
     "figures",
     "appendix",
     "supplementary",
-    "supplementary-references"
+    "supplementary-references",
+    "cover-letter",
+    "previous-submission",
+    "review-response",
+    "reporting-checklist",
+    "reporting-checklist-blind"
   ],
   "review": {
     "privateFields": [
@@ -166,7 +250,17 @@
       "funding",
       "competing-interests",
       "data-availability",
-      "ai-disclosure"
+      "ai-disclosure",
+      "trial-registration",
+      "ethics",
+      "consent",
+      "transparency-declarations",
+      "prior-publication",
+      "writing-assistance",
+      "cover-letter",
+      "previous-submission",
+      "review-response",
+      "reporting-checklist"
     ]
   },
   "requires": "0.18.4"

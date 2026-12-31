@@ -1,0 +1,341 @@
+{
+  "id": "journal-of-inherited-metabolic-disease-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Inherited Metabolic Disease》原著投稿",
+    "en": "Journal of Inherited Metabolic Disease Original Research"
+  },
+  "description": {
+    "zh": "原著投稿，独立题页、摘要和一句Synopsis、声明页、文末表及独立图件。",
+    "en": "Original research with separate title, summary and synopsis, declarations page, end tables and separate figures."
+  },
+  "reference": {
+    "label": "Journal of Inherited Metabolic Disease — Author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15732665/homepage/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "synopsis",
+    "author-contributions",
+    "guarantor",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-independence",
+    "sponsor-independence-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "animal-ethics",
+    "animal-ethics-blind",
+    "joint-authorship",
+    "body",
+    "acknowledgements",
+    "consortium-contributors",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "preprint-details",
+    "cover-image",
+    "cover-image-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "guarantor",
+      "joint-authorship",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "funding",
+      "sponsor-independence",
+      "ethics",
+      "consent",
+      "data-availability",
+      "animal-ethics",
+      "acknowledgements",
+      "consortium-contributors",
+      "cover-letter",
+      "preprint-details"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "cover-image"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "cover-image": {
+          "zh": "封面图",
+          "en": "Cover picture"
+        }
+      },
+      "description": {
+        "zh": "正文约5000词、摘要≤250、图表合计≤8，PDF用于核对，投稿上传可编辑源。",
+        "en": "Original research: around 5000 words, summary ≤250, up to 8 tables/figures. PDF is for review only; upload editable source."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "default": ""
+    },
+    "summary_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Summary word count"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "default": ""
+    },
+    "cover_image_status": {
+      "type": "string",
+      "label": {
+        "zh": "封面图",
+        "en": "Cover picture supplied"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "animal_ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "动物伦理状态",
+        "en": "Animal ethics status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    }
+  }
+}

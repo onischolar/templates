@@ -46,7 +46,7 @@
   }
   show footnote.entry:e=>context{if e.note.numbering!="1" and mode not in ("artwork","captions") and not query(<submission-source-footnote>).any(x=>x.value==e.note.location()) and not query(<export-table-note>).any(x=>x.value.loc==e.note.location()){e}}
   let notes()=context{
-    let entries=query(selector(<musa-note>).before(here()))
+    let entries=query(<musa-note>)
     if entries.len()>0 or present("endnotes"){
       heading(numbering:none)[Notes]
       for m in entries{block(width:100%,above:lead,below:lead,[#m.value.n. #m.value.body])}

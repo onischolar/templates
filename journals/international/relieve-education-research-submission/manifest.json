@@ -1,0 +1,130 @@
+{
+  "id": "relieve-education-research-submission",
+  "name": {
+    "en": "RELIEVE Manuscript",
+    "zh": "教育研究与评价电子期刊投稿稿"
+  },
+  "description": {
+    "en": "Research articles for RELIEVE, with Spanish–English title, abstracts and keywords and the journal’s APA 7 formatting.",
+    "zh": "适用于 RELIEVE 教育研究与评价期刊投稿稿，含西英双语摘要及 APA7 版式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Directrices para autores/as",
+    "url": "https://revistaseug.ugr.es/index.php/RELIEVE/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author metadata",
+          "zh": "作者信息"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Title translated into English.",
+        "zh": "英文题名。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Title translated into Spanish.",
+        "zh": "西班牙语题名。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Three to five words, separated by commas.",
+        "zh": "3—5个，逗号分隔。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Three to five words, separated by commas.",
+        "zh": "3—5个，逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "biography",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "biography",
+      "conflicts",
+      "ethics",
+      "data-availability"
+    ]
+  }
+}

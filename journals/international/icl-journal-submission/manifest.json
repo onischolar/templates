@@ -1,0 +1,256 @@
+{
+  "id": "icl-journal-submission",
+  "name": {
+    "en": "ICL Journal manuscript",
+    "zh": "ICL Journal 投稿稿"
+  },
+  "description": {
+    "en": "For ICL Journal constitutional-law manuscripts with numbered headings, OSCOLA footnotes and separate ethical declarations.",
+    "zh": "适用于 ICL Journal 宪法学稿，编号标题、OSCOLA脚注及独立伦理声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/icl-journal-submission/citation.csl",
+  "reference": {
+    "label": "Official ICL Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ICL/downloadAsset/ICL_ICL_Instructions%20for%20Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables",
+        "declarations",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        },
+        "declarations": {
+          "en": "Ethical and legal declarations",
+          "zh": "伦理与法律声明"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤500 words, 3–6 lower-case keywords; separate title, artwork and author-completed declaration form.",
+        "zh": "摘要≤500词，3–6小写关键词；独立题页、图件及由作者填写的声明表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Prefer under 80,000 characters including notes; usually not above 100,000. State total word count.",
+        "zh": "优先含注释8万字符以下，通常不超10万；填写总字数。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "label": {
+        "en": "Article category",
+        "zh": "稿型"
+      },
+      "setup": true,
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Editorial",
+        "Letter from the Editor",
+        "Note and Essay",
+        "Book Review"
+      ],
+      "description": {
+        "en": "Select the contribution type; book reviews require contact with the editor.",
+        "zh": "选择稿型；书评须联系编辑。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head of no more than 50 characters including spaces.",
+        "zh": "短题名最多50字符（含空格）。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      },
+      "default": "",
+      "description": {
+        "en": "Contact the editorial board in advance if including tables.",
+        "zh": "如含表格应事先联系编辑部。"
+      }
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary material",
+        "zh": "补充材料"
+      },
+      "default": "",
+      "description": {
+        "en": "Indicate whether separately submitted supplementary files are included.",
+        "zh": "填写是否含另交补充文件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "revision-letter",
+    "related-material",
+    "novelty",
+    "human-ethics",
+    "animal-ethics",
+    "funding-blind",
+    "author-contributions-blind",
+    "consultant-role",
+    "sponsor-role",
+    "employment-leadership",
+    "honorarium",
+    "patents",
+    "other-remuneration",
+    "software-availability",
+    "clinical-trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "revision-letter",
+      "related-material",
+      "novelty",
+      "human-ethics",
+      "animal-ethics",
+      "consultant-role",
+      "sponsor-role",
+      "employment-leadership",
+      "honorarium",
+      "patents",
+      "other-remuneration",
+      "software-availability",
+      "clinical-trial-registration"
+    ]
+  }
+}

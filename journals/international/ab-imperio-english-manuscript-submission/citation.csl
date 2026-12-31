@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-US">
+  <info>
+    <title>Ab Imperio (English manuscript, 2026)</title>
+    <id>https://onischolar.com/styles/ab-imperio-english-2026</id>
+    <link href="https://onischolar.com/styles/ab-imperio-english-2026" rel="self"/>
+    <link href="https://abimperio.org/en/pages/submission-format" rel="documentation"/>
+    <category citation-format="note"/>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="page" form="short"><single>P.</single><multiple>Pp.</multiple></term>
+      <term name="volume" form="short"><single>Vol.</single><multiple>Vols.</multiple></term>
+      <term name="issue" form="short"><single>No.</single><multiple>Nos.</multiple></term>
+      <term name="editor" form="short"><single>Ed.</single><multiple>Eds.</multiple></term>
+      <term name="translator" form="short"><single>Trans.</single><multiple>Trans.</multiple></term>
+    </terms>
+  </locale>
+  <macro name="editors">
+    <names variable="editor">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual"/>
+      <substitute>
+        <names variable="editor"><name and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" prefix=" (" suffix=")"/></names>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="short-author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="contextual"/>
+      <substitute><names variable="editor"><name form="short" and="text"/></names></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="day-month">
+    <date variable="issued" delimiter=" "><date-part name="month"/><date-part name="day"/></date>
+  </macro>
+  <macro name="publish">
+    <group delimiter=", ">
+      <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+      <text macro="year"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+  </macro>
+  <macro name="vol-issue">
+    <group delimiter=". ">
+      <group delimiter=" "><label variable="volume" form="short"/><text variable="volume"/></group>
+      <group delimiter=" "><label variable="issue" form="short"/><text variable="issue"/></group>
+    </group>
+  </macro>
+  <macro name="translator">
+    <names variable="translator">
+      <label form="short" suffix=" "/>
+      <name and="text" delimiter=", "/>
+    </names>
+  </macro>
+  <macro name="full">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" // "><text variable="title"/><text variable="container-title"/></group>
+          <text macro="year"/>
+          <choose><if type="article-magazine article-newspaper" match="any"><text macro="day-month"/></if></choose>
+          <text macro="vol-issue"/>
+          <text macro="pages"/>
+          <text variable="URL"/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" // ">
+            <text variable="title"/>
+            <group delimiter=". "><text macro="editors"/><text variable="container-title"/></group>
+          </group>
+          <text macro="publish"/>
+          <text macro="pages"/>
+          <text variable="URL"/>
+        </group>
+      </else-if>
+      <else-if type="thesis" match="any">
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" / "><text variable="title"/><group delimiter="; "><text variable="genre"/><group delimiter=", "><text variable="publisher"/><text macro="year"/></group></group></group>
+          <text variable="URL"/>
+        </group>
+      </else-if>
+      <else-if variable="archive" match="any">
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" // "><text variable="title"/><group delimiter=", "><text variable="archive"/><text variable="archive-place"/></group></group>
+          <text variable="archive_location"/>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else-if type="webpage post post-weblog broadcast podcast" match="any">
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" // "><text variable="title"/><text variable="container-title"/></group>
+          <text macro="year"/>
+          <text macro="day-month"/>
+          <text variable="URL"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=". ">
+          <text macro="author"/>
+          <group delimiter=" / "><text variable="title"/><text macro="translator"/></group>
+          <text macro="publish"/>
+          <text variable="URL"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <choose>
+        <if position="ibid-with-locator"><group delimiter=". "><text value="Ibid"/><text macro="locator"/></group></if>
+        <else-if position="ibid"><text value="Ibid"/></else-if>
+        <else-if position="subsequent">
+          <group delimiter=". "><text macro="short-author"/><text variable="title" form="short"/><text macro="locator"/></group>
+        </else-if>
+        <else><group delimiter=". "><text macro="full"/><text macro="locator"/></group></else>
+      </choose>
+    </layout>
+  </citation>
+  <bibliography>
+    <sort><key macro="short-author"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix="."><text macro="full"/></layout>
+  </bibliography>
+</style>

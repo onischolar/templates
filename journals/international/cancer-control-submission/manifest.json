@@ -1,0 +1,275 @@
+{
+  "id": "cancer-control-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《癌症控制》投稿稿",
+    "en": "Cancer Control Submission"
+  },
+  "description": {
+    "zh": "适用于Cancer Control原著、综述、研究方案、简报、注册报告及其他稿件。",
+    "en": "Original research, systematic reviews, protocols, registered reports, brief reports and other submissions to Cancer Control."
+  },
+  "reference": {
+    "label": "Cancer Control Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CCX"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-control-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "consent-publication",
+    "consent-publication-blind",
+    "review-registration",
+    "review-registration-blind",
+    "reporting-checklist",
+    "plain-language-title",
+    "plain-language-summary",
+    "proposed-analyses",
+    "ethics-committee-details",
+    "ethics-committee-details-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication",
+      "review-registration",
+      "ethics-committee-details"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "cover",
+        "supplement",
+        "plain-summary"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "plain-summary": {
+          "zh": "通俗摘要",
+          "en": "Plain language summary"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿、具名题页、图表、补材、通俗摘要和投稿信可单独导出；完整稿保留全部。",
+        "en": "Export main, named title, artwork, supporting material, plain summary or cover separately. Complete proof retains all."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "mini",
+        "protocol",
+        "registered-stage1",
+        "registered-stage2",
+        "brief",
+        "research-note",
+        "technical",
+        "perspective",
+        "correspondence",
+        "editorial",
+        "commentary"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "mini": {
+          "en": "Mini Review",
+          "zh": "短篇综述"
+        },
+        "protocol": {
+          "en": "Study Protocol",
+          "zh": "研究方案"
+        },
+        "registered-stage1": {
+          "en": "Registered Report Stage 1",
+          "zh": "注册报告第一阶段"
+        },
+        "registered-stage2": {
+          "en": "Registered Report Stage 2",
+          "zh": "注册报告第二阶段"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "research-note": {
+          "en": "Research Note",
+          "zh": "研究简讯"
+        },
+        "technical": {
+          "en": "Technical Note",
+          "zh": "技术报告"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial (invited)",
+          "zh": "邀约社论"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原著、系统综述、方案、注册报告、简报等结构摘要≤300词；来信摘要并入首段。",
+        "en": "Select the article type. Research, protocols and reports use structured abstracts; reviews and perspectives use unstructured abstracts."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系方式。",
+        "en": "Corresponding author telephone."
+      }
+    }
+  }
+}

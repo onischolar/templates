@@ -1,0 +1,176 @@
+{
+  "id": "south-african-family-practice-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《South African Family Practice》原著投稿稿",
+    "en": "South African Family Practice Original Research"
+  },
+  "description": {
+    "zh": "医学原著投稿稿，结构摘要、匿名与具名、独立图件。",
+    "en": "Original research with a structured abstract, named or anonymous manuscripts and independent artwork."
+  },
+  "reference": {
+    "label": "South African Family Practice — Author instructions",
+    "url": "https://safpj.co.za/index.php/safpj/pages/view/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/south-african-family-practice-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-contribution",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "disclaimer",
+    "disclaimer-blind",
+    "prior-dissemination",
+    "prior-dissemination-blind",
+    "reporting-checklist",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "cover-letter",
+      "disclaimer",
+      "prior-dissemination"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信资料",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告规范清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "zh": "具盲由匿名开关决定，图表原位，投稿信、清单另件。",
+        "en": "Anonymity independently controlled; inline artwork, separate cover and reporting checklist."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "clinical-and-translational-allergy-original-article-submission",
+  "name": {
+    "en": "Clinical and Translational Allergy original article manuscript",
+    "zh": "《Clinical and Translational Allergy》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Clinical and Translational Allergy original articles with AMA references, structured abstracts, end tables and separate graphical abstracts.",
+    "zh": "适用于《Clinical and Translational Allergy》原创论文，AMA引文、结构摘要、文末表格和独立图摘。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-and-translational-allergy-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Clinical and Translational Allergy Author Guidelines (September 2025)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20457022/homepage/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Original article: structured abstract 250 words, ≤5 keywords. Main includes end tables and legends; separate artwork and graphical abstract.",
+        "zh": "原创论文摘要250词，关键词≤5；文末表与图题，原图、图摘另交。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "legends",
+        "tables",
+        "graphical-abstract",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "appendix": {
+          "en": "Appendix",
+          "zh": "独立附录"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 50 characters; main title fewer than 100 characters.",
+        "zh": "短题少于50字符；主标题少于100字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "author-note",
+    "equal-contribution",
+    "present-address",
+    "figure-legends",
+    "graphical-abstract",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "equal-contribution",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}

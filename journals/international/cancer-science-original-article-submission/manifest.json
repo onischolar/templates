@@ -1,0 +1,448 @@
+{
+  "id": "cancer-science-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《癌症科学》原著",
+    "en": "Cancer Science Original Article"
+  },
+  "description": {
+    "zh": "适用于期刊原著研究，具名主稿及独立投稿材料。",
+    "en": "Original research with named manuscript and separate supporting documents."
+  },
+  "reference": {
+    "label": "Cancer Science — Author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13497006/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-science-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "review-response",
+    "review-response-blind",
+    "data-availability-blind",
+    "conflict-of-interest-blind",
+    "funding-blind",
+    "abbreviations",
+    "animal-studies",
+    "animal-studies-blind",
+    "supporting-information-list",
+    "practitioner-points",
+    "cover-originality",
+    "cover-authorship-confirmation",
+    "cover-novelty",
+    "cover-corresponding-rationale",
+    "cover-permissions",
+    "cover-length-justification",
+    "helsinki-compliance",
+    "helsinki-compliance-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "reporting-checklist",
+      "writing-assistance",
+      "review-response",
+      "animal-studies",
+      "helsinki-compliance",
+      "cover-originality",
+      "cover-authorship-confirmation",
+      "cover-novelty",
+      "cover-corresponding-rationale",
+      "cover-permissions",
+      "cover-length-justification"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "lead_contact"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "revision",
+        "review-response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "revision": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        },
+        "review-response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "原著图表文末；修回主稿图表另件，图题、补材清单与伦理仍保留。",
+        "en": "Original articles place displays at the end; revision uses separate display files, retaining legends, supporting list and ethics."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "animal_status": {
+      "type": "string",
+      "label": {
+        "zh": "动物研究状态",
+        "en": "Animal studies status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "registration_status": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记状态",
+        "en": "Registry status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "传真（据实填写）。",
+        "en": "Fax number for correspondence."
+      },
+      "default": ""
+    },
+    "lead_contact": {
+      "type": "string",
+      "label": {
+        "zh": "首要联络作者",
+        "en": "Lead contact"
+      },
+      "description": {
+        "zh": "首要联络作者（据实填写）。",
+        "en": "Name of the single designated lead contact."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "原稿词数",
+        "en": "Manuscript word count"
+      },
+      "description": {
+        "zh": "原稿词数（据实填写）。",
+        "en": "Actual manuscript words including title page, abstract and legends, excluding references."
+      },
+      "default": ""
+    },
+    "display_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Table and figure count"
+      },
+      "description": {
+        "zh": "图表数量（据实填写）。",
+        "en": "Actual number of tables and figures."
+      },
+      "default": ""
+    },
+    "supporting_count": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料数量",
+        "en": "Supporting information quantity"
+      },
+      "description": {
+        "zh": "补充材料数量（据实填写）。",
+        "en": "Actual quantity of supporting files."
+      },
+      "default": ""
+    },
+    "subject_category": {
+      "type": "string",
+      "label": {
+        "zh": "主题分类",
+        "en": "Subject category"
+      },
+      "description": {
+        "zh": "主题分类（据实填写）。",
+        "en": "One of the listed journal subject categories; used on the covering letter."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "Basic and Clinical Immunology",
+        "Carcinogenesis",
+        "Cell, Molecular, and Stem Cell Biology",
+        "Clinical Research",
+        "Drug Discovery and Delivery",
+        "Epidemiology and Prevention",
+        "Genetics, Genomics, and Proteomics",
+        "Inflammation and Virology",
+        "Pathology"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "Basic and Clinical Immunology": {
+          "zh": "基础与临床免疫学",
+          "en": "Basic and Clinical Immunology"
+        },
+        "Carcinogenesis": {
+          "zh": "致癌作用",
+          "en": "Carcinogenesis"
+        },
+        "Cell, Molecular, and Stem Cell Biology": {
+          "zh": "细胞、分子及干细胞生物学",
+          "en": "Cell, Molecular, and Stem Cell Biology"
+        },
+        "Clinical Research": {
+          "zh": "临床研究",
+          "en": "Clinical Research"
+        },
+        "Drug Discovery and Delivery": {
+          "zh": "药物发现与递送",
+          "en": "Drug Discovery and Delivery"
+        },
+        "Epidemiology and Prevention": {
+          "zh": "流行病学及预防",
+          "en": "Epidemiology and Prevention"
+        },
+        "Genetics, Genomics, and Proteomics": {
+          "zh": "遗传学、基因组及蛋白质组学",
+          "en": "Genetics, Genomics, and Proteomics"
+        },
+        "Inflammation and Virology": {
+          "zh": "炎症与病毒学",
+          "en": "Inflammation and Virology"
+        },
+        "Pathology": {
+          "zh": "病理学",
+          "en": "Pathology"
+        }
+      }
+    }
+  }
+}

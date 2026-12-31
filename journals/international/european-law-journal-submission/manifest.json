@@ -1,0 +1,126 @@
+{
+  "id": "european-law-journal-submission",
+  "name": {
+    "en": "European Law Journal manuscript",
+    "zh": "欧洲法律期刊投稿稿"
+  },
+  "description": {
+    "en": "European Law Journal research articles with double spacing, author–date references, separate legal texts and cases, endnotes, and artwork files.",
+    "zh": "适用于《欧洲法律期刊》研究稿，双倍行距、著者年引文、独立法律文本与案例栏、尾注和图表文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-law-journal-submission/citation.csl",
+  "reference": {
+    "label": "European Law Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680386/homepage/ForAuthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "description": {
+        "en": "Main file includes tables after references and figure captions; figures, appendices and supporting information can be exported separately.",
+        "zh": "主稿文献后排表格与图题；图件、附录与补充材料可另导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Typical length 10,000 words including abstract, excluding references.",
+        "zh": "通常10000词，含摘要、不含参考文献。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "legal-texts",
+    "case-laws",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "biography",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "biography"
+    ]
+  }
+}

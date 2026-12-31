@@ -1,0 +1,183 @@
+{
+  "id": "industrial-and-organizational-psychology-submission",
+  "name": {
+    "zh": "《工业与组织心理学》投稿稿",
+    "en": "Industrial and Organizational Psychology"
+  },
+  "description": {
+    "zh": "适用于 Industrial and Organizational Psychology: Perspectives on Science and Practice 的焦点论文及同行评论，独立具名题页与 APA 参考文献。",
+    "en": "Focal articles and peer commentaries for Industrial and Organizational Psychology: Perspectives on Science and Practice, with separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Industrial and Organizational Psychology Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/industrial-and-organizational-psychology/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title",
+        "tables",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title page and declarations"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文与图表；独立题页含作者联系资料和利益声明。",
+        "en": "Main manuscript keeps text and displays; separate title page includes author contacts and competing-interest disclosure."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicting interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "自填声明",
+          "en": "Written statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "无冲突时选择无冲突；有冲突填对应声明。",
+        "en": "Select None only if no author has a conflict; otherwise use the written statement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "focal",
+        "commentary"
+      ],
+      "optionLabels": {
+        "focal": {
+          "zh": "焦点论文",
+          "en": "Focal article"
+        },
+        "commentary": {
+          "zh": "同行评论",
+          "en": "Peer commentary"
+        }
+      },
+      "default": "focal",
+      "setup": true,
+      "description": {
+        "zh": "焦点论文含摘要；同行评论不排摘要，须针对当次焦点论文。",
+        "en": "Focal articles include an abstract; peer commentaries omit abstracts and respond to the designated focal article."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "consent-methods",
+    "consent-methods-blind",
+    "preregistration",
+    "preregistration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-methods",
+      "consent-methods",
+      "preregistration"
+    ]
+  },
+  "requires": "0.18.4"
+}

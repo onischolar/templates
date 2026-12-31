@@ -1,0 +1,163 @@
+{
+  "id": "kolner-zeitschrift-fur-soziologie-und-sozialpsychologie-submission",
+  "name": {
+    "en": "Kölner Zeitschrift für Soziologie und Sozialpsychologie submission",
+    "zh": "《科隆社会学与社会心理学杂志》投稿稿"
+  },
+  "description": {
+    "en": "KZfSS research manuscripts in German or English, with bilingual abstracts, keywords and separate title page and artwork files.",
+    "zh": "适用于 KZfSS 德文或英文研究稿，支持双语摘要、关键词及独立题名页和图表文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "de",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/kolner-zeitschrift-fur-soziologie-und-sozialpsychologie-submission/references.csl",
+  "reference": {
+    "label": "KZfSS Konventionen für die Einreichung von Manuskripten (März 2026)",
+    "url": "https://kzfss.uni-koeln.de/de/autorenhinweise/manuskripte"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "abstract",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "abstract": {
+          "en": "Bilingual abstracts",
+          "zh": "双语摘要文件"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Peer review: separate named title page and anonymized manuscript, abstracts and artwork.",
+        "zh": "匿名审稿时分别导出具名题名页、匿名主稿、摘要和图表。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English title accompanying the English abstract.",
+        "zh": "英文摘要对应的题名。"
+      }
+    },
+    "title_de": {
+      "type": "string",
+      "label": {
+        "en": "German title",
+        "zh": "德文题名"
+      },
+      "description": {
+        "en": "German title accompanying the German abstract.",
+        "zh": "德文摘要对应的题名。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "description": {
+        "en": "Five English terms not already included in the title.",
+        "zh": "题名之外的五个英文关键词。"
+      }
+    },
+    "keywords_de": {
+      "type": "string",
+      "label": {
+        "en": "German keywords",
+        "zh": "德文关键词"
+      },
+      "description": {
+        "en": "Five German terms not already included in the title.",
+        "zh": "题名之外的五个德文关键词。"
+      }
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "en": "Character count",
+        "zh": "字符数"
+      },
+      "description": {
+        "en": "Characters including spaces, maximum 70,000.",
+        "zh": "含空格的字符总数，至多70,000。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Document word count, if available.",
+        "zh": "文档统计的词数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-de",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ai-declaration",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

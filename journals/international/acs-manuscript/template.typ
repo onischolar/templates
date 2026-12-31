@@ -222,7 +222,9 @@
       ai
     }
   }
-  if named and "funding" in slots {heading[Funding];slots.at("funding")}
+  for (key, label, filled) in (("funding", [Funding], "funding" in slots), ("author-contributions", [Author Contributions], has(s("author-contributions")))) {
+    if named and filled {heading(label); s(key)}
+  }
   if part == "main" and (
     slots.at("supplementary-information", default: none) not in (none, [], [ ]) or
     slots.at("supporting-information", default: none) not in (none, [], [ ])

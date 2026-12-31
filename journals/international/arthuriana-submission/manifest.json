@@ -1,0 +1,129 @@
+{
+  "id": "arthuriana-submission",
+  "name": {
+    "en": "Arthuriana manuscript",
+    "zh": "Arthuriana 投稿稿"
+  },
+  "description": {
+    "en": "Arthuriana initial and accepted articles, 12-point double-spaced text, house-style footnotes and separate illustrations.",
+    "zh": "适用于 Arthuriana 初投与接收稿，12磅双倍行距、特定脚注引文及独立插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arthuriana-submission/citation.csl",
+  "reference": {
+    "label": "Arthuriana Style Guide (November 2024)",
+    "url": "https://www.arthuriana.com/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "production",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "production": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        }
+      },
+      "description": {
+        "en": "Enable anonymous review for initial articles. Accepted copy needs a ≤50-word abstract, biography and original JPEG images with permissions.",
+        "zh": "初投启用匿名；接收稿需≤50词摘要、简介与具许可的JPEG原图。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "editorial-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "biography",
+      "editorial-note"
+    ]
+  }
+}

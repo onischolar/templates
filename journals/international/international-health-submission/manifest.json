@@ -1,0 +1,281 @@
+{
+  "id": "international-health-submission",
+  "name": {
+    "zh": "《国际卫生》投稿稿",
+    "en": "International Health Submission"
+  },
+  "description": {
+    "zh": "适用于 International Health 原创论文、短讯、综述、评论及实地经验稿件。",
+    "en": "Research, short communications, reviews, commentaries, and Lessons from the Field for International Health."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-health-submission/citation.csl",
+  "reference": {
+    "label": "International Health — Author guidelines",
+    "url": "https://academic.oup.com/INTHEALTH/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "tables",
+        "figures",
+        "boxes",
+        "graphical",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "boxes": {
+          "zh": "独立文框",
+          "en": "Text boxes"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary data"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含题名页、摘要、正文、引文和图题；图表另交。",
+        "en": "Main includes title page, abstract, text, references and legends; export tables and figures separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short",
+        "review",
+        "systematic",
+        "commentary",
+        "field",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "short": {
+          "zh": "短讯",
+          "en": "Short Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "field": {
+          "zh": "实地经验",
+          "en": "Lessons from the Field"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原创/短讯用结构摘要，综述/评论用非结构摘要。",
+        "en": "Original and Short Communication use structured abstracts; reviews and commentaries use unstructured abstracts."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整地址。",
+        "en": "Full address of the corresponding author."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of corresponding author."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无/不需要",
+          "en": "None / not required"
+        }
+      },
+      "setup": false,
+      "description": {
+        "zh": "如确无相关事项选「无」，有则在对应栏目填写。",
+        "en": "Select None only if applicable; otherwise provide the statement in the corresponding section."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无/不需要",
+          "en": "None / not required"
+        }
+      },
+      "setup": false,
+      "description": {
+        "zh": "如确无相关事项选「无」，有则在对应栏目填写。",
+        "en": "Select None only if applicable; otherwise provide the statement in the corresponding section."
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批状态",
+        "en": "Ethical approval status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无/不需要",
+          "en": "None / not required"
+        }
+      },
+      "setup": false,
+      "description": {
+        "zh": "如确无相关事项选「无」，有则在对应栏目填写。",
+        "en": "Select None only if applicable; otherwise provide the statement in the corresponding section."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "accession-numbers",
+    "body",
+    "appendix",
+    "author-disclaimers",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ethics",
+    "data-availability",
+    "consent-publication",
+    "bibliography",
+    "tables",
+    "text-boxes",
+    "figure-legends",
+    "figures",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-disclaimers",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "data-availability",
+      "consent-publication",
+      "cover-letter",
+      "contact-details",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

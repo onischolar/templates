@@ -1,0 +1,107 @@
+{
+  "id": "pastoralism-research-policy-practice-submission",
+  "name": {
+    "en": "Pastoralism: Research, Policy and Practice Manuscript",
+    "zh": "牧业研究、政策与实践投稿稿"
+  },
+  "description": {
+    "en": "Pastoralism research articles with the current Frontiers Partnerships author–date style, numbered manuscript and end-position tables and figure captions.",
+    "zh": "适用于牧业研究、政策与实践期刊投稿，含当前Frontiers合作出版引文、行号和文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "frontiers",
+  "reference": {
+    "label": "Pastoralism Author Guidelines",
+    "url": "https://www.frontierspartnerships.org/journals/pastoralism-research-policy-and-practice/for-authors/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main text, footnotes and citations only.",
+        "zh": "仅正文、脚注和文内引文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-captions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "ai-use",
+    "ai-use-blind",
+    "abbreviations",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "ai-use"
+    ]
+  }
+}

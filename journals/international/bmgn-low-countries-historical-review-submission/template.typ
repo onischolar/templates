@@ -123,8 +123,8 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Table #n here\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[\[Illustration #n here\]]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Table #n here\] #if p!=none and p.title!=none{p.title}else if f.caption!=none{f.caption.body}]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[\[Figure #n here\] #if p!=none and p.title!=none{p.title}else if f.caption!=none{f.caption.body}]))}
 
         }
       }else if not source-only{f}
@@ -169,8 +169,20 @@
       if r.footnotes!=none{r.footnotes}
     }
   }
-  let main-text()={s("body");appendix();s("figures");s("tables")}
-  let title-block()={if named and (present("acknowledgements") or present("funding")) and mode in ("manuscript","revised","complete"){title(t:[#meta.title#footnote[#s("acknowledgements") #if present("acknowledgements") and present("funding"){parbreak()} #s("funding")]])}else{title()};if has(g("word_count")){block([Word count: #g("word_count")])}}
+  let main-text()={
+    let body=s("body")
+    let pieces=if has(body){body.at("children",default:(body,))}else{()}
+    let first=pieces.position(h=>h.func()==heading)
+    let note=named and (present("acknowledgements") or present("funding")) and mode in ("manuscript","revised","complete")
+    let thanks()={s("acknowledgements");if present("acknowledgements") and present("funding"){parbreak()};s("funding")}
+    if note and first!=none{
+      pieces.slice(0,first).join()
+      {show heading:h=>block(width:100%,above:paragraph-gap,below:paragraph-gap,sticky:true,[#h.body#footnote(thanks())]);pieces.at(first)}
+      pieces.slice(first+1).join()
+    }else{body;if note{section("Acknowledgements","acknowledgements");section("Funding","funding")}}
+    appendix();s("figures");s("tables")
+  }
+  let title-block()={title();if has(g("word_count")){block([Word count: #g("word_count")])}}
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
   let abstracts()={section("Abstract","abstract");section("Samenvatting","abstract-nl");if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}}
   let captions()={deferred(image,captions-only:true);section("Additional illustration captions","figure-legends")}
@@ -180,12 +192,12 @@
     if mode=="tables"{deferred(table);section("Table notes","table-legends")}
     else if mode=="captions"{captions();if not meta.is_blind{section("Permissions","permissions")}}
     else{deferred(image,artwork:true)}
-  }else if mode=="title"{if named{identity()};title-block();coi();if named{section("Biography","biography");section("Acknowledgements","acknowledgements");section("Funding","funding")}}
+  }else if mode=="title"{title-block();if named{identity()};coi();if named{section("Biography","biography");section("Acknowledgements","acknowledgements");section("Funding","funding")}}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");s("supplementary");section("Transcripts","transcripts")}
   else if mode=="cover"{if named{section("Cover letter","cover-letter")}}
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
   else{
-    if named{identity()};title-block();abstracts()
+    title-block();if named{identity()};abstracts()
     if mode=="complete"{main-text()}else{capture(main-text(),tables:true)}
     section("Multimedia excerpts","multimedia")
     if named{coi();section("AI disclosure","ai-use");section("Biography","biography")}

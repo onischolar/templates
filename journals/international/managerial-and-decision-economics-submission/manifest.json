@@ -1,0 +1,123 @@
+{
+  "id": "managerial-and-decision-economics-submission",
+  "name": {
+    "en": "Managerial and Decision Economics submission",
+    "zh": "《管理与决策经济学》投稿稿"
+  },
+  "description": {
+    "en": "Managerial and Decision Economics manuscripts, with APA 6 references, separate author details, and end-of-manuscript tables.",
+    "zh": "适用于《管理与决策经济学》投稿，APA第六版、独立作者材料和文末表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Managerial and Decision Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991468/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information (supplemental file)",
+          "zh": "作者信息附页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图片"
+        },
+        "cover": {
+          "en": "Title-only page",
+          "zh": "匿名题页"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words. Main manuscript includes tables at end; figures and author details are separate.",
+        "zh": "摘要最多250词，主稿表格置文末；图片和作者信息另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short form of the full title.",
+        "zh": "题名的简短形式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "consent",
+    "permissions",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "consent",
+      "permissions",
+      "trial-registration"
+    ]
+  }
+}

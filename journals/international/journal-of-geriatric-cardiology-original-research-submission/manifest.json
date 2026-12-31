@@ -1,0 +1,243 @@
+{
+  "id": "journal-of-geriatric-cardiology-original-research-submission",
+  "name": {
+    "en": "Journal of Geriatric Cardiology Research Manuscript",
+    "zh": "《老年心脏病学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research article manuscript for the Journal of Geriatric Cardiology, with the required A4 layout, double spacing and numerical citations.",
+    "zh": "适用于《老年心脏病学杂志》研究论文投稿，A4指定版心、双倍行距和顺序编码引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-geriatric-cardiology-original-research-submission/references.csl",
+  "reference": {
+    "label": "Journal of Geriatric Cardiology Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1561602341696352258&issn=1671-5411"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址，包括国家。",
+        "en": "Full postal address including country."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Research abstract ≥250 words; 4–6 keywords; main includes end tables and legends; figures and supplementary material are separate.",
+        "zh": "研究摘要≥250词，关键词4–6个；主稿含文末表和图题，图及补材另交。"
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码，含国家区号。",
+        "en": "Telephone number of the corresponding author, with country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Number of tables; enter 0 if none.",
+        "zh": "表数；没有填0。"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Number of figures; enter 0 if none.",
+        "zh": "图数；没有填0。"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title, no more than 45 characters.",
+        "zh": "短题名，不超过45字符。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "statistics",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

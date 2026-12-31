@@ -7,7 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("manuscript","complete","title","cover","response")
+  let named=not meta.is_blind and mode in ("manuscript","complete","title","cover","response","biography")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
@@ -189,6 +189,7 @@
     else{deferred(image,artwork:true)}
   }else if mode=="title"{title-block();identity();coi();if named{section("Acknowledgments","acknowledgements");section("Funding","funding")}}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");s("supplementary");notes()}
+  else if mode=="biography"{if named{title(t:[Author biography]);identity();s("author-biography")}}
   else if mode=="cover"{if named{section("Cover letter","cover-letter")}}
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
   else{
@@ -197,7 +198,7 @@
     capture(main-text(),tables:true)
     if named{coi();section("Acknowledgments","acknowledgements");section("Funding","funding");section("AI disclosure","ai-use")}
     else{coi();section("AI disclosure","ai-use-blind")}
-    if mode=="complete"{section("Supplementary material","supplement");s("supplementary");if named{section("Cover letter","cover-letter");section("Response to reviewers","reviewer-response")}}
+    if mode=="complete"{section("Supplementary material","supplement");s("supplementary");if named{section("Author biography","author-biography");section("Cover letter","cover-letter");section("Response to reviewers","reviewer-response")}}
     else if present("supplement") or present("supplementary"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
     notes()
     if mode=="complete"{refs();captions();deferred(image,artwork:true);deferred(table);section("Table notes","table-legends");if named{section("Permissions","permissions")}}

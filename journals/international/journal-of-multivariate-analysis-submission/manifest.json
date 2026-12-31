@@ -1,0 +1,157 @@
+{
+  "id": "journal-of-multivariate-analysis-submission",
+  "name": {
+    "zh": "《多元分析杂志》投稿稿",
+    "en": "Journal of Multivariate Analysis"
+  },
+  "description": {
+    "zh": "适用于《多元分析杂志》研究论文，采用编辑部现行单栏版式。",
+    "en": "Research manuscripts for the Journal of Multivariate Analysis, using the editor-approved single-column format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-multivariate-analysis-submission/references.csl",
+  "reference": {
+    "label": "JMVA editor-approved template (December 2026)",
+    "url": "https://jmva-home.github.io/templates/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "highlights",
+        "supplement",
+        "figures"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "description": {
+        "zh": "亮点、补材及原始图件另交；重要定理与证明须在正文或附录。",
+        "en": "Export highlights and supplement separately. Put substantive proofs in the main text or appendices; upload original artwork."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉用短题名。",
+        "en": "Short manuscript title for the running head."
+      },
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "页脚用作者姓氏简称。",
+        "en": "Short author attribution for the running footer."
+      },
+      "default": ""
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要分类号",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 主要分类号，如 62H12。",
+        "en": "Primary MSC 2020 codes, e.g. 62H12."
+      },
+      "default": ""
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要分类号",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 次要分类号，如 62F12。",
+        "en": "Secondary MSC 2020 codes, e.g. 62F12."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Complete postal address of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "corresponding_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "journal-of-neuroradiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Neuroradiology Submission",
+    "zh": "《神经放射学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, technical notes, reviews, editorials, letters and neuro-interventional video manuscripts.",
+    "zh": "适用于原著、技术短文、综述、社论、来信及神经介入视频投稿。"
+  },
+  "reference": {
+    "label": "Journal of Neuroradiology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-neuroradiology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-neuroradiology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract",
+    "group-members",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-role",
+    "funding-role-blind",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "video-legends",
+    "contributors",
+    "contributors-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "group-members",
+      "consent-publication",
+      "funding-role",
+      "contributors"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_name",
+      "no_funding"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Export main manuscript, title page, artwork, captions, highlights, graphical abstract, supplement, cover or complete copy.",
+        "zh": "可导主稿、题页、图表、图题、亮点、图文摘要、补材、投稿信或完整稿。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "technical",
+        "review",
+        "editorial",
+        "letter",
+        "video"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "technical": {
+          "en": "Technical Note",
+          "zh": "技术短文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "video": {
+          "en": "Neuro-Interventional Video",
+          "zh": "神经介入视频"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original: structured abstract≤300 words; technical≤100; review/video≤200; letter no abstract or headings.",
+        "zh": "原著结构摘要≤300词；技术短文≤100；综述、视频≤200；来信不设摘要或标题。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Group or consortium",
+        "zh": "协作组名称"
+      },
+      "default": "",
+      "description": {
+        "en": "Named author group, if applicable, e.g. ABC Vaccine Consortium.",
+        "zh": "适用时填写合作作者组名称。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the research received no funding.",
+        "zh": "确无资助时勾选。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Consecutive line numbering is required for peer review; switch off for a reading copy.",
+        "zh": "审稿须连续行号；阅读稿可关闭。"
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "visceral-medicine-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《内脏医学》研究论文投稿稿",
+    "en": "Visceral Medicine Research Article"
+  },
+  "description": {
+    "zh": "适用新Oxford投稿的研究论文，题名页、结构式摘要、声明、原位图和独立补材。",
+    "en": "Research Articles for Oxford submission, with title page, structured abstract, declarations and independent artwork."
+  },
+  "reference": {
+    "label": "Visceral Medicine — Author Guidelines",
+    "url": "https://academic.oup.com/vis/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/visceral-medicine-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-degrees",
+    "equal-contribution",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-presentations",
+    "cover-conflicts",
+    "cover-ai",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "funding-role",
+    "funding-role-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-degrees",
+      "equal-contribution",
+      "ethics",
+      "consent",
+      "conflict-of-interest",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-disclosure",
+      "cover-presentations",
+      "cover-conflicts",
+      "cover-ai",
+      "cover-letter",
+      "clinical-registration",
+      "funding-role"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "初稿含原位图及文末表，独立图表和补材可导出；投稿信单件。",
+        "en": "Initial manuscript includes inline figures and end tables; independent artwork, supplement and cover are available."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "需要时填写实际短题。",
+        "en": "Supply the short title if applicable."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助声明",
+        "en": "Funding declaration"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "No funding (confirmed)"
+        }
+      },
+      "description": {
+        "zh": "仅实际无资助时选择确认无；否则填资助说明。",
+        "en": "Select No funding only when confirmed; otherwise supply funding details."
+      }
+    }
+  }
+}

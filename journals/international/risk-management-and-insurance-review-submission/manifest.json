@@ -1,0 +1,170 @@
+{
+  "id": "risk-management-and-insurance-review-submission",
+  "name": {
+    "en": "Risk Management and Insurance Review submission",
+    "zh": "《风险管理与保险评论》投稿稿"
+  },
+  "description": {
+    "en": "Risk Management and Insurance Review Feature Articles, Perspectives and Data Insights, with separate author page and APA references.",
+    "zh": "适用于《风险管理与保险评论》的专题研究、观点与数据洞察稿，含独立作者页和 APA 引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Risk Management and Insurance Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15406296/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Review manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Separate post-acceptance supplement",
+          "zh": "录用后独立补材"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Export anonymous main separately from the author page. Data Insights manuscripts must not exceed 2,000 words.",
+        "zh": "主稿与具名作者页分开导出；数据洞察稿至多2000词。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "provided",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter declaration",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "provided",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "default": "Feature Article",
+      "options": [
+        "Feature Article",
+        "Perspectives",
+        "Data Insights"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Data Insights: up to 2,000 words, with key findings stated in the opening paragraphs.",
+        "zh": "数据洞察稿至多2000词，开篇突出主要发现。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal and contact details of the corresponding author.",
+        "zh": "通讯作者完整邮寄地址与联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ai-declaration",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "conflict_status",
+      "funding_status",
+      "correspondence_address"
+    ]
+  }
+}

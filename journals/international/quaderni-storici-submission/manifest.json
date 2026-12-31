@@ -1,0 +1,188 @@
+{
+  "id": "quaderni-storici-submission",
+  "name": {
+    "en": "Quaderni storici manuscript",
+    "zh": "《Quaderni storici》投稿稿"
+  },
+  "description": {
+    "en": "Quaderni storici initial research manuscript, with English title/abstract, keywords and history-style numbered notes.",
+    "zh": "适用于《Quaderni storici》研究初投稿，英文题名摘要、关键词和历史学编号注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "it",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quaderni-storici-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Quaderni storici author instructions",
+    "url": "https://www.rivisteweb.it/issn/0301-6307/informazioni"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Initial article ≤75,000 characters incl. spaces; English abstract ≤150 words with translated title, 3–5 keywords.",
+        "zh": "初稿≤75000字符（含空格）；英文摘要≤150词及译题、3–5英文关键词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "default": ""
+    },
+    "note_position": {
+      "type": "string",
+      "label": {
+        "en": "Note position",
+        "zh": "注的位置"
+      },
+      "default": "endnotes",
+      "options": [
+        "endnotes",
+        "footnotes"
+      ],
+      "optionLabels": {
+        "endnotes": {
+          "en": "Endnotes",
+          "zh": "尾注"
+        },
+        "footnotes": {
+          "en": "Footnotes",
+          "zh": "脚注"
+        }
+      },
+      "description": {
+        "en": "Initial formatting is flexible; published articles use endnotes. Select footnotes if preferred for the draft.",
+        "zh": "初投格式自由；成刊采用尾注，起草可选择脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-en",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources",
+    "manuscript-sources",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "biography"
+    ]
+  }
+}

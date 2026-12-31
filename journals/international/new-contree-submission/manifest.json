@@ -1,0 +1,159 @@
+{
+  "id": "new-contree-submission",
+  "name": {
+    "en": "New Contree manuscript",
+    "zh": "New Contree 投稿稿"
+  },
+  "description": {
+    "en": "New Contree research articles with 1.5-spaced text, continuous line numbers, Contribution abstract and Chicago notes and references.",
+    "zh": "适用于 New Contree 研究稿，1.5倍行距、连续行号、Contribution摘要与Chicago注和书目。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "New Contree Submission Guidelines",
+    "url": "https://newcontree.org.za/index.php/nc/pages/view/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Enable anonymous review. Submit the signed AOSIS cover form and applicable ethics/waiver documentation separately.",
+        "zh": "启用匿名；签字AOSIS投稿表及适用伦理审批或豁免文件另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Original research 5,000–9,000 words excluding abstract, figures, tables and references; title ≤95 characters; abstract ≤250 words.",
+        "zh": "原著5000–9000词不含摘要图表文献；题≤95字符，摘要≤250词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Required for submission; keep enabled for the manuscript.",
+        "zh": "投稿主稿要求连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-contribution",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "disclaimer",
+    "disclaimer-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "disclaimer"
+    ]
+  }
+}

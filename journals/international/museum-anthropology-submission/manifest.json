@@ -1,0 +1,126 @@
+{
+  "id": "museum-anthropology-submission",
+  "name": {
+    "en": "Museum Anthropology submission",
+    "zh": "博物馆人类学投稿稿"
+  },
+  "description": {
+    "en": "Manuscript for Museum Anthropology.",
+    "zh": "适用于博物馆人类学的投稿稿件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Museum Anthropology author guidelines",
+    "url": "https://anthrosource.onlinelibrary.wiley.com/hub/journal/15481379/about/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary materials",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript portion. The anonymous switch controls names and private information.",
+        "zh": "选择导出部分；匿名开关仅控制署名及私有内容。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title of fewer than 40 characters.",
+        "zh": "少于40个字符的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "biography",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "data-availability",
+      "biography",
+      "contact-details",
+      "present-address",
+      "consent",
+      "permissions"
+    ]
+  }
+}

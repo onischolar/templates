@@ -1,0 +1,156 @@
+{
+  "id": "journal-of-archaeological-science-reports-submission",
+  "name": {
+    "zh": "《考古科学杂志：报告》投稿稿",
+    "en": "Journal of Archaeological Science: Reports – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Archaeological Science: Reports 研究稿、短通讯和综述，单栏审稿行号及独立Highlights。",
+    "en": "For JAS: Reports research articles, short communications and reviews, with numbered single-column manuscript and separate highlights."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of Archaeological Science: Reports – Co-Editor-in-Chief Author Guide",
+    "url": "https://www.elleryfrahm.com/jasrep"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "highlights",
+        "graphical-abstract",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting materials"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿带必需行号；完整核对稿合并各分件，单独导出时不带行号。",
+        "en": "The manuscript includes mandatory line numbers. The combined checking copy and separate files are unnumbered by line."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "研究稿通常5000–8000词，不含摘要、图题、亮点和参考文献。",
+        "en": "Research articles usually 5,000–8,000 words, excluding abstract, captions, highlights and references."
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "作者确认不存在相关利益冲突后勾选。",
+        "en": "Select only if all authors have confirmed no conflicts."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-note",
+    "notes",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "ai-methods",
+      "ethics",
+      "data-availability",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

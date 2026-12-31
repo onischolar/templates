@@ -1,0 +1,266 @@
+{
+  "id": "nutrition-and-dietetics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "name": {
+    "en": "Nutrition & Dietetics Submission",
+    "zh": "《营养与膳食学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, systematic reviews, position papers and letters for Nutrition & Dietetics.",
+    "zh": "适用于《营养与膳食学》原著、综述、立场文件及来信。"
+  },
+  "reference": {
+    "label": "Nutrition & Dietetics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17470080/homepage/ForAuthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nutrition-and-dietetics-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "reporting-compliance",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications",
+      "no_funding"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初稿"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial manuscript includes end figures/tables; revision has separate graphics/tables. Appendices and supporting information are separate.",
+        "zh": "初稿含文末图表；修订稿图表独立，附录与补材单独导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "position",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "position": {
+          "en": "Position Paper",
+          "zh": "立场文件"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research 4,000 words (qualitative 5,000); review and position 5,000; letters 800. Structured abstract except letters.",
+        "zh": "原著4000词（定性研究5000词），综述及立场文件5000词，来信800词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Word count excluding the title page, figures and tables.",
+        "zh": "不含题页、图表的字数。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "不满40个字符。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List each author’s highest degree and credential, e.g. Ana Silva, PhD, APD.",
+        "zh": "逐位填写最高学历及专业资格。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Keep enabled for submission.",
+        "zh": "投稿稿保留连续行号。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the work received no funding.",
+        "zh": "确无资助时勾选。"
+      }
+    }
+  }
+}

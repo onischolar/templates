@@ -1,0 +1,131 @@
+{
+  "id": "international-journal-of-historical-archaeology-submission",
+  "name": {
+    "en": "International Journal of Historical Archaeology submission",
+    "zh": "《国际历史考古学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Historical archaeology research manuscripts, with separate figures and tables.",
+    "zh": "适用于《国际历史考古学杂志》研究论文，含独立图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-historical-archaeology-submission/citation.csl",
+  "reference": {
+    "label": "IJHA Instructions to Contributors 2022",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/10761_IJHA%20Instructions%20to%20Contributors%202022%20%28EM%29%202.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary materials",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Abstract 50–100 words; 4–5 keywords. Review manuscript has separate tables and figures.",
+        "zh": "摘要50–100词，关键词4–5个；审稿正文另交图表。"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美式信纸"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "biography",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "data-availability",
+      "biography",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

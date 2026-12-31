@@ -1,0 +1,264 @@
+{
+  "id": "japanese-journal-of-radiology-research-submission",
+  "name": {
+    "en": "Japanese Journal of Radiology Research Manuscript",
+    "zh": "《日本放射学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original articles, technical notes and reviews for the Japanese Journal of Radiology, including separate tables and illustrations.",
+    "zh": "适用于《日本放射学杂志》原著、技术札记和综述，含独立表格及图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/japanese-journal-of-radiology-research-submission/references.csl",
+  "reference": {
+    "label": "Japanese Journal of Radiology — Author Submission Checklist (2024-03)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11604_JJR_Checklist_202403_final.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址，包括国家。",
+        "en": "Full postal address including country."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main contains declarations, references, end tables and figure legends. Separate illustrations, secondary abstract and supplements.",
+        "zh": "主稿含声明、参考文献、文末表和图题；可另导图件、第二摘要和补材。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter",
+        "secondary-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "secondary-abstract": {
+          "en": "Secondary abstract",
+          "zh": "第二摘要"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码，含国家区号。",
+        "en": "Telephone number of the corresponding author, with country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text word count excluding references.",
+        "zh": "正文词数，不含参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original article",
+      "setup": true,
+      "options": [
+        "Original article",
+        "Technical note",
+        "Review",
+        "Mini review",
+        "Pictorial essay"
+      ],
+      "optionLabels": {
+        "Original article": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "Technical note": {
+          "en": "Technical note",
+          "zh": "技术札记"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Mini review": {
+          "en": "Mini review",
+          "zh": "短综述"
+        },
+        "Pictorial essay": {
+          "en": "Pictorial essay",
+          "zh": "图示论文"
+        }
+      },
+      "description": {
+        "en": "Original/technical: headings Purpose, Materials and methods, Results, Conclusion; reviews/pictorial: unstructured, ≤300 words.",
+        "zh": "原著、技术札记四段结构式摘要，综述和图示论文非结构式，均≤300词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "secondary-abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

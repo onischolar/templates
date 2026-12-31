@@ -1,0 +1,201 @@
+{
+  "id": "mcgill-journal-of-law-and-health-submission",
+  "name": {
+    "en": "McGill Journal of Law and Health manuscript",
+    "zh": "麦吉尔法律与健康期刊投稿稿"
+  },
+  "description": {
+    "en": "English-language McGill Journal of Law and Health manuscripts, with a bilingual abstract, table of contents and McGill Guide 10 footnotes.",
+    "zh": "适用于《麦吉尔法律与健康期刊》英文研究稿，双语摘要、目录及《加拿大统一法律引注指南》第10版脚注。"
+  },
+  "category": "journal",
+  "lang": "en-CA",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mcgill-journal-of-law-and-health-submission/citation.csl",
+  "reference": {
+    "label": "MJLH Submission Guidelines for Authors (2023)",
+    "url": "https://mjlh.mcgill.ca/wp-content/uploads/2023/11/mjlh-submissions-guidelines-updated-2023.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-copy": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes the title page. Use title page alone, separate cover letter or supplementary material as needed.",
+        "zh": "主稿含题页，也可单独导出题页、投稿信或补充材料。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Including footnotes: research articles 10,000–25,000 words; case comments 5,000–10,000; other work 5,000–25,000.",
+        "zh": "含脚注：研究论文1万至2.5万词；判例评论5000至1万；其他5千至2.5万。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "case",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Academic article",
+          "zh": "学术论文"
+        },
+        "case": {
+          "en": "Case comment",
+          "zh": "判例评论"
+        },
+        "other": {
+          "en": "Other scholarly work",
+          "zh": "其他学术成果"
+        }
+      },
+      "setup": true
+    },
+    "abstract_fr": {
+      "type": "string",
+      "label": {
+        "en": "French abstract",
+        "zh": "法语摘要"
+      },
+      "description": {
+        "en": "French translation of the 200–300-word abstract (if possible).",
+        "zh": "如可提供，填写200–300词英文摘要的法语译文。"
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Advanced degrees",
+        "zh": "高级学位"
+      },
+      "description": {
+        "en": "List author degrees in byline order; e.g. Jane Smith, JD, PhD; Alex Doe, LLM.",
+        "zh": "按署名顺序列作者学位，例如 Jane Smith, JD, PhD。"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict declaration",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "en": "Select No conflicts only if applicable; otherwise enter the declaration in Competing interests.",
+        "zh": "确无冲突时选择无冲突，否则在利益冲突栏目填写声明。"
+      },
+      "default": "declaration",
+      "options": [
+        "declaration",
+        "none"
+      ],
+      "optionLabels": {
+        "declaration": {
+          "en": "Author declaration",
+          "zh": "作者填写"
+        },
+        "none": {
+          "en": "No conflicts",
+          "zh": "无冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.19.0",
+  "class": "article"
+}

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" page-range-format="chicago" demote-non-dropping-particle="sort-only" default-locale="en-GB">
   <info>
     <title>China Information — current house style</title>
@@ -376,6 +376,11 @@
           <date-part name="year"/>
         </date>
       </else-if>
+      <else-if type="paper-conference" match="all" variable="container-title">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      <text variable="publisher"/><text variable="page"/></else-if>
       <else-if type="paper-conference" match="any">
         <date variable="issued">
           <date-part name="month"/>
@@ -568,6 +573,7 @@
       <choose>
         <if type="article-journal"><group delimiter=": "><group delimiter=", "><text macro="cin-serial"/><text macro="cin-year"/></group><text macro="cin-note-locator"/></group></if>
         <else-if type="chapter"><group delimiter=", "><group delimiter=" "><text term="in" text-case="lowercase"/><text macro="cin-editor-note"/><text variable="container-title" font-style="italic"/></group><text macro="cin-place-publisher"/><text macro="cin-year"/><text macro="cin-note-locator"/></group></else-if>
+        <else-if type="paper-conference" variable="container-title" match="all"><group delimiter=", "><group delimiter=" "><text term="in" text-case="lowercase"/><text macro="cin-editor-note"/><text variable="container-title" font-style="italic"/></group><text macro="cin-place-publisher"/><text macro="cin-year"/><text macro="cin-note-locator"/></group></else-if>
         <else-if type="paper-conference"><group delimiter=", " prefix="(" suffix=")"><group delimiter=" "><text value="paper presented at"/><text variable="event"/></group><text variable="event-place"/><text macro="cin-date"/></group><text macro="cin-locator-only"/></else-if>
         <else-if type="thesis"><group delimiter=", " prefix="(" suffix=")"><text variable="genre"/><text variable="publisher"/><text macro="cin-year"/></group><text macro="cin-locator-only"/></else-if>
         <else-if type="article-newspaper webpage post post-weblog" match="any"><text variable="container-title" font-style="italic"/><text macro="cin-date"/><text macro="cin-note-locator"/></else-if>
@@ -596,6 +602,7 @@
         <choose>
           <if type="article-journal"><group delimiter=": "><text macro="cin-serial"/><text variable="page"/></group></if>
           <else-if type="chapter"><group delimiter=". "><group delimiter=" "><text value="In:"/><text macro="cin-editor-bib"/><text variable="container-title" font-style="italic"/></group><group delimiter=", "><text macro="cin-place-publisher"/><text variable="page"/></group></group></else-if>
+          <else-if type="paper-conference" variable="container-title" match="all"><group delimiter=". "><group delimiter=" "><text value="In:"/><text macro="cin-editor-bib"/><text variable="container-title" font-style="italic"/></group><group delimiter=", "><text macro="cin-place-publisher"/><text variable="page"/></group></group></else-if>
           <else-if type="paper-conference"><group delimiter=", "><group delimiter=" "><text value="Paper presented at"/><text variable="event"/></group><text variable="event-place"/><text macro="cin-day-month"/><text variable="page"/></group></else-if>
           <else-if type="thesis"><group delimiter=", "><text variable="genre"/><text variable="publisher"/></group></else-if>
           <else-if type="article-newspaper webpage post post-weblog" match="any"><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="cin-day-month"/><text variable="page"/></group></else-if>

@@ -73,6 +73,43 @@
         "en": "Enable when the journal requires acknowledgments at the end, after figures and appendices."
       },
       "default": false
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "setup": true,
+      "default": "generic",
+      "options": [
+        "generic",
+        "forward-ack-end",
+        "nursing-research-and-practice",
+        "depression-and-anxiety"
+      ],
+      "optionLabels": {
+        "generic": {
+          "zh": "其他Wiley开放期刊",
+          "en": "Other Wiley OA journals"
+        },
+        "nursing-research-and-practice": {
+          "en": "Nursing Research and Practice",
+          "zh": "Nursing Research and Practice"
+        },
+        "depression-and-anxiety": {
+          "en": "Depression and Anxiety",
+          "zh": "Depression and Anxiety"
+        },
+        "forward-ack-end": {
+          "zh": "Wiley Forward（致谢在文献前）",
+          "en": "Wiley Forward (acknowledgments before references)"
+        }
+      },
+      "description": {
+        "zh": "期刊要求致谢紧邻参考文献时，选 Wiley Forward；临床试验注册号位于摘要末尾。",
+        "en": "Select Wiley Forward when acknowledgments must immediately precede references. Trial registration appears at the abstract end."
+      }
     }
   },
   "slotOrder": [
@@ -82,6 +119,7 @@
     "abstract-methods",
     "abstract-results",
     "abstract-conclusions",
+    "trial-registration",
     "body",
     "introduction",
     "methods",

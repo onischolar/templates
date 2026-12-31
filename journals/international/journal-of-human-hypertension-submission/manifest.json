@@ -1,0 +1,262 @@
+{
+  "id": "journal-of-human-hypertension-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Human Hypertension Submission",
+    "zh": "《人类高血压杂志》投稿稿"
+  },
+  "description": {
+    "en": "Articles, reviews, letters, comments, perspectives and correspondence for Journal of Human Hypertension.",
+    "zh": "适用于《人类高血压杂志》原著、综述、来信、评论、观点及通信。"
+  },
+  "reference": {
+    "label": "Journal of Human Hypertension Guide to Authors",
+    "url": "https://www.nature.com/jhh/authors-and-referees/gta"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-human-hypertension-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-approval",
+    "reviewer-exclusions",
+    "funding-support",
+    "funding-support-blind",
+    "summary-known",
+    "summary-adds",
+    "graphical-abstract",
+    "graphical-summary",
+    "clinical-implications"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-approval",
+      "consent-publication",
+      "reviewer-exclusions",
+      "funding-support"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "summary",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "summary": {
+          "en": "Summary Table",
+          "zh": "总结表"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes figure captions; tables, figures, summary and graphical abstract have separate exports. Complete retains all content.",
+        "zh": "主稿含图题；图、表、总结表和图文摘要单独导出，完整稿保留全部内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "letter",
+        "comment",
+        "perspective",
+        "correspondence",
+        "case",
+        "images"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "case": {
+          "en": "Case Report (Correspondence)",
+          "zh": "病例报告"
+        },
+        "images": {
+          "en": "Clinical Image / Scan (Letter)",
+          "zh": "临床图像"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Article/review: unstructured abstract≤250 words; letter: bold 2–3 sentence overview; comment, perspective and correspondence: no abstract.",
+        "zh": "原著综述摘要≤250词；来信开头2–3句加粗概述；评论、观点及通信无摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author has no conflict of interest.",
+        "zh": "所有作者均无利益冲突时勾选。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List all author names and qualifications, e.g. Ana Silva, PhD.",
+        "zh": "作者资历。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required in submission manuscript. Turn off for a reading copy.",
+        "zh": "投稿稿须有行号；阅读稿可关闭。"
+      }
+    }
+  }
+}

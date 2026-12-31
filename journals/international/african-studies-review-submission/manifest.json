@@ -1,0 +1,85 @@
+{
+  "id": "african-studies-review-submission",
+  "name": {
+    "en": "African Studies Review Manuscript",
+    "zh": "非洲研究评论投稿稿"
+  },
+  "description": {
+    "en": "African Studies Review research articles with house author–date references, endnotes and separate-page figures and tables.",
+    "zh": "适用于非洲研究评论研究论文，含刊定作者年份引文、尾注和文末单页图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/african-studies-review-submission/citation.csl",
+  "reference": {
+    "label": "African Studies Review Style Guide",
+    "url": "https://www.cambridge.org/core/journals/african-studies-review/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-pt",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "endnotes",
+    "acknowledgements",
+    "funding",
+    "biography",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "ai-use"
+    ]
+  }
+}

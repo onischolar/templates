@@ -1,0 +1,260 @@
+{
+  "id": "parasitology-cambridge-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Parasitology (Cambridge) Research Article",
+    "zh": "《寄生虫学》Cambridge 研究论文投稿"
+  },
+  "description": {
+    "en": "Research and systematic-review manuscripts for Parasitology (Cambridge University Press), with chronological Harvard citations, key findings and separate artwork.",
+    "zh": "适用于 Cambridge University Press 的 Parasitology 研究与系统综述投稿，采用按年份排序的 Harvard 引文、关键发现及独立图件。"
+  },
+  "reference": {
+    "label": "Parasitology: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/parasitology/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/parasitology-cambridge-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Research abstract up to 250 words; upload 3–5 key findings and graphical abstract separately as well as findings in the manuscript.",
+        "zh": "摘要最多250词；研究论文的3–5条关键发现还需另行上传，图摘必须另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "en": "Key findings",
+          "zh": "关键发现"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图摘"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous line numbering throughout the submission.",
+        "zh": "投稿稿全文连续行号。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Total text words, excluding tables, figures and references.",
+        "zh": "正文总词数，不计表、图、参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "systematic-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        }
+      },
+      "setup": true
+    },
+    "ethical_status": {
+      "type": "string",
+      "label": {
+        "en": "Ethical approval",
+        "zh": "伦理审批"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use declaration",
+          "zh": "另填声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "highlights",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

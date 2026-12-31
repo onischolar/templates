@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-electronic-commerce-research-submission",
+  "name": {
+    "zh": "《电子商务研究期刊》投稿稿",
+    "en": "Journal of Electronic Commerce Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Electronic Commerce Research 初投与录用定稿，APA 7。",
+    "en": "Initial submission and camera-ready manuscripts for Journal of Electronic Commerce Research (APA 7)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JECR Submission Guideline and Format Instruction Guide",
+    "url": "https://www.jecr.org/node/324"
+  },
+  "params": {
+    "manuscript_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "camera-ready"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "初投审稿",
+          "en": "Initial submission"
+        },
+        "camera-ready": {
+          "zh": "录用定稿",
+          "en": "Camera-ready"
+        }
+      },
+      "description": {
+        "zh": "初投12点双倍行距；终稿10点单倍行距。匿名开关单独控制身份。",
+        "en": "Initial review uses 12 pt and double spacing; camera-ready uses 10 pt and single spacing. Anonymity is independently controlled."
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "录用稿偶数页页眉的文章短题名。",
+        "en": "Short article title for even-page camera-ready headers."
+      },
+      "default": ""
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者姓",
+        "en": "Running author names"
+      },
+      "description": {
+        "zh": "录用稿偶数页页眉所用作者姓氏。",
+        "en": "Author surnames for even-page camera-ready headers."
+      },
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷",
+        "en": "Volume"
+      },
+      "description": {
+        "zh": "录用稿卷号。",
+        "en": "Camera-ready volume."
+      },
+      "default": ""
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期",
+        "en": "Issue"
+      },
+      "description": {
+        "zh": "录用稿期号。",
+        "en": "Camera-ready issue."
+      },
+      "default": ""
+    },
+    "publication_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Publication year"
+      },
+      "description": {
+        "zh": "录用稿出版年份。",
+        "en": "Camera-ready publication year."
+      },
+      "default": ""
+    },
+    "first_page": {
+      "type": "string",
+      "label": {
+        "zh": "起始页码",
+        "en": "First page"
+      },
+      "description": {
+        "zh": "录用稿分配的起始页码，例如 123。留空从 1 起。",
+        "en": "Assigned camera-ready first page, e.g. 123. Leave blank to start at 1."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "data-availability",
+      "author-note",
+      "contact-details"
+    ]
+  },
+  "requires": "0.19.0"
+}

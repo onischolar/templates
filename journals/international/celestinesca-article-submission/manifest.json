@@ -1,0 +1,108 @@
+{
+  "id": "celestinesca-article-submission",
+  "name": {
+    "zh": "《塞莱斯蒂娜研究》论文稿",
+    "en": "Celestinesca – Article Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Celestinesca 研究论文、研究札记和书评稿，支持西英双语前置项和投稿须知允许的 APA 引用格式。",
+    "en": "Research articles, notes and reviews for Celestinesca, with Spanish/English front matter and the permitted APA citation system."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Celestinesca – Directrices para autores",
+    "url": "https://turia.uv.es/index.php/celestinesca/es/directrices"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "稿件西班牙语题名。西语稿可使用稿件题名。",
+        "en": "Spanish title; for a Spanish manuscript, the main title is reused."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "稿件英语题名。英语稿可使用稿件题名。",
+        "en": "English title; for an English manuscript, the main title is reused."
+      }
+    },
+    "abstract_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语摘要",
+        "en": "Spanish abstract"
+      },
+      "description": {
+        "zh": "西班牙语摘要；西语稿可填写摘要栏目。",
+        "en": "Spanish abstract; the Abstract slot is used for a Spanish manuscript."
+      }
+    },
+    "abstract_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语摘要",
+        "en": "English abstract"
+      },
+      "description": {
+        "zh": "英语摘要；英语稿可填写摘要栏目。",
+        "en": "English abstract; the Abstract slot is used for an English manuscript."
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "西班牙语关键词，用逗号分隔。",
+        "en": "Spanish keywords separated by commas."
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "英语关键词，用逗号分隔。",
+        "en": "English keywords separated by commas."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

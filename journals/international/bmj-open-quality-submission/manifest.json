@@ -1,0 +1,270 @@
+{
+  "id": "bmj-open-quality-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "BMJ Open Quality Manuscript",
+    "zh": "《BMJ 开放质量》投稿稿"
+  },
+  "description": {
+    "en": "BMJ Open Quality SQUIRE quality improvement reports and research, review, education and other manuscript types.",
+    "zh": "适用于 BMJ Open Quality 的 SQUIRE 质量改进报告、研究论文、综述和教育稿。"
+  },
+  "reference": {
+    "label": "BMJ Open Quality Authors",
+    "url": "https://bmjopenquality.bmj.com/pages/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bmj-open-quality-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "SQUIRE report sections or regular research. Main keeps tables and figure legends; image files and supplements separate.",
+        "zh": "SQUIRE各栏目或常规论文；主稿保留表格与图说明，原图、补材另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "quality-improvement",
+        "original",
+        "systematic-review",
+        "narrative-review",
+        "methodology",
+        "short-report",
+        "quality-education",
+        "commentary"
+      ],
+      "optionLabels": {
+        "quality-improvement": {
+          "en": "Quality Improvement",
+          "zh": "质量改进报告"
+        },
+        "original": {
+          "en": "Original",
+          "zh": "原创研究"
+        },
+        "systematic-review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "narrative-review": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "研究及报告方法学"
+        },
+        "short-report": {
+          "en": "Short Report",
+          "zh": "短篇报告"
+        },
+        "quality-education": {
+          "en": "Quality Education",
+          "zh": "质量教育报告"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "default": "quality-improvement",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "页眉短标题。"
+      }
+    },
+    "ppi_status": {
+      "type": "string",
+      "label": {
+        "en": "Patient involvement",
+        "zh": "患者公众参与"
+      },
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "en": "Use statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no involvement",
+          "zh": "确认无参与"
+        }
+      },
+      "default": "statement",
+      "description": {
+        "en": "Research requires the patient and public involvement statement in Methods.",
+        "zh": "研究稿需在方法部分说明患者及公众参与。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions",
+    "trial-registration",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "problem",
+    "squire-background",
+    "measurement",
+    "design",
+    "strategy",
+    "squire-results",
+    "lessons-limitations",
+    "squire-conclusion",
+    "body",
+    "patient-public-involvement",
+    "patient-public-involvement-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "patient-public-involvement",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

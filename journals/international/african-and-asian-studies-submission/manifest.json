@@ -1,0 +1,121 @@
+{
+  "id": "african-and-asian-studies-submission",
+  "name": {
+    "en": "African and Asian Studies Submission",
+    "zh": "《非洲与亚洲研究》投稿稿"
+  },
+  "description": {
+    "en": "African and Asian Studies research submissions with Chicago author-date references, separate title sheet and separate artwork.",
+    "zh": "用于该刊研究论文投稿稿，著者年式文献和独立具名题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/AAS.pdf",
+    "label": "African and Asian Studies Instructions for Authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Use the anonymous switch for review; export named title page and figures separately. Complete copy includes figures and supplements.",
+        "zh": "匿名主稿评审，另导具名题页和图件；完整核对稿保留图件及补材。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        }
+      },
+      "setup": true
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "题页所用联系传真。",
+        "en": "Contact fax number for the named title page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

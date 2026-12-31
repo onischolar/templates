@@ -1,0 +1,191 @@
+{
+  "id": "archiv-fur-geschichte-der-philosophie-submission",
+  "name": {
+    "en": "Archiv für Geschichte der Philosophie manuscript",
+    "zh": "Archiv für Geschichte der Philosophie 投稿稿"
+  },
+  "description": {
+    "en": "For Archiv articles in English or German, with separate title page, numbered sections, and journal-specific bibliography.",
+    "zh": "适用于 Archiv 英德文论文，独立题页、编号标题及本刊书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archiv-fur-geschichte-der-philosophie-submission/citation.csl",
+  "reference": {
+    "label": "Official Archiv 2025 stylesheet",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/AGPH/downloadAsset/AGPH_AGPh_Stylesheet.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter or revision response",
+          "zh": "投稿信或修回回复"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Separate named title page, anonymous 100–150-word abstract and 4–6 keywords; separate figures and editable tables.",
+        "zh": "独立具名题页，匿名主稿100–150词摘要、4–6关键词，图表另件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Most accepted articles are 8,000–15,000 words, including bibliography; shorter or longer texts may be considered.",
+        "zh": "录用稿通常8000–15000词含书目，也可考虑更长或更短。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 40 characters including spaces.",
+        "zh": "最多40字符，含空格。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "插图数"
+      },
+      "default": ""
+    },
+    "supplementary_material": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary material",
+        "zh": "补充材料情况"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "revision-letter"
+    ]
+  }
+}

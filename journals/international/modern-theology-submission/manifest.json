@@ -1,0 +1,175 @@
+{
+  "id": "modern-theology-submission",
+  "name": {
+    "en": "Modern Theology Submission",
+    "zh": "《现代神学》投稿稿"
+  },
+  "description": {
+    "en": "Free-format original research submission with APA 7 references, structured abstract, plain language summary, and separate title page.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680025/homepage/forauthors.html",
+    "label": "Modern Theology author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Submit named title separately, main with tables and figures after references. Appendices and supporting material export separately.",
+        "zh": "具名题页另交，主稿文献后图表；附录和补材另导。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "tables",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title of fewer than 40 characters for the named title page.",
+        "zh": "具名题页短题名，少于40字符。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图件位置"
+      },
+      "default": "tail",
+      "options": [
+        "tail",
+        "separate"
+      ],
+      "optionLabels": {
+        "tail": {
+          "en": "At end of main",
+          "zh": "主稿末尾"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "图件另交"
+        }
+      },
+      "description": {
+        "en": "Figures may be supplied separately; captions in the main document are retained.",
+        "zh": "可另交原图，主稿保留图注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "plain-language-summary",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits",
+    "cover-letter",
+    "graphical-abstract",
+    "acknowledgements-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods",
+      "cover-letter"
+    ]
+  }
+}

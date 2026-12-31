@@ -1,0 +1,219 @@
+{
+  "id": "sicot-j-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《SICOT-J》投稿稿",
+    "en": "SICOT-J Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SICOT-J 研究论文、综述及其他稿件，含独立题页、原图核对和补充材料。",
+    "en": "Research, review and other submissions to SICOT-J, with separate title page, display proofs and supplements."
+  },
+  "reference": {
+    "label": "SICOT-J Instructions for Authors",
+    "url": "https://www.sicot-j.org/images/stories/instructions/sicotj_instructions.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sicot-j-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "appendix",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "cover-letter",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿中表格、图题在文末，原图单独提交。",
+        "en": "Main manuscript includes tables and figure legends at end; submit original figure files separately."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "官规要求行号；仅在无障碍长表导出限制时关闭。",
+        "en": "Required for submission; turn off only for accessible long-table review when needed."
+      }
+    },
+    "conflicts-status": {
+      "type": "string",
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目填写",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无或不适用",
+          "en": "None or not applicable"
+        }
+      }
+    },
+    "funding-status": {
+      "type": "string",
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目填写",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无或不适用",
+          "en": "None or not applicable"
+        }
+      }
+    },
+    "ethics-status": {
+      "type": "string",
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethical approval"
+      },
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目填写",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无或不适用",
+          "en": "None or not applicable"
+        }
+      }
+    },
+    "consent-status": {
+      "type": "string",
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "label": {
+        "zh": "知情同意",
+        "en": "Informed consent"
+      },
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目填写",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无或不适用",
+          "en": "None or not applicable"
+        }
+      }
+    }
+  }
+}

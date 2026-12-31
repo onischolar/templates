@@ -13,7 +13,7 @@
   set page(paper:"us-letter",margin:1in,numbering:if mode=="title"{none}else{"1"},number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   let lead=15.6pt
-  let paragraph-gap=15.6pt
+  let paragraph-gap=31.2pt
   set par(first-line-indent:0.5in,leading:lead,spacing:paragraph-gap,justify:false)
   show quote.where(block:true):set block(above:15.6pt,below:15.6pt)
   show quote.where(block:true):set par(leading:lead,spacing:paragraph-gap,first-line-indent:0pt)
@@ -104,7 +104,7 @@
   }
   let abstract()={
     section("Abstract","abstract")
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.sorted().join(", ")])}
+    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.sorted(key:x=>lower(x)).join(", ")])}
   }
   let appendix()=if present("appendix"){
     let material=s("appendix");let parts=material.at("children",default:(material,));let cuts=range(parts.len()).filter(i=>parts.at(i).func()==heading and parts.at(i).at("depth",default:1)==1)

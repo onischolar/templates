@@ -1,0 +1,275 @@
+{
+  "id": "critical-care-and-resuscitation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《重症监护与复苏》投稿稿",
+    "en": "Critical Care and Resuscitation Submission"
+  },
+  "description": {
+    "zh": "适用于Critical Care and Resuscitation原著、综述及其他稿件。",
+    "en": "Original research, reviews and other submissions to Critical Care and Resuscitation."
+  },
+  "reference": {
+    "label": "Critical Care and Resuscitation Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/critical-care-and-resuscitation/publish/guide-for-authors?dgcid=author"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/critical-care-and-resuscitation-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "consent-publication",
+    "consent-publication-blind",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-interventions",
+    "abstract-outcomes",
+    "abstract-data-sources",
+    "abstract-review-methods",
+    "reviewer-suggestions",
+    "reviewer-oppositions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-oppositions"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "backup_email",
+      "author_appointments"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "inline"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "inline": {
+          "en": "Initial inline manuscript",
+          "zh": "初投嵌图稿"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿按要求排图表与独立题页；完整核对稿保留所有内容。",
+        "en": "Submission manuscript follows the journal artwork order. Complete proof retains all content; title and artwork can export separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review",
+        "case",
+        "view",
+        "letter",
+        "editorial",
+        "debate",
+        "book",
+        "obituary"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "Original Article / Survey",
+          "en": "Original Article / Survey"
+        },
+        "systematic": {
+          "zh": "Structured Review / Meta-analysis",
+          "en": "Structured Review / Meta-analysis"
+        },
+        "review": {
+          "zh": "Narrative Review",
+          "en": "Narrative Review"
+        },
+        "case": {
+          "zh": "Case Report",
+          "en": "Case Report"
+        },
+        "view": {
+          "zh": "Point of View",
+          "en": "Point of View"
+        },
+        "letter": {
+          "zh": "Letter to the Editor",
+          "en": "Letter to the Editor"
+        },
+        "editorial": {
+          "zh": "Editorial",
+          "en": "Editorial"
+        },
+        "debate": {
+          "zh": "Pro-con Debate",
+          "en": "Pro-con Debate"
+        },
+        "book": {
+          "zh": "Book Review",
+          "en": "Book Review"
+        },
+        "obituary": {
+          "zh": "Obituary",
+          "en": "Obituary"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "选择稿件类型，原著和系统综述使用结构式摘要。",
+        "en": "Select manuscript type. Original research and systematic reviews use structured abstracts."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系方式。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "backup_email": {
+      "type": "string",
+      "label": {
+        "zh": "备用邮箱",
+        "en": "Backup email"
+      },
+      "description": {
+        "zh": "备用邮箱",
+        "en": "Backup email"
+      }
+    },
+    "author_appointments": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author appointments"
+      },
+      "description": {
+        "zh": "作者职务",
+        "en": "Author appointments"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "traumatology-apa-research-submission",
+  "name": {
+    "zh": "《Traumatology》心理创伤研究投稿稿",
+    "en": "Traumatology Research Manuscript"
+  },
+  "description": {
+    "zh": "APA7心理创伤研究稿，独立摘要、1–4条实践要点及作者说明。",
+    "en": "APA 7 psychological trauma research with a separate abstract, one to four Practitioner Key Messages, and author note."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Traumatology — Submission guidelines",
+    "url": "https://www.apa.org/pubs/journals/trm/submit"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Use the anonymous switch for review; export the named cover letter separately. Complete copy includes all supplied materials.",
+        "zh": "评审启用匿名开关，另导具名投稿信。完整核对稿含全部材料。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "code"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "code": {
+          "en": "Separate code",
+          "zh": "独立代码"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写实际传真（如有）。",
+        "en": "Provide actual correspondence fax if applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-message-one",
+    "practitioner-message-two",
+    "practitioner-message-three",
+    "practitioner-message-four",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "prior-dissemination",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "code",
+    "transparency",
+    "transparency-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "prior-dissemination",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "transparency"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

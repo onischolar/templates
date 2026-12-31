@@ -1,0 +1,214 @@
+{
+  "id": "nursing-philosophy-submission",
+  "name": {
+    "en": "Nursing Philosophy Submission",
+    "zh": "《护理哲学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, Philosophers for Nursing and Dialogue Contributions in Nursing Philosophy, using APA references and separate title and artwork exports.",
+    "zh": "适用于《护理哲学》原创论文、护理哲学家及对话贡献，含APA文献和独立题名页、图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Nursing Philosophy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1466769x/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "The main file contains an unstructured abstract (up to 300 words), up to seven keywords and end-position tables and figure legends.",
+        "zh": "主稿非结构摘要不超过300词，最多7关键词，表格与图题置于文末。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图件编排"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial end tables",
+          "zh": "初稿文末表格"
+        },
+        "revision": {
+          "en": "Revision separate artwork",
+          "zh": "修回独立图表"
+        }
+      },
+      "description": {
+        "en": "Initial: tables at end and figures separate. Revision: both figures and tables separate. Appendices are separate.",
+        "zh": "初稿表格置文末、图件另交；修回图表均另交；附录独立导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Original Article and Philosophers for Nursing usually ≤7,000 words; Dialogue Contribution ≤3,000 words.",
+        "zh": "原创论文与护理哲学家通常不超过7000词；对话贡献不超过3000词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Philosophers for Nursing",
+        "Dialogue Contribution"
+      ],
+      "setup": true
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Qualifications and job titles",
+        "zh": "学历及职位"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter qualifications and current job titles for each author, e.g. Jane Smith, PhD, Senior Lecturer.",
+        "zh": "逐位填写学历及现职，例如 Jane Smith，PhD，Senior Lecturer。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Choose only if all authors confirm that there is no conflict of interest.",
+        "zh": "全体作者确认没有利益冲突后选中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "permission",
+    "trial-registration",
+    "consent",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "permission",
+      "trial-registration",
+      "consent",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

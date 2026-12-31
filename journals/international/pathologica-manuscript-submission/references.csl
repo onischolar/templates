@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" delimiter-precedes-last="always" demote-non-dropping-particle="sort-only" initialize-with="" initialize-with-hyphen="false" name-as-sort-order="all" name-delimiter=", " page-range-format="expanded" sort-separator=" " version="1.0" default-locale="en-US">
+  <info>
+    <title>Pathologica</title>
+    <title-short>American Medical Association (numeric/Vancouver/citation-sequence)</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pathologica-manuscript-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pathologica-manuscript-submission/references.csl" rel="self" />
+    <link href="http://www.zotero.org/styles/american-medical-association-10th-edition" rel="template" />
+    <link href="https://www.pathologica.it/about/submissions" rel="documentation" />
+    <link href="https://www.pathologica.it/about/submissions" rel="documentation" />
+    <author>
+      <name>Julian Onions</name>
+      <uri>https://orcid.org/0000-0001-5192-6856</uri>
+    </author>
+    <contributor>
+      <name>Christian Pietsch</name>
+      <uri>https://orcid.org/0000-0001-8778-1273</uri>
+    </contributor>
+    <contributor>
+      <name>Daniel W. Chan</name>
+      <uri>https://orcid.org/0000-0002-8082-2316</uri>
+    </contributor>
+    <contributor>
+      <name>Patrick O'Brien</name>
+      <email>obrienpat86@gmail.com</email>
+    </contributor>
+    <contributor>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </contributor>
+    <category citation-format="numeric" />
+    <category field="medicine" />
+    <summary>Pathologica author guidelines and 2022 manuscript template.</summary>
+    <updated>2026-02-06T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="advance-online-publication">published online</term>
+      <term name="page-range-delimiter">-</term>
+      <term name="presented at">presented at</term>
+      <term name="preprint">preprint posted online</term>
+      <term form="short" name="supplement">
+        <single>suppl.</single>
+        <multiple>suppls.</multiple>
+      </term>
+    </terms>
+  </locale>
+  <macro name="label-chapter-number">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="chapter-number">
+          <label form="short" strip-periods="true" variable="chapter-number" />
+        </if>
+      </choose>
+      <text variable="chapter-number" />
+    </group>
+  </macro>
+  <macro name="label-edition">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="edition">
+          <number form="ordinal" variable="edition" />
+          <label form="short" variable="edition" />
+        </if>
+        <else>
+          <text variable="edition" />
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="label-supplement-number">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="supplement-number">
+          <text form="short" strip-periods="true" term="supplement" />
+        </if>
+      </choose>
+      <text variable="supplement-number" />
+    </group>
+  </macro>
+  <macro name="label-volume">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="volume">
+          <label form="short" strip-periods="true" text-case="capitalize-first" variable="volume" />
+        </if>
+      </choose>
+      <text variable="volume" />
+    </group>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <label form="short" prefix=", " />
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <label form="short" prefix=", " />
+      <substitute>
+        <names variable="editor" />
+        <text macro="title" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text prefix="https://doi.org/" variable="DOI" />
+      </if>
+      <else-if variable="URL">
+        <group delimiter=". ">
+          <group delimiter=" ">
+            <text term="accessed" text-case="capitalize-first" />
+            <date form="text" variable="accessed" />
+          </group>
+          <text variable="URL" />
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if match="any" type="bill book graphic legal_case legislation motion_picture report song thesis">
+        <text text-case="title" variable="title" />
+      </if>
+      <else>
+        <text variable="title" />
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout delimiter="," vertical-align="sup">
+      <text variable="citation-number" />
+      <group prefix="(" suffix=")">
+        <label form="short" strip-periods="true" variable="locator" />
+        <text variable="locator" />
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=". " />
+      <group delimiter=". ">
+        <text macro="author" />
+        <text macro="title" />
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=" ">
+              <text variable="container-title" form="short" strip-periods="true" />
+              <group delimiter=";">
+                <date variable="issued" form="numeric" date-parts="year" />
+                <group delimiter=":">
+                  <text variable="volume" />
+                  <text variable="page" />
+                </group>
+              </group>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference entry-encyclopedia entry-dictionary" match="any">
+            <group delimiter=". " prefix="In: ">
+              <text macro="editor" />
+              <text variable="container-title" />
+              <group delimiter=", ">
+                <group delimiter=" ">
+                  <group delimiter=": ">
+                    <text variable="publisher-place" />
+                    <text variable="publisher" />
+                  </group>
+                  <date variable="issued" form="numeric" date-parts="year" />
+                </group>
+                <text variable="page" prefix="p. " />
+              </group>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=". ">
+              <text macro="label-edition" />
+              <group delimiter=" ">
+                <group delimiter=": ">
+                  <text variable="publisher-place" />
+                  <text variable="publisher" />
+                </group>
+                <date variable="issued" form="numeric" date-parts="year" />
+              </group>
+            </group>
+          </else>
+        </choose>
+        <text macro="access" />
+      </group>
+    </layout>
+  </bibliography>
+</style>

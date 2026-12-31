@@ -1,0 +1,210 @@
+{
+  "id": "acute-medicine-and-surgery-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Acute Medicine & Surgery》原著投稿稿",
+    "en": "Acute Medicine & Surgery Original Research"
+  },
+  "description": {
+    "zh": "医学原著投稿稿，结构摘要、题页、声明和图表。",
+    "en": "Original research with a structured abstract, title page, declarations and artwork."
+  },
+  "reference": {
+    "label": "Acute Medicine & Surgery — Author instructions",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20528817/homepage/ForAuthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acute-medicine-and-surgery-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "practitioner-points",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "clinical-registration",
+      "cover-letter",
+      "animal-studies"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含图题、文末表；修回时另导图表；匿名独立控制。",
+        "en": "Main includes figure legends and end tables; separate artwork at revision; anonymity independently controlled."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题少于40字符。",
+        "en": "Running title under 40 characters."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写通讯作者传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "artwork_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork placement"
+      },
+      "default": "end-tables",
+      "options": [
+        "end-tables",
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "end-tables": {
+          "zh": "尾表与图题",
+          "en": "End tables and legends"
+        },
+        "separate": {
+          "zh": "图表另交（修回）",
+          "en": "Separate artwork (revision)"
+        },
+        "inline": {
+          "zh": "图表原位（初投）",
+          "en": "Inline artwork (initial)"
+        }
+      },
+      "description": {
+        "zh": "初投可同件；修回图表须独立。",
+        "en": "Initial submission may combine artwork; revision requires separate artwork."
+      }
+    }
+  }
+}

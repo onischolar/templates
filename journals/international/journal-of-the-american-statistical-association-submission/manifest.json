@@ -1,0 +1,108 @@
+{
+  "id": "journal-of-the-american-statistical-association-submission",
+  "name": {
+    "zh": "《美国统计学会会刊》投稿稿",
+    "en": "Journal of the American Statistical Association"
+  },
+  "description": {
+    "zh": "适用于美国统计学会会刊（JASA）的研究论文投稿稿。",
+    "en": "Research manuscripts for the Journal of the American Statistical Association, following the ASA style guide."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-american-statistical-association-submission/references.csl",
+  "reference": {
+    "label": "ASA Style Guide",
+    "url": "https://files.taylorandfrancis.com/asa-style-guide.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "选择主稿、完整稿、题名页或在线补材；ACC 作者贡献表另行提交。",
+        "en": "Choose the manuscript, full manuscript, title page or supplement. Submit the JASA Author Contributions Checklist separately."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Online supplement"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "appendix_location": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "options": [
+        "main",
+        "supplement"
+      ],
+      "default": "main",
+      "description": {
+        "zh": "短附录可放主稿；长附录选择在线补充材料。",
+        "en": "Keep a short appendix in the manuscript, or place a longer appendix in the online supplement."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Online supplement"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "appendix",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "cambridge-international-law-journal-submission",
+  "name": {
+    "en": "Cambridge International Law Journal manuscript",
+    "zh": "《Cambridge International Law Journal》投稿稿"
+  },
+  "description": {
+    "en": "Cambridge International Law Journal submissions, using fifth-edition OSCOLA footnotes and independent author details.",
+    "zh": "适用于《Cambridge International Law Journal》投稿稿，OSCOLA第五版脚注及独立作者资料。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-international-law-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Cambridge International Law Journal author instructions",
+    "url": "https://cilj.co.uk/about2/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Export complete manuscript, optional title page, artwork, supplementary material or cover letter.",
+        "zh": "主稿、题页、图表、补充材料及投稿信可独立导出。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words including footnotes.",
+        "zh": "总字数（含脚注）。"
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count of main text, excluding footnotes.",
+        "zh": "正文的字数，不含脚注。"
+      }
+    },
+    "footnote_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Footnote word count",
+        "zh": "脚注字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count of all footnotes.",
+        "zh": "全部脚注的字数。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "case-note",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "case-note": {
+          "en": "Case note",
+          "zh": "案例评注"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Article 6,000–12,000 words; case note ≤3,000; book review ≤2,500; including footnotes.",
+        "zh": "论文6000–12000字，案例评注≤3000字、书评≤2500字，均含脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources",
+    "manuscript-sources",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "biography"
+    ]
+  }
+}

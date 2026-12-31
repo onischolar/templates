@@ -33,7 +33,7 @@
   show figure.where(kind:table):set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure.caption(separator:[. ])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:image):set figure(supplement:tr([Figure],[Figura],[Figura],[Figure]))
   show figure.where(kind:image):set figure.caption(position:bottom)
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
@@ -153,7 +153,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,[\[Table #n about here\]])}
-          else{block(width:100%,above:6pt,below:6pt,[\[Figure #n about here\]])}
+          else{block(width:100%,above:6pt,below:6pt,[#tr([Figure #n about here],[Figura #n aqui],[Figura #n aquí],[Figure #n ici])])}
         }
       }else if not source-only{f}
     }

@@ -1,0 +1,170 @@
+{
+  "id": "korean-journal-of-orthodontics-submission",
+  "name": {
+    "zh": "《韩国正畸学杂志》投稿稿",
+    "en": "The Korean Journal of Orthodontics manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Korean Journal of Orthodontics 原创研究、系统综述、病例报告、简报与综述投稿，支持题名页、图件及补材导出。",
+    "en": "For Korean Journal of Orthodontics original articles, systematic reviews, case reports, brief reports, and reviews, with title-page and separate artwork exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "KJO Information for Authors (2025-09-05)",
+    "url": "https://e-kjo.org/content/authors/instructions_for_authors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/korean-journal-of-orthodontics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Illustrations"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "systematic",
+        "case",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review / Meta-analysis"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册号（如 NCT01234567）。",
+        "en": "Clinical trial registration number, e.g., NCT01234567."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无经费",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "没有获得本研究相关经费时勾选。",
+        "en": "Select if no funding was received for this work."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "supplementary-video",
+    "bibliography",
+    "author-positions",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-positions",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

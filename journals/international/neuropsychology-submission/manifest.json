@@ -1,0 +1,150 @@
+{
+  "id": "neuropsychology-submission",
+  "name": {
+    "zh": "《神经心理学》投稿稿",
+    "en": "Neuropsychology"
+  },
+  "description": {
+    "zh": "适用于 Neuropsychology 原创研究、系统综述及理论稿，APA 7，含结构式摘要和四项要点。",
+    "en": "Original research, systematic reviews and theoretical articles for Neuropsychology, using APA 7 with structured abstract and key points."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Neuropsychology Submission Guidelines",
+    "url": "https://www.apa.org/pubs/journals/neu/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title",
+        "tables",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title page and declarations"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "按需导出完整稿、主稿、题名页、图表、补材或投稿信；匿名由软件开关控制。",
+        "en": "Export complete copy, main manuscript, title page, artwork, supplement or cover letter. Masking follows the software setting."
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "临床试验注册信息，置具名题页。",
+        "en": "Clinical trial registration details for the named title page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-method",
+    "abstract-conclusions",
+    "key-question",
+    "key-findings",
+    "key-importance",
+    "key-next-steps",
+    "abstract-results",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "transparency",
+    "transparency-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "preregistration",
+    "preregistration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "transparency",
+      "preregistration"
+    ]
+  },
+  "requires": "0.18.4"
+}

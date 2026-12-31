@@ -94,6 +94,57 @@
       "description": "Enable continuous line numbers for journal review.",
       "setup": true,
       "default": true
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "description": {
+        "en": "Choose the Journal of General Virology format when submitting there; general retains the other Microbiology Society format.",
+        "zh": "投Journal of General Virology时选该刊；其余用学会通用格式。"
+      },
+      "default": "general",
+      "options": [
+        "general",
+        "jgv"
+      ],
+      "optionLabels": {
+        "general": {
+          "en": "Microbiology Society (general)",
+          "zh": "微生物学会通用"
+        },
+        "jgv": {
+          "en": "Journal of General Virology",
+          "zh": "Journal of General Virology"
+        }
+      },
+      "setup": true
+    },
+    "jgv_no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding (JGV)",
+        "zh": "无资助（JGV）"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the JGV manuscript has no funding support.",
+        "zh": "JGV稿件无资助时选择。"
+      }
+    },
+    "jgv_no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict (JGV)",
+        "zh": "无利益冲突（JGV）"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if no conflicts of interest exist for the JGV manuscript.",
+        "zh": "JGV稿件无利益冲突时选择。"
+      }
     }
   },
   "slotOrder": [
@@ -115,13 +166,19 @@
     "discussion",
     "conclusion",
     "funding",
+    "funding-blind",
     "acknowledgements",
     "author-contributions",
     "competing-interests",
+    "competing-interests-blind",
     "ethics",
     "ethics-blind",
     "consent",
     "consent-blind",
+    "consent-participation",
+    "consent-participation-blind",
+    "consent-publication",
+    "consent-publication-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -143,7 +200,9 @@
       "competing-interests",
       "ai-disclosure",
       "consent",
-      "ethics"
+      "ethics",
+      "consent-participation",
+      "consent-publication"
     ]
   }
 }

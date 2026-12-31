@@ -1,0 +1,153 @@
+{
+  "id": "annual-of-the-british-school-at-athens-submission",
+  "name": {
+    "en": "Annual of the British School at Athens manuscript",
+    "zh": "《雅典英国学派年刊》投稿稿"
+  },
+  "description": {
+    "en": "Annual of the British School at Athens research manuscripts, with English and Greek abstracts, Harvard citations and separate figure contact sheet.",
+    "zh": "适用于《雅典英国学派年刊》研究稿，英希摘要、Harvard引文与独立插图联系表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annual-of-the-british-school-at-athens-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ABSA Guidelines for Contributors (July 2026)",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/6a6713d46c6090e09b03f216/ABSA-Guidelines-rev-July-2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Article ≤15000 words incl notes, refs and captions. Main tables/captions at end; illustrations in contact sheet. Abstract ≤300 words.",
+        "zh": "论文含注、参考及题注≤15000词；主稿末尾表格和图题，独立图件；摘要≤300词。"
+      }
+    },
+    "title_el": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Greek abstract title",
+        "zh": "希腊语摘要题名"
+      },
+      "description": {
+        "en": "Enter the author’s Greek title, if supplying a Greek abstract.",
+        "zh": "提供希腊语摘要时填写作者原有希腊语题名。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "abstract-el",
+    "unpublished-sources",
+    "supplement-references",
+    "permissions",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions"
+    ]
+  }
+}

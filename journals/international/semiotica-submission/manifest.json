@@ -1,0 +1,203 @@
+{
+  "id": "semiotica-submission",
+  "name": {
+    "en": "Semiotica Manuscript",
+    "zh": "Semiotica 投稿论文"
+  },
+  "description": {
+    "en": "Research and review manuscripts with Mouton references, separate title information, and title footnote for review articles.",
+    "zh": "适用本刊研究与评论稿，Mouton引文、独立题页、评论稿首页星号书目注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/semiotica-submission/citation.csl",
+  "reference": {
+    "label": "Semiotica Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/journal/key/semi/html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "title": {
+          "en": "Title information",
+          "zh": "题名信息"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "30–35 pages max. English: ≈200-word abstract, 3–5 keywords, bionote ≤200. French: ≤200, six keywords, bionote ≤75, double-spaced.",
+        "zh": "30–35页；英文摘要约200词、3–5关键词、简介≤200；法文摘要≤200、6关键词、简介≤75、双倍行距。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究稿"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "评论稿"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title (≤40 characters)",
+        "zh": "短题（≤40字符）"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      },
+      "default": ""
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary material",
+        "zh": "补材情况"
+      },
+      "default": ""
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "en": "French running surname",
+        "zh": "法语页眉姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "For named French manuscripts, enter the surname(s) for the running header.",
+        "zh": "法语具名稿填写页眉姓氏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption",
+    "biography",
+    "cover-letter-blind",
+    "reviewed-work",
+    "funding-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "biography"
+    ],
+    "privateFields": [
+      "running_author"
+    ]
+  }
+}

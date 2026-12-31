@@ -1,0 +1,216 @@
+{
+  "id": "nar-cancer-standard-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《NAR Cancer》原著投稿稿",
+    "en": "NAR Cancer Standard Article"
+  },
+  "description": {
+    "zh": "本刊原著研究，单倍主稿、独立影响声明及图形摘要和补材。",
+    "en": "Standard research articles with single-spaced manuscript, impact statement, graphical abstract and separate supplementary data."
+  },
+  "reference": {
+    "label": "NAR Cancer — Author Guidelines",
+    "url": "https://academic.oup.com/narcancer/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nar-cancer-standard-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "impact-statement",
+    "body",
+    "statistical-analyses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "equal-contribution",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "related-manuscripts",
+    "reviewer-suggestions",
+    "previous-submission",
+    "personal-communication-permission",
+    "revision-response",
+    "revision-response-blind",
+    "reporting-checklist",
+    "reporting-checklist-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "equal-contribution",
+      "ethics",
+      "consent",
+      "conflict-of-interest",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-disclosure",
+      "cover-letter",
+      "related-manuscripts",
+      "reviewer-suggestions",
+      "previous-submission",
+      "personal-communication-permission",
+      "revision-response",
+      "reporting-checklist"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "impact",
+        "response",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘要",
+          "en": "Graphical abstract"
+        },
+        "impact": {
+          "zh": "独立影响声明",
+          "en": "Impact statement"
+        },
+        "response": {
+          "zh": "修回答复",
+          "en": "Response to reviewers"
+        },
+        "reporting-checklist": {
+          "zh": "数据核查",
+          "en": "Data checklist proof"
+        }
+      },
+      "description": {
+        "zh": "单段摘要≤200词；主稿文末图表，另交必填约100词影响声明及图形摘要，修回需可编辑原稿。",
+        "en": "≤200-word plain abstract; tail displays. Separate impact statement (~100 words) and graphical abstract; revision requires editable source."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    }
+  }
+}

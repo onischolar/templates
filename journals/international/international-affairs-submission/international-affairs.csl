@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-GB" page-range-format="minimal-two">
   <info>
     <title>International Affairs (OniScholar current house style)</title>
@@ -209,6 +209,20 @@
                 </group>
               </else-if>
               <else-if type="chapter">
+                <group delimiter=", ">
+                  <text macro="author"/>
+                  <text macro="title"/>
+                  <text macro="editor-container-title"/>
+                  <group delimiter=" ">
+                    <text variable="container-title" font-style="italic"/>
+                    <group prefix=" (" suffix=")" delimiter=" ">
+                      <text macro="publisher"/>
+                    </group>
+                  </group>
+                  <text macro="pages"/>
+                </group>
+              </else-if>
+              <else-if type="paper-conference" variable="container-title" match="all">
                 <group delimiter=", ">
                   <text macro="author"/>
                   <text macro="title"/>

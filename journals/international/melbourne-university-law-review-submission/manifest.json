@@ -1,0 +1,103 @@
+{
+  "id": "melbourne-university-law-review-submission",
+  "name": {
+    "en": "Melbourne University Law Review manuscript",
+    "zh": "《Melbourne University Law Review》投稿稿"
+  },
+  "description": {
+    "en": "Melbourne University Law Review manuscripts with AGLC4 footnotes and section hierarchy, abstract and author AI disclosure.",
+    "zh": "适用于《Melbourne University Law Review》投稿稿，AGLC4脚注、分级标题、摘要与AI声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/melbourne-university-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Melbourne University Law Review Submission Guidelines",
+    "url": "https://law.unimelb.edu.au/mulr/submissions/overview"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "ai-disclosure"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "ai-disclosure": {
+          "en": "AI disclosure statement",
+          "zh": "AI声明"
+        }
+      },
+      "description": {
+        "en": "Submit editable Word and completed Publication Policy. From Jan 2027, AI disclosure is required; no AI substantive drafting.",
+        "zh": "可编辑Word及官方出版政策；2027年1月起须AI声明；禁止AI实质写作。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles 8,000–12,000 words excluding headings and footnotes; approximately 120-word abstract.",
+        "zh": "论文8000–12000词，不含标题脚注；摘要约120词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "consent"
+    ]
+  }
+}

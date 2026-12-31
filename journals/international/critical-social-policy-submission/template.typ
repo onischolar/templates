@@ -11,7 +11,7 @@
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
-  set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,region:"GB",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -100,7 +100,7 @@
   }
   let declarations()={
     let ack=("acknowledgements","ai-declaration").map(s).filter(has)
-    if ack.len()>0{heading(numbering:none)[Acknowledgments];ack.join(parbreak())}
+    if ack.len()>0{heading(numbering:none)[Acknowledgements];ack.join(parbreak())}
     heading(numbering:none)[Author Contributions]
     if present("author-contributions"){s("author-contributions")}
     parbreak()
@@ -232,7 +232,7 @@
       show footnote:it=>context{nc.step();context{let i=nc.get().first();[#metadata((index:i,body:it.body,origin:it.location()))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]}}
       if separate{capture(main-text(),tables:true,images:true)}else{main-text()}
     }
-    if not named{let safe=("anonymous-ai-declaration","ai-declaration-blind").map(s).filter(has);if safe.len()>0{heading(numbering:none)[Acknowledgments];safe.join(parbreak())};safe-statements()}
+    if not named{let safe=("anonymous-ai-declaration","ai-declaration-blind").map(s).filter(has);if safe.len()>0{heading(numbering:none)[Acknowledgements];safe.join(parbreak())};safe-statements()}
     if mode=="manuscript" and named{declarations();section("Author biography","author-biography")}
     if mode=="review-copy" and named{declarations();section("Author biography","author-biography")}
     endnotes()

@@ -1,0 +1,252 @@
+{
+  "id": "psychoneuroendocrinology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Psychoneuroendocrinology Submission",
+    "zh": "《心理神经内分泌学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, short communications, letters and invited papers for Psychoneuroendocrinology.",
+    "zh": "适用于《心理神经内分泌学》原著、综述、简报、来信及其他稿件。"
+  },
+  "reference": {
+    "label": "Psychoneuroendocrinology Guide for Authors",
+    "url": "https://www.sciencedirect.com/science/journal/03064530/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psychoneuroendocrinology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract",
+    "group-members",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-role",
+    "funding-role-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "group-members",
+      "consent-publication",
+      "funding-role"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_name",
+      "no_funding"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Highlights (required)",
+          "zh": "亮点（必填）"
+        },
+        "graphical": {
+          "en": "Graphical abstract (required)",
+          "zh": "图文摘要（必填）"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes appendices, end tables and captions. Highlights and graphical abstract are required separate files; supplements separate.",
+        "zh": "主稿含附录、文末表和图注；亮点与图文摘要须独立导出，补材独立。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short",
+        "letter",
+        "commentary",
+        "editorial",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简报"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary (Invited)",
+          "zh": "特邀评论"
+        },
+        "editorial": {
+          "en": "Editorial (Invited)",
+          "zh": "特邀社论"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research 6,000 words/50 refs; review 8,000/100; short 2,000/15; letter ≤500 no figures/tables. Abstract ≤250 words.",
+        "zh": "原著6000词50文献，综述8000词100文献，简报2000词15文献，来信≤500词无图表，摘要≤250词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Group or consortium",
+        "zh": "协作组名称"
+      },
+      "default": "",
+      "description": {
+        "en": "Named author group, if applicable, e.g. ABC Vaccine Consortium.",
+        "zh": "适用时填写合作作者组名称。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the research received no funding.",
+        "zh": "确无资助时勾选。"
+      }
+    }
+  }
+}

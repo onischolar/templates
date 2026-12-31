@@ -1,0 +1,105 @@
+{
+  "id": "astin-bulletin-submission",
+  "name": {
+    "en": "ASTIN Bulletin: The Journal of the IAA submission",
+    "zh": "《ASTIN 公报：国际精算协会学刊》投稿稿"
+  },
+  "description": {
+    "en": "English actuarial research manuscript for ASTIN Bulletin: The Journal of the IAA, with author–date references and supplementary material export.",
+    "zh": "适用于《ASTIN 公报：国际精算协会学刊》英文精算论文投稿，含著者—年份引文及独立补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/astin-bulletin-submission/references.csl",
+  "reference": {
+    "label": "ASTIN Bulletin – Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/astin-bulletin-journal-of-the-iaa/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Manuscripts over 30 pages should be considered for splitting. Submit the preprint identifier in the online form.",
+        "zh": "超过30页宜考虑拆分稿件；在线投稿表需填预印本标识。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter declaration",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "conflicts",
+      "contact-details"
+    ]
+  }
+}

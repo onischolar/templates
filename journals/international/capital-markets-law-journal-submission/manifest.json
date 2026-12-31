@@ -1,0 +1,122 @@
+{
+  "id": "capital-markets-law-journal-submission",
+  "name": {
+    "en": "Capital Markets Law Journal manuscript",
+    "zh": "《Capital Markets Law Journal》投稿稿"
+  },
+  "description": {
+    "en": "Capital Markets Law Journal manuscript with legal footnotes, separate tables and figures, and visible figure descriptions.",
+    "zh": "适用于《Capital Markets Law Journal》投稿稿，法学脚注、图表分件及可见图像描述。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/capital-markets-law-journal-submission/citation.csl",
+  "reference": {
+    "label": "Capital Markets Law Journal Author Guidelines",
+    "url": "https://academic.oup.com/cmlj/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement",
+        "artwork",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Submit editable manuscript and separate tables and original figures. Figure descriptions and position markers remain in the manuscript.",
+        "zh": "提交可编辑主稿及独立原图和表格；主稿保留图文描述与图表位置。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Accepted articles usually 4,000–10,000 words; no absolute word limit. English abstract.",
+        "zh": "论文通常4000–10000词，无绝对字数限。英文摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "present-address",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "figure-legends",
+    "table-legends",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "present-address",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

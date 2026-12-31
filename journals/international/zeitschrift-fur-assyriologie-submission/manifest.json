@@ -1,0 +1,124 @@
+{
+  "id": "zeitschrift-fur-assyriologie-submission",
+  "name": {
+    "en": "Zeitschrift für Assyriologie und Vorderasiatische Archäologie Submission",
+    "zh": "《亚述学与西亚考古》投稿稿"
+  },
+  "description": {
+    "en": "English, German or French articles with author–date citations, complete review PDF and separate accepted-manuscript illustrations.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "de",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zeitschrift-fur-assyriologie-submission/references.csl",
+  "reference": {
+    "url": "https://www.degruyterbrill.com/journal/key/zava/html",
+    "label": "Zeitschrift für Assyriologie und Vorderasiatische Archäologie author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Review PDF includes figures; accepted text without figures and separate source images are available. English abstract is requested.",
+        "zh": "初稿PDF含图；录用正文去图及独立图件另导，摘要使用英语。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "tables",
+        "final"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "final": {
+          "en": "Accepted text without figures",
+          "zh": "录用稿正文无图"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits",
+    "abbreviation-system"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

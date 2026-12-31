@@ -1,0 +1,180 @@
+{
+  "id": "contemporanea-il-mulino-submission",
+  "name": {
+    "en": "Contemporanea (Il Mulino) manuscript",
+    "zh": "《Contemporanea》投稿稿"
+  },
+  "description": {
+    "en": "Contemporanea (Il Mulino) research articles with single spacing, Italian/English abstracts, journal footnotes and a separate cover letter.",
+    "zh": "适用于《Contemporanea》历史研究投稿，单倍行距、意英摘要、本刊脚注与独立投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "it",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contemporanea-il-mulino-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Contemporanea author guidelines",
+    "url": "https://submission.rivisteweb.it/index.php/cn/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Argomenti ≤70,000 characters incl. notes/spaces; both abstracts 1,000–1,200 characters including titles; three keywords.",
+        "zh": "Argomenti含空格、脚注≤70000字符；意英摘要连题名各1000–1200字符，3关键词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "default": ""
+    },
+    "title_it": {
+      "type": "string",
+      "label": {
+        "en": "Italian title",
+        "zh": "意大利语题名"
+      },
+      "default": ""
+    },
+    "keywords_it": {
+      "type": "string",
+      "label": {
+        "en": "Italian keywords",
+        "zh": "意大利语关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-en",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources",
+    "biography",
+    "abstract-it",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "biography",
+      "reviewer-suggestions"
+    ]
+  }
+}

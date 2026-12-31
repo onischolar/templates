@@ -80,7 +80,7 @@
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(left,strong(text(size:14pt,t))))}
   let notice(t)=block(width:100%,above:6pt,below:6pt,text(style:"italic",t))
-  let notes(include-manual:true)=context{let rows=query(selector(<gmc-note>).before(here()));if rows.len()>0 or (include-manual and present("notes")){heading(numbering:none)[Notes];for m in rows{block(width:100%,[#super(str(m.value.n)) #m.value.body])};if include-manual{s("notes")}}}
+  let notes(include-manual:true)=context{let rows=if include-manual{query(<gmc-note>)}else{query(selector(<gmc-note>).before(here()))};if rows.len()>0 or (include-manual and present("notes")){heading(numbering:none)[Notes];for m in rows{block(width:100%,[#super(str(m.value.n)) #m.value.body])};if include-manual{s("notes")}}}
   let refs()={
     if present("bibliography") or present("bib_manual"){
       pagebreak(weak:true)

@@ -1,0 +1,180 @@
+{
+  "id": "opuscula-swedish-institutes-athens-rome-submission",
+  "name": {
+    "en": "Opuscula manuscript",
+    "zh": "《Opuscula》投稿稿"
+  },
+  "description": {
+    "en": "Opuscula articles and excavation reports, with author-year footnotes, 1.5 spacing, and combined numbered figures and tables.",
+    "zh": "适用于《Opuscula》论文及考古发掘报告，作者年脚注、1.5倍行距及独立合并图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/opuscula-swedish-institutes-athens-rome-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Opuscula Guide for contributors",
+    "url": "https://publicera.kb.se/opuscula/instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions",
+        "artwork",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        },
+        "artwork": {
+          "en": "Combined figures and tables",
+          "zh": "合并图表件"
+        },
+        "abstract": {
+          "en": "English abstract",
+          "zh": "英文摘要"
+        }
+      },
+      "description": {
+        "en": "Initial submission: separate title page, 150–200 word English abstract, main text and lists, combined figures/tables.",
+        "zh": "初投独立题页，英文摘要150–200词，主稿和清单，合并图表件。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "revision_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投"
+        },
+        "revised": {
+          "en": "Revised submission",
+          "zh": "返修"
+        }
+      },
+      "description": {
+        "en": "Initial review is anonymous; revised manuscript can include acknowledgements and author responsibility note.",
+        "zh": "初审匿名；返修稿可含致谢及作者分工注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-en",
+    "review-response",
+    "excavation-team"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "review-response",
+      "excavation-team"
+    ]
+  }
+}

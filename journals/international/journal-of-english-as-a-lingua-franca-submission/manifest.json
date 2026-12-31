@@ -1,0 +1,264 @@
+{
+  "id": "journal-of-english-as-a-lingua-franca-submission",
+  "name": {
+    "en": "Journal of English as a Lingua Franca Submission",
+    "zh": "《英语通用语》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Journal of English as a Lingua Franca with English and an additional author-selected language abstract and keywords.",
+    "zh": "适用于《英语通用语》研究论文投稿，含英文和作者自选语种的摘要及关键词。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of English as a Lingua Franca author instructions",
+    "url": "https://www.degruyterbrill.com/journal/key/jelf/html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-english-as-a-lingua-franca-submission/mouton.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main includes all text and artwork. Export title page, original figures/tables, supplement or complete copy as needed.",
+        "zh": "主稿含正文和图表；可另导题名页、原图表、补材或完整稿。"
+      },
+      "options": [
+        "submission",
+        "title",
+        "cover",
+        "artwork",
+        "supplement",
+        "complete",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short title.",
+        "zh": "选填短题名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles are usually about 8,000 words including references. Enter the word count.",
+        "zh": "文章通常约8000词，含参考文献。填写总词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件表格数。",
+        "en": "Number of tables in the manuscript."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件图片数。",
+        "en": "Number of figures in the manuscript."
+      }
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "zh": "有补充材料",
+        "en": "Supplementary material"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "有",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "无",
+          "en": "No"
+        },
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        }
+      }
+    },
+    "authorship_responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "作者责任确认",
+        "en": "Authorship responsibility"
+      },
+      "default": "unconfirmed",
+      "options": [
+        "unconfirmed",
+        "single",
+        "multiple"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "single": {
+          "zh": "单作者已确认",
+          "en": "Sole author confirmed"
+        },
+        "multiple": {
+          "zh": "全体作者已确认",
+          "en": "All authors confirmed"
+        }
+      },
+      "description": {
+        "zh": "确认对论文全部内容负责并批准投稿后，选择适用人数。",
+        "en": "Choose the applicable wording only after the authors accept responsibility for the manuscript and approve its submission."
+      }
+    },
+    "second_abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Additional language",
+        "zh": "额外摘要语种"
+      },
+      "default": "",
+      "description": {
+        "en": "Name the freely chosen language of the second abstract (about 200 words) and its 3–6 keywords.",
+        "zh": "填写第二摘要（约200词）及其3–6个关键词使用的自选语种。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "keywords-other",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-disclosure",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "consultant-role",
+    "sponsor-role",
+    "employment-leadership",
+    "honorarium",
+    "patents",
+    "other-remuneration",
+    "software-availability",
+    "trial-registration",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "author-details",
+    "author-note",
+    "author-ipa",
+    "ai-methods",
+    "ai-methods-blind",
+    "media-captions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "consultant-role",
+      "sponsor-role",
+      "employment-leadership",
+      "honorarium",
+      "patents",
+      "other-remuneration",
+      "software-availability",
+      "trial-registration",
+      "cover-letter",
+      "author-details",
+      "author-note",
+      "author-ipa",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.19.0"
+}

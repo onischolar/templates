@@ -1,0 +1,224 @@
+{
+  "id": "china-report-submission",
+  "name": {
+    "en": "China Report manuscript",
+    "zh": "China Report 投稿稿"
+  },
+  "description": {
+    "en": "For China Report articles, with structured abstracts, a separate title page and Chicago author-date references.",
+    "zh": "适用于 China Report 论文，结构式摘要、独立题页及Chicago作者年书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/china-report-submission/citation.csl",
+  "reference": {
+    "label": "Official China Report submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/chr"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Structured abstract 150–200 words and 5–6 keywords; separate named title page and anonymous main.",
+        "zh": "150–200词结构摘要、5–6关键词；独立具名题页与匿名主稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Manuscript word count.",
+        "zh": "稿件词数。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "default": "",
+      "description": {
+        "en": "If applicable, enter registry name, URL and number at the end of the abstract.",
+        "zh": "适用时填写注册平台名、网址及编号，印于摘要末。"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "participate_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Participation consent not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data availability not applicable",
+        "zh": "数据声明不适用"
+      },
+      "description": {
+        "en": "Enable only if accurate; any written statement takes precedence.",
+        "zh": "确认真实后开启；已填声明优先。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "author-positions",
+    "contact-details",
+    "biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "present-address",
+    "author-note",
+    "supplement",
+    "cover-letter",
+    "consent-participate",
+    "ethics-blind",
+    "consent-publication",
+    "consent-blind",
+    "translated-abstract",
+    "plain-language-summary"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "present-address",
+      "author-note",
+      "cover-letter",
+      "consent-participate",
+      "author-positions",
+      "consent-publication"
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "id": "epilepsia-open-original-research-submission",
+  "name": {
+    "en": "Epilepsia Open Original Research Manuscript",
+    "zh": "《开放癫痫学》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Full-length original research manuscripts for Epilepsia Open, with structured abstract, key points, Vancouver references, and separate artwork.",
+    "zh": "适用于 Epilepsia Open 完整篇幅原创研究投稿，含结构摘要、要点、Vancouver 引文及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/epilepsia-open-original-research-submission/references.csl",
+  "reference": {
+    "label": "Epilepsia Open Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/24709239/homepage/ForAuthors.html"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址，包括国家。",
+        "en": "Full postal address including country."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Full-length research: 300-word structured summary, 3–6 keywords, 3–5 key points; separate figures and supplementary files.",
+        "zh": "完整研究：结构摘要≤300词，关键词3–6个，要点3–5条；图与补充材料另交。"
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码，含国家区号。",
+        "en": "Telephone number of the corresponding author, with country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "不含标题页、摘要、文献、图表及图题。",
+        "en": "Text word count excluding title page, abstract, references, tables and figure legends."
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Text pages",
+        "zh": "正文页数"
+      },
+      "description": {
+        "en": "Number of text pages; enter 0 if none.",
+        "zh": "正文页数；没有填0。"
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "References",
+        "zh": "文献条数"
+      },
+      "description": {
+        "en": "Number of references; enter 0 if none.",
+        "zh": "文献条数；没有填0。"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Number of tables; enter 0 if none.",
+        "zh": "表数；没有填0。"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Number of figures; enter 0 if none.",
+        "zh": "图数；没有填0。"
+      },
+      "default": ""
+    },
+    "ethical_confirmation": {
+      "type": "string",
+      "label": {
+        "en": "Ethical publication statement",
+        "zh": "出版伦理确认"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "confirmed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not yet confirmed",
+          "zh": "未确认"
+        },
+        "confirmed": {
+          "en": "Authors confirm",
+          "zh": "作者确认"
+        }
+      },
+      "description": {
+        "en": "Select confirmed only if all authors have read and accept the journal’s ethical publication guidelines.",
+        "zh": "所有作者已阅读并确认遵守期刊出版伦理规范时选择确认。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-significance",
+    "plain-language-summary",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "clinical-relevance",
+    "key-points",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethical-publication-statement",
+    "ethical-publication-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "ethical-publication-statement",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "columbia-journal-of-transnational-law-submission",
+  "name": {
+    "en": "Columbia Journal of Transnational Law manuscript",
+    "zh": "Columbia Journal of Transnational Law 投稿稿"
+  },
+  "description": {
+    "en": "Columbia Journal of Transnational Law print articles with double-spaced text, legal footnotes, short abstract and separate author CV.",
+    "zh": "Columbia Journal of Transnational Law 印刷论文，双倍、法律脚注、短摘要和独立履历。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/columbia-journal-of-transnational-law-submission/citation.csl",
+  "reference": {
+    "label": "CJTL official submission instructions",
+    "url": "https://www.jtl.columbia.edu/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "cv",
+        "review-copy",
+        "supplement",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人履历"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "description": {
+        "en": "Word preferred. Double-spaced 10,000–30,000 words, Bluebook 21; abstract ≤250. Separate CV, recent publications and contact details.",
+        "zh": "教授/实务者印刷论文，摘要≤250词、近期成果履历、最新联系；优先Word。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "10,000–30,000 words. Journal asks for Bluebook 21; enter complex legal or international citations verbatim where needed.",
+        "zh": "10000–30000词；期刊要求Bluebook21，复杂法律/国际法引文可精确手录。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "curriculum-vitae",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

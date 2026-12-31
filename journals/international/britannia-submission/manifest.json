@@ -1,0 +1,165 @@
+{
+  "id": "britannia-submission",
+  "name": {
+    "en": "Britannia manuscript",
+    "zh": "《Britannia》投稿稿"
+  },
+  "description": {
+    "en": "Britannia research articles and shorter contributions, with author-date footnotes, bibliography and separate illustrations.",
+    "zh": "适用于《Britannia》研究论文和短论，作者年脚注、参考文献及独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/britannia-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Britannia Style Guide",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5da99bd9eb63c8112abca2cf/BRI-Style-Guide.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Articles normally ≤12000 words; short contributions ≤3500. Original images supplied separately; figures and captions can be proofed here.",
+        "zh": "论文通常≤12000词；短论≤3500词。原图独立提交，可导出图件与图题核对。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "en": "Contribution type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "short"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "short": {
+          "en": "Shorter contribution",
+          "zh": "短论"
+        }
+      },
+      "description": {
+        "en": "Article abstract about 120 words; short contribution about 80 words; about 4–8 keywords.",
+        "zh": "论文摘要约120词，短论约80词；约4–8个关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions"
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "culture-history-digital-journal-submission",
+  "name": {
+    "zh": "《文化与历史数字期刊》英文投稿稿",
+    "en": "Culture & History Digital Journal – English Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于西班牙国家研究委员会 Culture & History Digital Journal 的英文研究稿，配西语题录。",
+    "en": "For English-language research manuscripts for Culture & History Digital Journal, with Spanish front matter."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/culture-history-digital-journal-submission/citation.csl",
+  "reference": {
+    "label": "Culture & History Digital Journal – Author Guidelines",
+    "url": "https://cultureandhistory.revistas.csic.es/index.php/cultureandhistory/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Named cover sheet",
+          "zh": "具名题页"
+        }
+      },
+      "description": {
+        "en": "Main manuscript: named copy without graphics or anonymous PDF with graphics; complete copy and separate figure/table/supplement proofs.",
+        "zh": "主稿具名不含图件、匿名含图件；另可导出完整稿、独立图表或补材。"
+      },
+      "setup": true
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Six to eight Spanish keywords separated by semicolons.",
+        "zh": "6–8个西语关键词，用分号隔开。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Spanish translation of the English manuscript title.",
+        "zh": "英文题名的西班牙语译文。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Text length, 9,000–13,000 words.",
+        "zh": "正文 9000–13000 词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only after confirming that the authors have no relevant conflicts.",
+        "zh": "作者确认不存在相关利益冲突后勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-note",
+    "contact-details",
+    "notes",
+    "bibliography",
+    "recommended-bibliography",
+    "archive-sources",
+    "unindexed-references",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "author-note",
+      "contact-details"
+    ]
+  },
+  "requires": "0.19.0",
+  "class": "article"
+}

@@ -1,0 +1,202 @@
+{
+  "id": "international-public-history-submission",
+  "name": {
+    "en": "International Public History manuscript",
+    "zh": "International Public History 投稿稿"
+  },
+  "description": {
+    "en": "For IPH original research articles, structured abstracts, Chicago footnotes and separate artwork.",
+    "zh": "适用于 IPH 研究稿，结构摘要、Chicago脚注及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-public-history-submission/citation.csl",
+  "reference": {
+    "label": "Official International Public History instructions",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/IPH/downloadAsset/IPH_Instructions%20for%20Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "references",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "response": {
+          "en": "Reviewer response",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Research: structured 250-word abstract, 3–6 keywords. Official independent ethical declaration and license are required.",
+        "zh": "研究稿结构摘要≤250词、3–6关键词；需另提交官方伦理声明和许可。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research 7,500–13,000 words, excluding abstract, title page, references, figures, tables and supplements.",
+        "zh": "研究稿7500–13000词，不含题页、摘要、书目、图表及补材。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running head up to 75 characters.",
+        "zh": "短题名≤75字符。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figure count",
+        "zh": "图件数"
+      },
+      "description": {
+        "en": "Title page information.",
+        "zh": "题页信息。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数"
+      },
+      "description": {
+        "en": "Title page information.",
+        "zh": "题页信息。"
+      }
+    },
+    "supplementary_status": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Supplementary material",
+        "zh": "补充材料"
+      },
+      "description": {
+        "en": "Title page information.",
+        "zh": "题页信息。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "revision-letter",
+    "revision-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "revision-letter"
+    ]
+  }
+}

@@ -18,6 +18,8 @@
   let orgs=units.flatten().dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false))
   let art=m("article_type",default:"Original Article")
+  let tp=m("journal_profile",default:"shared")=="tp"
+  let tp-value(k)=s(if blind{k+"-blind"}else{k})
   set document(title:m("title"),author:authors.map(a=>a.at("name",default:"")))
   set page(paper:"a4",margin:(x:1.25in,y:1in),numbering:"1",number-align:center+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:"en",top-edge:1em,bottom-edge:0pt)
@@ -83,6 +85,25 @@
       for (k,label) in confidential{field(label,s(k))}
     }
   }
+  let tp-body(doc)=if not tp or art!="Original Article"{doc}else{
+    let nodes=if has(doc){doc.at("children",default:(doc,))}else{()}
+    let rs=tp-value("reporting-guidelines");let es=tp-value("ethical-statement")
+    let intro=nodes.position(e=>e.func()==heading and e.depth==1 and e.body==[Introduction])
+    let meth=nodes.position(e=>e.func()==heading and e.depth==1 and e.body in ([Methods],[Materials and Methods],[Materials and methods]))
+    let ri=if intro!=none{nodes.enumerate().find(p=>p.at(0)>intro and p.at(1).func()==heading and p.at(1).depth==1)}
+    let ei=if meth!=none{nodes.enumerate().find(p=>p.at(0)>meth and p.at(1).func()==heading and p.at(1).depth==1)}
+    if intro==none and has(rs){heading([Introduction]);rs;parbreak()}
+    if meth==none and has(es) and intro==none{heading([Methods]);es;parbreak()}
+    for (i,e) in nodes.enumerate(){
+      if ri!=none and i==ri.at(0) and has(rs){rs;parbreak()}
+      if ei!=none and i==ei.at(0) and has(es){es;parbreak()}
+      if meth==none and intro!=none and ri!=none and i==ri.at(0) and has(es){heading([Methods]);es;parbreak()}
+      e
+    }
+    if intro!=none and ri==none and has(rs){rs;parbreak()}
+    if meth!=none and ei==none and has(es){es;parbreak()}
+    if meth==none and intro!=none and ri==none and has(es){heading([Methods]);es;parbreak()}
+  }
   let capture(doc,only:false)={
     show:oni-figures
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
@@ -143,7 +164,8 @@
       else{("Background:","Methods:","Results:","Conclusions:")}
     let abs=has(s("abstract")) or keys.any(k=>has(s(k))) or has(s("abstract-registration"))
     let kw=m("keywords_list",default:())
-    let hi=has(s("highlights"))
+    let hi-fields=(("highlight-key-findings",[Key findings]),("highlight-known-and-new",[What is known and what is new?]),("highlight-implication",[What is the implication, and what should change now?]))
+    let hi=has(s("highlights")) or hi-fields.any(p=>has(s(p.first())))
     if title-page and (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or hi or has(s("body"))){pagebreak(weak:true)}
     if not title-page and has(m("title")){block(sticky:true,strong(m("title")))}
     if abs{
@@ -153,18 +175,19 @@
       if "abstract-registration" not in keys and has(s("abstract-registration")){field("Registration:",s("abstract-registration"))}
     }
     if kw.len()>0{field("Keywords:",kw.join("; "))}
-    if hi or has(s("body")) or (main and (has(s("tables")) or has(s("figures")))){
+    if hi or has(s("body")) or (tp and (has(tp-value("reporting-guidelines")) or has(tp-value("ethical-statement")))) or (main and (has(s("tables")) or has(s("figures")))){
       if abs or kw.len()>0{pagebreak(weak:true)}
       if hi{
         block(sticky:true,strong([Highlight box]))
         line(length:100%,stroke:0.5pt)
         s("highlights")
+        for (k,label) in hi-fields{if has(s(k)){field(label,s(k))}}
         line(length:100%,stroke:0.5pt)
       }
       {
         set par(spacing:13pt+10pt*0.5)
         show heading:set block(above:13pt+10pt)
-        if main{capture([#s("body")#s("tables")#s("figures")])}else{s("body")}
+        if main{capture([#tp-body(s("body"))#s("tables")#s("figures")])}else{tp-body(s("body"))}
       }
     }
     if not blind and has(s("acknowledgements")){
@@ -173,7 +196,7 @@
     }
     let notes=(("reporting-guidelines","Reporting Checklist:"),("data-availability","Data Sharing Statement:"),("peer-review-file","Peer Review File:"),("funding","Funding:"),("conflict-of-interest","Conflicts of Interest:"),("ethical-statement","Ethical Statement:"),("ai-disclosure","AI Disclosure:"))
     let blind-safe-notes=("reporting-guidelines","data-availability","peer-review-file")
-    let note-value(k)=if not blind{s(k)}else if k in blind-safe-notes{s(k+"-blind")}else{none}
+    let note-value(k)=if not blind{s(k)}else if k in blind-safe-notes or (tp and k in ("ethical-statement","ai-disclosure")){s(k+"-blind")}else{none}
     let shown=notes.filter(((k,label))=>has(note-value(k)))
     if shown.len()>0{
       heading(numbering:none,[Footnote])
@@ -182,7 +205,7 @@
     if has(s("bibliography")){
       heading(numbering:none,[References])
       render-bib(s("bibliography"),size:10pt,leading:13pt,entry-spacing:13pt)
-    }
+    }else if tp and has(s("bib_manual")){heading(numbering:none,[References]);s("bib_manual")}
     if main{
       context if query(<ame-art>).any(x=>x.value.kind==image){heading(numbering:none,[Figure legends]);replay(image,legends:true)}
     }

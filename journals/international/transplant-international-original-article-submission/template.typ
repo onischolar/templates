@@ -96,9 +96,14 @@
       let p=oni-parts(f)
       let v=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-      pdf.artifact([#metadata((kind:f.kind,supplement:f.supplement,n:n,body:v.body,title:v.title,translated:v.translated,note:v.note,footnotes:v.footnotes))<ti-art>])
-      if not only and f.kind==image{block(width:100%,[#f.supplement #if n!=none{n} is supplied separately.])}
-      else if not only{block(width:100%,[#f.supplement #if n!=none{n} #[appears after References.]])}
+      if only or f.kind==table{
+        pdf.artifact([#metadata((kind:f.kind,supplement:f.supplement,n:n,body:v.body,title:v.title,translated:v.translated,note:v.note,footnotes:v.footnotes))<ti-art>])
+        if not only{block(width:100%,[#f.supplement #if n!=none{n} #[appears after References.]])}
+      }else{
+        f
+        let values=image-alt-values(v.body).filter(a=>a not in (none,"") and a!=alt-plain(v.title)).dedup()
+        block(width:100%,[*Alt text:* #if values.len()>0{values.join("; ")}else{[Description not supplied.]}])
+      }
     }
     show table:t=>pdf.artifact([#metadata((kind:table,supplement:[Table],n:none,body:t,title:none,translated:none,note:none,footnotes:none))<ti-art> #if not only{[Unnumbered table appears after References.]}])
     if only{
@@ -159,7 +164,7 @@
     declarations()
     if has(s("bibliography")) or has(s("bib_manual")){pagebreak(weak:true);refs()}
     context if query(<ti-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
-    context if query(<ti-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figure Legends]);replay(image,graphics:mode=="complete");s("figure-legends")}
+    if has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figure Legends]);s("figure-legends")}
     if mode=="complete"{
       if has(s("graphical-abstract")){pagebreak(weak:true);heading(numbering:none,[Graphical abstract]);{show figure:set figure(numbering:none);show figure.caption:none;s("graphical-abstract")}}
       if has(s("appendix")) or has(s("supplementary")){pagebreak(weak:true);supp()}

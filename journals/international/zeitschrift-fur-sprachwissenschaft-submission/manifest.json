@@ -1,0 +1,198 @@
+{
+  "id": "zeitschrift-fur-sprachwissenschaft-submission",
+  "name": {
+    "en": "Zeitschrift für Sprachwissenschaft manuscript",
+    "zh": "Zeitschrift für Sprachwissenschaft 投稿稿"
+  },
+  "description": {
+    "en": "For ZS English and German manuscripts, including initial and accepted layouts and linguistic author-date references.",
+    "zh": "适用于 ZS 英德文论文，初稿与录用稿版式及语言学作者年书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zeitschrift-fur-sprachwissenschaft-submission/citation.csl",
+  "reference": {
+    "label": "Official PubliKon ZS June 2025 style guide",
+    "url": "https://ojs.ub.uni-konstanz.de/zs/index.php/main/libraryFiles/downloadPublic/1"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter or revision response",
+          "zh": "投稿信或修回回复"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous initial PDF; English abstract up to 200 words and up to six keywords, with figures and tables embedded.",
+        "zh": "匿名初稿PDF，英文摘要≤200词、关键词≤6，图表随文。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles up to 10,000 words or 75,000 characters including references; reviews up to 1,500 or 500 words.",
+        "zh": "论文≤10000词或75000字符含书目；长短评1500或500词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head, maximum 50 characters including spaces.",
+        "zh": "页眉短题名，最多50字符含空格。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Initial: 12 pt single; accepted: 11 pt and 1.15 spacing per the 2025 style sheet. Embed figures in both.",
+        "zh": "初稿12磅单倍，录用稿11磅1.15，均随文图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "english-abstract",
+    "english-keywords",
+    "revision-letter",
+    "subtitle",
+    "primary-sources"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "revision-letter"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "stress-and-health-submission",
+  "name": {
+    "zh": "《压力与健康》投稿稿",
+    "en": "Stress and Health"
+  },
+  "description": {
+    "zh": "适用于 Stress and Health 研究论文、综述及短篇通信，A4 双倍行距，APA 7。",
+    "en": "Research articles, reviews and short communications for Stress and Health, using A4 double spacing and APA 7."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Stress & Health Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15322998/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "embedded",
+        "title",
+        "tables",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title page and declarations"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "embedded": {
+          "zh": "含图主稿",
+          "en": "Main manuscript with figures"
+        }
+      },
+      "description": {
+        "zh": "主稿含文末表格与图题；含图主稿用于初投，另可单独导出图件、附录、补材。",
+        "en": "Main text includes tables and legends. Initial submission may include figures; figures, appendices and supplements also export separately."
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "临床试验名称及登记号置于摘要末尾。",
+        "en": "Clinical trial registry and number, printed at the end of the abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

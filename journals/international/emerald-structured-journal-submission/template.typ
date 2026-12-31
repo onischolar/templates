@@ -137,13 +137,15 @@
     }
   }
   let structured-abstract()={
-    let fs=(([Purpose],"purpose"),([Design/methodology/approach],"design"),([Findings],"findings"),([Research limitations/implications],"research_implications"),([Practical implications],"practical_implications"),([Social implications],"social_implications"),([Originality/value],"originality"))
-    let fields=fs.any(((l,k))=>has(g(k)))
-    if fields or present("abstract"){heading(numbering:none)[Abstract]}
-    if fields{
-      for (l,k) in fs{if has(g(k)){block(width:100%,[#strong(l) – #g(k)])}}
-      if present("abstract"){notice("Additional abstract text","补充摘要","補充摘要");s("abstract")}
-    }else if present("abstract"){s("abstract")}
+    let fs=(([Purpose],"purpose"),([Design/methodology/approach],"design"),([Findings],"findings"),([Research limitations/implications],"research_implications"),([Practical implications],"practical_implications"),([Social implications],"social_implications"),([Originality],"originality"))
+    let mandatory=("purpose","design","findings","originality")
+    heading(numbering:none)[Abstract]
+    for (l,k) in fs{
+      if k in mandatory or has(g(k)){
+        block(width:100%,[#strong(l)#if has(g(k)){[ – #g(k)]}])
+      }
+    }
+    if present("abstract"){notice("Additional abstract text","补充摘要","補充摘要");s("abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
     if has(g("article_classification")){block([*Paper type:* #g("article_classification")])}
   }

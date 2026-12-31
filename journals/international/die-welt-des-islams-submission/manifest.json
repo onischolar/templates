@@ -1,0 +1,110 @@
+{
+  "id": "die-welt-des-islams-submission",
+  "name": {
+    "en": "Die Welt des Islams manuscript",
+    "zh": "《伊斯兰世界》投稿稿"
+  },
+  "description": {
+    "en": "Die Welt des Islams research manuscripts in English, French or German with bibliographic footnotes and separate original illustrations.",
+    "zh": "适用于《伊斯兰世界》英法德研究稿，书目脚注、匿名审稿及独立插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/die-welt-des-islams-submission/citation.csl",
+  "reference": {
+    "label": "Die Welt des Islams — Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/WDI.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "artwork",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Articles normally ≤13000 words inclusive of notes. Named title page separate; insert figure locations and send original images. DOC or RTF.",
+        "zh": "论文含注通常≤13000词；实名题页与图件另交，主稿标原位。提交DOC或RTF。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

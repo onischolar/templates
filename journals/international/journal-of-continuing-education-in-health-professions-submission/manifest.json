@@ -1,0 +1,212 @@
+{
+  "id": "journal-of-continuing-education-in-health-professions-submission",
+  "name": {
+    "en": "Journal of Continuing Education in the Health Professions Manuscript",
+    "zh": "卫生职业继续教育期刊投稿稿"
+  },
+  "description": {
+    "en": "JCEHP submission manuscripts, structured abstracts, separate title page, AMA 10 citations and Lessons for Practice.",
+    "zh": "适用于卫生职业继续教育期刊投稿稿，含结构化摘要、独立标题页、AMA10 引文及实践要点。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-continuing-education-in-health-professions-submission/citation.csl",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jcehp/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图片"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "innovation",
+        "short-report",
+        "forum",
+        "foundations",
+        "methodology",
+        "rapid",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Literature review",
+          "zh": "综述"
+        },
+        "innovation": {
+          "en": "Innovation",
+          "zh": "创新"
+        },
+        "short-report": {
+          "en": "Short report",
+          "zh": "简报"
+        },
+        "forum": {
+          "en": "Forum",
+          "zh": "论坛"
+        },
+        "foundations": {
+          "en": "Foundations",
+          "zh": "理论基础"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "方法"
+        },
+        "rapid": {
+          "en": "Rapid communication",
+          "zh": "快报"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 50 characters, including spaces.",
+        "zh": "最多50字符（含空格）。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total words excluding references.",
+        "zh": "不含参考文献的总词数。"
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Author credentials",
+        "zh": "作者资历"
+      },
+      "default": "",
+      "description": {
+        "en": "Names, degrees, fellowships, certifications and academic or professional titles.",
+        "zh": "填写各作者姓名、学位、资格与学术或职务头衔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "lessons-for-practice",
+    "figure-captions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "contact-details",
+    "ai-use",
+    "ai-use-blind",
+    "data-availability",
+    "supplement",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "contact-details",
+      "ai-use",
+      "cover-letter"
+    ]
+  }
+}

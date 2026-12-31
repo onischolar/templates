@@ -1,0 +1,159 @@
+{
+  "id": "probability-surveys-submission",
+  "name": {
+    "zh": "《概率综述》投稿稿",
+    "en": "Probability Surveys"
+  },
+  "description": {
+    "zh": "适用于 Probability Surveys 概率论综述和讲义式综述投稿。",
+    "en": "Survey manuscripts and lecture-note-style reviews for Probability Surveys."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/probability-surveys-submission/references.csl",
+  "reference": {
+    "label": "Probability Surveys author package and manuscript preparation",
+    "url": "https://vtex-soft.github.io/texsupport.ims_cosponsored-ps/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿、完整稿或单独在线补材。",
+        "en": "Main manuscript, complete manuscript, or separate supplement."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉用短题名。",
+        "en": "Short title for the running head."
+      },
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "页眉作者简称。",
+        "en": "Abbreviated authors for the running head."
+      },
+      "default": ""
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 分类号",
+        "en": "MSC codes"
+      },
+      "description": {
+        "zh": "MSC 2020 主次分类，如 Primary 62H12; secondary 62F12。",
+        "en": "MSC 2020 primary and secondary codes."
+      },
+      "default": ""
+    },
+    "arxiv": {
+      "type": "string",
+      "label": {
+        "zh": "arXiv 编号",
+        "en": "arXiv ID"
+      },
+      "description": {
+        "zh": "预印本编号，如 2601.01234。",
+        "en": "Preprint identifier, e.g. 2601.01234."
+      },
+      "default": ""
+    },
+    "show_contents": {
+      "type": "string",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no",
+      "optionLabels": {
+        "no": {
+          "zh": "不印",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "印目录",
+          "en": "Include"
+        }
+      },
+      "description": {
+        "zh": "五十页及以上的文章应选择印目录。",
+        "en": "Include a contents list for articles of 50 pages or more."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-material",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "arxiv"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

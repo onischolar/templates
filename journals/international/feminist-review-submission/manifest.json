@@ -1,0 +1,140 @@
+{
+  "id": "feminist-review-submission",
+  "name": {
+    "en": "Feminist Review Manuscript",
+    "zh": "Feminist Review 投稿论文"
+  },
+  "description": {
+    "en": "Research articles with Sage Harvard references, separate title information and figures, and manuscript date and word count.",
+    "zh": "适用本刊研究稿，Sage Harvard引文、独立题页与图件、文末日期和词数。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Feminist Review submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/fer"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "title": {
+          "en": "Title information",
+          "zh": "题名信息"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Articles 6,000–8,000 words; abstract 200–300 and six keywords. For review, use anonymous main manuscript and cover letter.",
+        "zh": "研究稿6000–8000词，摘要200–300词、关键词6个。审稿主稿、投稿信均需匿名。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    },
+    "manuscript_date": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript date",
+        "zh": "稿件日期"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption",
+    "biography",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "biography"
+    ],
+    "privateFields": []
+  }
+}

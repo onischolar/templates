@@ -1,0 +1,168 @@
+{
+  "id": "music-theory-online-submission",
+  "name": {
+    "en": "Music Theory Online initial manuscript",
+    "zh": "Music Theory Online 初投稿"
+  },
+  "description": {
+    "en": "Music Theory Online initial submissions with Chicago 18 author-date references, endnotes and inline or separately gathered examples.",
+    "zh": "适用于 Music Theory Online 初投稿，Chicago18作者年、尾注及随文或合并另交示例。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Music Theory Online Style Guidelines (September 2026)",
+    "url": "https://mtosmt.org/docs/mto-style-guidelines.php"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "title",
+        "supplement",
+        "examples"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission text"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立题注",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题名页与声明"
+        },
+        "examples": {
+          "en": "All graphical examples",
+          "zh": "合并示例图表"
+        }
+      },
+      "description": {
+        "en": "Initial: main ≤12,000 words, notes ≤3,000; abstract ≤250 for articles/essays, 5–10 keywords. Word/PDF. Final editing follows MTO style.",
+        "zh": "初稿正文≤12000词、尾注≤3000、摘要≤250词、关键词5–10；Word或PDF，终稿另按要求编辑。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Main text ≤12,000 words (excluding notes, works cited, and captions); notes ≤3,000 words.",
+        "zh": "正文≤12000词（不含注、文献及题注），注≤3000词。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Examples",
+        "zh": "示例位置"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "随文"
+        },
+        "separate": {
+          "en": "Gathered PDF",
+          "zh": "合并另件PDF"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "biography",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "figure-credits",
+    "author-biography",
+    "notes",
+    "funding-blind",
+    "acknowledgements-blind",
+    "media-captions",
+    "music-examples",
+    "audio-examples",
+    "video-examples"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "biography",
+      "ethics",
+      "consent",
+      "author-biography"
+    ]
+  }
+}

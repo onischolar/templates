@@ -49,7 +49,7 @@
   }
   show footnote.entry:e=>context{if e.note.numbering!="1" and mode not in ("artwork","tables","captions") and not query(<submission-source-footnote>).any(x=>x.value==e.note.location()) and not query(<export-table-note>).any(x=>x.value.loc==e.note.location()){e}}
   let notes()=context{
-    let ns=query(selector(<ah-note>).before(here()))
+    let ns=query(<ah-note>)
     if ns.len()>0 or present("endnotes"){
       heading(numbering:none)[Notes and references]
       for m in ns{block(width:100%,above:lead,below:lead,[#m.value.n. #m.value.body])}

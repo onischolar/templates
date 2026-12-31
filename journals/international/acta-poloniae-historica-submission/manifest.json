@@ -1,0 +1,166 @@
+{
+  "id": "acta-poloniae-historica-submission",
+  "name": {
+    "en": "Acta Poloniae Historica manuscript",
+    "zh": "《Acta Poloniae Historica》投稿稿"
+  },
+  "description": {
+    "en": "Acta Poloniae Historica research articles in English, with its full and shortened footnote style and selected bibliography.",
+    "zh": "适用于《Acta Poloniae Historica》英语研究稿，本刊完整及简式脚注和参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-poloniae-historica-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Acta Poloniae Historica editorial guidelines",
+    "url": "https://www.aph-ihpan.edu.pl/en/for-authors/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "English research articles. Actual author information, abstracts and a short biography; anonymous review hides identifying information.",
+        "zh": "英语研究论文，附摘要及简短作者介绍；匿名开关隐藏作者身份。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "translator": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translator",
+        "zh": "译者"
+      },
+      "description": {
+        "en": "Enter the actual translator if applicable.",
+        "zh": "如有译者，填写实际姓名。"
+      }
+    },
+    "proofreader": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Proofreader",
+        "zh": "校对者"
+      },
+      "description": {
+        "en": "Enter the actual proofreader if applicable.",
+        "zh": "如有校对者，填写实际姓名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "author-biography",
+    "archival-sources"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "author-biography"
+    ]
+  }
+}

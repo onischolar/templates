@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="expanded" demote-non-dropping-particle="never">
+  <info><title>Nutrition Bulletin Harvard (2026 author guidelines)</title><id>https://www.onischolar.com/styles/onischolar-nbu-harvard</id><link href="https://www.onischolar.com/styles/onischolar-nbu-harvard" rel="self"/><link href="https://onlinelibrary.wiley.com/page/journal/14673010/homepage/guide.htm" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-31T00:00:00+00:00</updated></info>
+  <macro name="author"><names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " and="symbol" delimiter=", " delimiter-precedes-last="never"/><et-al font-style="italic"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="short-author"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/><et-al font-style="italic"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose></macro>
+  <macro name="pub"><group delimiter=": "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+  <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="edn"/></group></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="editors"><names variable="editor" prefix="(eds " suffix=")"><name initialize-with="" and="symbol" delimiter=", "/></names></macro>
+  <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort><key macro="year"/><key macro="short-author"/><key variable="title"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="short-author"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" hanging-indent="true">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=" ">
+      <text macro="author"/><text macro="year" prefix="(" suffix=")"/>
+      <choose>
+        <if type="article-journal article-magazine" match="any"><text variable="title" suffix="."/><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=": "><text variable="volume" font-weight="bold"/><text variable="page"/></group></group></if>
+        <else-if type="chapter paper-conference" match="any"><text variable="title" suffix="."/><group delimiter=", " prefix="In: " suffix="."><group delimiter=" "><text variable="container-title" font-style="italic"/><text macro="editors"/></group><text macro="edition"/><text macro="pages"/></group><text macro="pub"/></else-if>
+        <else-if type="book report thesis" match="any"><group delimiter=", " suffix="."><text variable="title" font-style="italic"/><text macro="edition"/></group><text macro="pub"/></else-if>
+        <else><text variable="title" suffix="."/><text variable="container-title" font-style="italic"/></else>
+      </choose>
+      <text macro="access"/>
+    </group></layout>
+  </bibliography>
+</style>

@@ -1,0 +1,193 @@
+{
+  "id": "expert-opinion-on-biological-therapy-review-submission",
+  "name": {
+    "zh": "Expert Opinion on Biological Therapy 综述及药物评价投稿稿",
+    "en": "Expert Opinion on Biological Therapy Review and Drug Evaluation Submission"
+  },
+  "description": {
+    "zh": "适用于《生物治疗专家意见》综述和药物评价稿件，支持独立题页、主稿和完整核对稿。",
+    "en": "For reviews and Drug Evaluations submitted to Expert Opinion on Biological Therapy, with title page, main manuscript and complete proof."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/expert-opinion-on-biological-therapy-review-submission/references.csl",
+  "reference": {
+    "label": "Expert Opinion on Biological Therapy: Drug Evaluation Author Guide",
+    "url": "https://authorservices.taylorandfrancis.com/expert-collection/drug-evaluation-expert-opinion-biological-therapy/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript follows the anonymity switch; title page and supplements can be exported separately.",
+        "zh": "主稿跟随匿名开关；题页和补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "review",
+        "drug"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "drug": {
+          "en": "Drug Evaluation",
+          "zh": "药物评价"
+        }
+      },
+      "default": "review",
+      "setup": true,
+      "description": {
+        "en": "Both: separate Conclusion and Expert Opinion. Review ≤7000 words; opinion ≥500. Drug Evaluation ≤3000; include Drug summary box.",
+        "zh": "均须结论和专家意见；综述≤7000词，专家意见≥500词；药物评价≤3000词及药物简介表。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通讯作者的完整邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "通讯作者联系电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax, if applicable.",
+        "zh": "通讯作者传真（如适用）。"
+      }
+    },
+    "author_designations": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications and positions",
+        "zh": "学位及职务"
+      },
+      "description": {
+        "en": "List academic qualifications and job titles by author.",
+        "zh": "按作者列出学位、职务。"
+      }
+    },
+    "reference_annotations": {
+      "type": "string",
+      "label": {
+        "en": "Reference annotations",
+        "zh": "重点文献注释"
+      },
+      "description": {
+        "en": "One per line: citation key or number | * or ** | reason. Example: smith2020 | ** | pivotal randomized trial.",
+        "zh": "每行一条：引文键或序号 | * 或 ** | 理由，例如 smith2020 | ** | 关键随机试验。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-areas-covered",
+    "abstract-expert-opinion",
+    "highlights",
+    "body",
+    "conclusion",
+    "expert-opinion",
+    "drug-summary",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_designations"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

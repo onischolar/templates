@@ -3,7 +3,6 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   show: oni-academic-defaults
-  show: oni-figures
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
@@ -36,6 +35,27 @@
   show table.cell:set par(first-line-indent:0pt,leading:15.6pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  let table-body(body)=context {
+    let owner=here(); let tc=counter("aair-table-symbol"); tc.update(0)
+    {
+      show footnote:f=>context {
+        tc.step()
+        context {
+          let n=tc.get().first() - 1; let mark=("*","†","‡","§","∥","¶").at(calc.rem(n,6))*(calc.floor(n/6)+1)
+          [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<aair-table-note>#super(mark)]
+        }
+      }
+      body
+    }
+    context for e in query(<aair-table-note>).map(m=>m.value).filter(e=>e.owner==owner) {block(width:100%,above:3pt,[#super(e.mark) #e.body])}
+  }
+  show: oni-figures.with(layout:p=>if p.kind==table {
+    p.words; if p.above {p.captions;v(4pt,weak:true)}
+    table-body(p.body)
+    if not p.above {v(4pt,weak:true);p.captions}
+    if p.note!=none {block(width:100%,above:3pt,p.note)}
+    p.footnotes
+  } else {oni-figure-layout(p)})
   set math.equation(numbering:"(1)")
   let field(label,value,level:1)=if has(value) {
     heading(level:level,numbering:none,label)
@@ -43,12 +63,6 @@
     parbreak()
   }
   let pair(label,value)=if has(value) {[*#label:* #value];parbreak()}
-  let section(label,key)=if has(s(key)) {
-    let doc=s(key)
-    if not doc.at("children",default:(doc,)).any(e=>e.func()==heading and e.depth==1) {heading(label)}
-    doc
-    parbreak()
-  }
   let title-top()=if has(meta.title) {block(width:100%,below:12pt,sticky:true,text(size:14pt,weight:"bold",meta.title))}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")) {
     pagebreak(weak:true)
@@ -84,7 +98,9 @@
     if named {
       let degrees=str(g("author_degrees")).split(";")
       for (i,a) in authors.enumerate() {
-        [#a.name#if degrees.at(i,default:"")!="" {[, #degrees.at(i)]}#if units(a).len()>0 {super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false) {super("*")}]
+        block(width:100%, [#a.name#if degrees.at(i,default:"")!="" {[, #degrees.at(i)]}#if units(a).len()>0 {super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false) {super("*")}])
+        if not a.at("corresponding",default:false) {pair([Email],a.at("email",default:""))}
+        pair([ORCID],a.at("orcid",default:""))
         parbreak()
       }
       for (i,u) in orgs.enumerate() {
@@ -94,10 +110,11 @@
       pair([Collaborative group],g("group_author"))
       for a in authors.filter(a=>a.at("corresponding",default:false)) {
         pair([Corresponding author],a.name)
+        pair([Degree],degrees.at(authors.position(v=>v==a),default:""))
         pair([Email],a.at("email",default:""))
         pair([Postal address],a.at("address",default:""))
       }
-      if has(s("funding")) {[*Funding*#footnote(s("funding"))]}
+      if has(s("funding")) {block(width:100%, [*Funding*#footnote(s("funding"))])}
       for (label,k) in (([Correspondence address],"correspondence_address"), ([Telephone],"correspondence_phone"), ([Fax],"correspondence_fax"),([Running title],"short_title"),([Main text word count],"word_count"),) {pair(label,g(k))}
     }
   }
@@ -120,7 +137,7 @@
   let draw(item,legend:false,proof:false)={
     let title=if item.n!=none and item.numbering!=none {block(width:100%,above:6pt,below:5pt,sticky:item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
     if item.kind==table {title}
-    if not legend {if item.kind==table {item.body} else {align(center,item.body)}}
+    if not legend {if item.kind==table {table-body(item.body)} else {align(center,item.body)}}
     if item.kind==image and not proof {title}
     if item.kind==image and proof and item.n!=none {block(width:100%,below:5pt,[#item.supplement #numbering(item.numbering,item.n)])}
     if item.translated!=none and not proof {block(item.translated)}
@@ -144,11 +161,11 @@
     }
     if kind==image and has(s("figure-legends")) {block(above:8pt,s("figure-legends"))}
   }
-  show footnote.entry:e=>context if mode not in ("figures-file","tables-file") or not query(<art-source-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if (mode not in ("figures-file","tables-file") or not query(<art-source-note>).any(m=>m.value==e.note.location())) and not query(<aair-table-note>).any(m=>m.value.loc==e.note.location()) {e}
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is included automatically in Export mode → Separate figures; the legend follows the references.]}} else {[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is supplied separately; the legend follows the references.]}} else {[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>#block(above:6pt)[Unnumbered table follows the references.]])
   let body-art(kind,legend:false,proof:false)=context {
@@ -233,11 +250,11 @@
     if complete {field([Figures],s("figures"))}
     if has-supp {
       if complete {supplements()}
-      else {block(above:8pt)[Supplementary content is included automatically in Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary material is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is included automatically in Export mode → Cover letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }

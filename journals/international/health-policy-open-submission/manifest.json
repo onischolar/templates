@@ -1,0 +1,232 @@
+{
+  "id": "health-policy-open-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《卫生政策开放版》投稿稿",
+    "en": "Health Policy OPEN Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Health Policy OPEN 研究论文及比较综述，含独立题名页、亮点、附录。",
+    "en": "Full-length research and comparative reviews for Health Policy OPEN, with title page, highlights and appendices."
+  },
+  "reference": {
+    "label": "Health Policy OPEN Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/health-policy-open/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-policy-open-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Named title page, anonymous main, separate cover, highlights, raw images and appendices. Abstract ≤250 words; 1–7 keywords.",
+        "zh": "具名题页与匿名主稿分件；投稿信、亮点、原图和附录另交。摘要最多250词、关键词1–7个。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response",
+        "graphical-abstract",
+        "appendices",
+        "highlights",
+        "credit"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        },
+        "appendices": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
+        },
+        "credit": {
+          "en": "CRediT statement",
+          "zh": "独立贡献声明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Full articles ≤4,500 words; reviews/comparative analyses ≤7,000, excluding abstract and references.",
+        "zh": "研究论文最多4500词，综述及比较分析最多7000词，不含摘要和文献。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Abstract word count, up to 250.",
+        "zh": "摘要词数，最多250。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the actual count.",
+        "zh": "填写实际数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图件数量"
+      },
+      "description": {
+        "en": "Enter the actual count.",
+        "zh": "填写实际数量。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "consent",
+    "ethics-statement-blind",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response",
+    "graphical-abstract",
+    "highlights",
+    "group-authorship"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "consortium_name"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "consent",
+      "group-authorship"
+    ]
+  }
+}

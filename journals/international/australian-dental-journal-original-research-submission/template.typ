@@ -144,7 +144,7 @@
         counter("local-table-note").step()
         context {
           let index=counter("local-table-note").get().first()
-          let mark=numbering("a",index)
+          let mark=range(calc.floor((index - 1)/4)+1).map(_=>("†","‡","§","¶").at(calc.rem(index - 1,4))).join()
           [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<table-note>]
         }
       };body}

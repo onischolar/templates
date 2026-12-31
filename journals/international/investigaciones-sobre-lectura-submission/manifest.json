@@ -1,0 +1,96 @@
+{
+  "id": "investigaciones-sobre-lectura-submission",
+  "name": {
+    "zh": "Investigaciones sobre Lectura 初投稿",
+    "en": "Investigaciones sobre Lectura Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊西班牙语或英语 APA7 自由初投稿，不用于录用后专用模板。",
+    "en": "Spanish or English APA 7 free-format initial manuscripts, not the mandatory post-acceptance template."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Directrices para autores",
+    "url": "https://isl.eduverso.pro/index.php/isl/es/about/submissions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

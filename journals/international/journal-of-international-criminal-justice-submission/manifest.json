@@ -1,0 +1,139 @@
+{
+  "id": "journal-of-international-criminal-justice-submission",
+  "name": {
+    "en": "Journal of International Criminal Justice manuscript",
+    "zh": "Journal of International Criminal Justice 投稿稿"
+  },
+  "description": {
+    "en": "Journal of International Criminal Justice papers, double-spaced body, single-spaced abstract and notes, with journal-specific legal citations.",
+    "zh": "Journal of International Criminal Justice 投稿，正文双倍、摘要脚注单倍及本刊法律引文。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-international-criminal-justice-submission/citation.csl",
+  "reference": {
+    "label": "JICJ official author guidelines and style sheet",
+    "url": "https://academic.oup.com/JICJ/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "cv",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人履历"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Double-anonymized main. Named cover: disclose AI and overlapping works/differences; attach those works. Complex citations may be verbatim.",
+        "zh": "双匿名主稿。实名投稿信说明AI及相关成果重叠与差异，另附原件；复杂引文可手录。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "3,000–10,000 words including abstract and footnotes; exceptional articles to 15,000. Review essays 2,000–4,000, abstract 250 words.",
+        "zh": "含摘要脚注3000–10000词，特殊15000；综述2000–4000词，摘要250。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "curriculum-vitae",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

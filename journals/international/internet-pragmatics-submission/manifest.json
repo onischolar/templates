@@ -1,0 +1,264 @@
+{
+  "id": "internet-pragmatics-submission",
+  "name": {
+    "en": "Internet Pragmatics manuscript",
+    "zh": "《互联网语用学》投稿稿"
+  },
+  "description": {
+    "en": "Internet Pragmatics English articles with Chicago author-date references, numbered headings and separate title page and artwork options.",
+    "zh": "适用于《互联网语用学》英语论文，Chicago作者年引文、编号标题、独立题页及图表另件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/internet-pragmatics-submission/citation.csl",
+  "reference": {
+    "label": "Internet Pragmatics Guidelines",
+    "url": "https://benjamins.com/catalog/ip/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "≤10,000 words incl references, abstract 100–150, keywords 5–8, biography ≤70 words. Word; original art in EPS/TIFF plus source.",
+        "zh": "≤10000词含文献，摘要100–150词、关键词5–8、简介≤70。Word投稿，图件EPS/TIFF与原始源文件。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "data-readme",
+        "cover",
+        "biography"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "data-readme": {
+          "zh": "独立数据复制说明",
+          "en": "Separate replication README"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "not-required": {
+          "zh": "确认无需伦理审批",
+          "en": "Confirm ethics approval not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the final manuscript word count according to the journal’s counting rules.",
+        "zh": "按照目标期刊的计数规则填写最终稿字数。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional cover-sheet running head suggestion ≤55 characters. Not printed as running head.",
+        "zh": "题页可提供≤55字符的短标题，不作为正文页眉。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Artwork placement",
+        "zh": "图表位置"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "en": "Separate artwork",
+          "zh": "图表另件"
+        },
+        "inline": {
+          "en": "Inline artwork",
+          "zh": "图表随文"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "translated-keywords",
+    "trial-registration",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "replication-readme",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication",
+    "anonymous-data-availability",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "cover-letter",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figure-legends",
+    "notes",
+    "ai-declaration-blind",
+    "trial-registration-blind",
+    "funding-blind",
+    "acknowledgements-blind",
+    "figure-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "cover-letter",
+      "ai-declaration",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "author_fax"
+    ]
+  },
+  "class": "article"
+}

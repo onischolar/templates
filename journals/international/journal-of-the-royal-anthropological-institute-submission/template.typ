@@ -118,7 +118,7 @@
   }
   let actual-alt(original,title)=graphic-alt(original).map(v=>if has(v) and v!=number-text(title){v}else{none})
   let notes()=context{
-    let entries=query(selector(<jrai-note>).before(here()))
+    let entries=query(<jrai-note>)
     if entries.len()>0 or present("notes"){heading(numbering:none)[NOTES];for m in entries{block(width:100%,[#super(str(m.value.n)) #m.value.body])};s("notes")}
   }
   let statements()={

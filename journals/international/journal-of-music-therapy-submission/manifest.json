@@ -1,0 +1,119 @@
+{
+  "id": "journal-of-music-therapy-submission",
+  "name": {
+    "zh": "《音乐治疗杂志》投稿稿",
+    "en": "Journal of Music Therapy"
+  },
+  "description": {
+    "zh": "适用于 Journal of Music Therapy 的常规研究论文与简报，按 APA 7 修回稿要求及现行投稿须知排版。",
+    "en": "Research articles and brief reports for the Journal of Music Therapy, including APA 7 revision formatting, key points and end-of-manuscript artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Music Therapy: General Instructions",
+    "url": "https://academic.oup.com/JMT/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "cover",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        }
+      },
+      "description": {
+        "zh": "主稿包括文末表格、图件及替代文字；匿名独立控制。",
+        "en": "Main manuscript includes tables and figures at the end with alt text. Anonymity is controlled separately."
+      },
+      "setup": true
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位与资质",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序每行一人，填写最高学位、执照、资质简称，如 PhD, MT-BC。",
+        "en": "One line per author in manuscript order: highest degree, applicable license, and credential, e.g. PhD, MT-BC."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "研究稿6000词内；简报3000词内。不含图表、参考文献及注释。",
+        "en": "Research articles up to 6,000 words; brief reports up to 3,000. Exclude tables, references, captions and notes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-points",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-note",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

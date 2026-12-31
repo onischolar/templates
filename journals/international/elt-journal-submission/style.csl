@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="minimal">
   <info><title>ELT Journal — Author Guidelines</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/elt-journal-submission/style.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/elt-journal-submission/style.csl" rel="self"/><link href="https://academic.oup.com/eltj/pages/author-guidelines" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-28T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights></info>
   <locale xml:lang="en-GB"><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
@@ -18,7 +18,7 @@
       <group delimiter=". "><text macro="author"/><text macro="year"/>
         <choose>
           <if type="article-journal"><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=": "><group delimiter="/"><text variable="volume"/><text variable="issue"/></group><text variable="page"/></group></group></group></if>
-          <else-if type="chapter paper-conference" match="any"><group delimiter=" "><text variable="title" quotes="true"/><text term="in"/><text macro="editor"/><text variable="container-title" font-style="italic"/><text macro="publisher"/></group></else-if>
+          <else-if type="chapter paper-conference" match="any"><group delimiter=" "><text variable="title" quotes="true"/><text term="in"/><text macro="editor"/><text variable="container-title" font-style="italic"/><text macro="publisher"/><choose><if type="paper-conference" variable="container-title" match="all"><text variable="page"/></if></choose></group></else-if>
           <else-if type="thesis"><group delimiter=", "><text variable="title" quotes="true"/><text variable="genre" prefix="Unpublished "/><text variable="publisher"/><text variable="publisher-place"/></group></else-if>
           <else-if type="book"><group delimiter=". "><group delimiter=" "><text variable="title" font-style="italic"/><group prefix="(" suffix=")" delimiter=" "><number variable="edition" form="ordinal"/><text term="edition"/></group></group><text macro="publisher"/></group></else-if>
           <else><group delimiter=". "><text variable="title" font-style="italic"/><text macro="publisher"/></group></else>

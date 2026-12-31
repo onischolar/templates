@@ -1,0 +1,113 @@
+{
+  "id": "oriens-submission",
+  "name": {
+    "en": "Oriens Submission",
+    "zh": "《东方学》投稿稿"
+  },
+  "description": {
+    "en": "Research articles with full and shortened notes, chronological bibliography, 1.5-inch margins, and separate original figures.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oriens-submission/references.csl",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/ORIE.pdf",
+    "label": "Oriens author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main manuscript includes author details unless anonymous. Export original figures separately; complete copy retains all supplied materials.",
+        "zh": "主稿按匿名开关保留或隐藏作者；另导原图，完整核对稿保全部材料。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "body",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

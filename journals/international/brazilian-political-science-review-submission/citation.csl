@@ -46,6 +46,7 @@
 <if type="article-journal article-magazine" match="any"><text variable="container-title"/><group delimiter=", "><text variable="volume" prefix="Vol. "/><text variable="issue" prefix="No. "/><text variable="page" prefix="pp. "/></group><text macro="doi"/></if>
 <else-if type="book"><text macro="publisher"/><text variable="number-of-pages" suffix=" pp."/><text macro="access"/></else-if>
 <else-if type="chapter entry-dictionary entry-encyclopedia" match="any"><text variable="container-title" prefix="In: "/><text macro="editor"/><text macro="publisher"/><text variable="page" prefix="pp. "/><text macro="doi"/></else-if>
+<else-if type="paper-conference" match="all" variable="container-title"><text variable="container-title" prefix="In: "/><text macro="editor"/><text macro="publisher"/><text variable="page" prefix="pp. "/><text macro="doi"/></else-if>
 <else-if type="paper-conference"><choose><if variable="event"><text variable="event" prefix="Paper presented at "/></if><else><text variable="container-title" prefix="Paper presented at "/></else></choose><text variable="event-place"/><text macro="doi"/></else-if>
 <else-if type="interview"><names variable="interviewer" prefix="Interviewer: "><name initialize="false"/></names><text variable="publisher-place"/><date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month"/><date-part name="year"/></date><text variable="number-of-pages" suffix=" pp."/><text macro="access"/></else-if>
 <else-if type="thesis"><text variable="genre"/><text macro="publisher"/><text macro="access"/></else-if>

@@ -105,7 +105,7 @@
   }
   let abstract()={
     section("Abstract","abstract")
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.sorted().join(", ")])}
+    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.sorted(key:x=>lower(x)).join(", ")])}
   }
   let appendix()=if present("appendix"){section("Appendix","appendix")}
   let graphic-alt(c)={
@@ -176,7 +176,7 @@
   }
   let main-text()={s("body");s("figures");s("tables");appendix()}
   let notes()=context{
-    let entries=query(selector(<saas-note>).before(here()))
+    let entries=query(<saas-note>)
     if entries.len()>0{heading(numbering:none)[Notes];for m in entries{block(width:100%,above:lead,below:lead,[#m.value.n. #m.value.body])}}
   }
   let title-block()={
@@ -203,12 +203,11 @@
     title(t:[Supplementary material]);s("supplement");notes();refs()
   }else{
     title-block()
-    if named{identity()}
+    if named and people.len()>0{block(people.map(a=>a.name).join(", "))}
     abstract()
     if mode=="complete"{main-text()}else{capture(main-text(),tables:true)}
     section("Abbreviations","abbreviations")
-    if named and (mode=="complete" or g("journal_profile",d:"shared")=="aspasia"){coi();section("Funding","funding");section("Author contributions","author-contributions");section("Acknowledgements","acknowledgements");section("Author information","biography")}
-    else if named and (present("acknowledgements") or present("funding") or present("biography") or present("conflicts")){notice("Author details and declarations accompany the separate cover page.","作者信息及声明另列封面。","作者資訊與聲明另列封面。")}
+    if named{if present("acknowledgements") or present("funding"){heading(numbering:none)[Acknowledgements];s("acknowledgements");if present("acknowledgements") and present("funding"){parbreak()};s("funding");parbreak()};section("Author information","biography");identity();coi();section("Author contributions","author-contributions")}
     else{section("Competing interests","conflicts-blind")}
     section("Availability of data and materials",if named{"data-availability"}else{"data-availability-blind"})
     section("Ethics approval",if named{"ethics"}else{"ethics-blind"})

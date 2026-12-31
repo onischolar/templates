@@ -1,0 +1,236 @@
+{
+  "id": "journal-of-neuropathology-and-experimental-neurology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Neuropathology & Experimental Neurology Submission",
+    "zh": "《神经病理学与实验神经病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, letters and other manuscripts for Journal of Neuropathology & Experimental Neurology.",
+    "zh": "适用于《神经病理学与实验神经病学杂志》原著、综述、来信及其他稿件。"
+  },
+  "reference": {
+    "label": "Journal of Neuropathology & Experimental Neurology Instructions to Authors",
+    "url": "https://academic.oup.com/jnen/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-neuropathology-and-experimental-neurology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-approval",
+    "reviewer-exclusions",
+    "funding-support",
+    "funding-support-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-approval",
+      "consent-publication",
+      "reviewer-exclusions",
+      "funding-support"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes figure legends with alt text; tables and artwork separately. Complete manuscript retains all supplied content.",
+        "zh": "主稿含图注与替代文字；图表独立导出，完整稿保留全部内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "letter",
+        "editorial",
+        "book-review",
+        "erratum"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Letter to the Editor / Brief Report",
+          "zh": "来信或简报"
+        },
+        "editorial": {
+          "en": "Editorial (Invited)",
+          "zh": "特邀社论"
+        },
+        "book-review": {
+          "en": "Book Review (Assigned)",
+          "zh": "约稿书评"
+        },
+        "erratum": {
+          "en": "Erratum or Corrigendum",
+          "zh": "勘误"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original abstract ≤200 words; review requires enquiry; letter ≤5 double-spaced text pages and no sections or supplements.",
+        "zh": "原著摘要≤200词；综述须预询；来信双倍行距正文≤5页，无分节或补材。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author has no conflict of interest.",
+        "zh": "所有作者均无利益冲突时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 50 characters including spaces.",
+        "zh": "最多50字符（含空格）。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List all author names and qualifications, e.g. Ana Silva, PhD.",
+        "zh": "作者资历。"
+      }
+    }
+  }
+}

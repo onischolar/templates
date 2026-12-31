@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" default-locale="en-US" class="in-text" page-range-format="expanded" demote-non-dropping-particle="sort-only">
   <info>
     <title>The FASEB Journal</title>
@@ -46,6 +46,24 @@
   <macro name="container">
     <choose>
       <if type="chapter book thesis manuscript" match="any">
+        <group delimiter=" " suffix=" ">
+          <group delimiter=" ">
+            <text term="in" text-case="capitalize-first"/>
+            <text variable="container-title" font-style="italic"/>
+          </group>
+          <text macro="editor" prefix="(" suffix=")"/>
+          <group delimiter=" " suffix=",">
+            <label variable="volume" form="short"/>
+            <text variable="volume"/>
+          </group>
+          <group delimiter=" " suffix=",">
+            <label variable="page" form="short"/>
+            <text variable="page"/>
+          </group>
+        </group>
+        <text macro="publisher"/>
+      </if>
+      <if type="paper-conference" match="all" variable="container-title">
         <group delimiter=" " suffix=" ">
           <group delimiter=" ">
             <text term="in" text-case="capitalize-first"/>

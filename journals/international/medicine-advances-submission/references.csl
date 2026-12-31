@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Medicine Advances (Chicago numeric references)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medicine-advances-submission/references.csl</id>
+    <author>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </author>
+    <contributor>
+      <name>Sean Takats</name>
+      <email>stakats@gmu.edu</email>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <category citation-format="numeric" />
+    <category field="medicine" />
+    <summary>Chicago form numbered references, matching 2026 Medicine Advances examples; modified from SAGE Vancouver numeric base.</summary>
+    <updated>2016-04-07T22:06:38+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medicine-advances-submission/references.csl" rel="self" />
+    <link href="http://www.zotero.org/styles/sage-vancouver" rel="template" />
+    <link href="https://onlinelibrary.wiley.com/page/journal/28344405/homepage/author-guidelines" rel="documentation" />
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always" />
+      <substitute>
+        <names variable="editor" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/" />
+      </if>
+      <else-if variable="URL">
+        <text variable="URL" />
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher" />
+      <text macro="year" />
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-number" />
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". " />
+      <group delimiter=", ">
+        <text macro="author" />
+        <choose>
+          <if type="article-journal">
+            <group delimiter=" ">
+              <text variable="title" quotes="true" suffix="," text-case="title" />
+              <text variable="container-title" font-style="italic" />
+              <group delimiter=", ">
+                <text variable="volume" />
+                <text variable="issue" prefix="no. " />
+              </group>
+              <group delimiter=": ">
+                <text macro="year" prefix="(" suffix=")" />
+                <text variable="page" />
+              </group>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=" ">
+              <text variable="title" quotes="true" suffix="," text-case="title" />
+              <text value="in" />
+              <text variable="container-title" font-style="italic" />
+              <names variable="editor">
+                <label form="short" suffix=" " />
+                <name initialize-with=". " and="text" delimiter=", " />
+              </names>
+              <text macro="publisher" prefix="(" suffix=")" />
+              <text variable="page" />
+            </group>
+          </else-if>
+          <else-if type="book">
+            <group delimiter=" ">
+              <text variable="title" font-style="italic" />
+              <text variable="edition" suffix=" ed." />
+              <text macro="publisher" prefix="(" suffix=")" />
+            </group>
+          </else-if>
+          <else-if type="thesis">
+            <group delimiter=" ">
+              <text variable="title" quotes="true" text-case="title" />
+              <group delimiter=", " prefix="(" suffix=")">
+                <text variable="genre" />
+                <text variable="publisher" />
+                <text macro="year" />
+              </group>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=" ">
+              <text variable="title" quotes="true" text-case="title" />
+              <text variable="container-title" font-style="italic" />
+              <text macro="year" prefix="(" suffix=")" />
+            </group>
+          </else>
+        </choose>
+        <text macro="access" />
+      </group>
+    </layout>
+  </bibliography>
+</style>

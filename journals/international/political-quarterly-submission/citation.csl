@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="en-GB" page-range-format="minimal-two">
+ <info><title>The Political Quarterly notes</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/political-quarterly-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/political-quarterly-submission/citation.csl" rel="self"/><link href="https://onlinelibrary.wiley.com/page/journal/1467923x/homepage/forauthors.html" rel="documentation"/><category citation-format="note"/><updated>2026-12-31T00:00:00Z</updated></info>
+ <macro name="author"><names variable="author"><name initialize-with=". " and="text" delimiter=", "/><substitute><names variable="editor"><name initialize-with=". " and="text"/><label form="short" prefix=", "/></names><text variable="publisher"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="page"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " and="text"/><label form="short" prefix=", "/></names></macro>
+ <macro name="detail"><choose>
+  <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text variable="volume" prefix="vol. "/><text variable="issue" prefix="no. "/><text macro="year"/></group></if>
+  <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=" "><text term="in"/><text macro="editor" suffix=","/><text variable="container-title" font-style="italic"/></group><text variable="publisher"/><text macro="year"/></group></else-if>
+  <else-if type="book report thesis" match="any"><group delimiter=", "><text variable="title" font-style="italic"/><text variable="publisher"/><text macro="year"/></group></else-if>
+  <else><group delimiter=", "><text variable="title" quotes="true"/><text variable="container-title"/><text variable="publisher"/><date variable="issued" form="text"/></group></else>
+ </choose></macro>
+ <macro name="entry"><group delimiter=", "><text macro="author"/><text macro="detail"/><choose><if variable="locator"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></if><else><text macro="page"/></else></choose></group></macro>
+ <citation><layout delimiter="; " suffix="."><text macro="entry"/></layout></citation>
+ <bibliography hanging-indent="true"><sort><key macro="author"/><key macro="year"/></sort><layout suffix="."><text macro="entry"/></layout></bibliography>
+</style>

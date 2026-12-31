@@ -1,0 +1,142 @@
+{
+  "id": "review-of-religion-and-chinese-society-submission",
+  "name": {
+    "en": "Review of Religion and Chinese Society Submission",
+    "zh": "《宗教与中国社会评论》投稿稿"
+  },
+  "description": {
+    "en": "Research articles with English and Chinese abstract/title, author-date citations, and separate figures and tables.",
+    "zh": "用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-religion-and-chinese-society-submission/references.csl",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/RRCS.pdf",
+    "label": "Review of Religion and Chinese Society author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Review uses anonymous main manuscript with artwork captions and locations. Export named title and original artwork files separately.",
+        "zh": "匿名主稿保图表题及位置；具名题页及原图表另交。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "en": "Chinese title",
+        "zh": "中文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Supply the original Chinese translation of the study title.",
+        "zh": "填写作者提供的中文题名。"
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "en": "Chinese keywords",
+        "zh": "中文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Supply the Chinese equivalents of the English keywords.",
+        "zh": "填写对应中文关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

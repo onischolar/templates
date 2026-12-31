@@ -1,0 +1,81 @@
+{
+  "id": "modern-china-submission",
+  "name": {
+    "zh": "《近代中国》投稿稿",
+    "en": "Modern China"
+  },
+  "description": {
+    "zh": "适用于 Modern China 研究论文投稿，采用刊例著者—出版年引文、尾注、独立题名页及文末图表。",
+    "en": "Research articles for Modern China, with journal-style author–date citations, endnotes, separate title material and deferred tables and figures."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/modern-china-submission/citation.csl",
+  "reference": {
+    "label": "Modern China – Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/MCX"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "主稿图表置于文末独页。匿名开关隐藏作者身份信息。",
+        "en": "Tables and figures appear on separate pages at the end. Anonymity hides author identifying information."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ai-use",
+    "anonymous-ai-use",
+    "supplement",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

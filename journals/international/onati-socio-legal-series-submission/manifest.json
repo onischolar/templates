@@ -1,0 +1,193 @@
+{
+  "id": "onati-socio-legal-series-submission",
+  "name": {
+    "en": "Oñati Socio-Legal Series manuscript",
+    "zh": "《Oñati Socio-Legal Series》投稿稿"
+  },
+  "description": {
+    "en": "Oñati Socio-Legal Series articles with numbered sections, multilingual front matter, Oñati references and separate cover letter.",
+    "zh": "适用于《Oñati Socio-Legal Series》论文，分级编号、多语题录、Oñati引文、独立投稿信。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/onati-socio-legal-series-submission/citation.csl",
+  "reference": {
+    "label": "OSLS Author Guidelines",
+    "url": "https://opo.iisj.net/index.php/osls/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Author biographical sheet",
+          "zh": "作者简介另件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "投稿用可编辑文档；清除个人属性、自引身份和引文、交叉引用域代码。",
+        "en": "Submit an editable document; anonymise identifying references and file properties; remove citation and cross-reference field codes."
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en",
+        "fr",
+        "eu"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        },
+        "eu": {
+          "en": "Basque",
+          "zh": "巴斯克语"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript language.",
+        "zh": "选择稿件语言。"
+      }
+    },
+    "anonymous_author_count": {
+      "type": "number",
+      "label": {
+        "zh": "匿名作者人数",
+        "en": "Anonymous author count"
+      },
+      "default": 1,
+      "description": {
+        "zh": "匿名投稿时填作者人数，如2；分别显示Author A、Author B。",
+        "en": "For masked review, enter the number of authors, e.g. 2 for Author A and Author B."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "legal-sources",
+    "case-law",
+    "author-biography",
+    "permissions",
+    "cover-letter",
+    "suggested-reviewers",
+    "prior-publications"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-biography",
+      "permissions",
+      "cover-letter",
+      "suggested-reviewers",
+      "prior-publications"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

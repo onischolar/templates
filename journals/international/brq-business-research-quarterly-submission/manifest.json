@@ -1,0 +1,198 @@
+{
+  "id": "brq-business-research-quarterly-submission",
+  "name": {
+    "zh": "《商业研究季刊》投稿稿",
+    "en": "BRQ Business Research Quarterly"
+  },
+  "description": {
+    "zh": "适用于 BRQ Business Research Quarterly 研究论文投稿，APA 引注、独立摘要与题名页、投稿信及作者简历。",
+    "en": "Research manuscripts for BRQ Business Research Quarterly, with APA references, separate abstract, title page and cover letter with author CV summaries."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BRQ Business Research Quarterly Author Instructions",
+    "url": "https://journals.sagepub.com/author-instructions/BRQ"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title page and declarations"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "abstract": {
+          "zh": "独立摘要与关键词",
+          "en": "Separate abstract and keywords"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文、文末注释、图表及普通附录；摘要、题名页和含简历投稿信可独立导出。",
+        "en": "Main text includes notes, artwork and appendices; export abstract, title page, or cover letter with CV summaries separately."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicting interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "自填声明",
+          "en": "Written statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "无冲突时选择无冲突；有冲突填对应声明。",
+        "en": "Select None only if no author has a conflict; otherwise use the written statement."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短题名，用于每页页眉。",
+        "en": "Short title for the running head on every manuscript page."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯作者单位邮寄地址。",
+        "en": "Institutional postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "consent-methods",
+    "consent-methods-blind",
+    "preregistration",
+    "preregistration-blind",
+    "author-biography",
+    "cover-cv"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-methods",
+      "consent-methods",
+      "preregistration",
+      "author-biography",
+      "cover-cv"
+    ]
+  },
+  "requires": "0.18.4"
+}

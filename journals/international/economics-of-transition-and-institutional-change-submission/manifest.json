@@ -1,0 +1,86 @@
+{
+  "id": "economics-of-transition-and-institutional-change-submission",
+  "name": {
+    "en": "Economics of Transition and Institutional Change submission",
+    "zh": "《转型经济学与制度变迁》投稿稿"
+  },
+  "description": {
+    "en": "Economics of Transition and Institutional Change manuscripts with journal Harvard citation, JEL classifications and an acknowledgments first footnote.",
+    "zh": "适用于《转型经济学与制度变迁》投稿，包含该刊哈佛引文、JEL 分类及致谢首注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economics-of-transition-and-institutional-change-submission/references.csl",
+  "reference": {
+    "label": "Economics of Transition and Institutional Change Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/25776983/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Manuscript generally ≤10,000 words; abstract about 100 words. Upload the abstract separately as required.",
+        "zh": "全文通常不超过10000词，摘要约100词；按须知另交摘要。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "e.g. D72, O17, P26.",
+        "zh": "如 D72、O17、P26。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "funding",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

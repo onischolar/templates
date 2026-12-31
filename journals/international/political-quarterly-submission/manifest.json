@@ -1,0 +1,111 @@
+{
+  "id": "political-quarterly-submission",
+  "name": {
+    "en": "The Political Quarterly Manuscript",
+    "zh": "The Political Quarterly 投稿论文"
+  },
+  "description": {
+    "en": "Plain research manuscripts with numbered bibliographical footnotes, short abstract and keywords, and closing bionote.",
+    "zh": "适用本刊普通论文，数字书目脚注、简短摘要关键词及文末传记。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/political-quarterly-submission/citation.csl",
+  "reference": {
+    "label": "The Political Quarterly Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1467923x/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "references",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "书目核对清单"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Ordinary articles ≈5,000 words; abstract ≈150, six keywords, generally ≤20 bibliographical footnotes. No AI drafting.",
+        "zh": "普通论文约5000词；摘要约150、6关键词，通常≤20条书目脚注；禁止AI撰稿。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "consent-participate",
+    "consent-publication",
+    "consent-blind",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary-caption",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "biography"
+    ],
+    "privateFields": []
+  }
+}

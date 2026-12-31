@@ -1,0 +1,192 @@
+{
+  "id": "new-journal-of-european-criminal-law-submission",
+  "name": {
+    "zh": "《欧洲刑法新期刊》投稿稿",
+    "en": "New Journal of European Criminal Law"
+  },
+  "description": {
+    "zh": "适用于 New Journal of European Criminal Law 的研究论文、短评与判例评析，采用 OSCOLA 法律脚注、结构化摘要和独立题页。",
+    "en": "Research articles, comments and case notes for New Journal of European Criminal Law, with OSCOLA notes, a structured abstract and separate title page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "oscola",
+  "reference": {
+    "label": "New Journal of European Criminal Law Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/NJE"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Full articles ≤12,000 words, comments/case notes ≤6,000, including footnotes and excluding the abstract; separate named title page.",
+        "zh": "全文≤12000词，短评/判例≤6000词，含脚注不含摘要；独立具名题页。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Total word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Word count including footnotes but excluding the 200-word structured abstract.",
+        "zh": "填写含脚注、不含200词结构化摘要的字数。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "If applicable, registry name, URL and registration number; appears at the end of the abstract.",
+        "zh": "如适用，填写注册库名称、网址和注册号，显示于摘要末。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助状态"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No specific funding",
+          "zh": "无专项资助"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-findings",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-note",
+    "present-address",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "consent",
+      "consent-publication",
+      "present-address",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

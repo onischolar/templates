@@ -1,0 +1,138 @@
+{
+  "id": "journal-of-egyptian-archaeology-submission",
+  "name": {
+    "en": "The Journal of Egyptian Archaeology manuscript",
+    "zh": "The Journal of Egyptian Archaeology 投稿稿"
+  },
+  "description": {
+    "en": "For JEA ordinary-text articles and brief communications, Harvard footnotes, references and separate figures.",
+    "zh": "适用于 JEA 普通文字研究稿与短文，Harvard脚注、书目及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-egyptian-archaeology-submission/citation.csl",
+  "reference": {
+    "label": "Official JEA style guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/EGA"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        }
+      },
+      "description": {
+        "en": "English abstract 50–150 words, 5–8 keywords; hieroglyphs as Jsesh images. Transliterations require Trlit_CG Times.",
+        "zh": "英文摘要50–150词、5–8关键词；象形文字用Jsesh图，转写需Trlit_CG Times。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Full articles up to 10,000 words, brief communications under 4,000; include notes and references.",
+        "zh": "长文≤10000词，短文<4000词，含注释与书目。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ar",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration"
+    ]
+  }
+}

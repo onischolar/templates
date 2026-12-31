@@ -1,0 +1,190 @@
+{
+  "id": "netherlands-quarterly-of-human-rights-submission",
+  "name": {
+    "en": "Netherlands Quarterly of Human Rights manuscript",
+    "zh": "荷兰人权季刊投稿稿"
+  },
+  "description": {
+    "en": "Netherlands Quarterly of Human Rights manuscripts with OSCOLA legal footnotes, 200-word structured abstract and a separate named declarations page.",
+    "zh": "适用于《荷兰人权季刊》研究稿，OSCOLA脚注、结构摘要及具名声明题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/netherlands-quarterly-of-human-rights-submission/citation.csl",
+  "reference": {
+    "label": "Netherlands Quarterly of Human Rights Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/NQH"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Articles around 10,000 words including citations; structured abstract around 200 words, ≥5 keywords. Separate title page and cover letter.",
+        "zh": "正文约10000词含引文，结构摘要约200词、至少5关键词，题页和投稿信可单独导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Total word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "Article total, including citations; preferred around 10,000 words.",
+        "zh": "篇幅含引文，优先约10000词。"
+      }
+    },
+    "clinical_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "If applicable, registry name, URL and registration number; appears at the end of the abstract.",
+        "zh": "如适用，填写注册库名称、网址和注册号，显示于摘要末。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助状态"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Author declaration",
+          "zh": "作者声明"
+        },
+        "none": {
+          "en": "No specific funding",
+          "zh": "无专项资助"
+        }
+      },
+      "description": {
+        "en": "Select none if appropriate, or enter your declaration in the corresponding section.",
+        "zh": "无相关事项时选无，否则在对应栏目填写声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-findings",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "present-address",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "consent",
+      "consent-publication",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}

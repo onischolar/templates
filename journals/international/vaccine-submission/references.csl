@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="minimal" demote-non-dropping-particle="never">
+<info><title>Vaccine (Guide for Authors numeric)</title><id>https://www.onischolar.com/styles/onischolar-vaccine-numeric</id><link href="https://www.onischolar.com/styles/onischolar-vaccine-numeric" rel="self"/><link href="https://www.sciencedirect.com/journal/vaccine/publish/guide-for-authors" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-31T00:00:00+00:00</updated></info>
+<macro name="authors"><names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><substitute><names variable="editor"/><text variable="container-title"/><text variable="title"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="publisher"><group delimiter="; "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group></macro>
+<macro name="doi"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/" suffix="."/></if><else><text variable="URL"/></else></choose></macro>
+<macro name="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></macro>
+<macro name="editors"><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label form="long" prefix=", "/></names></macro>
+<citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout delimiter="," prefix="[" suffix="]"><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+<bibliography second-field-align="flush" et-al-min="7" et-al-use-first="6"><layout><text variable="citation-number" prefix="[" suffix="]"/><group delimiter=" ">
+<text macro="authors" suffix="."/>
+<choose><if type="article-journal"><text variable="title" suffix="."/><text variable="container-title" form="short"/><group delimiter=":" suffix="."><group delimiter=";"><text macro="year"/><text variable="volume"/></group><text variable="page"/></group><text macro="doi"/></if>
+<else-if type="book report thesis" match="any"><text variable="title" suffix="."/><text macro="edition"/><text macro="publisher" suffix="."/><text macro="doi"/></else-if>
+<else-if type="chapter paper-conference" match="any"><text variable="title" suffix="."/><group delimiter=". " prefix="In: " suffix=","><text macro="editors"/><text variable="container-title"/></group><group delimiter=", " suffix="."><text macro="publisher"/><group delimiter=" "><text value="p."/><text variable="page"/></group></group><text macro="doi"/></else-if>
+<else-if type="dataset software" match="any"><group delimiter=" " suffix="."><text variable="title"/><text variable="version" prefix="Version "/><choose><if type="dataset"><text value="[dataset]"/></if><else><text value="[software]"/></else></choose></group><text macro="publisher" suffix="."/><text macro="doi"/></else-if>
+<else><text variable="title" suffix=","/><group delimiter="; "><text variable="URL"/><text macro="year"/></group><date variable="accessed" prefix="[accessed " suffix="]." delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></else></choose>
+</group></layout></bibliography>
+</style>

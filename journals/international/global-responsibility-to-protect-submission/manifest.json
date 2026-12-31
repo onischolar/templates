@@ -1,0 +1,182 @@
+{
+  "id": "global-responsibility-to-protect-submission",
+  "name": {
+    "en": "Global Responsibility to Protect manuscript",
+    "zh": "Global Responsibility to Protect 投稿稿"
+  },
+  "description": {
+    "en": "Global Responsibility to Protect research articles with named cover page, anonymous manuscript and full-to-short footnote citations.",
+    "zh": "Global Responsibility to Protect 研究投稿稿，独立实名封面、匿名正文及全短脚注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-responsibility-to-protect-submission/citation.csl",
+  "reference": {
+    "label": "GR2P Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/GR2P.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Named cover page with title, abstract, keywords, author details, biography and acknowledgements; all other submissions anonymous.",
+        "zh": "实名封面含标题、摘要、关键词、作者联系、生平和致谢；其余稿件匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles 8,000–10,000 words including footnotes; interventions 1,500–3,000; abstract ≤150 words and six keywords.",
+        "zh": "原著8000–10000词含脚注，短评1500–3000词；摘要≤150词、关键词6个。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "default": "inline",
+      "setup": true,
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图表编排"
+      },
+      "options": [
+        "inline",
+        "separate-figures",
+        "separate-all"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline figures and tables",
+          "zh": "图表随文"
+        },
+        "separate-figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "separate-all": {
+          "en": "Separate figures and tables",
+          "zh": "图表独立"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure"
+    ]
+  }
+}

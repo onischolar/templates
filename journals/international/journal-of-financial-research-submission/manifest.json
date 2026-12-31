@@ -1,0 +1,91 @@
+{
+  "id": "journal-of-financial-research-submission",
+  "name": {
+    "en": "Journal of Financial Research submission",
+    "zh": "《金融研究杂志》（JFR）投稿稿"
+  },
+  "description": {
+    "en": "Journal of Financial Research submission manuscripts with a separate title page, double-spaced text, JEL classifications and individually paged tables and figures.",
+    "zh": "适用于 Journal of Financial Research 投稿，支持独立题名页、双倍行距、JEL 分类及逐页编排图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-financial-research-submission/references.csl",
+  "reference": {
+    "label": "Journal of Financial Research Guidelines",
+    "url": "https://jfresearch.org/guidelines/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For peer review, submit the anonymized main manuscript and a separate named title page.",
+        "zh": "审稿时分别导出匿名主稿和具名题名页。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "JEL codes, for example G12; G34.",
+        "zh": "如 G12；G34。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-note",
+    "data-availability",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-note",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

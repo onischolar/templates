@@ -1,0 +1,183 @@
+{
+  "id": "estudios-de-historia-novohispana-submission",
+  "name": {
+    "en": "Estudios de Historia Novohispana manuscript",
+    "zh": "《Estudios de Historia Novohispana》投稿稿"
+  },
+  "description": {
+    "en": "Research and documentary articles for Estudios de Historia Novohispana, with bilingual abstracts and Chicago 17 footnotes.",
+    "zh": "适用于《Estudios de Historia Novohispana》研究与文献稿，双语摘要及Chicago 17脚注。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/estudios-de-historia-novohispana-submission/citation.csl",
+  "reference": {
+    "label": "EHN Normas para presentación de originales",
+    "url": "https://novohispana.historicas.unam.mx/index.php/ehn/normas_presentacion"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Author biographical sheet",
+          "zh": "作者简介页"
+        }
+      },
+      "description": {
+        "en": "Research 8–12k words; documentary ≤8k. Title ≤20 words; ES/EN abstracts ≤250 each; 5–8 keywords each. Submit editable Word.",
+        "zh": "研究8000–12000词；文献稿≤8000；题名≤20词，西英摘要各≤250词，各5–8关键词；提交Word。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript language.",
+        "zh": "选择稿件语言。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "sources",
+    "author-biography",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "author-biography",
+      "permissions"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

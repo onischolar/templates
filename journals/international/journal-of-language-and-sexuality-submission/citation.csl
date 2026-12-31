@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+<info>
+    <title>JLS author-date</title>
+    <title-short>Publication Manual of the American Psychological Association (6th ed.)</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-language-and-sexuality-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-language-and-sexuality-submission/citation.csl" rel="self"/>
+    <link href="http://owl.english.purdue.edu/owl/resource/560/01/" rel="documentation"/>
+    <author>
+      <name>Simon Kornblith</name>
+      <email>simon@simonster.com</email>
+    </author>
+    <author>
+      <name> Brenton M. Wiernik</name>
+      <email>zotero@wiernik.org</email>
+    </author>
+    <contributor>
+      <name>Bruce D'Arcus</name>
+    </contributor>
+    <contributor>
+      <name>Curtis M. Humphrey</name>
+    </contributor>
+    <contributor>
+      <name>Richard Karnesky</name>
+      <email>karnesky+zotero@gmail.com</email>
+      <uri>http://arc.nucapt.northwestern.edu/Richard_Karnesky</uri>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <category citation-format="author-date"/>
+    <category field="psychology"/>
+    <category field="generic-base"/>
+    <updated>2026-01-25T23:39:05+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+<macro name="names"><names variable="author"><name initialize="false" name-as-sort-order="all" sort-separator=", " and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"><name initialize="false" name-as-sort-order="all" sort-separator=", " and="symbol" delimiter=", " delimiter-precedes-last="never"/><label form="short" prefix=", "/></names><text variable="title" font-style="italic"/></substitute></names></macro>
+<macro name="short"><names variable="author"><name form="short" and="symbol" delimiter=", " delimiter-precedes-last="never"/><et-al font-style="italic"/><substitute><names variable="editor"><name form="short" and="symbol"/></names><text variable="title" form="short" font-style="italic"/></substitute></names></macro>
+<macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose></macro>
+<macro name="publication"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+<macro name="pages"><text variable="page"/></macro>
+<macro name="online"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=" "><text variable="URL" prefix="&lt;" suffix="&gt;"/><date variable="accessed" form="text" prefix="(" suffix=")"/></group></else-if></choose></macro>
+<macro name="record"><choose><if type="book report" match="any"><group delimiter=". "><text variable="title" font-style="italic" text-case="title"/><text macro="publication"/></group></if><else-if type="chapter"><group delimiter=". "><text variable="title" text-case="sentence"/><group delimiter=", "><group delimiter=" "><text term="in" text-case="capitalize-first"/><text variable="container-title" font-style="italic" text-case="title"/></group><names variable="editor"><name initialize="false" and="symbol" delimiter=", " delimiter-precedes-last="never"/><label form="short" prefix=" (" suffix=")" strip-periods="true"/></names><text variable="page"/></group><text macro="publication"/></group></else-if><else-if type="article-journal article-magazine" match="any"><group delimiter=". "><text variable="title" text-case="sentence"/><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=": "><group delimiter=""><number variable="volume"/><number variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group></group></else-if><else-if type="thesis"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/></group></group></else-if><else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group prefix="(" suffix=")" delimiter=", "><text variable="event" prefix="Paper presented at the "/><text variable="event-place"/></group></group></else-if><else><group delimiter=". "><text variable="title"/><text variable="container-title" font-style="italic"/><text macro="publication"/></group></else></choose></macro>
+<citation et-al-subsequent-min="4" et-al-subsequent-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true"><sort><key macro="short"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=": "><group delimiter=" "><text macro="short"/><text macro="year"/></group><text variable="locator"/></group></layout></citation>
+<bibliography hanging-indent="true"><sort><key macro="names"/><key macro="year"/><key variable="title"/></sort><layout suffix="."><group delimiter=". "><group delimiter=". "><text macro="names"/><text macro="year"/></group><text macro="record"/><text macro="online"/></group></layout></bibliography>
+</style>

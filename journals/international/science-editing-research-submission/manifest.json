@@ -1,0 +1,215 @@
+{
+  "id": "science-editing-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Science Editing Research Manuscript",
+    "zh": "《科学编辑》研究论文投稿"
+  },
+  "description": {
+    "en": "Original articles and systematic reviews for Science Editing, with a separate title page, structured abstract, end tables and original figures.",
+    "zh": "适用于 Science Editing 原创研究与系统综述，含独立题名页、结构式摘要、文末表格及独立图件。"
+  },
+  "reference": {
+    "label": "Science Editing — Instructions for Authors (2025 partial revision)",
+    "url": "https://www.escienceediting.org/authors/authors.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-editing-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出部分"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main includes end tables and figure legends; original figures are supplied separately. Page 1 begins at the abstract.",
+        "zh": "主稿文末排表与图题，原图另交。摘要起为第1页。"
+      }
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Maximum 250 words.",
+        "zh": "最多250词。"
+      }
+    },
+    "main_words": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Original article: no more than 2,500 words; systematic review: no more than 5,000 words.",
+        "zh": "原创研究最多2500词；系统综述最多5000词。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author postal address",
+        "zh": "通讯作者邮寄地址"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "default": "a4",
+      "setup": true,
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美式信纸"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "systematic"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "systematic": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Less than 50 characters.",
+        "zh": "少于50字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "previous-presentation",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-participate",
+    "consent-blind",
+    "orcid-ids",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "previous-presentation",
+      "orcid-ids",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "acknowledgements",
+      "ethics-approval",
+      "consent-participate",
+      "ai-declaration",
+      "contact-details"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,177 @@
+{
+  "id": "victorian-literature-and-culture-submission",
+  "name": {
+    "en": "Victorian Literature and Culture manuscript",
+    "zh": "Victorian Literature and Culture 投稿稿"
+  },
+  "description": {
+    "en": "For VLC essays: double-spaced short citations and Works Cited, with independent artwork.",
+    "zh": "适用于 VLC 论文投稿，双倍行距、简短注释引文及完整书目，独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/victorian-literature-and-culture-submission/citation.csl",
+  "reference": {
+    "label": "Official Cambridge VLC author guidelines",
+    "url": "https://www.cambridge.org/core/journals/victorian-literature-and-culture/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Blind main; separate artwork, captions in text. Initial footnotes; accepted-stage endnotes.",
+        "zh": "匿名主稿，图件另交、题注原处；初稿脚注，录用稿尾注。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Essays 7,000–12,000 words; initial abstract ≤200, accepted abstract about 100, biography 50–60.",
+        "zh": "论文7000–12000词；初稿摘要≤200，录用稿约100词，简介50–60词。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission (footnotes)",
+          "zh": "初稿（脚注）"
+        },
+        "accepted": {
+          "en": "Accepted manuscript (endnotes)",
+          "zh": "录用稿（尾注）"
+        }
+      },
+      "description": {
+        "en": "Short notes and Works Cited throughout; accepted version consolidates notes at the end.",
+        "zh": "各阶段短注配完整书目；录用稿统一文末尾注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

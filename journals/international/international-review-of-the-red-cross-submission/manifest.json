@@ -1,0 +1,166 @@
+{
+  "id": "international-review-of-the-red-cross-submission",
+  "name": {
+    "en": "International Review of the Red Cross manuscript",
+    "zh": "国际红十字评论投稿稿"
+  },
+  "description": {
+    "en": "International Review of the Red Cross manuscripts with 1.5-spaced 12-point text and legal footnotes, keyword-first abstract and separate title page.",
+    "zh": "适用于《国际红十字评论》学术稿，12pt 1.5倍正文与法律脚注、关键词在摘要前及独立题页。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-the-red-cross-submission/citation.csl",
+  "reference": {
+    "label": "International Review of the Red Cross Guidelines for Authors",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5d0787295b8a77b408283227/IRC-ifc.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "proposal",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        },
+        "proposal": {
+          "en": "Proposal summary",
+          "zh": "预投稿摘要"
+        }
+      },
+      "description": {
+        "en": "Separate title page and manuscript; use proposal summary for the preliminary enquiry (maximum 500 words).",
+        "zh": "分别导出题页与正文；预投稿时可导出不超过500词的提案摘要。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Include footnotes in the word count; approximately 10,000 words for an academic article.",
+        "zh": "含脚注，学术论文约10000词。"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict declaration",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "en": "Choose no conflicts only when applicable; otherwise supply a declaration for every author in Competing interests.",
+        "zh": "确无冲突才选无冲突，否则在利益冲突栏目逐位声明。"
+      },
+      "default": "declaration",
+      "options": [
+        "declaration",
+        "none"
+      ],
+      "optionLabels": {
+        "declaration": {
+          "en": "Author declaration",
+          "zh": "作者填写"
+        },
+        "none": {
+          "en": "No conflicts",
+          "zh": "无冲突"
+        }
+      }
+    },
+    "proposal_summary": {
+      "type": "string",
+      "label": {
+        "en": "Proposal summary",
+        "zh": "预投稿摘要"
+      },
+      "description": {
+        "en": "Up to 500 words describing the principal arguments and fit within the journal’s editorial remit.",
+        "zh": "不超过500词，简述主要论点和与期刊编辑范围的关系。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.19.0",
+  "class": "article"
+}

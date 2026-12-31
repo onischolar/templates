@@ -164,6 +164,7 @@
       if has(g("phone")){block([Telephone: #g("phone")])}
       if has(g("fax")){block([Fax: #g("fax")])}
       if has(g("word_count")){block([Word count: #g("word_count")])}
+      if has(s("competing-interests")){block([*Declarations of interest:* #s("competing-interests")])}else if g("conflict_status",d:"unspecified")=="none"{block([*Declarations of interest:* none])}
       
     }
   }
@@ -227,7 +228,7 @@
   if has(s("nomenclature")){pagebreak(weak:true);sec("nomenclature",[Nomenclature]);pagebreak(weak:true)}
   source-art(manuscript-body(),main:true)
   if not meta.is_blind{sec("acknowledgements",[Acknowledgments]);sec("author-contributions",[Author contributions])}
-  sec("funding",[Funding]);disclosures()
+  sec("funding",[Funding]);if meta.is_blind and has(s("competing-interests")){sec("competing-interests",[Conflict of Interest])}
   sec("data-availability",[Data availability])
   sec(if meta.is_blind{"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
   bib([References],12pt,15.6pt)

@@ -1,0 +1,146 @@
+{
+  "id": "journal-of-musicology-submission",
+  "name": {
+    "en": "Journal of Musicology manuscript",
+    "zh": "Journal of Musicology 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Musicology articles with Chicago-style footnotes, inline initial illustrations and separate accepted figures, tables and examples.",
+    "zh": "适用于 Journal of Musicology 论文，Chicago脚注，初投原位图表、接收稿独立图表及谱例。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-musicology-submission/citation.csl",
+  "reference": {
+    "label": "JM Author Guidelines",
+    "url": "https://online.ucpress.edu/jm/pages/submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "abstract-bio",
+        "artwork",
+        "complete",
+        "supplement",
+        "cover",
+        "response",
+        "revised",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "独立题页",
+          "en": "Title sheet"
+        },
+        "abstract-bio": {
+          "zh": "摘要与简介",
+          "en": "Abstract and biography"
+        },
+        "artwork": {
+          "zh": "图表与乐谱",
+          "en": "Illustrative materials"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "tables": {
+          "en": "Independent tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Initial anonymous Word manuscript embeds all illustrations; accepted version supplies separate high-resolution originals and alt text.",
+        "zh": "初投匿名Word内嵌图表；接收稿独立高清原图和替代文字。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Initial ≤12,000 words and accepted ≤14,000 including footnotes; metadata abstract ≤250 words, 4–6 keywords.",
+        "zh": "初投≤12000词、接收≤14000词含注；元数据摘要≤250词、4–6关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "music-examples",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "example-legends",
+    "biography",
+    "contact-details",
+    "present-address",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "biography",
+      "contact-details",
+      "present-address",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "ai-use",
+      "cover-letter",
+      "reviewer-response",
+      "permissions"
+    ]
+  }
+}

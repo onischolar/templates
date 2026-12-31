@@ -1,0 +1,186 @@
+{
+  "id": "journal-of-eating-disorders-research-submission",
+  "name": {
+    "en": "Journal of Eating Disorders Research Article Manuscript",
+    "zh": "《进食障碍杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for the Journal of Eating Disorders, including a plain English summary and required declarations.",
+    "zh": "适用于《进食障碍杂志》研究论文投稿，含通俗英语摘要和声明栏目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-eating-disorders-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Eating Disorders — Research Article Submission Guidelines",
+    "url": "https://jeatdisord.biomedcentral.com/submission-guidelines/preparing-your-manuscript/research-article"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "captions",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Main manuscript, complete proof, title page, separate figures, captions, supplement or cover letter.",
+        "zh": "主稿、完整核对稿、题名页、独立图件、图注、补材或投稿信。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Research/methods/policy: 3,000–5,000; review 4,000–8,000; essay 3,000–7,000; short report ≤2,000; commentary 2,500–4,000."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Enable continuous line numbers when the journal requires them.",
+        "zh": "期刊要求时开启连续行号。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Telephone number including the international code.",
+        "zh": "包含国际区号的号码。"
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Semicolon-separated declaration names, only if inapplicable; e.g. Funding; Consent for publication.",
+        "zh": "不适用的声明名称用分号分隔，例如 Funding; Consent for publication。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "plain-english-summary",
+    "body",
+    "abbreviations",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration",
+      "authors-information"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "requires": "0.18.4"
+}

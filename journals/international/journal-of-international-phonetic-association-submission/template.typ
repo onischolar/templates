@@ -14,7 +14,7 @@
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false)
   let lead=8.7pt
   let paragraph-gap=lead
-  set par(first-line-indent:(amount:.5in,all:true),leading:lead,spacing:paragraph-gap,justify:false)
+  set par(first-line-indent:(amount:.5in,all:false),leading:lead,spacing:paragraph-gap,justify:false)
   show quote.where(block:true):set block(above:15.6pt,below:15.6pt)
   show quote.where(block:true):set par(leading:lead,spacing:paragraph-gap,first-line-indent:0pt)
   set heading(numbering:none)
@@ -23,9 +23,9 @@
   show heading.where(level:2):set block(above:paragraph-gap,below:paragraph-gap)
   show heading:set par(first-line-indent:0pt)
   show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3):set text(weight:"regular")
-  show heading.where(level:4):set text(weight:"regular")
-  show heading.where(level:5):set text(weight:"regular")
+  show heading.where(level:3):set text(weight:"bold")
+  show heading.where(level:4):set text(weight:"bold")
+  show heading.where(level:5):set text(weight:"bold")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[Figure])
@@ -207,7 +207,7 @@
       if not artwork{if r.translated!=none{block(r.translated)};if r.note!=none{block(r.note)};if r.footnotes!=none{r.footnotes}}
     }
   }
-  let main-text()={s("body");s("figures");s("tables");if named{section("Acknowledgements","acknowledgements");section("Funding","funding")}else{section("Acknowledgements","acknowledgements-blind");section("Funding","funding-blind")};appendix()}
+  let main-text()={{set heading(numbering:if g("heading_numbers",d:"automatic")=="automatic"{"1.1"}else{none});s("body")};s("figures");s("tables");if named{section("Acknowledgements","acknowledgements");section("Funding","funding")}else{section("Acknowledgements","acknowledgements-blind");section("Funding","funding-blind")};appendix()}
   let title-block()=title()
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
   let captions()={deferred(image,captions-only:true);section("Additional figure captions","figure-legends")}

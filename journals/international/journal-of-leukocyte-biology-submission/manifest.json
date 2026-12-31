@@ -1,0 +1,247 @@
+{
+  "id": "journal-of-leukocyte-biology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Leukocyte Biology Submission",
+    "zh": "《白细胞生物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reports, reviews, education and methods papers, clinical and translational studies for Journal of Leukocyte Biology.",
+    "zh": "适用于《白细胞生物学杂志》研究论文、简报、综述、教育与方法、临床及转化研究。"
+  },
+  "reference": {
+    "label": "Journal of Leukocyte Biology Author Guidelines",
+    "url": "https://academic.oup.com/jleukbio/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-leukocyte-biology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "credit",
+    "abbreviations",
+    "summary-sentence",
+    "key-concepts",
+    "open-questions",
+    "featured-image"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter",
+      "credit"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "en": "Revision main manuscript",
+          "zh": "修订主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "graphical": {
+          "en": "Featured image (5.5 inch square)",
+          "zh": "特征图（5.5英寸方形）"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial PDF includes figures, tables, supplements and featured image. Revision has end tables and legends; graphics submitted separately.",
+        "zh": "初稿单PDF含图表、补材及特征图；修订稿文末表和图注，图片及特征图可独立导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "report",
+        "education",
+        "review",
+        "clinical",
+        "case",
+        "emerging",
+        "news",
+        "career",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "report": {
+          "en": "Research Report",
+          "zh": "研究简报"
+        },
+        "education": {
+          "en": "Education / Methods",
+          "zh": "教育与方法"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "clinical": {
+          "en": "Clinical / Translational Study",
+          "zh": "临床与转化研究"
+        },
+        "case": {
+          "en": "Clinical Case Study",
+          "zh": "临床病例"
+        },
+        "emerging": {
+          "en": "Emerging Topic",
+          "zh": "新兴主题"
+        },
+        "news": {
+          "en": "News & Views",
+          "zh": "新闻与观点"
+        },
+        "career": {
+          "en": "Career Resource",
+          "zh": "职业发展"
+        },
+        "commentary": {
+          "en": "Editorial Commentary",
+          "zh": "社论评论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Reports ≤150-word abstract; articles and reviews ≤250. Reviews require 3–5 Key Concepts and Open Questions bullets each.",
+        "zh": "简报摘要≤150词，论文及综述≤250。综述的核心概念和开放问题各3–5条。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    },
+    "subject_area": {
+      "type": "string",
+      "label": {
+        "en": "Leukocyte subject area",
+        "zh": "研究主题"
+      },
+      "description": {
+        "en": "Subject area, e.g. Neutrophils, MDSCs; Monocytes/Macrophages; T cells; Leukocyte-related Methods.",
+        "zh": "研究主题，如中性粒细胞、巨噬细胞、T细胞或白细胞相关方法。"
+      }
+    }
+  }
+}

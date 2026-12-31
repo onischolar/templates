@@ -49,7 +49,11 @@
     if has(s("contact-details")){s("contact-details")}
     if has(g("correspondence_fax")){block(width:100%,[Fax: #g("correspondence_fax")])}
     if has(g("reprints")){block(width:100%,[*Reprints:* #g("reprints")])}
-    sec("funding",[Sources of support]);sec("competing-interests",[Conflicts of interest]);sec("acknowledgements",[Acknowledgements])
+    if has(s("funding")) or has(s("competing-interests")) or g("no_competing_interests",d:false){
+      heading(numbering:none)[Conflicts of Interest and Source of Funding:]
+      if has(s("competing-interests")){s("competing-interests");parbreak()}else if g("no_competing_interests",d:false){[None declared.];parbreak()}
+      if has(s("funding")){s("funding");parbreak()}
+    };sec("acknowledgements",[Acknowledgements])
   }
   let abstract-page()={
     head([Abstract]);s("abstract")

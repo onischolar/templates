@@ -1,0 +1,192 @@
+{
+  "id": "journal-of-cellular-and-molecular-medicine-original-article-submission",
+  "name": {
+    "zh": "《细胞与分子医学杂志》原著",
+    "en": "Journal of Cellular and Molecular Medicine Original Article"
+  },
+  "description": {
+    "zh": "本刊自由格式原著投稿，具名题页及独立附录、投稿信和原始图像。",
+    "en": "Free-format original research with named title page, separate appendices, cover letter, and original image files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cellular-and-molecular-medicine-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Cellular and Molecular Medicine — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15824934/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document part"
+      },
+      "description": {
+        "zh": "原著4500词、摘要200词、3–10关键词；正文IMRD，≤60参考文献、≤7图表。附录独立。",
+        "en": "Originals: 4500 words, 200-word abstract, 3–10 keywords, IMRD text, ≤60 references, ≤7 displays. Appendices separate."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "appendix",
+        "supplement",
+        "cover-letter",
+        "original-images",
+        "revision-response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "original-images": {
+          "zh": "原始图像",
+          "en": "Original images for checking"
+        },
+        "revision-response": {
+          "zh": "修回说明",
+          "en": "Revision response"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "可选连续行号，指南未强制。",
+        "en": "Optional continuous line numbering; not mandatory."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助确认",
+        "en": "Funding confirmation"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "permissions",
+    "permissions-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "equal-contribution",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-description",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "recent-author-publications",
+    "original-images",
+    "original-images-blind",
+    "revision-response",
+    "revision-response-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ethics",
+      "ai-disclosure",
+      "permissions",
+      "clinical-registration",
+      "equal-contribution",
+      "cover-letter",
+      "recent-author-publications",
+      "original-images",
+      "revision-response"
+    ]
+  },
+  "class": "article"
+}

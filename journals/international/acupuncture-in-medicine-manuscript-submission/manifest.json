@@ -1,0 +1,230 @@
+{
+  "id": "acupuncture-in-medicine-manuscript-submission",
+  "name": {
+    "en": "Acupuncture in Medicine Manuscript",
+    "zh": "《医学针灸》投稿稿"
+  },
+  "description": {
+    "en": "For original research, Education and Practice articles, observations and letters in Acupuncture in Medicine.",
+    "zh": "适用于《医学针灸》的研究原著、教育实践、观察报告及来信。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acupuncture-in-medicine-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Acupuncture in Medicine — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/AIM"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文、图表和声明；补材单独导出。原图供上传。",
+        "en": "Main includes text, artwork and declarations; export supplements separately and upload original artwork."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "ethics_in_methods": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "方法中的伦理信息",
+        "en": "Ethics in Methods"
+      },
+      "description": {
+        "zh": "涉及人体的研究，在方法及声明两处提供真实伦理审批信息。",
+        "en": "For applicable human research, also include approval information in Methods."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original Paper",
+      "options": [
+        "Original Paper",
+        "Education and Practice",
+        "Observation",
+        "Letter",
+        "Book and Media Review",
+        "Obituary"
+      ],
+      "setup": true,
+      "description": {
+        "zh": "研究原著、教育实践及观察报告需结构式摘要，最多250词；至少6个关键词。其他稿型按须知。",
+        "en": "Structured abstract up to 250 words for original papers, education/practice and observations; at least six keywords."
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

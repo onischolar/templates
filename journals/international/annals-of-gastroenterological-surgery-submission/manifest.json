@@ -1,0 +1,265 @@
+{
+  "id": "annals-of-gastroenterological-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《消化外科年鉴》投稿稿",
+    "en": "Annals of Gastroenterological Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于Annals of Gastroenterological Surgery原著、综述及其他稿件。",
+    "en": "Original research, reviews and other submissions to Annals of Gastroenterological Surgery."
+  },
+  "reference": {
+    "label": "Annals of Gastroenterological Surgery Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/24750328/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-gastroenterological-surgery-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "secondary-publication",
+    "secondary-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication",
+      "animal-studies",
+      "secondary-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿按要求排图表与独立题页；完整核对稿保留所有内容。",
+        "en": "Submission manuscript follows the journal artwork order. Complete proof retains all content; title and artwork can export separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review",
+        "mini",
+        "how",
+        "guideline",
+        "editorial",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "Original Article",
+          "en": "Original Article"
+        },
+        "systematic": {
+          "zh": "Systematic Review",
+          "en": "Systematic Review"
+        },
+        "review": {
+          "zh": "Review Article",
+          "en": "Review Article"
+        },
+        "mini": {
+          "zh": "Mini Review",
+          "en": "Mini Review"
+        },
+        "how": {
+          "zh": "How I Do It",
+          "en": "How I Do It"
+        },
+        "guideline": {
+          "zh": "Guidelines (invited)",
+          "en": "Guidelines (invited)"
+        },
+        "editorial": {
+          "zh": "Editorial (invited)",
+          "en": "Editorial (invited)"
+        },
+        "letter": {
+          "zh": "Letter to the Editor",
+          "en": "Letter to the Editor"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "选择稿件类型，原著和系统综述使用结构式摘要。",
+        "en": "Select manuscript type. Original research and systematic reviews use structured abstracts."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短标题，不超过40字符。",
+        "en": "Running title, fewer than 40 characters."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系方式。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者联系方式。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "journal_field": {
+      "type": "string",
+      "label": {
+        "zh": "投稿领域",
+        "en": "Submission field"
+      },
+      "description": {
+        "zh": "选择领域：综合、上消化道、下消化道或肝胆胰。",
+        "en": "General, Upper Digestive Tract, Lower Digestive Tract, or Hepato-Biliary-Pancreatic."
+      }
+    }
+  }
+}

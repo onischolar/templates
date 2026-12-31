@@ -1,0 +1,139 @@
+{
+  "id": "family-court-review-submission",
+  "name": {
+    "en": "Family Court Review — APA 6 manuscript",
+    "zh": "《家庭法院评论》APA6投稿稿"
+  },
+  "description": {
+    "en": "Family Court Review research and practice manuscripts using its authorized APA 6 citation option, with a 100-word abstract and biography.",
+    "zh": "适用于《家庭法院评论》APA6研究与实践稿，百词摘要及作者介绍。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Family Court Review — AFCC Author Instructions",
+    "url": "https://www.afccnet.org/Member-Center/Family-Court-Review/Submit-an-article"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "APA 6 route only. Normally ≤25 double-spaced pages; Perspectives 10–15 pages. Abstract 100 words; include author biography.",
+        "zh": "仅APA6途径。通常≤25双倍行距页，Perspectives 10–15页。摘要100词；附作者简介。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-points",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "notes",
+    "biography",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "biography",
+      "present-address"
+    ]
+  }
+}

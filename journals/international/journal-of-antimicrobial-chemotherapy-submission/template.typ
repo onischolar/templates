@@ -1,22 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
-  let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let slots = if meta.is_blind {
     let review-slots = slots
-    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"), ("ai-disclosure","ai-disclosure-blind"), ("ethics","ethics-blind"), ("consent","consent-blind"), ("trial-registration","trial-registration-blind"), ("funding","funding-blind"), ("transparency-declarations","transparency-declarations-blind"), ("writing-assistance","writing-assistance-blind"), ("reporting-checklist","reporting-checklist-blind")) {
       let _ = review-slots.remove(original, default: none)
       if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
     }
     review-slots
   } else { slots }
-  let oni-export-notice(en, cn, tw) = {
-    let lang = meta.at("lang", default: "en")
-    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
-    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
-    else { text(en) }
-  }
+  let oni-export-notice(en, cn, tw) = {let lang=meta.at("lang",default:"en");if lang in ("zh-TW","zh-HK","zh-Hant"){text(tw)}else if meta.at("lang_code",default:"en")=="zh"{text(cn)}else{text(en)}}
   show: oni-academic-defaults
   let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
   let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
@@ -38,7 +31,6 @@
   let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = author-list.map(units).flatten().dedup()
-  let aff-mark(n) = str(n)
   let part(k, title, level: 1, fresh: false, allow: true) = {
     if allow and has(k) {
       if fresh { pagebreak(weak: true) }
@@ -51,12 +43,10 @@
       parbreak()
     }
   }
-  let field(k, title) = {
-    let val = get(k, default: "")
-    if val not in ("", none, []) {
-      [#strong(title) #val]
-      parbreak()
-    }
+  let field(k,title)={let val=get(k,default:"");if val not in ("",none,[]){[#strong(title) #val];parbreak()}}
+  let required(k,title,status,none-text) = {
+    if has(k) {part(k,title)}
+    else {heading(numbering:none,title);if get(status,default:"unspecified")=="none"{none-text}else{[Not supplied.]};parbreak()}
   }
   let abstract-parts = (("abstract-background", "Background"), ("abstract-objectives", "Objectives"), ("abstract-patients-and-methods", "Patients and methods"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
   let has-abstract = has("abstract") or abstract-parts.any(x => has(x.first()))
@@ -100,11 +90,12 @@
         for (i,a) in author-list.enumerate() {
           if i > 0 { [, ] }
           a.name
-          let marks = units(a).map(u => aff-mark(all-units.position(x => x == u) + 1))
-          if marks.len() > 0 { super(marks.join(",")) }
+          let marks = units(a).map(u => str(all-units.position(x => x == u) + 1))
+          if marks.len() > 0 {super(marks.join(","))}
+          let present=a.at("present_address",default:"");if present not in ("",none,[]){footnote([Present address: #present])}
         }
       })
-      for (i,u) in all-units.enumerate() { [#super(aff-mark(i + 1)) #u]; parbreak() }
+      for (i,u) in all-units.enumerate() { [#super(str(i + 1)) #u]; parbreak() }
       let contacts = author-list.filter(a => a.at("corresponding", default: false))
       if contacts.len() == 0 {
         let eligible = author-list.filter(a => a.at("email", default: "") not in ("", none))
@@ -127,12 +118,7 @@
       field("abstract_word_count", [Abstract word count:])
     }
   }
-  let print-keywords() = {
-    if meta.keywords_list.len() > 0 {
-      [*Keywords:* #meta.keywords_list.join("; ")]
-      parbreak()
-    }
-  }
+  let print-keywords()=if meta.keywords_list.len()>0{[*Keywords:* #meta.keywords_list.join("; ")];parbreak()}
   let print-abstract() = {
     if has-abstract {
       heading(numbering: none)[Synopsis]
@@ -141,6 +127,20 @@
         if has(k) { [#strong(title + ":") #slot(k)]; parbreak() }
       }
     }
+    if has("trial-registration"){[*Clinical trial registration:* #slot("trial-registration")];parbreak()}
+  }
+  let ethical()=if has("ethics") or has("consent") or has("trial-registration"){
+    if has("ethics") or has("consent"){heading(level:2,numbering:none,[Ethics]);slot("ethics");parbreak();if has("consent"){[*Informed consent:* #slot("consent")];parbreak()}}
+    if has("trial-registration"){[*Clinical trial registration:* #slot("trial-registration")];parbreak()}
+  }
+  let methods-needed=("ethics","consent","trial-registration").any(has)
+  let methods-content(k)={
+    let item=slot(k);let nodes=if has(k){item.fields().at("children",default:(item,))}else{()}
+    let method=nodes.position(e=>e.func()==heading and e.depth==1 and e.body in ([Methods],[Materials and methods],[Materials and Methods],[Patients and methods],[Patients and Methods]))
+    if method!=none{for (i,e) in nodes.enumerate(){e;if i==method{ethical()}}}
+    else if k=="methods"{heading(numbering:none,[Materials and methods]);ethical();if has(k){item;parbreak()}}
+    else{let next=nodes.position(e=>e.func()==heading and e.depth==1 and e.body in ([Results],[Discussion],[Results and Discussion]));for (i,e) in nodes.enumerate(){if i==next{heading(numbering:none,[Materials and methods]);ethical()};e};if next==none{heading(numbering:none,[Materials and methods]);ethical()}}
+    parbreak()
   }
   let print-references(fresh: false, header: true) = {
     if has("bibliography") or has("bib_manual") {
@@ -176,7 +176,6 @@
       if item.note != none { block(width: 100%, above: 5pt, item.note) }
     }
   }
-
   let artwork-file(kind)={
     set par.line(numbering:none)
     {
@@ -220,9 +219,11 @@
       part("figures", "Figures")
     }
     print-references(header: not has("supplementary-references"))
-  } else if mode == "title-page" {
-    print-title()
-  } else {
+  } else if mode == "title-page" {print-title()}
+  else if mode == "cover-letter" {if named{print-title();part("cover-letter","Cover letter");part("prior-publication","Prior publication");part("previous-submission","Previous submission");part("ai-disclosure","Declaration of AI use")}}
+  else if mode == "review-response" {if named{print-title();part("review-response","Response to reviewers")}}
+  else if mode == "reporting-checklist" {part("reporting-checklist","Reporting checklist")}
+  else {
     print-title()
     if has-abstract { pagebreak(weak: true) }
     print-abstract()
@@ -232,13 +233,15 @@
       show figure.where(kind: table): f => defer-table(f)
       show table: t => [#metadata((body: t, title: none, note: none, number: none))<jac-deferred-table>]
       part("introduction", "Introduction")
-      part("methods", "Materials and methods")
+      if methods-needed and has("methods"){methods-content("methods")}else{part("methods","Materials and methods")}
       part("results", "Results")
-      if has("body") { slot("body"); parbreak() }
+      if methods-needed and not has("methods"){methods-content("body")}else if has("body"){slot("body");parbreak()}
       part("discussion", "Discussion")
-      part("acknowledgements", "Acknowledgements", allow: named)
-      part("funding", "Funding", allow: named)
-      part("transparency-declarations", "Transparency declarations")
+      if named and has("prior-publication"){heading(numbering:none,[Acknowledgements]);slot("acknowledgements");parbreak();[*Prior publication:* #slot("prior-publication")];parbreak()}else{part("acknowledgements","Acknowledgements",allow:named)}
+      required("funding","Funding","funding_status",[No specific funding was received.])
+      required("transparency-declarations","Transparency declarations","transparency_status",[None to declare])
+      if named and has("author-contributions"){[*Author contributions:* #slot("author-contributions")];parbreak()}
+      if has("writing-assistance"){[*Writing assistance:* #slot("writing-assistance")];parbreak()}
       part("ai-disclosure", "Declaration of AI use")
       part("data-availability", "Data availability")
       if has("tables") { slot("tables") }
@@ -247,9 +250,9 @@
     deferred-tables()
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", "Figures", fresh: true)
-    if not is-main { print-supplement() } else {
+    if not is-main {print-supplement();if named{part("cover-letter","Cover letter");part("previous-submission","Previous submission");part("review-response","Response to reviewers")};part("reporting-checklist","Reporting checklist")} else {
       if supplied {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", oni-export-notice("Supporting material: Submit this separately. For an independent reference list, create a separate supplement manuscript containing only that material and its references.", "支持材料需另交。 如需独立文献表，请新建补充材料稿件，仅放该部分及其参考文献。", "支援材料須另行提交。 如需獨立文獻表，請新增補充材料稿件，只放該部分及其參考文獻。")))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", oni-export-notice("Supporting material is supplied separately.", "支持材料另交。", "支援材料另交。")))
       }
     }
   }

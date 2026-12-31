@@ -24,8 +24,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "投稿前填写核实的伦理、资金及利益冲突声明。",
-        "en": "Complete the verified ethics, funding, and conflicts of interest statements before submitting."
+        "zh": "投稿信及补充材料需独立导出；投稿前确认伦理、资助及利益冲突声明。",
+        "en": "Export the cover letter and supplement separately. Confirm all declaration statuses before submission."
       },
       "default": "manuscript",
       "options": [
@@ -90,8 +90,8 @@
         "en": "Present address"
       },
       "description": {
-        "zh": "现地址与开展研究时的单位不同时填写。",
-        "en": "Present affiliation if different from the institution where the work was conducted."
+        "zh": "没有明确归属的旧版现址字段；每位作者的现址请填在该作者资料中。",
+        "en": "Legacy unassigned present address. Enter each author’s current address in their own author record."
       },
       "default": ""
     },
@@ -106,6 +106,172 @@
         "en": "Trial registry name, registration number and URL."
       },
       "default": ""
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理状态",
+        "en": "Ethical considerations status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "consent-publication_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意状态",
+        "en": "Consent for publication status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "conflict-of-interest_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflicting interest status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        },
+        "none": {
+          "zh": "无（已确认）",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        },
+        "none": {
+          "zh": "无（已确认）",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "data-availability_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性状态",
+        "en": "Data availability status"
+      },
+      "description": {
+        "zh": "仅在作者确认该声明不适用或没有相应事项时选择；已填声明优先。",
+        "en": "Select only after author confirmation. A written declaration takes priority."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -153,7 +319,9 @@
       "ethics",
       "consent",
       "consent-publication",
-      "data-availability"
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
     ]
   },
   "class": "article"

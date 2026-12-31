@@ -1,0 +1,214 @@
+{
+  "id": "journal-of-biomedical-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Biomedical Research Submission",
+    "zh": "《生物医学研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, case report, letter and perspective submissions for Journal of Biomedical Research, with separate figures and review abstracts.",
+    "zh": "适用于该刊研究论文、综述、病例报告、来信与观点稿，支持独立图件及审稿摘要。"
+  },
+  "reference": {
+    "label": "Journal of Biomedical Research Author Guidelines",
+    "url": "https://journal.hep.com.cn/jbr/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-biomedical-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "conclusions",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "abstract",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "abstract": {
+          "en": "Review abstract",
+          "zh": "审稿摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main ends with legends and tables. Upload figures, supporting data and cover letter separately; short types use Review abstract.",
+        "zh": "主稿文末排图题和表格；原图、补材、投稿信另交。短稿审稿摘要单独导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false,
+      "description": "Complete postal correspondence address."
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running title, no more than 60 characters.",
+        "zh": "短题名，不超过60字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "letter",
+        "perspective"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        }
+      },
+      "setup": true,
+      "description": "Original/review: unstructured abstract ≤200 words. Case report, letter and perspective: review abstract only, not in main manuscript."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": "Select only if this work received no funding from any source."
+    }
+  }
+}

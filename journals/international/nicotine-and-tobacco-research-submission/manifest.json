@@ -1,0 +1,191 @@
+{
+  "id": "nicotine-and-tobacco-research-submission",
+  "name": {
+    "zh": "《尼古丁与烟草研究》投稿稿",
+    "en": "Nicotine & Tobacco Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Nicotine & Tobacco Research 的原创研究、综述、简报及相关稿件。",
+    "en": "Original investigations, reviews, brief reports and related submissions for Nicotine & Tobacco Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Nicotine & Tobacco Research — Author Guidelines",
+    "url": "https://academic.oup.com/ntr/pages/Instructions_To_Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修改稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初稿保留内嵌图表；修改稿表在文末、图件另交。",
+        "en": "Initial embeds figures and tables; revision places tables at the end and exports original figures separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Investigation"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原创/简报用250词结构摘要；综述依文章结构，评论/来信不要求摘要。",
+        "en": "Original and Brief Report use 250-word structured abstracts; reviews may differ; commentaries and letters need no abstract."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者署名顺序分号分隔，如 PhD; MPH; MD。",
+        "en": "Use author order and semicolons, e.g. PhD; MPH; MD."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者地址。",
+        "en": "Corresponding author address."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "implications",
+    "body",
+    "appendix",
+    "reporting-statistics",
+    "registration",
+    "ethics",
+    "consent",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "code-availability",
+    "acknowledgements",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "author-contributions",
+      "contact-details",
+      "cover-letter",
+      "registration",
+      "ethics",
+      "consent"
+    ],
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

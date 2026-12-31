@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" demote-non-dropping-particle="display-and-sort" page-range-format="expanded" version="1.0" default-locale="en-GB">
   <info>
     <title>Journal of Human Rights Practice – author instructions</title>
@@ -45,6 +45,7 @@
 <choose>
 <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=". "><text variable="title"/><group delimiter=" "><text variable="container-title" font-style="italic"/><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/><text variable="page" prefix=": "/></group></group></group></if>
 <else-if type="chapter"><group delimiter=". "><text variable="title"/><group delimiter=", "><text macro="editor" prefix="In "/><text variable="container-title" font-style="italic"/><text variable="page" prefix="pp. "/></group><text macro="publisher"/></group></else-if>
+<else-if type="paper-conference" variable="container-title" match="all"><group delimiter=". "><text variable="title"/><group delimiter=", "><text macro="editor" prefix="In "/><text variable="container-title" font-style="italic"/><text variable="page" prefix="pp. "/></group><text macro="publisher"/></group></else-if>
 <else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="event-title" prefix="Paper presented at "/><text variable="event-place"/><date variable="event-date" delimiter=" "><date-part name="day"/><date-part name="month"/></date></group></group></else-if>
 <else-if type="book"><group delimiter=". "><text variable="title" font-style="italic"/><text macro="publisher"/></group></else-if>
 <else-if type="report legal_case legislation treaty" match="any"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="number"/><text variable="container-title"/><text variable="page"/><text variable="references"/></group><text macro="publisher"/></group></else-if>

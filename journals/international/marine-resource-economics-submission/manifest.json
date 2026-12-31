@@ -1,0 +1,232 @@
+{
+  "id": "marine-resource-economics-submission",
+  "name": {
+    "en": "Marine Resource Economics submission",
+    "zh": "《海洋资源经济学》投稿稿"
+  },
+  "description": {
+    "en": "Marine Resource Economics articles, perspectives and case studies, with Chicago author–date references, disclosures, endnotes and end artwork.",
+    "zh": "适用于《海洋资源经济学》研究论文、观点稿与案例，芝加哥作者—年份引文、声明、尾注和文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "reference": {
+    "label": "Marine Resource Economics Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/mre/instruct"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤150 words; 3–10 keywords; articles ≤40 pages, perspectives and cases ≤30 pages. Cover letter separately.",
+        "zh": "摘要≤150词、3–10个关键词；论文≤40页，观点和案例≤30页；投稿信另交。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL代码"
+      },
+      "description": {
+        "en": "Classification codes, e.g. D74; F51.",
+        "zh": "例如 D74；F51。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "A shortened title at most 50 characters including spaces.",
+        "zh": "含空格不超过50字符。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review manuscript",
+          "zh": "审稿稿"
+        },
+        "final": {
+          "en": "Final manuscript",
+          "zh": "终稿"
+        }
+      },
+      "description": {
+        "en": "Final manuscript includes visible alternative text beneath each figure caption.",
+        "zh": "终稿在每个图题下印替代文字。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding source",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not selected",
+          "zh": "未选择"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Disclosed",
+          "zh": "已填声明"
+        }
+      },
+      "description": {
+        "en": "Choose None only if none exists; otherwise supply the relevant disclosure.",
+        "zh": "确无时选无，否则填写相应声明。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not selected",
+          "zh": "未选择"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Disclosed",
+          "zh": "已填声明"
+        }
+      },
+      "description": {
+        "en": "Choose None only if none exists; otherwise supply the relevant disclosure.",
+        "zh": "确无时选无，否则填写相应声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "permissions",
+    "consent",
+    "trial-registration",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "irb-statement",
+    "irb-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "permissions",
+      "consent",
+      "trial-registration",
+      "irb-statement",
+      "cover-letter"
+    ]
+  }
+}

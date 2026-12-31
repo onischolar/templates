@@ -1,0 +1,188 @@
+{
+  "id": "laryngoscope-investigative-otolaryngology-original-report-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Laryngoscope Investigative Otolaryngology》原著投稿稿",
+    "en": "Laryngoscope Investigative Otolaryngology Original Report"
+  },
+  "description": {
+    "zh": "原著投稿稿，结构式摘要、证据等级、声明、文末图题及独立图表补材。",
+    "en": "Original Reports with structured abstract, level of evidence, declarations and separate artwork."
+  },
+  "reference": {
+    "label": "Laryngoscope Investigative Otolaryngology — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/23788038/homepage/ForAuthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/laryngoscope-investigative-otolaryngology-original-report-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "level-of-evidence",
+    "meeting",
+    "data-integrity",
+    "data-integrity-blind",
+    "supplementary-caption",
+    "appendix-titles",
+    "video-titles",
+    "review-response",
+    "review-response-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "ai-methods",
+      "clinical-registration",
+      "meeting",
+      "data-integrity",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "review-response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "review-response": {
+          "zh": "逐点回复审稿人",
+          "en": "Point-by-point reviewer response"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿题名页与正文同件，原图、附录补材、返修回复另交。",
+        "en": "Main includes title and text; figures, appendices, supplements and revision response are separate."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "40字符短题。",
+        "en": "Running title of 40 characters or fewer."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    }
+  }
+}

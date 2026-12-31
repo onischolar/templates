@@ -74,7 +74,6 @@
   let abs-keys=("abstract",)
   let abs()={
     if abs-keys.any(available){
-      heading(numbering:none)[Abstract]
       set par(first-line-indent:0pt)
       if available("abstract"){s("abstract");parbreak()}
 

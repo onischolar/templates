@@ -1,0 +1,109 @@
+{
+  "id": "communications-european-journal-of-communication-research-submission",
+  "name": {
+    "zh": "《传播学：欧洲传播研究期刊》投稿稿",
+    "en": "Communications: The European Journal of Communication Research"
+  },
+  "description": {
+    "zh": "适用于 Communications 的完整研究论文及简报投稿，采用 APA 第七版，支持独立题名页和图件。",
+    "en": "APA 7 full articles and research briefs for Communications, with separate title and artwork exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Communications – Instructions for Authors (2026)",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/COMM/downloadAsset/COMM_Instructions_for_Authors_COMM_26-07.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main document"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿不嵌入图片，图件单独导出。匿名开关只控制署名。",
+        "en": "Main document marks figure positions. Export figures separately. Anonymous review hides identifying information."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "研究论文最多8000词，研究简报最多4000词，含图表、脚注和文献，不含附录补材。",
+        "en": "Full articles: 8000 words; briefs: 4000 words; incl. references, tables and notes, excl. appendices and supplements."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "conflicts",
+    "ai-use",
+    "anonymous-ethics",
+    "anonymous-data-availability",
+    "anonymous-ai-use",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" demote-non-dropping-particle="sort-only" page-range-format="expanded">
+  <info>
+    <title>International Review of Finance (Harvard)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-finance-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-finance-submission/references.csl" rel="self"/>
+    <link href="https://onlinelibrary.wiley.com/page/journal/14682443/homepage/forauthors.html" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <locale><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" initialize-with=". " name-as-sort-order="all" sort-separator=", " delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="cite-author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+  </macro>
+  <macro name="details">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=". ">
+          <text variable="title"/>
+          <group delimiter=", ">
+            <text variable="container-title" font-style="italic"/>
+            <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+            <text variable="page"/>
+          </group>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <text variable="title" quotes="true"/>
+          <choose>
+            <if variable="editor">
+              <group delimiter=", ">
+                <group delimiter=" "><text term="in"/><names variable="editor"><name and="text" initialize-with=". "/><label form="short" prefix=" (" suffix=")"/></names></group>
+                <text variable="container-title" font-style="italic"/>
+              </group>
+            </if>
+            <else><text variable="container-title" font-style="italic" prefix="in "/></else>
+          </choose>
+          <text macro="publisher"/>
+          <text variable="page" prefix="pp. "/>
+        </group>
+      </else-if>
+      <else-if type="book" match="any">
+        <group delimiter=". ">
+          <text variable="title" font-style="italic"/>
+          <text macro="publisher"/>
+        </group>
+      </else-if>
+      <else-if type="report thesis manuscript" match="any">
+        <group delimiter=", ">
+          <text variable="title" quotes="true"/>
+          <group delimiter=" "><text variable="genre"/><text variable="number" prefix="No. "/></group>
+          <text variable="publisher"/><text variable="publisher-place"/><text variable="URL"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=". "><text variable="title" font-style="italic"/><text variable="container-title" font-style="italic"/><text macro="publisher"/><text variable="URL" prefix="Retrieved from "/></group>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-givenname="true" collapse="year">
+    <sort><key macro="cite-author"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="cite-author"/>
+        <text macro="year"/>
+        <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="0" line-spacing="1">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <group delimiter=" ">
+        <text macro="author"/>
+        <text macro="year" prefix="(" suffix="),"/>
+        <text macro="details"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

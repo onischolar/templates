@@ -1,0 +1,219 @@
+{
+  "id": "cognitive-behaviour-therapy-research-submission",
+  "name": {
+    "en": "Cognitive Behaviour Therapy Manuscript",
+    "zh": "《认知行为治疗》投稿稿"
+  },
+  "description": {
+    "en": "Research, theoretical and review articles for Cognitive Behaviour Therapy, including case studies and brief reports.",
+    "zh": "适用于《认知行为治疗》的研究、理论、综述论文以及病例研究和简报。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Cognitive Behaviour Therapy — Instructions for Authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=sbeh20"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, separate title, tables, figures, legends, graphical abstract, cover letter or supplements.",
+        "zh": "主稿、题名页、表格、图件、图题、图摘、投稿信或补充材料。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Article 5,500, theoretical or review 8,000, case study or brief report 2,000 words, including tables and references.",
+        "zh": "研究论文5500词、理论或综述8000词、病例研究和简报2000词，含表格和参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Article",
+      "setup": true,
+      "options": [
+        "Article",
+        "Theoretical article",
+        "Review article",
+        "Case study",
+        "Brief report"
+      ],
+      "optionLabels": {
+        "Article": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "Theoretical article": {
+          "en": "Theoretical article",
+          "zh": "理论论文"
+        },
+        "Review article": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "Case study": {
+          "en": "Case study",
+          "zh": "病例研究"
+        },
+        "Brief report": {
+          "en": "Brief report",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "An unstructured abstract of up to 200 words; keywords identify the research topic.",
+        "zh": "非结构式摘要不超过200词，关键词概括研究主题。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册号"
+      },
+      "description": {
+        "en": "Registry and registration ID for the abstract (for example NCT00000000); give full details in Methods.",
+        "zh": "摘要中的注册平台及注册号，例如 NCT00000000；完整登记信息写在方法中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note"
+    ],
+    "privateFields": [
+      "trial_registration"
+    ]
+  }
+}

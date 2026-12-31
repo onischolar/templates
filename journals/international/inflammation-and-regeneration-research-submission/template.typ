@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default); let slot(k) = slots.at(k, default: none)
-  let has(k) = slot(k) not in (none, [], [ ]); let mode = get("document_mode", default: "review-copy")
+  let has(k) = slot(k) not in (none, [], [ ]); let mode = get("document_mode", default: "manuscript")
   let is-main = mode == "manuscript"; let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }; let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup(); let all-units = authors.map(units).flatten().dedup()

@@ -1,0 +1,136 @@
+{
+  "id": "australian-journal-of-politics-and-history-submission",
+  "name": {
+    "zh": "《澳大利亚政治与历史杂志》投稿稿",
+    "en": "Australian Journal of Politics & History"
+  },
+  "description": {
+    "zh": "适用于 Australian Journal of Politics & History 研究论文和研究札记，采用芝加哥注释体，含独立题名页、修订主稿与附件。",
+    "en": "Research manuscripts and research notes for Australian Journal of Politics & History, with Chicago notes and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "chicago-notes-bibliography",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Australian Journal of Politics & History Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678497/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "revised",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revised": {
+          "zh": "修订主稿",
+          "en": "Revised manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "附录与补材",
+          "en": "Appendices and supplements"
+        }
+      },
+      "description": {
+        "zh": "初投稿可嵌入图表；修订稿的图表及附录补材单独导出。匿名只控制身份信息。",
+        "en": "Embed figures and tables for initial review; choose revised main and separate files for revision. The blind switch only hides identity."
+      }
+    },
+    "notes_position": {
+      "type": "string",
+      "label": {
+        "zh": "注释位置",
+        "en": "Notes position"
+      },
+      "default": "endnotes",
+      "options": [
+        "endnotes",
+        "footnotes"
+      ],
+      "optionLabels": {
+        "endnotes": {
+          "zh": "末注",
+          "en": "Endnotes"
+        },
+        "footnotes": {
+          "zh": "脚注",
+          "en": "Footnotes"
+        }
+      },
+      "description": {
+        "zh": "研究论文及札记投稿按稿型要求用末注。终稿需校对编辑的脚注要求。",
+        "en": "Use endnotes for research manuscripts and notes; the house style also describes footnotes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "appendix",
+    "supplement",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "conflicts",
+    "data-availability",
+    "author-contributions",
+    "ai-use",
+    "anonymous-ethics",
+    "anonymous-data-availability",
+    "anonymous-ai-use",
+    "contact-details",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "ai-use",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

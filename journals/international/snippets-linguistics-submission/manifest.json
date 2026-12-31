@@ -1,0 +1,100 @@
+{
+  "id": "snippets-linguistics-submission",
+  "name": {
+    "en": "Snippets Submission",
+    "zh": "《语言学札记》投稿稿"
+  },
+  "description": {
+    "en": "Short syntax and semantics notes under 500 words, no submission abstract or footnotes, with author-year references.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/snippets-linguistics-submission/references.csl",
+  "reference": {
+    "url": "https://www.ledonline.it/snippets/allegati/snippets50000.pdf",
+    "label": "Snippets author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main omits prohibited abstract and general thanks, converts notes to inline text. Complete copy retains all author material.",
+        "zh": "主稿不印禁用摘要和一般致谢，脚注转正文；完整核对稿保原内容。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Short submission",
+          "zh": "投稿札记"
+        },
+        "title": {
+          "en": "Named author details",
+          "zh": "具名作者资料"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "funding",
+    "funding-blind",
+    "language-consultants",
+    "language-consultants-blind",
+    "abstract",
+    "acknowledgements",
+    "author-note",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "figure-legends",
+    "image-credits",
+    "supplement",
+    "code"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods",
+      "language-consultants"
+    ]
+  }
+}

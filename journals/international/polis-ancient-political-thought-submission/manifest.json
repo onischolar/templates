@@ -1,0 +1,147 @@
+{
+  "id": "polis-ancient-political-thought-submission",
+  "name": {
+    "en": "Polis: The Journal for Ancient Greek and Roman Political Thought Submission",
+    "zh": "《古希腊罗马政治思想》投稿稿"
+  },
+  "description": {
+    "en": "English, French or German research articles with English translations, current full and short notes, and end acknowledgment footnote.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polis-ancient-political-thought-submission/references.csl",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/AGPT.pdf",
+    "label": "Polis: The Journal for Ancient Greek and Roman Political Thought author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main keeps native figures and tables, with page footnotes. Named title and reference checking copy are separate export options.",
+        "zh": "主稿保原图表及页脚注；具名题页、参考文献核对稿可独立导出。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "tables",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "references": {
+          "en": "References for checking",
+          "zh": "文献核对"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "English title required alongside French or German manuscript title.",
+        "zh": "法语或德语稿须同时提供英文题名。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "English keywords required for French and German manuscripts, separated by commas.",
+        "zh": "法语或德语稿须提供英文关键词，以逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods"
+    ]
+  }
+}

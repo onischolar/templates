@@ -1,0 +1,295 @@
+{
+  "id": "journal-of-the-international-neuropsychological-society-regular-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《国际神经心理学学会杂志》研究论文",
+    "en": "Journal of the International Neuropsychological Society Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊研究稿，题页、摘要及完整投稿材料。",
+    "en": "Research submissions with title page, abstract and complete manuscript materials."
+  },
+  "reference": {
+    "label": "Journal of the International Neuropsychological Society — Author guidelines",
+    "url": "https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "research-significance-questions",
+    "research-significance-findings",
+    "research-significance-contributions",
+    "conflict-of-interest-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "helsinki-compliance",
+    "helsinki-compliance-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "reporting-checklist",
+      "writing-assistance",
+      "helsinki-compliance"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "lead_author_surname"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "en": "Submit Word (.doc), not PDF. Continuous lines; significance p. 3 ≤150 words, plain language, no abbreviations. Main text p. 4.",
+        "zh": "正式投稿用Word（.doc）；连续行号；第3页研究意义≤150词，通俗无缩写；正文第4页。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "lead_author_surname": {
+      "type": "string",
+      "label": {
+        "zh": "首作者姓",
+        "en": "Lead author surname"
+      },
+      "description": {
+        "zh": "首作者姓（据实填写）。",
+        "en": "Use the actual surname; omitted from masked drafts."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "短标题（据实填写）。",
+        "en": "Up to 45 characters, without duplicating the surname."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要词数（据实填写）。",
+        "en": "Actual number of words in the abstract."
+      },
+      "default": ""
+    },
+    "manuscript_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Manuscript word count"
+      },
+      "description": {
+        "zh": "正文词数（据实填写）。",
+        "en": "Count manuscript text excluding title page, abstract, references and displays."
+      },
+      "default": ""
+    },
+    "supplementary_doi": {
+      "type": "string",
+      "label": {
+        "zh": "补材 DOI",
+        "en": "Supplementary DOI"
+      },
+      "description": {
+        "zh": "补材 DOI（据实填写）。",
+        "en": "Actual supplementary DOI or URL if known; do not invent a publication identifier."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "正式投稿必须保留，关闭仅用于核对。",
+        "en": "Required for submission; disable only for checking."
+      }
+    }
+  }
+}

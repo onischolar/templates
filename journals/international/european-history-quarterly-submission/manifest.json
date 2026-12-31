@@ -1,0 +1,137 @@
+{
+  "id": "european-history-quarterly-submission",
+  "name": {
+    "en": "European History Quarterly manuscript",
+    "zh": "European History Quarterly 投稿稿"
+  },
+  "description": {
+    "en": "For European History Quarterly articles and reviews, Chicago footnotes, separate title page and figures.",
+    "zh": "适用于 European History Quarterly 研究与综述稿，Chicago脚注、独立题页及图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Official European History Quarterly author guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/EHQ"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main; abstract up to 300 words and ≥5 keywords. Footnotes cite sources; complete proof also includes generated bibliography.",
+        "zh": "匿名主稿；摘要≤300词，至少5关键词。脚注引用，完整核对稿同时保生成书目。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles up to 10,000 words.",
+        "zh": "文章≤10000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration"
+    ]
+  }
+}

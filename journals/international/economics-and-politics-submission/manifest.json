@@ -1,0 +1,117 @@
+{
+  "id": "economics-and-politics-submission",
+  "name": {
+    "en": "Economics & Politics submission",
+    "zh": "《经济与政治》投稿稿"
+  },
+  "description": {
+    "en": "Economics & Politics original articles with double-spaced main text, APA 6 references, separate title page, figures and appendices.",
+    "zh": "适用于《经济与政治》原创研究论文，正文双倍行距，APA第六版，题页、图片及附录另交。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Economics & Politics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680343/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图片"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Original articles ≥3,000 words, abstract ≤100 words, 5–7 keywords; figures and appendices separate.",
+        "zh": "原创论文至少3000词，摘要最多100词、5–7个关键词；图和附录独立导出。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title of fewer than 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "ai-declaration-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

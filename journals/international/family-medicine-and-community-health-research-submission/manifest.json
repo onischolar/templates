@@ -1,0 +1,318 @@
+{
+  "id": "family-medicine-and-community-health-research-submission",
+  "name": {
+    "en": "Family Medicine and Community Health Research Manuscript",
+    "zh": "《家庭医学与社区健康》研究稿"
+  },
+  "description": {
+    "en": "Original research, systematic reviews and research methods for Family Medicine and Community Health",
+    "zh": "适用于Family Medicine and Community Health原著、系统综述及研究方法稿，含关键要点、结构式摘要和双匿名文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/family-medicine-and-community-health-research-submission/references.csl",
+  "reference": {
+    "label": "Family Medicine and Community Health — Author Instructions",
+    "url": "https://fmch.bmj.com/pages/authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose manuscript or complete manuscript; both retain the text. Use the software anonymity switch for the two versions sent to FMCH.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Main text ≤5,000 words for original or systematic review; ≤6,000 words for research methods and reporting.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry, registration number and link, when applicable.",
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "协作组名称",
+        "en": "Collaborative group"
+      },
+      "description": "Name of any study group or consortium credited as an author.",
+      "default": ""
+    },
+    "ppi_statement": {
+      "type": "string",
+      "label": {
+        "zh": "患者公众参与声明",
+        "en": "Patient and public involvement"
+      },
+      "description": "Required in Methods. Describe patient and public involvement in planning, conduct or dissemination.",
+      "default": ""
+    },
+    "data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性声明",
+        "en": "Data availability statement"
+      },
+      "description": "Data availability statement, if not entered in the dedicated manuscript section.",
+      "default": ""
+    },
+    "anonymous_consent_publication": {
+      "type": "string",
+      "label": {
+        "zh": "匿名出版同意",
+        "en": "Anonymous Consent for publication"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Abstract ≤350 words. Original and systematic review use structured headings; methods and reporting use an unstructured abstract.",
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figures and tables"
+      },
+      "description": "Total display items, up to 8; references up to 50.",
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous Ethics approval"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous Informed consent"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous Data availability"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_ppi": {
+      "type": "string",
+      "label": {
+        "zh": "匿名公众参与",
+        "en": "Anonymous patient involvement"
+      },
+      "description": "Patient and public involvement statement without identifying details.",
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "systematic-review",
+        "research-methods"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "research-methods": {
+          "en": "Research methods and reporting",
+          "zh": "研究方法与报告"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use declaration",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "key-question",
+    "key-finding",
+    "key-meaning",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-eligibility",
+    "abstract-information-sources",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "collaborators",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "consent-publication",
+    "patient-public-involvement",
+    "provenance",
+    "method-contribution"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author",
+      "ppi_statement",
+      "data_statement"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "collaborators",
+      "cover-letter",
+      "patient-public-involvement",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.19.0"
+}

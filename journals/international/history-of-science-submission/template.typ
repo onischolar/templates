@@ -32,6 +32,11 @@
   show figure.caption:set par(justify:false,first-line-indent:0pt,leading:lead)
   show table.cell:set par(leading:lead,first-line-indent:0pt,spacing:lead)
   set table(inset:(x:5pt,y:4pt))
+  set footnote(numbering:"1")
+  show footnote:f=>if f.numbering!="1"{f}else{
+    counter("hos-endnote").step()
+    context{let n=counter("hos-endnote").get().first();[#super(link(label("hos-endnote-"+str(n)),str(n)))#metadata((n:n,body:f.body))<hos-endnote>]}
+  }
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(leading:lead,first-line-indent:0pt)
   let sec(k,l,numbered:false)=if has(s(k)){if numbered{heading(level:1,l)}else{heading(level:1,numbering:none,outlined:false,l)};s(k);parbreak()}
@@ -81,7 +86,7 @@
       content
     }
   }
-  show footnote.entry:f=>context{if not query(<hos-hidden-note>).any(m=>m.value==f.note.location()){f}}
+  show footnote.entry:f=>context{if f.note.numbering!="1" and not query(<hos-hidden-note>).any(m=>m.value==f.note.location()){f}}
   let captured(legends:false)=context{
     for (i,x) in query(<hos-fig>).map(m=>m.value).enumerate(){
       if legends{
@@ -126,6 +131,10 @@
       x.footnotes
     }
   }
+  let endnotes()=context{
+    let rows=query(<hos-endnote>).map(x=>x.value)
+    if rows.len()>0{pagebreak(weak:true);heading(numbering:none)[Notes];for r in rows{[#block(width:100%,above:lead,below:lead,[#r.n. #r.body])#label("hos-endnote-"+str(r.n))]}}
+  }
   let summary()={
     sec("abstract",[Abstract])
     s("clinical-registration")
@@ -158,17 +167,17 @@
   }
   if mode=="references"{refs-section();return}
   if mode=="cover"{if named{front();sec("cover-letter",[Cover letter]);sec("reviewer-suggestions",[Reviewer suggestions])};return}
-  if mode=="title"{front();if named{declarations()}else{safe-statements()};return}
-  if mode=="supplement"{supplemental();return}
+  if mode=="title"{front();if named{declarations()}else{safe-statements()};endnotes();return}
+  if mode=="supplement"{supplemental();endnotes();return}
   if mode in ("figures","captions","tables"){
     set page(numbering:none)
     set footnote.entry(separator:none)
-    if mode=="tables"{table-source(summary());table-source(body());table-source(appendix());counter(footnote).update(0);captured-tables();return}
+    if mode=="tables"{table-source(summary());table-source(body());table-source(appendix());counter(footnote).update(0);captured-tables();endnotes();return}
     art-source(summary());art-source(body());art-source(appendix())
     if mode=="captions"{heading(numbering:none)[Figure captions]}
     captured(legends:mode=="captions")
     if mode=="captions"{s("figure-legends")}
-    return
+    endnotes();return
   }
   front()
   let main-content(c)=c
@@ -180,12 +189,13 @@
   if has(s("notes")){block([Additional note#footnote(s("notes"))])}
   main-content(appendix())
   if main-layout{
+    endnotes()
     sec("figure-legends",[Additional figure captions])
     if has(s("supplementary")) or has(s("supplementary-captions")){block([Supplementary material is supplied separately.])}
     if named and (has(s("cover-letter")) or has(s("reviewer-suggestions"))){block([The cover letter and reviewer information are supplied separately.])}
     if has(s("bib_manual")){heading(numbering:none)[Manually entered references];s("bib_manual")}
   }else{
-    refs-section()
+    endnotes();refs-section()
     sec("figure-legends",[Figure captions])
     if has(s("supplementary")) or has(s("supplementary-captions")){pagebreak(weak:true);supplemental()}
     if named{sec("cover-letter",[Cover letter]);sec("reviewer-suggestions",[Reviewer suggestions])}

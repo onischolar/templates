@@ -1,13 +1,13 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" delimiter-precedes-last="always" demote-non-dropping-particle="sort-only" initialize-with="" initialize-with-hyphen="false" name-delimiter=", " page-range-format="expanded" version="1.0" default-locale="en-US">
   <info>
     <title>The Journal of Dermatology (2026 numeric Chicago)</title>
     <title-short>American Medical Association (numeric/Vancouver/citation-sequence)</title-short>
     <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-dermatology-original-article-submission/references.csl</id>
-    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-dermatology-original-article-submission/references.csl" rel="self" />
-    <link href="http://www.zotero.org/styles/american-medical-association-10th-edition" rel="template" />
-    <link href="https://doi.org/10.1093/jama/9780190246556.003.0003" rel="documentation" />
-    <link href="https://zotero.org/groups/2205533/collections/QW4JGG9G" rel="documentation" />
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-dermatology-original-article-submission/references.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/american-medical-association-10th-edition" rel="template"/>
+    <link href="https://doi.org/10.1093/jama/9780190246556.003.0003" rel="documentation"/>
+    <link href="https://zotero.org/groups/2205533/collections/QW4JGG9G" rel="documentation"/>
     <author>
       <name>Julian Onions</name>
       <uri>https://orcid.org/0000-0001-5192-6856</uri>
@@ -28,12 +28,12 @@
       <name>Andrew Dunning</name>
       <uri>https://orcid.org/0000-0003-0464-5036</uri>
     </contributor>
-    <category citation-format="numeric" />
-    <category field="medicine" />
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
     <summary>AMA Manual of Style: A Guide for Authors and Editors (11th ed.)</summary>
     <updated>2026-02-06T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-    <link href="https://onlinelibrary.wiley.com/page/journal/13468138/homepage/forauthors.html" rel="documentation" />
+    <link href="https://onlinelibrary.wiley.com/page/journal/13468138/homepage/forauthors.html" rel="documentation"/>
   </info>
   <locale xml:lang="en">
     <terms>
@@ -51,21 +51,21 @@
     <group delimiter=" ">
       <choose>
         <if is-numeric="chapter-number">
-          <label form="short" strip-periods="true" variable="chapter-number" />
+          <label form="short" strip-periods="true" variable="chapter-number"/>
         </if>
       </choose>
-      <text variable="chapter-number" />
+      <text variable="chapter-number"/>
     </group>
   </macro>
   <macro name="label-edition">
     <group delimiter=" ">
       <choose>
         <if is-numeric="edition">
-          <number form="ordinal" variable="edition" />
-          <label form="short" variable="edition" />
+          <number form="ordinal" variable="edition"/>
+          <label form="short" variable="edition"/>
         </if>
         <else>
-          <text variable="edition" />
+          <text variable="edition"/>
         </else>
       </choose>
     </group>
@@ -74,48 +74,48 @@
     <group delimiter=" ">
       <choose>
         <if is-numeric="supplement-number">
-          <text form="short" strip-periods="true" term="supplement" />
+          <text form="short" strip-periods="true" term="supplement"/>
         </if>
       </choose>
-      <text variable="supplement-number" />
+      <text variable="supplement-number"/>
     </group>
   </macro>
   <macro name="label-volume">
     <group delimiter=" ">
       <choose>
         <if is-numeric="volume">
-          <label form="short" strip-periods="true" text-case="capitalize-first" variable="volume" />
+          <label form="short" strip-periods="true" text-case="capitalize-first" variable="volume"/>
         </if>
       </choose>
-      <text variable="volume" />
+      <text variable="volume"/>
     </group>
   </macro>
   <macro name="editor">
     <names variable="editor">
-      <label form="short" prefix=", " />
+      <label form="short" prefix=", "/>
     </names>
   </macro>
   <macro name="author">
     <names variable="author">
-      <label form="short" prefix=", " />
+      <label form="short" prefix=", "/>
       <substitute>
-        <names variable="editor" />
-        <text macro="title" />
+        <names variable="editor"/>
+        <text macro="title"/>
       </substitute>
     </names>
   </macro>
   <macro name="access">
     <choose>
       <if variable="DOI">
-        <text prefix="doi:" variable="DOI" />
+        <text prefix="doi:" variable="DOI"/>
       </if>
       <else-if variable="URL">
         <group delimiter=". ">
           <group delimiter=" ">
-            <text term="accessed" text-case="capitalize-first" />
-            <date form="text" variable="accessed" />
+            <text term="accessed" text-case="capitalize-first"/>
+            <date form="text" variable="accessed"/>
           </group>
-          <text variable="URL" />
+          <text variable="URL"/>
         </group>
       </else-if>
     </choose>
@@ -123,62 +123,62 @@
   <macro name="title">
     <choose>
       <if match="any" type="bill book graphic legal_case legislation motion_picture report song thesis">
-        <text font-style="italic" text-case="title" variable="title" />
+        <text font-style="italic" text-case="title" variable="title"/>
       </if>
       <else>
-        <text variable="title" />
+        <text variable="title"/>
       </else>
     </choose>
   </macro>
   <citation collapse="citation-number">
     <sort>
-      <key variable="citation-number" />
+      <key variable="citation-number"/>
     </sort>
     <layout prefix="[" suffix="]" delimiter=", ">
-      <text variable="citation-number" />
+      <text variable="citation-number"/>
       <group prefix="(" suffix=")">
-        <label form="short" strip-periods="true" variable="locator" />
-        <text variable="locator" />
+        <label form="short" strip-periods="true" variable="locator"/>
+        <text variable="locator"/>
       </group>
     </layout>
   </citation>
   <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
     <layout delimiter=" ">
-      <text variable="citation-number" suffix="." />
+      <text variable="citation-number" suffix="."/>
       <group delimiter=", " suffix=".">
         <names variable="author">
-          <name initialize-with=". " delimiter=", " and="text" />
+          <name initialize-with=". " delimiter=", " and="text"/>
         </names>
         <choose>
           <if type="article-journal">
-            <text variable="title" quotes="true" />
+            <text variable="title" quotes="true"/>
             <group delimiter=", ">
               <group delimiter=" ">
-                <text variable="container-title" font-style="italic" />
-                <text variable="volume" />
+                <text variable="container-title" font-style="italic"/>
+                <text variable="volume"/>
               </group>
               <group delimiter=" ">
-                <text variable="issue" prefix="no. " />
+                <text variable="issue" prefix="no. "/>
                 <group delimiter=": ">
                   <date variable="issued" prefix="(" suffix=")">
-                    <date-part name="year" />
+                    <date-part name="year"/>
                   </date>
-                  <text variable="page" />
+                  <text variable="page"/>
                 </group>
               </group>
             </group>
           </if>
-          <else>
-            <text variable="title" font-style="italic" />
+          <else-if type="paper-conference" variable="container-title" match="all"><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" prefix="In: " font-style="italic"/><group delimiter=", " prefix="(" suffix=")"><text variable="publisher"/><date variable="issued"><date-part name="year"/></date></group><text variable="page"/></group></else-if><else>
+            <text variable="title" font-style="italic"/>
             <group prefix="(" suffix=")" delimiter=", ">
-              <text variable="publisher" />
+              <text variable="publisher"/>
               <date variable="issued">
-                <date-part name="year" />
+                <date-part name="year"/>
               </date>
             </group>
           </else>
         </choose>
-        <text variable="DOI" prefix="https://doi.org/" />
+        <text variable="DOI" prefix="https://doi.org/"/>
       </group>
     </layout>
   </bibliography>

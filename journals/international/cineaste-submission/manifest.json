@@ -1,0 +1,97 @@
+{
+  "id": "cineaste-submission",
+  "name": {
+    "zh": "《电影艺术与政治》投稿稿",
+    "en": "Cineaste Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cineaste 的电影专题文章、访谈及评论稿，支持纸刊和网络专稿。",
+    "en": "Feature articles, interviews and reviews for Cineaste, including print manuscripts and Web Exclusives."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Cineaste Magazine Guidelines for Writers",
+    "url": "https://www.cineaste.com/writers-guidelines/"
+  },
+  "params": {
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "发表方式",
+        "en": "Edition"
+      },
+      "default": "print",
+      "options": [
+        "print",
+        "web"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "print": {
+          "zh": "纸刊",
+          "en": "Print"
+        },
+        "web": {
+          "zh": "网络专稿",
+          "en": "Web Exclusive"
+        }
+      },
+      "description": {
+        "zh": "纸刊12pt、首行缩进；网络专稿用无衬线字体、段间隔一行。",
+        "en": "Print uses 12 pt serif text and indents; Web Exclusive uses sans serif and a blank line between paragraphs."
+      }
+    },
+    "manuscript_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "default": "feature",
+      "setup": true,
+      "options": [
+        "feature",
+        "review"
+      ],
+      "optionLabels": {
+        "feature": {
+          "zh": "专题文章或访谈",
+          "en": "Feature or interview"
+        },
+        "review": {
+          "zh": "评论稿",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "评论稿的作者署名紧接正文末尾。",
+        "en": "For reviews, the byline is attached to the end of the review text."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "credits",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "supplement",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "requires": "0.19.0"
+}

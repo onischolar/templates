@@ -9,7 +9,11 @@
   let au=if named{meta.authors}else{()}
   let mode=g("document_part",d:"submission")
   let main=mode in ("submission","complete")
-  let lity=g("journal_profile",d:"iral")=="linguistic-typology"
+  let profile=g("journal_profile",d:"iral")
+  let ling=profile=="linguistics"
+  let vanguard=profile=="linguistics-vanguard"
+  let jhsl=profile=="journal-of-historical-sociolinguistics"
+  let lity=profile in ("linguistic-typology","linguistics","journal-of-historical-sociolinguistics")
   let lead=8.7pt
   
   set document(title:meta.title,author:au.map(a=>a.name),keywords:meta.keywords_list)
@@ -38,8 +42,9 @@
     for a in au{
       let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
       block([#a.name#if a.at("corresponding",default:false){text("*")}#if units.len()>0{[: #units.join("; ")]}#if has(a.at("email",default:"")){[; #a.email]}#if has(a.at("address",default:"")){[; #a.address]}#if has(a.at("orcid",default:"")){[; ORCID: #a.orcid]}#if has(a.at("present_address",default:"")){[; present address: #a.present_address]}#if a.at("corresponding",default:false){[ (Correspondence)]}])
-      if lity{for (label,k) in (("Department","department"),("Location","location"),("Telephone","phone"),("Author note","note")){let v=a.at(k,default:"");if has(v){block([#label: #v])}}}
+      if lity or vanguard{for (label,k) in (("Department","department"),("Location","location"),("Telephone","phone"),("Author note","note")){let v=a.at(k,default:"");if has(v){block([#label: #v])}}}
     }
+    if vanguard{let equal=au.filter(a=>a.at("equal_contribution",default:false));if equal.len()>1{block([#equal.map(a=>a.name).join(", ") contributed equally to this work.])}}
     if has(s("author-ipa")){sec("author-ipa",[IPA transcriptions of authors’ names])}
     s("author-details");s("author-note")
     
@@ -74,7 +79,7 @@
   let source(note)=if has(note){note;parbreak()}
   show: oni-figures.with(layout:p=>{
     if p.kind==table{
-      if lity and main{context block(width:100%,sticky:true,[\[Place Table #counter(figure.where(kind:table)).get().first() near here\]])}
+      if lity and not jhsl and main{context block(width:100%,sticky:true,[\[Place Table #counter(figure.where(kind:table)).get().first() near here\]])}
       p.words;p.captions;table-body(p.body);source(p.note);p.footnotes
     }
     else{p.body;p.captions;source(p.note);p.footnotes}
@@ -141,7 +146,7 @@
   let contents()={
     let body=s("body")
     let fields=if named{("ethics","consent","ai-methods")}else{("ethics-blind","consent-blind","ai-methods-blind")}
-    let method-info=(if lity{fields.slice(0,2)}else{()})+(fields.last(),)
+    let method-info=(if lity and not jhsl{fields.slice(0,2)}else{()})+(fields.last(),)
     let labels=("Research ethics","Informed consent","AI use in methods")
     if has(body) and method-info.any(k=>has(s(k))){
       let children=body.at("children",default:(body,))
@@ -170,7 +175,9 @@
   let statement-list()={
     for (i,(k,t)) in statement-headings.enumerate(){
       let val=statement(k)
-      if has(val) or (not lity and i > 0 and i < 8){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
+      if ling and mode=="submission" and k in ("acknowledgements","author-contributions"){if named and has(val){block(text(style:"italic",if k=="acknowledgements"{[Acknowledgments are supplied on the separate title page.]}else{[Author contributions are supplied on the separate title page.]}))}}
+      else if jhsl and mode=="submission" and k in ("conflicts","author-contributions"){if named and has(val){block(text(style:"italic",if k=="conflicts"{[Conflict of interest is supplied on the separate title page.]}else{[Author contributions are supplied on the separate title page.]}))}}
+      else if has(val) or (not lity and not vanguard and i > 0 and i < 8){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
     }
   }
   let details()={
@@ -192,19 +199,20 @@
     let rows=statement-headings.enumerate().filter(((i,(k,t)))=>has(statement(k)) or (i > 0 and i < 8))
     table(columns:(127.35pt,325.65pt),stroke:.5pt,inset:5pt,align:top+left,
       table.header([*STATEMENT*],[*TEXT*]),
-      ..rows.map(((i,(k,t)))=>(strong(if k=="author-contributions"{[Author contributions (initials for double-anonymized papers)]}else{t}),if has(statement(k)){statement(k)}else{[]})).flatten()
+      ..rows.map(((i,(k,t)))=>(strong(if k=="author-contributions" and vanguard{[Author contributions (for double-anonymized journals: please use initials)]}else if k=="author-contributions"{[Author contributions (initials for double-anonymized papers)]}else{t}),if has(statement(k)){statement(k)}else{[]})).flatten()
     )
   }
   if mode=="declarations"{declaration();return}
   if mode=="supplement"{title();sec("supplement",[Supplementary material]);return}
-  if mode=="title"{title();identity();details();return}
+  if mode=="title"{title();identity();details();if ling and named{sec("acknowledgements",[Acknowledgments]);if has(statement("author-contributions")){heading(numbering:none,outlined:false)[Author contributions];statement("author-contributions")}};if jhsl and named{for (k,name) in (("conflicts","Conflict of interest"),("author-contributions","Author contributions")){heading(numbering:none,outlined:false,name);if has(statement(k)){statement(k);parbreak()}}};return}
   if mode=="cover"{title();if named{identity();sec("cover-letter",[Cover letter])};return}
+  if mode=="response"{title();sec("reviewer-response",[Response to reviewers]);return}
   if mode in ("artwork","figures","tables"){set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay();return}
   title();identity();abstract();sec("abbreviations",[Abbreviations])
   if lity{contents();render-appendix()}else{capture(contents());capture(render-appendix())}
   statement-list()
   refs()
   if main and not lity{replay()}
-  if mode=="complete"{sec("supplement",[Supplementary material]);if named{sec("cover-letter",[Cover letter]);details()}}
-  else{if has(s("supplement")){block([Supplementary material is supplied separately.])};if named and has(s("cover-letter")){block([The cover letter is supplied separately.])}}
+  if mode=="complete"{sec("supplement",[Supplementary material]);if named{sec("cover-letter",[Cover letter]);details()};if vanguard{sec("reviewer-response",[Response to reviewers])}}
+  else{if vanguard and has(s("reviewer-response")){block([Response to reviewers is supplied separately.])};if has(s("supplement")){block([Supplementary material is supplied separately.])};if named and has(s("cover-letter")){block([The cover letter is supplied separately.])}}
 }

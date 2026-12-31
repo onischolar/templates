@@ -1,0 +1,207 @@
+{
+  "id": "itineraria-sismel-submission",
+  "name": {
+    "en": "Itineraria (SISMEL) manuscript",
+    "zh": "《Itineraria》（SISMEL）论文稿"
+  },
+  "description": {
+    "en": "Itineraria research manuscripts and accepted proofs, with SISMEL footnotes, English abstract, figure files and critical apparatus.",
+    "zh": "适用于《Itineraria》论文及录用稿校对，本刊脚注、英语摘要、独立图件与校勘注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "it",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/itineraria-sismel-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Itineraria editorial rules",
+    "url": "https://www.sismelfirenze.it/images/pdf/riviste/Editorial_rules/editorial_rules_Itineraria_11_20.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions",
+        "apparatus",
+        "apparatus-variants",
+        "apparatus-sources",
+        "apparatus-commentary",
+        "index"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        },
+        "apparatus": {
+          "en": "Critical apparatus",
+          "zh": "校勘记"
+        },
+        "apparatus-variants": {
+          "en": "Variants file",
+          "zh": "异文校勘件"
+        },
+        "apparatus-sources": {
+          "en": "Sources file",
+          "zh": "来源校勘件"
+        },
+        "apparatus-commentary": {
+          "en": "Commentary file",
+          "zh": "评注校勘件"
+        },
+        "index": {
+          "en": "Index file",
+          "zh": "索引分件"
+        }
+      },
+      "description": {
+        "en": "Editorial final: Word plus PDF; TIFF originals 300 dpi, 15 cm wide; source tables in tab-separated text. PDF proof preserves tables.",
+        "zh": "定稿交Word及PDF；图原件TIFF 300dpi宽15cm，原表用制表符文本。PDF保留表。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "default": ""
+    },
+    "greek_characters": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Greek characters",
+        "zh": "希腊文字符"
+      },
+      "description": {
+        "en": "For Greek Unicode text: publisher’s current Greek Times New Roman with Arial for other text.",
+        "zh": "含希腊文时按现行出版社规范，希腊文Times New Roman，其他文字Arial。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-en",
+    "apparatus",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources",
+    "apparatus-variants",
+    "apparatus-sources",
+    "apparatus-commentary",
+    "manuscript-sources",
+    "index",
+    "biography",
+    "original-publication",
+    "original-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "biography",
+      "original-publication"
+    ]
+  }
+}

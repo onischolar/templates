@@ -1,0 +1,200 @@
+{
+  "id": "acta-histriae-submission",
+  "name": {
+    "en": "Acta Histriae Submission",
+    "zh": "《历史学报》投稿稿"
+  },
+  "description": {
+    "en": "Multilingual historical research articles, separate named cover and artwork, and journal author-date sources.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-histriae-submission/references.csl",
+  "reference": {
+    "url": "https://publ.zdjp.si/index.php/ah/instructions-to-authors",
+    "label": "Acta Histriae author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Export the named cover and original artwork separately. Main retains native tables and captions; complete copy retains all content.",
+        "zh": "具名题页及原图另导；主稿保原生表和图题，完整稿保全部内容。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "Title (en)",
+        "zh": "题名（en）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated title.",
+        "zh": "填写作者提供的译题。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "Keywords (en)",
+        "zh": "关键词（en）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated keywords.",
+        "zh": "填写作者提供的译词。"
+      }
+    },
+    "title_it": {
+      "type": "string",
+      "label": {
+        "en": "Title (it)",
+        "zh": "题名（it）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated title.",
+        "zh": "填写作者提供的译题。"
+      }
+    },
+    "keywords_it": {
+      "type": "string",
+      "label": {
+        "en": "Keywords (it)",
+        "zh": "关键词（it）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated keywords.",
+        "zh": "填写作者提供的译词。"
+      }
+    },
+    "title_sl": {
+      "type": "string",
+      "label": {
+        "en": "Title (sl)",
+        "zh": "题名（sl）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated title.",
+        "zh": "填写作者提供的译题。"
+      }
+    },
+    "keywords_sl": {
+      "type": "string",
+      "label": {
+        "en": "Keywords (sl)",
+        "zh": "关键词（sl）"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied translated keywords.",
+        "zh": "填写作者提供的译词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-it",
+    "abstract-sl",
+    "summary",
+    "summary-en",
+    "summary-it",
+    "summary-sl",
+    "author-details-native",
+    "author-details-en",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods",
+      "author-details-native",
+      "author-details-en"
+    ]
+  }
+}

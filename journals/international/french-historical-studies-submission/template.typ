@@ -79,7 +79,7 @@
     }else{oni-figure-layout(p);if p.kind==image{let a=actual-alt(p.body,p.title).filter(has).dedup();if a.len()>0{block([#if french{[Texte alternatif]}else{[Alt text]}: #a.join("; ")])}}}
   })
   set math.equation(numbering:"(1)")
-  let labels=("References":"Références","Appendix":"Annexe","Acknowledgements":"Remerciements","Funding":"Financement","Competing interests":"Conflits d’intérêts","Author contributions":"Contributions des auteurs","Author information":"Informations sur les auteurs","Contact details":"Coordonnées","Present address":"Adresse actuelle","Ethics approval":"Approbation éthique","Consent":"Consentement","Data availability":"Disponibilité des données","Availability of data and materials":"Disponibilité des données et des matériaux","AI statement":"Déclaration sur l’IA","Declarations":"Déclarations","Cover Letter":"Lettre de présentation","Supplementary material":"Documents supplémentaires","Figure captions":"Légendes des figures","Table captions":"Titres des tableaux","Abbreviations":"Abréviations")
+  let labels=("References":"Références","Appendix":"Annexe","Acknowledgments":"Remerciements","Funding":"Financement","Competing interests":"Conflits d’intérêts","Author contributions":"Contributions des auteurs","Author information":"Informations sur les auteurs","Contact details":"Coordonnées","Present address":"Adresse actuelle","Ethics approval":"Approbation éthique","Consent":"Consentement","Data availability":"Disponibilité des données","Availability of data and materials":"Disponibilité des données et des matériaux","AI statement":"Déclaration sur l’IA","Declarations":"Déclarations","Cover Letter":"Lettre de présentation","Supplementary material":"Documents supplémentaires","Figure captions":"Légendes des figures","Table captions":"Titres des tableaux","Abbreviations":"Abréviations")
   let tr(t)=if french{labels.at(t,default:t)}else{t}
   let section(t,k)=if present(k){heading(numbering:none,tr(t));s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(center,strong(t)))}
@@ -127,7 +127,7 @@
     title-block()
     if named{
       identity();section("Cover Letter","cover-letter");heading(numbering:none,tr("Declarations"))
-      for (t,k) in (("Competing interests","conflicts"),("Funding","funding"),("Author contributions","author-contributions"),("Acknowledgements","acknowledgements")){
+      for (t,k) in (("Competing interests","conflicts"),("Funding","funding"),("Author contributions","author-contributions"),("Acknowledgments","acknowledgements")){
         heading(level:2,numbering:none,tr(t));if present(k){s(k);parbreak()}
       }
       section("Author information","biography");section("Ethics approval","ethics");section("Consent","consent");section("Availability of data and materials","data-availability");section("AI statement","ai-declaration")
@@ -142,7 +142,7 @@
     main-text()
     appendix()
     section("Abbreviations","abbreviations")
-    if named{coi();section("Funding","funding");section("Author contributions","author-contributions");section("Acknowledgements","acknowledgements");section("Author information","biography")}
+    if named{coi();section("Funding","funding");section("Author contributions","author-contributions");section("Acknowledgments","acknowledgements");section("Author information","biography")}
     else{section("Competing interests","conflicts-blind")}
     section("Availability of data and materials",if named{"data-availability"}else{"data-availability-blind"})
     section("Ethics approval",if named{"ethics"}else{"ethics-blind"})

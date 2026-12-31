@@ -1,0 +1,79 @@
+{
+  "id": "javnost-the-public-submission",
+  "name": {
+    "zh": "《公众》投稿稿",
+    "en": "Javnost – The Public"
+  },
+  "description": {
+    "zh": "适用于 Javnost – The Public 的研究论文投稿，采用独刊著者—出版年引文、尾注及文末图表。",
+    "en": "Research manuscripts for Javnost – The Public, with journal-specific author–date citations, endnotes and deferred figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/javnost-the-public-submission/citation.csl",
+  "reference": {
+    "label": "Javnost – The Public: Notes for Authors",
+    "url": "https://javnost-thepublic.org/notes-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "题名页单独提交；匿名开关控制署名和个人信息。主稿图表自动置于文末。",
+        "en": "Submit the title page separately. The anonymous switch hides identifying information. Artwork and tables are placed at the end."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ai-use",
+    "anonymous-ai-use",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use"
+    ]
+  }
+}

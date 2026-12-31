@@ -1,0 +1,203 @@
+{
+  "id": "british-journal-of-clinical-psychology-submission",
+  "name": {
+    "zh": "《英国临床心理学杂志》投稿稿",
+    "en": "British Journal of Clinical Psychology"
+  },
+  "description": {
+    "zh": "适用于 British Journal of Clinical Psychology 研究论文、综述、简报与注册报告，含临床实践要点。",
+    "en": "Research, reviews, briefs and registered reports for the British Journal of Clinical Psychology, with Practitioner Points."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "British Journal of Clinical Psychology Author Guidelines",
+    "url": "https://bpspsychub.onlinelibrary.wiley.com/hub/journal/20448260/homepage/ForAuthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "description": {
+        "zh": "完整稿供核对；初稿图表可内嵌，返修图表及补充材料分别导出。",
+        "en": "Complete copy is for checking; initial manuscript may contain artwork, while revised tables and figures are exported separately."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "revision",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Running title under 40 characters.",
+      "default": ""
+    },
+    "preregistration": {
+      "type": "string",
+      "label": {
+        "zh": "预注册匿名链接",
+        "en": "Anonymous preregistration URL"
+      },
+      "default": "",
+      "description": "Anonymous preregistration URL required for systematic reviews."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "registered"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "registered": {
+          "zh": "注册报告",
+          "en": "Registered report"
+        }
+      },
+      "description": {
+        "zh": "研究文章250词摘要；简报120词；原创研究摘要另含Design。",
+        "en": "Articles: 250-word abstract; brief reports: 120. Original research includes a Design section."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Quantitative research ≤5,000 words; qualitative ≤6,000; brief reports ≤2,000.",
+        "zh": "定量研究≤5000词、定性研究≤6000词、简报≤2000词。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": {
+        "zh": "填注册平台名称及编号，或未注册的原因。",
+        "en": "Trial registry and registration number, or reasons for non-registration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-points",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-disclosure",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "figure-legends",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "consent-participate",
+      "data-availability",
+      "conflicts",
+      "author-contributions",
+      "acknowledgements",
+      "consent-publication",
+      "ethics",
+      "funding",
+      "author-note",
+      "ai-disclosure"
+    ]
+  }
+}

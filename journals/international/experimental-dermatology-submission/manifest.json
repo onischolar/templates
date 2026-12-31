@@ -1,0 +1,219 @@
+{
+  "id": "experimental-dermatology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Experimental Dermatology Submission",
+    "zh": "《实验皮肤病学》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, concise communications, reviews, research letters, letters and viewpoints for Experimental Dermatology.",
+    "zh": "适用于《实验皮肤病学》研究论文、简报、综述、研究来信、来信及观点文章。"
+  },
+  "reference": {
+    "label": "Experimental Dermatology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000625/homepage/ForAuthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "graphical-summary",
+    "graphical-abstract",
+    "photo-consent",
+    "photo-consent-blind",
+    "credit",
+    "questions-addressed",
+    "background",
+    "major-open-questions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter",
+      "photo-consent",
+      "credit"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "en": "Revision main manuscript",
+          "zh": "修订主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial inline, revision with end tables and separate figures, title page, appendix, graphical contents or complete manuscript.",
+        "zh": "初稿内嵌图表，修订稿表格文末且图片另交，可导题页、附录、图文目录或完整稿。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "concise",
+        "review",
+        "research-letter",
+        "letter",
+        "viewpoint"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "concise": {
+          "en": "Concise Communication",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "research-letter": {
+          "en": "Research Letter",
+          "zh": "研究来信"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research/review/viewpoint abstract ≤250 words; concise communication ≤200; letters have no abstract.",
+        "zh": "研究论文、综述、观点摘要≤250词，简报≤200词，来信无摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    }
+  }
+}

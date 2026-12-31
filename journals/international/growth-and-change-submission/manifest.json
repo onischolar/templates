@@ -1,0 +1,148 @@
+{
+  "id": "growth-and-change-submission",
+  "name": {
+    "en": "Growth and Change submission",
+    "zh": "《增长与变化》投稿稿"
+  },
+  "description": {
+    "en": "Growth and Change manuscripts in APA style, including initial/revised artwork layout and separate appendices and supporting information.",
+    "zh": "适用于《增长与变化》APA 格式投稿，支持初稿与修订稿图表编排、独立附录和补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Growth and Change Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682257/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revised",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "首次投稿主稿"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Separate supporting information",
+          "zh": "独立补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Abstract 100–200 words; up to seven keywords. Revised figures and tables are separate files.",
+        "zh": "摘要100–200词，关键词至多7个；修回稿图表分别单独交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "default": "provided"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

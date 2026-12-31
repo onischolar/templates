@@ -1,0 +1,286 @@
+{
+  "id": "journal-of-diabetes-investigation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal of Diabetes Investigation Submission",
+    "zh": "《糖尿病研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, clinical trial, short report, case report, review and other submissions to Journal of Diabetes Investigation, with disclosure and separate supporting files.",
+    "zh": "适用于《糖尿病研究杂志》原著、临床试验、简报、病例、综述等投稿，含伦理披露与独立支持文件。"
+  },
+  "reference": {
+    "label": "Journal of Diabetes Investigation Author Guidelines (23 March 2026)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20401124/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-diabetes-investigation-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "case-report",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supporting-information-legends",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "submission-declaration",
+    "reviewer-suggestions",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "animal-studies",
+      "consent-for-publication",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "submission-declaration",
+      "reviewer-suggestions",
+      "excluded-reviewers"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes title page, disclosure, references, end legends/tables. Figures and supporting information separately; Complete shows all.",
+        "zh": "主稿含题页、披露、书目、文末图注及表格；图和支持材料另交，完整稿查看全部。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running title, fewer than 40 characters including spaces.",
+        "zh": "短标题少于40字符（含空格）。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short-report",
+        "case-report",
+        "letter",
+        "commentary",
+        "minireview",
+        "review",
+        "editorial",
+        "guideline",
+        "special-report",
+        "clinical-trial",
+        "update"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "short-report": {
+          "en": "Short Report",
+          "zh": "简报"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "minireview": {
+          "en": "Mini Review",
+          "zh": "短综述"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "guideline": {
+          "en": "Guideline",
+          "zh": "指南"
+        },
+        "special-report": {
+          "en": "Special Research Report",
+          "zh": "专题研究报告"
+        },
+        "clinical-trial": {
+          "en": "Clinical Trial",
+          "zh": "临床试验"
+        },
+        "update": {
+          "en": "JDI Update",
+          "zh": "JDI动态"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original/Clinical Trial: 250-word structured abstract; Short/Case: 150-word unstructured. Reviews may use either format.",
+        "zh": "原著/试验结构化摘要≤250词，简报/病例无结构≤150词，综述可选两种。"
+      }
+    },
+    "review_structured": {
+      "type": "boolean",
+      "label": {
+        "en": "Structured review abstract",
+        "zh": "综述结构化摘要"
+      },
+      "default": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": ""
+    }
+  }
+}

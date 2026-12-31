@@ -1,0 +1,183 @@
+{
+  "id": "east-european-historical-bulletin-submission",
+  "name": {
+    "en": "East European Historical Bulletin manuscript",
+    "zh": "East European Historical Bulletin 投稿稿"
+  },
+  "description": {
+    "en": "East European Historical Bulletin English papers with bilingual Ukrainian/English front matter, 14 pt 1.5 spacing, 2 cm margins, two APA lists.",
+    "zh": "East European Historical Bulletin 英文稿乌英双语前置、14pt一倍半、2cm边距、双APA书目。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EEHB Author Guidelines",
+    "url": "https://eehb.dspu.edu.ua/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "English manuscript and Ukrainian metadata; provide actual original-language references and separate APA transliterations.",
+        "zh": "原语书目西里尔在拉丁前；拉丁References须作者转写、英译及源语信息。"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "UDC",
+        "zh": "UDC分类号"
+      },
+      "description": {
+        "en": "12–20 pages (20,000–40,000 characters); each structured abstract ≥1,800 characters; 3–7 keywords per language.",
+        "zh": "12–20页（20000–40000字符）；双语各结构摘要≥1800字符，每语3–7关键词。"
+      }
+    },
+    "title_uk": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Ukrainian title",
+        "zh": "乌克兰语题名"
+      }
+    },
+    "keywords_uk": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Ukrainian keywords",
+        "zh": "乌克兰语关键词"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "bibliographic-abbreviations",
+    "abstract-purpose",
+    "abstract-methodology",
+    "abstract-novelty",
+    "abstract-conclusions",
+    "abstract-uk",
+    "abstract-uk-purpose",
+    "abstract-uk-methodology",
+    "abstract-uk-novelty",
+    "abstract-uk-conclusions",
+    "original-references",
+    "author-details-en",
+    "author-details-uk",
+    "article-bibliographic-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "author-details-en",
+      "author-details-uk",
+      "article-bibliographic-description"
+    ]
+  }
+}

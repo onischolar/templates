@@ -1,0 +1,103 @@
+{
+  "id": "journal-of-wine-economics-submission",
+  "name": {
+    "en": "Journal of Wine Economics submission",
+    "zh": "《葡萄酒经济学期刊》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Wine Economics research articles, shorter papers and reviews, with Harvard author–date references and competing interest declarations.",
+    "zh": "适用于《葡萄酒经济学期刊》研究论文、短文和评论，采用哈佛著者年份引文及利益冲突声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-wine-economics-submission/jwe-author-date.csl",
+  "reference": {
+    "label": "Journal of Wine Economics Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-wine-economics/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Articles up to 6,000 words; shorter papers 1,000; reviews about 1,500. Supply data and full workings as supplementary material.",
+        "zh": "研究论文最多6000词；短文1000词；评论约1500词，数据及推导过程可作补材。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL代码"
+      },
+      "default": "",
+      "description": {
+        "en": "Classification codes, e.g. D74; F51.",
+        "zh": "例如 D74；F51。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "author-note",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

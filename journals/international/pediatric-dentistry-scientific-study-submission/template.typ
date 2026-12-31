@@ -157,7 +157,11 @@
     let keys=("abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion")
     if has(s("abstract")) or keys.any(k=>has(s(k))){
       heading(numbering:none,[Abstract])
-      s("abstract");pair([Purpose],[#s(keys.at(0)) #s(keys.at(1))]);pair([Methods],s(keys.at(2)));pair([Results],s(keys.at(3)));pair([Conclusions],s(keys.at(4)))
+      if has(s("abstract")){s("abstract");parbreak()}
+      if has(s(keys.at(0))) or has(s(keys.at(1))){pair([Purpose],[#s(keys.at(0)) #s(keys.at(1))])}
+      pair([Methods],s(keys.at(2)))
+      pair([Results],s(keys.at(3)))
+      pair([Conclusions],s(keys.at(4)))
     }
     pair([Keywords],meta.keywords_list.join("; "))
   }
@@ -185,7 +189,6 @@
     let method-start()={
       if has(eth){eth;parbreak()}
       else if not named and has(s("ethics")){[IRB details: XXX.];parbreak()}
-
       if has(cons){field([Informed consent],cons,level:2)}
     }
     let extra(i)=if i==3{s("limitations");parbreak()}else if i==1{field([Statistical analysis],s("statistical-analysis"),level:2)}
@@ -210,14 +213,12 @@
   }
   let combined()={sections();s("tables");s("figures")}
   let meaningful=("body","introduction","methods","results","discussion","conclusion").any(k=>has(s(k)))
-
   let declarations()={
     if named or has(fund) or has(conflict-value) or ("data-availability","data-availability-blind","ai-declaration","ai-declaration-blind","author-contributions").any(k=>has(s(k))){
       if has(s("acknowledgements")) or has(fund) or has(conflict-value) or ("data-availability","data-availability-blind","ai-declaration","ai-declaration-blind","author-contributions").any(k=>has(s(k))){
         heading(numbering:none,[Acknowledgements])
         if named{s("acknowledgements");parbreak()}
         field([Funding],fund,level:2)
-        
         field([AI declaration],s(if named{"ai-declaration"}else{"ai-declaration-blind"}),level:2)
         if named{field([Author contributions],s("author-contributions"),level:2)}
         field([Data availability],s(if named{"data-availability"}else{"data-availability-blind"}),level:2)

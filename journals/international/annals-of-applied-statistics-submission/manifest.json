@@ -1,0 +1,108 @@
+{
+  "id": "annals-of-applied-statistics-submission",
+  "name": {
+    "zh": "《应用统计学年刊》投稿稿",
+    "en": "The Annals of Applied Statistics"
+  },
+  "description": {
+    "zh": "适用于The Annals of Applied Statistics研究论文投稿，采用现行官方作者版式。",
+    "en": "Research manuscripts for The Annals of Applied Statistics, following the current official author package."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-applied-statistics-submission/references.csl",
+  "reference": {
+    "label": "The Annals of Applied Statistics author package — current IMS AOAS author package",
+    "url": "https://vtex-soft.github.io/texsupport.ims-aoas/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿、完整稿或单独在线补材。附录必须另交补材。",
+        "en": "Main manuscript, complete manuscript, or separate supplement. Appendices must be supplied in the supplement."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉用短题名。",
+        "en": "Short title for the running head."
+      },
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "页眉作者简称。",
+        "en": "Abbreviated authors for the running head."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-material",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

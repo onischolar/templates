@@ -1,0 +1,225 @@
+{
+  "id": "mycoses-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Mycoses Submission",
+    "zh": "《真菌病学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, systematic reviews and reviews for Mycoses, with five-part structured abstracts and separate revision files.",
+    "zh": "适用于《真菌病学》原著、系统综述和综述，含五段结构化摘要及修订分件。"
+  },
+  "reference": {
+    "label": "Mycoses Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14390507/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "credit",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "collaborators"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter",
+      "credit",
+      "collaborators"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "research_group"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "en": "Revision main manuscript",
+          "zh": "修订主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial inline, revision with end tables and separate figures, title page, appendix, supporting information or complete manuscript.",
+        "zh": "初稿图表内嵌，修订稿文末表和独立图片；可导题页、附录、支持信息或完整稿。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original article: five-part structured abstract below 250 words. Reviews can use an unstructured abstract; eight MeSH keywords.",
+        "zh": "原著五段结构化摘要少于250词；综述可不分段；8个MeSH关键词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title, fewer than 50 characters.",
+        "zh": "页眉短标题，少于50字符。"
+      }
+    },
+    "research_group": {
+      "type": "string",
+      "label": {
+        "en": "Research group",
+        "zh": "研究小组"
+      },
+      "description": {
+        "en": "Group name shown after the authors when collaborators contributed.",
+        "zh": "共同研究的小组名称。"
+      }
+    },
+    "structured_abstract": {
+      "type": "boolean",
+      "label": {
+        "en": "Structured review abstract",
+        "zh": "综述结构化摘要"
+      },
+      "default": false
+    }
+  }
+}

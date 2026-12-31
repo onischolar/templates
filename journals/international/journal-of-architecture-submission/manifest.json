@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-architecture-submission",
+  "name": {
+    "en": "The Journal of Architecture manuscript",
+    "zh": "《建筑学期刊》投稿稿"
+  },
+  "description": {
+    "en": "The Journal of Architecture research and review submissions, with MHRA numbered notes, end tables and independent figures.",
+    "zh": "适用于《The Journal of Architecture》研究及综述稿，MHRA尾注、文末表格与独立插图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-architecture-submission/citation.csl",
+  "reference": {
+    "label": "The Journal of Architecture author instructions",
+    "url": "https://www.thejournalofarchitecture.com/submission-guidance"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Submission omits keywords and collects tables at end. Figures are separate; complete working draft retains all fields.",
+        "zh": "投稿稿不列关键词、表格排文末；图单独交。完整稿保留全部栏目。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research ≤8,000 words; review ≤10,000, including endnotes, tables, references and captions.",
+        "zh": "研究≤8000词、综述≤10000词，含尾注、表格、参考文献和题注。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the authors have confirmed that there are no relevant competing interests.",
+        "zh": "作者确认确无相关利益冲突时才选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "supplement-references",
+    "social-handles",
+    "video-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "social-handles"
+    ]
+  }
+}

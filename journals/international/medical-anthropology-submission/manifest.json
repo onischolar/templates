@@ -1,0 +1,130 @@
+{
+  "id": "medical-anthropology-submission",
+  "name": {
+    "zh": "《医学人类学》投稿稿",
+    "en": "Medical Anthropology – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Medical Anthropology: Cross-Cultural Studies in Health and Illness 投稿及修改稿。",
+    "en": "For submission and revised manuscripts for Medical Anthropology: Cross-Cultural Studies in Health and Illness."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-anthropology-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Medical Anthropology Journal Style Guide (February 2023)",
+    "url": "https://files.taylorandfrancis.com/style_gmea.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "acknowledgements",
+        "funding",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables"
+        },
+        "acknowledgements": {
+          "zh": "致谢",
+          "en": "Acknowledgments"
+        },
+        "funding": {
+          "zh": "基金",
+          "en": "Funding"
+        },
+        "complete": {
+          "zh": "修改及终稿",
+          "en": "Revised / accepted manuscript"
+        }
+      },
+      "description": {
+        "zh": "初投稿的图表、致谢、基金各自另交；匿名由软件开关控制。",
+        "en": "Initial submission separates artwork, acknowledgments and funding. Anonymity uses the manuscript switch."
+      }
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "第二摘要语言",
+        "en": "Second abstract language"
+      },
+      "description": {
+        "zh": "如 Español（第二摘要实际所用语言）。",
+        "en": "e.g. Español; choose the language of the second abstract."
+      }
+    },
+    "second_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "第二摘要",
+        "en": "Second abstract"
+      },
+      "description": {
+        "zh": "研究当地语言的摘要，由作者提供。",
+        "en": "Abstract in the language of the research location."
+      }
+    },
+    "media_teaser": {
+      "type": "string",
+      "label": {
+        "zh": "媒体摘要",
+        "en": "Media teaser"
+      },
+      "description": {
+        "zh": "最多25词的通俗研究说明。",
+        "en": "A lay summary of at most 25 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "author-note",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "funding",
+      "author-note"
+    ]
+  }
+}

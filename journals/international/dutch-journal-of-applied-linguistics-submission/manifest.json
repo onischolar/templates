@@ -1,0 +1,160 @@
+{
+  "id": "dutch-journal-of-applied-linguistics-submission",
+  "name": {
+    "en": "Dutch Journal of Applied Linguistics Submission",
+    "zh": "《荷兰应用语言学杂志》投稿稿"
+  },
+  "description": {
+    "en": "DuJAL journal submissions with APA 7, numbered sections, bilingual abstracts, and separate author title sheet.",
+    "zh": "适用于DuJAL APA7研究论文，含编号标题、双语摘要及独立具名题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "DuJAL Manuscript Guidelines",
+    "url": "https://dujal.nl/manuscript-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Use the anonymous switch for review and export a named title page separately. Accepted figures are also supplied separately.",
+        "zh": "评审开启匿名，另导具名题页；录用后另交独立原图。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "setup": true
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "Technology use",
+        "zh": "生成技术使用"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "Confirmed not used",
+          "zh": "确认未使用"
+        },
+        "used": {
+          "en": "Used",
+          "zh": "已使用"
+        }
+      },
+      "description": {
+        "en": "Only choose no use after confirming; describe actual technology use in the declaration.",
+        "zh": "仅本人确认后选择未使用；已使用则填写真实声明。"
+      }
+    },
+    "keywords_nl": {
+      "type": "string",
+      "label": {
+        "zh": "荷兰语关键词",
+        "en": "Dutch keywords"
+      },
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他语言关键词",
+        "en": "Additional keywords"
+      },
+      "default": ""
+    },
+    "other_abstract_heading": {
+      "type": "string",
+      "label": {
+        "zh": "其他摘要标题",
+        "en": "Additional abstract heading"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-nl",
+    "abstract-other",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supporting-information",
+    "supporting-information-blind",
+    "supplement",
+    "code"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "supporting-information"
+    ]
+  }
+}

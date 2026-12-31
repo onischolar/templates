@@ -1,0 +1,246 @@
+{
+  "id": "journal-of-gastroenterology-and-hepatology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Gastroenterology and Hepatology Submission",
+    "zh": "《胃肠病学与肝病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, systematic reviews and other manuscripts for Journal of Gastroenterology and Hepatology, including revised submissions.",
+    "zh": "适用于《胃肠病学与肝病学杂志》原著、综述及系统评价等稿件，兼顾修订稿格式。"
+  },
+  "reference": {
+    "label": "Journal of Gastroenterology and Hepatology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14401746/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-gastroenterology-and-hepatology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-agreement",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-agreement"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Revised main includes title page, references, end tables and figure legends. Separate figures, supporting information or graphical abstract.",
+        "zh": "修订主稿含题页、参考文献、文末表及图注；图件、支持材料和图文摘要另交。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "editorial",
+        "letter",
+        "image"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Meta-analysis or Systematic Review",
+          "zh": "荟萃分析或系统综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "image": {
+          "en": "Education and Imaging",
+          "zh": "教学影像"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original and systematic reviews: structured abstract ≤250 words, with 3–5 MeSH keywords. Reviews may use an unstructured abstract.",
+        "zh": "原著和系统综述结构化摘要≤250词，3–5个MeSH关键词；综述可无结构。"
+      }
+    },
+    "structured_abstract": {
+      "type": "boolean",
+      "label": {
+        "en": "Structured abstract",
+        "zh": "结构化摘要"
+      },
+      "default": false,
+      "description": {
+        "en": "Original research and systematic reviews use Background and Aim, Methods, Results, Conclusions; reviews can be unstructured.",
+        "zh": "原著和系统评价按背景目的、方法、结果和结论；综述可不分段。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number with country code.",
+        "zh": "通讯作者联系电话（含国家区号）。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript word count excluding references, tables and figures as applicable.",
+        "zh": "按文章类型计算正文和摘要字数。"
+      }
+    }
+  }
+}

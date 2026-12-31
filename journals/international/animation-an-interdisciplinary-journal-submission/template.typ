@@ -80,7 +80,7 @@
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(left,strong(text(size:14pt,t))))}
   let notice(t)=block(width:100%,above:6pt,below:6pt,text(style:"italic",t))
-  let notes(include-manual:true)=context{let rows=query(selector(<anim-note>).before(here()));if rows.len()>0 or (include-manual and present("notes")){heading(numbering:none)[Notes];for m in rows{block(width:100%,[#super(str(m.value.n)) #m.value.body])};if include-manual{s("notes")}}}
+  let notes(include-manual:true)=context{let rows=if include-manual{query(<anim-note>)}else{query(selector(<anim-note>).before(here()))};if rows.len()>0 or (include-manual and present("notes")){heading(numbering:none)[Notes];for m in rows{block(width:100%,[#super(str(m.value.n)) #m.value.body])};if include-manual{s("notes")}}}
   let refs()={
     if present("bibliography") or present("bib_manual"){
       pagebreak(weak:true)
@@ -124,15 +124,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,[Table #n about here.])}
-          else{block(width:100%,above:6pt,below:6pt,[Figure #n about here.])}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,[Table #n HERE])}
+          else{block(width:100%,above:6pt,below:6pt,[Figure #n HERE])}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>{
         if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:none,alt-values:()))<submission-art>]}
-        if tables and not source-only{block(width:100%,above:6pt,below:6pt,[Uncaptioned table appears at the end of the manuscript.])}
+        if tables and not source-only{block(width:100%,above:6pt,below:6pt,[Uncaptioned table supplied separately.])}
       }
       if source-only{
         set heading(outlined:false)
@@ -164,7 +164,7 @@
           set figure(supplement:r.supplement,numbering:_=>r.n,alt:if r.alt-values.filter(has).len()>0{r.alt-values.filter(has).join("; ")}else if has(r.title){number-text(r.title)}else{none})
           table-body(oni-figure(r.body,kind:image,caption:r.title))
         }
-        if r.alt-values.filter(has).len()>0{block([Alt text: #r.alt-values.filter(has).join("; ")])}
+        if mode!="complete" and r.alt-values.filter(has).len()>0{block([Alt text: #r.alt-values.filter(has).join("; ")])}
       }else{caption}
       if r.translated!=none{table-body(block(r.translated))}
       if r.note!=none{table-body(block(r.note))}
@@ -208,17 +208,17 @@
   if mode=="figures"{
     title(t:[Figures]);capture({main-text();appendices-here()},source-only:true,tables:false,images:true)
     deferred(image,artwork:true);section("Figure captions","figure-legends")
-  }else if mode=="supplement"{title(t:[Supporting information]);s("supplement")}
+  }else if mode=="tables"{title(t:[Tables]);capture({main-text();appendices-here()},source-only:true,tables:true,images:false);deferred(table);section("Table notes","table-legends")}else if mode=="supplement"{title(t:[Supporting information]);s("supplement")}
   else if mode=="title"{title();if named{identity();title-declarations();notes(include-manual:false)}}
   else if mode=="cover"{title(t:[Cover letter]);title();if named{identity();section("Cover letter","cover-letter");section("AI and writing assistance","ai-declaration");section("Image permissions","permissions");notes(include-manual:false)}}
   else{
     if named{title();identity();title-declarations();pagebreak(weak:true)}
     title();abstract()
-    main-text()
+    capture({main-text();appendices-here()},tables:true)
     section("Abbreviations","abbreviations")
     if not named{section("Ethics approval","ethics-blind");section("Consent","consent-blind");section("Consent for publication","consent-publication-blind")}
-    appendices-here()
     notes();refs()
+    if mode=="complete"{deferred(table);deferred(image,artwork:true)}else{deferred(image,captions-only:true)}
     section("Table captions","table-legends");section("Figure captions","figure-legends")
     if mode=="complete"{section("Supporting information","supplement");if named{section("Cover letter","cover-letter");section("Image permissions","permissions")}}
     else if present("supplement"){notice([Supporting information is supplied separately.])}

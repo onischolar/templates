@@ -92,7 +92,7 @@
     if entries.len()>0 or available("notes"){
       pagebreak(weak:true)
       heading(numbering:none)[Endnotes]
-      set par(first-line-indent:0pt,leading:29.4pt,spacing:29.4pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       for e in entries {block(width:100%,breakable:true,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])}
       if available("notes"){s("notes")}
     }

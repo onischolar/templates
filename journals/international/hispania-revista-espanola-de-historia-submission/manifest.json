@@ -1,0 +1,231 @@
+{
+  "id": "hispania-revista-espanola-de-historia-submission",
+  "name": {
+    "en": "Hispania research manuscript",
+    "zh": "《Hispania》西班牙历史研究稿"
+  },
+  "description": {
+    "en": "Hispania history articles with bilingual front matter, author-year footnotes and separate figure/table proofs.",
+    "zh": "适用于《Hispania》历史研究稿，双语题录、作者年脚注及独立图表。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hispania-revista-espanola-de-historia-submission/citation.csl",
+  "reference": {
+    "label": "Hispania Directrices para autores",
+    "url": "https://hispania.revistas.csic.es/index.php/hispania/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate table proof",
+          "zh": "独立表件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Named cover sheet",
+          "zh": "具名题页"
+        }
+      },
+      "description": {
+        "en": "Research 10–12k words; Spanish and English abstracts up to 150 words, five keywords each. Named Word and anonymous PDF.",
+        "zh": "研究稿1万–1.2万词；西英摘要各150词内、五关键词；具名Word和匿名PDF。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en",
+        "fr",
+        "pt"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript language.",
+        "zh": "选择稿件语言。"
+      }
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "en": "French title",
+        "zh": "法语题名"
+      },
+      "default": ""
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "en": "French keywords",
+        "zh": "法语关键词"
+      },
+      "default": ""
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-fr",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "citation-information",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "author-credentials"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "author-credentials"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

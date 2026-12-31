@@ -1,0 +1,190 @@
+{
+  "id": "monash-bioethics-review-submission",
+  "name": {
+    "zh": "《莫纳什生物伦理评论》投稿稿",
+    "en": "Monash Bioethics Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Monash Bioethics Review 的原创论文、评论、病例研究及书评投稿。",
+    "en": "Original articles, commentaries, case studies, review essays and book reviews for Monash Bioethics Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/monash-bioethics-review-submission/citation.csl",
+  "reference": {
+    "label": "Monash Bioethics Review — Instructions for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/1453312_176641671_IFA%20MOBR%20FINAL.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "主稿双倍行距，文献后排图题、表格，图件单独导出；完整稿保留图件。",
+        "en": "Double-spaced main file with legends and tables after references. Export figures separately; complete includes them."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "简短题名，印在独立标题页。",
+        "en": "Short title, printed on the separate title page."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "commentary",
+        "case-study",
+        "case-response",
+        "review-essay",
+        "book-review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "case-study": {
+          "zh": "病例研究",
+          "en": "Case Study"
+        },
+        "case-response": {
+          "zh": "病例回应",
+          "en": "Case Study Response"
+        },
+        "review-essay": {
+          "zh": "评论综述",
+          "en": "Review Essay"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book Review"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "原创4000–13000词；评论1000–3000；病例1000–1500；摘要250词。",
+        "en": "Original 4,000–13,000; commentary 1,000–3,000; case 1,000–1,500 words. Abstract 250 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind",
+    "commentary-reference"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "consent"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

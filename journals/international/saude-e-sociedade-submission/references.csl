@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="never" default-locale="pt-BR">
   <!--Em caso de sobrenome composto, este nao sera desmontado para a montagem da citacao ou bibliografia como no caso de L. Van Der Pijl-->
   <info>
@@ -531,7 +531,7 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
             <!--Autor-->
             <text macro="title"/>
             <!--Titulo-->
-            <group delimiter="&#8212;">
+            <group delimiter="—">
               <text macro="genre"/>
               <!--Tipo-->
               <text macro="publisher"/>
@@ -645,7 +645,7 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
           </group>
         </else-if>
         <!--Trabalho em anais de evento-->
-        <else-if type="paper-conference">
+        <else-if type="paper-conference" variable="container-title" match="all"><group delimiter=". "><text macro="author"/><text macro="title"/><group prefix="In: " delimiter=". "><text macro="container-contributors"/><text variable="container-title" font-style="italic"/></group><text macro="event"/><group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="issued"/></group><group delimiter=", "><group delimiter=" "><text value="v."/><text variable="volume"/></group><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group><text macro="access"/></group></else-if><else-if type="paper-conference">
           <group delimiter=". ">
             <text macro="author"/>
             <!--Autor-->

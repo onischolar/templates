@@ -1,0 +1,211 @@
+{
+  "id": "immunity-inflammation-and-disease-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Immunity, Inflammation and Disease Submission",
+    "zh": "《免疫、炎症与疾病》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, brief reports and Registered Reports for Immunity, Inflammation and Disease with its structured abstract and title page.",
+    "zh": "适用于《免疫、炎症与疾病》原著、综述、简报及注册报告，含四段式摘要与专用题页。"
+  },
+  "reference": {
+    "label": "Immunity, Inflammation and Disease Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20504527/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/immunity-inflammation-and-disease-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "credit",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-disclosure",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "separate",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "separate": {
+          "en": "Main with separate figure files",
+          "zh": "图件另交主稿"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main embeds figures and tables (preferred). Separate collects end tables and figure legends; Complete includes supporting information.",
+        "zh": "主稿默认内嵌图表；图件另交模式文末表和图注；完整稿含支持材料。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "commentary",
+        "short",
+        "registered-stage1",
+        "registered-stage2",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "short": {
+          "en": "Short Report",
+          "zh": "简报"
+        },
+        "registered-stage1": {
+          "en": "Registered Report Stage 1",
+          "zh": "注册报告第一阶段"
+        },
+        "registered-stage2": {
+          "en": "Registered Report Stage 2",
+          "zh": "注册报告第二阶段"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Use Background, Materials and Methods, Results and Discussion in abstracts; Short Report: at most 150 abstract words.",
+        "zh": "摘要用背景、材料方法、结果、讨论四段；简报摘要最多150词。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    }
+  }
+}

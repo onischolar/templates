@@ -74,7 +74,7 @@
     title-top()
     if named {
       for (i,a) in authors.enumerate() {
-        [#a.name#if units(a).len()>0 {super(units(a).map(u=>numbering("a",orgs.position(v=>v==u)+1)).join(","))}]
+        [#a.name#if units(a).len()>0 {super(units(a).map(u=>numbering("a",orgs.position(v=>v==u)+1)).join(","))}#if has(a.at("present_address",default:"")) {footnote([Present address: #a.present_address])}]
         parbreak()
       }
       for (i,u) in orgs.enumerate() { [#super(numbering("a",i+1)) #u];parbreak() }
@@ -163,7 +163,7 @@
     let parts=if has(body) {body.at("children",default:(body,))} else {()}
     let defs=(
       ([Introduction],"introduction",([Introduction],[INTRODUCTION])),
-      (text(if has(g("methods_label")){g("methods_label")}else{"Patients and Methods"}),"methods",([Methods],[Materials and Methods],[Materials and methods],[Patients and Methods])),
+      (text(if has(g("methods_label")){g("methods_label")}else{"Patients and Methods"}),"methods",([Method],[Methods],[Materials and Methods],[Materials and methods],[Patients and Methods])),
       ([Results],"results",([Results],[RESULTS])),
       ([Discussion],"discussion",([Discussion],[DISCUSSION])),
       ([Limitations],"limitations",([Limitations],[LIMITATIONS])),

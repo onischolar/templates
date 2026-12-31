@@ -1,0 +1,292 @@
+{
+  "id": "international-journal-of-tuberculosis-and-lung-disease-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "International Journal of Tuberculosis and Lung Disease Submission",
+    "zh": "《国际结核病与肺病杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, review, minireview, letter, correspondence and editorial manuscripts for IJTLD, with its structured summary and manuscript layout.",
+    "zh": "适用于《国际结核病与肺病杂志》原著、综述、短综述、来信、通讯及社论投稿稿。"
+  },
+  "reference": {
+    "label": "IJTLD Instructions for Authors (2025)",
+    "url": "https://theunion.org/sites/default/files/2025-06/Instructions-for-Authors%20IJTLD%202025%20Updated_1.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-tuberculosis-and-lung-disease-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-fr",
+    "body",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "figures",
+    "tables",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-disclosure",
+      "trial-registration",
+      "permission-to-reproduce",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "group_name"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes title page, summary, text, references and end tables and figures. Complete adds supplementary data and cover letter.",
+        "zh": "主稿含题页、摘要、正文、参考文献及文末图表；完整稿亦含补充数据和投稿信。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running head, at most 45 characters including spaces.",
+        "zh": "短页眉不超过45字符，含空格。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "minireview",
+        "letter",
+        "correspondence",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "minireview": {
+          "en": "Minireview",
+          "zh": "短综述"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通讯"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original/Review: structured summary ≤200 words; Minireview ≤150; Editorial ≤100; Letter/Correspondence: no summary.",
+        "zh": "原著、综述摘要≤200词，短综述≤150词，社论≤100词，来信及通讯无摘要。"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "en": "1.5 line",
+          "zh": "1.5 倍"
+        },
+        "2": {
+          "en": "Double",
+          "zh": "双倍"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous line numbering for review.",
+        "zh": "审稿用连续行号。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Summary word count",
+        "zh": "摘要词数"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "文献数"
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Author group",
+        "zh": "作者团体"
+      },
+      "default": ""
+    }
+  }
+}

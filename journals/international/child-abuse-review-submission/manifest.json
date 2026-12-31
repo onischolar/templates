@@ -1,0 +1,195 @@
+{
+  "id": "child-abuse-review-submission",
+  "name": {
+    "en": "Child Abuse Review Manuscript",
+    "zh": "Child Abuse Review 投稿论文"
+  },
+  "description": {
+    "en": "Original research and short reports, with Harvard references, key practitioner messages and separate title-page declarations.",
+    "zh": "适用本刊原创研究和简报，Harvard文献、实践要点及具名题页声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/child-abuse-review-submission/citation.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990852/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图件编排"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial separate figures",
+          "zh": "初稿图件另交"
+        },
+        "revision": {
+          "en": "Revision figures inline",
+          "zh": "修回稿图件随文"
+        }
+      },
+      "description": {
+        "en": "Initial figures are separate. Revisions also refer to figures within the main document.",
+        "zh": "初稿图件另交；修回稿图件随文且另交原件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "short": {
+          "en": "Short report",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Original: 3,000–7,500 words, abstract ≤200; Short report ≤2,500, abstract optional.",
+        "zh": "原创研究3000–7500词、摘要≤200；简报≤2500词，摘要非必填。"
+      }
+    },
+    "separate_tables": {
+      "type": "boolean",
+      "label": {
+        "en": "Separate tables",
+        "zh": "表格另交"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent",
+    "permission",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "practitioner-points",
+    "confidentiality",
+    "trial-registration",
+    "ethics-methods",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "confidentiality",
+      "trial-registration",
+      "ethics-methods"
+    ]
+  }
+}

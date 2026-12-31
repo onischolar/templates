@@ -56,6 +56,7 @@
     title();identities()
     if not meta.is_blind or has(s("funding")) or g("no_funding",d:false){declaration("funding",[Financial support and sponsorship],none-key:"no_funding",neg:[Financial support and sponsorship: none.])}
     if not meta.is_blind or has(s("competing-interests")) or g("no_competing_interests",d:false){declaration("competing-interests",[Conflicts of interest],none-key:"no_competing_interests",neg:[Conflicts of interest: nothing to report.])}
+    if has(s("trial-registration")){block(width:100%,[*Clinical trial registration:* #s("trial-registration")])}
     if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join("; ")])}
   }
   let abstracts()={if has(s("abstract")){head([Abstract]);s("abstract")}}
@@ -67,11 +68,11 @@
       n
       if not done and n.func()==heading and lower(n.body.at("text",default:"")) in ("methods","materials and methods","material and methods","patients and methods"){
         if has(s("ethics")){block(width:100%,[*Ethics approval and consent:* #s("ethics")])}
-        if has(s("trial-registration")){block(width:100%,[*Clinical trial registration:* #s("trial-registration")])}
+
         done=true
       }
     }
-    if not done{sec("ethics",[Ethics approval and consent]);sec("trial-registration",[Clinical trial registration])}
+    if not done{sec("ethics",[Ethics approval and consent])}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     pagebreak(weak:true);head([References]);if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:18pt)}else{s("bib_manual")}
@@ -181,6 +182,7 @@
     s("visual-abstract")
     if not meta.is_blind and has(g("visual_credit")){v(1fr);block(width:100%,align(right,text(size:13pt,[#g("visual_credit") | Liver Transplantation#if has(g("visual_year")){[ #g("visual_year")]}])))}
   }
+  if part=="title-page"{title-page();return}
   if part=="visual-abstract"{visual();return}
   if part=="supplement"{title();if not meta.is_blind and a.len()>0{a.first().name};supplemental();refs();return}
   if part in ("figures","tables","legends"){

@@ -1,0 +1,134 @@
+{
+  "id": "wearable-technologies-manuscript-submission",
+  "name": {
+    "en": "Wearable Technologies Submission Manuscript",
+    "zh": "《可穿戴技术》投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Wearable Technologies.",
+    "zh": "适用于《可穿戴技术》的研究论文及综述投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Wearable Technologies — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/wearable-technologies/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿不印关键词；投稿系统关键词及摘要可单独导出，另交补充材料。",
+        "en": "Keywords are selected in the submission system. Export submission details for the abstract and keywords, or the supplement separately."
+      },
+      "default": "complete",
+      "options": [
+        "manuscript",
+        "submission-details",
+        "complete",
+        "supplement"
+      ],
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究原著或综述。",
+        "en": "Research article or review article."
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article"
+      ],
+      "setup": true
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "选择无资助时印期刊规定的声明。",
+        "en": "Choose none for the journal’s no-specific-funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "funded",
+        "none"
+      ],
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "选择无冲突时印期刊规定的声明。",
+        "en": "Choose none for the journal’s no-competing-interests statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "declared",
+        "none"
+      ],
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "supplement-legends",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-note",
+      "contact-details"
+    ],
+    "privateFields": [
+      "funding_status",
+      "conflict_status"
+    ]
+  }
+}

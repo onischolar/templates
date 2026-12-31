@@ -1,0 +1,122 @@
+{
+  "id": "british-journal-of-educational-studies-submission",
+  "name": {
+    "zh": "《英国教育研究杂志》投稿稿",
+    "en": "British Journal of Educational Studies – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 British Journal of Educational Studies 研究论文或书评，官方2023版个刊著录格式。",
+    "en": "For British Journal of Educational Studies research manuscripts and book reviews, with the journal’s house reference style."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-educational-studies-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "British Journal of Educational Studies – Style Sheet (13 November 2023)",
+    "url": "https://files.taylorandfrancis.com/style_rbje.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      },
+      "description": {
+        "zh": "论文摘要不超过200词，关键词3–6个；书评无摘要要求。",
+        "en": "Research: unstructured abstract up to 200 words, 3–6 keywords; book reviews do not require an abstract."
+      }
+    },
+    "social_handle": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "Social media handle"
+      },
+      "description": {
+        "zh": "可填作者公开的社交账号，如 @AuthorName。",
+        "en": "Public author handle, if available, e.g. @AuthorName."
+      }
+    },
+    "reviewed_book": {
+      "type": "string",
+      "label": {
+        "zh": "被评书目信息",
+        "en": "Reviewed book details"
+      },
+      "description": {
+        "zh": "编者、版次、页数、出版地和出版社、年份、价格和ISBN。",
+        "en": "Editor, edition, pages, publication place/publisher, year, price and ISBN."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认没有利益冲突时勾选；有冲突请填写披露栏目。",
+        "en": "Select only if there is no competing interest; otherwise enter a disclosure statement."
+      }
+    },
+    "ai_not_used": {
+      "type": "boolean",
+      "label": {
+        "zh": "未使用生成式AI",
+        "en": "No generative AI use"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认未使用生成式AI时勾选；使用过请填写AI声明，匿名稿用匿名声明。",
+        "en": "Select only if no generative AI was used. Otherwise provide a declaration; use the anonymized field for blind review."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "notes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

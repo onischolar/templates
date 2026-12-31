@@ -1,0 +1,195 @@
+{
+  "id": "molecular-pain-submission",
+  "name": {
+    "en": "Molecular Pain Manuscript Submission",
+    "zh": "《Molecular Pain》投稿稿"
+  },
+  "description": {
+    "en": "For Molecular Pain submissions, including research, reviews and brief reports; unstructured abstracts and required statements and declarations.",
+    "zh": "适用于《Molecular Pain》原著、综述和短篇等稿件，含非结构式摘要及必需声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/molecular-pain-submission/references.csl",
+  "reference": {
+    "label": "Molecular Pain Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/MPX"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "main",
+        "complete",
+        "summary",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "summary": {
+          "en": "Plain language summary",
+          "zh": "通俗摘要"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "en": "Main includes the article and declarations. Plain language summary can be previewed separately for entry in the submission system.",
+        "zh": "主稿含正文和声明；通俗摘要可独立核对后填入投稿系统。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "commentary",
+        "conflicting",
+        "meeting",
+        "methodology",
+        "short",
+        "micro"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research",
+          "zh": "Research"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "Review"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "Commentary"
+        },
+        "conflicting": {
+          "en": "Conflicting report",
+          "zh": "Conflicting report"
+        },
+        "meeting": {
+          "en": "Meeting report",
+          "zh": "Meeting report"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "Methodology"
+        },
+        "short": {
+          "en": "Short report",
+          "zh": "Short report"
+        },
+        "micro": {
+          "en": "Micro report",
+          "zh": "Micro report"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "en": "Select the submission type; abstract one paragraph up to 250 words and at least four keywords.",
+        "zh": "选择投稿类型；摘要单段不超过250词，关键词至少4个。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Corresponding author’s full mailing address.",
+        "zh": "通讯作者完整邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "author-contacts",
+    "plain-language-title",
+    "plain-language-summary",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-contacts"
+    ]
+  },
+  "requires": "0.19.0"
+}

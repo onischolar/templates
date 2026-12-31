@@ -34,6 +34,7 @@
   show raw.where(block:true):oni-raw-block
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:13pt,spacing:13pt)
+  show footnote.entry:e=>context{if mode not in ("figures","tables","captions") and not query(<submission-source-footnote>).any(x=>x.value==e.note.location()) and not query(<export-table-note>).any(x=>x.value.loc==e.note.location()){e}}
   show:oni-figures
   let graphic-alt(c, panel-caption:"")={
     if c==none{return ()}
@@ -62,6 +63,85 @@
     if supplied.len()>0{block([#strong[Alt text:] #supplied.join("; ")])}
     if vals.len()==0 or vals.any(missing){block([#strong[Alt text:] A distinct description of this image is required.])}
   }
+  let table-body(body,after:none)=context {
+    let start=here()
+    counter("export-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("export-table-note").step()
+        context{
+          let n=counter("export-table-note").get().first()
+          let mark=numbering("a",n)
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
+        }
+      }
+      body
+    }
+    if after!=none{after}
+    context {
+      for m in query(selector(<export-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  let actual-alt(original,title)=graphic-alt(original).map(v=>if has(v) and v!=number-text(title){v}else{none})
+  let capture(body, source-only:false, tables:false, images:true, cues:true)={
+    show figure.where(kind:image):set figure(alt:"Figure")
+    show figure.where(kind:table):set figure(alt:"Table")
+    show figure:f=>context{
+      if (f.kind==image and images) or (f.kind==table and tables){
+        let p=oni-parts(f)
+        let original=if p==none{f.body}else{p.body}
+        let descriptions=actual-alt(original,if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title})
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.filter(has).len()>0{descriptions.filter(has).join("; ")}else{f.at("alt",default:none)},alt-values:descriptions))<submission-art>])
+        if not source-only and cues{
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Table #n here\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(left,text("<Figure "+str(n)+" near here>")))}
+
+        }
+      }else if not source-only{f}
+    }
+    if tables or source-only{
+      show table:t=>if tables{
+        pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:none,alt-values:()))<submission-art>#if not source-only and cues{block(width:100%,above:6pt,below:6pt,align(center,[Uncaptioned table supplied separately.]))}])
+      }
+      if source-only{
+        set heading(outlined:false,bookmarked:false)
+        show text:none
+        show raw:none
+        show quote:q=>q.body
+        show line:none
+        show heading:none
+        show ref:none
+        show math.equation:none
+        show footnote:f=>context{pdf.artifact([#metadata(f.location())<submission-source-footnote>])}
+        show list:none
+        show enum:none
+        show parbreak:none
+        show pagebreak:none
+        body
+      }else{body}
+    }else{body}
+  }
+  let deferred(kind, artwork:false, captions-only:false)=context{
+    let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
+    if captions-only and rows.len()>0 and mode!="captions"{pagebreak(weak:true);heading(numbering:none,if kind==image{[Figure captions]}else{[Table captions]})}
+    for (i,r) in rows.enumerate(){
+      if not captions-only and ((kind==table and i>0) or (artwork and i>0)){pagebreak(weak:true)}
+      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#if kind==table{[Table ]}else{[Figure ]}#str(r.n)]#linebreak()#if r.title!=none{emph(r.title)}])}
+      if captions-only{caption;if kind==image{let alts=r.alt-values.filter(has);block([Alt text: #if alts.len()>0{alts.join("; ")}else{[Description not supplied.]}])}}else if kind==table{caption;table-body(r.body)}else if artwork{
+        {
+          set figure(supplement:[Figure],numbering:_=>r.n,alt:if has(r.alt){r.alt}else{number-text(r.supplement)+" "+if r.n==none{""}else{str(r.n)}})
+          show figure.where(kind:image):set figure(supplement:[Figure])
+          oni-figure(r.body,kind:image,caption:r.title)
+        }
+      }else{caption}
+      if r.translated!=none{block(r.translated)}
+      if r.note!=none{block(r.note)}
+      if r.footnotes!=none{r.footnotes}
+    }
+  }
   let title()=if has(meta.title){block(width:100%,below:15.6pt,sticky:true,align(center,strong(meta.title)))}
   let sect(t,k)=if available(k){heading(numbering:none,t);s(k);parbreak()}
   let decl(t,k)={
@@ -79,7 +159,7 @@
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
     sect("Author note","author-note");sect("Contact details","contact-details");sect("Present address details","present-address")
-    sect("Acknowledgments","acknowledgements");sect("Funding","funding");sect("Author contributions","author-contributions")
+    sect("Funding","funding");sect("Acknowledgments","acknowledgements");sect("Author contributions","author-contributions")
     sect("Declaration of interest statement","conflicts")
     sect("Author biographies","biography")
     
@@ -111,10 +191,19 @@
   else if mode=="supplement"{title();supplementary();references()}
   else if mode=="graphical-abstract"{title();s("graphical-abstract")}
   else if mode=="cover"{title();if named{identity();sect("Cover letter","cover-letter")}}
+  else if mode in ("figures","tables","captions"){
+    set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+    capture({s("body");appendix()},source-only:true,tables:mode=="tables",images:mode!="tables")
+    capture(s("tables"),source-only:mode!="tables",tables:mode=="tables",images:mode!="tables",cues:false)
+    capture(s("figures"),source-only:mode!="figures",tables:mode=="tables",images:mode!="tables",cues:false)
+    if mode=="tables"{deferred(table)}
+    else if mode=="figures"{deferred(image,artwork:true)}
+    else{deferred(image,captions-only:true);sect("Figure captions","figure-legends")}
+  }
   else{
     title();count();if named{identity()}
     af()
-    s("body");sect("Tables","tables");sect("Figures","figures");sect("Figure captions","figure-legends")
+    capture(s("body"),tables:true)
     if not named{decl("Declaration of interest statement","conflicts")}
     decl("Ethics statement","ethics")
     decl("Data availability statement","data-availability")
@@ -122,7 +211,9 @@
       heading(numbering:none)[Declaration of generative AI use]
       if named and available("ai-declaration"){s("ai-declaration")}else if available("ai-declaration-blind"){s("ai-declaration-blind")}
     }
-    references();appendix()
+    references();capture(appendix(),tables:true)
+    capture({s("tables");s("figures")},tables:true,cues:false)
+    deferred(table);deferred(image,artwork:true);sect("Figure captions","figure-legends")
     if mode=="complete"{supplementary();sect("Graphical abstract","graphical-abstract");if named{sect("Cover letter","cover-letter")}}
     else{
       if available("supplement") or available("supplementary-caption"){block([Supplementary materials are supplied separately.])}

@@ -1,0 +1,108 @@
+{
+  "id": "nomadic-peoples-submission",
+  "name": {
+    "en": "Nomadic Peoples submission",
+    "zh": "游牧民族投稿稿"
+  },
+  "description": {
+    "en": "Manuscript for Nomadic Peoples.",
+    "zh": "适用于游牧民族的投稿稿件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nomadic-peoples-submission/citation.csl",
+  "reference": {
+    "label": "Nomadic Peoples author guidelines",
+    "url": "https://www.whp-journals.co.uk/NP/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript portion to export. The anonymous switch controls names and private information.",
+        "zh": "选择导出部分；匿名开关仅控制署名及私有信息。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "biography",
+    "contact-details",
+    "present-address",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "data-availability",
+      "biography",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "international-journal-of-performance-analysis-in-sport-submission",
+  "name": {
+    "zh": "《国际运动表现分析杂志》投稿稿",
+    "en": "International Journal of Performance Analysis in Sport Submission"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Performance Analysis in Sport 的原创研究和综述投稿。",
+    "en": "Original research and review submissions to the International Journal of Performance Analysis in Sport."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "International Journal of Performance Analysis in Sport — Instructions for Authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=rpan20"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "author-details": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main places tables on end pages, figure captions at end; figures and supplements also export separately.",
+        "zh": "主稿表格末尾各页，图题集中；图及补材可单独导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research Paper",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Research usually up to 7,500 words; reviews up to 12,500; unstructured abstract up to 200 words.",
+        "zh": "研究通常不超7500词，综述不超12500词，非结构化摘要不超200词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Include tables, references, captions, footnotes and endnotes.",
+        "zh": "含表格、文献、图表题、脚注和尾注。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author’s full postal address.",
+        "zh": "通信作者完整邮寄地址。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the authors have no interests to disclose.",
+        "zh": "仅无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "geolocation",
+    "geolocation-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "supplementary",
+    "supplement-description",
+    "cover-letter",
+    "contact-details",
+    "social-media",
+    "video-abstract-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "geolocation",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "social-media"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

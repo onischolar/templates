@@ -1,0 +1,129 @@
+{
+  "id": "early-music-history-submission",
+  "name": {
+    "en": "Early Music History manuscript",
+    "zh": "Early Music History 投稿稿"
+  },
+  "description": {
+    "en": "Early Music History articles with double-spaced notes and bibliography, separate title page, illustrations and music examples.",
+    "zh": "适用于 Early Music History 论文，双倍正文脚注书目、独立题页、图件和谱例。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/early-music-history-submission/citation.csl",
+  "reference": {
+    "label": "Early Music History Author Guidelines",
+    "url": "https://www.cambridge.org/core/journals/early-music-history/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "abstract-bio",
+        "artwork",
+        "complete",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "独立题页",
+          "en": "Title sheet"
+        },
+        "abstract-bio": {
+          "zh": "摘要与简介",
+          "en": "Abstract and biography"
+        },
+        "artwork": {
+          "zh": "图表与乐谱",
+          "en": "Illustrative materials"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "en": "Anonymous manuscript includes abstract; named title page includes affiliations, email and competing interests. Upload original art files.",
+        "zh": "匿名正文含摘要；实名题页含机构、电邮和利益冲突；原图另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "At most 20,000 words, abstract 150 words; displayed prose quotations over 60 words.",
+        "zh": "全文最多20000词、摘要150词；超过60词的引文独立排。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "music-examples",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "example-legends",
+    "biography",
+    "contact-details",
+    "present-address",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "biography",
+      "contact-details",
+      "present-address",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "ai-use",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

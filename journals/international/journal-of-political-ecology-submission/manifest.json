@@ -1,0 +1,137 @@
+{
+  "id": "journal-of-political-ecology-submission",
+  "name": {
+    "en": "Journal of Political Ecology Manuscript",
+    "zh": "政治生态学期刊投稿稿"
+  },
+  "description": {
+    "en": "Journal of Political Ecology article manuscript with multilingual abstracts and APA references.",
+    "zh": "适用于政治生态学期刊研究稿，多语摘要与 APA 文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-political-ecology-submission/citation.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://journals.librarypublishing.arizona.edu/jpe/site/guidelines/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title in final manuscript.",
+        "zh": "终稿页眉短题名。"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "en": "Volume and year",
+        "zh": "卷和年份"
+      },
+      "default": "",
+      "description": {
+        "en": "e.g. Vol. 33, 2026 (final only).",
+        "zh": "例如 Vol. 33, 2026（终稿）。"
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "en": "French keywords",
+        "zh": "法语关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Separate keywords with commas.",
+        "zh": "用逗号分隔。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Separate keywords with commas.",
+        "zh": "用逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-es",
+    "abstract-other",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-use",
+    "ai-use-blind",
+    "biography",
+    "endnotes",
+    "bibliography",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

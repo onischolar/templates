@@ -1,0 +1,206 @@
+{
+  "id": "revista-de-historiografia-submission",
+  "name": {
+    "en": "Revista de Historiografía manuscript",
+    "zh": "《Revista de Historiografía》投稿稿"
+  },
+  "description": {
+    "en": "Revista de Historiografía research articles with bilingual front matter, adapted APA footnote citations and inline artwork.",
+    "zh": "适用于《Revista de Historiografía》历史研究稿，双语题录、刊定APA脚注与随文图表。"
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-historiografia-submission/citation.csl",
+  "reference": {
+    "label": "Revista de Historiografía Guidelines",
+    "url": "https://e-revistas.uc3m.es/index.php/REVHISTO/en/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "title",
+        "permissions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figure proof",
+          "zh": "独立图件核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Named cover sheet",
+          "zh": "具名题页"
+        },
+        "permissions": {
+          "en": "Artwork permissions",
+          "zh": "图件授权"
+        }
+      },
+      "description": {
+        "en": "7,000–14,000 words; abstract ≤1,700 characters, ≤10 keywords; original language plus English (Spanish if English).",
+        "zh": "7000–14000词；摘要≤1700字符、关键词≤10；原语加英语（英语稿加西语）。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        },
+        "it": {
+          "en": "Italian",
+          "zh": "意大利语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript language.",
+        "zh": "选择稿件语言。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "figure-legends",
+    "table-legends",
+    "sources",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-methods",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "permissions"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

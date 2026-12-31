@@ -58,13 +58,15 @@
   }
   let front()={
     let sections=(("Background",("abstract-background",)),("Aims",("abstract-aims","abstract-objective","abstract-objectives")),("Methods",("abstract-method","abstract-methods")),("Results",("abstract-results",)),("Conclusions",("abstract-conclusion","abstract-conclusions")))
-    if available("abstract") or sections.any(pair=>pair.at(1).any(available)){
+    if available("abstract") or sections.any(pair=>pair.at(1).any(available)) or available(if named{"trial-registration"}else{"trial-registration-blind"}){
       heading(numbering:none)[Abstract]
       if available("abstract"){s("abstract");parbreak()}
       for (label,keys) in sections{
         let contents=keys.filter(available).map(s)
         if contents.len()>0{block(width:100%,[#strong[#label:] #contents.join(parbreak())])}
       }
+      let reg=if named{"trial-registration"}else{"trial-registration-blind"}
+      if available(reg){block(width:100%,[*Trial registration:* #s(reg)])}
     }
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
   }
@@ -80,7 +82,6 @@
     sect("Ethics statement",if named{"ethics"}else{"ethics-blind"})
     sect("Consent to participate",if named{"consent-participate"}else{"consent-blind"})
     sect("Consent for publication",if named{"consent-publication"}else{"consent-publication-blind"})
-    sect("Trial registration",if named{"trial-registration"}else{"trial-registration-blind"})
     sect("Data availability",if named{"data-availability"}else{"data-availability-blind"})
   }
   let refs()=if available("bibliography") or available("bib_manual"){

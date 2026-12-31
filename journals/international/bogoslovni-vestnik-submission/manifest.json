@@ -1,0 +1,197 @@
+{
+  "id": "bogoslovni-vestnik-submission",
+  "name": {
+    "en": "Bogoslovni vestnik manuscript",
+    "zh": "《Bogoslovni vestnik》投稿稿"
+  },
+  "description": {
+    "en": "Slovene and English Bogoslovni vestnik research articles, with 1.5 spacing, journal author-date citations and separate author information.",
+    "zh": "适用于《Bogoslovni vestnik》斯洛文尼亚语及英语研究稿，1.5倍行距、本刊作者年引文与独立作者件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "sl",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bogoslovni-vestnik-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Bogoslovni vestnik guidelines",
+    "url": "https://www.teof.uni-lj.si/uploads/File/BV/0%20Razno/Brief%20guidelines%20for%20authors%20(new%20version).pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions",
+        "application"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author, abstract and keywords file",
+          "zh": "作者、摘要和关键词件"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        },
+        "application": {
+          "en": "Application details",
+          "zh": "申请表资料"
+        }
+      },
+      "description": {
+        "en": "≤30000 non-space chars; abstracts 100–150 words, 5–7 keywords in Slovene and English. Official signed form remains separate.",
+        "zh": "≤30000非空字符；斯语及英语摘要100–150词、关键词5–7个；另交官方签署表。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_sl": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Slovene title",
+        "zh": "斯洛文尼亚语题名"
+      },
+      "description": {
+        "en": "Enter the author’s Slovene title; the ordinary title field supplies the manuscript language.",
+        "zh": "填写作者的斯洛文尼亚语题名；普通题名栏用于正文语种。"
+      }
+    },
+    "keywords_sl": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Slovene keywords",
+        "zh": "斯洛文尼亚语关键词"
+      },
+      "description": {
+        "en": "Enter the author’s Slovene keywords; the ordinary keywords field supplies the manuscript language.",
+        "zh": "填写作者的斯洛文尼亚语关键词；普通关键词栏用于正文语种。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English title",
+        "zh": "英语题名"
+      },
+      "description": {
+        "en": "Enter the author’s English title; the ordinary title field supplies the manuscript language.",
+        "zh": "填写作者的英语题名；普通题名栏用于正文语种。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "English keywords",
+        "zh": "英语关键词"
+      },
+      "description": {
+        "en": "Enter the author’s English keywords; the ordinary keywords field supplies the manuscript language.",
+        "zh": "填写作者的英语关键词；普通关键词栏用于正文语种。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-en",
+    "funding-blind",
+    "application-details",
+    "abstract-sl"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "application-details"
+    ]
+  }
+}

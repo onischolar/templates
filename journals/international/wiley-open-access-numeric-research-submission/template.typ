@@ -16,6 +16,9 @@
   let s(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], (), [ ])
   let mode = meta.at("document_mode", default: "manuscript")
+  let journal-profile = meta.at("journal_profile",default:"generic")
+  let target-profile = journal-profile in ("forward-ack-end","nursing-research-and-practice","depression-and-anxiety")
+  let ack-at-end = target-profile or meta.at("ack_after_displays",default:false)
   let named = not meta.is_blind and mode != "supplement"
   let authors = if named {meta.authors} else {()}
   let units(a) = a.affiliation_list.map(u=>if has(u.at("name_en",default:"")) {u.name_en} else {u.name}).filter(has).dedup()
@@ -100,11 +103,12 @@
   } else {
     titlepage()
     let ab=("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusions")
-    if ab.any(k=>has(s(k))) {
+    if ab.any(k=>has(s(k))) or has(s("trial-registration")) {
       heading(numbering:none)[Abstract]
       for k in ab {
         if has(s(k)) {s(k);parbreak()}
       }
+      if has(s("trial-registration")) {pair([Trial registration],s("trial-registration"))}
     }
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
     field([Introduction],s("introduction"))
@@ -125,12 +129,12 @@
       field([CRediT],s("credit"))
     }
     field([Declaration of AI use],s("ai-disclosure"))
-    if named and not meta.at("ack_after_displays",default:false){field([Acknowledgments],s("acknowledgements"))}
+    if named and not ack-at-end{field([Acknowledgments],s("acknowledgements"))}
     field([Tables],s("tables"))
     field([Figures],s("figures"))
     field([Figure legends],s("figure-legends"))
     appendix()
-    if named and meta.at("ack_after_displays",default:false){field([Acknowledgments],s("acknowledgements"))}
+    if named and ack-at-end and not target-profile{field([Acknowledgments],s("acknowledgements"))}
     let extra=has(s("supplementary")) or has(s("supplementary-references"))
     if has(s("supplementary-description")) or extra {
       heading(numbering:none)[Supplementary material]
@@ -140,6 +144,7 @@
         parbreak()
       }
     }
+    if named and target-profile{field([Acknowledgments],s("acknowledgements"))}
     refs()
     if mode=="complete" and extra {
       pagebreak(weak:true)

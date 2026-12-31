@@ -1,0 +1,218 @@
+{
+  "id": "chronic-respiratory-disease-submission",
+  "name": {
+    "zh": "《慢性呼吸疾病》投稿稿",
+    "en": "Chronic Respiratory Disease manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chronic Respiratory Disease 研究论文、综述、病例与来信等投稿，含独立题名页、图表和补材。",
+    "en": "For Chronic Respiratory Disease original papers, reviews, case reports and correspondence, with separate title page and supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Chronic Respiratory Disease Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CRD"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chronic-respiratory-disease-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "case",
+        "letter",
+        "editorial",
+        "technical",
+        "hot-topic",
+        "guideline-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "technical": {
+          "zh": "技术札记",
+          "en": "Technical Note"
+        },
+        "hot-topic": {
+          "zh": "专题",
+          "en": "Hot Topic"
+        },
+        "guideline-review": {
+          "zh": "指南评论",
+          "en": "Review of Guidelines"
+        }
+      }
+    },
+    "abstract_layout": {
+      "type": "string",
+      "label": {
+        "zh": "摘要标题",
+        "en": "Abstract headings"
+      },
+      "default": "objectives",
+      "options": [
+        "objectives",
+        "background"
+      ],
+      "optionLabels": {
+        "objectives": {
+          "zh": "目的／讨论",
+          "en": "Objectives / Discussion"
+        },
+        "background": {
+          "zh": "背景／结论",
+          "en": "Background / Conclusions"
+        }
+      },
+      "description": {
+        "zh": "须知列出两种四段摘要标题，如研究稿要求的目的／讨论。",
+        "en": "Choose either four-part heading set listed in the journal guide."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记机构名称、网址和注册号。",
+        "en": "Registry name, URL and registration number."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通信作者的传真号码。",
+        "en": "Corresponding author’s fax number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "author-note",
+    "ai-declaration",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "author-note",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

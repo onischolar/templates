@@ -1,0 +1,110 @@
+{
+  "id": "journal-of-agricultural-and-applied-economics-submission",
+  "name": {
+    "en": "Journal of Agricultural and Applied Economics submission",
+    "zh": "《农业与应用经济学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Journal of Agricultural and Applied Economics, with separate author title page, endnotes, figures and supplementary material.",
+    "zh": "适用于《农业与应用经济学杂志》研究论文及综述投稿，含独立题页、尾注、图件及补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-and-applied-economics-submission/jaae-author-date.csl",
+  "reference": {
+    "label": "JAAE Preparing your materials and Reference Style Sheet",
+    "url": "https://www.cambridge.org/core/journals/journal-of-agricultural-and-applied-economics/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "description": {
+        "en": "Manuscript ≤12,000 words; abstract ≤100 words, up to 8 alphabetical keywords. Upload title page and original figures separately.",
+        "zh": "全文不超过12000词；摘要≤100词、关键词≤8个按字母序。题页和原始图件另交。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL Classifications",
+        "zh": "JEL分类"
+      },
+      "default": "",
+      "description": {
+        "en": "JEL codes, e.g. R51, R58, O21.",
+        "zh": "例如 R51, R58, O21。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics"
+    ]
+  }
+}

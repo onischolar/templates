@@ -1,0 +1,199 @@
+{
+  "id": "obesity-facts-research-article-submission",
+  "name": {
+    "en": "Obesity Facts research article",
+    "zh": "《Obesity Facts》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Obesity Facts research articles with Vancouver references, structured abstracts, in-text figures and end tables.",
+    "zh": "适用于《Obesity Facts》研究论文，温哥华引文、结构摘要、随文图与文末表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/obesity-facts-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Obesity Facts author guidelines (Oxford Academic)",
+    "url": "https://academic.oup.com/ofa/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Research Article, normally 5,000 words. Initial figures with captions and visible Alt text, tables at end; separate accepted artwork.",
+        "zh": "常规研究论文约5000词。初投稿内嵌图、图题及替代文本，表格文末；录用后独交原图。"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title for running head.",
+        "zh": "用于页眉的短题。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "lay-summary",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "equal-contribution",
+    "present-address",
+    "figure-legends",
+    "graphical-abstract",
+    "supplement",
+    "cover-letter",
+    "media-captions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "equal-contribution",
+      "present-address",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "funding_status"
+    ]
+  }
+}

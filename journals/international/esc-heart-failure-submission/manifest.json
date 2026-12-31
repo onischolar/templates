@@ -1,0 +1,402 @@
+{
+  "id": "esc-heart-failure-submission",
+  "name": {
+    "en": "ESC Heart Failure Manuscript Submission",
+    "zh": "《ESC Heart Failure》投稿稿"
+  },
+  "description": {
+    "en": "For ESC Heart Failure research, reviews, study designs, short reports and other article types, with separate abstract and artwork exports.",
+    "zh": "适用于《ESC Heart Failure》原著、综述、研究设计、短篇等稿件，含独立摘要与图件导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/esc-heart-failure-submission/references.csl",
+  "reference": {
+    "label": "ESC Heart Failure Instructions to Authors",
+    "url": "https://academic.oup.com/eschf/pages/General-Instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "en": "Main has title page, main text, end tables and figure legends. Export text abstract, graphical abstract and artwork separately.",
+        "zh": "主稿含题页、正文、文末表和图题；文字摘要、图形摘要、原图另交。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "abstract-file",
+        "graphical-abstract-file",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract-file": {
+          "zh": "独立文字摘要",
+          "en": "Text abstract"
+        },
+        "graphical-abstract-file": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "description": {
+        "en": "Total word count including title page, abstracts, legends and references. Research main text limit 4,000 words.",
+        "zh": "填总词数（含题页、摘要、图题及文献）；原著正文上限4000词。"
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry, registration number and link, when applicable.",
+      "default": ""
+    },
+    "anonymous_consent_publication": {
+      "type": "string",
+      "label": {
+        "zh": "匿名出版同意",
+        "en": "Anonymous Consent for publication"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "en": "Text abstract word count; maximum 250 words.",
+        "zh": "文字摘要词数，上限250词。"
+      },
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figures and tables"
+      },
+      "description": "Up to six tables and six figures; up to 30 references.",
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous Ethics approval"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous Informed consent"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous Data availability"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "anonymous_competing_interests": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益声明",
+        "en": "Anonymous Competing interests"
+      },
+      "description": "Statement for anonymous review without author- or institution-identifying details.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Running title, maximum 50 characters including spaces.",
+      "default": ""
+    },
+    "study_institution": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构",
+        "en": "Study institution"
+      },
+      "description": "Institution where the work was performed.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "逐页行号",
+        "en": "Page line numbers"
+      },
+      "description": "Journal requires line numbers restarting each page. Turn off for an accessible reading proof if needed.",
+      "default": true,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose no conflicts only if applicable; otherwise enter the declaration in the manuscript.",
+      "default": "entered",
+      "options": [
+        "entered",
+        "none"
+      ],
+      "optionLabels": {
+        "entered": {
+          "zh": "稿件声明",
+          "en": "Manuscript declaration"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None declared"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "design",
+        "short",
+        "clinical",
+        "editorial",
+        "viewpoint",
+        "letter",
+        "statement"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "Research Article"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "Review Article"
+        },
+        "design": {
+          "en": "Study Design",
+          "zh": "Study Design"
+        },
+        "short": {
+          "en": "Short Report",
+          "zh": "Short Report"
+        },
+        "clinical": {
+          "en": "Clinical Correspondence",
+          "zh": "Clinical Correspondence"
+        },
+        "editorial": {
+          "en": "Editorial Comment",
+          "zh": "Editorial Comment"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "Viewpoint"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "Letter to the Editor"
+        },
+        "statement": {
+          "en": "Statement",
+          "zh": "Statement"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research/design/short use structured abstracts; reviews/statement use unstructured abstracts; other types have no abstract.",
+        "zh": "原著、研究设计、短篇用结构式摘要；综述、声明用非结构式摘要；其他无摘要。"
+      }
+    },
+    "no_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No new data",
+        "zh": "未产生新数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when no new data were generated or analysed.",
+        "zh": "未产生或分析新数据时选择。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the work received no funding.",
+        "zh": "确无资助时选择。"
+      }
+    },
+    "esc_document_number": {
+      "type": "string",
+      "label": {
+        "en": "ESC document number",
+        "zh": "ESC文件编号"
+      },
+      "default": "",
+      "description": {
+        "en": "For Statement, enter approval letter document reference number.",
+        "zh": "声明类型填写ESC科学文件委员会审批函编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "graphical-abstract",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "consent-publication",
+    "background",
+    "aims",
+    "study-design",
+    "video-legends",
+    "permissions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "study_institution"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-publication",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "ai-disclosure",
+      "permissions"
+    ]
+  },
+  "requires": "0.19.0"
+}

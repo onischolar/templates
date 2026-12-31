@@ -1,0 +1,172 @@
+{
+  "id": "wroclawski-rocznik-historii-mowionej-submission",
+  "name": {
+    "en": "Wrocławski Rocznik Historii Mówionej manuscript",
+    "zh": "《弗罗茨瓦夫口述史年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Wrocławski Rocznik Historii Mówionej with Polish or English abstracts, footnote citations and illustration files.",
+    "zh": "适用于《弗罗茨瓦夫口述史年鉴》研究稿，波兰语或英语摘要、本刊脚注和图件分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "pl",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/wroclawski-rocznik-historii-mowionej-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "WRHM author instructions 2026",
+    "url": "https://wrhm.pl/public/extras/Instrukcja_wydawnicza_PL_2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions and alt text",
+          "zh": "图题及替代文字"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤70 words; summary ≤200 words; 5–10 keywords; author biography ≤70 words. Illustration list and images are separate.",
+        "zh": "摘要≤70词，长摘要≤200词，5–10关键词，作者简介≤70词，图件和图目单独。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "title_pl": {
+      "type": "string",
+      "label": {
+        "en": "Polish title",
+        "zh": "波兰语题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional title for a Polish/English bilingual article.",
+        "zh": "用于双语文稿的可选波兰语题名。"
+      }
+    },
+    "keywords_pl": {
+      "type": "string",
+      "label": {
+        "en": "Polish keywords",
+        "zh": "波兰语关键词"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "supplement",
+    "supplementary",
+    "supplementary-note",
+    "cover-letter",
+    "cover-letter-blind",
+    "supplement-references",
+    "permissions",
+    "abbreviations",
+    "abstract-pl",
+    "summary",
+    "archival-sources",
+    "newspaper-sources",
+    "internet-sources",
+    "biography",
+    "original-publication",
+    "original-publication-blind",
+    "thesis-disclosure",
+    "thesis-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-use",
+      "cover-letter",
+      "permissions",
+      "biography",
+      "original-publication",
+      "thesis-disclosure"
+    ]
+  }
+}

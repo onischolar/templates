@@ -1,0 +1,293 @@
+{
+  "id": "dermatitis-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Dermatitis Submission",
+    "zh": "《皮炎》投稿稿"
+  },
+  "description": {
+    "en": "Studies, reviews, case reports, Pearls & Zebra, images, practical techniques and letters for Dermatitis.",
+    "zh": "适用于《皮炎》研究论文、综述、病例、临床珍珠或罕见病例、影像、实践技术及来信。"
+  },
+  "reference": {
+    "label": "Dermatitis Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/drm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dermatitis-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "abstract-objectives",
+    "capsule-summary",
+    "precis",
+    "pearl-zebra",
+    "consent-publication",
+    "consent-publication-blind",
+    "third-party-assistance",
+    "third-party-submission"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "consent-publication",
+      "third-party-assistance",
+      "third-party-submission"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "author_degrees",
+      "reprint_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main manuscript includes the end tables and legends. Choose title page separately; use software anonymity for the anonymous main.",
+        "zh": "主稿含文末表格和图注，题页可单独导出；匿名主稿用软件匿名开关。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "pearl",
+        "image",
+        "technique",
+        "letter",
+        "editorial",
+        "allergen-year",
+        "allergen-alternatives"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Study",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例"
+        },
+        "pearl": {
+          "en": "Pearls & Zebra",
+          "zh": "临床珍珠或罕见病例"
+        },
+        "image": {
+          "en": "Images in Dermatitis",
+          "zh": "影像"
+        },
+        "technique": {
+          "en": "Practical Techniques",
+          "zh": "实践技术"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial (Invited)",
+          "zh": "约稿社论"
+        },
+        "allergen-year": {
+          "en": "Contact Allergen of the Year (Invited)",
+          "zh": "年度接触性过敏原"
+        },
+        "allergen-alternatives": {
+          "en": "Contact Allergen Alternatives (Invited)",
+          "zh": "接触性过敏原替代"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Studies: structured abstract ≤200; review/technique <250; cases ≤150; Pearls, images and letters omit abstract.",
+        "zh": "研究结构摘要≤200词，综述/实践技术<250词，病例≤150词；临床珍珠、影像、来信无摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author has declared no potential competing interests.",
+        "zh": "所有作者均声明不存在潜在利益冲突时选中。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number with country code.",
+        "zh": "通讯作者联系电话（含国家区号）。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript word count excluding references, tables and figures as applicable.",
+        "zh": "按文章类型计算正文和摘要字数。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "传真。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Enter each full author name and highest degree, e.g. Anne Smith, MD; Omar Lee, PhD.",
+        "zh": "作者学位。"
+      }
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "en": "Reprint address",
+        "zh": "重印联系地址"
+      },
+      "description": {
+        "en": "If different from the correspondence address.",
+        "zh": "重印联系地址。"
+      }
+    }
+  }
+}

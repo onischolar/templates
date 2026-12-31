@@ -1,0 +1,148 @@
+{
+  "id": "belleten-submission",
+  "name": {
+    "en": "Belleten Submission",
+    "zh": "《贝莱滕》投稿稿"
+  },
+  "description": {
+    "en": "Belleten Turkish and English research articles with bilingual abstracts and full footnote references.",
+    "zh": "用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "tr",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/belleten-submission/references.csl",
+  "reference": {
+    "url": "https://belleten.gov.tr/eng/page/writing-rules",
+    "label": "Belleten author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Use anonymous review; complete copy retains authors and submitted materials. Export separate original figures for checking.",
+        "zh": "评审请开启匿名；完整核对稿保留作者及材料，原图另导核对。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "en": "Short article title for odd-page running heads.",
+        "zh": "奇数页页眉短题名。"
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "en": "Other-language title",
+        "zh": "另一语种题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Supply the Turkish title for English articles, or the English title for Turkish articles.",
+        "zh": "英稿填土耳其文题名，土耳其文稿填英文题名。"
+      }
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "en": "Other-language keywords",
+        "zh": "另一语种关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Supply 5–8 keywords in the other article language.",
+        "zh": "填写另一语种的5–8个关键词。"
+      }
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "en": "Running author name",
+        "zh": "页眉署名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional printed form of your author name(s) for the named even-page header.",
+        "zh": "具名偶数页页眉署名，可选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

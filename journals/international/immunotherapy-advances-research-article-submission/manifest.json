@@ -1,0 +1,365 @@
+{
+  "id": "immunotherapy-advances-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《免疫治疗进展》原著投稿稿",
+    "en": "Immunotherapy Advances Research Article"
+  },
+  "description": {
+    "zh": "本刊原著投稿，自由格式主稿、文末表与图题、独立图形摘要和图件。",
+    "en": "Research articles with flexible-format manuscript, end tables and figure legends, separate graphical abstract and artwork."
+  },
+  "reference": {
+    "label": "Immunotherapy Advances — Author guidelines",
+    "url": "https://academic.oup.com/immunotherapyadv/pages/author-guidelines"
+  },
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "contributors",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "related-manuscripts",
+    "reporting-checklist",
+    "reporting-checklist-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "reporting-checklist",
+      "permissions",
+      "credit",
+      "contributors",
+      "related-manuscripts"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "primary_correspondent"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "原著8000词、摘要250词、≤6关键词、≤50参考文献、各≤6图表。独立图形摘要必填。",
+        "en": "Research: 8000 words, 250-word abstract, ≤6 keywords, ≤50 references, ≤6 tables and figures each. Separate GA required."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题名（据实填写）。",
+        "en": "At most 50 characters."
+      }
+    },
+    "primary_correspondent": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者姓名",
+        "en": "Corresponding author name"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者姓名（据实填写）。",
+        "en": "Enter the name of the single corresponding author. Without selection, the first marked author is used."
+      }
+    },
+    "permission_status": {
+      "type": "string",
+      "label": {
+        "zh": "转载许可状态",
+        "en": "Permissions status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "确实不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "trial_status": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册状态",
+        "en": "Trial registration status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "确实不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    },
+    "ack_status": {
+      "type": "string",
+      "label": {
+        "zh": "致谢状态",
+        "en": "Acknowledgments status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "not-applicable": {
+          "zh": "确实不适用（已确认）",
+          "en": "Not applicable (confirmed)"
+        }
+      }
+    }
+  }
+}

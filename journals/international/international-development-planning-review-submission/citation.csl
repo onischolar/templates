@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="expanded" delimiter-precedes-last="always">
+ <info><title>International Development Planning Review — author–date</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-development-planning-review-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-development-planning-review-submission/citation.csl" rel="self"/><link href="https://www.liverpooluniversitypress.co.uk/pb-assets/documents/Journals/idpr_styleguide-1737622934193.docx" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-31T00:00:00+00:00</updated></info>
+ <macro name="author">
+  <names variable="author"><name initialize-with=". " name-as-sort-order="all" sort-separator=", " and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"><name initialize-with=". " name-as-sort-order="all" sort-separator=", " and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" strip-periods="true" prefix=" (" suffix=")"/></names><text variable="title" font-style="italic"/></substitute></names>
+ </macro>
+ <macro name="cite-author"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"><name form="short"/></names><text variable="title" form="short"/></substitute></names></macro>
+ <macro name="first"><names variable="author"><name form="short" et-al-min="2" et-al-use-first="1"/><substitute><names variable="editor"><name form="short" et-al-min="2" et-al-use-first="1"/></names><text variable="title"/></substitute></names></macro>
+ <macro name="count"><names variable="author"><name form="count"/><substitute><names variable="editor"><name form="count"/></names></substitute></names></macro>
+ <macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date><text variable="year-suffix"/></if><else><text term="no date" form="short"/></else></choose></macro>
+ <macro name="publisher"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" strip-periods="true" prefix=" (" suffix=")"/></names></macro>
+ <macro name="url"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=" "><text variable="URL"/><date variable="accessed" prefix="(accessed " suffix=")" delimiter=" "><date-part name="day"/><date-part name="month"/><date-part name="year"/></date></group></else-if></choose></macro>
+ <citation et-al-min="3" et-al-use-first="1" disambiguate-add-names="true" disambiguate-add-year-suffix="true">
+  <sort><key macro="cite-author"/><key macro="year"/></sort>
+  <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=", "><text macro="cite-author"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+ </citation>
+ <macro name="entry">
+  <choose>
+   <if type="article-journal"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=", "><group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group></group><text variable="page"/></group></group></if>
+   <else-if type="chapter paper-conference" match="any">
+    <choose><if variable="container-title"><group delimiter=", "><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=", " prefix="in "><text macro="editor"/><text variable="container-title" font-style="italic"/></group></group><choose><if variable="publisher publisher-place" match="any"><group delimiter=", "><text macro="publisher"/><text variable="page"/></group></if><else><text variable="page"/></else></choose></group></if><else><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=", " prefix="Paper presented at "><text variable="event"/><text variable="event-place"/><date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month"/></date></group></group></else></choose>
+   </else-if>
+   <else-if type="thesis"><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/></group></group></else-if>
+   <else-if type="report manuscript speech dataset" match="any"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="genre"/><text variable="number"/><text macro="publisher"/></group></group></else-if>
+   <else-if type="webpage post post-weblog" match="any"><group delimiter=". "><text variable="title"/><text variable="container-title" font-style="italic"/></group></else-if>
+   <else><group delimiter=", "><text variable="title" font-style="italic"/><text macro="publisher"/></group></else>
+  </choose>
+ </macro>
+ <bibliography hanging-indent="true">
+  <sort><key macro="first"/><key macro="count"/><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+  <layout><group delimiter=" " suffix="."><text macro="author"/><text macro="year" prefix="(" suffix=")"/><text macro="entry"/></group><text macro="url" prefix=" "/></layout>
+ </bibliography>
+</style>

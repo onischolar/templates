@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="pt-BR" demote-non-dropping-particle="never">
   <info><title>Revista Brasileira de Ciências Sociais</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ciencias-sociais-submission/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ciencias-sociais-submission/references.csl" rel="self"/><link href="https://submission.scielo.br/index.php/rbcsoc/about/submissions" rel="documentation"/><updated>2026-12-28T00:00:00+00:00</updated></info>
   <locale><style-options punctuation-in-quote="false"/><terms><term name="and">e</term><term name="editor" form="short">org.</term><term name="et-al">et al.</term></terms></locale>
@@ -19,6 +19,7 @@
       <else-if type="book"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><names variable="translator" prefix="Tradução de "><name/></names><group delimiter=" "><number variable="edition" form="ordinal"/><text value="edição"/></group><text macro="publisher"/></group></group></else-if>
       <else-if type="thesis"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/></group></group></else-if>
       <else-if type="article-newspaper"><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" font-style="italic"/><date variable="issued"><date-part name="day"/><date-part name="month" form="short" prefix=" "/></date></group><text macro="web"/></group></else-if>
+      <else-if type="paper-conference" variable="container-title" match="all"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=" "><text value="in" font-style="italic"/><names variable="editor"><name initialize-with="." delimiter="; "/><label form="short" prefix=" (" suffix=")"/></names></group><text variable="container-title" font-style="italic"/><text macro="publisher"/><text variable="page"/></group></else-if>
       <else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title" prefix="In: " font-style="italic"/><text variable="event-place"/></group><text macro="web"/></group></else-if>
       <else><group delimiter=". "><text variable="title"/><text macro="web"/></group></else>
     </choose></group><text variable="DOI" prefix="DOI: "/></group></layout>

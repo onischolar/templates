@@ -1,0 +1,271 @@
+{
+  "id": "vaccine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Vaccine Submission",
+    "zh": "《疫苗》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, short communications, reviews, conference reports, commentary, letters and visual vaccinology for Vaccine.",
+    "zh": "适用于《疫苗》原著、简报、综述、会议报告、评论、来信及视觉疫苗学稿件。"
+  },
+  "reference": {
+    "label": "Vaccine Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/vaccine/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/vaccine-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract",
+    "stereochemistry-abstract",
+    "group-members",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-role",
+    "funding-role-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "group-members",
+      "consent-publication",
+      "funding-role"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_name",
+      "no_funding"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical",
+        "stereochemistry"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图注"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "stereochemistry": {
+          "en": "Stereochemistry abstract",
+          "zh": "立体化学摘要"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Manuscript includes appendices and end tables/figure captions. Highlights, graphical abstract, artwork and supplements export separately.",
+        "zh": "主稿含附录、文末表及图注；亮点、图文摘要、图件、补材独立导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "review",
+        "conference",
+        "commentary",
+        "letter",
+        "visual"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "原著"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "conference": {
+          "en": "Conference Report",
+          "zh": "会议报告"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "visual": {
+          "en": "Visual Vaccinology",
+          "zh": "视觉疫苗学"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research/review/report: article table permits 300-word abstract (general guide 250); short 150; commentary, letter and visual no abstract.",
+        "zh": "原著、综述、报告摘要按类型表≤300词（通则250），简报≤150，评论、来信、视觉论文无摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Group or consortium",
+        "zh": "协作组名称"
+      },
+      "default": "",
+      "description": {
+        "en": "Named author group, if applicable, e.g. ABC Vaccine Consortium.",
+        "zh": "适用时填写合作作者组名称。"
+      }
+    },
+    "authorship_attested": {
+      "type": "boolean",
+      "label": {
+        "en": "ICMJE authorship confirmed",
+        "zh": "确认ICMJE作者资格"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "en": "Select after every author confirms ICMJE authorship criteria. Required statement is then added before references and to the cover letter.",
+        "zh": "全体作者确认符合ICMJE作者资格后勾选；自动在参考文献前及投稿信中排出必需声明。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the research received no funding.",
+        "zh": "确无资助时勾选。"
+      }
+    }
+  }
+}

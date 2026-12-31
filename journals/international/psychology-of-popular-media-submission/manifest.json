@@ -1,0 +1,163 @@
+{
+  "id": "psychology-of-popular-media-submission",
+  "name": {
+    "zh": "《大众媒体心理学》投稿稿",
+    "en": "Psychology of Popular Media Submission"
+  },
+  "description": {
+    "zh": "适用于 Psychology of Popular Media 的 APA 第七版研究论文和研究简报，含公共政策关联说明、投稿信及独立补材。",
+    "en": "APA 7 full articles and brief reports for Psychology of Popular Media, including the public policy relevance statement and separate cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Psychology of Popular Media Submission Guidelines (March 2026)",
+    "url": "https://www.apa.org/pubs/journals/ppm/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "cover",
+        "complete",
+        "supplement",
+        "code"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "code": {
+          "zh": "独立代码",
+          "en": "Separate source code"
+        }
+      },
+      "description": {
+        "zh": "匿名投稿时使用软件匿名开关并另导具名投稿信。",
+        "en": "Use anonymous review for masked manuscripts; export the named cover letter separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "brief"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full article"
+        },
+        "brief": {
+          "zh": "研究简报",
+          "en": "Brief Report"
+        }
+      },
+      "description": {
+        "zh": "完整稿≤30页（含题名页），简报≤15页（不含题名页）；简报在投稿信说明不另投长稿。",
+        "en": "Full articles ≤30 pages including title; briefs ≤15 pages excluding title. Confirm exclusivity in the brief report cover letter."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50个字符，如 MEDIA USE。",
+        "en": "Running head, up to 50 characters, e.g. MEDIA USE."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "填写编辑部联系用的传真号码。",
+        "en": "Fax number for editorial correspondence."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "public-significance",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "prior-dissemination",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "code",
+    "badge-disclosure",
+    "badge-eligibility"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "prior-dissemination",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "badge-disclosure",
+      "badge-eligibility"
+    ]
+  }
+}

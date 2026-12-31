@@ -1,0 +1,325 @@
+{
+  "id": "journal-of-parenteral-and-enteral-nutrition-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "name": {
+    "en": "Journal of Parenteral and Enteral Nutrition Submission",
+    "zh": "《肠外与肠内营养杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, tutorials, letters and commentaries for JPEN; initial combined and revision-separated artwork.",
+    "zh": "适用于JPEN原著、综述、教程、来信和评论；初投图表合稿，修回图表分件。"
+  },
+  "reference": {
+    "label": "Journal of Parenteral and Enteral Nutrition Author Guidelines",
+    "url": "https://aspenjournals.onlinelibrary.wiley.com/hub/journal/19412444/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-parenteral-and-enteral-nutrition-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-agreement",
+    "reporting-compliance",
+    "consent-publication",
+    "consent-publication-blind",
+    "financial-disclosure",
+    "financial-disclosure-blind",
+    "glossary",
+    "further-reading",
+    "clinical-relevance"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "author-agreement",
+      "consent-publication",
+      "financial-disclosure"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications",
+      "statistical_reviewer",
+      "no_financial_disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初稿"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial manuscript includes end figures/tables; revision has separate graphics/tables. Appendices and supporting information are separate.",
+        "zh": "初稿含文末图表；修订稿图表独立，附录与补材单独导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "scoping",
+        "tutorial",
+        "letter",
+        "commentary"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Systematic Review / Meta-analysis",
+          "zh": "系统综述及荟萃分析"
+        },
+        "scoping": {
+          "en": "Scoping Review",
+          "zh": "范围综述"
+        },
+        "tutorial": {
+          "en": "Tutorial",
+          "zh": "教程"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original: 250-word structured abstract and 3,000 words; review/tutorial: ≤250-word abstract and 4,000 words; letter/commentary: no abstract.",
+        "zh": "原著结构摘要250词及正文3000词；综述、教程摘要≤250词、正文4000词；来信及评论无摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "description": {
+        "en": "Word count excluding the title page, figures and tables.",
+        "zh": "不含题页、图表的字数。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List each author’s highest degree and credential, e.g. Ana Silva, PhD, APD.",
+        "zh": "逐位填写最高学历及专业资格。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the count or name as stated on the title page.",
+        "zh": "填写题页相应的数量或姓名。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "文献数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the count or name as stated on the title page.",
+        "zh": "填写题页相应的数量或姓名。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the count or name as stated on the title page.",
+        "zh": "填写题页相应的数量或姓名。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图片数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the count or name as stated on the title page.",
+        "zh": "填写题页相应的数量或姓名。"
+      }
+    },
+    "statistical_reviewer": {
+      "type": "string",
+      "label": {
+        "en": "Statistical reviewer",
+        "zh": "统计审阅者"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the count or name as stated on the title page.",
+        "zh": "填写题页相应的数量或姓名。"
+      }
+    },
+    "no_financial_disclosure": {
+      "type": "boolean",
+      "label": {
+        "en": "No financial disclosure",
+        "zh": "无财务披露"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author confirms that no financial disclosures exist.",
+        "zh": "所有作者确认无财务披露后再勾选。"
+      }
+    }
+  }
+}

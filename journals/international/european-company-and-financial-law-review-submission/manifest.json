@@ -1,0 +1,144 @@
+{
+  "id": "european-company-and-financial-law-review-submission",
+  "name": {
+    "en": "European Company and Financial Law Review manuscript",
+    "zh": "European Company and Financial Law Review 投稿稿"
+  },
+  "description": {
+    "en": "European Company and Financial Law Review articles with italic headings, contents, author asterisk note and ECFR legal citation footnotes.",
+    "zh": "European Company and Financial Law Review ECFR 投稿稿，斜体标题、目录、作者星号注及本刊脚注引文。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-company-and-financial-law-review-submission/citation.csl",
+  "reference": {
+    "label": "ECFR Author Guidelines",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ECFR/downloadAsset/ECFR_Author%20Guidelines.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "cv",
+        "review-copy",
+        "supplement",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人履历"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        }
+      },
+      "description": {
+        "en": "English manuscripts; abstract 150–200 words, TOC before main text, short title if full title exceeds 50 characters. Submit Word.",
+        "zh": "英文稿；摘要150–200词、正文前目录，长标题超过50字符需短标题，交Word。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Usually 15–20 pages of about 3,000 characters each; use title case and accurate full/short ECFR legal footnotes.",
+        "zh": "通常15–20页，每页约3000字符；题名大小写及ECFR全注/短注。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "curriculum-vitae",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

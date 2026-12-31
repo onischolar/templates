@@ -1,0 +1,107 @@
+{
+  "id": "technical-communication-quarterly-submission",
+  "name": {
+    "zh": "《技术传播季刊》投稿稿",
+    "en": "Technical Communication Quarterly – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Technical Communication Quarterly 原创研究、方法与观点稿，APA 第6版。",
+    "en": "For Technical Communication Quarterly research, methods and perspectives manuscripts (APA 6)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Submitting Your Work to TCQ – Author Guidelines",
+    "url": "https://files.taylorandfrancis.com/htcq-detailedauthorinstructionsupdated.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "bios",
+        "figures",
+        "tables",
+        "supplement",
+        "funding",
+        "disclosure",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main document"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "bios": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材及附录",
+          "en": "Supplement and appendices"
+        },
+        "funding": {
+          "zh": "基金",
+          "en": "Funding details"
+        },
+        "disclosure": {
+          "zh": "利益披露",
+          "en": "Disclosure statement"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "description": {
+        "zh": "主稿、题名页和图表独立导出；附录及超出前三幅的图、前三张的表在补材导出。",
+        "en": "Export separate files. The supplement includes appendices and figures or tables beyond the first three of each kind."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "conflicts"
+    ]
+  }
+}

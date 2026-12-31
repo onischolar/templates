@@ -1,0 +1,140 @@
+{
+  "id": "oxford-journal-of-archaeology-submission",
+  "name": {
+    "en": "Oxford Journal of Archaeology Submission",
+    "zh": "《牛津考古学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Oxford Journal of Archaeology submission with summary, separate original figures, tables and appendices, and OJA Harvard references.",
+    "zh": "适用于《牛津考古学杂志》投稿，含摘要、独立图表和附录及该刊 Harvard 引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oxford-journal-of-archaeology-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Oxford Journal of Archaeology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14680092/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main text",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        }
+      },
+      "description": {
+        "en": "Main lists captions; figures, tables, appendices and supporting information are separate exports. OJA does not request keywords.",
+        "zh": "主稿列出图表题；图、表、附录及补充材料分别导出。该刊不要求关键词。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Confirm only if true; a written declaration takes precedence.",
+        "zh": "确实无竞争利益才勾选；已填声明优先。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Normally ≤8,000 words including references and footnotes, excluding tables. Summary 100–150 words; no keywords required.",
+        "zh": "通常≤8000词，含文献与脚注，不含表格。摘要100–150词，不要求关键词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title below 40 characters.",
+        "zh": "短题名少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "ai-use",
+    "ai-use-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-note",
+      "contact-details",
+      "ai-use"
+    ]
+  }
+}

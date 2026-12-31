@@ -1,0 +1,115 @@
+{
+  "id": "iranian-journal-of-language-teaching-research-submission",
+  "name": {
+    "en": "Iranian Journal of Language Teaching Research Manuscript",
+    "zh": "《伊朗语言教学研究》投稿稿"
+  },
+  "description": {
+    "en": "APA 7 manuscripts for Iranian Journal of Language Teaching Research, including a separate title page and cover letter.",
+    "zh": "适用于《伊朗语言教学研究》APA 7 投稿，含独立题名页及投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IJLTR Guide for Authors",
+    "url": "https://ijltr.urmia.ac.ir/journal/authors.note"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, separate title page, and cover letter with AI disclosure. Abstract 150–250 words; 3–5 keywords.",
+        "zh": "独立题名页、主稿及含AI声明的投稿信。摘要150–250词，关键词3–5个。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title, no more than 50 characters.",
+        "zh": "短题名不超过50字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": ""
+    },
+    "corresponding_mobile": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding mobile",
+        "zh": "通信作者手机"
+      },
+      "description": {
+        "en": "Corresponding author’s mobile telephone number.",
+        "zh": "通信作者的手机号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biography",
+    "contact-details",
+    "cover-letter",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_mobile"
+    ],
+    "privateSlots": [
+      "author-biography",
+      "contact-details",
+      "cover-letter",
+      "ai-declaration",
+      "acknowledgements"
+    ]
+  }
+}

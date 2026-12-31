@@ -1,0 +1,158 @@
+{
+  "id": "insurance-law-review-submission",
+  "name": {
+    "en": "Insurance Law Review manuscript",
+    "zh": "《Insurance Law Review》投稿稿"
+  },
+  "description": {
+    "en": "Insurance Law Review manuscripts with Bluebook footnotes, a short abstract and separate cover letter and CV.",
+    "zh": "适用于《Insurance Law Review》投稿稿，Bluebook脚注、短摘要、投稿信及简历分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Insurance Law Review Submission Guidelines",
+    "url": "https://insurancelawreview.rso.uconn.edu/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "cv"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人简历"
+        }
+      },
+      "description": {
+        "en": "Submit Word and PDF versions of the manuscript, plus a separate cover letter and CV or resume.",
+        "zh": "投稿主稿的Word和PDF版，并另交投稿信与简历。"
+      },
+      "setup": true
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类别"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "essay",
+        "comment",
+        "note",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "essay": {
+          "en": "Essay",
+          "zh": "短论"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "note": {
+          "en": "Note",
+          "zh": "札记"
+        },
+        "book-review": {
+          "en": "Book Review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Articles under 25,000 words; essays, comments and notes 10,000–20,000 including footnotes. Include a short abstract.",
+        "zh": "论文少于25000词，短论、评论、札记10000–20000词，均含脚注；短摘要。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including footnotes. Articles under 25,000; other regular essays/comments/notes 10,000–20,000.",
+        "zh": "含脚注字数；论文少于25000，短论/评论/札记10000–20000。"
+      }
+    }
+  },
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "ai-use-blind",
+    "contact-details",
+    "author-note",
+    "biography",
+    "cover-letter",
+    "cover-letter-blind",
+    "curriculum-vitae",
+    "present-address",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-use",
+      "contact-details",
+      "author-note",
+      "biography",
+      "cover-letter",
+      "curriculum-vitae",
+      "present-address"
+    ]
+  }
+}

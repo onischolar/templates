@@ -1,0 +1,179 @@
+{
+  "id": "journal-of-analytical-psychology-submission",
+  "name": {
+    "en": "Journal of Analytical Psychology manuscript",
+    "zh": "Journal of Analytical Psychology 投稿稿"
+  },
+  "description": {
+    "en": "JAP manuscripts with 1.5-spaced text, modified APA 7 references, anonymized review and separate contributor biography.",
+    "zh": "JAP 投稿稿，1.5倍行距、APA7本刊引文、匿名评审及独立作者简介。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-analytical-psychology-submission/citation.csl",
+  "reference": {
+    "label": "JAP current author style guide",
+    "url": "https://thejap.org/submit-an-article/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response",
+        "bio"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "bio": {
+          "en": "Contributor biography",
+          "zh": "作者简介"
+        }
+      },
+      "description": {
+        "en": "Anonymous review manuscript; author title page and 75–100-word biography uploaded separately. Word submission; figures/tables and cues.",
+        "zh": "匿名主稿；具名题页、75–100词简介独立。Word投稿，图表及对应原位提示。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "≤8,000 words incl. abstract, notes and refs; abstract ≤200 words, 6–8 keywords. Jung/Freud CW/SE: original date and exact paragraph.",
+        "zh": "含摘要、注及文献≤8000词；摘要≤200词、6–8关键词。Jung/Freud用原年及段号。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "No more than 55 characters.",
+        "zh": "不超过55字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "consent",
+    "consent-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "clinical-confidentiality",
+    "clinical-confidentiality-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "consent",
+      "ethics",
+      "ai-disclosure",
+      "clinical-confidentiality"
+    ]
+  }
+}

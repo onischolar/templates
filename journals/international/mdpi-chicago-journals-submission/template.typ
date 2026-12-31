@@ -51,7 +51,8 @@
       text(size: 10pt, weight: "bold", authors.map(a => {
         let markers = if membership(a).len()==0{[]}else{membership(a).map(u=>str(units.position(x=>x==u)+1)).join(",")}
         let suffix = if a.at("corresponding", default: false) { if markers == [] { text("*") } else { text(",*") } } else { [] }
-        [#a.name#super([#markers#suffix])]
+        let equal = if a.at("equal_contribution",default:false) { if markers == [] and suffix == [] {text("†")} else {text(",†")} } else { [] }
+        [#a.name#super([#markers#suffix#equal])]
       }).join([, ]))
     }
   }
@@ -77,7 +78,7 @@
     show table: set text(size: 9pt)
     show footnote.entry: set text(size: 8pt)
     show footnote.entry: set par(first-line-indent: 0pt)
-    if units.len() > 0 or contacts.len() > 0 {
+    if units.len() > 0 or contacts.len() > 0 or authors.any(a=>a.at("equal_contribution",default:false)) {
       set text(size: 8pt)
       set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
       set par.line(numbering: none)
@@ -89,6 +90,7 @@
       for a in contacts {
         grid(columns: (14pt, 1fr), text("*"), [Correspondence: #a.email])
       }
+      if authors.any(a=>a.at("equal_contribution",default:false)) { grid(columns:(14pt,1fr),text("†"),[These authors contributed equally to this work.]) }
     }
     if "abstract" in slots {
       v(11pt)

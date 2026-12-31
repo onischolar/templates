@@ -1,0 +1,163 @@
+{
+  "id": "psychological-trauma-theory-research-practice-and-policy-submission",
+  "name": {
+    "zh": "《心理创伤：理论、研究、实践与政策》投稿稿",
+    "en": "Psychological Trauma: Theory, Research, Practice, and Policy"
+  },
+  "description": {
+    "zh": "适用于 Psychological Trauma: Theory, Research, Practice, and Policy 的研究稿、简报和注册报告，按APA7。",
+    "en": "APA 7 research manuscripts, brief reports and registered reports for Psychological Trauma: Theory, Research, Practice, and Policy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Psychological Trauma Submission Guidelines",
+    "url": "https://www.apa.org/pubs/journals/tra/submit"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "description": {
+        "zh": "完整稿供核对；评审按需要开启匿名开关，另导投稿信与补材。",
+        "en": "Complete copy is for checking. Enable anonymization if requested and export cover letter or supplement separately."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯传真（如有）。",
+        "en": "Correspondence fax, if applicable."
+      }
+    },
+    "review_preference": {
+      "type": "string",
+      "label": {
+        "zh": "审稿偏好",
+        "en": "Peer-review preference"
+      },
+      "options": [
+        "masked",
+        "unmasked"
+      ],
+      "default": "masked",
+      "optionLabels": {
+        "masked": {
+          "zh": "匿名评审",
+          "en": "Masked"
+        },
+        "unmasked": {
+          "zh": "具名评审",
+          "en": "Unmasked"
+        }
+      },
+      "description": {
+        "zh": "投稿信中的审稿偏好；是否显示主稿作者仍由软件匿名开关决定。",
+        "en": "Preference stated in the cover letter; the software anonymity switch still controls manuscript author identity."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-impact",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "data-overlap-masked",
+    "author-note",
+    "funding",
+    "conflicts",
+    "acknowledgements",
+    "prior-dissemination",
+    "preregistration",
+    "related-studies",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-related-studies",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "funding",
+      "conflicts",
+      "acknowledgements",
+      "prior-dissemination",
+      "preregistration",
+      "related-studies",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-studies"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-AU" page-range-format="minimal">
+  <info>
+    <title>Public Health Research &amp; Practice</title>
+    <id>https://onischolar.com/styles/public-health-research-and-practice-submission</id>
+    <link href="https://onischolar.com/styles/public-health-research-and-practice-submission" rel="self"/>
+    <link href="https://connectsci.au/DocumentLibrary/PHRP-AtoZ-styleguide-2026.pdf" rel="documentation"/>
+    <category citation-format="numeric"/><category field="medicine"/>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><substitute><names variable="editor"/></substitute></names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label prefix=", " form="long"/></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="pub"><group delimiter="; "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group></macro>
+  <macro name="title"><text variable="title" text-case="sentence"/></macro>
+  <macro name="doi"><text variable="DOI" prefix="doi:"/></macro>
+  <macro name="access"><choose><if variable="DOI"><text macro="doi"/></if><else-if variable="URL"><group delimiter=" "><text variable="URL" prefix="Available at "/><date variable="accessed" prefix="[cited " suffix="]" delimiter=" "><date-part name="day"/><date-part name="month"/><date-part name="year"/></date></group></else-if></choose></macro>
+  <macro name="journal">
+    <group delimiter=" ">
+      <text variable="container-title" form="short"/>
+      <group delimiter="; "><text macro="year"/><group delimiter=": "><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group>
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout delimiter="," vertical-align="sup"><group delimiter=":"><text variable="citation-number"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=" "/>
+      <group delimiter=" ">
+        <group delimiter=". " suffix=".">
+          <text macro="author"/><text macro="title"/>
+          <choose>
+            <if type="article-journal article-magazine article-newspaper" match="any"><text macro="journal"/></if>
+            <else-if type="chapter paper-conference" match="any"><group delimiter=". "><group delimiter=". " prefix="In: "><text macro="editor"/><text variable="container-title"/></group><text macro="pub"/><text variable="page" prefix="pp. "/></group></else-if>
+            <else-if type="dataset"><group delimiter=". "><text variable="version" prefix="Version "/><group delimiter="; "><text variable="publisher" prefix="[Dataset] "/><text macro="year"/></group></group></else-if>
+            <else><group delimiter=". "><group delimiter=" "><text variable="genre"/><text variable="edition" suffix=" ed."/></group><text macro="pub"/><text variable="page" prefix="pp. "/></group></else>
+          </choose>
+        </group>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

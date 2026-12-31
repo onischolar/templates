@@ -1,0 +1,187 @@
+{
+  "id": "church-history-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "name": {
+    "en": "Church History manuscript",
+    "zh": "《教会史》投稿稿"
+  },
+  "description": {
+    "en": "Church History: Studies in Christianity and Culture research articles with Roman section headings and Chicago 18 bibliographic footnotes.",
+    "zh": "适用于《教会史》研究稿：罗马数字章节、芝加哥18书目脚注及独立作者题名页。"
+  },
+  "reference": {
+    "label": "Church History Style Guide 2026",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/6abe979d9569afc6f2205c04/Style-Guide-for-Contributors-to-Church-History-2026.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/church-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Research article 6000–12000 words including notes, 200-word abstract, up to 5 keywords. 2026 style: footnotes, Word/RTF.",
+        "zh": "研究稿含注6000–12000词；摘要200词、≤5关键词；2026新规采用脚注，提交Word/RTF。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover",
+        "references",
+        "abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "references": {
+          "en": "Reference checking list",
+          "zh": "文献核对清单"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "独立摘要"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence details",
+        "zh": "通讯信息"
+      },
+      "description": {
+        "en": "Additional postal address and correspondence details.",
+        "zh": "补充通讯地址及联系方式。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No conflicts declared",
+          "zh": "确认无利益冲突"
+        }
+      },
+      "description": {
+        "en": "Select no competing interests only if accurate. Written statement takes precedence.",
+        "zh": "确认真实后选择无竞争利益；已填声明优先。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary",
+    "supplementary-captions",
+    "cover-letter",
+    "reviewer-suggestions",
+    "author-note",
+    "author-biography",
+    "abbreviations",
+    "permissions",
+    "contributor-document",
+    "colour-statement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-biography",
+      "permissions",
+      "contributor-document"
+    ]
+  }
+}

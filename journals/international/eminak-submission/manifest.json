@@ -1,0 +1,172 @@
+{
+  "id": "eminak-submission",
+  "name": {
+    "en": "Eminak: Scientific Quarterly Journal Submission",
+    "zh": "《埃米纳克历史学季刊》投稿稿"
+  },
+  "description": {
+    "en": "Ukrainian or English historical articles with DSTU original-language page notes and APA 6 bibliography for research works.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "uk",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eminak-submission/references.csl",
+  "reference": {
+    "url": "https://www.eminak.net.ua/index.php/eminak/authors",
+    "label": "Eminak: Scientific Quarterly Journal author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main retains tables, page notes and bilingual author details when named. Export original figures separately; complete includes source list.",
+        "zh": "主稿保表格及脚注，具名时保双语作者资料；图件另导，完整稿保来源核对。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures",
+        "legends",
+        "author-details"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题列表"
+        },
+        "author-details": {
+          "en": "Bilingual author information",
+          "zh": "双语作者资料"
+        }
+      },
+      "setup": true
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "en": "UDC index",
+        "zh": "UDC分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the author-supplied UDC classification.",
+        "zh": "填写作者提供的UDC分类号。"
+      }
+    },
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "en": "Article DOI",
+        "zh": "文章DOI"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter only a DOI already assigned to the article.",
+        "zh": "仅填写已分配的文章DOI。"
+      }
+    },
+    "source_keys": {
+      "type": "string",
+      "label": {
+        "en": "Primary-source keys",
+        "zh": "原始来源键"
+      },
+      "default": "",
+      "description": {
+        "en": "Comma-separated citation keys for original sources excluded from the APA research references; notes still retain them.",
+        "zh": "以逗号分隔原始来源引文键；脚注保原文，APA研究书目排除此组。"
+      }
+    },
+    "translated_reference_keys": {
+      "type": "string",
+      "label": {
+        "en": "Manually translated keys",
+        "zh": "手录翻译文献键"
+      },
+      "default": "",
+      "description": {
+        "en": "Citation keys replaced by author-written translated APA references; notes keep their original-language citations.",
+        "zh": "用作者手录英译APA书目替代的引文键；脚注仍保原文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-novelty",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "code",
+    "ai-methods",
+    "ai-methods-blind",
+    "figure-legends",
+    "image-credits",
+    "author-details-native",
+    "author-details-en"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "ai-methods",
+      "author-details-native",
+      "author-details-en"
+    ]
+  }
+}

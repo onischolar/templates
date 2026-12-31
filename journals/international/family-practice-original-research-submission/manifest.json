@@ -1,0 +1,209 @@
+{
+  "id": "family-practice-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Family Practice》原著投稿稿",
+    "en": "Family Practice Original Research"
+  },
+  "description": {
+    "zh": "普通原著初投及修回，结构摘要、完整题页和声明，图表支持独立导出。",
+    "en": "Original research initial and revised submission, with structured abstract, title details, declarations and separate artwork exports."
+  },
+  "reference": {
+    "label": "Family Practice — Author instructions",
+    "url": "https://academic.oup.com/fampra/pages/general_instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/family-practice-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "key-messages",
+    "limitations",
+    "conclusions",
+    "cover-letter",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "cover-letter",
+      "ethics",
+      "consent",
+      "ai-disclosure"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初稿图表原位；修回主稿文末图题，图件另交；完整核对稿含全部。",
+        "en": "Initial manuscript with inline artwork; revised manuscript with end legends and separate artwork. Complete keeps all content."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "题名页的短题。",
+        "en": "Short title on the cover page."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初次投稿",
+          "en": "Initial"
+        },
+        "revision": {
+          "zh": "修回",
+          "en": "Revision"
+        }
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article category"
+      },
+      "default": "",
+      "description": {
+        "zh": "定性、卫生服务、系统综述、流行病学或研究方法。",
+        "en": "Qualitative research, health service research, systematic review, epidemiology or research methods."
+      }
+    },
+    "correspondence_title": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者称谓",
+        "en": "Correspondence title"
+      },
+      "default": "",
+      "description": {
+        "zh": "如 Dr、Prof；不填不猜。",
+        "en": "Mr, Mrs, Ms, Dr or Prof; enter the actual title."
+      }
+    }
+  }
+}

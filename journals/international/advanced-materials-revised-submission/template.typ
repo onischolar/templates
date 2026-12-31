@@ -104,7 +104,12 @@
   else{slots.body}
   if not support{
     section([Experimental Section],"experimental-methods")
-    if not photonics{section([Ethics Statement],"ethics-statement")}
+    if not photonics{
+      for (label,k) in (([Ethics Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){
+        let key=if meta.is_blind{k+"-blind"}else{k}
+        if has(key){section(label,key)}
+      }
+    }
     section([Supporting Information],"supporting-note")
     if not complete and has("supporting-information"){
       block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information is supplied separately.]))

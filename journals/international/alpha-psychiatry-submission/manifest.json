@@ -1,0 +1,341 @@
+{
+  "id": "alpha-psychiatry-submission",
+  "name": {
+    "zh": "《Alpha Psychiatry》精神病学投稿稿",
+    "en": "Alpha Psychiatry Submission"
+  },
+  "description": {
+    "zh": "适用于 Alpha Psychiatry 的原创研究、研究方案、综述及其他论文投稿。",
+    "en": "Original research, protocols, reviews and other manuscript types for Alpha Psychiatry."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/alpha-psychiatry-submission/citation.csl",
+  "reference": {
+    "label": "Alpha Psychiatry — Instructions for Authors and Word templates",
+    "url": "https://www.imrpress.com/journal/AP/page/instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title details",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图说明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes tables after references and figure legends; images and supplementary material are separate exports.",
+        "zh": "主稿表格在参考文献后，图题集中；原图和补材可单独导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "protocol",
+        "review",
+        "systematic",
+        "short",
+        "letter",
+        "editorial",
+        "expert",
+        "debate"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "protocol": {
+          "en": "Study Protocol",
+          "zh": "研究方案"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简报"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "expert": {
+          "en": "Expert Opinion",
+          "zh": "专家意见"
+        },
+        "debate": {
+          "en": "Debate",
+          "zh": "辩论"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 60 letters and spaces.",
+        "zh": "含空格不超过60字符。"
+      }
+    },
+    "body_words": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Exclude abstract, acknowledgments, tables, legends and references.",
+        "zh": "不含摘要、致谢、表格、图注及参考文献。"
+      }
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Up to 350 words.",
+        "zh": "不超过350词。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Number of included figures.",
+        "zh": "稿件中的图数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Number of included tables.",
+        "zh": "稿件中的表数。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of corresponding author(s).",
+        "zh": "通信作者完整邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "International telephone number.",
+        "zh": "完整国际电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "International fax number.",
+        "zh": "完整国际传真号码。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when this statement is applicable.",
+        "zh": "仅在该声明属实时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No external funding",
+        "zh": "无外部资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when this statement is applicable.",
+        "zh": "仅在该声明属实时勾选。"
+      }
+    },
+    "no_ethics": {
+      "type": "boolean",
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when this statement is applicable.",
+        "zh": "仅在该声明属实时勾选。"
+      }
+    },
+    "no_ack": {
+      "type": "boolean",
+      "label": {
+        "en": "No acknowledgment",
+        "zh": "无致谢"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when this statement is applicable.",
+        "zh": "仅在该声明属实时勾选。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "采用官方 Word 的连续行号；跨页表格可能限制无障碍导出。",
+        "en": "Use continuous line numbers like the official Word file; multipage tables may limit accessible PDF export."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-methods-analysis",
+    "abstract-ethics-dissemination",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-identifier",
+    "data-identifier-blind",
+    "main-points",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "abbreviations",
+    "supplement-description",
+    "supplement",
+    "availability",
+    "availability-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "cover-letter",
+    "contact-details",
+    "equal-contribution"
+  ],
+  "review": {
+    "privateSlots": [
+      "trial-registration",
+      "data-identifier",
+      "availability",
+      "author-contributions",
+      "ethics",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "equal-contribution"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

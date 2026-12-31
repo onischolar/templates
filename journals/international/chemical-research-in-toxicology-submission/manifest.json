@@ -1,0 +1,156 @@
+{
+  "id": "chemical-research-in-toxicology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Chemical Research in Toxicology Submission",
+    "zh": "《化学毒理学研究》投稿稿"
+  },
+  "description": {
+    "en": "Research, communications, reviews and perspectives for Chemical Research in Toxicology, with title-page TOC graphic, final tables and figure legends.",
+    "zh": "适用于该刊研究论文、通讯、综述及观点稿，含题名页后目录图、文末表格和图题。"
+  },
+  "reference": {
+    "label": "Chemical Research in Toxicology Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=crtoec"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemical-research-in-toxicology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "toc-graphic",
+    "supporting-note",
+    "author-biographies"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-biographies"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover",
+        "toc"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "toc": {
+          "zh": "目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿含目录图及文末全部图表；支持材料另交。",
+        "en": "Main includes the TOC graphic, final tables, legends and figures. Upload supporting information separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "communication",
+        "review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "setup": true,
+      "description": "Article: abstract <300 words; Communication: abstract <100 words and 3000-word manuscript. Review/Perspective include biographies."
+    }
+  }
+}

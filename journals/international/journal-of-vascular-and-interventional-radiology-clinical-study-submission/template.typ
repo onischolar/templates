@@ -49,7 +49,7 @@
   let appendices()=context {
     let doc=s("appendix")
     if not has(doc) {return}
-    let saved=(counter(heading),counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)).map(c=>(c,c.get()))
+    let saved=(counter(heading),counter(math.equation)).map(c=>(c,c.get()))
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
     let parts=doc.at("children",default:(doc,))
@@ -58,11 +58,10 @@
     for el in parts {
       if el.func()==heading and el.depth==1 {
         arm+=1
-        for c in (counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)) {c.update(0)}
+        counter(math.equation).update(0)
         el
       } else {
         let n=calc.max(arm,1)
-        set figure(numbering:i=>numbering("A.1",n,i))
         set math.equation(numbering:i=>[(#numbering("A.1",n,i))])
         el
       }
@@ -195,9 +194,9 @@
   let supplements()=context {
     let saved=(counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)).map(c=>(c,c.get()))
     for (c,n) in saved {c.update(0)}
+    show figure.where(kind:image):set figure(supplement:[Fig.],numbering:"E1")
+    show figure.where(kind:table):set figure(supplement:[Table],numbering:"E1")
     appendices()
-    show figure.where(kind:image):set figure(supplement:[Supplementary Figure],numbering:"1")
-    show figure.where(kind:table):set figure(supplement:[Supplementary Table],numbering:"1")
     set math.equation(numbering:"(S1)")
     field([Supporting information],s("supplementary"))
     field([Supplementary references],s("supplementary-references"))

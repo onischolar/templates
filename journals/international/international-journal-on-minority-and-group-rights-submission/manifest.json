@@ -1,0 +1,162 @@
+{
+  "id": "international-journal-on-minority-and-group-rights-submission",
+  "name": {
+    "en": "International Journal on Minority and Group Rights manuscript",
+    "zh": "International Journal on Minority and Group Rights 投稿稿"
+  },
+  "description": {
+    "en": "IJGR research manuscripts with numbered short author-date-page footnotes, full reference list, separate author page and original artwork.",
+    "zh": "IJGR 研究稿，作者年页脚注、完整书目、独立题页及原图。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-on-minority-and-group-rights-submission/citation.csl",
+  "reference": {
+    "label": "IJGR Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/IJGR.pdf#page=1"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Named title page: abstract, keywords, contact and acknowledgments. Anonymize other files; submit editable Word and original artwork.",
+        "zh": "具名题页含摘要、关键词、联系及致谢；其余匿名。交可编辑Word和原图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract ≤150 words, up to 6–7 keywords; provide contributor note with affiliation, interests and recent publications.",
+        "zh": "摘要≤150词、至多6–7关键词；作者介绍含机构、兴趣、近期出版。"
+      }
+    },
+    "reserve_acknowledgement": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Reserve acknowledgment footnote",
+        "zh": "预留致谢脚注"
+      },
+      "description": {
+        "en": "If acknowledgments are on the named title page, enable to reserve blank footnote 1 in the anonymized manuscript.",
+        "zh": "实名题页有致谢则启用；匿名稿首脚注留空。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

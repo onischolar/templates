@@ -1,0 +1,253 @@
+{
+  "id": "european-journal-of-immunology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "European Journal of Immunology Submission",
+    "zh": "《欧洲免疫学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, short communications, reviews, Notes and Insights and other submissions to European Journal of Immunology with its required study sections and supporting information.",
+    "zh": "适用于《欧洲免疫学杂志》研究、短通讯、综述、简报等稿件，含研究局限、独立支持文件及专用栏目。"
+  },
+  "reference": {
+    "label": "European Journal of Immunology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15214141/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-immunology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abbreviations",
+    "abstract",
+    "body",
+    "introduction",
+    "results",
+    "discussion",
+    "results-discussion",
+    "data-limitations",
+    "methods",
+    "cell-line-authentication",
+    "statistical-analysis",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "conclusions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "submission-declaration",
+    "rapid-justification"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-disclosure",
+      "data-availability",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "cover-letter",
+      "submission-declaration",
+      "rapid-justification"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_surnames"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main has end tables and figure legends; figures, appendices and supporting information are separate. Complete shows all.",
+        "zh": "主稿含文末表和图注，图件、附录及支持文件另交；完整稿查看全部。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "rapid-research",
+        "short",
+        "rapid-short",
+        "resource",
+        "review",
+        "minireview",
+        "commentary",
+        "notes",
+        "correspondence",
+        "technical"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "rapid-research": {
+          "en": "Rapid Research Article",
+          "zh": "快速研究论文"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短通讯"
+        },
+        "rapid-short": {
+          "en": "Rapid Short Communication",
+          "zh": "快速短通讯"
+        },
+        "resource": {
+          "en": "Resource Article",
+          "zh": "资源论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "minireview": {
+          "en": "Mini-Review",
+          "zh": "短综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "notes": {
+          "en": "Notes and Insights",
+          "zh": "简报"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通讯"
+        },
+        "technical": {
+          "en": "Technical Report",
+          "zh": "技术报告"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research and Short Communication require Data Limitations and Perspectives; Notes/Correspondence/Technical Report have no abstract.",
+        "zh": "研究及短通讯需数据局限与展望；简报、通讯、技术报告无摘要。"
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "en": "Author surnames",
+        "zh": "作者姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "Compound surnames, in author order, separated by semicolons. Otherwise the final name component is underlined.",
+        "zh": "复姓按作者顺序以分号分隔；未填时以下划线标记姓名末词。"
+      }
+    },
+    "methods_in_support": {
+      "type": "boolean",
+      "label": {
+        "en": "Methods in supporting file",
+        "zh": "方法另交"
+      },
+      "default": false,
+      "description": {
+        "en": "For Technical Reports or Correspondence: include detailed methods and declarations in supporting information.",
+        "zh": "技术报告或通讯的详细方法及声明放独立支持文件。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "全部作者声明无利益冲突时勾选。"
+      }
+    }
+  }
+}

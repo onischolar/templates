@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-regional-science-submission",
+  "name": {
+    "en": "Journal of Regional Science submission",
+    "zh": "《区域科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Regional Science research articles, with structured abstract, APA references, and initial/revised artwork handling.",
+    "zh": "适用于《区域科学杂志》研究论文，结构式摘要、APA引文，以及初稿和修订稿图表安排。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Regional Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679787/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Structured abstract ≤250 words and seven keywords. Separate title page, appendix and supporting information.",
+        "zh": "结构式摘要≤250词、7个关键词；题页、附录和补材分别导出。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "首次投稿"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订稿"
+        }
+      },
+      "description": {
+        "en": "Initial submission can include artwork inline; revised submission supplies tables and figures separately.",
+        "zh": "初稿图表内嵌，修订稿图表另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "permissions",
+    "consent",
+    "trial-registration",
+    "data-availability-blind",
+    "irb-statement",
+    "irb-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "permissions",
+      "consent",
+      "trial-registration",
+      "irb-statement"
+    ]
+  }
+}

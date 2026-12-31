@@ -1,0 +1,387 @@
+{
+  "id": "herd-health-environments-research-and-design-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《健康环境研究与设计》投稿稿",
+    "en": "HERD: Health Environments Research & Design Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 HERD: Health Environments Research & Design Journal 研究稿及独立题页、摘要、实践启示、图表。",
+    "en": "Manuscript and separate title page, abstract, practice implications, tables and figures for HERD."
+  },
+  "reference": {
+    "label": "HERD — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/her"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "implications",
+    "body",
+    "pull-out-quotes",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "photographer-credits",
+    "case-site",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "clinical-registration",
+      "photographer-credits",
+      "case-site",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "acknowledgements",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "data-availability",
+      "ai-disclosure",
+      "writing-assistance",
+      "cover-letter",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "abstract",
+        "implications",
+        "tables",
+        "figures",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "author-details": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
+        "implications": {
+          "zh": "实践启示",
+          "en": "Implications for Practice"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿只有正文及文献；题页、摘要、实践启示和图表分别导出，完整稿可全部查看。",
+        "en": "Main includes text and references; export title page, abstract, implications, artwork separately, or complete for all."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "publication_consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意状态",
+        "en": "Consent for publication status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "data_availability_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享状态",
+        "en": "Data availability status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "case",
+        "theory",
+        "review",
+        "opinion",
+        "evaluation",
+        "instrument",
+        "book",
+        "methodology",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Paper"
+        },
+        "case": {
+          "zh": "案例研究",
+          "en": "Case Study"
+        },
+        "theory": {
+          "zh": "理论论文",
+          "en": "Theory Paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Literature Review"
+        },
+        "opinion": {
+          "zh": "观点/白皮书",
+          "en": "Opinion / White Paper"
+        },
+        "evaluation": {
+          "zh": "项目评价",
+          "en": "Project Evaluation"
+        },
+        "instrument": {
+          "zh": "量表开发",
+          "en": "Instrument Development"
+        },
+        "book": {
+          "zh": "书评",
+          "en": "Book Review"
+        },
+        "methodology": {
+          "zh": "方法学",
+          "en": "Methodology Column"
+        },
+        "letter": {
+          "zh": "通信",
+          "en": "Letter"
+        }
+      }
+    }
+  }
+}

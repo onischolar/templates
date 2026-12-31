@@ -50,8 +50,7 @@
   let notes()=context{
     let entries=query(<submission-note>).map(v=>v.value)
     let preface=if named{"notes-preface"}else{"notes-preface-blind"}
-    let accepted=named and mode in ("manuscript","revised","complete")
-    if entries.len()>0 or present("endnotes") or present(preface) or (accepted and (present("acknowledgements") or present("funding"))){
+    if entries.len()>0 or present("endnotes") or present(preface){
       pagebreak(weak:true);heading(numbering:none)[Notes]
 
 
@@ -203,7 +202,7 @@
       if r.footnotes!=none{r.footnotes}
     }
   }
-  let main-text()={s("body");appendix();s("figures");s("tables")}
+  let main-text()={s("body");s("figures");s("tables");appendix()}
   let title-block()={title();if has(g("word_count")){block([Word count: #g("word_count")])}}
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
   let captions()={deferred(image,captions-only:true);deferred(table,captions-only:true);section("Additional figure captions","figure-legends");section("Additional table captions","table-legends")}
@@ -228,7 +227,7 @@
     title-block()
     if named{identity();section("Author biography","biography")}
     abstract()
-    main-text()
+    capture(main-text(),tables:true)
     section("Multimedia excerpts","multimedia")
     if named{coi();section("AI disclosure","ai-use");section("Acknowledgements","acknowledgements");section("Funding","funding")}
     else{section("AI disclosure","ai-use-blind")}
@@ -236,6 +235,9 @@
     else if present("supplement") or present("supplementary") or present("transcripts"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
     notes()
     refs()
+    deferred(image,captions-only:true)
+    context if query(<submission-art>).any(m=>m.value.kind==table){pagebreak(weak:true);deferred(table)}
+    context if query(<submission-art>).any(m=>m.value.kind==image){pagebreak(weak:true);deferred(image,artwork:true)}
     section("Figure captions","figure-legends")
     section("Table notes","table-legends")
     if mode=="complete" and named{section("Permissions","permissions")}

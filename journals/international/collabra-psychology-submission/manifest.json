@@ -1,0 +1,233 @@
+{
+  "id": "collabra-psychology-submission",
+  "name": {
+    "zh": "《Collabra：心理学》投稿稿",
+    "en": "Collabra: Psychology Submission"
+  },
+  "description": {
+    "zh": "适用于 Collabra: Psychology 的研究、综述、观点、评论及注册报告投稿。",
+    "en": "Research, review, perspective, commentary and registered report submissions for Collabra: Psychology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Collabra: Psychology — Submission Guidelines",
+    "url": "https://online.ucpress.edu/collabra/pages/Submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplemental material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main embeds figures and tables; upload original JPEGs separately. Title, supplement and cover export separately.",
+        "zh": "主稿图表嵌入；原始JPEG另交。题页、补材及投稿信分别导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "perspective",
+        "commentary",
+        "rr1",
+        "rr2"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research report",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "perspective": {
+          "en": "Perspective / Opinion",
+          "zh": "观点"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "rr1": {
+          "en": "Registered Report — Stage 1",
+          "zh": "注册报告第1阶段"
+        },
+        "rr2": {
+          "en": "Registered Report — Stage 2",
+          "zh": "注册报告第2阶段"
+        }
+      },
+      "description": {
+        "en": "Abstract up to 300 words without subheadings; title up to 250 characters.",
+        "zh": "非结构化摘要不超300词，题名不超250字符。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if the statement applies.",
+        "zh": "仅在此声明适用时勾选。"
+      }
+    },
+    "no_human": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No human participants",
+        "zh": "无人体参与者"
+      },
+      "description": {
+        "en": "Select only if the statement applies.",
+        "zh": "仅在此声明适用时勾选。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of the designated corresponding author.",
+        "zh": "通信作者完整邮寄地址。"
+      }
+    },
+    "supplement_file_type": {
+      "type": "string",
+      "label": {
+        "en": "Supplement file type",
+        "zh": "补材文件类型"
+      },
+      "description": {
+        "en": "For example PDF, DOCX or CSV.",
+        "zh": "例如 PDF、DOCX 或 CSV。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "sampling-plan",
+    "study-procedures",
+    "analysis-plan",
+    "interpretative-plan",
+    "outcome-neutral-criteria",
+    "study-timeline",
+    "pilot-data",
+    "protocol-deviations",
+    "post-hoc-analyses",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "contributions",
+    "contributions-blind",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplement-description",
+    "data-accessibility",
+    "data-accessibility-blind",
+    "registered-protocol",
+    "registered-protocol-blind",
+    "figure-legends",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "supplementary",
+    "audio-transcript",
+    "video-transcript",
+    "cover-letter",
+    "rr-scientific-case",
+    "rr-support-approvals",
+    "rr-timeline",
+    "rr-data-sharing",
+    "rr-registration",
+    "rr-withdrawal",
+    "rr-reviewer-suggestions",
+    "rr-archive-confirmation",
+    "rr-protocol-confirmation",
+    "rr-no-prior-data",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "contributions",
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "competing-interests",
+      "data-accessibility",
+      "registered-protocol",
+      "ai-declaration",
+      "cover-letter",
+      "rr-scientific-case",
+      "rr-support-approvals",
+      "rr-timeline",
+      "rr-data-sharing",
+      "rr-registration",
+      "rr-withdrawal",
+      "rr-reviewer-suggestions",
+      "rr-archive-confirmation",
+      "rr-protocol-confirmation",
+      "rr-no-prior-data",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

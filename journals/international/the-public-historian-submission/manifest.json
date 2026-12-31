@@ -1,0 +1,187 @@
+{
+  "id": "the-public-historian-submission",
+  "name": {
+    "en": "The Public Historian manuscript",
+    "zh": "The Public Historian 投稿稿"
+  },
+  "description": {
+    "en": "For Public Historian research articles, essays and field reports, double-spaced Chicago endnotes and separate accepted artwork.",
+    "zh": "适用于 The Public Historian 研究稿、随笔与实地报告，Chicago双倍尾注及录用分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Official Public Historian manuscript policy",
+    "url": "https://online.ucpress.edu/tph/pages/submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "biography",
+        "captions",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "biography": {
+          "en": "Contributor biography",
+          "zh": "作者简介"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main; abstract about 100 words with five keywords. Supply author biography and final image captions separately.",
+        "zh": "匿名主稿；摘要约100词、5关键词，简介及录用图题另件。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Research 10,000–12,000 words, excluding notes; essays and reports vary.",
+        "zh": "研究稿10000–12000词不含注释，其他类型篇幅另定。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "accepted"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review submission",
+          "zh": "初投稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Keep illustrations in initial manuscript; accepted manuscript marks positions and separates images and captions.",
+        "zh": "初投保正文图，录用稿保留原位提示并分离图及题注。"
+      }
+    },
+    "image_file_prefix": {
+      "type": "string",
+      "label": {
+        "en": "Image filename surname",
+        "zh": "图件文件名姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "Author surname for accepted artwork filename and matching main-text insertion marker.",
+        "zh": "录用图件文件名使用的作者姓氏，亦用于正文原位标记。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration"
+    ]
+  }
+}

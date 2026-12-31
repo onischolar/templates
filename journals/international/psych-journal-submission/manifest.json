@@ -1,0 +1,234 @@
+{
+  "id": "psych-journal-submission",
+  "name": {
+    "zh": "《心理学杂志（PsyCh Journal）》投稿稿",
+    "en": "PsyCh Journal"
+  },
+  "description": {
+    "zh": "适用于 PsyCh Journal 原创论文、综述和短篇通信，30毫米页边、双倍行距、APA 7 参考文献。",
+    "en": "Original articles, reviews and short communications for PsyCh Journal, with 30 mm margins, double spacing and APA 7 references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "PsyCh Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20460260/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title",
+        "tables",
+        "figures",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "题名页及声明",
+          "en": "Title page and declarations"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文、文末表格与图题；题页、图件及补材可单独导出。",
+        "en": "Main manuscript includes tables and figure legends after references. Separate title, artwork and supplement exports."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicting interest"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "自填声明",
+          "en": "Written statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "无冲突时选择无冲突；有冲突填对应声明。",
+        "en": "Select None only if no author has a conflict; otherwise use the written statement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短篇通信",
+          "en": "Short communication"
+        }
+      },
+      "description": {
+        "zh": "原创结构摘要、综述摘要最多300词；短篇标题60字符、摘要255字符，正文无内标题。",
+        "en": "Original structured abstract/review up to 300 words; short title 60 chars, abstract 255 chars, no internal headings."
+      },
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "consent-methods",
+    "consent-methods-blind",
+    "preregistration",
+    "preregistration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-methods",
+      "consent-methods",
+      "preregistration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_fax",
+      "correspondence_phone"
+    ]
+  },
+  "requires": "0.18.4"
+}

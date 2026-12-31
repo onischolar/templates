@@ -1,0 +1,102 @@
+{
+  "id": "augustinian-studies-submission",
+  "name": {
+    "en": "Augustinian Studies Submission",
+    "zh": "《奥古斯丁研究》投稿稿"
+  },
+  "description": {
+    "en": "Research articles with double-spaced Times New Roman text, single-spaced Chicago footnotes, and author-supplied classical citations.",
+    "zh": "适用于该刊研究文章投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/augustinian-studies-submission/references.csl",
+  "reference": {
+    "url": "https://www.pdcnet.org/augstudies/Submission-Guidelines",
+    "label": "Augustinian Studies author guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export document",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立标题页"
+        }
+      },
+      "description": {
+        "en": "Main uses page footnotes; complete checking copy adds a reference list. Confirm AI use in the separate title-page declaration.",
+        "zh": "主稿用页脚注；完整核对稿附书目。请在独立题页填写AI声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "author-contributions",
+    "figure-legends",
+    "image-credits",
+    "supplement",
+    "code",
+    "contact-details",
+    "submission-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "ai-methods",
+      "consent-participate",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-note",
+      "author-contributions",
+      "contact-details",
+      "submission-declaration"
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "id": "military-medicine-feature-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Military Medicine》原著投稿稿",
+    "en": "Military Medicine Feature Article"
+  },
+  "description": {
+    "zh": "医学研究稿，符合特定题页和结构摘要要求，独立图表及图题。",
+    "en": "Feature Article with the journal’s title-page fields, structured summary, separate tables and artwork."
+  },
+  "reference": {
+    "label": "Military Medicine — Author guidelines",
+    "url": "https://academic.oup.com/milmed/pages/general_instructions"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "prior-presentation",
+    "disclaimer",
+    "animal-ethics",
+    "institutional-clearance",
+    "clinical-trial-details",
+    "clinical-trial-details-blind",
+    "review-response",
+    "review-response-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "prior-presentation",
+      "disclaimer",
+      "animal-ethics",
+      "institutional-clearance",
+      "clinical-trial-details",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "abstract",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Structured summary"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "返修回复",
+          "en": "Reviewer response"
+        }
+      },
+      "description": {
+        "zh": "题页、结构摘要、投稿主稿、原图及可编辑表需分件；完整稿供核对。",
+        "en": "Separate title page, structured summary, main text, original artwork and editable tables; complete PDF is for review."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题不超过50字符。",
+        "en": "Running head, no more than 50 characters."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号分隔学位、军衔后缀；姓名前军衔随姓名填写。",
+        "en": "Separate degrees or rank suffixes in author order with semicolons. Prefix rank in the corresponding author name."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract words"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "body_words": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Body words"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "supplemental_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "补充表数量",
+        "en": "Supplemental tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "supplemental_figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "补充图数量",
+        "en": "Supplemental figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数",
+        "en": "References"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Pages"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写对应计数，例如 5。",
+        "en": "Enter the count, for example 5."
+      }
+    },
+    "acknowledgements_status": {
+      "type": "string",
+      "label": {
+        "zh": "致谢状态",
+        "en": "Acknowledgments status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态；也可填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态；也可填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "animal_ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "动物伦理状态",
+        "en": "Animal ethics status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态；也可填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "clearance_status": {
+      "type": "string",
+      "label": {
+        "zh": "机构审核状态",
+        "en": "Institutional clearance status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态；也可填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态；也可填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "journal-of-antitrust-enforcement-submission",
+  "name": {
+    "en": "Journal of Antitrust Enforcement manuscript",
+    "zh": "Journal of Antitrust Enforcement 投稿稿"
+  },
+  "description": {
+    "en": "Journal of Antitrust Enforcement articles with starred author and disclosure footnote, OSCOLA, JEL codes and separate tables.",
+    "zh": "Journal of Antitrust Enforcement 投稿稿，星号作者声明脚注、OSCOLA及JEL。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-antitrust-enforcement-submission/citation.csl",
+  "reference": {
+    "label": "JAE Author Guidelines",
+    "url": "https://academic.oup.com/antitrust/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Named title page with contact/disclosure footnote; anonymous main text, tables on separate pages, appendices as supporting material.",
+        "zh": "实名题页签注联系与声明；匿名正文，表格独页，附录作为补充材料。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter total word count including footnotes. English abstract ≤200 words; include keywords and JEL codes.",
+        "zh": "全文词数含脚注；英文摘要≤200词，附关键词和JEL分类号。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "One letter and two numerals per code, near the keywords.",
+        "zh": "每个代码为一字母加两数字，置关键词旁。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "default": "inline",
+      "setup": true,
+      "label": {
+        "en": "Figure placement",
+        "zh": "插图编排"
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Within manuscript",
+          "zh": "随文"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "funding-blind",
+    "acknowledgements-blind",
+    "author-note",
+    "nonfinancial-support"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "consent",
+      "author-note",
+      "nonfinancial-support"
+    ]
+  }
+}

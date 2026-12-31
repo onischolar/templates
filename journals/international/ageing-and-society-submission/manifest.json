@@ -1,0 +1,189 @@
+{
+  "id": "ageing-and-society-submission",
+  "name": {
+    "zh": "《老龄化与社会》投稿稿",
+    "en": "Ageing & Society Submission"
+  },
+  "description": {
+    "zh": "适用于 Ageing & Society 的社会老年学研究、评论及综述投稿。",
+    "en": "Social gerontology research, forum and review submissions to Ageing & Society."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ageing-and-society-submission/citation.csl",
+  "reference": {
+    "label": "Ageing & Society — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/ageing-and-society/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "author-details": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover-letter": {
+          "en": "Revision letter",
+          "zh": "修订说明"
+        }
+      },
+      "description": {
+        "en": "Main contains figures and tables on end pages; appendices belong to separate supplementary material.",
+        "zh": "主稿图表末尾各页，附录单独作为补材导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "forum",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "forum": {
+          "en": "Forum article",
+          "zh": "论坛论文"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Research usually 6,000–8,000 words excluding title page, abstract, keywords, references and supplement.",
+        "zh": "研究一般6000–8000词，不含题页、摘要、关键词、文献与补材。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通信作者完整邮寄地址。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Exclude title page, abstract, keywords, references and supplementary materials.",
+        "zh": "不含题页、摘要、关键词、文献和补材。"
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors declare no competing interests.",
+        "zh": "仅全体作者无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "ethics",
+    "ethics-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ai-writing",
+    "ai-writing-blind",
+    "data-availability",
+    "data-availability-blind",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "supplement-description",
+    "figure-legends",
+    "table-legends",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "ai-methods",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ai-writing",
+      "data-availability",
+      "cover-letter",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "virus-evolution-submission",
+  "name": {
+    "en": "Virus Evolution Manuscript Submission",
+    "zh": "《Virus Evolution》投稿稿"
+  },
+  "description": {
+    "en": "For Virus Evolution research, review, resources, reflections and letters. Initial submissions include figures and alt text; revision files separate artwork.",
+    "zh": "适用于《Virus Evolution》原著、综述、资源、评议和来信；初稿内嵌图及替代文字，返修图件独立。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Virus Evolution Author Guidelines",
+    "url": "https://academic.oup.com/ve/pages/author-guidelines"
+  },
+  "citationStyle": "oxford-journals-scimed-author-date",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "返修稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Online supplement",
+          "zh": "独立补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Initial embeds figures with Alt text; revision has captions and separate artwork. Supplement and complete copy also available.",
+        "zh": "初稿内嵌图及替代文字，返修稿留图题、图件另导；另有补材及完整核对。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors have no potential conflict of interest.",
+        "zh": "所有作者均无潜在利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "resources",
+        "reflections",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "Research Article"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "Review Article"
+        },
+        "resources": {
+          "en": "Resources",
+          "zh": "Resources"
+        },
+        "reflections": {
+          "en": "Reflections",
+          "zh": "Reflections"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "Letter to the Editor"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "All except letters require an English abstract (suggested maximum 350 words).",
+        "zh": "除来信外须英文摘要（建议不超过350词）。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Postal address of the corresponding author.",
+        "zh": "通讯作者邮寄地址。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the work received no funding.",
+        "zh": "项目无资助时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter"
+  ],
+  "requires": "0.19.0"
+}

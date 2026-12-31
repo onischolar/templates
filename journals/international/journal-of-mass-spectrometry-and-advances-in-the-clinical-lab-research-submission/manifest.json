@@ -1,0 +1,349 @@
+{
+  "id": "journal-of-mass-spectrometry-and-advances-in-the-clinical-lab-research-submission",
+  "name": {
+    "zh": "《质谱与临床实验室进展杂志》研究论文",
+    "en": "Journal of Mass Spectrometry and Advances in the Clinical Lab Research Article"
+  },
+  "description": {
+    "zh": "适用于《质谱与临床实验室进展杂志》研究论文与原创研究短报投稿版式及独立补充材料。",
+    "en": "Research articles and short reports presenting original research for Journal of Mass Spectrometry and Advances in the Clinical Lab, with separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-mass-spectrometry-and-advances-in-the-clinical-lab-research-submission/references.csl",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://jmsacl.journals.sup.org/index.php/jmsacl/guide-for-authors/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文内图表；补充材料另交。",
+        "en": "Main manuscript embeds figures and tables; supplementary material is separate."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "修订投稿信",
+          "en": "Revision cover letter"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过80字符（含空格）。",
+        "en": "Running title ≤80 characters including spaces."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者工作地址。",
+        "en": "Physical work address of the corresponding author."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Contact telephone number."
+      }
+    },
+    "equal_statement": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献",
+        "en": "Equal contribution"
+      },
+      "description": {
+        "zh": "选适用的共同贡献声明，需在作者资料中标记相应作者。",
+        "en": "Select a statement and mark the corresponding authors in the author list."
+      },
+      "default": "equal",
+      "options": [
+        "equal",
+        "first",
+        "senior",
+        "last",
+        "equal-first",
+        "equal-senior",
+        "equal-last"
+      ],
+      "optionLabels": {
+        "equal": {
+          "zh": "共同贡献",
+          "en": "Equal contribution"
+        },
+        "first": {
+          "zh": "共同第一作者",
+          "en": "Shared first authorship"
+        },
+        "senior": {
+          "zh": "共同资深作者",
+          "en": "Shared senior authorship"
+        },
+        "last": {
+          "zh": "共同末位作者",
+          "en": "Shared last authorship"
+        },
+        "equal-first": {
+          "zh": "共同贡献及第一作者",
+          "en": "Equal contribution and first authorship"
+        },
+        "equal-senior": {
+          "zh": "共同贡献及资深作者",
+          "en": "Equal contribution and senior authorship"
+        },
+        "equal-last": {
+          "zh": "共同贡献及末位作者",
+          "en": "Equal contribution and last authorship"
+        }
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "协作组",
+        "en": "Collaborative group"
+      },
+      "description": {
+        "zh": "协作研究组全名。",
+        "en": "Full name of the research consortium or group."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能声明",
+        "en": "AI use"
+      },
+      "description": {
+        "zh": "确认未用AI才选确认无。",
+        "en": "Select None only if no AI tools were used."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突才选确认无。",
+        "en": "Select None only when all authors confirm no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics status"
+      },
+      "description": {
+        "zh": "确认未用人类患者样本才选此项。",
+        "en": "Select No human samples only when confirmed."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "no-human"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "no-human": {
+          "zh": "未用人类患者样本",
+          "en": "No human patient specimens"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无财务或实物支持才选确认无。",
+        "en": "Select None only when there was no financial or in-kind support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "influence_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助影响",
+        "en": "Funding influence"
+      },
+      "description": {
+        "zh": "确认资助对研究和出版无影响时选择确认无。",
+        "en": "Select None only when funding had no influence."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abbreviations",
+    "non-specialist-summary",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "funding-blind",
+    "funder-role",
+    "funder-role-blind",
+    "group-members",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "group_author",
+      "equal_statement"
+    ],
+    "privateSlots": [
+      "ethics-methods",
+      "acknowledgements",
+      "ai-declaration",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "funding",
+      "funder-role",
+      "group-members",
+      "cover-letter"
+    ]
+  }
+}

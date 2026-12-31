@@ -1,0 +1,189 @@
+{
+  "id": "experimental-biology-and-medicine-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Experimental Biology and Medicine Original Research Submission",
+    "zh": "《Experimental Biology and Medicine》原著投稿稿"
+  },
+  "description": {
+    "en": "For Original Research, including systematic reviews, submitted to Experimental Biology and Medicine. Includes required Impact Statement and separate figure and supplementary material previews.",
+    "zh": "适用于《Experimental Biology and Medicine》原著及系统综述投稿，含影响声明、独立图件和补充材料核对稿。"
+  },
+  "reference": {
+    "label": "Experimental Biology and Medicine Author Guidelines",
+    "url": "https://www.ebm-journal.org/journals/experimental-biology-and-medicine/for-authors/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/experimental-biology-and-medicine-original-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "impact-statement",
+    "body",
+    "author-contributions",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes the title page and abstract on page 2, figure legends before references, and end tables. Export figures separately.",
+        "zh": "主稿含题页、第2页摘要、文献前图注及文末表格；图片独立导出核对。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "填写页眉短标题。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter a statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No potential conflict of interest",
+          "zh": "无"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "en": "Choose none only when this is applicable; otherwise fill the corresponding statement.",
+        "zh": "确无相关情况时选择无，否则填写对应声明。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "资助情况"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter a statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No specific grant",
+          "zh": "无"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "en": "Choose none only when this is applicable; otherwise fill the corresponding statement.",
+        "zh": "确无相关情况时选择无，否则填写对应声明。"
+      }
+    }
+  }
+}

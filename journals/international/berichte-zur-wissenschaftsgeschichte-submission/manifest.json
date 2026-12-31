@@ -1,0 +1,157 @@
+{
+  "id": "berichte-zur-wissenschaftsgeschichte-submission",
+  "name": {
+    "en": "Berichte zur Wissenschaftsgeschichte manuscript",
+    "zh": "Berichte zur Wissenschaftsgeschichte 投稿稿"
+  },
+  "description": {
+    "en": "BEWI English manuscripts with author-year footnotes, full references, English summary and separate title page, figures and tables.",
+    "zh": "BEWI 英文稿，作者年脚注、完整书目、英文Summary及独立题页和图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/berichte-zur-wissenschaftsgeschichte-submission/citation.csl",
+  "reference": {
+    "label": "BEWI Author Guidelines (English)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15222365/homepage/2031_authors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Double blind. Separate named title page with academic titles, affiliation/contact; Word/RTF and original figures/tables.",
+        "zh": "双盲；独立具名题页含学术职称、单位与联系。交Word/RTF及独立原始图表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "≤55,000 characters incl. notes/captions; Summary ≤200 words, 4–10 keywords. Cite archives, websites and personal communications as notes.",
+        "zh": "英文稿含空格/注/图题≤55000字符；Summary≤200词，4–10关键词；档案、普通网站、私信手录脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "academic-titles",
+    "title-note",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "academic-titles",
+      "title-note",
+      "ai-disclosure"
+    ]
+  }
+}

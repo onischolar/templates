@@ -1,0 +1,86 @@
+{
+  "id": "london-review-of-education-submission",
+  "name": {
+    "en": "London Review of Education Manuscript",
+    "zh": "伦敦教育评论投稿稿"
+  },
+  "description": {
+    "en": "London Review of Education manuscript with endnotes, declarations, captions and labelled alternative text.",
+    "zh": "适用于伦敦教育评论投稿稿，含尾注、声明及替代文字。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/london-review-of-education-submission/citation.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://journals.uclpress.co.uk/lre/site/author-guidelines/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-use",
+    "ai-use-blind",
+    "biography",
+    "endnotes",
+    "bibliography",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-use",
+      "biography"
+    ]
+  }
+}

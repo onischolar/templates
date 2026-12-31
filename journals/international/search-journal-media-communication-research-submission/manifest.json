@@ -1,0 +1,162 @@
+{
+  "id": "search-journal-media-communication-research-submission",
+  "name": {
+    "zh": "《媒体与传播研究》SEARCH 投稿稿",
+    "en": "SEARCH Journal of Media and Communication Research – Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SEARCH Journal of Media and Communication Research 实证研究论文投稿，APA 第6版。",
+    "en": "Empirical research submissions to SEARCH Journal of Media and Communication Research (APA 6)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/search-journal-media-communication-research-submission/citation.csl",
+  "reference": {
+    "label": "SEARCH Journal Author’s Guidelines",
+    "url": "https://fslmjournals.taylors.edu.my/wp-content/uploads/SEARCH/Documents/SEARCH-Journal-Authors-Guidelines.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿自动将表格和图题排在文末；原图可另行导出。匿名由软件开关控制。",
+        "en": "Tables and figure captions appear at the end of the main manuscript; figures export separately."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "排版样式",
+        "en": "Layout style"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "word-example"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿须知",
+          "en": "Submission guidelines"
+        },
+        "word-example": {
+          "zh": "官方 Word 示例",
+          "en": "Official Word example"
+        }
+      },
+      "description": {
+        "zh": "投稿须知为默认双倍行距 Times New Roman 12pt；Word 示例采用其题名和摘要字体。",
+        "en": "Default is the required double-spaced 12pt Times New Roman; the Word example applies its display fonts."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "单位邮寄地址",
+        "en": "Institutional postal address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of corresponding author."
+      }
+    },
+    "present_position": {
+      "type": "string",
+      "label": {
+        "zh": "现任职务",
+        "en": "Present position"
+      },
+      "description": {
+        "zh": "作者现任职务，可逐人填写。",
+        "en": "Current academic position(s) of the author(s)."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author’s phone number."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author’s fax number."
+      }
+    },
+    "reviewer_suggestions": {
+      "type": "string",
+      "label": {
+        "zh": "建议审稿人",
+        "en": "Suggested reviewers"
+      },
+      "description": {
+        "zh": "题名页中填写至少两位建议审稿人及邮寄地址、邮箱、电话、传真。",
+        "en": "Title-page list of at least two reviewers with postal address, email, phone and fax."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

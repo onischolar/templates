@@ -1,0 +1,177 @@
+{
+  "id": "historical-encounters-submission",
+  "name": {
+    "en": "Historical Encounters manuscript",
+    "zh": "Historical Encounters 投稿稿"
+  },
+  "description": {
+    "en": "Historical Encounters research articles with APA 7 references, endnotes, single-spaced text and optional appendix tables.",
+    "zh": "适用于 Historical Encounters 研究稿，APA7引文、尾注、单倍正文及可选附录表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Historical Encounters Submission Guidelines",
+    "url": "https://hej.net.au/authors/submit-guide/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Provide both blinded and full named PDF copies. Use ordinary citations to your own published work.",
+        "zh": "提交匿名与实名PDF两份，正常引用自己的已发表文献。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles 5,000–7,000 words including references; abstract ≤400 words; title ≤20 words.",
+        "zh": "原著5000–7000词含书目；摘要≤400词，题名≤20词。"
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "en": "Table placement",
+        "zh": "表格位置"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "appendix"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "In text",
+          "zh": "正文原位"
+        },
+        "appendix": {
+          "en": "Appendix after references",
+          "zh": "参考文献后附录"
+        }
+      },
+      "description": {
+        "en": "Use Appendix for a large number of tables; a small number belong in the text.",
+        "zh": "少量表格原位；大量表格选择文献后附录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface"
+    ]
+  }
+}

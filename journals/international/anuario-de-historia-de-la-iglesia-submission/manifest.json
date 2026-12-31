@@ -1,0 +1,122 @@
+{
+  "id": "anuario-de-historia-de-la-iglesia-submission",
+  "name": {
+    "en": "Anuario de Historia de la Iglesia manuscript",
+    "zh": "《教会历史年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Research and historiography articles for Anuario de Historia de la Iglesia, with bilingual summaries, continuous footnote citations and separate primary and secondary sources.",
+    "zh": "适用于《教会历史年鉴》研究及史学史论文，含西英双语摘要、连续脚注和分类参考文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anuario-de-historia-de-la-iglesia-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Anuario de Historia de la Iglesia – Instrucciones para los colaboradores",
+    "url": "https://www.unav.edu/documents/29853/0/AHIg%2BInstrucciones%2Bautores.pdf/ddd2fa6f-c7a6-172a-ccdf-a275328decd1?t=1729856909699"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "English translation when the manuscript title is in another language; up to 80 characters.",
+        "zh": "主稿题名为其他语言时填写英语译名；最多80字符。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Ten standardized English keywords when the manuscript is in another language.",
+        "zh": "主稿为其他语言时填写10个标准英语关键词。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西班牙文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Spanish translation when the manuscript title is in another language; up to 80 characters.",
+        "zh": "主稿题名为其他语言时填写西语译名；最多80字符。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西班牙文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Ten standardized Spanish keywords when the manuscript is in another language.",
+        "zh": "主稿为其他语言时填写10个标准西语关键词。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Electronic supplement / Material complementario",
+          "zh": "电子补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ai-use-blind",
+    "archival-sources",
+    "bibliography",
+    "supplement",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-use"
+    ]
+  }
+}

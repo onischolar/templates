@@ -1,0 +1,153 @@
+{
+  "id": "ieee-annals-of-the-history-of-computing-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "IEEE Annals of the History of Computing manuscript",
+    "zh": "《IEEE 计算史年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Research feature manuscripts for IEEE Annals of the History of Computing, with alphabetically numbered bibliography and separate footnotes.",
+    "zh": "适用于《IEEE 计算史年鉴》研究论文，参考文献按作者字母排序后编号并保留独立脚注。"
+  },
+  "reference": {
+    "label": "IEEE Annals of the History of Computing – Submission Guidelines",
+    "url": "https://www.computer.org/digital-library/magazines/an/cfp-ieee-annals-of-the-history-of-computing"
+  },
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-annals-of-the-history-of-computing-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正式全文",
+          "en": "Full manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplementary text"
+        }
+      },
+      "description": {
+        "en": "Submission manuscript or separate supplementary file; feature articles usually 5,000–8,000 words.",
+        "zh": "主稿或独立补充材料；研究论文通常5000–8000词。"
+      },
+      "setup": true
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "en": "Layout",
+        "zh": "排版方式"
+      },
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "magazine"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Single-column review manuscript",
+          "zh": "单栏审稿稿"
+        },
+        "magazine": {
+          "en": "Double-column article layout",
+          "zh": "双栏论文版"
+        }
+      }
+    },
+    "article_topic": {
+      "type": "string",
+      "label": {
+        "en": "Feature topic",
+        "zh": "栏目主题"
+      },
+      "default": "",
+      "description": {
+        "en": "Three- or four-word phrase reflecting the topic.",
+        "zh": "用3至4个英语词概括论文主题。"
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Discussed in manuscript",
+          "zh": "正文中讨论"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "If the appendix is not discussed in the text, submit it as supplementary material.",
+        "zh": "未在正文讨论的附录，选择独立补充材料。"
+      }
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "biography",
+    "author-biographies",
+    "author-photos",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "biography",
+      "author-biographies",
+      "author-photos"
+    ]
+  }
+}

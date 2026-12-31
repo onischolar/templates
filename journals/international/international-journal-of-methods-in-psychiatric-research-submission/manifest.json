@@ -1,0 +1,204 @@
+{
+  "id": "international-journal-of-methods-in-psychiatric-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "International Journal of Methods in Psychiatric Research Submission",
+    "zh": "《国际精神病学研究方法杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original articles and invited reviews for International Journal of Methods in Psychiatric Research, with structured abstracts and separate revision files.",
+    "zh": "适用于《国际精神病学研究方法杂志》原著、约稿综述，支持结构化摘要和修订分件。"
+  },
+  "reference": {
+    "label": "International Journal of Methods in Psychiatric Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15570657/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "credit",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter",
+      "credit"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "en": "Revision main manuscript",
+          "zh": "修订主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial manuscript with inline figures/tables; revision with separate figures and tables, complete manuscript or separate file.",
+        "zh": "初稿图表内嵌；修订稿图表另交，也可导完整稿或分件。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Invited Review",
+          "zh": "约稿综述"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original article: structured abstract ≤200 words, 3–5 keywords; invited review: abstract ≤200 words and content-appropriate headings.",
+        "zh": "原著结构化摘要≤200词，3–5个关键词；约稿综述摘要≤200词，标题依内容设置。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors declare no conflicts.",
+        "zh": "全部作者无利益冲突时勾选。"
+      }
+    },
+    "structured_abstract": {
+      "type": "boolean",
+      "label": {
+        "en": "Structured review abstract",
+        "zh": "综述结构化摘要"
+      },
+      "default": false,
+      "description": {
+        "en": "Show four labels for a structured invited-review abstract. Original articles always use the four labels when fields are filled.",
+        "zh": "约稿综述可选择四段结构。原著填写分栏时显示四项规定标签。"
+      }
+    }
+  }
+}

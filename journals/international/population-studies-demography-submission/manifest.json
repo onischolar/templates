@@ -1,0 +1,125 @@
+{
+  "id": "population-studies-demography-submission",
+  "name": {
+    "zh": "《人口研究》投稿稿",
+    "en": "Population Studies: A Journal of Demography Submission"
+  },
+  "description": {
+    "zh": "适用于 Population Studies: A Journal of Demography 的人口学研究论文及综述投稿。",
+    "en": "Research and review article submissions for Population Studies: A Journal of Demography."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/population-studies-demography-submission/citation.csl",
+  "reference": {
+    "label": "Population Studies — Instructions for Authors (Population Investigation Committee)",
+    "url": "https://www.lse.ac.uk/international-development/research/population-investigation-committee/population-studies"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "双倍行距，图表自动放在文末独立页；补材、投稿信可独立导出。",
+        "en": "Double-spaced manuscript with displays on separate end pages; export supplementary material or cover letter separately."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "最多45字符（含空格），用于页眉。",
+        "en": "Up to 45 characters including spaces, for the running heading."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "cover-letter",
+    "consent",
+    "consent-blind",
+    "notes",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "consent"
+    ]
+  }
+}

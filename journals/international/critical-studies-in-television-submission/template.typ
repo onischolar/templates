@@ -10,7 +10,7 @@
   let named=not meta.is_blind and mode in ("manuscript","complete","title","cover")
   let people=if named{meta.authors}else{()}
   set document(title:if mode=="supplement"{[Supplementary Material]}else{meta.title},author:people.map(a=>a.name))
-  set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
+  set page(paper:"us-letter",margin:(x:3cm,y:5cm),numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   let lead=15.6pt
   let paragraph-gap=15.6pt

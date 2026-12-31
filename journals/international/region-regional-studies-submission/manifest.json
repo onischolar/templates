@@ -1,0 +1,174 @@
+{
+  "id": "region-regional-studies-submission",
+  "name": {
+    "zh": "《俄罗斯、东欧与中亚区域研究》投稿稿",
+    "en": "REGION: Regional Studies of Russia, Eastern Europe, and Central Asia"
+  },
+  "description": {
+    "zh": "适用于 REGION 的研究论文、评论文章与书评投稿，采用期刊指定的芝加哥第18版脚注。",
+    "en": "Research articles, review essays and book reviews for REGION, using its Chicago 18 full-note references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/region-regional-studies-submission/citation.csl",
+  "reference": {
+    "label": "REGION – Style Sheet and Submission Guidelines",
+    "url": "https://rus.or.kr/homepage/custom/submitguide"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "review-essay",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review-essay": {
+          "zh": "评论文章",
+          "en": "Review essay"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "description": {
+        "zh": "投稿稿原位标注另交图件；图件和完整稿可单独导出。",
+        "en": "Submission manuscript marks separate photographs; figures and complete manuscript are available."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图件安排",
+        "en": "Artwork layout"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "图片另交",
+          "en": "Separate figures"
+        },
+        "inline": {
+          "zh": "随文线图",
+          "en": "Inline line drawings"
+        }
+      },
+      "description": {
+        "zh": "照片和彩色图另交；简单黑白线图可随文排。",
+        "en": "Submit photographs and colour graphics separately; simple monochrome line drawings may appear inline."
+      }
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "simple"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "simple": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "description": {
+        "zh": "多级标题用编号；单级标题可不编号。",
+        "en": "Number multi-level headings; a single heading level may be unnumbered."
+      }
+    },
+    "reviewed_books": {
+      "type": "string",
+      "label": {
+        "zh": "评介书目",
+        "en": "Books under review"
+      },
+      "description": {
+        "zh": "书评或评论文章开头完整书目信息。",
+        "en": "Full bibliographic data for the book(s) under review."
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "作者完整邮寄通讯地址。",
+        "en": "Author’s postal correspondence address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

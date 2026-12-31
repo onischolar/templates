@@ -1,0 +1,182 @@
+{
+  "id": "anuario-de-estudios-americanos-submission",
+  "name": {
+    "zh": "《美洲研究年鉴》投稿稿",
+    "en": "Anuario de Estudios Americanos – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于西班牙国家研究委员会《美洲研究年鉴》研究稿，西班牙语、英语、法语或葡萄牙语正文及双语题录。",
+    "en": "For Anuario de Estudios Americanos research articles in Spanish, English, French or Portuguese, with bilingual front matter."
+  },
+  "category": "journal",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anuario-de-estudios-americanos-submission/citation.csl",
+  "reference": {
+    "label": "Anuario de Estudios Americanos – Directrices para autores/as",
+    "url": "https://estudiosamericanos.revistas.csic.es/index.php/estudiosamericanos/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Named manuscript and anonymous PDF contain the same body and illustrations; supplementary annexes may be exported separately.",
+        "zh": "具名稿和匿名稿均含正文图表；补充附件可单独导出。"
+      },
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "es",
+        "en",
+        "fr",
+        "pt"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Document language",
+          "zh": "随文档语言"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        }
+      },
+      "description": {
+        "zh": "稿件正文语言；英语译文填对应字段。",
+        "en": "Choose the manuscript language; provide the English translation in its own fields."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "含题录、图表、注释、参考文献，9000–13000词。",
+        "en": "9,000–13,000 words including front matter, tables, figures, notes and references."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认作者无相关利益冲突后勾选。",
+        "en": "Select only after all authors confirm no relevant conflicts."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-note",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "author-contributions",
+      "author-note"
+    ]
+  },
+  "requires": "0.19.0",
+  "class": "article"
+}

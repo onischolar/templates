@@ -1,0 +1,91 @@
+{
+  "id": "international-review-of-finance-submission",
+  "name": {
+    "en": "International Review of Finance submission",
+    "zh": "《国际金融评论》投稿稿"
+  },
+  "description": {
+    "en": "International Review of Finance manuscripts with journal-specific Roman and lettered headings, author note, Harvard references and separate artwork.",
+    "zh": "适用于《国际金融评论》投稿，含罗马数字与字母标题、作者首注、该刊哈佛引文及独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-finance-submission/references.csl",
+  "reference": {
+    "label": "International Review of Finance Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682443/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "manuscript",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Review manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Separate cover page",
+          "zh": "独立封页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Abstract ≤100 words. The Introduction has no printed heading; subsequent main and subheadings use Roman numerals and letters.",
+        "zh": "摘要至多100词；引言不印标题，后续一级用罗马数字、二级用字母。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

@@ -203,7 +203,9 @@
     sect("Data availability",if named{"data-availability"}else{"data-availability-blind"})
     sect("AI use disclosure",if named{"ai-declaration"}else{"anonymous-ai-declaration"})
   }
-  if mode=="title"{title();author-block();abs();if named and has(g("word_count")){block([Word count: #g("word_count")])}}
+  if mode=="title"{title();author-block();abs();if named{if has(g("word_count")){block([Word count: #g("word_count")])}
+      if available("conflicts"){sect("Competing interests","conflicts")}else if g("no_competing_interests",d:false){block([*Competing interests:* The author(s) declare none.])}
+    }}
   else if mode=="cover"{if named{title();author-block();sect("Cover letter","cover-letter");sect("Response to reviewers","response-to-reviewers")}}
   else if mode=="supplement"{title();sect("Supplementary material","supplement");if available("supplement"){refs()}}
   else{

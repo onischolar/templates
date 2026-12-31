@@ -82,7 +82,6 @@
     }
   }
   let image-description(c)={if c==none{return ()};if c.func()==image{return (c.at("alt",default:none),)};let kids=c.at("children",default:());if c.has("body"){kids.push(c.body)};kids.map(image-description).flatten()}
-  let image-description(c)={if c==none{return ()};if c.func()==image{return (c.at("alt",default:none),)};let kids=c.at("children",default:());if c.has("body"){kids.push(c.body)};kids.map(image-description).flatten()}
   show: oni-figures.with(layout:p=>{
     if p.kind==table{
       p.words
@@ -235,7 +234,7 @@
     title-block()
     if named{identity();section("Author biography","biography")}
     abstract()
-    main-text()
+    if mode=="complete"{main-text()}else{capture(main-text())}
     section("Multimedia excerpts","multimedia")
     if named{coi();section("AI disclosure","ai-use")}
     else{coi();section("AI disclosure","ai-use-blind")}
@@ -243,6 +242,7 @@
     else if present("supplement") or present("supplementary") or present("transcripts"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
     notes()
     if mode=="complete"{refs()}else if present("bib_manual"){section("References supplied by author","bib_manual")}
+    if mode!="complete"{deferred(image,captions-only:true)}
     section("Figure captions","figure-legends")
     section("Table notes","table-legends")
     if mode=="complete" and named{section("Permissions","permissions")}

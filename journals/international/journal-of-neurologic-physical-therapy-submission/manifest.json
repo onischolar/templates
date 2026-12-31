@@ -1,0 +1,238 @@
+{
+  "id": "journal-of-neurologic-physical-therapy-submission",
+  "name": {
+    "en": "Journal of Neurologic Physical Therapy Manuscript",
+    "zh": "《神经物理治疗杂志》投稿稿"
+  },
+  "description": {
+    "en": "Initial manuscripts for research articles, systematic or scoping reviews, and case reports of neurologic physical therapy.",
+    "zh": "适用于《神经物理治疗杂志》研究论文、系统或范围综述及病例报告初稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association-10th-edition",
+  "reference": {
+    "label": "Journal of Neurologic Physical Therapy — Instructions for Authors",
+    "url": "https://journals.lww.com/jnpt/Pages/ForAuthors.aspx"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "setup": true,
+      "description": {
+        "en": "Main or complete manuscript, title page, separate figures, legends, tables, supplements or cover letter.",
+        "zh": "主稿、完整稿、题名页、图件、图题、表格、补材或投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Main text up to 3,500 words, excluding abstract, figure legends and references.",
+        "zh": "正文不超过3500词，不含摘要、图题及参考文献。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Research Article",
+      "setup": true,
+      "options": [
+        "Research Article",
+        "Systematic or Scoping Review",
+        "Case Report or Series"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "Systematic or Scoping Review": {
+          "en": "Systematic or Scoping Review",
+          "zh": "系统或范围综述"
+        },
+        "Case Report or Series": {
+          "en": "Case Report or Series",
+          "zh": "病例报告或系列"
+        }
+      },
+      "description": {
+        "en": "Research/review abstract: Background and Purpose, Methods, Results, Discussion and Conclusions; cases use their distinct headings.",
+        "zh": "研究及综述摘要用背景与目的、方法、结果、讨论与结论；病例稿用独立小标题。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Abstract word count (no more than 250).",
+        "zh": "摘要词数（不超过250）。"
+      }
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "en": "Author titles",
+        "zh": "作者职称"
+      },
+      "description": {
+        "en": "Author titles or degrees in byline order, separated with semicolons.",
+        "zh": "按作者署名顺序填写职称或学位，以分号分隔。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-description",
+    "abstract-intervention",
+    "abstract-outcomes",
+    "abstract-discussion",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation",
+    "supplement-list"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation"
+    ],
+    "privateFields": [
+      "author_titles",
+      "correspondence_fax",
+      "conflict_status"
+    ]
+  }
+}

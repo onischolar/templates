@@ -1,0 +1,181 @@
+{
+  "id": "chinese-journal-of-comparative-law-submission",
+  "name": {
+    "en": "The Chinese Journal of Comparative Law manuscript",
+    "zh": "Chinese Journal of Comparative Law 投稿稿"
+  },
+  "description": {
+    "en": "For CJCL manuscripts with a separate title page, anonymous first page, OSCOLA footnotes, and separate artwork.",
+    "zh": "适用于 CJCL 投稿，独立题页、匿名首页、OSCOLA脚注及图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-journal-of-comparative-law-submission/citation.csl",
+  "reference": {
+    "label": "Official CJCL author guidelines",
+    "url": "https://academic.oup.com/cjcl/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous first page: title, category, six alphabetical keywords, word count; abstract on page two, up to 250 words.",
+        "zh": "匿名首页题名、稿型、6个字母序关键词及字数；次页摘要≤250词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count.",
+        "zh": "稿件总字数。"
+      }
+    },
+    "article_category": {
+      "type": "string",
+      "label": {
+        "en": "Article category",
+        "zh": "稿型"
+      },
+      "default": "Research article",
+      "description": {
+        "en": "Article category selected for this submission.",
+        "zh": "填写本次投稿稿型。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title for running head.",
+        "zh": "页眉短题名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "revision-letter",
+    "related-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers",
+      "revision-letter",
+      "related-material"
+    ]
+  }
+}

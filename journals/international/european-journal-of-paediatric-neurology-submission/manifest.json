@@ -1,0 +1,262 @@
+{
+  "id": "european-journal-of-paediatric-neurology-submission",
+  "name": {
+    "en": "European Journal of Paediatric Neurology Manuscript",
+    "zh": "《欧洲儿科神经病学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research and short communications for the European Journal of Paediatric Neurology.",
+    "zh": "适用于《欧洲儿科神经病学杂志》的研究原著及短讯。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-paediatric-neurology-submission/references.csl",
+  "reference": {
+    "label": "European Journal of Paediatric Neurology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/european-journal-of-paediatric-neurology/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "setup": true,
+      "description": "Main/complete manuscript, title page, separate highlights, figures, legends, tables, graphical abstract, supplementary files or letter.",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract",
+        "highlights"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": "Main manuscript word count, if reported."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Original Article",
+      "setup": true,
+      "options": [
+        "Original Article",
+        "Short Communication"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "Short Communication": {
+          "en": "Short Communication",
+          "zh": "短讯"
+        }
+      },
+      "description": "Unstructured abstract up to 250 words and 1–7 keywords; 3–5 highlights."
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "en": "Group author",
+        "zh": "团体署名"
+      },
+      "description": {
+        "en": "A consortium or study group named in the byline.",
+        "zh": "署名的研究协作组或联盟名称。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "基金"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "funded"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无基金"
+        },
+        "funded": {
+          "en": "Funding declared",
+          "zh": "有基金"
+        }
+      },
+      "description": {
+        "en": "Select No funding only when no funding was received; otherwise complete the Funding statement.",
+        "zh": "仅在实际未获基金时选无基金，有资助时填写基金声明。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Clinical trial registry and number for the abstract when applicable.",
+        "zh": "临床试验摘要中的注册平台和登记号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Complete postal address of the corresponding author.",
+        "zh": "通讯作者完整邮寄地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-role",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "group-members",
+    "supplement",
+    "supplement-legends",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "funding-role",
+      "group-members"
+    ],
+    "privateFields": [
+      "group_author",
+      "funding_status",
+      "conflict_status",
+      "trial_registration",
+      "correspondence_address"
+    ]
+  }
+}

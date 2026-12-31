@@ -28,6 +28,27 @@
       <text variable="publisher"/>
     </group>
   </if>
+  <else-if type="paper-conference" match="all" variable="container-title">
+    <text variable="title" text-case="title"/>
+    <group delimiter=", ">
+      <names variable="editor">
+        <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", "/>
+        <label form="short" prefix=" (" suffix=")" text-case="capitalize-first"/>
+      </names>
+      <group delimiter=" ">
+        <text variable="container-title" text-case="title" font-style="italic"/>
+        <group delimiter=" " prefix="(" suffix=")">
+          <number variable="edition" form="ordinal"/>
+          <label variable="edition" form="short"/>
+        </group>
+        <text variable="page" prefix="(" suffix=")"/>
+      </group>
+    </group>
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </else-if>
   <else-if type="paper-conference speech" match="any">
     <text variable="title" text-case="title"/>
     <group delimiter=", ">

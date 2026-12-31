@@ -1,0 +1,139 @@
+{
+  "id": "industrial-law-journal-submission",
+  "name": {
+    "zh": "《劳动法杂志》投稿稿",
+    "en": "Industrial Law Journal"
+  },
+  "description": {
+    "zh": "适用于 Industrial Law Journal 的劳动法研究论文、评论、判例与立法评析，双倍行距并采用 OSCOLA 脚注。",
+    "en": "Industrial Law Journal research articles, commentaries, case and legislation notes, with double-spaced text and OSCOLA notes."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oscola",
+  "reference": {
+    "label": "Industrial Law Journal Information for Authors",
+    "url": "https://academic.oup.com/ilj/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Choose the full main manuscript, named title/contact page, complete checking copy or separate supporting file.",
+        "zh": "选择主稿、具名题页、完整核对稿或独立补材。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "commentary",
+        "case-note",
+        "legislation-note"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "case-note": {
+          "zh": "判例评析",
+          "en": "Case note"
+        },
+        "legislation-note": {
+          "zh": "立法评析",
+          "en": "Legislation note"
+        }
+      },
+      "description": {
+        "en": "Maximum including notes: article 12,000 words; commentary 6,000; case or legislation note 5,000. Article abstract ≤200 words.",
+        "zh": "含脚注：研究论文≤12000词，评论≤6000词，判例或立法评析≤5000词。研究论文摘要≤200词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

@@ -39,7 +39,7 @@
     }
   }
   let author-front()={
-    if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
+    if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:11pt,meta.title))}
     if a.len()>0{
       block(width:100%,below:8pt,a.map(x=>[#x.name#if has(x.at("degree",default:"")){[, #x.degree]}#if has(x.at("position",default:"")){[, #x.position]}#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote([#if has(x.at("note",default:"")){x.note}#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
@@ -47,27 +47,28 @@
     contact()
   }
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right)
-  set text(font:latin-serif,size:12pt,lang:"en",region:"AU",top-edge:.85em,bottom-edge:-.15em,hyphenate:false)
-  set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
+  set text(font:latin-serif,size:11pt,lang:"en",region:"AU",top-edge:1em,bottom-edge:0pt,hyphenate:false)
+  set par(leading:14.3pt,spacing:14.3pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
-  show heading:set text(size:12pt,weight:"bold")
+  show heading:set text(size:11pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:14pt,below:8.7pt,sticky:true)
-  show heading.where(level:2):set text(size:12pt,style:"italic")
+  show heading.where(level:2):set text(size:11pt,style:"italic")
   show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
   show heading.where(level:4):set text(size:10pt,weight:"regular")
+  show heading.where(level:5):set text(size:10pt,weight:"regular",style:"italic")
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[Figure])
-  show figure.caption: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
-  show figure.caption: set text(size:12pt)
+  show figure.caption: set par(first-line-indent:0pt,leading:14.3pt,spacing:14.3pt,justify:false)
+  show figure.caption: set text(size:11pt)
   show figure.caption.where(position:top): set block(sticky:true)
-  show table: set text(size:12pt)
-  show table.cell: set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt)
+  show table: set text(size:11pt)
+  show table.cell: set par(leading:14.3pt,spacing:14.3pt,first-line-indent:0pt)
   set table(inset: (x:3pt,y:3pt))
-  show footnote.entry: set text(size:8pt)
-  show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
+  show footnote.entry: set text(size:10pt)
+  show footnote.entry: set par(first-line-indent:0pt,leading:13pt)
 
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.
@@ -158,7 +159,7 @@
     counter(math.equation).update(old-e)
   }}
   let part=g("document_part",d:"main")
-  let title-line()=if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
+  let title-line()=if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:11pt,meta.title))}
   let title-page()={
     if meta.is_blind{title-line()}else{author-front()}
     if not meta.is_blind and has(g("twitter_handles")){block([Social media: #g("twitter_handles")])}
@@ -203,7 +204,7 @@
   if part in ("figures","tables","captions","supplement"){
     set footnote.entry(separator:none)
     source-art(manuscript-body());source-art(s("tables"));source-art(s("figures"));source-art(render-appendix())
-    if part=="supplement"{sec("supplementary",[Supplementary material]);bib([References],12pt,15.6pt)}
+    if part=="supplement"{sec("supplementary",[Supplementary material]);bib([References],12pt,14.3pt)}
     else{separate-art(if part=="tables"{table}else{image},legends:part=="captions");if part=="captions"{s("figure-legends")}}
     return
   }
@@ -222,7 +223,7 @@
   required([Declaration of interests],if has(s("competing-interests")){s("competing-interests")}else if not meta.is_blind and g("conflict_status")=="none"{[None declared.]})
   sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
   if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
-  bib([References],12pt,15.6pt)
+  bib([References],12pt,14.3pt)
   if part=="preview"{separate-art(table,tail:true);separate-art(image,tail:true);sec("figure-legends",[Additional figure legends]);sec("supplementary",[Supplementary material]);for (k,l) in attachments{if has(s(k)){pagebreak(weak:true);attachment(k,l)}}}
   else if has(s("supplementary")){block([Supplementary material is supplied separately.])}
 }

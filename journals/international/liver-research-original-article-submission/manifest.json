@@ -1,0 +1,191 @@
+{
+  "id": "liver-research-original-article-submission",
+  "name": {
+    "en": "Liver Research original article manuscript",
+    "zh": "《Liver Research》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Liver Research original articles with its submission author–date citations, structured abstracts, separate highlights and author contributions.",
+    "zh": "适用于《Liver Research》原创论文投稿，投稿著者年引文、结构摘要、独立亮点和贡献声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/liver-research-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Liver Research Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/liver-research/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "highlights",
+        "graphical-abstract",
+        "contributions",
+        "figures",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "contributions": {
+          "en": "Author contributions",
+          "zh": "作者贡献独件"
+        }
+      },
+      "description": {
+        "en": "Original article. Submit separate title, author contributions and 3–5 highlights (≤85 characters each); graphical abstract encouraged.",
+        "zh": "原创论文；题页、作者贡献、3–5条亮点（每条≤85字符）另交；鼓励图摘。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "abbreviations",
+    "ethics",
+    "ethics-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "highlights",
+    "graphical-abstract",
+    "figure-legends",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "ethics",
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "acknowledgements",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

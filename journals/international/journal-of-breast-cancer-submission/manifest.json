@@ -1,0 +1,263 @@
+{
+  "id": "journal-of-breast-cancer-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Breast Cancer Submission",
+    "zh": "《乳腺癌杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, review, study protocol, case report and other manuscript submissions to Journal of Breast Cancer, with separate blinded main and title-page exports.",
+    "zh": "适用于《乳腺癌杂志》原著、综述、研究方案、病例及其他稿件，支持题页和独立图表等文件。"
+  },
+  "reference": {
+    "label": "Journal of Breast Cancer Instructions for Authors (June 2023)",
+    "url": "https://ejbc.kr/index.php?body=instruction"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-breast-cancer-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "case-report",
+    "discussion",
+    "conclusions",
+    "protocol-diagram",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-for-publication",
+    "consent-for-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "consent-for-publication",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "response-to-reviewers"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "conference_presentation"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "revision": {
+          "en": "Revision main manuscript",
+          "zh": "修订主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Initial main includes end figures and tables; Revision separates them; Complete shows all. Use the anonymity switch for blind review.",
+        "zh": "初投稿主稿含文末图表，修订主稿图表另交，完整稿查看全部内容；双盲由匿名开关控制。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Running title, at most ten words.",
+        "zh": "短标题不超过10词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "special",
+        "protocol",
+        "case-report",
+        "brief",
+        "editorial",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "special": {
+          "en": "Special Article",
+          "zh": "专题"
+        },
+        "protocol": {
+          "en": "Study Protocol",
+          "zh": "研究方案"
+        },
+        "case-report": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "brief": {
+          "en": "Brief Communication",
+          "zh": "简报"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Original: structured ≤300 words; case report ≤150; protocol: purpose, methods, discussion and trial registration; editorial: no abstract.",
+        "zh": "原著结构化摘要≤300词，病例≤150词，研究方案需目的、方法、讨论与注册，社论无摘要。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "conference_presentation": {
+      "type": "string",
+      "label": {
+        "en": "Conference presentation",
+        "zh": "会议报告"
+      },
+      "default": ""
+    },
+    "trial_date": {
+      "type": "string",
+      "label": {
+        "en": "Registration date",
+        "zh": "注册日期"
+      },
+      "default": ""
+    }
+  }
+}

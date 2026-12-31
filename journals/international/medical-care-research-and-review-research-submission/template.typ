@@ -54,22 +54,28 @@
       a.name
       parbreak()
       for u in units(a) {u;parbreak()}
+      pair([Present address],a.at("present_address",default:""))
       if has(a.at("email",default:"")) {pair(if a.at("corresponding",default:false) {[Correspondence]}else{[Email]},a.email)}
       if has(a.at("orcid",default:"")) {pair([ORCID],a.orcid)}
     }
     if named {
       pair([Address],meta.at("correspondence_address",default:""))
       pair([Telephone],meta.at("correspondence_phone",default:""))
-      pair([Present address],meta.at("present_address",default:""))
+      let legacy=meta.at("present_address",default:"")
+      if has(legacy) and not authors.any(a=>a.at("present_address",default:"")==legacy) {
+        pair([Present address (author not specified)],legacy)
+      }
       field([Acknowledgments],s("acknowledgements"))
       field([Author contributions],s("author-contributions"))
       field([CRediT],s("credit"))
       heading(numbering:none)[Statements and Declarations]
       for (label,k) in (([Ethical considerations],"ethics"),([Consent to participate],"consent"),([Consent for publication],"consent-publication"),([Declaration of conflicting interest],"conflict-of-interest"),([Funding statement],"funding"),([Data availability],"data-availability")) {
         heading(level:2,numbering:none,label)
+        let status=meta.at(k + "_status",default:"unspecified")
         if has(s(k)) {s(k)}
-
-        else{[Not applicable]}
+        else if status=="not-applicable" {[Not applicable]}
+        else if status=="none" {[None declared]}
+        else {[Not supplied]}
         parbreak()
       }
       field([Declaration of AI use],s("ai-disclosure"))
@@ -145,7 +151,7 @@
     let extra=has(s("supplementary")) or has(s("supplementary-references"))
     if extra and mode!="complete" {
       heading(numbering:none)[Supplementary material]
-      [Submit supporting files separately. Select Export mode → Separate supplement.]
+      [Supplementary material is supplied separately.]
       parbreak()
     }
     refs()
@@ -153,6 +159,6 @@
       pagebreak(weak:true)
       supplement()
     }
-    if named and has(s("cover-letter")) {field([Cover letter],s("cover-letter"))}
+    if mode=="complete" and named and has(s("cover-letter")) {field([Cover letter],s("cover-letter"))}
   }
 }

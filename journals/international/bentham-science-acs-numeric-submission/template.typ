@@ -105,9 +105,10 @@
       show heading:h=>[#strong(h.body): ]
       oni-run-in-headings(s("abstract"),levels:(1,2,3,4,5))
     }
-    for (k,label) in (("abstract-objective",[Objective:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-discussion",[Discussion:]),("abstract-conclusion",[Conclusion:])) {
+    for (k,label) in (("abstract-background",[Background:]),("abstract-objective",[Objective:]),("abstract-methods",[Methods:]),("abstract-results",[Results:]),("abstract-discussion",[Discussion:]),("abstract-conclusion",[Conclusion:])) {
       if has(s(k)){block(width:100%,above:3pt,[#strong(label) #s(k)])}
     }
+    if has(g("review_registration")){block(width:100%,above:3pt,[*Registration:* #g("review_registration")])}
   }
   let supplement()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
@@ -171,7 +172,8 @@
     part("abbreviations",[List of Abbreviations])
     safe("ethics-approval",[Ethics Approval and Consent to Participate])
     safe("human-and-animal-rights",[Human and Animal Rights])
-    safe("consent",[Consent for Publication])
+    if has(s(if named{"consent"}else{"consent-blind"})){safe("consent",[Consent for Publication])}
+    else if g("consent_not_applicable",d:false){heading(numbering:none)[Consent for Publication];[Not applicable.]}
     let dk=if named{"data-availability"}else{"data-availability-blind"}
     heading(numbering:none)[Availability of Data and Materials]
     if has(s(dk)){s(dk)}
@@ -191,8 +193,8 @@
   if mode=="supplement"{title();supplement();refs();return}
   if mode=="graphical-abstract"{set page(width:17cm,height:5cm,margin:3mm,numbering:none);ga();return}
   front()
-  if not (("abstract","abstract-objective","abstract-methods","abstract-results","abstract-discussion","abstract-conclusion","body","bibliography","bib_manual","tables","figures","appendix","supplementary-information","supporting-information","supplementary","graphical-abstract","graphical-abstract-text","competing-interests","competing-interests-blind").any(k=>has(s(k)))){return}
-  if ("abstract","abstract-objective","abstract-methods","abstract-results","abstract-discussion","abstract-conclusion").any(k=>has(s(k))) or meta.keywords_list.len()>0{
+  if not (has(g("review_registration")) or ("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-discussion","abstract-conclusion","body","bibliography","bib_manual","tables","figures","appendix","supplementary-information","supporting-information","supplementary","graphical-abstract","graphical-abstract-text","competing-interests","competing-interests-blind").any(k=>has(s(k)))){return}
+  if has(g("review_registration")) or ("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-discussion","abstract-conclusion").any(k=>has(s(k))) or meta.keywords_list.len()>0{
     pagebreak(weak:true)
     heading(numbering:none)[Abstract]
     abstract-content()

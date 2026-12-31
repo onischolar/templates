@@ -5,8 +5,8 @@
     "en": "International Review of Applied Linguistics in Language Teaching (IRAL) manuscript"
   },
   "description": {
-    "en": "IRAL and Linguistic Typology research manuscripts using Mouton references, journal-specific artwork and title-page profiles.",
-    "zh": "适用于IRAL和Linguistic Typology研究论文，Mouton引文及各刊图表、题页版式。"
+    "en": "IRAL and Mouton linguistics manuscripts with journal-specific artwork and title-page profiles.",
+    "zh": "适用于 IRAL 及 Mouton 语言学稿，各刊图表与题页格式。"
   },
   "category": "journal",
   "class": "article",
@@ -25,8 +25,8 @@
       },
       "default": "submission",
       "description": {
-        "en": "Choose manuscript, title, declarations, artwork or supplements. Linguistic Typology retains artwork inline and also exports it separately.",
-        "zh": "可导出正文、题页、声明、图表及补材。Linguistic Typology 图表随文并可另导。"
+        "en": "Choose manuscript, title, declarations, artwork or supplements. Inline-artwork profile also exports figures and tables separately.",
+        "zh": "可导出正文、题页、声明、图表及补材；随文图表版亦可独立导出。"
       },
       "options": [
         "submission",
@@ -37,7 +37,8 @@
         "supplement",
         "complete",
         "figures",
-        "tables"
+        "tables",
+        "response"
       ],
       "optionLabels": {
         "submission": {
@@ -75,6 +76,10 @@
         "tables": {
           "en": "Separate tables",
           "zh": "独立表格"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
         }
       },
       "setup": true
@@ -87,8 +92,8 @@
       },
       "default": "",
       "description": {
-        "en": "IRAL ≤40 characters; Linguistic Typology ≤50, including spaces.",
-        "zh": "IRAL≤40字符；Linguistic Typology≤50，均含空格。"
+        "en": "IRAL and JHSL ≤40 characters; LT and Vanguard ≤50; other journals if requested.",
+        "zh": "IRAL与JHSL≤40字符；LT及Vanguard≤50；其他按需。"
       }
     },
     "word_count": {
@@ -99,8 +104,8 @@
       },
       "default": "",
       "description": {
-        "en": "IRAL excludes title, abstract, art, refs, abbreviations, appendix and supplement. LT ≤15,000 including examples, tables and references.",
-        "zh": "IRAL不含题页、摘要、图表、书目、缩略语、附录和补材；LT≤15000词，含例句、表与参考文献。"
+        "en": "JHSL ≤12,000 words; Vanguard 3,000–4,000 excluding front/back matter; LT ≤15,000 incl examples/tables/refs; others by editor.",
+        "zh": "JHSL≤12000词；Vanguard3000–4000词不含题摘参考附录补材；LT≤15000词含例句表书目。"
       }
     },
     "table_count": {
@@ -206,7 +211,10 @@
       "default": "iral",
       "options": [
         "iral",
-        "linguistic-typology"
+        "linguistic-typology",
+        "linguistics",
+        "linguistics-vanguard",
+        "journal-of-historical-sociolinguistics"
       ],
       "optionLabels": {
         "iral": {
@@ -214,13 +222,25 @@
           "zh": "IRAL"
         },
         "linguistic-typology": {
-          "en": "Linguistic Typology",
-          "zh": "Linguistic Typology"
+          "en": "Inline artwork (LT/STUF/TLR)",
+          "zh": "随文图表（LT/STUF/TLR）"
+        },
+        "linguistics": {
+          "en": "Linguistics",
+          "zh": "Linguistics"
+        },
+        "linguistics-vanguard": {
+          "en": "Linguistics Vanguard",
+          "zh": "Linguistics Vanguard"
+        },
+        "journal-of-historical-sociolinguistics": {
+          "en": "Journal of Historical Sociolinguistics",
+          "zh": "历史社会语言学学刊"
         }
       },
       "description": {
-        "en": "Linguistic Typology uses inline artwork, authors’ IPA names and Ethics/AI statements in the Methods section.",
-        "zh": "Linguistic Typology 图表随文、作者姓名国际音标、伦理及AI方法说明。"
+        "en": "LT/STUF/TLR: inline art; Linguistics: title-page ACK/contributions; JHSL: title-page COI/contributions; Vanguard: end artwork.",
+        "zh": "LT/STUF/TLR随文图表；Linguistics题页致谢/贡献；JHSL题页冲突/贡献；Vanguard文末表图。"
       },
       "setup": true
     }
@@ -262,7 +282,8 @@
     "author-note",
     "author-ipa",
     "ai-methods",
-    "ai-methods-blind"
+    "ai-methods-blind",
+    "reviewer-response"
   ],
   "review": {
     "privateSlots": [

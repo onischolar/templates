@@ -1,0 +1,153 @@
+{
+  "id": "cambridge-quarterly-of-healthcare-ethics-submission",
+  "name": {
+    "en": "Cambridge Quarterly of Healthcare Ethics Submission",
+    "zh": "《剑桥医疗伦理季刊》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, brief reports and case reports for Cambridge Quarterly of Healthcare Ethics with numbered reference notes.",
+    "zh": "适用于《剑桥医疗伦理季刊》研究论文、简报和病例报告，采用连续编号参考注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-quarterly-of-healthcare-ethics-submission/citation.csl",
+  "reference": {
+    "label": "Cambridge Quarterly of Healthcare Ethics: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/cambridge-quarterly-of-healthcare-ethics/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "contributors",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "contributors": {
+          "en": "Contributors",
+          "zh": "作者简介"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes numbered reference notes, figures and tables. Contributors and cover letter are separate exports.",
+        "zh": "主稿含编号参考注及图表，作者简介与投稿信可另导。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title of up to 45 characters.",
+        "zh": "短题名最多45字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter manuscript word count including endnotes; the last published detailed guide recommends 5,000 words.",
+        "zh": "填写含尾注的总词数，最近完整纸版指南建议不超过5000词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Brief Report",
+        "Case Report",
+        "Book Review"
+      ],
+      "setup": true
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors have confirmed they have no conflicts of interest.",
+        "zh": "全体作者确认无利益冲突时选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "biography",
+    "contact-details",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "biography",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

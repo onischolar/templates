@@ -52,12 +52,20 @@
     title-line()
     if named {
       let degrees=g("author_degrees").split(";")
-      for (i,a) in authors.enumerate() {
+      let author-entry(i,a)={
         [#a.name#if has(degrees.at(i,default:"")) {[, #degrees.at(i)]}#if units(a).len()>0 {super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}]
         parbreak()
       }
+      if authors.len()>7 {
+        heading(numbering:none)[Byline]
+        for (i,a) in authors.slice(0,7).enumerate() {author-entry(i,a)}
+        heading(numbering:none)[Authors Section]
+      }
+      for (i,a) in authors.enumerate() {author-entry(i,a)}
       for (i,u) in orgs.enumerate() { [#super(str(i+1)) #u];parbreak() }
-      for a in authors.filter(a=>a.at("corresponding",default:false)) {
+      let corresponding=authors.filter(a=>a.at("corresponding",default:false))
+      if corresponding.len()==0 {let eligible=authors.filter(a=>has(a.at("email",default:"")));corresponding=if eligible.len()>0 {(eligible.first(),)} else {()}}
+      for a in corresponding {
         pair([Corresponding author],a.name)
         pair([E-mail],a.at("email",default:""))
         pair([Postal address],a.at("address",default:""))
@@ -66,6 +74,7 @@
       for (label,key) in (([Acknowledgments],"acknowledgements"),([Author contributions],"author-contributions"),([Funding],"funding"),) {field(label,s(key))}
       if mode=="title-page" {for (label,key) in (([Ethics approval],"ethics"),([Informed consent],"consent"),([Data availability],"data-availability")) {field(label,s(key))}}
       field([Competing interests],s("competing-interests"))
+      if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
     }
   }
   let abstract-block()={

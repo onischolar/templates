@@ -1,0 +1,162 @@
+{
+  "id": "rhetorica-submission",
+  "name": {
+    "en": "Rhetorica manuscript",
+    "zh": "Rhetorica 投稿稿"
+  },
+  "description": {
+    "en": "For Rhetorica articles, double-spaced Chicago-derived endnotes and marked manuscript heading levels.",
+    "zh": "适用于 Rhetorica 投稿，双倍行距、Chicago专用尾注及标题级别标记。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rhetorica-submission/citation.csl",
+  "reference": {
+    "label": "Official Hopkins Press Rhetorica guidelines",
+    "url": "https://press.jhu.edu/journals/rhetorica"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure proofs",
+          "zh": "图件核对"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main, separate title page, abstract about 100 words; keep author identities and self-citations anonymous.",
+        "zh": "匿名主稿、独立题名页，摘要约100词；作者身份及自引需匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Usually 8,000–12,000 words including endnotes.",
+        "zh": "通常8000–12000词含尾注。"
+      }
+    },
+    "acknowledgment_placeholder": {
+      "type": "boolean",
+      "label": {
+        "en": "Acknowledgment placeholder",
+        "zh": "致谢匿名占位"
+      },
+      "default": false,
+      "description": {
+        "en": "When acknowledgments would reveal identity, insert a neutral numbered endnote in the anonymous manuscript.",
+        "zh": "致谢会透露身份时，在匿名主稿设中性编号尾注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

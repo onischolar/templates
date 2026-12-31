@@ -3113,47 +3113,17 @@
   <macro name="source-publication-publisher">
     <group delimiter=" ">
       <choose>
-        <if match="any" type="book chapter classic collection entry entry-dictionary entry-encyclopedia interview manuscript musical_score pamphlet paper-conference performance report">
-          <group delimiter=": ">
-            <choose>
-              <if variable="publisher-place">
-                <text variable="publisher-place"/>
-              </if>
-              <else-if type="report">
-                <text variable="publisher"/>
-              </else-if>
-              <else-if match="any" type="classic entry entry-dictionary entry-encyclopedia interview manuscript personal_communication" variable="original-publisher-place"/>
-              <else>
-                <text form="short" term="no-place"/>
-              </else>
-            </choose>
-            <!-- <text variable="publisher"/> -->
-          </group>
-        </if>
-        <else>
-          <text variable="publisher"/>
-        </else>
+        <if type="book chapter collection pamphlet paper-conference report" match="any"><text variable="publisher"/></if>
+        <else-if type="classic entry entry-dictionary entry-encyclopedia interview manuscript musical_score performance" match="any">
+          <choose><if variable="publisher"><text variable="publisher"/></if><else><text variable="publisher-place"/></else></choose>
+        </else-if>
+        <else><text variable="publisher"/></else>
       </choose>
-      <choose>
-        <if type="song">
-          <!-- Album catalogue number follows label name (NHR 18.7.2; cf. CMOS18 14.163-164) -->
-          <text variable="number"/>
-        </if>
-      </choose>
+      <choose><if type="song"><text variable="number"/></if></choose>
     </group>
   </macro>
   <macro name="source-publication-publisher-original">
-    <choose>
-      <if match="any" type="book chapter classic entry entry-dictionary entry-encyclopedia interview musical_score pamphlet paper-conference report">
-        <group delimiter=": ">
-          <text variable="original-publisher-place"/>
-          <!-- <text variable="original-publisher"/> -->
-        </group>
-      </if>
-      <else>
-        <text variable="original-publisher"/>
-      </else>
-    </choose>
+    <choose><if variable="original-publisher"><text variable="original-publisher"/></if><else><text variable="original-publisher-place"/></else></choose>
   </macro>
   <!-- 4.6. Date -->
   <macro name="source-date">

@@ -53,7 +53,7 @@
       set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
       if has(g("short_title")){block([Running title: #g("short_title")])}
       for a in people{
-        block(width:100%,sticky:true,strong(a.name))
+        block(width:100%,sticky:true,[#strong(a.name)#if has(a.at("present_address",default:"")){footnote(numbering:"*",[Present address: #a.present_address])}])
         let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
         if units.len()>0{block(units.join("; "))}
         for (lab,v) in (("Address",a.at("address",default:"")),("Email",a.at("email",default:"")),("ORCID",a.at("orcid",default:""))){
@@ -210,6 +210,10 @@
       }
       refs()
       render-displays(image,legends:true)
+    }
+    if meta.is_blind{
+      sect("Data, materials and code availability","data-availability-blind")
+      sect("Ethics approval","ethics-blind")
     }
     if mode=="complete"{
       appendix()

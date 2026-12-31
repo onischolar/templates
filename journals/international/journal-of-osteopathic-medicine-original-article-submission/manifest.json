@@ -1,0 +1,289 @@
+{
+  "id": "journal-of-osteopathic-medicine-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Osteopathic Medicine》原著投稿稿",
+    "en": "Journal of Osteopathic Medicine Original Article"
+  },
+  "description": {
+    "zh": "普通原著投稿稿，五段结构摘要、独立题页、伦理法律声明与独立图表。",
+    "en": "Original Article with five-part abstract, separate title page, ethical and legal declarations, and original artwork."
+  },
+  "reference": {
+    "label": "Journal of Osteopathic Medicine — Instructions for authors",
+    "url": "https://www.degruyterbrill.com/de/publication/journal_key/JOM/downloadAsset/JOM_Instructions%20for%20authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-osteopathic-medicine-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-context",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "universal-trial-number",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ai-method",
+    "ai-method-blind",
+    "participant-compensation",
+    "participant-compensation-blind",
+    "funding-blind",
+    "cover-letter",
+    "author-footnotes",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "clinical-registration",
+      "universal-trial-number",
+      "ai-disclosure",
+      "ai-method",
+      "participant-compensation",
+      "cover-letter",
+      "author-footnotes",
+      "reporting-checklist",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "declarations",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "伦理法律声明核对",
+          "en": "Ethical and Legal Declarations proof"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "description": {
+        "zh": "具名题页、主稿、图表、声明及补材可独立；声明需填官方文档。",
+        "en": "Separate title page, main text, displays and declaration proof; complete the official declarations document for submission."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短题不超过75字符。",
+        "en": "Running head no more than 75 characters."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "domain": {
+      "type": "string",
+      "label": {
+        "zh": "文章领域",
+        "en": "Article domain"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料或核对后的计数。",
+        "en": "Provide actual information or the verified count."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料或核对后的计数。",
+        "en": "Provide actual information or the verified count."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料或核对后的计数。",
+        "en": "Provide actual information or the verified count."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图件数",
+        "en": "Figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料或核对后的计数。",
+        "en": "Provide actual information or the verified count."
+      }
+    },
+    "supplement_count": {
+      "type": "string",
+      "label": {
+        "zh": "补材数",
+        "en": "Supporting materials count"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料或核对后的计数。",
+        "en": "Provide actual information or the verified count."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "仅确实没有资助时选择。",
+        "en": "Select None only when no funding was received."
+      }
+    }
+  }
+}

@@ -234,9 +234,9 @@
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
   else{
     title-block()
-    if named and (people.len()>0 or present("biography")){identity();if mode=="complete"{section("Author biography","biography")}}
+    if named and (people.len()>0 or present("biography")){identity();section("Author biography","biography")}
     if mode=="complete"{abstract()}else if present("abstract"){notice("Abstract supplied separately in the submission system.","摘要随投稿系统另填。","摘要隨投稿系統另填。")}
-    if mode=="complete" or g("figure_placement",d:"inline")=="inline"{main-text()}else{capture(main-text(),tables:true)}
+    if mode=="complete" or g("figure_placement",d:"separate")=="inline"{main-text()}else{capture(main-text(),tables:true)}
     section("Multimedia excerpts","multimedia")
     if named{coi();section("AI disclosure","ai-use");if mode!="complete" and (present("acknowledgements") or present("funding")){notice("Acknowledgments and named funding are supplied separately.","致谢与具名资助另交。","致謝與具名資助另交。")}}
     else{coi();section("AI disclosure","ai-use-blind")}

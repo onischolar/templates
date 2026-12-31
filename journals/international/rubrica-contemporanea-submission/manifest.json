@@ -1,0 +1,167 @@
+{
+  "id": "rubrica-contemporanea-submission",
+  "name": {
+    "en": "Rubrica Contemporanea manuscript",
+    "zh": "Rubrica Contemporanea 投稿稿"
+  },
+  "description": {
+    "en": "Rubrica Contemporanea Spanish-language research articles, with bilingual abstracts, native footnotes and embedded artwork.",
+    "zh": "适用于 Rubrica Contemporanea 西语研究论文，双语摘要、脚注及原位图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rubrica-contemporanea-submission/citation.csl",
+  "reference": {
+    "label": "Rubrica Directrices para autores",
+    "url": "https://revistes.uab.cat/rubrica/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Separate author note with contacts, position, CRediT and up to 5 recent works; order equal authors alphabetically by surname.",
+        "zh": "作者资料另交，含联系、职务、贡献及近10年5成果；同等作者按姓字母序。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "9,000–11,000 words including notes, tables and appendices. Spanish/English abstracts ≤1,200 characters, up to 6 keywords each.",
+        "zh": "含注表附录9000–11000词，西/英摘要≤1200字符、各≤6关键词。"
+      }
+    },
+    "keywords_en": {
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "en": "Up to six English keywords.",
+        "zh": "最多6个英文关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "author-contributions",
+    "publications"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "author-contributions",
+      "publications"
+    ]
+  }
+}

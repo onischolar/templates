@@ -1,0 +1,217 @@
+{
+  "id": "jdr-clinical-and-translational-research-original-report-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《JDR Clinical & Translational Research》原著投稿稿",
+    "en": "JDR Clinical & Translational Research Original Report"
+  },
+  "description": {
+    "zh": "原著报告投稿稿，含知识传播声明、结构摘要和独立图表及附录。",
+    "en": "Original Reports with a knowledge transfer statement, structured abstract, named title page and separate artwork and appendix."
+  },
+  "reference": {
+    "label": "IADR — Instructions for Manuscript Submission",
+    "url": "https://www.iadr.org/media/4192"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jdr-clinical-and-translational-research-original-report-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "knowledge-transfer",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "graphical-abstract",
+    "cover-letter",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "clinical-registration",
+      "ai-disclosure",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "原著主稿含题页、正文及表图题，图表原件和附录另交。",
+        "en": "Main includes title, article and display captions; original artwork and a single supplemental appendix are supplied separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过300词。",
+        "en": "Original Report: no more than 300 words."
+      }
+    },
+    "total_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总字数",
+        "en": "Total word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "从摘要至致谢的总字数。",
+        "en": "Count from Abstract through Acknowledgments."
+      }
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表总数",
+        "en": "Figure and table count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原著图表合计不超过5。",
+        "en": "Original Reports: maximum five figures and tables combined."
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献数",
+        "en": "Reference count"
+      },
+      "default": "",
+      "description": {
+        "zh": "原著不超过40条。",
+        "en": "Original Reports: maximum 40 references."
+      }
+    }
+  }
+}

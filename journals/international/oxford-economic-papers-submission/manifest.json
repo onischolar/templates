@@ -1,0 +1,114 @@
+{
+  "id": "oxford-economic-papers-submission",
+  "name": {
+    "en": "Oxford Economic Papers submission",
+    "zh": "《牛津经济论文》投稿稿"
+  },
+  "description": {
+    "en": "Research and survey manuscript for Oxford Economic Papers, with author details, JEL codes, Funding, Acknowledgements and separate supplementary material.",
+    "zh": "适用于《牛津经济论文》研究与综述投稿，含署名信息、JEL代码、基金、致谢及独立补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oxford-economic-papers-submission/oep-author-date.csl",
+  "reference": {
+    "label": "Oxford Economic Papers Information for Authors",
+    "url": "https://academic.oup.com/oep/pages/General_Instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤150 words. Online-only supplementary material must accompany the manuscript separately.",
+        "zh": "摘要不超过150词；在线补材须随主稿另行提交。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL代码"
+      },
+      "default": "",
+      "description": {
+        "en": "Classification codes, e.g. D74; F51.",
+        "zh": "例如 D74；F51。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-note",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "author-note",
+      "contact-details",
+      "present-address",
+      "cover-letter"
+    ]
+  }
+}

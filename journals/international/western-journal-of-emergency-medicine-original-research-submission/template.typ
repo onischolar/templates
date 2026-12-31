@@ -228,7 +228,11 @@
     refs()
     field([Figure legends],s("figure-legends"))
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"));field([Prior presentation],s("presentation"));field([AI use in cover letter],s("ai-cover"))}}
-    else if has(s("appendix")) or has(s("supplementary")) or has(s("reporting-checklist")){[Appendices and reporting checklists are supplied separately. Choose Supplementary material.];parbreak()}
+    else if has(s("appendix")) or has(s("supplementary")) or has(s("reporting-checklist")){
+      [Supplementary materials included in the body of the main manuscript for ease of peer review, as per the Instructions for Authors.]
+      parbreak()
+      supplement()
+    }
     if mode=="main" and named{if authors.len()>0 or has(s("first-author-contact")) or has(s("presentation")){[Author details and presentation information are supplied in the Title page export.];parbreak()}
       if has(s("cover-letter")) or has(s("society-membership")) or has(s("ai-cover")){[Cover letter information is supplied in the Cover letter export.];parbreak()}}
   }

@@ -1,0 +1,252 @@
+{
+  "id": "medical-physics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《医学物理学》投稿稿",
+    "en": "Medical Physics Submission"
+  },
+  "description": {
+    "zh": "适用于AAPM Medical Physics研究论文、技术报告、数据集论文、综述和其他稿型。",
+    "en": "Research articles, technical notes, dataset articles, reviews and other Medical Physics submissions."
+  },
+  "reference": {
+    "label": "Medical Physics Author Guidelines",
+    "url": "https://aapm.onlinelibrary.wiley.com/hub/journal/24734209/about/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-physics-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "reporting-compliance",
+    "consent-publication",
+    "consent-publication-blind",
+    "abstract-purpose",
+    "abstract-acquisition",
+    "abstract-data-format",
+    "abstract-applications",
+    "abbreviations",
+    "data-format",
+    "potential-applications"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "具名题页另导，匿名主稿不含作者资料；附录留在主稿、支持材料另交。",
+        "en": "Export the named title page separately; anonymize the main manuscript. Appendices stay in the article; supporting files separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "technical",
+        "dataset",
+        "review",
+        "special",
+        "aapm",
+        "debate",
+        "erratum"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "technical": {
+          "en": "Technical Note",
+          "zh": "技术报告"
+        },
+        "dataset": {
+          "en": "Dataset Article",
+          "zh": "数据集论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "special": {
+          "en": "Special Report",
+          "zh": "专题报告"
+        },
+        "aapm": {
+          "en": "AAPM Scientific Report",
+          "zh": "AAPM科学报告"
+        },
+        "debate": {
+          "en": "Point/Counterpoint",
+          "zh": "观点交锋"
+        },
+        "erratum": {
+          "en": "Erratum",
+          "zh": "勘误"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "研究论文500词、技术报告300词五段摘要；数据集论文300词四段摘要。",
+        "en": "Research abstracts ≤500 words, Technical Notes ≤300, both five-part; Dataset abstracts ≤300, four-part."
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "按须知选择11或12 pt无衬线字体。",
+        "en": "Choose 11 or 12 pt sans serif, as allowed by the journal."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿要求连续行号。",
+        "en": "Continuous line numbering is required for submission."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认无利益冲突",
+        "en": "Confirm no conflicts"
+      },
+      "default": false,
+      "description": {
+        "zh": "所有作者确认无相关利益冲突时勾选。",
+        "en": "Select only if all authors have confirmed no relevant conflicts of interest."
+      }
+    }
+  }
+}

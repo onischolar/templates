@@ -1,0 +1,153 @@
+{
+  "id": "alberta-law-review-submission",
+  "name": {
+    "en": "Alberta Law Review manuscript",
+    "zh": "Alberta Law Review 投稿稿"
+  },
+  "description": {
+    "en": "Alberta Law Review articles, case comments and reviews, 12 pt single-spaced manuscript with McGill 10 legal footnotes and inline artwork.",
+    "zh": "Alberta Law Review 论文、案例评注和书评，12pt单倍稿、McGill10脚注及随文图表。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/alberta-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Alberta Law Review submission guidelines",
+    "url": "https://albertalawreview.com/index.php/ALR/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "cover",
+        "cv",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "cv": {
+          "en": "Curriculum vitae",
+          "zh": "个人履历"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Word submission; include an accurate exclusive-submission confirmation in cover letter. Remove identities for peer review.",
+        "zh": "Word投稿；投稿信真实确认独占投稿。送审时去除身份。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Articles ≤20,000 words; case comments ≤15,000; book reviews ≤5,000.",
+        "zh": "论文≤20000词、案例评注≤15000、书评≤5000。"
+      },
+      "default": ""
+    },
+    "contents": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Table of contents",
+        "zh": "目录"
+      },
+      "description": {
+        "en": "Optional for long articles; appears in published articles.",
+        "zh": "长论文选用；成刊有目录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "curriculum-vitae",
+    "tables",
+    "figures",
+    "response-to-reviewers",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "submission-confirmation",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "cover-letter",
+      "curriculum-vitae",
+      "response-to-reviewers",
+      "data-restriction",
+      "submission-confirmation"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

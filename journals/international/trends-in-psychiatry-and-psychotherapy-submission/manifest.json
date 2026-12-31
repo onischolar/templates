@@ -1,0 +1,330 @@
+{
+  "id": "trends-in-psychiatry-and-psychotherapy-submission",
+  "name": {
+    "zh": "《精神病学与心理治疗趋势》投稿稿",
+    "en": "Trends in Psychiatry and Psychotherapy Submission"
+  },
+  "description": {
+    "zh": "适用于 Trends in Psychiatry and Psychotherapy 的原创研究、综述、趋势文章、简报及致编辑信投稿。",
+    "en": "Research, review, Trends articles, brief communications and letters for Trends in Psychiatry and Psychotherapy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/trends-in-psychiatry-and-psychotherapy-submission/citation.csl",
+  "reference": {
+    "label": "Trends in Psychiatry and Psychotherapy — Guidelines and Policies",
+    "url": "https://trends.org.br/instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "图说明",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "主稿保留表格，图题另页；题页、图文件、投稿信、审稿回复与补材可分别导出。",
+        "en": "Main retains tables and separate-page figure legends; title, illustrations, cover letter, response and supplement export separately."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Choose only if all authors declare no competing interests.",
+        "zh": "仅全体作者确认无利益冲突时勾选。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "trends",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Communication",
+          "zh": "简报"
+        },
+        "trends": {
+          "en": "Trends",
+          "zh": "趋势文章"
+        },
+        "letter": {
+          "en": "Letter to the Editors",
+          "zh": "致编辑信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "zh": "原创/综述结构摘要≤250词，简报≤200词；趋势文章单段≤250词；致编辑信≤500正文词。",
+        "en": "Structured abstracts: original/review ≤250 words, brief ≤200; Trends unstructured ≤250; letter ≤500 main-text words."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "zh": "短标题不超过50个字符。",
+        "en": "Running title of no more than 50 characters."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无经费资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the authors confirm no research grant.",
+        "zh": "全体作者确认无研究资助时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "不含摘要、致谢、表格、图题和参考文献。",
+        "en": "Count words excluding abstract, acknowledgments, tables, figure legends and references."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数量",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "稿件包含的表数量。",
+        "en": "Number of tables."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数量",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "稿件包含的图数量。",
+        "en": "Number of figures."
+      }
+    },
+    "literature_review_date": {
+      "type": "string",
+      "label": {
+        "zh": "最后检索日期",
+        "en": "Last literature review date"
+      },
+      "description": {
+        "zh": "最近一次文献检索日期，例如 2026-09-30。",
+        "en": "Date of the last literature review, e.g. 2026-09-30."
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Palavras-chave"
+      },
+      "description": {
+        "zh": "巴西葡语 DeCS 关键词，以分号隔开。",
+        "en": "Brazilian Portuguese DeCS keywords separated by semicolons."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整联系方式。",
+        "en": "Corresponding author’s full contact detail."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者完整联系方式。",
+        "en": "Corresponding author’s full contact detail."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "通讯作者完整联系方式。",
+        "en": "Corresponding author’s full contact detail."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "funding-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "cover-letter",
+    "abbreviations",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "permissions",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-pt",
+    "abstract-pt-objective",
+    "abstract-pt-methods",
+    "abstract-pt-results",
+    "abstract-pt-conclusion",
+    "support-role",
+    "previous-presentation",
+    "conflict-per-author",
+    "conflict-per-author-blind",
+    "reviewer-response",
+    "statistical-methods"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "permissions",
+      "trial-registration",
+      "support-role",
+      "previous-presentation",
+      "conflict-per-author"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

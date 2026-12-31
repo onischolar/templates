@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-economics-and-management-strategy-submission",
+  "name": {
+    "en": "Journal of Economics & Management Strategy submission",
+    "zh": "《经济学与管理战略杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Economics & Management Strategy, for free-format research and invited reviews, including the separate title page and artwork files.",
+    "zh": "适用于《经济学与管理战略杂志》研究论文、特邀综述及自由格式投稿，支持独立题页和图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Economics & Management Strategy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15309134/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables",
+        "appendix",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main includes author details unless blind review is on. Separate appendices, supporting materials, cover letter and graphical abstract.",
+        "zh": "默认主稿包含作者信息（匿名时隐藏）；题页、附录、补材、图文摘要和投稿信可单独导出。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures",
+        "zh": "图件"
+      },
+      "setup": true,
+      "default": "in-manuscript",
+      "options": [
+        "in-manuscript",
+        "separate"
+      ],
+      "optionLabels": {
+        "in-manuscript": {
+          "en": "Figures after references",
+          "zh": "文末图件"
+        },
+        "separate": {
+          "en": "Separate figures",
+          "zh": "图件另交"
+        }
+      },
+      "description": {
+        "en": "Tables follow references; figures can be placed after tables or exported separately.",
+        "zh": "表格置于参考文献后；图件可随文末表格排版或另交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "plain-language-summary",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "permissions",
+    "consent",
+    "trial-registration",
+    "data-availability-blind",
+    "irb-statement",
+    "irb-blind",
+    "ai-declaration-blind",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "permissions",
+      "consent",
+      "trial-registration",
+      "irb-statement",
+      "cover-letter"
+    ]
+  }
+}

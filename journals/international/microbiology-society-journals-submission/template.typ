@@ -14,6 +14,7 @@
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let named = not meta.is_blind
+  let jgv = get("journal_profile", default: "general") == "jgv"
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -161,7 +162,7 @@
     }
     if named {
       set par(first-line-indent: 0pt, justify: false)
-      field("journal_name", "Journal:")
+      if jgv and not filled(get("journal_name")) {[*Journal:* Journal of General Virology];parbreak()} else {field("journal_name", "Journal:")}
       field("correspondence_address", "Correspondence address:")
       field("orcid_list", "Author ORCIDs:")
       if has("correspondence") {slot("correspondence"); parbreak()}
@@ -189,12 +190,29 @@
       if has("body") {slot("body");parbreak()}
       part("discussion", "Discussion")
       part("conclusion", "Conclusion")
-      if named {part("funding", "Funding")}
+      if jgv {
+        heading(numbering: none)[Funding]
+        let v=slot(if named {"funding"} else {"funding-blind"})
+        if filled(v) {v;parbreak()} else if get("jgv_no_funding",default:false) {[This research received no specific grant from any funding agency.];parbreak()}
+      } else if named {part("funding", "Funding")}
       if named {part("acknowledgements", "Acknowledgements")}
       if named {part("author-contributions", "Author contributions")}
-      if named {part("competing-interests", "Conflict of interest")}
+      if jgv {
+        heading(numbering: none)[Conflict of interest]
+        let v=slot(if named {"competing-interests"} else {"competing-interests-blind"})
+        if filled(v) {v;parbreak()} else if get("jgv_no_conflict",default:false) {[The authors declare no conflicts of interest.];parbreak()}
+      } else if named {part("competing-interests", "Conflict of interest")}
       part("ethics", "Ethical statement")
-      part("consent", "Consent to publish")
+      if jgv {
+        part(if named {"consent-participation"} else {"consent-participation-blind"}, "Consent to participate")
+        let legacy=slot("consent")
+        let specific=slot(if named {"consent-publication"} else {"consent-publication-blind"})
+        if filled(legacy) or filled(specific) {
+          heading(numbering:none)[Consent to publish]
+          if filled(legacy) {legacy;parbreak()}
+          if filled(specific) and specific!=legacy {specific;parbreak()}
+        }
+      } else {part("consent", "Consent to publish")}
       if has("bibliography") {
         heading(numbering: none)[References]
         render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)

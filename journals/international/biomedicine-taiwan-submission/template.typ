@@ -95,7 +95,7 @@
       for (ks,l) in abs-labs{let v=ks.map(s).filter(has);if v.len()>0{if article in ("case","short","letter","review","editorial"){v.join(parbreak())}else{block(width:100%)[#strong[#l:] #v.join(parbreak())]}}}
       if has(s("trial-registration")){block(width:100%,s("trial-registration"))}
     }
-    if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.sorted().join("; ")])}
+    if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.sorted(key:x=>lower(x)).join("; ")])}
   }
   let body-text()={
     let done=false

@@ -14,12 +14,12 @@
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set enum(numbering:"(1)")
   set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{numbering("I.",n.last())}else if n.len()==2{numbering("A.",n.last())}else if n.len()==3{numbering("1.",n.last())}})
-  show heading.where(level:1):h=>if h.numbering==none{h}else{context{block(width:100%,sticky:true,[#numbering("I.",counter(heading).at(h.location()).first()) #upper(h.body)])}}
-  show heading.where(level:2):set text(weight:"regular")
-  show heading.where(level:3):set text(style:"italic",weight:"regular")
+  show heading.where(level:1):h=>if h.numbering==none{h}else{context{block(width:100%,sticky:true,align(center,text(weight:"regular",style:"normal",[#numbering("I.",counter(heading).at(h.location()).first()) #upper(h.body)])))}}
   show heading:set par(first-line-indent:0pt,leading:15.6pt,justify:false)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:15.6pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):h=>if h.numbering==none{h}else{context{block(width:100%,above:15.6pt,below:15.6pt,sticky:true,text(weight:"regular",style:"italic",[#numbering("A.",counter(heading).at(h.location()).last()) #h.body]))}}
+  show heading.where(level:3):h=>if h.numbering==none{h}else{context{block(width:100%,above:15.6pt,below:15.6pt,inset:(left:.5in),sticky:true,text(weight:"regular",style:"italic",[#numbering("1.",counter(heading).at(h.location()).last()) #h.body]))}}
   set figure(gap:8pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)

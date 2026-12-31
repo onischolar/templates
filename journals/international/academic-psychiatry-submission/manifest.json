@@ -1,0 +1,222 @@
+{
+  "id": "academic-psychiatry-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Academic Psychiatry Manuscript Submission",
+    "zh": "《Academic Psychiatry》投稿稿"
+  },
+  "description": {
+    "en": "For Academic Psychiatry manuscripts, with article-type-specific abstracts, a separate title page, and independent table and figure files.",
+    "zh": "适用于《Academic Psychiatry》投稿，按文章类型设置摘要，题页、图表分件。"
+  },
+  "reference": {
+    "label": "Academic Psychiatry Instructions for Authors (March 2024)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/ACPS_40596_InstructionsForAuthorsMarch2024.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/academic-psychiatry-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "competing-interests",
+    "ethics",
+    "ethics-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "ai-disclosure",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "figures",
+        "supplement",
+        "cover",
+        "tables",
+        "title"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables file"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes the text and figure captions; export the title page, tables and figures separately. Complete preserves all material.",
+        "zh": "主稿含正文及图题；题页、表格和图片另交。完整稿保留全部内容。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflict of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter a statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No potential conflict of interest",
+          "zh": "无"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "en": "Choose none only if there is no conflict, or write your disclosure.",
+        "zh": "无利益冲突时选择无，否则填写声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "empirical",
+      "options": [
+        "empirical",
+        "brief",
+        "review",
+        "bibliography",
+        "case",
+        "commentary",
+        "faculty",
+        "learner",
+        "letter",
+        "academic-skills",
+        "literary",
+        "media",
+        "organization",
+        "poetry"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "en": "Empirical Report",
+          "zh": "Empirical Report"
+        },
+        "brief": {
+          "en": "In Brief Report",
+          "zh": "In Brief Report"
+        },
+        "review": {
+          "en": "Systematic and Other Review",
+          "zh": "Systematic and Other Review"
+        },
+        "bibliography": {
+          "en": "Annotated Bibliography",
+          "zh": "Annotated Bibliography"
+        },
+        "case": {
+          "en": "Educational Case Report",
+          "zh": "Educational Case Report"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "Commentary"
+        },
+        "faculty": {
+          "en": "Faculty Viewpoint",
+          "zh": "Faculty Viewpoint"
+        },
+        "learner": {
+          "en": "The Learner’s Voice",
+          "zh": "The Learner’s Voice"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "Letter to the Editor"
+        },
+        "academic-skills": {
+          "en": "Down to Earth Academic Skills",
+          "zh": "Down to Earth Academic Skills"
+        },
+        "literary": {
+          "en": "Literary Resources",
+          "zh": "Literary Resources"
+        },
+        "media": {
+          "en": "Media Column",
+          "zh": "Media Column"
+        },
+        "organization": {
+          "en": "Organizational Statement",
+          "zh": "Organizational Statement"
+        },
+        "poetry": {
+          "en": "Poetry",
+          "zh": "Poetry"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Only empirical, brief, review and annotated bibliography papers have a structured abstract (≤250 words) and 3–5 keywords.",
+        "zh": "原著、简报、综述及注释书目含结构式摘要（≤250词）和3–5关键词。"
+      }
+    }
+  }
+}

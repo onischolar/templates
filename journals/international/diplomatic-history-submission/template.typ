@@ -60,13 +60,14 @@
       }
     }
   }
+  let visible-alt(c)={if c==none{return ()};if c.func()==image{return (c.at("alt",default:none),)};let kids=c.at("children",default:());if c.has("body"){kids.push(c.body)};kids.map(visible-alt).flatten()}
   show: oni-figures.with(layout:p=>{
     if p.kind==table{
       p.words
       if p.above{p.captions;v(6pt,weak:true)}
       table-body(p.body,after:if p.above{none}else{[ #v(6pt,weak:true)#p.captions ]})
       if p.note!=none{block(width:100%,above:4pt,p.note)}
-    }else{oni-figure-layout(p)}
+    }else{oni-figure-layout(p);if p.kind==image{let a=visible-alt(p.body).filter(has).filter(v=>v!=number-text(p.title) and v!="Figure");block(width:100%,above:3pt,[*Alt text:* #if a.len()>0{a.join("; ")}else{[Description not supplied.]}])}}
   })
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}

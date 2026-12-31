@@ -121,7 +121,17 @@
     if present("abstract"){section("Abstract","abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
   }
-  let appendix()=if present("appendix"){section("Appendix","appendix")}
+  let appendix()=if present("appendix"){
+    let doc=s("appendix")
+    let nodes=doc.at("children",default:(doc,))
+    set heading(supplement:[Appendix],numbering:(..ns)=>if ns.pos().len()==1{[Appendix #numbering("A",ns.pos().first())]}else{numbering("A.1",..ns.pos())})
+    counter(heading).update(0)
+    if not nodes.any(e=>e.func()==heading and e.depth==1){
+      heading(numbering:none)[Appendix A]
+      counter(heading).update(1)
+    }
+    doc
+  }
 
   let body-flow(x)=if has(x){x}
   let main-text()={body-flow(s("body"));s("figures");s("tables");appendix()}

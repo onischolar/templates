@@ -1,0 +1,134 @@
+{
+  "id": "south-african-journal-on-human-rights-submission",
+  "name": {
+    "zh": "《南非人权杂志》投稿稿",
+    "en": "South African Journal on Human Rights"
+  },
+  "description": {
+    "zh": "适用于 South African Journal on Human Rights 的研究论文、案例评析与时事发展，采用本刊法律脚注和编号标题。",
+    "en": "Articles, case notes and current developments for South African Journal on Human Rights, with the journal’s house legal notes and numbered sections."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/south-african-journal-on-human-rights-submission/citation.csl",
+  "reference": {
+    "label": "South African Journal on Human Rights House Style",
+    "url": "https://www.wits.ac.za/media/wits-university/faculties-and-schools/commerce-law-and-management/research-entities/cals/documents/SAJHR%20Housestyle%202017%20final.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题页"
+        },
+        "review-copy": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate supporting material",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "en": "Ordinary articles ≤12,000 words including notes, abstract ≤200; case notes and developments 4–6k. Up to 6 keywords.",
+        "zh": "论文≤12000词含注、摘要≤200；案例和时事发展4000–6000词；最多6关键词。"
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "case-note",
+        "current-development"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "case-note": {
+          "en": "Case note",
+          "zh": "判例评析"
+        },
+        "current-development": {
+          "en": "Current development",
+          "zh": "时事发展"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "en": "Articles need a one-paragraph abstract, maximum 200 words; case notes and current developments do not require an abstract.",
+        "zh": "论文需单段摘要≤200词；判例及发展述评不要求摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure",
+    "ethics-blind",
+    "data-availability-blind",
+    "tables",
+    "figures",
+    "data-restriction",
+    "data-restriction-blind",
+    "notes",
+    "ai-disclosure-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography",
+      "contact-details",
+      "ai-declaration",
+      "ai-disclosure",
+      "data-restriction"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

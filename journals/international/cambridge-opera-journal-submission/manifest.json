@@ -1,0 +1,178 @@
+{
+  "id": "cambridge-opera-journal-submission",
+  "name": {
+    "en": "Cambridge Opera Journal manuscript",
+    "zh": "Cambridge Opera Journal 投稿稿"
+  },
+  "description": {
+    "en": "For Cambridge Opera Journal articles, double-spaced house footnotes and separately supplied artwork at acceptance.",
+    "zh": "适用于 Cambridge Opera Journal 论文，双倍脚注、录用阶段独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cambridge-opera-journal-submission/citation.csl",
+  "reference": {
+    "label": "Official Cambridge Opera Journal preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/cambridge-opera-journal/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Artwork proof (captions separate)",
+          "zh": "图件核对（题注另列）"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference list",
+          "zh": "书目核对"
+        },
+        "tables": {
+          "en": "Table proofs",
+          "zh": "表格核对"
+        }
+      },
+      "description": {
+        "en": "Anonymous main, separate title page with identity, biography and competing interests; original artwork separately at acceptance.",
+        "zh": "匿名主稿，题页含身份、简介和利益冲突；录用原图件另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles typically 8,000–12,000 words; abstract ≤150 words.",
+        "zh": "论文通常8000–12000词；摘要≤150词。"
+      }
+    },
+    "artwork_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork placement",
+        "zh": "插图位置"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Initial manuscript (inline)",
+          "zh": "初投（随文）"
+        },
+        "separate": {
+          "en": "Accepted artwork supplied separately",
+          "zh": "录用（另件）"
+        }
+      },
+      "description": {
+        "en": "Provide original illustrations and music examples as separate image files at acceptance.",
+        "zh": "录用时提供原始插图及谱例图件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "music-examples",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

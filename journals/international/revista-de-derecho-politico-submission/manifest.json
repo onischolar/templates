@@ -1,0 +1,163 @@
+{
+  "id": "revista-de-derecho-politico-submission",
+  "name": {
+    "en": "Revista de Derecho Político manuscript",
+    "zh": "《Revista de Derecho Político》投稿稿"
+  },
+  "description": {
+    "en": "Revista de Derecho Político manuscripts with bilingual abstracts, contents lists, UNE-ISO 690 footnotes and administrative sheet.",
+    "zh": "适用于《Revista de Derecho Político》投稿，双语摘要与目录、UNE-ISO 690脚注及行政附页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es-ES",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-derecho-politico-submission/citation.csl",
+  "reference": {
+    "label": "Revista de Derecho Político — Directrices para autores/as",
+    "url": "https://revistas.uned.es/index.php/derechopolitico/envio2"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "administrative",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "administrative": {
+          "en": "Administrative sheet",
+          "zh": "行政资料页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "description": {
+        "en": "Word manuscript plus administrative sheet; double-blind review. At most two coauthors unless exceptionally justified.",
+        "zh": "Word主稿及独立行政页；双盲审稿。最多两名作者，特殊情况需说明。"
+      },
+      "setup": true
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "文稿语言"
+      },
+      "default": "es",
+      "options": [
+        "es",
+        "en"
+      ],
+      "optionLabels": {
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英语"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西文题名"
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "3–5 terms; abstract 400–500 words per language.",
+        "zh": "3–5个关键词；每种语言摘要400–500词。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "3–5 terms separated by semicolons.",
+        "zh": "3–5个关键词，分号分隔。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Articles ≤10,000 words or 60,000 characters including spaces; notes half of the limit. Include footnotes and appendices.",
+        "zh": "论文≤10000词或含空格60000字符，札记限一半；含脚注附录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "contents-es",
+    "contents-en",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "research-sex-data",
+    "research-sex-data-blind",
+    "ai-use",
+    "ai-use-blind",
+    "bibliography",
+    "administrative-details",
+    "academic-status",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "research-sex-data",
+      "ai-use",
+      "administrative-details",
+      "academic-status",
+      "author-note"
+    ]
+  }
+}

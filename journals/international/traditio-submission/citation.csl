@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<style class="note" default-locale="en-US" demote-non-dropping-particle="display-and-sort" page-range-format="chicago" version="1.0" xmlns="http://purl.org/net/xbiblio/csl">
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" default-locale="en-US" demote-non-dropping-particle="display-and-sort" page-range-format="chicago" version="1.0">
   <info>
     <title>Traditio (Chicago 17 endnotes)</title>
     <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/traditio-submission/citation.csl</id>
@@ -1265,7 +1265,7 @@
             <text macro="contributors-short"/>
             <group delimiter=" ">
               <group delimiter=", ">
-                <group delimiter=" "><text macro="title-short"/><choose><if position="near-note" match="none"><text variable="first-reference-note-number" prefix="(n. " suffix=" above)"/></if></choose></group>
+                <group delimiter=" "><text macro="title-short"/><choose><if position="near-note" match="none"/></choose></group>
                 <!--if title & author are the same: -->
                 <text macro="date-disambiguate"/>
                 <text macro="case-locator-subsequent"/>
@@ -1321,7 +1321,7 @@
       </choose>
     </layout>
   </citation>
-  <bibliography entry-spacing="0" et-al-min="11" et-al-use-first="7" hanging-indent="true" subsequent-author-substitute="&#8212;&#8212;&#8212;">
+  <bibliography entry-spacing="0" et-al-min="11" et-al-use-first="7" hanging-indent="true" subsequent-author-substitute="———">
     <sort>
       <key macro="contributors-sort"/>
       <key variable="title"/>

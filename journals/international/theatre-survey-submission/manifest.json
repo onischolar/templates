@@ -1,0 +1,90 @@
+{
+  "id": "theatre-survey-submission",
+  "name": {
+    "en": "Theatre Survey manuscript",
+    "zh": "《Theatre Survey》投稿稿"
+  },
+  "description": {
+    "en": "Theatre Survey research manuscripts with Chicago endnotes, double spacing and centred page numbers.",
+    "zh": "适用于《Theatre Survey》研究稿，Chicago尾注、双倍行距、页码底中。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/theatre-survey-submission/citation.csl",
+  "reference": {
+    "label": "Theatre Survey Submission Guidelines (ASTR)",
+    "url": "https://www.astr.org/page/TS_Submission_Guide"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Articles 25–40 pages; Re: Sources 10–20 pages. Double-spaced including endnotes; Word. No LLM-generated content.",
+        "zh": "论文25–40页；Re: Sources 10–20页；全稿含尾注双倍；Word；禁止LLM生成内容。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

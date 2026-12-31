@@ -1,0 +1,83 @@
+{
+  "id": "historia-mexicana-submission",
+  "name": {
+    "en": "Historia Mexicana manuscript",
+    "zh": "《墨西哥历史》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Historia Mexicana, with Spanish abstract, continuous endnotes, Siglas y Referencias and separate illustrations.",
+    "zh": "适用于《墨西哥历史》研究论文，西语摘要、连续尾注、档案缩写与参考文献、独立图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/historia-mexicana-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Historia Mexicana – Instrucciones a los autores",
+    "url": "https://www.scielo.org.mx/journal/hm/about/?ilang=es"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito / Submission manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "notes",
+    "bibliography",
+    "archival-sources",
+    "abbreviations",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details"
+    ]
+  }
+}

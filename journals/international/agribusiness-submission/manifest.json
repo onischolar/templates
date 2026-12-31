@@ -1,0 +1,209 @@
+{
+  "id": "agribusiness-submission",
+  "name": {
+    "en": "Agribusiness submission",
+    "zh": "《农业企业经营》投稿稿"
+  },
+  "description": {
+    "en": "Agribusiness research and letters, with title page, APA 6 references, and initial/revised artwork and appendices.",
+    "zh": "适用于《农业企业经营》研究论文和短文，APA第六版，含题页、初稿与修订稿图表及独立附录。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Agribusiness Author Guidelines",
+    "url": "https://www.onlinelibrary.wiley.com/page/journal/15206297/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "figures",
+        "tables",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Research ≤30 double-spaced pages; letters ≤2,500 words; ≤7 keywords, JEL and EconLit 1–3 each.",
+        "zh": "研究稿最多30双倍行距页，短文≤2500词；最多7个关键词，JEL和EconLit各1–3项。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "首次投稿"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订稿"
+        }
+      },
+      "description": {
+        "en": "Initial submission can include artwork inline; revised submission supplies tables and figures separately.",
+        "zh": "初稿图表内嵌，修订稿图表另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title under 40 characters.",
+        "zh": "少于40字符的短标题。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "短文"
+        }
+      },
+      "description": {
+        "en": "Research articles require an abstract, data availability and IRB statements. Letters do not require an abstract.",
+        "zh": "研究稿须填摘要、数据可用性和IRB声明；短文不要求摘要。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL代码"
+      },
+      "default": "",
+      "description": {
+        "en": "One to three JEL codes, e.g. Q13, Q18.",
+        "zh": "1–3个JEL代码，例如Q13、Q18。"
+      }
+    },
+    "econlit_descriptors": {
+      "type": "string",
+      "label": {
+        "en": "EconLit descriptors",
+        "zh": "EconLit主题词"
+      },
+      "default": "",
+      "description": {
+        "en": "One to three EconLit subject descriptors, e.g. Agricultural Markets, Food Policy.",
+        "zh": "1–3个EconLit主题词，例如Agricultural Markets。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "permissions",
+    "consent",
+    "trial-registration",
+    "data-availability-blind",
+    "irb-statement",
+    "irb-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "permissions",
+      "consent",
+      "trial-registration",
+      "irb-statement"
+    ]
+  }
+}

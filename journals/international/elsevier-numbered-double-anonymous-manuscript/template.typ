@@ -70,7 +70,6 @@
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
-  // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
@@ -199,6 +198,7 @@
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
+    if has(g("inspec_codes")){block(width:100%,[#strong[INSPEC classification codes:] #g("inspec_codes")])}
     if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     sec("notation",[Nomenclature])
     s("body")

@@ -1,0 +1,196 @@
+{
+  "id": "journal-of-the-british-blockchain-association-submission",
+  "name": {
+    "en": "Journal of the British Blockchain Association submission",
+    "zh": "《英国区块链协会学刊》投稿稿"
+  },
+  "description": {
+    "en": "JBBA submission manuscripts based on the official 2026 Word layout, with an independent author-information file and optional double-spaced or compact typography.",
+    "zh": "适用于《英国区块链协会学刊》投稿，按2026官方版式，支持独立作者资料及双倍行距或紧凑排版。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-british-blockchain-association-submission/references.csl",
+  "reference": {
+    "label": "JBBA For Authors — 2026 submission template",
+    "url": "https://jbba.scholasticahq.com/for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "author-details"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "author-details": {
+          "en": "Separate author information",
+          "zh": "独立作者资料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "For review, export the main manuscript with anonymity on and the separate named author information.",
+        "zh": "匿名审稿须分别导出匿名主稿和具名作者资料。"
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "en": "Typography",
+        "zh": "正文排版"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "compact"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Garamond 12, double-spaced",
+          "zh": "Garamond 12 磅双倍行距"
+        },
+        "compact": {
+          "en": "2026 Word template typography",
+          "zh": "2026 Word 模板字号行距"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "The author guide prefers 12-point double spacing; compact uses the downloadable 2026 Word sample.",
+        "zh": "须知偏好12磅双倍行距；紧凑版采用官方2026 Word样张。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "PEER REVIEWED RESEARCH",
+      "options": [
+        "PEER REVIEWED RESEARCH",
+        "SYSTEMATIC REVIEW",
+        "META-ANALYSIS",
+        "CONFERENCE RESEARCH ABSTRACT",
+        "COMPARATIVE STUDY",
+        "CASE STUDY / ESSAY",
+        "BOOK REVIEW",
+        "CRITICAL REVIEW / ANALYSIS",
+        "INTERVIEW / OPINION",
+        "EDITORIAL",
+        "COMMENTARY"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Choose the category printed above the article title.",
+        "zh": "选择题名前的文章类别。"
+      },
+      "optionLabels": {
+        "PEER REVIEWED RESEARCH": {
+          "en": "Peer Reviewed Research",
+          "zh": "同行评审研究"
+        },
+        "SYSTEMATIC REVIEW": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "META-ANALYSIS": {
+          "en": "Meta-Analysis",
+          "zh": "荟萃分析"
+        },
+        "CONFERENCE RESEARCH ABSTRACT": {
+          "en": "Conference Research Abstract",
+          "zh": "会议研究摘要"
+        },
+        "COMPARATIVE STUDY": {
+          "en": "Comparative Study",
+          "zh": "比较研究"
+        },
+        "CASE STUDY / ESSAY": {
+          "en": "Case Study / Essay",
+          "zh": "案例研究／论文"
+        },
+        "BOOK REVIEW": {
+          "en": "Book Review",
+          "zh": "书评"
+        },
+        "CRITICAL REVIEW / ANALYSIS": {
+          "en": "Critical Review / Analysis",
+          "zh": "批判性综述／分析"
+        },
+        "INTERVIEW / OPINION": {
+          "en": "Interview / Opinion",
+          "zh": "访谈／观点"
+        },
+        "EDITORIAL": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "COMMENTARY": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "For example A40, B47, D53.",
+        "zh": "如 A40、B47、D53。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "conflicts",
+    "ethics",
+    "author-contributions",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "author-note",
+    "ethics-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note"
+    ]
+  }
+}

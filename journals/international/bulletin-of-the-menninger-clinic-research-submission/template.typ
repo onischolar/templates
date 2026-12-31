@@ -32,8 +32,8 @@
   show figure.caption.where(position: top): set block(sticky: true, below: 5pt)
   set table(align: left + top, inset: (x: 5pt, y: 4pt))
   show table.cell: set par(justify: false, leading: 15.6pt, first-line-indent: 0pt)
-  show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(leading: 4pt, first-line-indent: 0pt)
+  show footnote.entry: set text(size: 10pt, top-edge:1em,bottom-edge:0pt)
+  show footnote.entry: set par(leading: 13pt,spacing:13pt,first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
   let capture-art(body, source-only: false) = {
     show figure: f => context {

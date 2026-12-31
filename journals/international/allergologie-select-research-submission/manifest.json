@@ -1,0 +1,257 @@
+{
+  "id": "allergologie-select-research-submission",
+  "name": {
+    "en": "Allergologie select Manuscript",
+    "zh": "《精选过敏学》论文投稿稿"
+  },
+  "description": {
+    "en": "Original papers, reviews and case reports for Allergologie select with numerical references and separate artwork.",
+    "zh": "适用于 Allergologie select 的原创研究、综述和病例报告投稿，顺序编号引文，图件独立。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/allergologie-select-research-submission/references.csl",
+  "reference": {
+    "label": "Allergologie select Instructions for Authors",
+    "url": "https://www.dustri.com/de/journals-in-english/mag/allergologie-select.html?mode=ai"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址，包括国家。",
+        "en": "Full postal address including country."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "≤24,000 characters total; abstract about 1,000 characters; up to 10 keywords. Export figures and supplementary files separately.",
+        "zh": "全文≤24000字符；摘要约1000字符；关键词最多10个。图件与补材另交。"
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话号码，含国家区号。",
+        "en": "Telephone number of the corresponding author, with country code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "Original",
+      "options": [
+        "Original",
+        "Review",
+        "Case Report"
+      ],
+      "optionLabels": {
+        "Original": {
+          "en": "Original paper",
+          "zh": "原创研究"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Case Report": {
+          "en": "Case report",
+          "zh": "病例报告"
+        }
+      },
+      "description": {
+        "en": "Original studies use a structured abstract and IMRD; reviews normally use a continuous abstract.",
+        "zh": "原创研究用结构摘要与IMRD；综述通常用非结构摘要。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle of the manuscript.",
+        "zh": "论文副题名，选填。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "case-history",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "vulnerable-populations",
+    "vulnerable-populations-blind",
+    "animal-ethics",
+    "animal-ethics-blind",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "vulnerable-populations",
+      "animal-ethics"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "oncology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Oncology Research Submission",
+    "zh": "《肿瘤学研究》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reviews and systematic reviews for Oncology Research, using its official single-column submission layout.",
+    "zh": "适用于该刊研究论文、综述及系统综述的官方单栏投稿版式。"
+  },
+  "reference": {
+    "label": "Oncology Research Instructions for Authors and Word Template",
+    "url": "https://www.techscience.com/or/info/auth_instru"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oncology-research-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplementary-note",
+    "glossary",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "consent",
+      "competing-interests",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main contains the manuscript and appendices. Upload supplementary material and cover letter separately.",
+        "zh": "主稿含正文和附录，补充材料及投稿信另交。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "systematic-review",
+        "case-report",
+        "analysis"
+      ],
+      "optionLabels": {},
+      "setup": true,
+      "description": "Research abstract 200–400 words; review 150–300 words. Research Results and Discussion must be separate."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": "Continuous line numbers as in the official Word template."
+    }
+  }
+}

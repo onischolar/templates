@@ -1,0 +1,159 @@
+{
+  "id": "canadian-journal-of-agricultural-economics-submission",
+  "name": {
+    "en": "Canadian Journal of Agricultural Economics submission",
+    "zh": "《加拿大农业经济学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Canadian Journal of Agricultural Economics / Revue canadienne d’agroéconomie research and policy manuscripts, including initial and accepted-file formats.",
+    "zh": "适用于《加拿大农业经济学杂志》研究、政策论文等，含初稿及录用稿格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Canadian Journal of Agricultural Economics Instructions to Authors",
+    "url": "https://www.onlinelibrary.wiley.com/page/journal/17447976/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图片"
+        }
+      },
+      "description": {
+        "en": "The cover page includes author details and acknowledgments; accepted figures are a separate export.",
+        "zh": "题页含作者资料与致谢，录用稿的图片另导出。"
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript stage",
+        "zh": "稿件阶段"
+      },
+      "setup": true,
+      "default": "initial",
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Initial submission: double-spaced; accepted: tables at end, figures exported separately.",
+        "zh": "初次投稿双倍行距，录用稿表格置文末、图片另导出。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title printed at upper right of accepted manuscript first page.",
+        "zh": "录用稿首页右上角的短标题。"
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Keywords in the other language, separated by semicolons.",
+        "zh": "另一语种的关键词，以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "funding",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "present-address",
+    "ethics",
+    "ethics-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "ai-declaration-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "present-address",
+      "ethics",
+      "cover-letter",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

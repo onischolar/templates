@@ -1,0 +1,292 @@
+{
+  "id": "british-journal-of-haematology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "British Journal of Haematology Submission",
+    "zh": "《英国血液学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, review, letter and other article manuscripts for British Journal of Haematology, with its 2026 title-page format and supporting files.",
+    "zh": "适用于《英国血液学杂志》研究、综述、来信等稿件，含2026版题页及独立支持文件。"
+  },
+  "reference": {
+    "label": "British Journal of Haematology Author Guidelines and February 2026 Title Page",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652141/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-haematology-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supporting-information",
+    "social-summary",
+    "visual-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "permission-to-reproduce",
+      "trial-registration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "author_degrees",
+      "social_handles"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "body-only",
+        "complete",
+        "supporting",
+        "social",
+        "visual",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript with title page",
+          "zh": "投稿主稿含题页"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立题页"
+        },
+        "body-only": {
+          "en": "Manuscript without title page",
+          "zh": "正文稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "social": {
+          "en": "Social media summary",
+          "zh": "社交媒体摘要"
+        },
+        "visual": {
+          "en": "Visual abstract",
+          "zh": "视觉摘要"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes the 2026 title page. Use separate supporting information, social summary and visual abstract exports as needed.",
+        "zh": "主稿含2026版题页；支持材料、社交摘要、视觉摘要可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "research-letter",
+        "bsh-guideline",
+        "other-guideline",
+        "approach",
+        "perspective",
+        "letter",
+        "response",
+        "nutshell"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "research-letter": {
+          "en": "Research Letter",
+          "zh": "研究来信"
+        },
+        "bsh-guideline": {
+          "en": "BSH Guideline",
+          "zh": "BSH指南"
+        },
+        "other-guideline": {
+          "en": "Other Guideline",
+          "zh": "其他指南"
+        },
+        "approach": {
+          "en": "How I Approach",
+          "zh": "临床方法"
+        },
+        "perspective": {
+          "en": "Wider Perspective",
+          "zh": "广泛观点"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        },
+        "response": {
+          "en": "Response to Letter",
+          "zh": "回复来信"
+        },
+        "nutshell": {
+          "en": "In a Nutshell",
+          "zh": "简明综述"
+        }
+      },
+      "description": "Original: abstract ≤200 words. Research Letter: no abstract or subheadings. How I Approach: abstract ≤100 words."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": "Continuous manuscript line numbers for reviewers."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "学位"
+      },
+      "default": "",
+      "description": "Degrees by author order, separated with semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": "Number of words in main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": "Number of words in abstract."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "default": "",
+      "description": "Number of figures in main manuscript."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "default": "",
+      "description": "Number of tables in main manuscript."
+    },
+    "supp_figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary figures",
+        "zh": "补充图数"
+      },
+      "default": "",
+      "description": "Number of supplementary figures."
+    },
+    "supp_table_count": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary tables",
+        "zh": "补充表数"
+      },
+      "default": "",
+      "description": "Number of supplementary tables."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": "Running short title, at most 60 characters."
+    },
+    "social_handles": {
+      "type": "string",
+      "label": {
+        "en": "X handles",
+        "zh": "X账号"
+      },
+      "default": "",
+      "description": "Optional author X handles for social media promotion."
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": "Select only when all authors have no conflicts of interest."
+    }
+  }
+}

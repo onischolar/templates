@@ -1,0 +1,211 @@
+{
+  "id": "journal-of-the-american-psychoanalytic-association-submission",
+  "name": {
+    "en": "Journal of the American Psychoanalytic Association manuscript",
+    "zh": "Journal of the American Psychoanalytic Association 投稿稿"
+  },
+  "description": {
+    "en": "JAPA original papers and essays, double-spaced APA 7 manuscripts, named title page and separate submission artwork.",
+    "zh": "JAPA 原著及评论投稿稿，双倍APA7、具名题页及独立图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JAPA Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/apa"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "revised",
+        "complete",
+        "title",
+        "captions",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿正文"
+        },
+        "revised": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and author details",
+          "zh": "题页与作者资料"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        }
+      },
+      "description": {
+        "en": "Original paper: separate named title page, blind main, ≤200-word abstract, ≥10 keywords. Word and separate original artwork.",
+        "zh": "原著独立实名题页、匿名正文；摘要≤200词，关键词≥10，Word及原始图表。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Original paper ≤40 double-spaced pages (~11,000 words). Place clinical confidentiality statement in a footnote at first clinical discussion.",
+        "zh": "原著≤40双倍页约11000词；临床保密措施写在首次出现临床材料的页下注。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original-paper",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "options": [
+        "original-paper",
+        "essay",
+        "book-review"
+      ],
+      "optionLabels": {
+        "original-paper": {
+          "en": "Original Paper",
+          "zh": "原著"
+        },
+        "essay": {
+          "en": "Essay",
+          "zh": "评论"
+        },
+        "book-review": {
+          "en": "Book Review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Book reviews and essays do not require abstract, keywords, title page or biography; supplied text is retained.",
+        "zh": "评论和书评无强制摘要、关键词、题页或简介；已填写内容照排。"
+      }
+    },
+    "draft_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Draft number",
+        "zh": "修订稿号"
+      }
+    },
+    "revision_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Revision date",
+        "zh": "修订日期"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ai-use",
+    "ai-use-blind",
+    "notes-preface",
+    "notes-preface-blind",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "multimedia",
+    "transcripts",
+    "permissions",
+    "contact-details",
+    "present-address",
+    "supplement",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "professional-titles",
+    "title-note",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "consent",
+    "consent-blind",
+    "ethics",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "biography",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-use",
+      "contact-details",
+      "present-address",
+      "cover-letter",
+      "reviewer-response",
+      "notes-preface",
+      "professional-titles",
+      "title-note",
+      "ai-disclosure",
+      "consent",
+      "ethics"
+    ]
+  }
+}

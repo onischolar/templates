@@ -34,6 +34,8 @@
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
+  show figure.caption:set block(width:100%)
+  show figure.caption:set align(left)
   show figure:set block(above:10pt,below:10pt)
   set table(align:(x,y)=>if y==0{center+top}else if x==0{left+top}else{right+top},inset:4pt)
   show table:set text(size:12pt)
@@ -69,8 +71,8 @@
   show: oni-figures.with(layout:p=>{
     if p.kind==table{
       p.words
-      if p.above{p.captions;v(6pt,weak:true)}
-      table-body(p.body,after:if p.above{none}else{[ #v(6pt,weak:true)#p.captions ]})
+      if p.above{block(width:100%,align(left,p.captions));v(6pt,weak:true)}
+      table-body(p.body,after:if p.above{none}else{[#v(6pt,weak:true)#block(width:100%,align(left,p.captions))]})
       if p.note!=none{block(width:100%,above:4pt,p.note)}
     }else{oni-figure-layout(p);if p.kind==image{let alts=image-description(p.body).filter(has).filter(v=>v!=number-text(p.title));block(width:100%,above:3pt,[Alt text: #if alts.len()>0{alts.join("; ")}else{[Description not supplied.]}])}}
   })

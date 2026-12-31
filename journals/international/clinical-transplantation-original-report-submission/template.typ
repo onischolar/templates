@@ -37,6 +37,16 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 6pt, spacing: 6pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
+  let ct-note-mark(n) = ("†","‡","§","¶").at(calc.rem(n - 1,4)) * (calc.floor((n - 1)/4)+1)
+  show table: tbl => context {
+    let table-loc=here()
+    counter("ct-table-note").update(0)
+    {
+      show footnote:f=>{counter("ct-table-note").step();context{let n=counter("ct-table-note").get().first();[#super(ct-note-mark(n))#metadata((loc:f.location(),table:table-loc,mark:n,body:f.body))<ct-table-note>]}}
+      tbl
+    }
+    context for x in query(<ct-table-note>).filter(v=>v.value.table==table-loc){block(width:100%,[#super(ct-note-mark(x.value.mark)) #x.value.body])}
+  }
   let section(k, title, fresh: false, level: 1) = if has(s(k)) {
     if fresh { pagebreak(weak: true) }
     let item = s(k)
@@ -55,13 +65,13 @@
           a.name
           let marks = units(a).map(u => str(orgs.position(x => x == u) + 1))
           if marks.len() > 0 { super(marks.join(",")) }
+          if has(a.at("present_address",default:"")) { footnote([Present address of #a.name: #a.present_address]) }
         }
       })
       for (i, u) in orgs.enumerate() { block(width: 100%, [#super(str(i + 1)) #u]) }
       for a in authors.filter(a => a.at("corresponding", default: false)) {
         [*Corresponding author:* #a.name]
-        if has(a.at("email", default: "")) { [, #link("mailto:" + a.email, a.email)] }
-        parbreak()
+        if has(a.at("email", default: "")) { [, #link("mailto:" + a.email, a.email)] }; parbreak()
       }
     }
     if has(g("running_title")) { [*Running title:* #g("running_title")]; parbreak() }
@@ -69,10 +79,7 @@
       if has(g("correspondence_address")) { [*Address:* #g("correspondence_address")]; parbreak() }
       if has(s("correspondence")) { s("correspondence"); parbreak() }
       if has(s("present-address")) { [Present address: #footnote(s("present-address"))]; parbreak() }
-      if has(g("correspondence_phone")) { [*Telephone:* #g("correspondence_phone")]; parbreak() }
-      if has(g("correspondence_fax")) { [*Fax:* #g("correspondence_fax")]; parbreak() }
-      if has(g("author_orcids")) { [*ORCID:* #g("author_orcids")]; parbreak() }
-      if has(g("author_x_handles")) { [*X:* #g("author_x_handles")]; parbreak() }
+      for (k,label) in (("correspondence_phone",[Telephone:]),("correspondence_fax",[Fax:]),("author_orcids",[ORCID:]),("author_x_handles",[X:])) { if has(g(k)) { [#strong(label) #g(k)]; parbreak() } }
     }
     if meta.keywords_list.len() > 0 { block(width: 100%, above: 12pt, [*Keywords:* #meta.keywords_list.join("; ")]) }
   }
@@ -103,8 +110,7 @@
     let method-titles = ([Methods], [Materials and Methods], [Materials and methods], [Patients and methods])
     let is-method(el) = el.func() == heading and el.at("body", default: none) in method-titles
     let in-body = has(body) and body.at("children", default: (body,)).any(is-method)
-    section("introduction", [Introduction])
-    section("methods", [Materials and Methods])
+    for (k,label) in (("introduction",[Introduction]),("methods",[Materials and Methods])) { section(k,label) }
     if has(s("methods")) { method-notes() }
     section("results", [Results])
     if has(body) {
@@ -141,10 +147,10 @@
   }
   let mark-image(f) = context {
     let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { return [Image is supplied separately.] }
     let n = f.counter.at(f.location()).first()
     [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated))<deferred-legend>]
-    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Export mode → Figure proof to export the original automatically.]))
+    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. The caption is included in Figure legends.]))
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -154,8 +160,7 @@
       for item in items {
         block(width: 100%, above: 8pt, below: 8pt, align(left, {
           [Figure #item.number. #if item.title != none {item.title}]
-          if item.translated != none { parbreak(); item.translated }
-          if item.note != none { parbreak(); item.note }
+          for value in (item.translated,item.note).filter(v=>v!=none) { parbreak(); value }
         }))
       }
       if has(s("figure-legends")) { s("figure-legends"); parbreak() }
@@ -178,16 +183,14 @@
     context for (index,item) in query(<separate-artwork-item>).map(m=>m.value).filter(v=>replay and (kind==none or v.kind==kind)).enumerate() {
         if index>0 {pagebreak(weak:true)}
         let caption=if item.n!=none and item.numbering!=none {block(width:100%,above:6pt,below:5pt,sticky:item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
-        if item.kind==table {caption}
-        if item.kind==table {item.body} else {align(center,item.body)}
-        if item.kind!=table {caption}
+        if item.kind==table { caption; item.body } else { align(center,item.body); caption }
         if item.translated!=none {block(item.translated)}
         if item.note!=none {block(item.note)}
         item.footnotes
     }
     if kind!=table and s("figure-legends") not in (none,"",[],[ ],()) {block(above:8pt,s("figure-legends"))}
   }
-  show footnote.entry:e=>context if not query(<separate-artwork-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if not query(<separate-artwork-note>).any(m=>m.value==e.note.location()) and not query(<ct-table-note>).any(m=>m.value.loc==e.note.location()) {e}
   if mode in ("supplement","appendix-file") {
     let appendix-file=mode=="appendix-file"
     set text(font:("Arial",)+latin-sans,size:12pt) if appendix-file
@@ -217,8 +220,7 @@
   } else if mode == "tables-file" {
     separate-art(kind:table)
   } else {
-    if mode == "complete" and named and has(s("cover-letter")) { section("cover-letter", [Cover letter]); pagebreak(weak: true) }
-    else if named and has(s("cover-letter")) { [Cover letter is submitted separately. Choose Export mode → Cover letter.]; parbreak() }
+    if named and has(s("cover-letter")) { if mode=="complete" { section("cover-letter", [Cover letter]); pagebreak(weak:true) } else { [Cover letter is submitted separately.]; parbreak() } }
     title-page()
     if ("abstract", "abstract-background", "abstract-methods", "abstract-results", "abstract-conclusions", "abstract-trial-registration", "abbreviations", "social-media", "key-messages").any(k => has(s(k))) or meta.keywords_list.len() > 0 {
       pagebreak(weak: true)
@@ -229,8 +231,8 @@
       if mode == "manuscript" {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => mark-image(f)
-        show table: t => pdf.artifact(block(above:6pt)[Unnumbered table is in Export mode → Tables file.])
-        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately. Choose Export mode → Tables file; it is included automatically.]
+        show table: t => pdf.artifact(block(above:6pt)[Unnumbered table is supplied separately.])
+        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately.]
         print-body()
         if has(s("figures")) { s("figures") }
       } else { print-body() }
@@ -247,13 +249,12 @@
       set text(font:("Arial",)+latin-sans,size:12pt)
       supplement-content()
     } else {
-      if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately. Choose Export mode → Appendix file.]) }
-      if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+      if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately.]) }
+      if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately.]) }
     }
     if mode == "complete" {
       show figure.where(kind: image): set figure(numbering: none)
       section("graphical-abstract", [Visual abstract], fresh: true)
-    }
-    else if has(s("graphical-abstract")) { [Visual abstract is submitted after acceptance. Choose Export mode → Visual abstract.] }
+    } else if has(s("graphical-abstract")) { [Visual abstract is submitted after acceptance.] }
   }
 }

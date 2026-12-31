@@ -162,7 +162,7 @@
     let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
     if captions-only and rows.len()>0{heading(numbering:none,if kind==image{[Figure captions]}else{[Table captions]})}
     for (i,r) in rows.enumerate(){
-      if not captions-only and ((kind==table) or (artwork and i>0)){pagebreak(weak:true)}
+      if not captions-only and ((kind==table) or (artwork and (i>0 or mode in ("manuscript","complete")))){pagebreak(weak:true)}
       let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#if kind==image{r.supplement}else{[Table]} #r.n.] #if r.title!=none{r.title}])}
       if captions-only{if has(caption){table-body(caption)};if kind==image{block([Alt text: #r.alt-values.filter(has).join("; ")])}}else if kind==table{if has(caption){table-body(caption)};table-body(r.body)}else if artwork{
         {

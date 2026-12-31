@@ -1,0 +1,277 @@
+{
+  "id": "eastern-european-holocaust-studies-submission",
+  "name": {
+    "en": "Eastern European Holocaust Studies research article",
+    "zh": "《Eastern European Holocaust Studies》研究论文"
+  },
+  "description": {
+    "en": "Research articles for Eastern European Holocaust Studies with Chicago author-date references, separate title, declarations and artwork.",
+    "zh": "适用于《Eastern European Holocaust Studies》研究论文，芝加哥作者年制、独立题页声明和图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Official instructions for authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/EEHS/downloadAsset/EEHS_EEHS%20Instructions%20for%20authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eastern-european-holocaust-studies-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Export manuscript, title, ethical/legal declarations, figure files, tables, supplements or cover letter.",
+        "zh": "分别导出主稿、题页、伦理法律声明、图表、补材及投稿信。"
+      },
+      "options": [
+        "submission",
+        "title",
+        "declarations",
+        "cover",
+        "artwork",
+        "supplement",
+        "complete",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "declarations": {
+          "zh": "伦理法律声明",
+          "en": "Ethical and legal declarations"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head, no more than 50 characters including spaces.",
+        "zh": "短题（含空格）不超过50字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "IRAL excludes title, abstract, art, refs, abbreviations, appendix and supplement. LT ≤15,000 including examples, tables and references.",
+        "zh": "IRAL不含题页、摘要、图表、书目、缩略语、附录和补材；LT≤15000词，含例句、表与参考文献。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件表格数。",
+        "en": "Number of tables in the manuscript."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件图片数。",
+        "en": "Number of figures in the manuscript."
+      }
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "zh": "有补充材料",
+        "en": "Supplementary material"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "有",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "无",
+          "en": "No"
+        },
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        }
+      }
+    },
+    "corresponding_academic_title": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学术头衔",
+        "en": "Corresponding author title"
+      },
+      "default": "",
+      "description": {
+        "zh": "例如 Professor。",
+        "en": "Academic title of the corresponding author, e.g. Professor."
+      }
+    },
+    "authorship_responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "作者责任确认",
+        "en": "Authorship responsibility"
+      },
+      "default": "unconfirmed",
+      "options": [
+        "unconfirmed",
+        "single",
+        "multiple"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "single": {
+          "zh": "单作者已确认",
+          "en": "Sole author confirmed"
+        },
+        "multiple": {
+          "zh": "全体作者已确认",
+          "en": "All authors confirmed"
+        }
+      },
+      "description": {
+        "zh": "确认对论文全部内容负责并批准投稿后，选择适用人数。",
+        "en": "Choose the applicable wording only after the authors accept responsibility for the manuscript and approve its submission."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-disclosure",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "consultant-role",
+    "sponsor-role",
+    "employment-leadership",
+    "honorarium",
+    "patents",
+    "other-remuneration",
+    "software-availability",
+    "trial-registration",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "author-details",
+    "author-note",
+    "ai-methods",
+    "ai-methods-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "figure-legends",
+    "table-legends",
+    "cover-letter-blind",
+    "supplementary",
+    "supplement-references",
+    "notes",
+    "abstract-en",
+    "abstract-uk",
+    "archival-sources",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "consultant-role",
+      "sponsor-role",
+      "employment-leadership",
+      "honorarium",
+      "patents",
+      "other-remuneration",
+      "software-availability",
+      "trial-registration",
+      "cover-letter",
+      "author-details",
+      "author-note",
+      "author-ipa",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.19.0"
+}

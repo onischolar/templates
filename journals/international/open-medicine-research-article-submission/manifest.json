@@ -1,0 +1,343 @@
+{
+  "id": "open-medicine-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Open Medicine》原著投稿稿",
+    "en": "Open Medicine Research Article"
+  },
+  "description": {
+    "zh": "原著投稿稿，结构摘要、初稿及修回图表、独立伦理法律声明。",
+    "en": "Research article with structured abstract, initial and revised artwork modes, separate ethical and legal declarations."
+  },
+  "reference": {
+    "label": "Open Medicine — Author guidelines",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/MED/downloadAsset/MED_Instruction%20for%20Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/open-medicine-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "known",
+    "new-information",
+    "abbreviations",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "funding-role",
+    "funding-role-blind",
+    "review-response",
+    "review-response-blind",
+    "author-contributions-blind",
+    "funding-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "clinical-registration",
+      "funding-role",
+      "review-response"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "revision-main",
+        "declarations",
+        "review-response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信材料",
+          "en": "Cover letter"
+        },
+        "revision-main": {
+          "zh": "修回主稿",
+          "en": "Revised manuscript"
+        },
+        "declarations": {
+          "zh": "伦理法律声明",
+          "en": "Ethical and legal declarations"
+        },
+        "review-response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "zh": "初稿可含图表；修回图表另件及原Word声明表。",
+        "en": "Initial manuscript may embed displays; revision uses separate artwork and the official editable declarations form."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "短标题不超过50字符。",
+        "en": "Running title no more than 50 characters."
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序，以分号分隔最高学位。",
+        "en": "Highest degrees in author order, separated by semicolons."
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理批准状态",
+        "en": "Research ethics status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不适用/无",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "确认确实不适用或没有时选择；否则填写实际声明。",
+        "en": "Select only when truly not applicable or absent; otherwise provide your actual statement."
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "知情同意状态",
+        "en": "Informed consent status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不适用/无",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "确认确实不适用或没有时选择；否则填写实际声明。",
+        "en": "Select only when truly not applicable or absent; otherwise provide your actual statement."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用状态",
+        "en": "Use of AI status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不适用/无",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "确认确实不适用或没有时选择；否则填写实际声明。",
+        "en": "Select only when truly not applicable or absent; otherwise provide your actual statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Research funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不适用/无",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "确认确实不适用或没有时选择；否则填写实际声明。",
+        "en": "Select only when truly not applicable or absent; otherwise provide your actual statement."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflict of interest status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "不适用/无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "确认确实不适用或没有时选择；否则填写实际声明。",
+        "en": "Select only when truly not applicable or absent; otherwise provide your actual statement."
+      }
+    }
+  }
+}

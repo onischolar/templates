@@ -1,0 +1,129 @@
+{
+  "id": "business-management-and-economics-engineering-submission",
+  "name": {
+    "en": "Business, Management and Economics Engineering submission",
+    "zh": "《商业、管理与经济工程》投稿稿"
+  },
+  "description": {
+    "en": "Manuscript for Business, Management and Economics Engineering, including structured abstract and a separate title page.",
+    "zh": "适用于《商业、管理与经济工程》投稿，含结构式摘要与独立题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BMEE Guidelines for Authors and Word templates",
+    "url": "https://journals.vilniustech.lt/index.php/BMEE/guidelinesforauthors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Title ≤20 words, abstract about 200 words, 6–10 keywords. Anonymity is controlled separately.",
+        "zh": "题名至多20词，摘要约200词，关键词6–10个。匿名由独立开关控制。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author’s postal address.",
+        "zh": "通讯作者邮寄地址。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Disclosure statement",
+        "zh": "利益冲突声明"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      },
+      "default": "provided"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-research-limitations",
+    "abstract-practical-implications",
+    "abstract-originality",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ai-declaration",
+    "data-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "ai-declaration",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ]
+  }
+}

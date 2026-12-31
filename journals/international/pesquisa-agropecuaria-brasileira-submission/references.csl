@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" demote-non-dropping-particle="display-and-sort">
   <!-- This style was edited with the Visual CSL Editor (http://editor.citationstyles.org/visualEditor/) -->
   <info>
@@ -506,6 +506,26 @@
             <text variable="publisher-place" prefix=". " suffix=": "/>
             <text variable="publisher" suffix=", "/>
             <text macro="issued" prefix=", " suffix=". (Nota técnica)."/>
+          </group>
+        </else-if>
+        <else-if type="paper-conference" variable="container-title" match="all">
+          <group>
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text macro="secondary-contributors" suffix=". "/>
+            <text term="in" text-case="capitalize-first" font-style="normal" suffix=": "/>
+            <text macro="container-contributors" suffix=". "/>
+            <!-- Título do livro -->
+            <text suffix=". " variable="container-title" font-style="italic"/>
+            <text variable="collection-title" suffix=". "/>
+            <text macro="translator" suffix=". "/>
+            <text macro="edition" suffix=". "/>
+            <group>
+              <!--Local, data, etc -->
+              <choose><if variable="publisher"><text macro="publisher" suffix=". "/>
+              </if><else><group delimiter=", " suffix=". "><text macro="publisher"/><text macro="issued"/></group></else></choose><!-- LOCATORS - Dados complementares "pagina, volume" -->
+              <group delimiter=" " suffix=". "><label variable="page" form="short"/><text variable="page"/></group><text macro="identifier"/>
+            </group>
           </group>
         </else-if>
         <else-if type="paper-conference">

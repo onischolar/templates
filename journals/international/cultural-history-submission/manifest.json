@@ -1,0 +1,81 @@
+{
+  "id": "cultural-history-submission",
+  "name": {
+    "en": "Cultural History manuscript",
+    "zh": "《文化史》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for the International Society for Cultural History journal: double-spaced text and endnotes, a separate author title page and illustration export.",
+    "zh": "适用于国际文化史学会《文化史》研究论文，双倍行距、连续尾注、单独题名页及图件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cultural-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "International Society for Cultural History – Submission Guidelines",
+    "url": "https://www.culthist.net/isch-journal/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "作者题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Illustrations",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details"
+    ]
+  }
+}

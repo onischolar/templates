@@ -176,7 +176,7 @@
                 </group>
               </group>
               <text macro="publisher"/>
-            </group>
+            <choose><if type="paper-conference" variable="container-title" match="all"><text variable="page"/></if></choose></group>
           </else-if>
           <else-if type="webpage post post-weblog" match="any">
             <group delimiter=", ">

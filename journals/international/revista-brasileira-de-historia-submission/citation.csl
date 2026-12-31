@@ -204,13 +204,8 @@ autores, exceto em arquivos do tipo 'artigo de jornal, artigo de revista, artigo
   </macro>
   <!-- Titulo do livro-->
   <macro name="container-title">
-    <choose>
-      <if type="paper-conference" match="any"/>
-      <else>
-        <text variable="container-title" font-style="italic"/>
-      </else>
-    </choose>
-  </macro>
+    <text variable="container-title" font-style="italic"/>
+      </macro>
   <!--A macro 'publisher' e responsavel por mostrar o nome da editora responsavel pela publicacao-->
   <macro name="publisher">
     <choose>
@@ -631,7 +626,17 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
           </group>
         </else-if>
         <!--Trabalho em anais de evento-->
-        <else-if type="paper-conference">
+        <else-if type="paper-conference" variable="container-title" match="all"><group delimiter=". "><text macro="author"/><text macro="title"/><group prefix="In: " delimiter=". "><text macro="container-contributors"/><text variable="container-title" font-style="italic"/></group><text macro="event"/><group delimiter=", ">
+              <group delimiter=": ">
+                <text variable="publisher-place"/>
+                <!--Local-->
+                <text variable="publisher"/>
+                <!--Editor-->
+              </group>
+              <text macro="issued"/>
+              <!--Data-->
+            </group>
+            <group delimiter=", "><group delimiter=" "><text value="v."/><text variable="volume"/></group><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group><text macro="access"/></group></else-if><else-if type="paper-conference">
           <group delimiter=". ">
             <text macro="author"/>
             <!--Autor-->
@@ -664,7 +669,7 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
               <!--Data-->
             </group>
             <text macro="access"/>
-            <!--URL, data do acesso-->
+            <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group><!--URL, data do acesso-->
           </group>
         </else-if>
         <else>

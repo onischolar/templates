@@ -1,0 +1,161 @@
+{
+  "id": "kotuitui-new-zealand-journal-of-social-sciences-online-submission",
+  "name": {
+    "zh": "《新西兰社会科学在线期刊（Kōtuitui）》投稿稿",
+    "en": "Kōtuitui: New Zealand Journal of Social Sciences Online – Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Kōtuitui 研究论文、综述和观点稿，遵循期刊自由格式及连续行号规范。",
+    "en": "For Kōtuitui research, review and viewpoint submissions under its Free Format and continuous line-number requirements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Kōtuitui – Author Guidelines",
+    "url": "https://rsnz.onlinelibrary.wiley.com/hub/journal/1177083x/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "cover",
+        "complete",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main document"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting materials"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初稿与修改稿连续行号；题名页、补材独立导出，匿名由软件开关控制。",
+        "en": "Title page and supporting materials are separate files. Line numbering is retained for initial and revised manuscript review."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表排法",
+        "en": "Artwork placement"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文内",
+          "en": "Embedded"
+        },
+        "separate": {
+          "zh": "图表另交",
+          "en": "Separate artwork"
+        }
+      },
+      "description": {
+        "zh": "官方允许正文内嵌或图表独立文件。",
+        "en": "Figures and tables may be embedded or provided separately."
+      }
+    },
+    "maori_glossary": {
+      "type": "string",
+      "label": {
+        "zh": "毛利语词汇表",
+        "en": "Māori glossary"
+      },
+      "description": {
+        "zh": "可选；供读者理解稿件中的毛利语词语。",
+        "en": "Optional glossary of Māori terms used in the manuscript. Use one entry per line."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认没有专项基金时勾选；有资助请填写基金栏目。",
+        "en": "Select only if no specific funding was received; otherwise enter funding details."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "consent",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "bibliography",
+    "supplement",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

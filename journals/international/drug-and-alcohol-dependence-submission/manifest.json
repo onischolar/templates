@@ -1,0 +1,256 @@
+{
+  "id": "drug-and-alcohol-dependence-submission",
+  "name": {
+    "en": "Drug and Alcohol Dependence Manuscript",
+    "zh": "《药物与酒精依赖》投稿稿"
+  },
+  "description": {
+    "en": "Full-length reports, reviews and short communications for Drug and Alcohol Dependence.",
+    "zh": "适用于《药物与酒精依赖》的研究长文、综述和短讯投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Drug and Alcohol Dependence — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/drug-and-alcohol-dependence/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "setup": true,
+      "description": {
+        "en": "Main or complete manuscript, title, separate highlights, figures, legends, tables, graphical abstract, supporting files or letter.",
+        "zh": "主稿、完整稿、题名页、亮点、图件、图题、表格、图摘、补材或投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract",
+        "highlights"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "description": {
+        "en": "Main text: reports 4,000 words; reviews 6,000; short communications 2,000 and at most two figures or tables.",
+        "zh": "正文研究长文4000词；综述6000词；短讯2000词、最多两幅图表。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "Full-length Report",
+      "setup": true,
+      "options": [
+        "Full-length Report",
+        "Review Article",
+        "Short Communication"
+      ],
+      "optionLabels": {
+        "Full-length Report": {
+          "en": "Full-length Report",
+          "zh": "研究长文"
+        },
+        "Review Article": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "Short Communication": {
+          "en": "Short Communication",
+          "zh": "短讯"
+        }
+      },
+      "description": {
+        "en": "Background, Methods, Results and Conclusions, up to 250 words; 1–7 keywords.",
+        "zh": "背景、方法、结果和结论结构式摘要不超过250词，关键词1–7个。"
+      }
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "en": "Group author",
+        "zh": "团体署名"
+      },
+      "description": {
+        "en": "A consortium or study group named in the byline.",
+        "zh": "署名的研究协作组或联盟名称。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "基金"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "funded"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无基金"
+        },
+        "funded": {
+          "en": "Funding declared",
+          "zh": "有基金"
+        }
+      },
+      "description": {
+        "en": "Select No funding only when no funding was received; otherwise complete the Funding statement.",
+        "zh": "仅在实际未获基金时选无基金，有资助时填写基金声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-role",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "group-members",
+    "supplement",
+    "supplement-legends",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "funding-role",
+      "group-members"
+    ],
+    "privateFields": [
+      "group_author",
+      "funding_status",
+      "conflict_status"
+    ]
+  }
+}

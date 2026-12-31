@@ -1,0 +1,275 @@
+{
+  "id": "multilingua-submission",
+  "name": {
+    "en": "Multilingua Submission",
+    "zh": "《多语研究》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts with Mouton style, separate artwork, title and declarations, plus an author-supplied second abstract.",
+    "zh": "适用于该刊研究论文投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Multilingua author instructions",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/MULT/downloadAsset/MULT_Instructions%20for%20Authors%20MULTI.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/multilingua-submission/mouton.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "submission",
+      "description": {
+        "en": "Main includes artwork positions; export title page, declarations, original figures/tables, cover, response or complete copy separately.",
+        "zh": "主稿保图表位置；另导题名页、声明、独立图表、投稿信、回复或完整稿。"
+      },
+      "options": [
+        "submission",
+        "title",
+        "declarations",
+        "cover",
+        "artwork",
+        "supplement",
+        "complete",
+        "figures",
+        "tables",
+        "response"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "declarations": {
+          "zh": "伦理法律声明",
+          "en": "Ethical and legal declarations"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 40 characters including spaces.",
+        "zh": "含空格不超过40字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "en": "Research articles: 8,000–10,000 words.",
+        "zh": "研究论文8000–10000词。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件表格数。",
+        "en": "Number of tables in the manuscript."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图片数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写稿件图片数。",
+        "en": "Number of figures in the manuscript."
+      }
+    },
+    "supplement_status": {
+      "type": "string",
+      "label": {
+        "zh": "有补充材料",
+        "en": "Supplementary material"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "有",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "无",
+          "en": "No"
+        },
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        }
+      }
+    },
+    "authorship_responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "作者责任确认",
+        "en": "Authorship responsibility"
+      },
+      "default": "unconfirmed",
+      "options": [
+        "unconfirmed",
+        "single",
+        "multiple"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "single": {
+          "zh": "单作者已确认",
+          "en": "Sole author confirmed"
+        },
+        "multiple": {
+          "zh": "全体作者已确认",
+          "en": "All authors confirmed"
+        }
+      },
+      "description": {
+        "zh": "确认对论文全部内容负责并批准投稿后，选择适用人数。",
+        "en": "Choose the applicable wording only after the authors accept responsibility for the manuscript and approve its submission."
+      }
+    },
+    "second_abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Additional language",
+        "zh": "额外摘要语种"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the language name for the author-supplied abstract and keywords.",
+        "zh": "填写作者提供的额外摘要及关键词语种名称。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "keywords-other",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-disclosure",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-disclosure-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "consultant-role",
+    "sponsor-role",
+    "employment-leadership",
+    "honorarium",
+    "patents",
+    "other-remuneration",
+    "software-availability",
+    "trial-registration",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "author-details",
+    "author-note",
+    "author-ipa",
+    "ai-methods",
+    "ai-methods-blind",
+    "reviewer-response",
+    "media-captions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-disclosure",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "consultant-role",
+      "sponsor-role",
+      "employment-leadership",
+      "honorarium",
+      "patents",
+      "other-remuneration",
+      "software-availability",
+      "trial-registration",
+      "cover-letter",
+      "author-details",
+      "author-note",
+      "author-ipa",
+      "ai-methods"
+    ]
+  },
+  "requires": "0.19.0"
+}

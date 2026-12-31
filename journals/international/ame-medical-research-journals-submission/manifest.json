@@ -8,8 +8,8 @@
     "en": "AME Medical Research Journals Submission"
   },
   "description": {
-    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery。",
-    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery."
+    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery；Translational Pediatrics。",
+    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery; Translational Pediatrics."
   },
   "reference": {
     "label": "Journal of Thoracic Disease author instructions updated November 19, 2026",
@@ -29,6 +29,9 @@
     "abstract-discussion",
     "abstract-registration",
     "highlights",
+    "highlight-key-findings",
+    "highlight-known-and-new",
+    "highlight-implication",
     "body",
     "author-contributions",
     "acknowledgements",
@@ -41,7 +44,9 @@
     "funding",
     "conflict-of-interest",
     "ethical-statement",
+    "ethical-statement-blind",
     "ai-disclosure",
+    "ai-disclosure-blind",
     "bibliography",
     "tables",
     "figures",
@@ -294,13 +299,42 @@
       },
       "default": true,
       "setup": false
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊格式",
+        "en": "Journal profile"
+      },
+      "default": "shared",
+      "options": [
+        "shared",
+        "tp"
+      ],
+      "optionLabels": {
+        "shared": {
+          "zh": "AME原格式",
+          "en": "AME shared layout"
+        },
+        "tp": {
+          "zh": "Translational Pediatrics",
+          "en": "Translational Pediatrics"
+        }
+      },
+      "description": {
+        "zh": "TP原著：摘要200–450词，三项亮点框，报告清单与伦理声明按两处输出。",
+        "en": "TP original articles: 200–450-word abstract, three-part highlight box, reporting and ethics statements at both required locations."
+      },
+      "setup": true
     }
   },
   "review": {
     "privateSlots": [
       "reporting-guidelines",
       "data-availability",
-      "peer-review-file"
+      "peer-review-file",
+      "ethical-statement",
+      "ai-disclosure"
     ]
   }
 }

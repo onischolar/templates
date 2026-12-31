@@ -27,7 +27,7 @@
   let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none)) or structured.len()>0
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
 
-  let simple-required=lower(journal) in ("animals","insects","biology")
+  let simple-required=lower(journal) in ("animals","insects","biology","current oncology")
   let date = value("version_date")
   let version = if journal != "" and date != "" { [Version #date submitted to #journal] }
     else if journal != "" { [Submitted to #journal] } else { [] }
@@ -95,7 +95,8 @@
     show table: set text(size: 9pt)
     show footnote.entry: set text(size: 8pt)
     show footnote.entry: set par(first-line-indent: 0pt)
-    if units.len() > 0 or contacts.len() > 0 or equal.len()>0 {
+    let address-authors=authors.filter(a=>filled(a.at("present_address",default:"")) and a.present_address not in membership(a))
+    if units.len() > 0 or contacts.len() > 0 or equal.len()>0 or address-authors.len()>0 {
       set text(size: 8pt)
       set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
       set par.line(numbering: none)
@@ -106,6 +107,9 @@
       }
       for a in contacts {
         grid(columns: (14pt, 1fr), text("*"), [Correspondence: #a.email])
+      }
+      for a in address-authors {
+        grid(columns: (14pt, 1fr), [], [Present address (#a.name): #a.present_address])
       }
       if equal.len()>0 {grid(columns:(14pt,1fr),text("†"),[These authors contributed equally to this work.])}
     }
@@ -140,6 +144,13 @@
       block[
         #set par(first-line-indent: 0pt)
         *Keywords:* #meta.keywords_list.join("; ")
+      ]
+    }
+    let contribution=slots.at("key-contribution",default:none)
+    if filled(contribution) or (lower(journal)=="toxins" and writing) {
+      block[
+        #set par(first-line-indent: 0pt)
+        *Key Contribution:* #contribution
       ]
     }
     line(length: 100%, stroke: 0.35pt)

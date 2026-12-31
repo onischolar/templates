@@ -1,0 +1,176 @@
+{
+  "id": "public-health-research-and-practice-submission",
+  "name": {
+    "zh": "《公共卫生研究与实践》投稿稿",
+    "en": "Public Health Research & Practice Submission"
+  },
+  "description": {
+    "zh": "适用于 Public Health Research & Practice 的研究论文、实践、观点等投稿。",
+    "en": "Research, In Practice, Perspective, brief reports and correspondence for Public Health Research & Practice."
+  },
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-health-research-and-practice-submission/citation.csl",
+  "reference": {
+    "label": "Public Health Research & Practice — Author instructions",
+    "url": "https://connectsci.au/pu/pages/pu-authors"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "practice",
+        "perspective",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "practice": {
+          "zh": "实践",
+          "en": "In Practice"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "letter": {
+          "zh": "通信",
+          "en": "News & Views"
+        }
+      },
+      "description": {
+        "zh": "研究和实践摘要各有固定小标题，观点用非结构摘要；简报不需摘要。",
+        "en": "Research and In Practice use distinct structured abstracts; Perspective is unstructured; Brief Reports need no abstract."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿含图表，补材和投稿信单独导出。",
+        "en": "Main includes figures and tables. Export cover letter and supplemental material separately."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿须知要求连续行号；关闭可生成无行号阅览稿。",
+        "en": "Continuous line numbers are required for submission; turn off for a line-number-free reading copy."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写通讯作者地址。",
+        "en": "Postal address of the corresponding author."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-study-type",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-points",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "ethics",
+    "consent",
+    "positionality",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "governance-ethics",
+    "first-nations-authorship",
+    "consider-statement",
+    "data-sovereignty",
+    "traditional-indigenous-knowledges"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "positionality",
+      "cover-letter",
+      "governance-ethics",
+      "first-nations-authorship",
+      "consider-statement",
+      "data-sovereignty",
+      "traditional-indigenous-knowledges"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

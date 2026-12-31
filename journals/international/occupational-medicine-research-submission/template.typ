@@ -28,7 +28,7 @@
   show table.cell:set par(leading:17.3pt,spacing:17.3pt,first-line-indent:0pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(leading:17.3pt,first-line-indent:0pt)
-  show footnote.entry:entry=>context {if mode not in ("figures","tables") or not query(<source-footnote>).any(m=>m.value==entry.note.location()) {entry}}
+  show footnote.entry:entry=>context {if not query(<inline-body-note>).any(m=>m.value==entry.note.location()) and (mode not in ("figures","tables") or not query(<source-footnote>).any(m=>m.value==entry.note.location())) {entry}}
   let field(label,value,level:1)=if has(value) {
     heading(level:level,numbering:none,label)
     value
@@ -110,7 +110,10 @@
       show enum:none
       show parbreak:none
       body
-    }else{body}
+    }else{
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<inline-body-note>]);[ (#f.body)]}
+      body
+    }
   }
   let replay(kind,legends:false)=context {
     for (i,item) in query(<submission-art>).map(m=>m.value).filter(v=>v.kind==kind).enumerate(){

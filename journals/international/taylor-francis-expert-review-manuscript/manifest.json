@@ -1,0 +1,265 @@
+{
+  "id": "taylor-francis-expert-review-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Taylor & Francis Expert Review Manuscript",
+    "zh": "Taylor & Francis 专家评述系列投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Expert Review of Gastroenterology & Hepatology, Respiratory Medicine and Molecular Diagnostics.",
+    "zh": "适用于《胃肠病与肝病专家评述》《呼吸医学专家评述》《分子诊断专家评述》的原著和综述稿。"
+  },
+  "reference": {
+    "label": "Expert Collection Article and Formatting Guidelines",
+    "url": "https://authorservices.taylorandfrancis.com/expert-collection/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/taylor-francis-expert-review-manuscript/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-approval",
+    "reviewer-exclusions",
+    "funding-support",
+    "funding-support-blind",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-introduction",
+    "abstract-areas-covered",
+    "abstract-expert-opinion",
+    "highlights",
+    "expert-opinion",
+    "point-of-care-algorithms",
+    "prior-presentation",
+    "disclosure-form",
+    "plain-language-summary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-approval",
+      "consent-publication",
+      "reviewer-exclusions",
+      "funding-support",
+      "prior-presentation",
+      "disclosure-form"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "disclosure": {
+          "en": "Disclosure file",
+          "zh": "披露文件"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main with tables and figure legends; separate title page, figures, tables, supplement and cover; complete retains everything.",
+        "zh": "主稿含表格及图题；题页、图、表、补材和投稿信可独立导出；完整稿保留全部内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "guideline-comparison"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "guideline-comparison": {
+          "en": "Guideline Comparison — Gastroenterology & Hepatology only",
+          "zh": "指南比较（仅胃肠病与肝病）"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research: four-part abstract≤200; review: three-part abstract and Expert Opinion; guideline comparison for Gastro/Hep only.",
+        "zh": "原著为四段摘要≤200词；综述三段摘要及专家意见；指南比较仅胃肠病与肝病。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author has no conflict of interest.",
+        "zh": "所有作者均无利益冲突时勾选。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List all author names and qualifications, e.g. Ana Silva, PhD.",
+        "zh": "作者资历。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "通讯作者联系电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax, if applicable.",
+        "zh": "通讯作者传真（如适用）。"
+      }
+    },
+    "reference_annotations": {
+      "type": "string",
+      "label": {
+        "en": "Reference annotations",
+        "zh": "重点文献注释"
+      },
+      "description": {
+        "en": "One per line: citation key or number | * or ** | reason. Example: smith2020 | ** | pivotal trial.",
+        "zh": "每行一条：引文键或序号 | * 或 ** | 理由，例如 smith2020 | ** | 关键试验。"
+      }
+    }
+  }
+}

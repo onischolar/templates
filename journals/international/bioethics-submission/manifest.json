@@ -1,0 +1,169 @@
+{
+  "id": "bioethics-submission",
+  "name": {
+    "en": "Bioethics Submission",
+    "zh": "《生物伦理学》投稿稿"
+  },
+  "description": {
+    "en": "Bioethics original research submission with numbered references, separate endnotes, title page and artwork exports.",
+    "zh": "适用于《生物伦理学》研究论文投稿，含编号文献、尾注、独立题名页和图件导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bioethics-submission/citation.csl",
+  "reference": {
+    "label": "Bioethics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678519/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figure checking copy",
+          "zh": "独立图件核对稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题清单"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main has end tables and figure captions. Revised: supply original artwork separately. Export appendices and supplements separately.",
+        "zh": "主稿文末表格及图题，修回稿另导原图表；附录及补材分别导出。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Artwork layout",
+        "zh": "图件编排"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial end tables",
+          "zh": "初稿文末表格"
+        },
+        "revision": {
+          "en": "Revision separate artwork",
+          "zh": "修回独立图表"
+        }
+      },
+      "description": {
+        "en": "Initial: tables at end, figures separate. Revision: both separate; supply clean and tracked Word copies. Appendices separate.",
+        "zh": "初稿表格置文末、图件另交；修回图表均另交并提供清洁及修订标记原稿。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count including numbered references and endnotes, excluding tables; normally no more than 8,000.",
+        "zh": "计入参考文献和尾注、不含表格，通常不超过8000词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

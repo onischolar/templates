@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" page-range-format="expanded" demote-non-dropping-particle="sort-only" default-locale="en-GB">
   <info>
     <title>The British Journal for the History of Science</title>
@@ -19,7 +19,7 @@
   <macro name="author">
     <names variable="author">
       <name and="text" delimiter-precedes-last="never"/>
-      <label form="short" prefix="&#160;(" suffix=")"/>
+      <label form="short" prefix=" (" suffix=")"/>
       <substitute>
         <names variable="editor"/>
         <names variable="translator"/>
@@ -30,7 +30,7 @@
   <macro name="author-short">
     <names variable="author">
       <name form="short" and="text" delimiter-precedes-last="never" initialize-with=". "/>
-      <label form="short" prefix="&#160;(" suffix=")"/>
+      <label form="short" prefix=" (" suffix=")"/>
       <substitute>
         <names variable="editor"/>
         <names variable="translator"/>
@@ -41,7 +41,7 @@
   <macro name="editor">
     <names variable="editor">
       <name and="text" delimiter-precedes-last="never" sort-separator=" "/>
-      <label form="short" prefix="&#160;(" suffix=")"/>
+      <label form="short" prefix=" (" suffix=")"/>
     </names>
   </macro>
   <macro name="translator">
@@ -86,6 +86,14 @@
           <text variable="container-title" text-case="title" font-style="italic"/>
         </group>
       </else-if>
+      <else-if type="paper-conference" match="all" variable="container-title">
+        <group>
+          <text variable="title" text-case="capitalize-first" quotes="true" suffix=","/>
+          <text value="in" prefix=" " suffix=" "/>
+          <text macro="editor" suffix=", "/>
+          <text variable="container-title" text-case="title" font-style="italic"/>
+        </group>
+      </else-if>
       <else>
         <text variable="title" quotes="true"/>
       </else>
@@ -123,6 +131,19 @@
           <text macro="pages"/>
         </group>
       </else-if>
+      <else-if type="paper-conference" match="all" variable="container-title">
+        <group delimiter=" ">
+          <date variable="issued">
+            <date-part name="year" suffix=", "/>
+          </date>
+          <group>
+            <text term="volume" form="short" suffix="."/>
+            <text variable="number-of-volumes" prefix=". " suffix="/"/>
+            <text variable="volume" suffix=","/>
+          </group>
+          <text macro="pages"/>
+        </group>
+      </else-if>
       <else-if type="article-journal" match="any">
         <group delimiter=" ">
           <group delimiter=", ">
@@ -140,7 +161,7 @@
           <group delimiter=" ">
             <choose>
               <if variable="locator" match="any">
-                <group delimiter="&#8239;">
+                <group delimiter=" ">
                   <label variable="locator" form="short"/>
                   <text variable="locator"/>
                 </group>
@@ -206,7 +227,7 @@
     </group>
   </macro>
   <macro name="cite-locator">
-    <group delimiter="&#8239;">
+    <group delimiter=" ">
       <choose>
         <if match="none" type="article-journal">
           <label variable="locator" form="short"/>
@@ -225,7 +246,7 @@
               <text term="op-cit" suffix="."/>
               <text variable="first-reference-note-number" prefix="(" suffix=")"/>
             </group>
-            <group delimiter="&#8239;">
+            <group delimiter=" ">
               <label variable="locator" form="short"/>
               <text variable="locator"/>
             </group>

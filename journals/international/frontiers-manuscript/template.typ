@@ -183,7 +183,7 @@
     ([Ethics Statement],"ethics",not supp),
     ([Supplemental Data],"supplementary-information",not supp),
     ([Data Availability Statement],"data-availability",not supp),
-    ([Generative AI Statement],"ai-declaration",not supp),
+    ([Generative AI Statement],if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"},not supp),
   ) {if ok and k in slots {heading(numbering:none,lbl); slots.at(k)}}
   if slots.bibliography!=none and slots.bibliography!=[] {
     heading(numbering:none)[References]

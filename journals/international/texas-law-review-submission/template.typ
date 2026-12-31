@@ -75,8 +75,8 @@
     if present("bib_manual"){section("Author-supplied references","bib_manual")}
     declarations();private();appendix()
     if named and mode!="complete" and ("prior-submissions","other-notes","prior-publications","ut-eligibility","seminar-details").any(present){block([Author information is supplied on its separate sheet.])}
-    if student{preempt()}else if mode!="complete" and (present("preemption-check") or present("preemption-check-blind")){block([Preemption check is supplied separately.])}
-    if mode=="complete"{section("Supplementary material","supplement");s("supplementary");if not student{preempt()};if named{pagebreak(weak:true);author-sheet(with-identity:false)}}
+    if (student or mode!="complete") and (present("preemption-check") or present("preemption-check-blind")){block([Preemption check is supplied separately.])}
+    if mode=="complete"{section("Supplementary material","supplement");s("supplementary");if not student{preempt();if named{pagebreak(weak:true);author-sheet(with-identity:false)}}}
     else if present("supplement") or present("supplementary"){block([Supplementary material is supplied separately.])}
   }
   if mode=="title"{title();author-sheet();private();declarations()}

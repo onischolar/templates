@@ -1,0 +1,208 @@
+{
+  "id": "journal-of-management-and-organization-submission",
+  "name": {
+    "zh": "《管理与组织杂志》投稿稿",
+    "en": "Journal of Management & Organization"
+  },
+  "description": {
+    "zh": "适用于Journal of Management & Organization原创研究投稿，APA 7，独立题名页和图表。",
+    "en": "Original research manuscripts for Journal of Management & Organization, with APA 7 and separate title and artwork files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Management & Organization Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/journal-of-management-and-organization/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文，题名页、图表和补充材料可分别导出。",
+        "en": "Export main text, title page, artwork or supplements separately."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "自填声明",
+          "en": "Written statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "无冲突时选择无冲突；有冲突填对应声明。",
+        "en": "Select None only if no author has a conflict; otherwise use the written statement."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写正文词数；不含书目、附录和图表。",
+        "en": "Main text word count, excluding references, appendices, tables and figures."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "research-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "research-note": {
+          "zh": "研究短讯",
+          "en": "Research note"
+        }
+      },
+      "description": {
+        "zh": "研究论文摘要≤150词；研究短讯用结构化摘要，≤150词。",
+        "en": "Research papers use a summary of up to 150 words; research notes use a structured abstract of up to 150 words."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "author-biography",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "consent-methods",
+    "consent-methods-blind",
+    "preregistration",
+    "preregistration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "ethics-methods",
+      "consent-methods",
+      "preregistration",
+      "author-biography"
+    ]
+  },
+  "requires": "0.18.4"
+}

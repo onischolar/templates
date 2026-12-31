@@ -47,7 +47,10 @@
         "en": "Short title",
         "zh": "短题"
       },
-      "description": "Enter the running title or short title if required."
+      "description": {
+        "zh": "短题少于40字符。",
+        "en": "Running title of fewer than 40 characters."
+      }
     },
     "author_degrees": {
       "type": "string",
@@ -64,8 +67,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "图件稿自动汇集正文和图件栏的图及图注；补材按原导出选项另交。",
-        "en": "Figures file includes figures and legends from the manuscript and figure slots; supplementary material is separate."
+        "zh": "主稿包含题页、摘要、正文、图题和尾表；原图、附录与补材独立。",
+        "en": "Main includes title page, abstract, text, legends and end tables. Source figures, appendices and supporting material are separate."
       },
       "setup": true,
       "default": "review-copy",
@@ -73,7 +76,10 @@
         "review-copy",
         "manuscript",
         "figures-file",
-        "supplement"
+        "supplement",
+        "tables-file",
+        "legends",
+        "visual-abstract"
       ],
       "optionLabels": {
         "review-copy": {
@@ -91,7 +97,120 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "tables-file": {
+          "zh": "独立表格核对",
+          "en": "Table proof (editable files separately)"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "visual-abstract": {
+          "zh": "图形摘要",
+          "en": "Visual abstract"
         }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求全文连续行号；核对稿可关闭。",
+        "en": "Continuous line numbering is required on submissions; it may be disabled for proofing."
+      },
+      "default": true,
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料。",
+        "en": "Provide actual details."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写真实资料。",
+        "en": "Provide actual details."
+      }
+    },
+    "author_x_handles": {
+      "type": "string",
+      "label": {
+        "zh": "作者X账号",
+        "en": "Author X handles"
+      },
+      "default": "",
+      "description": {
+        "zh": "按作者顺序以分号隔开本人授权的X账号。",
+        "en": "Enter authorized X handles in author order, separated by semicolons."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "Funding状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "仅实际没有时选择；否则填真实声明。",
+        "en": "Select None only when actually absent; otherwise provide your genuine declaration."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写利益冲突声明。",
+        "en": "Select the applicable status or provide a conflict of interest statement."
       }
     }
   },
@@ -120,18 +239,44 @@
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "adverse-events",
+    "conclusion",
+    "supplementary",
+    "supplementary-caption",
+    "visual-abstract",
+    "reporting-checklist",
+    "reporting-checklist-blind"
   ],
   "review": {
     "privateFields": [
       "author_degrees",
-      "correspondence_address"
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_x_handles"
     ],
     "privateSlots": [
       "data-availability",
       "author-contributions",
       "competing-interests",
-      "funding"
+      "funding",
+      "correspondence",
+      "prior-presentations",
+      "acknowledgements",
+      "clinical-registration",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "reporting-checklist"
     ]
   },
   "requires": "0.18.4"
