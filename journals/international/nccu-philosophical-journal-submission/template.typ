@@ -7,7 +7,10 @@
   show: body => if en{body}else{oni-caption-en-above(body)}
   let m(k)=meta.at(k,default:"")
   let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
-  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
+  let s(k)=if k=="abstract" and meta.lang_code!="en"{
+    if both-zh{slots.at(k,default:none);parbreak();slots.at("abstract-zh",default:none)}
+    else if slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
+  }else{slots.at(k,default:none)}
   let has(x)=x not in (none,"",[],[ ])
   let label(zh,en-text)=if en{en-text}else{zh}
   let authors=if meta.is_blind{()}else{meta.authors}
@@ -53,7 +56,6 @@
     if has(keywords){row([#strong(if english{[Keywords: ]}else{[關鍵詞：]})#keywords],font:front-face,weight:"regular")}
   }
   cover(meta.title,s("abstract"),meta.keywords_list.join(if en{", "}else{"、"}),english:en)
-  if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。],font:zh-serif)}
   if body-present{
     pagebreak(weak:true)
     row([#meta.title#if star{footnote(numbering:"*",star-text)}],font:if en{latin-sans}else{zh-serif},size:18pt,weight:if en{"regular"}else{"bold"},pos:center,sticky:true)

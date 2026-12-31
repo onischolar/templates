@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta = if meta.is_blind { meta + (ai_declaration: meta.at("ai_declaration_blind", default: "")) } else { meta }
   show: oni-academic-defaults
   let get(d,k)={let v=d.at(k,default:"");if v==none {""} else {v}}
   let face=(..latin-serif,..zh-serif).dedup()

@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_declaration: meta.at("ai_declaration_blind", default: "")) } else { meta }
   let meta=if meta.is_blind{
     let result=meta
     for (field,anonymous) in (

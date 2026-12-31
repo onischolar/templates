@@ -1,6 +1,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_use: meta.at("ai_use_blind", default: "")) } else { meta }
   // Preserve any note supplied in the abstract as a parenthetical note;
   // the existing front/end note collection does not retain notes here.
   let abstract-note(c, en:false) = {

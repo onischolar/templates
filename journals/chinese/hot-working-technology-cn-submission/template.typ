@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_statement: meta.at("ai_statement_blind", default: "")) } else { meta }
   show:oni-academic-defaults
   show:oni-figures.with(translated:(image:[Fig.],table:[Table]))
   let s(k)=slots.at(k,default:none)

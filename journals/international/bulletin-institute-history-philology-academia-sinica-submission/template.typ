@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let meta = if meta.is_blind { meta + (ai_disclosure: meta.at("ai_disclosure_blind", default: "")) } else { meta }
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（續）];v(4pt)})},repeat-caption:true)
   show: oni-figures
   let m(k)=meta.at(k,default:"")

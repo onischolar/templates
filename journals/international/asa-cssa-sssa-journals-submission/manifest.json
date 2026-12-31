@@ -163,6 +163,18 @@
       },
       "description": "Keep on for submission; turn off for an accessible reading copy.",
       "default": true
+    },
+    "generative_ai_declaration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明（匿名）",
+        "en": "AI disclosure (anonymous)"
+      },
+      "description": {
+        "zh": "匿名审稿版的AI使用说明，不含作者、机构等识别信息。",
+        "en": "AI-use disclosure for anonymous review, without author or institution names or other identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -181,7 +193,8 @@
       "funding",
       "conflict_of_interest",
       "data_availability",
-      "supplemental_material"
+      "supplemental_material",
+      "generative_ai_declaration"
     ],
     "privateSlots": [
       "acknowledgements"

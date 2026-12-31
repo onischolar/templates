@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta = if meta.is_blind { meta + (generative_ai_declaration: meta.at("generative_ai_declaration_blind", default: "")) } else { meta }
   show: oni-academic-defaults
   show: oni-figures
   let mode = meta.at("file_content", default: "manuscript")

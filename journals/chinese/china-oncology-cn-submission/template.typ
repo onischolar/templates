@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_use: meta.at("ai_use_blind", default: "")) } else { meta }
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)={let x=meta.at(k,default:"");if x==none{""}else{x}}

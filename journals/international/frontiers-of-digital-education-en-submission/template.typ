@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_declaration: meta.at("ai_declaration_blind", default: "")) } else { meta }
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",(),[])
   let selected-file=get("document_part",d:"main")

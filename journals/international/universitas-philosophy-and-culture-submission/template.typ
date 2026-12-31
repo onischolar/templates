@@ -123,7 +123,9 @@
       if has(m(k)){row([#strong(lab) #m(k)])}
     }
   }
-  if has(m("ai_disclosure")){row([#strong(label([AI使用說明：],[AI disclosure:])) #m("ai_disclosure")])}
+  if meta.is_blind and has(m("conflicts_blind")){row([#strong(label([利益衝突：],[Competing interests:])) #m("conflicts_blind")])}
+  let ai=if meta.is_blind{m("ai_disclosure_blind")}else{m("ai_disclosure")}
+  if has(ai){row([#strong(label([AI使用說明：],[AI disclosure:])) #ai])}
   if has(s("bibliography")){heading(numbering:none)[#label([參考文獻],[References])];s("bibliography")}
   if has(s("appendix")){render-appendix(s("appendix"), appendix-label: if en{"Appendix"}else{"附錄"})}
   if has(s("figures")){s("figures")}

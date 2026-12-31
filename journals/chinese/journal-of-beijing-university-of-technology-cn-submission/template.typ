@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_use: meta.at("ai_use_blind", default: "")) } else { meta }
   show figure.where(kind:image): set block(above:15.85pt,below:15.85pt)
   show figure.where(kind:image): set place(clearance:15.85pt)
   show:oni-academic-defaults

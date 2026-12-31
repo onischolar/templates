@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let meta = if meta.is_blind { meta + (ai_statement: meta.at("ai_statement_blind", default: "")) } else { meta }
   show: oni-academic-defaults
   let has(v)=v not in (none,"",[],[ ])
   let field(k)=meta.at(k,default:"")

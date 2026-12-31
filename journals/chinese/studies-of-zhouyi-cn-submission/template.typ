@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_disclosure: meta.at("ai_disclosure_blind", default: "")) } else { meta }
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")

@@ -18,7 +18,7 @@
     if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
   }
   show:oni-academic-defaults
-  let g(k)=meta.at(k,default:"")
+  let g(k)=meta.at(if meta.is_blind and k=="ai_statement" {"ai_statement_blind"} else {k},default:"")
   let s(k)=slots.at(k,default:[])
   let has(x)=x not in (none,"",[],[ ])
   let named=not meta.is_blind

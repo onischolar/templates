@@ -82,6 +82,18 @@
       },
       "description": "English title of the manuscript.",
       "default": ""
+    },
+    "ai_statement_blind": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明（匿名）",
+        "en": "AI disclosure (anonymous)"
+      },
+      "description": {
+        "zh": "匿名审稿版的AI使用说明，不含作者、机构等识别信息。",
+        "en": "AI-use disclosure for anonymous review, without author or institution names or other identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -96,7 +108,8 @@
     "privateFields": [
       "funding",
       "author_bio",
-      "contact"
+      "contact",
+      "ai_statement"
     ],
     "privateSlots": [
       "acknowledgements"

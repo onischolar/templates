@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta = if meta.is_blind { meta + (ai_use: meta.at("ai_use_blind", default: "")) } else { meta }
  let s(k)=slots.at(k,default:none)
  let p(k)=meta.at(k,default:"")
  let ok(v)=v not in (none,"",[],[ ])

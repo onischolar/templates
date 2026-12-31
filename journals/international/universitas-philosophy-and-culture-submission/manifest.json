@@ -64,7 +64,10 @@
         "zh": "AI使用說明",
         "en": "AI disclosure"
       },
-      "description": "填實際使用工具及用途。"
+      "description": {
+        "zh": "填AI工具、用途及必要說明。",
+        "en": "AI tools, purposes and any relevant disclosure."
+      }
     },
     "author_contributions": {
       "type": "string",
@@ -90,6 +93,28 @@
       },
       "description": "English translation of the manuscript title.",
       "default": ""
+    },
+    "ai_disclosure_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名AI使用說明",
+        "en": "Anonymous AI disclosure"
+      },
+      "description": {
+        "zh": "填不含作者身分資訊的AI使用說明。",
+        "en": "AI disclosure with no identifying author information."
+      }
+    },
+    "conflicts_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益衝突",
+        "en": "Anonymous competing interests"
+      },
+      "description": {
+        "zh": "填不含作者身分資訊的利益衝突聲明。",
+        "en": "Competing interests statement with no identifying details."
+      }
     }
   },
   "slotOrder": [
@@ -110,7 +135,8 @@
       "institution_info",
       "author_contributions",
       "conflicts",
-      "ethics"
+      "ethics",
+      "ai_disclosure"
     ],
     "privateSlots": [
       "acknowledgements"

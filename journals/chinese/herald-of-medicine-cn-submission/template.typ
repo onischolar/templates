@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta:(:), slots:(:)) = {
+  let meta = if meta.is_blind { meta + (ai_declaration: meta.at("ai_declaration_blind", default: "")) } else { meta }
   let render-appendix(doc) = {
     if doc in (none, [], [ ]) { return }
     counter(heading).update(0)

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US">
+  <info>
+    <title>National Chengchi University Philosophical Journal</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nccu-philosophical-journal-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nccu-philosophical-journal-submission/citation.csl" rel="self"/>
+    <link href="http://www.linguisticsociety.org/files/style-sheet.pdf" rel="documentation"/>
+    <author>
+      <name>Mark Dingemanse</name>
+      <email>mark.dingemanse@mpi.nl</email>
+    </author>
+    <link href="https://thinker.nccu.edu.tw/PageDoc/Detail?fid=11814&amp;id=19927" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <issn>0097-8507</issn>
+    <eissn>1535-0665</eissn>
+    <summary>Style for the journal Language (LSA). Loosely based on the Chicago style by Julian Onions.</summary>
+    <updated>2012-10-25T21:15:26+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+<locale xml:lang="zh"><terms><term name="editor" form="short"><single>編</single><multiple>編</multiple></term><term name="translator" form="short"><single>譯</single><multiple>譯</multiple></term></terms></locale>
+  <macro name="author-en"><names variable="author"><name initialize="false" name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"><name initialize="false" name-as-sort-order="first" and="text"/><label form="short" prefix=" (" suffix=")"/></names><names variable="translator"/><choose><if type="article-newspaper"><text variable="container-title"/></if><else><text variable="title"/></else></choose></substitute></names></macro>
+  <macro name="author-zh"><names variable="author"><name initialize="false" delimiter="、" name-as-sort-order="all" sort-separator=", "/><substitute><names variable="editor"><name initialize="false" delimiter="、"/><label form="short" strip-periods="true"/></names><names variable="translator"/><choose><if type="article-newspaper"><text variable="container-title" prefix="《" suffix="》"/></if><else><text variable="title" prefix="《" suffix="》"/></else></choose></substitute></names></macro>
+  <macro name="short-en"><names variable="author"><name form="short" and="text" initialize="false"/><substitute><names variable="editor"/><names variable="translator"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="short-zh"><names variable="author"><name form="short" delimiter="、" initialize="false"/><substitute><names variable="editor"/><names variable="translator"/><text variable="title" prefix="《" suffix="》"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="sort-noauthor"><choose><if variable="author editor translator" match="any"><text value="1"/></if><else><text value="0"/></else></choose></macro>
+  <macro name="sort-author"><names variable="author"><name name-as-sort-order="all" initialize="false"/><substitute><names variable="editor"/><names variable="translator"/><text variable="title"/></substitute></names></macro>
+  <macro name="pub-en"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="pub-zh"><group delimiter="："><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="translator-en"><names variable="translator"><name initialize="false" and="text"/><label form="short" prefix=" " /></names></macro>
+  <macro name="translator-zh"><names variable="translator"><name initialize="false" delimiter="、"/><label form="short" strip-periods="true"/></names></macro>
+  <macro name="edition-en"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="edition-zh"><choose><if is-numeric="edition"><number variable="edition" suffix="版"/></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="link-en"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=". "><text variable="URL" prefix="available from "/><date variable="accessed" prefix="Retrieval Date: " delimiter="/"><date-part name="year"/><date-part name="month" form="numeric"/><date-part name="day"/></date></group></else-if></choose></macro>
+  <macro name="link-zh"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter="。"><text variable="URL"/><date variable="accessed" prefix="查閱日期：" delimiter=""><date-part name="year" suffix="年"/><date-part name="month" form="numeric" suffix="月"/><date-part name="day" suffix="日"/></date></group></else-if></choose></macro>
+  <macro name="bib-en"><group delimiter=". ">
+    <text macro="author-en"/><text macro="year"/>
+    <choose><if variable="author editor translator" match="any"><choose><if type="book thesis report" match="any"><text variable="title" font-style="italic"/></if><else><text variable="title"/></else></choose></if><else-if type="article-newspaper"><text variable="title"/></else-if></choose>
+    <choose>
+      <if type="chapter"><group delimiter=". "><text variable="container-title" prefix="In " font-style="italic"/><names variable="editor" prefix="Ed. by "><name initialize="false" and="text"/></names><text variable="page"/><text macro="pub-en"/></group></if>
+      <else-if type="article-journal"><group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=": "><group delimiter=", "><text variable="volume"/><text variable="issue"/></group><text variable="page"/></group></group></else-if>
+      <else-if type="book"><group delimiter=". "><names variable="translator" prefix="Trans. by "><name initialize="false" and="text"/></names><text macro="edition-en"/><text macro="pub-en"/></group></else-if>
+      <else-if type="paper-conference"><group delimiter=". "><text variable="event-title"/><text variable="container-title"/><date variable="event-date" form="text"/><text variable="event-place"/><text variable="page"/><text macro="pub-en"/></group></else-if>
+      <else-if type="article-newspaper article-magazine" match="any"><group delimiter=". "><text variable="container-title" font-style="italic"/><date variable="issued"><date-part name="month" suffix=" "/><date-part name="day"/></date><text variable="page" prefix="p. "/></group></else-if>
+      <else-if type="thesis"><group delimiter=", "><text variable="genre"/><text variable="publisher"/></group></else-if>
+      <else><text variable="container-title" font-style="italic"/><text macro="pub-en"/></else>
+    </choose>
+    <text macro="link-en"/>
+  </group></macro>
+  <macro name="bib-zh"><group delimiter="，">
+    <text macro="author-zh"/><text macro="year"/>
+    <choose><if variable="author editor translator" match="any"><choose><if type="book thesis report" match="any"><text variable="title" prefix="《" suffix="》"/></if><else><text variable="title" prefix="〈" suffix="〉"/></else></choose></if><else-if type="article-newspaper"><text variable="title" prefix="〈" suffix="〉"/></else-if></choose>
+    <choose>
+      <if type="chapter"><group delimiter="，"><text variable="container-title" prefix="載於《" suffix="》"/><names variable="editor"><name initialize="false" delimiter="、"/><label form="short" strip-periods="true"/></names><text variable="page"/><text macro="pub-zh"/></group></if>
+      <else-if type="article-journal"><group delimiter=""><text variable="container-title" prefix="《" suffix="》"/><group delimiter="："><group delimiter="，"><text variable="volume"/><text variable="issue"/></group><text variable="page"/></group></group></else-if>
+      <else-if type="book"><group delimiter="，"><text macro="translator-zh"/><text macro="edition-zh"/><text macro="pub-zh"/></group></else-if>
+      <else-if type="paper-conference"><group delimiter="，"><text variable="event-title" suffix="論文"/><text variable="container-title"/><date variable="event-date"><date-part name="month" form="numeric" suffix="月"/><date-part name="day" suffix="日"/></date><text variable="event-place"/><text variable="page"/><text macro="pub-zh"/></group></else-if>
+      <else-if type="article-newspaper article-magazine" match="any"><group delimiter="，"><text variable="container-title" prefix="《" suffix="》"/><date variable="issued"><date-part name="month" form="numeric" suffix="月"/><date-part name="day" suffix="日"/></date><text variable="page" prefix="第" suffix="版"/></group></else-if>
+      <else-if type="thesis"><group delimiter=""><text variable="publisher"/><text variable="genre"/></group></else-if>
+      <else><text variable="container-title" prefix="《" suffix="》"/><text macro="pub-zh"/></else>
+    </choose>
+    <text macro="link-zh"/>
+  </group></macro>
+  <citation disambiguate-add-year-suffix="true">
+    <layout locale="zh" prefix="(" suffix=")" delimiter="；"><group delimiter="："><group delimiter=" "><text macro="short-zh"/><text macro="year"/></group><text variable="locator"/></group></layout>
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=": "><group delimiter=" "><text macro="short-en"/><text macro="year"/></group><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography hanging-indent="true" subsequent-author-substitute="──" subsequent-author-substitute-rule="complete-all">
+    <sort><key macro="sort-noauthor"/><key macro="sort-author"/><key macro="year"/><key variable="title"/></sort>
+    <layout locale="zh" suffix="。"><text macro="bib-zh"/></layout>
+    <layout suffix="."><text macro="bib-en"/></layout>
+  </bibliography>
+</style>
