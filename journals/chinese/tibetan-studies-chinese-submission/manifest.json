@@ -1,0 +1,144 @@
+{
+  "id": "tibetan-studies-chinese-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "西藏研究（汉文版）投稿论文",
+    "en": "Tibetan Studies (Chinese Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《西藏研究》汉文版普通学术论文投稿，双语摘要、逐页圈码脚注和文末作者信息。",
+    "en": "Ordinary scholarly manuscripts for the Chinese edition of Tibetan Studies, with bilingual abstracts and page-local footnotes."
+  },
+  "reference": {
+    "label": "《西藏研究》（汉文版）投稿须知",
+    "url": "https://xzyj.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/tibetan-studies-chinese-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "作者提供对应英文题名。",
+        "en": "Author-supplied corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金名称及编号，至多两项；具名稿首页脚注，匿名不印。",
+        "en": "Actual project names and identifiers, up to two; first-page footnote in named mode only."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "主要作者姓名、所在单位、职称、城市和邮编。",
+        "en": "Actual author name, affiliation, title, city and postcode."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子邮箱。",
+        "en": "Actual postal address, phone, postcode and email."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页",
+          "en": "Separate author page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete authoring copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "普通稿宜1.2–2万字，摘要≥300字及英文、3–5关键词；作者信息文末。",
+        "en": "Prefer 12,000–20,000 Chinese characters; abstract ≥300 and corresponding English, 3–5 keywords. Author information at end."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "biography",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

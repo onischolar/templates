@@ -1,0 +1,139 @@
+{
+  "id": "positivity-submission",
+  "name": {
+    "en": "Positivity",
+    "zh": "《Positivity》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts for Positivity, with separately exportable submission declarations.",
+    "zh": "《Positivity》投稿稿，支持独立导出投稿声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/positivity-submission/citation.csl",
+  "reference": {
+    "label": "Positivity submission guidelines",
+    "url": "https://link.springer.com/journal/11117/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declarations",
+          "zh": "投稿声明"
+        }
+      },
+      "description": {
+        "en": "Author contributions and competing interests are supplied in the submission interface. Editable source is required separately.",
+        "zh": "作者贡献和利益冲突通过投稿系统填写；另交可编辑源文件。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC codes",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter applicable Mathematics Subject Classification (MSC) codes. Abstract 150–250 words; 4–6 keywords.",
+        "zh": "填写适用数学主题分类MSC；摘要150–250词；4–6关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

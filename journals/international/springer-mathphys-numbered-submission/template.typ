@@ -38,12 +38,20 @@
   let bmms=target=="bmms"
   let optl=target=="optl"
   let sva=target=="sva"
-  let next=pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt or coap or nalg or amo or ms or jpdoa or amp or rmsci or bmms or optl or sva
-  let portal-target=ptrf or pot or jga or jgeo or jpdoa or amp or sva
+  let ramanujan=target=="ramanujan"
+  let afa=target=="afa"
+  let agag=target=="agag"
+  let rdm=target=="rdm"
+  let bsmm=target=="bsmm"
+  let bbms=target=="bbms"
+  let rim=target=="rim"
+  let jdde=target=="jdde"
+  let next=pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt or coap or nalg or amo or ms or jpdoa or amp or rmsci or bmms or optl or sva or ramanujan or afa or agag or rdm or bsmm or bbms or rim or jdde
+  let portal-target=ptrf or pot or jga or jgeo or jpdoa or amp or sva or ramanujan or agag or bbms or jdde
   let extra=mp or nm or ptrf or next
-  let required-msc=mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt or amo or ms or jpdoa or amp or rmsci or bmms or sva
+  let required-msc=mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt or amo or ms or jpdoa or amp or rmsci or bmms or sva or ramanujan or agag or rdm or bsmm or bbms or rim or jdde
   let mode=meta.at("document_part",default:"main")
-  let venue=if next{("pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory","coap":"Computational Optimization and Applications","nalg":"Numerical Algorithms","amo":"Applied Mathematics & Optimization","ms":"Mathematical Sciences","jpdoa":"Journal of Pseudo-Differential Operators and Applications","amp":"Analysis and Mathematical Physics","rmsci":"Research in the Mathematical Sciences","bmms":"Bulletin of the Malaysian Mathematical Sciences Society","optl":"Optimization Letters","sva":"Set-Valued and Variational Analysis").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
+  let venue=if next{("pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory","coap":"Computational Optimization and Applications","nalg":"Numerical Algorithms","amo":"Applied Mathematics & Optimization","ms":"Mathematical Sciences","jpdoa":"Journal of Pseudo-Differential Operators and Applications","amp":"Analysis and Mathematical Physics","rmsci":"Research in the Mathematical Sciences","bmms":"Bulletin of the Malaysian Mathematical Sciences Society","optl":"Optimization Letters","sva":"Set-Valued and Variational Analysis","ramanujan":"The Ramanujan Journal","afa":"Annals of Functional Analysis","agag":"Annals of Global Analysis and Geometry","rdm":"Ricerche di Matematica","bsmm":"Boletín de la Sociedad Matemática Mexicana","bbms":"Bulletin of the Brazilian Mathematical Society, New Series","rim":"Results in Mathematics","jdde":"Journal of Dynamics and Differential Equations").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
   let authors=if named{meta.authors}else{()}
   let s(key)=slots.at(key,default:none)
   let has(v)=v not in (none,"",[],[ ])
@@ -174,7 +182,7 @@
     let decls=if amo{(("Funding","funding"),("Competing Interests","competing-interests"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"))}else{(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))}
     for (title,k) in decls{
       let key=if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"}
-      if (not (archive and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not im and not nm and not bjma and not amo and not ms and not bmms and k=="data-availability") or (mp and k=="materials-availability") or ((amo or sva) and k=="funding")){heading(level:2,numbering:none,title);s(key);parbreak()}
+      if (not (archive and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not im and not nm and not bjma and not amo and not ms and not bmms and not afa and not rdm and not bsmm and k=="data-availability") or (mp and k=="materials-availability") or ((amo or sva) and k=="funding")){heading(level:2,numbering:none,title);s(key);parbreak()}
     }
   }
   if not amo{declarations()}

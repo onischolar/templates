@@ -1,0 +1,187 @@
+{
+  "id": "current-medical-science-submission",
+  "name": {
+    "zh": "Current Medical Science 投稿稿",
+    "en": "Current Medical Science Submission"
+  },
+  "description": {
+    "zh": "适用于 Current Medical Science 原著、综述及简报，正式投稿须可编辑稿。",
+    "en": "For Research, Review and Brief Report submissions to Current Medical Science. Submit editable source files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-medical-science-submission/citation.csl",
+  "reference": {
+    "label": "Current official Submission Guidelines",
+    "url": "https://link.springer.com/journal/11596/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-details",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "作者资料核对",
+          "en": "Author details and declarations"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        }
+      },
+      "description": {
+        "zh": "当前门户直接填作者资料、贡献及利益声明；作者页仅供核对或按系统要求上传。",
+        "en": "Enter author details, contributions and conflicts in the portal. Export author sheet for checking or if the system requests it."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        }
+      },
+      "description": {
+        "zh": "原著四段150–250词；综述自由摘要≤250；简报≤2000词、20篇文献，四段摘要≤250。",
+        "en": "Research structured 150–250 words; Review unstructured ≤250; Brief ≤2,000 text words, ≤20 refs, structured abstract ≤250."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯地址或联系方式。",
+        "en": "Actual correspondence address and contact details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "trial-registration",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "supplement",
+    "trial-registration-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind"
+  ]
+}

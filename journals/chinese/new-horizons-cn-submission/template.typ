@@ -168,6 +168,9 @@
     if has(s("body")){endnoted(s("body"))}
     if has(s("appendix")){render-appendix(endnoted(s("appendix")))}
     if not meta.is_blind and has(s("acknowledgements")){field([致谢：],endnoted(s("acknowledgements")))}
+    if meta.at("submission_part",default:"auto")=="submission" and has(s("bib_manual")){
+      (if meta.at("lang",default:"zh-CN") in ("zh-TW","zh-HK","zh-Hant"){[補充引證：]}else if meta.lang_code=="zh"{[补充引证：]}else if meta.lang_code=="ja"{[補足引用：]}else if meta.lang_code=="fr"{[Références complémentaires :]}else{[Additional references:]});note-render(footnote(s("bib_manual")))
+    }
   }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
   context {
@@ -191,15 +194,5 @@
     line-row([文献资料页],fs:14pt,font:zh-strong,weight:"bold",edge:center)
     let references=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
     render-bib(references,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
-  }
-  if meta.at("submission_part", default: "auto") in ("submission",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
-    let lang = meta.at("lang", default: "zh-CN")
-    let code = meta.at("lang_code", default: "en")
-    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻资料」查看。" }
-      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文献资料”查看。" }
-      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « With reference notes » dans les options d’export." }
-      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「With reference notes」を選択してください。" }
-      else { "The reference records are not included in this export. Select “With reference notes” in the export options to review them." }
-    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

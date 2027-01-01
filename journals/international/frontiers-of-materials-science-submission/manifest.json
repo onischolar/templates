@@ -1,0 +1,156 @@
+{
+  "id": "frontiers-of-materials-science-submission",
+  "name": {
+    "zh": "Frontiers of Materials Science 投稿稿",
+    "en": "Frontiers of Materials Science Submission"
+  },
+  "description": {
+    "zh": "适用于 Frontiers of Materials Science 普通论文、综述和短文投稿。",
+    "en": "For ordinary research articles, reviews and short communications to Frontiers of Materials Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/frontiers-of-materials-science-submission/citation.csl",
+  "reference": {
+    "label": "Official Guidelines for Authors",
+    "url": "https://journal.hep.com.cn/foms/EN/guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "cover-image",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "cover-image": {
+          "zh": "封面图",
+          "en": "Cover image"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary information"
+        }
+      },
+      "description": {
+        "zh": "主稿图表内嵌；Word文件和PDF同交。投稿信和可选封面图另交。",
+        "en": "Main includes figures and tables. Submit Word and PDF together; cover letter and optional cover image separately."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "cover_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "投稿信中通讯作者的完整地址。",
+        "en": "Full correspondence address as required in the cover letter."
+      }
+    },
+    "cover_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "投稿信所需通讯作者的真实电话。",
+        "en": "Corresponding author’s actual telephone required in cover letter."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cover_address",
+      "cover_phone"
+    ],
+    "privateSlots": [
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "author-contributions",
+      "ai-declaration",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "author-contributions",
+    "ai-declaration",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "cover-letter",
+    "reviewer-suggestions",
+    "cover-image",
+    "cover-image-description",
+    "supplement",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind"
+  ]
+}

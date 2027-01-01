@@ -1,0 +1,281 @@
+{
+  "id": "international-journal-of-dermatology-and-venereology-submission",
+  "name": {
+    "zh": "《International Journal of Dermatology and Venereology》投稿稿",
+    "en": "International Journal of Dermatology and Venereology Submission"
+  },
+  "description": {
+    "zh": "适用于本刊普通原著、简报和综述投稿稿。",
+    "en": "For ordinary original articles, brief reports and reviews submitted to the International Journal of Dermatology and Venereology."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-dermatology-and-venereology-submission/references.csl",
+  "reference": {
+    "title": "International Journal of Dermatology and Venereology Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ijdv/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿表置参考文献后；原图另交，图注另页；题页和补材另导。",
+        "en": "Main tables follow references; figures and supplemental files separate, legends on separate page, title page separate."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "附录及补材",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者列表为空时用备用署名；否则附加真实作者资料在题页。",
+        "en": "Fallback byline only if author list is empty; otherwise additional actual author details appear on title page."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著/综述≤6000词，简报≤3500词；摘要通则≤300词（稿型表限额较宽）。",
+        "en": "Original/review ≤6,000 words, brief ≤3,500; abstract ≤300 words (general rule is stricter than article-type table)."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Table placement"
+      },
+      "description": {
+        "zh": "参考文献后每表另页，或独立表格上传（二选一）。",
+        "en": "Tables each on a page after references, or separately uploaded (choose only one)."
+      },
+      "default": "tail",
+      "options": [
+        "tail",
+        "separate"
+      ],
+      "optionLabels": {
+        "tail": {
+          "zh": "文末",
+          "en": "After references"
+        },
+        "separate": {
+          "zh": "独立",
+          "en": "Separate files"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": {
+        "zh": "填写实际正文词数，不含摘要、图注、参考文献。",
+        "en": "Actual word count excluding abstract, figure legends and references."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "登记信息",
+        "en": "Registration"
+      },
+      "description": {
+        "zh": "如适用，填实际登记平台名称及编号；只在题页。",
+        "en": "If applicable, actual registry name and record identifier, on title page."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_byline",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "author-details",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "ai-disclosure",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

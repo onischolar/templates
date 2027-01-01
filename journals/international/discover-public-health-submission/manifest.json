@@ -1,0 +1,249 @@
+{
+  "id": "discover-public-health-submission",
+  "name": {
+    "en": "Discover Public Health Submission",
+    "zh": "《Discover Public Health》投稿稿"
+  },
+  "description": {
+    "en": "For ordinary Research, Brief Report and Review manuscripts for Discover Public Health.",
+    "zh": "适用于 Discover Public Health 普通研究论文、简报及综述投稿。"
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/discover-public-health-submission/references.csl",
+  "reference": {
+    "title": "Discover Public Health Submission Guidelines",
+    "url": "https://link.springer.com/journal/12982/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "三种普通稿均摘要<250词；资料声明及基金声明必填，其他按需要填写。",
+        "en": "All three ordinary types use an abstract <250 words. Funding and data availability statements required; others as applicable."
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "摘要<250词；Word投稿图表原位，投稿信必交、补材单独提交。PDF仅预览。",
+        "en": "Abstract <250 words. Word submission keeps figures and tables inline; separate required cover and supplementary files. PDF preview."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图表原位）",
+          "en": "Main manuscript (inline figures/tables)"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "结构作者全列；实际作者、单位信息补充；无结构时替代。",
+        "en": "Actual additional author names and affiliations; structured authors stay complete. Byline fallback only if none."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Competing interest confirmation"
+      },
+      "description": {
+        "zh": "仅作者确认适用时选择无；匿名空值不自动宣告。",
+        "en": "Choose none only after author confirmation; no automatic claim for an empty anonymous field."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号和日期",
+        "en": "Registration and date"
+      },
+      "description": {
+        "zh": "适用时填写实际注册号及日期，置于摘要最后。",
+        "en": "When applicable, actual registration number and date, at the end of abstract."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者实际确认无资助时选无。",
+        "en": "Choose none only after actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateFields": [
+      "author_byline",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "human-animal-compliance",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material"
+    ]
+  }
+}

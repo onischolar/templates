@@ -1,0 +1,284 @@
+{
+  "id": "investigative-radiology-submission",
+  "name": {
+    "en": "Investigative Radiology Submission",
+    "zh": "《Investigative Radiology》投稿稿"
+  },
+  "description": {
+    "en": "For ordinary original manuscripts submitted to Investigative Radiology.",
+    "zh": "适用于本刊普通原著投稿稿。"
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/investigative-radiology-submission/references.csl",
+  "reference": {
+    "title": "Investigative Radiology Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ir/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "结构摘要无规定字数，关键词≤10；逐表页、尾图注，原图、题页、投稿信及致谢另交。",
+        "en": "Structured abstract (no stated word cap), ≤10 keywords. Separate artwork, title, cover and acknowledgments; table pages at end."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete",
+        "acknowledgements"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（表逐页及图注尾列）",
+          "en": "Main manuscript (table pages and figure legends at end)"
+        },
+        "title-page": {
+          "zh": "题页预览",
+          "en": "Title page preview"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "acknowledgements": {
+          "zh": "独立致谢",
+          "en": "Separate acknowledgments"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "结构作者全列；真实姓名、学位、职务、部门、单位、邮箱补充；无结构时替代。",
+        "en": "Actual additional names, degrees, roles, affiliations or emails; structured authors stay complete. Byline fallback only if none."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding fax"
+      },
+      "description": {
+        "zh": "填写真实联系方式。",
+        "en": "Actual corresponding author fax."
+      },
+      "default": ""
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印通讯地址",
+        "en": "Reprint address"
+      },
+      "description": {
+        "zh": "与通讯地址不同时填写真实重印联系地址。",
+        "en": "Actual reprint address if different from correspondence address."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "作者实际短标题，不超过45字符（含空格）。",
+        "en": "Actual running head, up to 45 characters including spaces."
+      },
+      "default": ""
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Tables"
+      },
+      "description": {
+        "zh": "官方允许文末逐表页或另交整份表格。",
+        "en": "The journal permits table pages at the end or grouped as a separate file."
+      },
+      "default": "tail",
+      "options": [
+        "tail",
+        "separate"
+      ],
+      "optionLabels": {
+        "tail": {
+          "zh": "主稿文末",
+          "en": "At manuscript end"
+        },
+        "separate": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-objectives",
+    "abstract-materials-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "cover-authorship",
+    "cover-conflicts",
+    "cover-ethics"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline",
+      "correspondence_fax",
+      "reprint_address"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "author-details",
+      "cover-letter",
+      "cover-authorship",
+      "cover-conflicts",
+      "cover-ethics"
+    ]
+  }
+}

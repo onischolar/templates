@@ -1,0 +1,137 @@
+{
+  "id": "journal-of-arid-land-submission",
+  "name": {
+    "zh": "Journal of Arid Land 投稿稿",
+    "en": "Journal of Arid Land Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Arid Land 普通研究论文、综述及短文的投稿版式。正式投稿需可编辑源文件。",
+    "en": "For regular research papers, reviews and short communications to Journal of Arid Land. Submit editable source files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Official Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/journal-of-arid-land/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "declaration",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "declaration": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests declaration"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "双匿名稿分别导出题页和主稿；图原件、声明及补材另交。",
+        "en": "Export title page and blind main separately; original artwork, disclosures and supplements as separate files."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "完整邮寄地址，含国家。",
+        "en": "Full postal address, including country."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "competing-interests",
+    "supplementary",
+    "author-contributions-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ]
+}

@@ -22,7 +22,21 @@
     "body",
     "acknowledgements",
     "bibliography",
-    "appendix"
+    "appendix",
+    "acknowledgements-blind",
+    "biography",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "supplement",
+    "figures",
+    "tables"
   ],
   "params": {
     "title_en": {
@@ -47,15 +61,94 @@
         "en": "Funding"
       },
       "description": "项目名称与编号；匿名正文不显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "真实作者出生年月、性别、籍贯、职称职务、学位及研究方向，匿名不印。",
+        "en": "Actual birth date, gender, place of origin, title, role, degree and research area; omitted when blind."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子邮箱。",
+        "en": "Actual postal address, phone, postcode and email."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "作者填写实际字数，须知要求不少于10000字。",
+        "en": "Actual manuscript length. The author guide requires at least 10,000 Chinese characters."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页",
+          "en": "Separate author page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete authoring copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "正文不少于1万字，题名一般≤20字，摘要约200字，关键词4–6个；作者信息另件。",
+        "en": "Manuscript ≥10,000 Chinese characters; title usually ≤20; abstract about 200; 4–6 keywords. Separate author file."
+      }
     }
   },
   "review": {
     "privateFields": [
-      "funding"
+      "funding",
+      "author_bio",
+      "contact"
     ],
     "privateSlots": [
       "acknowledgements",
-      "biography"
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
     ]
   }
 }

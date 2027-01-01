@@ -1,0 +1,89 @@
+{
+  "id": "local-legislation-research-cn-submission",
+  "name": {
+    "zh": "《地方立法研究》投稿稿",
+    "en": "Local Legislation Research Submission"
+  },
+  "description": {
+    "zh": "适用于《地方立法研究》投稿，独立作者资料页、双语题摘与目次，按本刊注释体例排版。",
+    "en": "Submission manuscript for Local Legislation Research with an author-information page, bilingual metadata, contents and journal-specific notes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/local-legislation-research-cn-submission/citation.csl",
+  "reference": {
+    "label": "《地方立法研究》投稿须知",
+    "url": "https://dflf.cbpt.cnki.net/EditorH2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "作者资料页",
+          "en": "Author details"
+        }
+      },
+      "description": {
+        "zh": "匿名投稿选主稿并开启匿名；具名完整稿保留作者资料首页。",
+        "en": "Enable anonymous mode for the review manuscript. A named complete copy includes the author-information page."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写与中文题名对应的英文题名。",
+        "en": "Enter the corresponding English title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "supplement",
+    "bibliography",
+    "abstract-en",
+    "author-bio",
+    "contact-details",
+    "funding",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "contact-details",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}

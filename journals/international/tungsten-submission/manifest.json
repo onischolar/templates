@@ -1,0 +1,153 @@
+{
+  "id": "tungsten-submission",
+  "name": {
+    "en": "Tungsten Submission",
+    "zh": "《钨科技（英文）》投稿稿"
+  },
+  "description": {
+    "en": "Tungsten original and review manuscript, with numbered references and separate supplementary material.",
+    "zh": "用于《钨科技（英文）》原著和综述投稿，含顺序编码引文与独立补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tungsten-submission/citation.csl",
+  "reference": {
+    "label": "Tungsten submission guidelines",
+    "url": "https://link.springer.com/journal/42864/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Optional cover letter",
+          "zh": "可选投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline figures; supplements separate; provide editable Word or LaTeX sources separately.",
+        "zh": "图表随文；补材独立，并另交可编辑Word或LaTeX源文件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Recommended 3,000–12,000 words excluding abstract and references; abstract 150–250 words, 4–6 keywords.",
+        "zh": "建议3000–12000词，不含摘要和文献；摘要150–250词，关键词4–6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "consent-publication",
+    "consent-publication-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

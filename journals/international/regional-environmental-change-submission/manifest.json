@@ -1,0 +1,219 @@
+{
+  "id": "regional-environmental-change-submission",
+  "name": {
+    "zh": "Regional Environmental Change 投稿稿",
+    "en": "Regional Environmental Change Submission"
+  },
+  "description": {
+    "zh": "适用于该刊原著、短篇通讯、综述及其他允许的正式投稿稿型。",
+    "en": "Manuscript for Regional Environmental Change original research, short communications, reviews and other supported submissions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/regional-environmental-change-submission/citation.csl",
+  "reference": {
+    "label": "Regional Environmental Change — Instructions for Authors (January 2026)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/10113_REEC_Author_Instructions_January%202026.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图表分送；完整核对稿、图表及补材独立导出。另须提交可编辑源稿。",
+        "en": "Figures and tables are separate from the main file. Export the full review copy or separate items; editable source is also required."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著最高9000词；短文3000词/1图1表；综述10000词；随笔通常9000词。",
+        "en": "Original up to 9,000 words; short 3,000/1 figure & 1 table; review 10,000; essay usually 9,000."
+      },
+      "default": "Original Research Article",
+      "setup": true,
+      "options": [
+        "Original Research Article",
+        "Short Communication",
+        "Review Article",
+        "Essay",
+        "Commentary"
+      ],
+      "optionLabels": {
+        "Original Research Article": {
+          "en": "Original Research Article",
+          "zh": "原创研究"
+        },
+        "Short Communication": {
+          "en": "Short Communication",
+          "zh": "短篇通讯"
+        },
+        "Review Article": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "Essay": {
+          "en": "Essay",
+          "zh": "随笔"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      }
+    },
+    "manuscript_words": {
+      "type": "string",
+      "label": {
+        "zh": "文字字数",
+        "en": "Text word count"
+      },
+      "description": {
+        "zh": "从题页起至参考文献前的实际文字字数。",
+        "en": "Actual words from the title page to the end of the text before references."
+      }
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Number of figures and tables"
+      },
+      "description": {
+        "zh": "实际图与表的数量，可写如“3 figures, 2 tables”。",
+        "en": "Enter the actual figure and table counts, e.g. 3 figures, 2 tables."
+      }
+    },
+    "weighted_words": {
+      "type": "string",
+      "label": {
+        "zh": "加权总字数",
+        "en": "Weighted word count"
+      },
+      "description": {
+        "zh": "文字字数加每个图表300词后的实际总数。",
+        "en": "Actual text word count plus 300 words for each figure or table."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者工作完整地址。",
+        "en": "Corresponding author’s full professional address."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须全文连续行号。",
+        "en": "Required throughout the submission manuscript."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "data-availability",
+    "author-contributions",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "bibliography",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "title-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplementary-information",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "contact-details",
+      "author-note",
+      "title-note"
+    ]
+  }
+}

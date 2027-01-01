@@ -1,0 +1,203 @@
+{
+  "id": "international-emergency-nursing-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《International Emergency Nursing》投稿稿",
+    "en": "International Emergency Nursing research manuscript"
+  },
+  "description": {
+    "zh": "适用于 International Emergency Nursing 原创研究和综述，含结构化摘要、独立题名页、亮点和图题。 摘要最多200词，关键词6–10个。",
+    "en": "Research and review submissions with a structured abstract, separate title page, highlights and figure legends. Abstract up to 200 words; 6–10 keywords."
+  },
+  "reference": {
+    "label": "International Emergency Nursing — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-emergency-nursing/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-emergency-nursing-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "limitations-recommendations",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "highlights",
+    "supplementary",
+    "cover-letter"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "亮点须另交（3–5条，每条最多85字符），并另交适用的官方报告清单。",
+        "en": "Highlights (3–5, 85 characters each) and the applicable reporting checklist are separate files."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "declaration",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "declaration": {
+          "zh": "利益声明核对",
+          "en": "Declaration check"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author postal address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "原著和综述2500–5000词，含摘要和参考文献。",
+        "en": "Original research and review: 2,500–5,000 words including abstract and references."
+      },
+      "default": ""
+    },
+    "coi_location": {
+      "type": "string",
+      "label": {
+        "zh": "利益声明位置",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "未另交官方声明文件时，利益声明放题名页。",
+        "en": "Include the statement on the title page if no separate official form is supplied."
+      },
+      "default": "title",
+      "options": [
+        "title",
+        "separate"
+      ],
+      "optionLabels": {
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "separate": {
+          "zh": "独立文件",
+          "en": "Separate file"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

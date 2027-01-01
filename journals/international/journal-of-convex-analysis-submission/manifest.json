@@ -1,0 +1,157 @@
+{
+  "id": "journal-of-convex-analysis-submission",
+  "name": {
+    "en": "Journal of Convex Analysis Manuscript",
+    "zh": "《Journal of Convex Analysis》投稿稿"
+  },
+  "description": {
+    "en": "Manuscript PDF preview for the Journal of Convex Analysis under its current Banach Press author instructions. Provide the required TeX source separately.",
+    "zh": "适用于现行Banach Press《Journal of Convex Analysis》投稿稿PDF预览，正式投稿需另备TeX源文件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-convex-analysis-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Convex Analysis information for authors",
+    "url": "https://journalofconvexanalysis.com/for-authors/"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC 2020",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter current Mathematics Subject Classification codes; use the primary code first.",
+        "zh": "填写当前数学主题分类MSC，主要分类优先。"
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出部分"
+      },
+      "description": {
+        "en": "Double anonymous review: anonymize main manuscript; export named title and declarations separately. TeX source required.",
+        "zh": "双匿名审稿用匿名开关导出主稿，题名页和声明具名单独导出；另备TeX源。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整预览"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "独立题名页"
+        },
+        "declarations": {
+          "en": "Submission declarations",
+          "zh": "投稿声明"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary materials",
+          "zh": "补充材料"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "default": "11",
+      "setup": true,
+      "options": [
+        "10",
+        "11"
+      ],
+      "optionLabels": {
+        "10": {
+          "en": "10 pt",
+          "zh": "10 磅"
+        },
+        "11": {
+          "en": "11 pt",
+          "zh": "11 磅"
+        }
+      },
+      "label": {
+        "en": "Body text size",
+        "zh": "正文字号"
+      },
+      "description": {
+        "en": "Current journal samples use 10 or 11 pt; choose the appropriate preview size.",
+        "zh": "现刊样张采用10或11磅，可选预览字号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "author-approval",
+    "author-approval-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "related-work",
+    "related-work-blind",
+    "permissions",
+    "permissions-blind",
+    "bibliography",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "related-work",
+      "permissions",
+      "cover-letter",
+      "author-approval"
+    ]
+  },
+  "class": "article"
+}

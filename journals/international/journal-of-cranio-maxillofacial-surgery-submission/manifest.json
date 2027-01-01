@@ -1,0 +1,166 @@
+{
+  "id": "journal-of-cranio-maxillofacial-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Cranio-Maxillofacial Surgery》投稿稿",
+    "en": "Journal of Cranio-Maxillofacial Surgery manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Cranio-Maxillofacial Surgery 研究论文和系统综述投稿，正文双倍行距、图件另交、表格和图题置于文末。",
+    "en": "Research and review manuscripts with double spacing, separate original artwork, end tables and figure legends."
+  },
+  "reference": {
+    "label": "Journal of Cranio-Maxillofacial Surgery Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-cranio-maxillofacial-surgery/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cranio-maxillofacial-surgery-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "conflict-of-interest",
+    "funding",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "cover-letter"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文及文末表格、图题；完整稿也保留原图和另交材料。匿名开关独立。",
+        "en": "Main: body, end tables and legends. Complete: includes artwork and separate material. Anonymity is independent."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author postal address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真号码。",
+        "en": "Corresponding author fax number."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册编号",
+        "en": "Registration identifier"
+      },
+      "description": {
+        "zh": "适用时填写登记编号。",
+        "en": "Registration identifier when applicable."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "ethical-statement",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

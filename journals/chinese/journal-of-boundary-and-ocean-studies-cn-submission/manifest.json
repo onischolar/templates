@@ -1,0 +1,89 @@
+{
+  "id": "journal-of-boundary-and-ocean-studies-cn-submission",
+  "name": {
+    "zh": "《边界与海洋研究》投稿稿",
+    "en": "Journal of Boundary and Ocean Studies Submission"
+  },
+  "description": {
+    "zh": "用于《边界与海洋研究》中文论文投稿，首页中文题摘、文末英文题摘和每页重编脚注。",
+    "en": "Chinese submission manuscript for the Journal of Boundary and Ocean Studies, with bilingual metadata and page-local footnotes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-boundary-and-ocean-studies-cn-submission/citation.csl",
+  "reference": {
+    "label": "《边界与海洋研究》编辑规范",
+    "url": "https://cibos.whu.edu.cn/index.php?id=468"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "作者资料页",
+          "en": "Author details"
+        }
+      },
+      "description": {
+        "zh": "摘要300字内，关键词3–5个；其他外文注释按原文种手录；投稿另备Word稿。",
+        "en": "Chinese abstract ≤300 characters, 3–5 keywords. Enter notes in other languages manually; also provide the Word source."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写与中文题名对应的英文题名。",
+        "en": "Enter the corresponding English title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "supplement",
+    "bibliography",
+    "abstract-en",
+    "author-bio",
+    "contact-details",
+    "funding",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "contact-details",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}

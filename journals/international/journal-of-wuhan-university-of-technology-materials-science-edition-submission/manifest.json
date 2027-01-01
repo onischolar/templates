@@ -1,0 +1,175 @@
+{
+  "id": "journal-of-wuhan-university-of-technology-materials-science-edition-submission",
+  "name": {
+    "zh": "Journal of Wuhan University of Technology–Materials Science Edition 投稿稿",
+    "en": "Journal of Wuhan University of Technology–Materials Science Edition Submission"
+  },
+  "description": {
+    "zh": "适用于武汉理工大学学报英文材料科学版普通论文及综述投稿稿。",
+    "en": "For ordinary articles and reviews submitted to Journal of Wuhan University of Technology–Materials Science Edition."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-wuhan-university-of-technology-materials-science-edition-submission/citation.csl",
+  "reference": {
+    "label": "Current HEP author guidelines and linked 2021 instructions",
+    "url": "https://journal.hep.com.cn/jowuotm/EN/guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "cover",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "正式投稿交可编辑Word和作者真实投稿信；PDF仅版式核对，不代替Word。",
+        "en": "Submit editable Word and an actual author cover letter. PDF is a layout check, not a submission substitute."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯地址或联系方式。",
+        "en": "Actual correspondence address and contact details."
+      }
+    },
+    "title_funding": {
+      "type": "string",
+      "label": {
+        "zh": "题名页基金与编号",
+        "en": "Title-page funding and grant numbers"
+      },
+      "description": {
+        "zh": "填写真实基金与编号；文末致谢另填作者实际资助说明。",
+        "en": "Actual funders and grant numbers; give the author’s acknowledgement wording separately."
+      }
+    },
+    "title_funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名题页基金信息",
+        "en": "Anonymous title-page funding"
+      },
+      "description": {
+        "zh": "仅填写明确可匿名公开的基金文字；不自动回退具名信息。",
+        "en": "Only actual funding text safe for anonymous review; no fallback to identifying details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "title_funding"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-declaration",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "supplement",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "cover-letter",
+    "suggested-reviewers"
+  ]
+}

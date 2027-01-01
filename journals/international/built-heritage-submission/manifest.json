@@ -1,0 +1,283 @@
+{
+  "id": "built-heritage-submission",
+  "name": {
+    "zh": "《Built Heritage》投稿稿",
+    "en": "Built Heritage Submission"
+  },
+  "description": {
+    "zh": "适用于本刊普通研究及项目分析投稿，按官方题页和匿名主稿。",
+    "en": "Ordinary research and project analysis submissions to Built Heritage, with official title page and blinded manuscript."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/built-heritage-submission/references.csl",
+  "reference": {
+    "title": "Built Heritage editor submission page and official Word templates",
+    "url": "https://www.built-heritage.net/submission"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "匿名主稿A4；独立题页Letter，完整预览保留作者实际内容。",
+        "en": "Anonymous main A4; separate title page US Letter, complete preview retains all author content."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "supplement": {
+          "zh": "独立补材预览",
+          "en": "Supplement preview"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "普通研究论文或项目分析；正文必须有Introduction和Conclusions。",
+        "en": "Ordinary research or project analysis; Introduction and Conclusions are required."
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "project"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "project": {
+          "zh": "项目分析",
+          "en": "Project analysis"
+        }
+      }
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "备用署名",
+        "en": "Fallback byline"
+      },
+      "description": {
+        "zh": "作者列表为空才用备用署名，其他真实附加信息放题页。",
+        "en": "Fallback only when author list empty; additional actual author details are on the title page."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实详细地址。",
+        "en": "Enter the actual detailed institutional address."
+      },
+      "default": ""
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明确认",
+        "en": "Ethics confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认不适用或无时选相应项。",
+        "en": "Choose none/not applicable only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认不适用或无",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意确认",
+        "en": "Consent confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认不适用或无时选相应项。",
+        "en": "Choose none/not applicable only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认不适用或无",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "资料声明确认",
+        "en": "Data confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认不适用或无时选相应项。",
+        "en": "Choose none/not applicable only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认不适用或无",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认不适用或无时选相应项。",
+        "en": "Choose none/not applicable only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认不适用或无",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认不适用或无时选相应项。",
+        "en": "Choose none/not applicable only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认不适用或无",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "abbreviations",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_byline",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "author-details",
+      "ethics-statement",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "acknowledgements"
+    ]
+  }
+}

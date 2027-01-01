@@ -41,10 +41,12 @@
   }
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
-    if not meta.is_blind and has(s("author-byline")){s("author-byline")}else if not meta.is_blind and has(g("author_byline")){block(g("author_byline"))}else if a.len()>0{
+    if a.len()>0{
       block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if has(x.at("present_address",default:"")){footnote([#if x in author-notes{[#x.note; ]}Present address: #x.present_address])}else if x in author-notes{footnote(x.note)}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
+    if not meta.is_blind and has(s("author-byline")) { s("author-byline") }
+    if not meta.is_blind and has(g("author_byline")) { block(g("author_byline")) }
     contact()
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)

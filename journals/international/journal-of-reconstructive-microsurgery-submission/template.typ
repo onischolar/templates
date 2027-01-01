@@ -30,9 +30,9 @@
   let front()={
     title-line()
     if not meta.is_blind{
+      for a in authors{block(a.name);for u in a.affiliation_list{block(u.name)};if has(a.at("email",default:"")){block(a.email)}}
       if has(s("author-byline")){s("author-byline")}
-      else if has(g("author_byline")){block(g("author_byline"))}
-      else{for a in authors{block(a.name);for u in a.affiliation_list{block(u.name)};if has(a.at("email",default:"")){block(a.email)}}}
+      if has(g("author_byline")){block(g("author_byline"))}
       sec("author-details",[Author details])
       let corr=authors.find(a=>a.at("corresponding",default:false))
       if corr==none{corr=authors.find(a=>has(a.at("email",default:"")))}

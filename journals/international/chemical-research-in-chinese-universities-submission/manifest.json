@@ -1,0 +1,157 @@
+{
+  "id": "chemical-research-in-chinese-universities-submission",
+  "name": {
+    "en": "Chemical Research in Chinese Universities",
+    "zh": "Chemical Research in Chinese Universities"
+  },
+  "description": {
+    "en": "Ordinary initial research manuscripts for Chemical Research in Chinese Universities with its numbered citation style and separate cover letter.",
+    "zh": "Chemical Research in Chinese Universities 普通研究论文初投稿，专属数字引文及独立投稿信。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemical-research-in-chinese-universities-submission/citation.csl",
+  "reference": {
+    "label": "Chemical Research in Chinese Universities — Instructions for Authors",
+    "url": "https://crcu.jlu.edu.cn/EN/column/column3.shtml"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Ordinary Article initial Word/PDF; 3–5 keywords and separate author cover letter. Accepted manuscripts require editable sources.",
+        "zh": "普通原著初投Word/PDF；关键词3–5个，独立投稿信。录用后须交可编辑源文件。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter actual corresponding-author fax, including country and area code.",
+        "zh": "填写通讯作者真实传真号码（含国家和区号）。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯作者邮寄地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Full postal address including postcode, if not already supplied in author details.",
+        "zh": "若作者信息未提供完整邮寄地址，填写含邮编的地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": [
+      "corresponding_fax",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

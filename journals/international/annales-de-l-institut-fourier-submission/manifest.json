@@ -1,0 +1,132 @@
+{
+  "id": "annales-de-l-institut-fourier-submission",
+  "name": {
+    "zh": "《Annales de l’Institut Fourier》投稿稿",
+    "en": "Annales de l’Institut Fourier Submission"
+  },
+  "description": {
+    "zh": "适用于 AIF 法文或英文初投 PDF。录用后须另外提供官方 LaTeX 作者源与 BibTeX 文件。",
+    "en": "French or English AIF initial submission PDF. Accepted work requires the official LaTeX author source and BibTeX files separately."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annales-de-l-institut-fourier-submission/citation.csl",
+  "reference": {
+    "label": "AIF information for authors and official author package",
+    "url": "https://aif.centre-mersenne.org/page/authors_information_fr/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        }
+      },
+      "description": {
+        "zh": "初投PDF；摘要不超过150词且不含引文。录用须另供官方LaTeX源及BibTeX。",
+        "en": "Initial PDF; abstract ≤150 words without citations. Accepted manuscripts require official LaTeX source and BibTeX."
+      }
+    },
+    "title_alt": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Alternate-language title"
+      },
+      "description": {
+        "zh": "填对应法语或英语题名（可选）。",
+        "en": "Enter the corresponding French or English title, if supplied."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 分类",
+        "en": "MSC classification"
+      },
+      "description": {
+        "zh": "填写作者选定的分类。",
+        "en": "Enter author-selected classification."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写页眉短题名（可选）。",
+        "en": "Optional short title for the running header."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短署名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "填写偶数页短署名。",
+        "en": "Optional abbreviated author names for even pages."
+      }
+    },
+    "keywords_alt": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Alternate-language keywords"
+      },
+      "description": {
+        "zh": "填对应法语或英语关键词（可选）。",
+        "en": "Optional keywords in the alternate language."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-alt",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "running_authors"
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "river-journal-submission",
+  "name": {
+    "zh": "River 投稿稿",
+    "en": "River Submission"
+  },
+  "description": {
+    "zh": "适用于 River 普通研究论文及综述投稿稿。支持自由初投和标准主稿、独立附件。",
+    "en": "Ordinary Research Articles and Comprehensive Reviews for River, in free-format or standard manuscript layout with separately supplied attachments."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current official Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27504867/homepage/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "free-format",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        },
+        "free-format": {
+          "zh": "自由格式初投",
+          "en": "Free-format initial manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix"
+        }
+      },
+      "description": {
+        "zh": "PDF用于核对。正式主稿交可编辑Word，图、附录及附加材料按要求另交原件。",
+        "en": "PDF layout check; submit editable Word and original separate artwork, appendices and supporting files as required."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯信息。",
+        "en": "Actual correspondence details."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40字符。",
+        "en": "Less than 40 characters."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "permission",
+      "registration",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "data-availability",
+    "permission",
+    "registration",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "supplement",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "permission-blind",
+    "registration-blind",
+    "ai-declaration-blind"
+  ]
+}

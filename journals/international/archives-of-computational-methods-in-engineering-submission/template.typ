@@ -10,6 +10,8 @@
   let mode=meta.at("document_part",default:"main")
   let typ=meta.at("article_type",default:"review")
   let cm=meta.at("target_journal",default:"archives")=="cm"
+  let uai=meta.at("target_journal",default:"archives")=="uai"
+  let venue=if uai{[Universal Access in the Information Society]}else if cm{[Computational Mechanics]}else{[Archives of Computational Methods in Engineering]}
   let lead=4pt
   let two=mode in ("main","complete")
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -94,6 +96,11 @@
   }
   let key(k)=if named{k}else{k+"-blind"}
   let declarations()={
+    if uai{
+      let fields=(("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent for publication","consent-publication"))
+      if named or fields.any(x=>present(key(x.at(1)))){heading(numbering:none)[Declarations];for (label,k) in fields{if present(key(k)) or (named and k in ("conflicts","data-availability")){heading(level:2,numbering:none,label);if present(key(k)){s(key(k))};parbreak()}}}
+      return
+    }
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent for publication","consent-publication")){
       if k=="conflicts" or false{heading(numbering:none,label);s(key(k));parbreak()}else if not (cm and named and k=="author-contributions"){section(label,key(k))}
@@ -121,7 +128,7 @@
   let cover()=if named{heading(numbering:none)[Cover letter];s("cover-letter")}
   if mode=="cover"{title-page();cover();return}
   if mode=="title"{title-page();abstract();return}
-  if mode=="supplement"{title();block(if cm{[Computational Mechanics]}else{[Archives of Computational Methods in Engineering]});identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
+  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");if uai{for c in (figure.where(kind:image),figure.where(kind:table),math.equation){counter(c).update(0)}};s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
   let front()={
     set par(first-line-indent:0pt,justify:false)
     v(50pt)
@@ -153,10 +160,10 @@
     s("appendix")
   }}
   section("Additional notes","notes")
-  if cm and (present("body") or present("abstract")){declarations()}
+  if (cm or uai) and (present("body") or present("abstract")){declarations()}
   references()
-  if not cm and (present("body") or present("abstract")){declarations()}
+  if not cm and not uai and (present("body") or present("abstract")){declarations()}
   section("Additional figure legends","figure-legends");section("Table legends","table-legends");section("Supplementary material captions","supplementary-caption")
   if named and present("cover-letter"){if mode=="complete"{cover()}else{block([The cover letter accompanies the submission separately.])}}
-  if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}
+  if present("supplement"){if mode=="complete"{if uai{{set page(columns:1);pagebreak(weak:true);title();block(venue);identity();set figure(numbering:"S1");set math.equation(numbering:"(S1)");for c in (figure.where(kind:image),figure.where(kind:table),math.equation){counter(c).update(0)};section("Supplementary material","supplement")}}else{section("Supplementary material","supplement")}}else{block([Supplementary material is supplied separately.])}}
 }

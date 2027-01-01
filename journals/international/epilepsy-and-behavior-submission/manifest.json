@@ -1,0 +1,166 @@
+{
+  "id": "epilepsy-and-behavior-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Epilepsy & Behavior》投稿稿",
+    "en": "Epilepsy & Behavior research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Epilepsy & Behavior 原创研究及系统综述投稿，含单段摘要、独立图形摘要和文末图题。 摘要最多250词，关键词1–7个。",
+    "en": "Research and systematic review submissions with unstructured abstract, separate graphical abstract, and figure legends. Abstract up to 250 words; 1–7 keywords."
+  },
+  "reference": {
+    "label": "Epilepsy & Behavior — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/epilepsy-and-behavior/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/epilepsy-and-behavior-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "highlights",
+    "graphical-abstract",
+    "competing-interests-blind",
+    "supplementary",
+    "cover-letter"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "图形摘要须另交；亮点建议3–5条，每条最多85字符，原图另交。",
+        "en": "Graphical abstract and original figures are separate files; 3–5 highlights (85 characters each) are encouraged."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "declaration",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "declaration": {
+          "zh": "利益声明核对",
+          "en": "Declaration check"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author postal address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

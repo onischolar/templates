@@ -148,6 +148,8 @@
       }
   }
   let target=g("target_journal",d:"els")
+  let fia=target in ("fia","frures","grares")
+  let si-heading=if fia{[Supplementary Information]}else{[Supplementary Material]}
   let part=g("document_part",d:"main")
   let phase=g("submission_stage",d:"initial")
   let revised=phase=="revision"
@@ -199,21 +201,21 @@
     else{ns.join();if has(s("ai-research")){heading(numbering:none,[Methods]);method-last()}}
     s("tables");s("figures")
   }
-  sec("author-contributions",[Author Contributions])
-  if target in ("opr","tihort") {
-    if (not meta.is_blind and has(s("acknowledgements"))) or has(s("funding")) {
+  if fia and not meta.is_blind and not has(s("author-contributions")){heading(numbering:none)[Author Contributions]}else{sec("author-contributions",[Author Contributions])}
+  if target in ("opr","tihort") or fia {
+    if (not meta.is_blind and (has(s("acknowledgements")) or fia)) or has(s("funding")) {
       heading(numbering:none,[Acknowledgments])
       if not meta.is_blind and has(s("acknowledgements")){s("acknowledgements")}
       if has(s("funding")){parbreak();s("funding")}
     }
   } else {acknowledgments()}
   sec("ethics-statement",[Ethics Statement]);sec("consent",[Consent])
-  if target not in ("opr","tihort"){sec("funding",[Funding])}
-  sec("competing-interests",[Conflict of Interest])
-  sec("data-availability",[Data Availability])
+  if target not in ("opr","tihort") and not fia{sec("funding",[Funding])}
+  if fia and not meta.is_blind and not has(s("competing-interests")){heading(numbering:none)[Conflict of Interest]}else{sec("competing-interests",[Conflict of Interest])}
+  if fia and not meta.is_blind and not has(s("data-availability")){heading(numbering:none)[Data Availability]}else{sec("data-availability",[Data Availability])}
   sec("ai-declaration",[Declaration of AI-assisted writing])
-  if has(s("supplementary-statement")){sec("supplementary-statement",[Supplementary Material])}
-  else if has(s("appendix")) or has(s("supplementary")){heading(numbering:none,[Supplementary Material]);[Supplementary material is provided #if revised and part!="complete"{[as a separate file]}else{[after the references]}.]}
+  if has(s("supplementary-statement")){sec("supplementary-statement",si-heading)}
+  else if has(s("appendix")) or has(s("supplementary")){heading(numbering:none,si-heading);[Supplementary material is provided #if revised and part!="complete"{[as a separate file]}else{[after the references]}.]}
   bib([References],12pt,7pt)
   context if query(<export-art>).any(m=>m.value.kind==image) or has(s("figure-legends")){
     heading(numbering:none,[Figure captions]);s("figure-legends");separate-art(image,legends:true)
@@ -222,10 +224,10 @@
   if part=="complete" or not revised{
     if has(s("appendix")) or has(s("supplementary")){pagebreak(weak:true);supplement()}
     if part=="complete" and not meta.is_blind{sec("cover-letter",[Cover letter]);sec("cover-highlights",[Highlights]);sec("reviewer-response",[Response to reviewers])}
-    if part!="complete" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-highlights"))){block([Cover letter material is supplied in a separate file.])}
-    if part!="complete" and not meta.is_blind and has(s("reviewer-response")){block([Response to reviewers is supplied separately.])}
+    if not fia and part!="complete" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-highlights"))){block([Cover letter material is supplied in a separate file.])}
+    if not fia and part!="complete" and not meta.is_blind and has(s("reviewer-response")){block([Response to reviewers is supplied separately.])}
   }else{
-    if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-highlights"))){block([Cover letter material is supplied in a separate file.])}
-    if not meta.is_blind and has(s("reviewer-response")){block([Response to reviewers is supplied separately.])}
+    if not fia and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-highlights"))){block([Cover letter material is supplied in a separate file.])}
+    if not fia and not meta.is_blind and has(s("reviewer-response")){block([Response to reviewers is supplied separately.])}
   }
 }

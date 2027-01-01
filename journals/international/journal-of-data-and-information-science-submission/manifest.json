@@ -1,0 +1,37 @@
+{
+  "id": "journal-of-data-and-information-science-submission",
+  "name": {"en": "Journal of Data and Information Science initial manuscript", "zh": "《数据与情报科学学报》初投稿"},
+  "description": {"en": "Initial research-article layout: six-part abstract, Chicago author-date references, and Data Availability immediately before References.", "zh": "普通初投稿：六段摘要、芝加哥作者-年份引文、数据可用性声明紧邻参考文献之前。"},
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {"label": "JDIS Author Guidelines (2026)", "url": "https://www.j-jdis.com/EN/column/column6.shtml"},
+  "citationStyle": "chicago-author-date",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {"en": "Document output", "zh": "导出部分"},
+      "default": "manuscript",
+      "setup": true,
+      "options": ["manuscript", "complete", "supplement"],
+      "optionLabels": {
+        "manuscript": {"en": "Initial manuscript", "zh": "初投稿"},
+        "complete": {"en": "Complete preview", "zh": "完整预览"},
+        "supplement": {"en": "Supplement preview", "zh": "补材预览"}
+      },
+      "description": {"en": "Editable Word/LaTeX is required for submission; this is a layout preview. Supply actual supplement/repository links yourself.", "zh": "投稿须另交可编辑Word/LaTeX，PDF为版式预览；补材与存档链接由作者提供。"}
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {"en": "Continuous line numbers", "zh": "连续行号"},
+      "default": false,
+      "setup": true,
+      "description": {"en": "The current guide suggests, but does not require, line numbers.", "zh": "本刊现行须知建议但不强制使用行号。"}
+    }
+  },
+  "slotOrder": [
+    "abstract", "abstract-purpose", "abstract-design", "abstract-findings", "abstract-limitations", "abstract-implications", "abstract-originality", "body", "figures", "tables", "appendix", "acknowledgements", "acknowledgements-blind", "author-contributions", "author-contributions-blind", "competing-interests", "competing-interests-blind", "funding", "funding-blind", "supplementary-information", "supplementary-information-blind", "data-availability", "data-availability-blind", "bibliography", "supplement"
+  ],
+  "review": {"privateSlots": ["acknowledgements", "author-contributions", "competing-interests", "funding", "supplementary-information", "data-availability"]},
+  "requires": "0.19.0"
+}

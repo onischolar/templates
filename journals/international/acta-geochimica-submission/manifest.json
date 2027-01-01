@@ -1,0 +1,177 @@
+{
+  "id": "acta-geochimica-submission",
+  "name": {
+    "zh": "Acta Geochimica 投稿稿",
+    "en": "Acta Geochimica Submission"
+  },
+  "description": {
+    "zh": "适用于 Acta Geochimica 普通研究论文投稿稿。",
+    "en": "For ordinary research manuscripts submitted to Acta Geochimica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geochimica-submission/citation.csl",
+  "reference": {
+    "label": "Current official Submission Guidelines",
+    "url": "https://link.springer.com/journal/11631/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        }
+      },
+      "description": {
+        "zh": "Word为正式投稿源；可用LaTeX（含数学内容时）。PDF仅核对，原图另保。",
+        "en": "Submit editable Word, or LaTeX when applicable. PDF is a layout check; retain original figure files."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯地址或联系方式。",
+        "en": "Actual correspondence address and contact details."
+      }
+    },
+    "highlight_1": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 1",
+        "en": "Highlight 1"
+      },
+      "description": {
+        "zh": "作者本人填写一条，不超过120字符；也可统一写在亮点正文栏。",
+        "en": "Author-written bullet, max 120 characters; alternatively use the Article Highlights text slot."
+      }
+    },
+    "highlight_2": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 2",
+        "en": "Highlight 2"
+      },
+      "description": {
+        "zh": "作者本人填写一条，不超过120字符；也可统一写在亮点正文栏。",
+        "en": "Author-written bullet, max 120 characters; alternatively use the Article Highlights text slot."
+      }
+    },
+    "highlight_3": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 3",
+        "en": "Highlight 3"
+      },
+      "description": {
+        "zh": "作者本人填写一条，不超过120字符；也可统一写在亮点正文栏。",
+        "en": "Author-written bullet, max 120 characters; alternatively use the Article Highlights text slot."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "ai-declaration",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "supplement",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "funding-blind",
+    "conflicts-blind"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "emergent-materials-submission",
+  "name": {
+    "en": "Emergent Materials",
+    "zh": "Emergent Materials"
+  },
+  "description": {
+    "en": "Ordinary Original Paper submission format with separate author details, MathPhys numbered references, CRediT and declarations after references.",
+    "zh": "普通原创论文投稿稿式，独立作者资料、MathPhys 顺序编码文献，参考文献后附 CRediT 与声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/emergent-materials-submission/citation.csl",
+  "reference": {
+    "label": "Emergent Materials — Submission guidelines",
+    "url": "https://link.springer.com/journal/42247/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Author statements for SNAPP",
+          "zh": "作者声明供SNAPP填写"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Export title/cover named; review manuscript anonymous. Abstract 150–250, 4–6 terms. Submit editable files; CRediT/COI via SNAPP.",
+        "zh": "题页/投稿信署名，审稿主文匿名；摘要150—250词、关键词4—6。提交编辑源，CRediT/利益声明入系统。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "label": {
+        "en": "Original research",
+        "zh": "原创研究"
+      },
+      "description": {
+        "en": "For Original Paper, enter a data availability statement and CRediT roles.",
+        "zh": "原创稿需作者填写数据可用性及CRediT贡献。"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

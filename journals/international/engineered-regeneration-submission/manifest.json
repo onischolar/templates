@@ -1,0 +1,316 @@
+{
+  "id": "engineered-regeneration-submission",
+  "name": {
+    "zh": "《Engineered Regeneration》投稿稿",
+    "en": "Engineered Regeneration Submission"
+  },
+  "description": {
+    "zh": "适用于本刊普通原著、综述和简报的投稿稿。",
+    "en": "For ordinary original articles, reviews and short communications submitted to Engineered Regeneration."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineered-regeneration-submission/references.csl",
+  "reference": {
+    "title": "Engineered Regeneration Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/engineered-regeneration/guide-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "普通原著、综述和简报；摘要简明，无明确硬字数。",
+        "en": "Ordinary original, review and short communications; concise abstract, no explicit word limit."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short communication"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "单盲具名主稿，原图源文件另交，利益披露独立表。",
+        "en": "Single-anonymous named manuscript; original figures additionally uploaded, separate competing-interest form."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "declaration",
+        "cover-letter",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "表格预览",
+          "en": "Tables"
+        },
+        "declaration": {
+          "zh": "独立利益声明",
+          "en": "Separate conflict declaration"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者列表空时为备用署名，否则只作为附加实际作者资料。",
+        "en": "Fallback byline only if author list is empty; otherwise additional actual author details."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Competing interest confirmation"
+      },
+      "description": {
+        "zh": "仅作者确认适用时选择无；匿名空值不自动宣告。",
+        "en": "Choose none only after author confirmation; no automatic claim for an empty anonymous field."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者实际确认无资助时选无。",
+        "en": "Choose none only after actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Figure placement"
+      },
+      "description": {
+        "zh": "原图源文件始终另交；主稿可选原图内嵌或只列图注。",
+        "en": "Original figure source files always uploaded; main may embed figures or list captions only."
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文原位",
+          "en": "Inline"
+        },
+        "separate": {
+          "zh": "仅正文图注",
+          "en": "Captions only in manuscript"
+        }
+      },
+      "default": "inline",
+      "setup": true
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Table placement"
+      },
+      "description": {
+        "zh": "可在原位或统一文末另页。",
+        "en": "Inline or separate pages at the end."
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "tail"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "原位",
+          "en": "Inline"
+        },
+        "tail": {
+          "zh": "文末",
+          "en": "At end"
+        }
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者实际迁址才填写；原机构仍保留。",
+        "en": "Only actual moved-author address; original affiliation retained."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "conflict-declaration",
+    "conflict-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline",
+      "present_address"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "author-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-declaration",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "consent",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

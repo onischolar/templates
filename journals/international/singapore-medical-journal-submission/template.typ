@@ -30,14 +30,12 @@
   let stmt(k,t,required:false)=if has(safe(k)) or required{heading(numbering:none,t);safe(k)}
   let title-line()=block(width:100%,below:12pt,sticky:true,strong(meta.title))
   let author-info()=if not meta.is_blind{
-    if has(s("author-byline")){s("author-byline")}
-    else if has(g("author_byline")){block(g("author_byline"))}
-    else {
-      for a in authors{
+    for a in authors{
         block(a.name)
         for u in a.affiliation_list{block(u.name)}
       }
-    }
+    if has(s("author-byline")){s("author-byline")}
+    if has(g("author_byline")){block(g("author_byline"))}
     let corr=authors.find(a=>a.at("corresponding",default:false))
     if corr==none{corr=authors.find(a=>has(a.at("email",default:"")))}
     if corr!=none{block([Correspondence: #corr.name#if has(corr.at("email",default:"")){[, #corr.email]}])}

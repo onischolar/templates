@@ -32,9 +32,9 @@
     if has(g("running_title")){block([#strong[Short running head:] #g("running_title")])}
     title-line()
     if not meta.is_blind{
+      block(authors.map(a=>a.name).join(", "))
       if has(s("author-byline")){s("author-byline")}
-      else if has(g("author_byline")){block(g("author_byline"))}
-      else{block(authors.map(a=>a.name).join(", "))}
+      if has(g("author_byline")){block(g("author_byline"))}
     }
     if meta.keywords_list.len()>0{block([#strong[Key Indexing Terms:] #meta.keywords_list.join("; ")])}
     if has(safe("funding")) or g("funding_status")=="none"{
@@ -42,8 +42,8 @@
       if has(safe("funding")){safe("funding")}else{[None.]}
     }
     if not meta.is_blind{
+      for a in authors{block(a.name);for u in a.affiliation_list{block(u.name)}}
       if has(s("author-details")){sec("author-details",[Author details])}
-      else{for a in authors{block(a.name);for u in a.affiliation_list{block(u.name)}}}
     }
     if has(safe("competing-interests")) or g("conflict_status")=="none"{
       heading(numbering:none)[Conflict of interest]

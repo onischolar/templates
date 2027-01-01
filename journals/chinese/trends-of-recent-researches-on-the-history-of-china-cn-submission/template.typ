@@ -135,6 +135,13 @@
       counter(math.equation).update(equation-before)
     }
   }
+  let bib-mode=meta.at("submission_part",default:"auto")
+  if bib-mode=="submission" and has(s("bib_manual")){
+    let label=if meta.at("lang",default:"zh-CN") in ("zh-TW","zh-HK","zh-Hant"){[補充引證：]}else if meta.lang_code=="zh"{[补充引证：]}else if meta.lang_code=="ja"{[補足引用：]}else if meta.lang_code=="fr"{[Références complémentaires :]}else{[Additional references:]}
+    block(width:100%,above:4pt,below:3pt,strong(label))
+    s("bib_manual")
+    block(width:100%,above:3pt,text(size:9pt,if meta.at("lang",default:"zh-CN") in ("zh-TW","zh-HK","zh-Hant"){[以上補充引證需按本刊文內註體例併入正文。]}else if meta.lang_code=="zh"{[以上补充引证需按本刊文内注体例并入正文。]}else if meta.lang_code=="ja"{[上記の補足引用は本文内注として整理してください。]}else if meta.lang_code=="fr"{[Intégrez ces références au texte selon les conventions de citation de la revue.]}else{[Integrate these additional references into the text according to the journal’s in-text citation rules.]}))
+  }
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named{field([基金项目：],g("funding"))}
   english-byline
@@ -151,7 +158,6 @@
     field([联系电话：],g("telephone"))
     field([电子邮箱：],g("correspondence_en"))
   }
-  let bib-mode=meta.at("submission_part",default:"auto")
   if bib-mode=="with-references" or (bib-mode=="auto" and (meta.at("reference_sheet",default:false) or has(s("bib_manual")))) {
     let manual=s("bib_manual")
     if has(manual) or has(s("bibliography")) {
@@ -160,15 +166,5 @@
       let references=if has(s("bibliography")){s("bibliography")}else{manual}
       render-bib(references,size:10.5pt,leading:5.1pt,entry-spacing:5.1pt,hanging-indent:21pt)
     }
-  }
-  if meta.at("submission_part", default: "auto") in ("submission",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
-    let lang = meta.at("lang", default: "zh-CN")
-    let code = meta.at("lang_code", default: "en")
-    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻资料頁」查看。" }
-      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文献资料页”查看。" }
-      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « With reference records » dans les options d’export." }
-      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「With reference records」を選択してください。" }
-      else { "The reference records are not included in this export. Select “With reference records” in the export options to review them." }
-    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

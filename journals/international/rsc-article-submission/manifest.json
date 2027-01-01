@@ -45,7 +45,10 @@
         "zh": "数据可用性声明（具名）",
         "en": "Data availability (named)"
       },
-      "description": "Describe data access. If SI references are in the main list, note this here."
+      "description": {
+        "zh": "填写实际数据可用性；补材文献如列在主稿书目中请注明。",
+        "en": "Describe actual data availability; identify SI citations included in the main bibliography."
+      }
     },
     "anonymous_data": {
       "type": "string",
@@ -60,6 +63,10 @@
       "label": {
         "zh": "利益冲突声明（具名）",
         "en": "Conflicts of interest (named)"
+      },
+      "description": {
+        "zh": "填写实际利益冲突声明。",
+        "en": "Enter the actual conflicts-of-interest statement."
       }
     },
     "anonymous_conflicts": {
@@ -75,11 +82,15 @@
         "zh": "输出文件",
         "en": "Document output"
       },
-      "description": "Export main manuscript, complete proof or separate supplementary information. SI references may be listed in the main reference list.",
+      "description": {
+        "zh": "主稿、完整核对稿、独立补材或投稿信；补材引文也可列入主稿书目。",
+        "en": "Choose main manuscript, complete proof, separate supplementary information or cover letter."
+      },
       "options": [
         "main",
         "preview",
-        "supporting"
+        "supporting",
+        "cover"
       ],
       "optionLabels": {
         "main": {
@@ -93,6 +104,10 @@
         "supporting": {
           "zh": "独立补充材料",
           "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       },
       "default": "main",
@@ -107,7 +122,8 @@
       "conflicts"
     ],
     "privateSlots": [
-      "acknowledgements"
+      "acknowledgements",
+      "cover-letter"
     ]
   },
   "slotOrder": [
@@ -116,7 +132,8 @@
     "acknowledgements",
     "bibliography",
     "appendix",
-    "supplementary-information"
+    "supplementary-information",
+    "cover-letter"
   ],
   "requires": "0.19.0"
 }

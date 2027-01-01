@@ -18,6 +18,7 @@
   let part=value("document_part")
   let has(v)=v not in (none,"",[],[ ])
   let si=slots.at("supplementary-information",default:none)
+  let cover=if meta.is_blind{none}else{slots.at("cover-letter",default:none)}
   let refs()={
     let b=slots.at("bibliography",default:none)
     let manual=slots.at("bib_manual",default:none)
@@ -38,6 +39,14 @@
       else { align(left, [#pn #if journal != "" [#h(3pt) | #h(3pt) #journal]]) }
     })
   set columns(gutter: gap)
+  let cover-file()={
+    set page(columns:1,footer:none)
+    set text(size:12pt)
+    set par(first-line-indent:0pt,leading:6pt,spacing:8pt,justify:false)
+    heading(numbering:none)[Cover letter]
+    if has(cover){cover}
+  }
+  if part=="cover"{if has(cover){cover-file()};return}
   if part=="supporting"{
     set page(columns:1,footer:context align(right,text(size:7pt,[S#counter(page).display()])))
     set text(size:11pt)
@@ -155,7 +164,11 @@
       set math.equation(numbering:n=>[(S#n)])
       si
     }else{
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary information: Not included in this submission — export Document output → Supplementary information.]))
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary information is supplied as a separate file.]))
     }
+  }
+  if has(cover){
+    if part=="preview"{pagebreak(weak:true);cover-file()}
+    else{block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter is supplied separately.]))}
   }
 }

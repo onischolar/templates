@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+ <info><title>Open Mathematics</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/open-mathematics-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/open-mathematics-submission/citation.csl" rel="self"/><link href="https://www.degruyterbrill.com/publication/journal_key/MATH/downloadAsset/MATH_Instruction_for_Authors.pdf" rel="documentation"/><category citation-format="numeric"/><updated>2027-01-01T00:00:00+00:00</updated></info>
+ <macro name="author"><names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"><name initialize-with=". " and="text"/><label form="short" prefix=" (" suffix=")"/></names><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="press"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " and="text" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="link"><choose><if variable="DOI"><text variable="DOI" prefix="DOI: https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout delimiter=", "><group prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography second-field-align="flush"><layout suffix="."><text variable="citation-number" prefix="[" suffix="] "/><group delimiter=", "><text macro="author"/><text variable="title" font-style="italic"/><choose>
+ <if type="article-journal"><group delimiter=" "><text variable="container-title" form="short"/><text variable="volume" font-weight="bold"/><text macro="year" prefix="(" suffix=")"/></group><text variable="issue" prefix="no. "/><text variable="page"/><text variable="status" prefix="(" suffix=")"/><text macro="link"/></if>
+ <else-if type="book"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group><text macro="press"/><text macro="year"/><text macro="link"/></else-if>
+ <else-if type="chapter"><group delimiter=", " prefix="in: "><text macro="editor"/><text variable="container-title"/><text variable="collection-title"/><text variable="volume" prefix="vol. "/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/><text variable="page" prefix="pp. "/></group><text macro="link"/></else-if>
+ <else-if type="paper-conference"><text variable="container-title"/><text variable="event" prefix="Paper presented at "/><text variable="event-place" prefix="(" suffix=")"/><text macro="year"/><date variable="event-date" delimiter=" "><date-part name="month"/><date-part name="day"/></date><text variable="volume" prefix="vol. "/><text macro="press"/><text variable="page" prefix="pp. "/><text macro="link"/></else-if>
+ <else-if type="thesis"><text variable="genre" prefix="(" suffix=")"/><text macro="press"/><text macro="year"/><text macro="link"/></else-if>
+ <else-if type="webpage post-weblog" match="any"><text variable="container-title"/><text macro="year"/><text variable="URL" prefix="Available: "/></else-if>
+ <else><text variable="genre"/><text variable="container-title"/><text macro="press"/><text macro="year" prefix="(" suffix=")"/><text variable="page"/><text macro="link"/></else>
+ </choose></group></layout></bibliography>
+</style>

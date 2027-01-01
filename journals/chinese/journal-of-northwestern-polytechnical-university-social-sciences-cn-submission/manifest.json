@@ -1,0 +1,168 @@
+{
+  "id": "journal-of-northwestern-polytechnical-university-social-sciences-cn-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "西北工业大学学报（社会科学版）投稿论文",
+    "en": "Journal of Northwestern Polytechnical University (Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《西北工业大学学报（社会科学版）》普通中文论文投稿，双语摘要、顺序编码文献及圈码尾注。",
+    "en": "Ordinary Chinese-language manuscripts for Journal of Northwestern Polytechnical University (Social Sciences)."
+  },
+  "reference": {
+    "label": "《西北工业大学学报（社会科学版）》编校标准",
+    "url": "https://jfzx.nwpu.edu.cn/xuebao/tgzn1/tgxz.htm"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "作者提供与中文题名对应的英文题名。",
+        "en": "Author-supplied title matching the Chinese title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金类别、名称及编号，多项用分号；匿名不印。",
+        "en": "Actual fund category, project name and identifier; semicolons for multiple funds, hidden when blind."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "作者实际简介约160字，含籍贯、单位、职称、职务等。",
+        "en": "Actual author biography, about 160 Chinese characters, including affiliation and role."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子邮箱。",
+        "en": "Actual postal address, phone, postcode and email."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "作者实际版面字符数；含注释等宜不超过1.2万。",
+        "en": "Actual total characters, including notes; preferably no more than 12,000."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页",
+          "en": "Separate author page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete authoring copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250字、3–5个关键词；可另导作者信息或补充材料。",
+        "en": "Chinese abstract 150–250 characters; 3–5 corresponding keywords. Optional separate author or supplement file."
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "作者提供真实分类号，多个用分号分隔。",
+        "en": "Author-supplied CLC classification codes; use semicolons for multiple codes."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "biography",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

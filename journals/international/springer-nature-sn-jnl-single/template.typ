@@ -1,10 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-#let double = false
-
 #let oni-template(meta: (:), slots: (:)) = {
   let named = not meta.is_blind
-  let ack-front = meta.at("acknowledgement_placement", default: "end") == "title-page"
+  let ees = meta.at("journal",default:"generic")=="Environmental and Ecological Statistics"
+  let mode = if ees {meta.at("document_part",default:"main")} else {"main"}
+  let supp = (slots.at("supplementary-information",default:none), slots.at("supplement",default:none)).filter(x=>x not in (none,[],[ ])).join()
+  let ack-front = ees or meta.at("acknowledgement_placement", default: "end") == "title-page"
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a => a.name)
   let split-aff(a) = a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
@@ -13,20 +14,19 @@
   let equal(a) = a.at("equal_contribution", default: false)
   let review = meta.at("review_spacing", default: false)
   let lead = if review { 12pt } else { 4pt }
-  let opening = if double { 50pt } else { 60pt }
-  let body-width = if double { 160mm } else { 372pt }
+  let opening = 60pt
   let email(a) = a.at("email", default: "")
   let emails(q) = authors.filter(a => correspond(a)==q and email(a)!="").map(a=>link("mailto:"+email(a),email(a)))
   let cn = emails(true)
   let cn-other = emails(false)
-  let inner = if double { 66.9pt } else { 100.1pt }
-  let outer = if double { 74.8pt } else { 124.6pt }
+  let inner = 100.1pt
+  let outer = 124.6pt
   let ruler = context {
     let pg = counter(page).get().first()
     let odd = calc.odd(pg)
-    let x = if odd { if double {552.26pt} else {487.58pt} } else { if double {50.84pt} else {100.68pt} }
-    let y = if double {77.13pt} else {75.49pt}
-    let n = if double {51} else {46}
+    let x = if odd {487.58pt} else {100.68pt}
+    let y = 75.49pt
+    let n = 46
     set text(font: latin-serif.slice(4), size: 10pt, top-edge: 0.8em, bottom-edge: 0pt)
     for i in range(n) {
       let tag = str((pg - 1) * n + i + 1)
@@ -35,10 +35,10 @@
   }
   let declarations = ("funding","competing-interests","ethics","consent-publication","data-availability","materials-availability","code-availability","author-contribution")
   let lab = ([Funding], [Competing interests], [Ethics approval and consent to participate], [Consent for publication], [Data availability], [Materials availability], [Code availability], [Author contribution])
-  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
+  set document(title: if not ees and meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
   set columns(gutter: 8mm)
-  set page(paper: "a4", columns: if double {2} else {1},
-    margin: (inside: inner, outside: outer, top: 26mm, bottom: if double {55mm} else {76.75mm}),
+  set page(paper: "a4", columns:1,
+    margin: (inside: inner, outside: outer, top: 26mm, bottom:76.75mm),
     foreground: if meta.at("line_numbers", default: false) { ruler } else { none },
     footer-descent: 20pt, footer: context {
       set par(leading: 4pt, spacing: 0pt, first-line-indent: 0pt)
@@ -47,13 +47,13 @@
   set text(font: latin-serif.slice(4), lang: meta.lang_code, size: 10pt, top-edge: 0.8em, bottom-edge: 0pt)
   set par(leading: lead, spacing: lead, justify: true, first-line-indent: (amount: 15pt, all: false))
   set heading(numbering: "1.1")
-  show heading.where(level:4).or(heading.where(level:5),heading.where(level:6)): set heading(numbering:none) if meta.at("heading_number_depth",default:"all")=="three"
+  show heading.where(level:4).or(heading.where(level:5),heading.where(level:6)): set heading(numbering:none) if ees or meta.at("heading_number_depth",default:"all")=="three"
   show heading: set par(first-line-indent: 0pt, justify: false)
   show heading: set block(above: 12pt, below: 6pt, sticky: true)
   show heading.where(level: 1): set text(size: 14pt, weight: "bold")
   show heading.where(level: 1): set block(below: if review {21pt} else {13pt})
   show heading.where(level: 2): set text(size: 12pt, weight: "bold")
-  show heading.where(level: 2): set block(above: if review { if double {24pt} else {45pt} } else {16pt}, below: if review {18pt} else {6pt})
+  show heading.where(level: 2): set block(above: if review { 45pt } else {16pt}, below: if review {18pt} else {6pt})
   show heading.where(level: 3): set text(size: 11pt, weight: "bold")
   show link: set text(fill: rgb("#0000a0"))
   set math.equation(numbering: "(1)")
@@ -75,9 +75,9 @@
   show footnote.entry: set text(size: 7pt)
   show footnote.entry: set par.line(numbering: none)
   show footnote.entry: set par(leading: 2.4pt, spacing: 3pt, first-line-indent: 0pt)
-  set footnote.entry(clearance: if double {18pt} else {8pt}, gap: 5.75pt,
-    separator: line(length: if double {100%} else {37mm}, stroke: 0.2mm))
-  let letter-table-note = meta.at("table_note_style", default: "number") == "letter"
+  set footnote.entry(clearance: 8pt, gap: 5.75pt,
+    separator: line(length: 37mm, stroke: 0.2mm))
+  let letter-table-note = ees or meta.at("table_note_style", default: "number") == "letter"
   show footnote.entry: e => context {
     if not letter-table-note or not query(<sn-table-note>).any(m => m.value.loc == e.note.location()) { e }
   }
@@ -183,38 +183,38 @@
         }
       })
     }
-    v(if double {36pt} else if review {50pt} else {39pt})
+    v(if review {50pt} else {39pt})
   }
-  if double {
-    context {
-      if measure(front, width: body-width).height > 175mm {
-        set page(columns: 1)
-        front-notes()
-        front
-      } else {
-        place(top + left, scope: "parent", float: true, clearance: 0pt, block(width: 100%, front))
-        front-notes()
-      }
-    }
-  } else { front-notes(); front }
+  if mode=="supplement" {
+    align(center, block(text(size:17pt,weight:"bold",meta.title)))
+    align(center, [Environmental and Ecological Statistics — Supplementary information])
+    if named {align(center, names.join(", "));align(center,affs.join("; "));align(center,cn.join("; "))}
+    supp
+  } else {
+  front-notes(); front
   counter(footnote).update(0)
   slots.body
+  if ees {for k in ("tables","figures"){slots.at(k,default:none)}}
   let section(t,c) = { heading(t, numbering: none); c }
   let small-section(t,c) = { heading(t, level: 2, numbering: none); c }
   let run(t,c) = block(above:6pt, [#strong[#t.] #c])
-  if "supplementary-information" in slots { run([Supplementary information], slots.at("supplementary-information")) }
+  if ees and supp not in (none,[],[ ]) { if mode=="complete"{section([Supplementary information],supp)}else{run([Supplementary information],[Supplied as a separate file.])} }
+  if not ees and "supplementary-information" in slots { run([Supplementary information], slots.at("supplementary-information")) }
   if named and not ack-front and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
   let identity = ("funding", "author-contribution")
   let explicit-na = declarations.filter(k => meta.at("na_"+k.replace("-","_"),default:false))
-  let statements-heading = meta.at("declaration_heading",default:"declarations")=="statements-and-declarations"
-  let relevant = declarations.filter(k => (k in slots or k in explicit-na or (statements-heading and k=="competing-interests")) and (named or k not in identity))
+  let statements-heading = ees or meta.at("declaration_heading",default:"declarations")=="statements-and-declarations"
+  let declaration-value(k) = if ees and not named {meta.at("blind_"+k.replace("-","_"),default:"")} else {slots.at(k,default:none)}
+  let relevant = if ees {
+    declarations.filter(k => declaration-value(k) not in (none,"",[],[ ]) or k in explicit-na or k in ("competing-interests","data-availability"))
+  } else {declarations.filter(k => (k in slots or k in explicit-na or (statements-heading and k=="competing-interests")) and (named or k not in identity))}
   if relevant.len() > 0 or (named and "declarations" in slots) {
     heading(numbering: none, if statements-heading {[Statements and Declarations]}else{[Declarations]})
     if named and "declarations" in slots { slots.at("declarations") }
     for (i,k) in declarations.enumerate() {
       if k in relevant {
-        let value=slots.at(k,default:none)
-        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}else if statements-heading and k=="competing-interests"{small-section(lab.at(i),[])}
+        let value=declaration-value(k)
+        if value not in (none,"",[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}else if statements-heading and (k=="competing-interests" or (ees and k=="data-availability")){small-section(lab.at(i),[])}
       }
     }
   }
@@ -224,7 +224,7 @@
     let parts = if d.func() == [].func() { d.children } else { (d,) }
     let a = 0
     counter(heading).update(0)
-    let continuous-figures = meta.at("appendix_figure_numbering", default: "letter") == "continuous"
+    let continuous-figures = ees or meta.at("appendix_figure_numbering", default: "letter") == "continuous"
     if not continuous-figures {
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)
@@ -249,5 +249,7 @@
   if slots.bibliography != none and slots.bibliography != [] {
     section([References], render-bib(slots.bibliography, size:10pt, leading:lead, entry-spacing:10pt))
   }
+  else if ees and slots.at("bib_manual",default:none) not in (none,[],[ ]){section([References],slots.at("bib_manual"))}
   if named and "biography" in slots { text(size: 8pt, slots.at("biography")) }
+  }
 }

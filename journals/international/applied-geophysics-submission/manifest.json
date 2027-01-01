@@ -1,0 +1,154 @@
+{
+  "id": "applied-geophysics-submission",
+  "name": {
+    "zh": "Applied Geophysics 投稿稿",
+    "en": "Applied Geophysics Submission"
+  },
+  "description": {
+    "zh": "适用于 Applied Geophysics 普通英文研究论文投稿稿。",
+    "en": "For ordinary English-language research manuscripts submitted to Applied Geophysics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-geophysics-submission/citation.csl",
+  "reference": {
+    "label": "Current official author instructions linked by Springer",
+    "url": "https://link.springer.com/journal/11770/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "cover",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        },
+        "cover": {
+          "zh": "独立作者声明",
+          "en": "Accompanying author statement"
+        }
+      },
+      "description": {
+        "zh": "Word或TeX可编辑原稿另交；真实作者声明独立提交，署名简介/原照片正文末。",
+        "en": "Submit editable Word or TeX and author’s accompanying statement; named biography and original photo follow the references."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯地址或联系方式。",
+        "en": "Actual correspondence address and contact details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "author-statement",
+      "author-biography",
+      "author-photo"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-declaration",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "supplement",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "author-biography",
+    "author-photo",
+    "author-statement"
+  ]
+}

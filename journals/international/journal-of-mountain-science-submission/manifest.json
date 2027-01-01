@@ -1,0 +1,136 @@
+{
+  "id": "journal-of-mountain-science-submission",
+  "name": {
+    "zh": "Journal of Mountain Science 投稿稿",
+    "en": "Journal of Mountain Science Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Mountain Science 普通论文及综述投稿版式。正式投稿须Word。",
+    "en": "For regular Journal of Mountain Science articles and reviews. Submit the editable Word manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-mountain-science-submission/citation.csl",
+  "reference": {
+    "label": "Official Instructions for Authors (2024)",
+    "url": "https://link.springer.com/journal/11629/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        }
+      },
+      "description": {
+        "zh": "题名页具名、主稿匿名分别导出。每位作者须填ORCID；投稿信本人确认签署。",
+        "en": "Export named title page and blind main separately. ORCID for every author; author must confirm and sign cover letter."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者完整联系方式",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "真实地址和联系方式。",
+        "en": "Actual full address and contact details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-publications",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "contact-details",
+    "author-publications",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "supplement",
+    "cover-letter",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ]
+}

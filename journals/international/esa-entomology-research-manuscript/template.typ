@@ -146,19 +146,39 @@
       x.footnotes
     }
   }
+  let appendix-main()=if has(s("appendix")){
+    let doc=s("appendix")
+    let pieces=doc.at("children",default:(doc,))
+    let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).depth==1)
+    for i in range(calc.max(1,starts.len())){
+      let letter=numbering("A",i+1)
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
+        show heading.where(level:1):h=>block(width:100%,above:12pt,below:6pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+        show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",i+1,n))
+        show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",i+1,n))
+        set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+        if starts.len()==0{heading(level:1,[Appendix])}
+        pieces.slice(if i==0{0}else{starts.at(i)},starts.at(i+1,default:pieces.len())).join()
+      }
+    }
+  }
   let supplement()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
     set figure(numbering:"S1")
     set math.equation(numbering:"(S1)")
-    sec("appendix",[Supplementary appendix])
     sec("supplementary",[Supplementary material])
   }
-  let collect(cues:false)=source-art({s("body");s("tables");s("figures")},inline-cues:cues)
+  let collect(cues:false)=source-art({s("body");s("tables");s("figures");appendix-main()},inline-cues:cues)
   if mode=="title-page"{title-page();return}
   if mode=="cover-letter"{author-front();if named{sec("cover-letter",[Cover letter])};return}
-  if mode=="graphical-abstract"{set page(width:171mm,height:auto,margin:0pt,numbering:none);show figure.where(kind:image):f=>f.body;s("graphical-abstract");return}
+  if mode=="graphical-abstract"{set page(width:171mm,height:auto,margin:0pt,numbering:none);show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract");return}
   if mode=="supplement"{supplement();refs-list();return}
   if mode in ("tables","figures","legends"){
     set footnote.entry(separator:none)
@@ -171,7 +191,7 @@
   else{author-front()}
   abstracts()
   collect(cues:true)
-  if mode=="main" and (has(s("appendix")) or has(s("supplementary"))){source-art(supplement(),scope:"supplement")}
+  if mode=="main" and has(s("supplementary")){source-art(supplement(),scope:"supplement")}
   sec("nomenclatural-statement",[Nomenclatural statement])
   sec("ethics-statement",[Ethics statement])
   sec("data-availability",[Data availability])
@@ -183,11 +203,11 @@
   sec("figure-legends",[Additional figure legends])
   context if query(<export-art>).any(m=>m.value.scope=="main" and m.value.kind==table){pagebreak(weak:true);heading(numbering:none)[Tables];artwork(table)}
   if mode=="preview"{
-    if has(s("appendix")) or has(s("supplementary")){pagebreak(weak:true);supplement()}
-    if has(s("graphical-abstract")){pagebreak(weak:true);sec("graphical-abstract",[Graphical abstract])}
+    if has(s("supplementary")){pagebreak(weak:true);supplement()}
+    if has(s("graphical-abstract")){pagebreak(weak:true);{show figure.where(kind:image):set figure(numbering:none);sec("graphical-abstract",[Graphical abstract])}}
     if named and has(s("cover-letter")){pagebreak(weak:true);sec("cover-letter",[Cover letter])}
   }else{
-    if has(s("appendix")) or has(s("supplementary")){block(width:100%,[Supplementary material is supplied separately.])}
+    if has(s("supplementary")){block(width:100%,[Supplementary material is supplied separately.])}
     if has(s("graphical-abstract")){block(width:100%,[Graphical abstract is supplied separately.])}
     if named and has(s("cover-letter")){block(width:100%,[Cover letter is supplied separately.])}
   }

@@ -1,0 +1,89 @@
+{
+  "id": "wuhan-university-international-law-review-cn-submission",
+  "name": {
+    "zh": "《武大国际法评论》投稿稿",
+    "en": "Wuhan University International Law Review Submission"
+  },
+  "description": {
+    "zh": "适用于《武大国际法评论》投稿，双语题摘、二级目次和每页重编完整引注。",
+    "en": "Submission manuscript for Wuhan University International Law Review with bilingual metadata, two-level contents and full page-local citations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/wuhan-university-international-law-review-cn-submission/citation.csl",
+  "reference": {
+    "label": "《武大国际法评论》现挂投稿须知（2015）",
+    "url": "https://wdfp.cbpt.cnki.net/portal/journal/portal/client/news/wdfp_df64a740-4790-4b5d-9048-c20e32b962e7"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "作者资料页",
+          "en": "Author details"
+        }
+      },
+      "description": {
+        "zh": "约1.5–2万字，引用均完整。特殊法域、古籍或其他语种按原件手录。",
+        "en": "About 15–20k Chinese characters. Full repeat notes; manually enter jurisdiction-specific or other-language citations."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写与中文题名对应的英文题名。",
+        "en": "Enter the corresponding English title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "supplement",
+    "bibliography",
+    "abstract-en",
+    "author-bio",
+    "contact-details",
+    "funding",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "contact-details",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}

@@ -11,6 +11,8 @@
   let venue=meta.at("journal",default:"Collectanea Mathematica")
   let acm=venue=="Advances in Computational Mathematics"
   let extremes=venue=="Extremes"
+  let palermo=venue=="Rendiconti del Circolo Matematico di Palermo Series 2"
+  let mz=venue=="Mathematische Zeitschrift"
   let spain=venue in ("Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas","Revista Matemática Complutense")
   let msc=meta.at("msc_codes",default:"")
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -85,7 +87,7 @@
   let front()={
     section("Abstract","abstract")
     if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
-    if has(msc) or acm or extremes or spain{block(width:100%,[*MSC Classification* #msc])}
+    if has(msc) or acm or extremes or spain or palermo or mz{block(width:100%,[*MSC Classification* #msc])}
   }
   let supplement()={
     title();block(venue);identity();heading(numbering:none)[Supplementary material]

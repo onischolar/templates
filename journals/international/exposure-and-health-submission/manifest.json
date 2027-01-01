@@ -1,0 +1,165 @@
+{
+  "id": "exposure-and-health-submission",
+  "name": {
+    "zh": "《Exposure and Health》投稿稿",
+    "en": "Exposure and Health Submission"
+  },
+  "description": {
+    "zh": "适用于 Exposure and Health 普通研究论文和综述投稿，双栏 iicol 及单栏可选，声明置于参考文献之后。",
+    "en": "Research and review submissions to Exposure and Health, with iicol or single-column layout and statements after references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/exposure-and-health-submission/citation.csl",
+  "reference": {
+    "label": "Exposure and Health: Submission Guidelines",
+    "url": "https://link.springer.com/journal/12403/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "主稿、完整核对稿、题名页或独立补材。",
+        "en": "Manuscript, complete proof, title page or separate supplementary material."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Page layout"
+      },
+      "options": [
+        "iicol",
+        "single"
+      ],
+      "default": "iicol",
+      "setup": true,
+      "description": {
+        "zh": "官网推荐 iicol 双栏，也接受 Word 单栏稿；PDF 核对不替代需提交的可编辑源。",
+        "en": "Recommended iicol double column; single column for editable manuscript. PDF proof does not replace required editable source."
+      },
+      "optionLabels": {
+        "iicol": {
+          "zh": "双栏 iicol",
+          "en": "iicol double column"
+        },
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "default": "research",
+      "setup": true,
+      "description": {
+        "zh": "摘要150–250词、关键词4–6个；研究论文须填数据可得性。",
+        "en": "Abstract 150–250 words and 4–6 keywords. Research articles require a data availability statement."
+      },
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "source-note",
+    "source-note-blind",
+    "contact-details",
+    "author-note",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "contact-details",
+      "author-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "annales-mathematiques-du-quebec-submission",
+  "name": {
+    "en": "Annales mathématiques du Québec Manuscript",
+    "zh": "《Annales mathématiques du Québec》投稿稿"
+  },
+  "description": {
+    "en": "English or French research manuscript for Annales mathématiques du Québec, with author-supplied abstracts in both languages. Provide the editable source separately.",
+    "zh": "适用于《Annales mathématiques du Québec》英语或法语投稿稿，支持作者自填双语摘要；另备可编辑源文件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annales-mathematiques-du-quebec-submission/citation.csl",
+  "reference": {
+    "label": "Annales mathématiques du Québec submission guidelines",
+    "url": "https://link.springer.com/journal/40316/submission-guidelines"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC 2020",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter the appropriate Mathematics Subject Classification codes.",
+        "zh": "填写适用的数学主题分类MSC。"
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出部分"
+      },
+      "description": {
+        "en": "Main/complete/title/cover/supplement. Select the manuscript language; supply your own second abstract.",
+        "zh": "主稿、完整稿、题名页、附信或补材；选择正文语言，另一语种摘要由作者自填。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整预览"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translation",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "source-note",
+    "source-note-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

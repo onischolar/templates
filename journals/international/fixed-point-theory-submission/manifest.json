@@ -1,0 +1,116 @@
+{
+  "id": "fixed-point-theory-submission",
+  "name": {
+    "zh": "《Fixed Point Theory》投稿稿",
+    "en": "Fixed Point Theory Submission"
+  },
+  "description": {
+    "zh": "适用于罗马尼亚 Fixed Point Theory 英文初投PDF。录用后需官方LaTeX源。",
+    "en": "English initial-PDF manuscript for Fixed Point Theory (Romania); accepted work needs the journal LaTeX source."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fixed-point-theory-submission/citation.csl",
+  "reference": {
+    "label": "Fixed Point Theory current author instructions and official model",
+    "url": "https://math.ubbcluj.ro/~nodeacj/instructions_for_authors.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Letter for the editors"
+        }
+      },
+      "description": {
+        "zh": "主稿通常≤20页、参考文献≤25–30条；另交投稿信PDF。2027年1月10日后恢复投稿。",
+        "en": "Normally ≤20 pages and 25–30 references; separate letter PDF. Submissions resume after 10 January 2027."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 2020",
+        "en": "MSC 2020"
+      },
+      "description": {
+        "zh": "作者填写MSC 2020分类号。",
+        "en": "Enter author-selected MSC 2020 classifications."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写短题名。",
+        "en": "Short title for the running header."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短署名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "填写短署名。",
+        "en": "Abbreviated author names for running headers."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "funding",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "running_authors"
+    ]
+  }
+}

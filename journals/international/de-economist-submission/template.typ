@@ -11,11 +11,12 @@
   let jru=g("target_journal",d:"de")=="jru"
   let jibe=g("target_journal",d:"de")=="jibe"
   let rwe=g("target_journal",d:"de")=="rwe"
-  let econ-special=de or jru or jibe or rwe
+  let qme=g("target_journal",d:"de")=="qme"
+  let econ-special=de or jru or jibe or rwe or qme
   let ecr=g("target_journal",d:"de") in ("jce","de","jibe")
-  let ebr=g("target_journal",d:"de") in ("ebr","rwe")
+  let ebr=g("target_journal",d:"de") in ("ebr","rwe","qme")
   let data-required=not ecr and ((not ebr and not jru) or g("original_research",d:true))
-  let jfsr=g("target_journal",d:"de") in ("ebr","rwe","jce","de","jru","jibe")
+  let jfsr=g("target_journal",d:"de") in ("ebr","rwe","jce","de","jru","jibe","qme")
   let named=not meta.is_blind
   let authors=if named{meta.at("authors",default:())}else{()}
   let title=g("title")
@@ -153,7 +154,7 @@
   let supplement()={
     title-block(t:[Supplementary information])
     title-block()
-    let journals=(ebr:"Eurasian Business Review",rwe:"Review of World Economics",jce:"Journal of Cultural Economics",de:"De Economist",jru:"Journal of Risk and Uncertainty",jibe:"Journal of Industrial and Business Economics")
+    let journals=(ebr:"Eurasian Business Review",rwe:"Review of World Economics",jce:"Journal of Cultural Economics",de:"De Economist",jru:"Journal of Risk and Uncertainty",jibe:"Journal of Industrial and Business Economics",qme:"Quantitative Marketing and Economics")
     block(journals.at(g("target_journal",d:"de")))
     if named{
       let units(a)=a.at("affiliation_list",default:()).map(x=>if has(x.at("name_en",default:"")){x.name_en}else{x.at("name",default:"")}).filter(has).dedup()

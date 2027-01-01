@@ -1,0 +1,89 @@
+{
+  "id": "foreign-affairs-research-cn-submission",
+  "name": {
+    "zh": "《外国问题研究》投稿稿",
+    "en": "Foreign Affairs Research Submission"
+  },
+  "description": {
+    "zh": "适用于《外国问题研究》投稿，双语题摘、小四正文与每页重编注释。",
+    "en": "Submission manuscript for Foreign Affairs Research, with bilingual metadata, 12-point text and page-local footnotes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/foreign-affairs-research-cn-submission/citation.csl",
+  "reference": {
+    "label": "《外国问题研究》现行引注须知（2016起）",
+    "url": "https://wgwt.cbpt.cnki.net/EditorD3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "作者资料页",
+          "en": "Author details"
+        }
+      },
+      "description": {
+        "zh": "正文≤1万字；摘要约200字、关键词3–8；英文姓名按刊规由作者填写大写姓氏。",
+        "en": "Body up to 10k Chinese characters; abstract about 200, 3–8 keywords. Enter the English family name in capitals yourself."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写与中文题名对应的英文题名。",
+        "en": "Enter the corresponding English title."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "supplement",
+    "bibliography",
+    "abstract-en",
+    "author-bio",
+    "contact-details",
+    "funding",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "contact-details",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}

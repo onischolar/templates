@@ -1,0 +1,225 @@
+{
+  "id": "high-speed-railway-submission",
+  "name": {
+    "zh": "High-speed Railway 投稿稿",
+    "en": "High-speed Railway Submission"
+  },
+  "description": {
+    "zh": "适用于 High-speed Railway 普通研究论文投稿稿，含独立题名页、亮点与声明。",
+    "en": "For ordinary Research Articles submitted to High-speed Railway, with separate title, highlights and declaration previews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/high-speed-railway-submission/citation.csl",
+  "reference": {
+    "label": "Current official KeAi Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/high-speed-railway/guide-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "highlights",
+        "graphical-abstract",
+        "biographies",
+        "declarations",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "biographies": {
+          "zh": "作者简介与照片",
+          "en": "Author biographies and photos"
+        },
+        "declarations": {
+          "zh": "声明核对稿",
+          "en": "Declaration preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "双匿名需具名题页及匿名主稿；Highlights、声明和简介交可编辑原件，返修交Word。",
+        "en": "Use named title and blind main. Submit editable Highlights, declarations and bio files; revisions require editable manuscript."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "填写真实通讯地址或联系方式。",
+        "en": "Actual correspondence address and contact details."
+      }
+    },
+    "highlight_1": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 1",
+        "en": "Highlight 1"
+      },
+      "description": {
+        "zh": "作者填写，每条≤85字符，共3–5条；也可用亮点正文栏。",
+        "en": "Author-written, max 85 characters; 3–5 bullets total, or use the Highlights text slot."
+      }
+    },
+    "highlight_2": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 2",
+        "en": "Highlight 2"
+      },
+      "description": {
+        "zh": "作者填写，每条≤85字符，共3–5条；也可用亮点正文栏。",
+        "en": "Author-written, max 85 characters; 3–5 bullets total, or use the Highlights text slot."
+      }
+    },
+    "highlight_3": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 3",
+        "en": "Highlight 3"
+      },
+      "description": {
+        "zh": "作者填写，每条≤85字符，共3–5条；也可用亮点正文栏。",
+        "en": "Author-written, max 85 characters; 3–5 bullets total, or use the Highlights text slot."
+      }
+    },
+    "highlight_4": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 4",
+        "en": "Highlight 4"
+      },
+      "description": {
+        "zh": "作者填写，每条≤85字符，共3–5条；也可用亮点正文栏。",
+        "en": "Author-written, max 85 characters; 3–5 bullets total, or use the Highlights text slot."
+      }
+    },
+    "highlight_5": {
+      "type": "string",
+      "label": {
+        "zh": "亮点 5",
+        "en": "Highlight 5"
+      },
+      "description": {
+        "zh": "作者填写，每条≤85字符，共3–5条；也可用亮点正文栏。",
+        "en": "Author-written, max 85 characters; 3–5 bullets total, or use the Highlights text slot."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "author-biographies",
+      "author-photos"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "consent",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "author-biographies",
+    "author-photos",
+    "figure-legends",
+    "contact-details",
+    "supplement",
+    "acknowledgements-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-blind",
+    "conflicts-blind",
+    "author-contributions-blind",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ]
+}

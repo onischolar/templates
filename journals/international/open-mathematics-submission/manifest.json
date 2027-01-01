@@ -1,0 +1,130 @@
+{
+  "id": "open-mathematics-submission",
+  "name": {
+    "en": "Open Mathematics",
+    "zh": "《Open Mathematics》投稿稿"
+  },
+  "description": {
+    "en": "Single-file initial manuscript and independent author-statement content for Open Mathematics.",
+    "zh": "《Open Mathematics》初投稿，以及独立作者声明文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/open-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Open Mathematics instructions effective May 2026",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/MATH/downloadAsset/MATH_Instruction_for_Authors.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "statements",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "statements": {
+          "en": "Author statements",
+          "zh": "作者声明"
+        },
+        "supplement": {
+          "en": "Supplemental material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Submit statements separately in the journal’s dedicated form; this export collects your actual entered statements.",
+        "zh": "声明须以期刊专用表另交；本导出汇集已填声明。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Enter a brief running title of no more than 75 characters.",
+        "zh": "填写不超过75字符的短标题。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC 2020",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter MSC 2020 classification. Abstract ≤300 words; up to six keywords.",
+        "zh": "填写MSC 2020；摘要≤300词；关键词最多6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "consent",
+    "ethics",
+    "data-availability",
+    "additional-declarations",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "acknowledgements-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "conflicts-blind",
+    "consent-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "additional-declarations-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "consent",
+      "ethics",
+      "data-availability",
+      "additional-declarations",
+      "ai-declaration"
+    ]
+  }
+}

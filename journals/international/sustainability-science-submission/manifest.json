@@ -1,0 +1,184 @@
+{
+  "id": "sustainability-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Sustainability Science",
+    "zh": "Sustainability Science"
+  },
+  "description": {
+    "en": "Ordinary submission manuscript with 1.5 spacing and 2.5-cm margins, author–date references, tables and legends after the text, and separate figures.",
+    "zh": "普通投稿稿式，1.5倍行距、2.5厘米页边距，作者年引文，表格与图题文末、图片另交。"
+  },
+  "reference": {
+    "label": "Sustainability Science — Submission guidelines",
+    "url": "https://link.springer.com/journal/11625/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sustainability-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "preview": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图题清单"
+        },
+        "supplement": {
+          "en": "Electronic supplementary material",
+          "zh": "电子补充资料"
+        }
+      },
+      "description": {
+        "en": "Main includes text, tables and legends; supply original figure files separately. Complete preview retains all author content.",
+        "zh": "主稿含正文、表及图题；原图片另交，完整核对稿保留全部作者内容。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Supply real fax/contact details if relevant; include complete contacts for authors.",
+        "zh": "填写实际传真及完整联系信息。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "overview",
+        "technical",
+        "case",
+        "notes"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "overview": {
+          "en": "Overview article",
+          "zh": "概述"
+        },
+        "technical": {
+          "en": "Technical report",
+          "zh": "技术报告"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "案例报告"
+        },
+        "notes": {
+          "en": "Notes and comments",
+          "zh": "简报与评论"
+        }
+      },
+      "description": {
+        "en": "Original/review/overview ≤8000 words, abstract ~250; technical/case/notes ≤5000/7000/2500, abstract ~100; ≤6 keywords.",
+        "zh": "原著/综述/概述8000词、摘要约250；技术/案例/评论5000/7000/2500词、摘要约100；关键词≤6。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "fax"
+    ]
+  }
+}

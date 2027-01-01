@@ -1,6 +1,6 @@
 # 中文期刊 · Chinese journals
 
-2088 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+2096 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -51,6 +51,7 @@
 | [比较法研究投稿](journal-of-comparative-law-cn-submission) | Journal of Comparative Law Submission | Zotero 中文样式 | [《比较法研究》现行投稿须知与注释体例](https://bjfy.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v) |
 | [比较教育学报](journal-of-comparative-education-cn-submission) | Journal of Comparative Education | Zotero 中文样式 | [《比较教育学报》现行投稿须知](https://wgzx.cbpt.cnki.net/portal/journal/portal/client/news/wgzx_f177d75c-ec49-40a3-9374-0705d790befb) |
 | [《比较教育研究》中文投稿稿](international-and-comparative-education-cn-submission) | International and Comparative Education Chinese Submission | `gb-t-7714-2015-numeric` | [《比较教育研究》现行在线投稿须知（稿件及参考文献规则）](https://bjjy.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=1&t=v) |
+| [《边界与海洋研究》投稿稿](journal-of-boundary-and-ocean-studies-cn-submission) | Journal of Boundary and Ocean Studies Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-boundary-and-ocean-studies-cn-submission/citation.csl) | [《边界与海洋研究》编辑规范](https://cibos.whu.edu.cn/index.php?id=468) |
 | [编辑学报](acta-editologica-cn-submission) | Acta Editologica | Zotero 中文样式 | [《编辑学报》编辑部论文格式规范](https://bjxb.ijournals.cn/ch/reader/view_news.aspx?id=20230302170710001) |
 | [编辑之友 投稿论文](editorial-friend-cn-submission) | Editorial Friend Submission | `gb-t-7714-2025-numeric` | [《编辑之友》2026年12月11日稿件格式基本规范及2026年第11期原刊](https://www.yeyulingfeng.com/a/1715694.html) |
 | [表面技术中文投稿](surface-technology-cn-submission) | Surface Technology Chinese-language Submission | Zotero 中文样式 | [《表面技术》2024年6月27日中文论文模板、2024年6月28日文献格式及2025年7月9日投稿须知](https://www.surface-techj.com/CN/item/downloadFile.do?id=17) |
@@ -179,6 +180,7 @@
 | [德国研究投稿论文](german-studies-cn-submission) | Deutschland-Studien Submission | Zotero 中文样式 | [投稿指南](https://dgyj.tongji.edu.cn/tgzn/list.htm) |
 | [《地层学杂志》投稿稿](journal-of-stratigraphy-cn-submission) | Journal of Stratigraphy Submission | `china-national-standard-gb-t-7714-2015-author-date` | [《地层学杂志》编辑部投稿稿格式模板](https://dcxz.cbpt.cnki.net/portal) |
 | [地方财政研究投稿稿](sub-national-fiscal-research-cn-submission) | Sub National Fiscal Research Submission | `chinese-gb7714-2005-numeric` | [《地方财政研究》编辑部官方投稿须知](https://dfcz.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v) |
+| [《地方立法研究》投稿稿](local-legislation-research-cn-submission) | Local Legislation Research Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/local-legislation-research-cn-submission/citation.csl) | [《地方立法研究》投稿须知](https://dflf.cbpt.cnki.net/EditorH2N/PromptPageInfo.aspx?c=1&t=v) |
 | [地理教学投稿](geography-teaching-cn-submission) | Geography Teaching Submission | `chinese-gb7714-2005-numeric` | [《地理教学》投稿要求和格式规范（官网现行下载，版本号20140101）](https://dljx.ecnu.edu.cn/attached/file/20250406/20250406071246_64.pdf) |
 | [地理科学进展 投稿论文](progress-in-geography-cn-submission) | Progress in Geography Submission | Zotero 中文样式 | [地理科学进展 \| 投稿指南](https://www.progressingeography.com/CN/column/item110.shtml) |
 | [《地理科学》中文投稿稿](scientia-geographica-sinica-cn-submission) | Scientia Geographica Sinica Chinese Submission | Zotero 中文样式 | [《地理科学》编辑部投稿指南、修改规范与论文模板](https://www.geog.com.cn/CN/column/column116.shtml) |
@@ -696,6 +698,7 @@
 | [建筑科学与工程学报投稿稿](journal-of-architecture-and-civil-engineering-cn-submission) | Journal of Architecture and Civil Engineering Submission | Zotero 中文样式 | [2026年10月13日官网论文模版2026](https://jace.chd.edu.cn/info/13342?lang=zh) |
 | [《建筑师》投稿稿](the-architect-cn-submission) | The Architect Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/the-architect-cn-submission/references.csl) | [《建筑师》编辑部官方投稿须知](https://jzss.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v) |
 | [《建筑学报》投稿论文](architectural-journal-cn-submission) | Architectural Journal Submission | `gb-t-7714-2015-numeric` | [编辑部关于稿件（2019转载）、2026论文投稿规范转载及2025-12-12作者院校公开录用定稿](https://jg.zzuit.edu.cn/__local/0/AD/02/4E18FB76E8D66607100E7C8D8FB_4EEF7C61_1236D5.pdf) |
+| [《建筑遗产》投稿稿](architectural-heritage-cn-submission) | Heritage Architecture Submission | `gb-t-7714-2015-numeric` | [《建筑遗产》投稿须知](https://jianzhuyichan.tongji.edu.cn/tgxz.htm) |
 | [《健康发展与政策研究》（原《中国卫生资源》）投稿稿](health-development-and-policy-research-cn-submission) | Health Development and Policy Research Submission | `gb-t-7714-2015-numeric` | [编辑部2024-05-10征稿通知及2025-12-01作者须知，2026年刊物](https://hdpr.shdrc.org/CN/column/column7.shtml) |
 | [舰船科学技术投稿稿](ship-science-and-technology-cn-submission) | Ship Science and Technology Submission | Zotero 中文样式 | [《舰船科学技术》2025年第14期编辑部投稿提示及2026年第5期原刊网页](https://www.eshukan.com/sci/scidisplayj.aspx?jid=7205&jtype=0) |
 | [江海学刊投稿稿](jianghai-academic-journal-cn-submission) | Jianghai Academic Journal Submission | Zotero 中文样式 | [2026年第5期《注释体例》（2022年起每页脚注）、编辑部投稿须知](https://www.ncpssd.cn/journal/details?gch=96994X) |
@@ -1337,6 +1340,7 @@
 | [外国文学动态研究投稿论文](foreign-literature-trends-cn-submission) | Foreign Literature Trends Submission | Zotero 中文样式 | [2026年第5、6期刊载注释体例及现行官方期刊平台](https://lsxb.ajcass.com/cn/skwgwxdtyj) |
 | [《外国文学评论》投稿稿](foreign-literature-review-cn-submission) | Foreign Literature Review Submission | Zotero 中文样式 | [《外国文学评论》官方投稿系统、2025年7月5日稿约及2026年现刊](https://literarycritik.ajcass.com/) |
 | [外国文学研究投稿稿](foreign-literature-studies-cn-submission) | Foreign Literature Studies Submission | `modern-language-association` | [《外国文学研究》官方投稿平台及武汉大学图书馆稿约](https://lib.chinese.pku.edu.cn/journal/156496) |
+| [《外国问题研究》投稿稿](foreign-affairs-research-cn-submission) | Foreign Affairs Research Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/foreign-affairs-research-cn-submission/citation.csl) | [《外国问题研究》现行引注须知（2016起）](https://wgwt.cbpt.cnki.net/EditorD3N/PromptPageInfo.aspx?c=1&t=v) |
 | [《外国语（上海外国语大学学报）》投稿稿](journal-of-foreign-languages-cn-submission) | Journal of Foreign Languages Submission | `gb-t-7714-2015-author-date` | [上海外语教育出版社《外国语》投稿须知](https://www.sflep.com/show-26-6-1.html) |
 | [《外国语文》中文投稿稿](sisu-foreign-language-and-literature-cn-submission) | Foreign Language and Literature — Chinese Manuscript | `gb-t-7714-2015-author-date` | [四川外国语大学期刊社：《外国语文》投稿须知](https://qks.sisu.edu.cn/zlxz/55de7242dc0b4032aeb238ba293cb98d.htm) |
 | [外交评论（外交学院学报） 投稿论文](foreign-affairs-review-cn-submission) | Foreign Affairs Review Submission | Zotero 中文样式 | [《外交评论》2025年1月修订注释体例及2026年刊文](https://wjxy.chinajournal.net.cn/wkh/WebPublication/index.aspx?mid=wjxy) |
@@ -1377,6 +1381,7 @@
 | [《无机化学学报》中文投稿稿](chinese-journal-of-inorganic-chemistry-cn-submission) | Chinese Journal of Inorganic Chemistry Chinese Submission | `gb-t-7714-2025-numeric` | [中国化学会：期刊官网入口（2010年公告）](https://img.chemsoc.org.cn/file/2010/3/11th%20CSSCIS-first%20circular.pdf#page=1) |
 | [《无机盐工业》投稿稿](inorganic-chemicals-industry-cn-submission) | Inorganic Chemicals Industry Submission | Zotero 中文样式 | [《无机盐工业》官网投稿须知（2024-02-20）及2025年第7期刊载详细稿约](https://wjygy.magtechjournal.com/CN/column/column15.shtml) |
 | [《无线电通信技术》投稿稿](radio-communications-technology-cn-submission) | Radio Communications Technology Submission | `gb-t-7714-2015-numeric` | [编辑部2024年1月19日论文格式、投稿指南与下载中心Word内容及格式要求](https://wxdt.cbpt.cnki.net/portal/journal/portal/client/news/wxdt_2ed71ab1-a6d4-4cf4-930d-832a75519ef3) |
+| [《武大国际法评论》投稿稿](wuhan-university-international-law-review-cn-submission) | Wuhan University International Law Review Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/wuhan-university-international-law-review-cn-submission/citation.csl) | [《武大国际法评论》现挂投稿须知（2015）](https://wdfp.cbpt.cnki.net/portal/journal/portal/client/news/wdfp_df64a740-4790-4b5d-9048-c20e32b962e7) |
 | [《武汉大学学报（工学版）》投稿稿](engineering-journal-of-wuhan-university-cn-submission) | Engineering Journal of Wuhan University Submission | Zotero 中文样式 | [编辑部现行投稿写作须知及论文模板](https://wsdd.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v) |
 | [《武汉大学学报（理学版）》投稿稿](journal-of-wuhan-university-natural-science-edition-cn-submission) | Journal of Wuhan University (Natural Science Edition) Submission | Zotero 中文样式 | [武汉大学官网投稿指南（现行稿约与2026年网络首发样文）](https://service.whu.edu.cn/info/1009/2162.htm) |
 | [《武汉大学学报（信息科学版）》投稿稿](geomatics-and-information-science-of-wuhan-university-cn-submission) | Geomatics and Information Science of Wuhan University Submission | Zotero 中文样式 | [《武汉大学学报（信息科学版）》官网投稿论文模板及中英文摘要写作规范（2026年12月下载）](https://ch.whu.edu.cn/xiazaizhongxin) |
@@ -1403,6 +1408,7 @@
 | [《西北大学学报（哲学社会科学版）》投稿稿](journal-of-northwest-university-philosophy-and-social-sciences-cn-submission) | Journal of Northwest University (Philosophy and Social Sciences) Submission | `gb-t-7714-2015-numeric` | [投稿须知](https://xbds.cbpt.cnki.net/EditorHN/PromptPageInfo.aspx?c=1&t=v) |
 | [《西北大学学报（自然科学版）》投稿稿](journal-of-northwest-university-natural-science-cn-submission) | Journal of Northwest University (Natural Science Edition) Submission | Zotero 中文样式 | [投稿须知 - 西北大学学报（自然科学版）](https://xdxbzk.nwu.edu.cn/zh/info/4046/) |
 | [西北地质](northwestern-geology-cn-submission) | Northwestern Geology | Zotero 中文样式 | [《西北地质》编辑部现行论文模板](https://xbdz.net.cn/lunwenmuban) |
+| [西北工业大学学报（社会科学版）投稿论文](journal-of-northwestern-polytechnical-university-social-sciences-cn-submission) | Journal of Northwestern Polytechnical University (Social Sciences) Submission | `gb-t-7714-2015-numeric` | [《西北工业大学学报（社会科学版）》编校标准](https://jfzx.nwpu.edu.cn/xuebao/tgzn1/tgxz.htm) |
 | [《西北工业大学学报》投稿稿](journal-of-northwestern-polytechnical-university-cn-submission) | Journal of Northwestern Polytechnical University Submission | `gb-t-7714-2015-numeric` | [《西北工业大学学报》编辑部现行投稿须知](https://xbgd.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=1&t=v) |
 | [西北林学院学报 投稿稿](journal-of-northwest-forestry-university-cn-submission) | Journal of Northwest Forestry University Submission | Zotero 中文样式 | [《西北林学院学报》2026年新版论文写作模板（2025-12-04）](http://xblxb.paperopen.com/image/6b42860e-6957-4f98-bfca-89244eef3cb2.docx) |
 | [《西北民族大学学报（哲学社会科学版）》中文投稿稿](northwest-minzu-university-philosophy-social-sciences-cn-submission) | Journal of Northwest Minzu University (Philosophy and Social Sciences) Submission | Zotero 中文样式 | [《西北民族大学学报（哲学社会科学版）》2024-01-24征稿启事](https://xbmz.cbpt.cnki.net/portal/journal/portal/client/news/XBMZ_0a96be87-490b-49ff-90aa-bee7b5d1b2cc) |
@@ -1420,6 +1426,7 @@
 | [西藏大学学报（藏文版）投稿论文](tibet-university-journal-tibetan-submission) | Journal of Tibet University (Tibetan Edition) Submission | `gb-t-7714-2015-numeric` | [西藏大学学报藏文版2026年4月22日投稿指南](https://xuebao.xzu.edu.cn/info/1007/1288.htm) |
 | [《西藏民族大学学报（哲学社会科学版）》投稿稿](journal-of-xizang-minzu-university-philosophy-social-sciences-cn-submission) | Journal of Xizang Minzu University (Philosophy and Social Sciences) Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-xizang-minzu-university-philosophy-social-sciences-cn-submission/references.csl) | [《西藏民族大学学报》投稿指南](https://xzmz.cbpt.cnki.net/portal/journal/portal/client/news/xzmz_0a96be87-490b-49ff-90aa-bee7b5d1b2cc) |
 | [《西藏研究》（汉文版）投稿论文](journal-tibetan-studies-cn-submission) | Journal Tibetan Studies (Chinese Edition) Submission | `gb-t-7714-2015-note` | [2025年4月21日官方论文模版及投稿须知（2026年新网站仍列示）](https://xzyj.cbpt.cnki.net/portal/journal/portal/client/index) |
+| [西藏研究（汉文版）投稿论文](tibetan-studies-chinese-submission) | Tibetan Studies (Chinese Edition) Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/tibetan-studies-chinese-submission/citation.csl) | [《西藏研究》（汉文版）投稿须知](https://xzyj.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v) |
 | [《西南大学学报（社会科学版）》投稿稿](southwest-university-journal-social-sciences-cn-submission) | Journal of Southwest University (Social Sciences Edition) Submission | Zotero 中文样式 | [西南大学学报（社会科学版）编辑部现行投稿指南及2026年第4期网络首发原页](https://xbbjb.swu.edu.cn/qkjs/xndxxb_shkxb/qkjj.htm) |
 | [《西南大学学报（自然科学版）》投稿稿](southwest-university-journal-natural-sciences-cn-submission) | Journal of Southwest University (Natural Science Edition) Chinese Submission | `gb-t-7714-2015-numeric` | [西南大学出版集团期刊社《西南大学学报（自然科学版）》征稿启事](https://xbbjb.swu.edu.cn/qkjs/xndxxb_zrkxb/zgqs.htm) |
 | [《西南交通大学学报》投稿稿](journal-southwest-jiaotong-university-cn-submission) | Journal of Southwest Jiaotong University Submission | Zotero 中文样式 | [《西南交通大学学报》编辑部公开稿约和稿件模板](https://xnjdxb.swjtu.edu.cn/news/tougaozhinan.htm) |
@@ -1776,6 +1783,7 @@
 | [中国光学（中英文）投稿论文（中文）](chinese-optics-cn-submission) | Chinese Optics Chinese Submission | `gb-t-7714-2015-numeric` | [《中国光学（中英文）》编辑部中文模板、2026年第1期投稿须知及2026年第5期样刊](https://chineseoptics.net.cn/news_list.htm?column=tougaosuoxu) |
 | [《中国广播电视学刊》投稿稿](china-radio-tv-academic-journal-cn-submission) | China Radio & TV Academic Journal Submission | Zotero 中文样式 | [《中国广播电视学刊》2026年第8期稿约及2025年第7期原刊论文](https://eshukan.com/sci/scidisplayj.aspx?jid=9036) |
 | [《中国国家博物馆馆刊》投稿稿](journal-of-national-museum-of-china-cn-submission) | Journal of National Museum of China Submission | `gb-t-7714-2015-note` | [中国国家博物馆馆刊征稿启事](https://www.chnmuseum.cn/yj/kydt/202009/t20200918_247720.shtml) |
+| [《中国海商法研究》投稿稿](chinese-journal-of-maritime-law-cn-submission) | Chinese Journal of Maritime Law Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-maritime-law-cn-submission/citation.csl) | [《中国海商法研究》投稿须知](https://zghs.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v) |
 | [中国海上油气投稿稿](china-offshore-oil-and-gas-cn-submission) | China Offshore Oil and Gas Submission | Zotero 中文样式 | [《中国海上油气》官网征稿简则及论文格式模板](http://coog.cnooc.com.cn/#/FixedBody?ItemId=30) |
 | [《中国海洋大学学报（自然科学版）》中文研究稿](ocean-university-of-china-natural-sciences-journal-cn-submission) | Ocean University of China Natural Sciences Journal Submission | Zotero 中文样式 | [中国海洋大学期刊社：《中国海洋大学学报（自然科学版）》投稿须知](https://xuebao.ouc.edu.cn/17728/list.htm) |
 | [中国航海投稿稿](navigation-of-china-cn-submission) | Navigation of China Submission | Zotero 中文样式 | [《中国航海》论文格式模板2026版](https://zghh.cinnet.cn/download-center) |

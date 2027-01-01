@@ -78,6 +78,37 @@
  show figure.caption:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  let section(k)=block(sticky:true,above:9pt,below:4.5pt,tx(12pt,k,font:zh-sans))
+ let part=meta.at("document_part",default:"main")
+ let sk(k)=slots.at(k,default:none)
+ let safe(k)=if named {k}else{k+"-blind"}
+ let extra(k,lab)=if has(sk(k)){section(lab);sk(k)}
+ let author-page()={
+   set par(first-line-indent:0pt)
+   centerline(tx(18pt,meta.title,font:zh-sans,weight:"bold"),below:7pt)
+   if has(val("subtitle")){centerline(tx(13pt,val("subtitle")),below:6pt)}
+   if has(val("title_en")){centerline(tx(14pt,val("title_en"),font:latin-serif,weight:"bold"),below:6pt)}
+   section[作者信息]
+   if named{
+     for a in au{
+       row([作者：],get(a,"name"))
+       row([英文姓名：],get(a,"name_en"))
+       let units=a.at("affiliation_list",default:()).map(u=>get(u,"name")).filter(has)
+       if units.len()>0{row([单位：],units.join("；"))}
+       for (lab,k) in (("单位英文名","affiliation_en"),("部门","department"),("职称","position"),("学位","degree"),("出生年月","birth_date"),("性别","gender"),("籍贯","birthplace"),("民族","ethnicity"),("职务","role"),("邮政编码","postcode"),("研究方向","research_direction"),("现址","present_address"),("附注","note"),("通信地址","address"),("所在城市","location"),("联系电话","phone"),("电子邮箱","email"),("ORCID","orcid")){
+         row([#lab：],get(a,k))
+       }
+     }
+     row([作者简介：],val("author_bio"))
+     row([联系方式：],val("contact"))
+     if part=="author-page"{row([基金项目：],val("funding"))}
+     extra("biography",[作者简介])
+   }
+   row([字数：],val("word_count"))
+   if part=="author-page"{extra(safe("acknowledgements"),[致谢]);extra(safe("author-contributions"),[作者贡献]);extra(safe("conflicts"),[利益冲突声明]);extra(safe("data-availability"),[数据可用性声明])}
+ }
+ if part=="author-page"{author-page();return}
+ if part=="supplement"{centerline(tx(18pt,meta.title,font:zh-sans,weight:"bold"),below:7pt);section[补充材料];sk("supplement");return}
+
  {
    set par(first-line-indent:0pt)
    centerline(tx(18pt,meta.title,font:zh-sans,weight:"bold"),below:7pt)
@@ -99,7 +130,14 @@
    if meta.keywords_en_list.len()>0 {row([Keywords: ],meta.keywords_en_list.join("; "),english:true)}
  }
  slots.body
+ sk("tables");sk("figures")
+ extra("notes",[附注])
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
+ if not named{extra("acknowledgements-blind",[致谢])}
+ extra(safe("author-contributions"),[作者贡献])
+ extra(safe("conflicts"),[利益冲突声明])
+ extra(safe("data-availability"),[数据可用性声明])
+ extra(safe("ai-declaration"),[人工智能使用说明])
  if slots.bib_entries.len()>0 or slots.bibliography not in (none,[],[ ]) {
    section[参考文献]
    show "et al.":v=>emph(v)
@@ -136,4 +174,6 @@
    }
    app
  }
+ if has(sk("supplement")){extra("supplement",[补充材料])}
+ if part=="complete"{pagebreak(weak:true);author-page()}
 }

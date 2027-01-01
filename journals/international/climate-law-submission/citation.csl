@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-GB" page-range-format="minimal-two" demote-non-dropping-particle="never">
+  <info>
+    <title>Climate Law</title>
+    <id>http://www.zotero.org/styles/climate-law-onischolar</id>
+    <link href="http://www.zotero.org/styles/climate-law-onischolar" rel="self"/>
+    <link href="https://brill.com/fileasset/downloads_products/Author_Instructions/CLLA.pdf" rel="documentation"/>
+    <category citation-format="note"/>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+  </info>
+  <macro name="full-author">
+    <names variable="author">
+      <name initialize="false" and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor">
+          <name initialize="false" and="text" delimiter=", " delimiter-precedes-last="always"/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="short-author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " et-al-min="3" et-al-use-first="1"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="full-date">
+    <date variable="issued" delimiter=" ">
+      <date-part name="day"/><date-part name="month"/><date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+  <macro name="imprint">
+    <group prefix="(" suffix=")" delimiter=", ">
+      <text macro="publisher"/><text macro="year"/>
+    </group>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="book thesis dataset" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else-if type="report">
+        <choose><if variable="author"><text variable="title" quotes="true"/></if><else><text variable="title" font-style="italic"/></else></choose>
+      </else-if>
+      <else-if type="legal_case legislation treaty regulation bill hearing" match="any">
+        <text variable="title" font-style="italic"/>
+      </else-if>
+      <else><text variable="title" quotes="true"/></else>
+    </choose>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <label form="verb" suffix=" "/>
+      <name initialize="false" and="text" delimiter=", " delimiter-precedes-last="always"/>
+    </names>
+  </macro>
+  <macro name="pinpoint">
+    <choose>
+      <if variable="locator">
+        <group delimiter=" ">
+          <choose>
+            <if locator="chapter"><label variable="locator" form="short"/></if>
+            <else-if locator="page"><text value="at"/></else-if>
+            <else><text value="at"/><label variable="locator" form="short"/></else>
+          </choose>
+          <text variable="locator"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="journal">
+    <group delimiter=" ">
+      <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+      <text variable="container-title" font-style="italic"/>
+      <choose>
+        <if variable="page"><text variable="page-first"/></if>
+        <else><text variable="number"/></else>
+      </choose>
+      <text macro="year" prefix="(" suffix=")"/>
+    </group>
+  </macro>
+  <macro name="case-source">
+    <group delimiter=", ">
+      <group delimiter=" ">
+        <text variable="volume"/>
+        <text variable="container-title"/>
+        <text variable="page-first"/>
+      </group>
+      <text variable="docket-number"/>
+      <text variable="number"/>
+      <group delimiter=" "><text variable="authority"/><text macro="year" prefix="(" suffix=")"/></group>
+    </group>
+  </macro>
+  <macro name="full-source">
+    <choose>
+      <if type="article-journal article-magazine" match="any">
+        <group delimiter=", ">
+          <text macro="full-author"/>
+          <text macro="title"/>
+          <text macro="journal"/>
+        </group>
+      </if>
+      <else-if type="article-newspaper">
+        <group delimiter=", ">
+          <text macro="full-author"/><text macro="title"/>
+          <text variable="container-title" font-style="italic"/><text macro="full-date"/>
+        </group>
+      </else-if>
+      <else-if type="book">
+        <group delimiter=", ">
+          <text macro="full-author"/>
+          <group delimiter=" ">
+            <text macro="title"/>
+            <group delimiter=" "><number variable="edition" form="ordinal"/><label variable="edition" form="short"/></group>
+            <text macro="imprint"/>
+          </group>
+        </group>
+      </else-if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <text macro="full-author"/><text macro="title"/>
+          <group delimiter=" ">
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text term="in"/>
+                <choose>
+                  <if variable="container-title"><text variable="container-title" font-style="italic"/></if>
+                  <else-if variable="event"><text variable="event" font-style="italic"/></else-if>
+                </choose>
+              </group>
+              <text macro="editor"/>
+            </group>
+            <choose>
+              <if variable="publisher publisher-place" match="any"><text macro="imprint"/></if>
+              <else><text macro="year" prefix="(" suffix=")"/></else>
+            </choose>
+          </group>
+          <choose><if type="chapter"><choose><if variable="locator" match="none"><text variable="page"/></if></choose></if><else><text variable="page"/></else></choose>
+        </group>
+      </else-if>
+      <else-if type="legal_case legislation treaty regulation bill hearing" match="any">
+        <group delimiter=", "><text macro="title"/><text macro="case-source"/></group>
+      </else-if>
+      <else-if type="report thesis dataset" match="any">
+        <group delimiter=", ">
+          <text macro="full-author"/>
+          <group delimiter=" ">
+            <text macro="title"/>
+            <group prefix="(" suffix=")" delimiter=", ">
+              <group delimiter=" "><text variable="genre"/><text variable="number" prefix="No. "/></group>
+              <text macro="publisher"/><text macro="year"/>
+            </group>
+          </group>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <text macro="full-author"/>
+          <text macro="title"/>
+          <text variable="container-title"/>
+          <text macro="full-date"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL"><text variable="URL"/></else-if>
+    </choose>
+  </macro>
+  <macro name="subsequent">
+    <choose>
+      <if position="ibid ibid-with-locator" match="any">
+        <group delimiter=", "><text term="ibid" text-case="capitalize-first"/><text macro="pinpoint"/></group>
+      </if>
+      <else>
+        <group delimiter=", ">
+          <choose>
+            <if variable="author editor" match="any">
+              <text macro="short-author"/>
+              <choose><if variable="title-short"><choose><if type="book"><text variable="title-short" font-style="italic"/></if><else><text variable="title-short" quotes="true"/></else></choose></if></choose>
+            </if>
+            <else><text variable="title" form="short" font-style="italic"/></else>
+          </choose>
+          <group delimiter=" "><text value="supra note"/><text variable="first-reference-note-number"/></group>
+          <text macro="pinpoint"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <choose>
+        <if position="subsequent ibid ibid-with-locator" match="any">
+          <text macro="subsequent"/>
+        </if>
+        <else>
+          <group delimiter=", ">
+            <text macro="full-source"/>
+            <text macro="pinpoint"/>
+            <text macro="access"/>
+          </group>
+          <choose>
+            <if variable="author editor" match="none">
+              <choose>
+                <if variable="title-short">
+                  <group prefix=" (" suffix=")" delimiter=" ">
+                    <text value="hereinafter"/><text variable="title-short" font-style="italic"/>
+                  </group>
+                </if>
+              </choose>
+            </if>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+</style>

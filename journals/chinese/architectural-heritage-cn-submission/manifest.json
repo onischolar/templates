@@ -1,0 +1,128 @@
+{
+  "id": "architectural-heritage-cn-submission",
+  "name": {
+    "zh": "《建筑遗产》投稿稿",
+    "en": "Heritage Architecture Submission"
+  },
+  "description": {
+    "zh": "适用于《建筑遗产》研究论文投稿，中英文题摘、独立图片与顺序编码参考文献。",
+    "en": "Submission manuscript for Heritage Architecture, with bilingual metadata, separate figures and numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《建筑遗产》投稿须知",
+    "url": "https://jianzhuyichan.tongji.edu.cn/tgxz.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图片预览",
+          "en": "Figure preview"
+        }
+      },
+      "description": {
+        "zh": "理论论文约8000字；图片另交原始JPG/矢量图，表格另交可编辑原表。",
+        "en": "Theory articles about 8,000 Chinese characters. Also submit original JPG/vector files and editable tables."
+      }
+    },
+    "journal_section": {
+      "type": "string",
+      "label": {
+        "zh": "投稿栏目",
+        "en": "Journal section"
+      },
+      "description": {
+        "zh": "填拟投稿栏目。中文题名≤20字、摘要约≤300字、关键词3–8个。",
+        "en": "Intended section; Chinese title ≤20 characters, abstract about ≤300, and 3–8 keywords."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文稿件填写对应英文题名。",
+        "en": "Provide the English title for a Chinese manuscript."
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "英文稿件填写对应中文题名。",
+        "en": "Provide the Chinese title for an English manuscript."
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": {
+        "zh": "英文稿件填写对应中文关键词。",
+        "en": "Provide the corresponding Chinese keywords for an English manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "funding",
+    "acknowledgements",
+    "author-bio",
+    "contact-details",
+    "notes",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "contact-details",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}
