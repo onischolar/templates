@@ -1,0 +1,144 @@
+{
+  "id": "china-local-records-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "中国地方志投稿论文",
+    "en": "China Local Records Submission"
+  },
+  "description": {
+    "zh": "适用于《中国地方志》普通学术论文、方志评论投稿，页下注释。",
+    "en": "Ordinary research and review manuscripts for China Local Records, with page-footnote citations."
+  },
+  "reference": {
+    "label": "《中国地方志》官方投稿须知",
+    "url": "https://zgdfzori.ajcass.com/Home/Show/?ChannelID=11992&itemid=124862"
+  },
+  "citationStyle": "gb-t-7714-2025-note",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "如作者另有英文题名，可填写。",
+        "en": "Optional author-supplied English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称和编号，盲审稿不印。",
+        "en": "Real funder and award identification; omitted from blind manuscript."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "作者真实简介，具名稿文末。",
+        "en": "Actual author biography, included at the end of a named manuscript."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子邮箱。",
+        "en": "Actual postal address, phone, postcode and email."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页",
+          "en": "Separate author page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete authoring copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "中文提要至少200字，关键词3–5；所有引文采用页下注释，另交Word。",
+        "en": "Chinese abstract ≥200 characters; 3–5 keywords; cite in page footnotes. Word submission is required."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "biography",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

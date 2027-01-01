@@ -41,7 +41,7 @@
       if p==none {return if not only {f}}
       let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,n:n,numbering:f.numbering,supplement:f.supplement))<submission-art>])
-      if not only {[Figure #numbering(f.numbering,n) is submitted separately. Select Export mode → Separate artwork.]}
+      if not only {[Figure #numbering(f.numbering,n) is submitted separately.]}
     }
     if only {
       show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,n:none,numbering:none,supplement:[Table]))<submission-art>])
@@ -120,12 +120,9 @@
       (("abstract-results",), [Results]),
       (("abstract-conclusions","abstract-conclusion",), [Conclusion]),
     )
-    let consumed = parts.map(p => p.first()).flatten()
-    let fallback = ("abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions").filter(k => k not in consumed and has(s(k)))
-    if has(s("abstract")) or parts.any(((keys,label)) => keys.any(k=>has(s(k)))) or fallback.len()>0 {
+    if has(s("abstract")) or parts.any(((keys,label)) => keys.any(k=>has(s(k)))) {
       heading(numbering:none,outlined:false)[Abstract]
       if has(s("abstract")) { s("abstract"); parbreak() }
-      for k in fallback { s(k); parbreak() }
       for (keys,label) in parts {
         let vals=keys.filter(k=>has(s(k))).map(s)
         if vals.len()>0 { pair(label, vals.join([ ])) }
@@ -232,7 +229,7 @@
     abstract-block()
     if has(s("highlights")) {
       if complete { field([Highlights],s("highlights")) }
-      else { block(above:8pt)[Select Export mode → Highlights to export the separate research highlights.] }
+      else { block(above:8pt)[Highlights are supplied separately.] }
     }
     if main {capture-art(print-body())} else {print-body()}
     for (label,k) in (([Consent for publication],"consent-publication"),([Data availability],"data-availability"),([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],"ai-disclosure")) {field(label,s(k))}
@@ -243,7 +240,7 @@
       parbreak()
     }
     if has(s("figures")) {
-      if main { block(above:8pt)[Figures are submitted separately. Select Export mode → Separate artwork.] }
+      if main { block(above:8pt)[Figures are submitted separately.] }
       else { s("figures"); parbreak() }
     }
     if main {capture-art(print-appendix())} else {print-appendix()}
@@ -252,8 +249,9 @@
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and complete { field([Cover letter], s("cover-letter")) }
+    else if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

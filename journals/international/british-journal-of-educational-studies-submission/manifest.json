@@ -41,8 +41,8 @@
         }
       },
       "description": {
-        "zh": "论文摘要不超过200词，关键词3–6个；书评无摘要要求。",
-        "en": "Research: unstructured abstract up to 200 words, 3–6 keywords; book reviews do not require an abstract."
+        "zh": "论文摘要≤200词、关键词3–6个；书评不印摘要和关键词。",
+        "en": "Research: abstract up to 200 words and 3–6 keywords; book reviews omit abstract and keywords."
       }
     },
     "social_handle": {
@@ -89,6 +89,32 @@
       "description": {
         "zh": "确认未使用生成式AI时勾选；使用过请填写AI声明，匿名稿用匿名声明。",
         "en": "Select only if no generative AI was used. Otherwise provide a declaration; use the anonymized field for blind review."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        }
+      },
+      "description": {
+        "zh": "书评完整稿保留已填写的摘要和关键词；研究稿不变。",
+        "en": "For book reviews, the complete copy includes any supplied abstract and keywords. Research manuscripts are unchanged."
       }
     }
   },

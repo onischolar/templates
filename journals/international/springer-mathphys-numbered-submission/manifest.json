@@ -24,8 +24,8 @@
         "zh": "数学主题分类"
       },
       "description": {
-        "en": "MSC codes, e.g. 35Q55, 81Q05; required in MP, NM and PTRF.",
-        "zh": "MSC分类号，如35Q55、81Q05；MP、NM及PTRF须填写。"
+        "en": "Enter Mathematics Subject Classification (MSC) codes as required by the selected journal.",
+        "zh": "按所选期刊要求填写数学主题分类MSC代码。"
       }
     },
     "review_spacing": {
@@ -62,7 +62,17 @@
         "aam",
         "jjiam",
         "jgeo",
-        "rnt"
+        "rnt",
+        "coap",
+        "nalg",
+        "amo",
+        "ms",
+        "jpdoa",
+        "amp",
+        "rmsci",
+        "bmms",
+        "optl",
+        "sva"
       ],
       "optionLabels": {
         "cmp": {
@@ -128,11 +138,51 @@
         "rnt": {
           "en": "Research in Number Theory",
           "zh": "Research in Number Theory"
+        },
+        "coap": {
+          "en": "Computational Optimization and Applications",
+          "zh": "Computational Optimization and Applications"
+        },
+        "nalg": {
+          "en": "Numerical Algorithms",
+          "zh": "Numerical Algorithms"
+        },
+        "amo": {
+          "en": "Applied Mathematics & Optimization",
+          "zh": "Applied Mathematics & Optimization"
+        },
+        "ms": {
+          "en": "Mathematical Sciences",
+          "zh": "Mathematical Sciences"
+        },
+        "jpdoa": {
+          "en": "Journal of Pseudo-Differential Operators and Applications",
+          "zh": "Journal of Pseudo-Differential Operators and Applications"
+        },
+        "amp": {
+          "en": "Analysis and Mathematical Physics",
+          "zh": "Analysis and Mathematical Physics"
+        },
+        "rmsci": {
+          "en": "Research in the Mathematical Sciences",
+          "zh": "Research in the Mathematical Sciences"
+        },
+        "bmms": {
+          "en": "Bulletin of the Malaysian Mathematical Sciences Society",
+          "zh": "Bulletin of the Malaysian Mathematical Sciences Society"
+        },
+        "optl": {
+          "en": "Optimization Letters",
+          "zh": "Optimization Letters"
+        },
+        "sva": {
+          "en": "Set-Valued and Variational Analysis",
+          "zh": "Set-Valued and Variational Analysis"
         }
       },
       "description": {
-        "en": "CMP and JEE: acknowledgments before references; other targets on title page. MP: arXiv and prior publication disclosure.",
-        "zh": "CMP及JEE致谢在文献前，其余在题页；MP须arXiv及先前发表说明。"
+        "en": "CMP/JEE ACK before refs; others title page. MP arXiv/prior disclosure. AMO refs then decl. OptL: ~15 journal pages, LaTeX source.",
+        "zh": "CMP/JEE致谢在文献前，其余题页；MP需arXiv及前发说明；AMO文献后声明；OptL约15刊页与LaTeX源。"
       }
     },
     "document_part": {
@@ -183,8 +233,8 @@
         }
       },
       "description": {
-        "en": "MP short ≤12 pages; >30 pages scrutinized. PTRF, Potential Analysis and JGA contributions/conflicts via submission portal.",
-        "zh": "MP短通讯≤12页、逾30页须审查；PTRF、Potential Analysis及JGA的贡献/利益由投稿系统提交。"
+        "en": "MP short ≤12 pages; >30 scrutinized. PTRF/Potential/JGA/Geometry/JPDOA/AMP contributions and conflicts via submission system.",
+        "zh": "MP短稿≤12页、>30页审查。PTRF/Pot/JGA/Geo/JPDOA/AMP系统交贡献利益。"
       }
     },
     "mp_type": {
@@ -247,6 +297,19 @@
       "description": {
         "en": "For Research in Number Theory, enter the actual arXiv or other preprint DOI/link, if available, for the cover letter.",
         "zh": "Research in Number Theory 投稿信：如有实际arXiv或其他预印本DOI/链接，请填写。"
+      }
+    },
+    "sva_line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "SVA review line numbers",
+        "zh": "SVA审稿行号"
+      },
+      "description": {
+        "en": "SVA requires line numbers. Cover letter: explain over 40 template pages and include optional editor/reviewer preferences.",
+        "zh": "SVA须印审稿行号；超过40模板页请在投稿信说明，亦可填写建议及回避编委/审稿人。"
       }
     }
   },

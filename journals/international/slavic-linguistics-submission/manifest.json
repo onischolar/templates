@@ -1,0 +1,243 @@
+{
+  "id": "slavic-linguistics-submission",
+  "name": {
+    "en": "Slavic Linguistics Submission",
+    "zh": "《斯拉夫语言学》投稿稿"
+  },
+  "description": {
+    "en": "English-language submission manuscript for Slavic Linguistics (formerly Russian Linguistics), with an optional second abstract in a Slavic language.",
+    "zh": "适用于斯拉夫语言学（原俄罗斯语言学）英文投稿稿，可自行填写第二份斯拉夫语言摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/slavic-linguistics-submission/citation.csl",
+  "reference": {
+    "label": "Slavic Linguistics submission guidelines",
+    "url": "https://www.springer.com/journal/11185/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declaration information",
+          "zh": "投稿声明资料"
+        }
+      },
+      "description": {
+        "en": "English manuscript only; Word source (mathematical LaTeX accepted). Abstract 150–250, up to 450 if justified; 4–6 keywords.",
+        "zh": "仅英文主稿；Word源稿（数学内容可LaTeX）。摘要150–250词、有需可至450词，关键词4–6个。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "corpus-review",
+        "review",
+        "squib"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创文章"
+        },
+        "corpus-review": {
+          "en": "Corpus / resource review, original format",
+          "zh": "语料/资源评述（原创格式）"
+        },
+        "review": {
+          "en": "Review of recent research",
+          "zh": "近期研究综述"
+        },
+        "squib": {
+          "en": "Squib",
+          "zh": "短论"
+        }
+      },
+      "description": {
+        "en": "Original/corpus format requires data statement; research reviews cover recent work, not book reviews. Additional Slavic abstract optional.",
+        "zh": "原创/语料稿需数据声明；综述针对近期研究，不含书评。可自填第二份斯拉夫语言摘要。"
+      }
+    },
+    "second_abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Second abstract language",
+        "zh": "第二摘要语言"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "bg",
+        "be",
+        "bs",
+        "cs",
+        "hr",
+        "mk",
+        "pl",
+        "ru",
+        "sr",
+        "sk",
+        "sl",
+        "uk"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Unspecified",
+          "zh": "未指定"
+        },
+        "bg": {
+          "en": "Bulgarian",
+          "zh": "保加利亚语"
+        },
+        "be": {
+          "en": "Belarusian",
+          "zh": "白俄罗斯语"
+        },
+        "bs": {
+          "en": "Bosnian",
+          "zh": "波斯尼亚语"
+        },
+        "cs": {
+          "en": "Czech",
+          "zh": "捷克语"
+        },
+        "hr": {
+          "en": "Croatian",
+          "zh": "克罗地亚语"
+        },
+        "mk": {
+          "en": "Macedonian",
+          "zh": "马其顿语"
+        },
+        "pl": {
+          "en": "Polish",
+          "zh": "波兰语"
+        },
+        "ru": {
+          "en": "Russian",
+          "zh": "俄语"
+        },
+        "sr": {
+          "en": "Serbian",
+          "zh": "塞尔维亚语"
+        },
+        "sk": {
+          "en": "Slovak",
+          "zh": "斯洛伐克语"
+        },
+        "sl": {
+          "en": "Slovenian",
+          "zh": "斯洛文尼亚语"
+        },
+        "uk": {
+          "en": "Ukrainian",
+          "zh": "乌克兰语"
+        }
+      },
+      "description": {
+        "en": "Optional Slavic-language abstract: select the language if desired and enter the full abstract in the additional abstract field.",
+        "zh": "可选斯拉夫语言摘要：可选择语言，并在第二摘要栏输入完整摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

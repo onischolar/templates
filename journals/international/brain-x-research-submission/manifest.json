@@ -1,0 +1,206 @@
+{
+  "id": "brain-x-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Brain-X 研究论文投稿",
+    "en": "Brain-X research article submission"
+  },
+  "description": {
+    "zh": "Brain-X 研究论文初投与修订，单栏稿纸、AMA引文、图件及补充材料分件。",
+    "en": "Research article manuscripts for Brain-X, with free-format initial and formatted revision layouts, AMA citations and separate artwork."
+  },
+  "reference": {
+    "label": "Brain-X Author Guidelines (Wiley)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/28353153/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brain-x-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement",
+        "appendix",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名信息",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件预览",
+          "en": "Figures preview"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料预览",
+          "en": "Supplementary material preview"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "原著约6000词、摘要280、3–6关键词、图表≤8；图摘原图≤50×60mm及2–3句。",
+        "en": "Research ~6,000 words; abstract ≤280, 3–6 keywords, ≤8 displays; submit original GA ≤50×60 mm plus 2–3 sentences separately."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投",
+          "en": "Initial free format"
+        },
+        "revision": {
+          "zh": "修订",
+          "en": "Formatted revision"
+        }
+      },
+      "description": {
+        "zh": "初投可图表原位；修订文末表格与图题，图件、附录、补充材料另交。",
+        "en": "Initial may retain inline displays. Revision has end tables and legends; submit artwork, appendices and supplements separately."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于40字符。",
+        "en": "Fewer than 40 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "permissions",
+    "permissions-blind",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "permissions-reproduction",
+    "permissions-reproduction-blind",
+    "registration",
+    "registration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "permissions",
+      "ai-research",
+      "author-contributions",
+      "funding",
+      "ethics",
+      "consent-publication",
+      "permissions-reproduction",
+      "registration",
+      "competing-interests",
+      "data-availability",
+      "acknowledgements",
+      "ai-writing",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

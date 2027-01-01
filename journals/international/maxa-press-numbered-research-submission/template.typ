@@ -200,7 +200,7 @@
     s("tables");s("figures")
   }
   sec("author-contributions",[Author Contributions])
-  if target=="opr" {
+  if target in ("opr","tihort") {
     if (not meta.is_blind and has(s("acknowledgements"))) or has(s("funding")) {
       heading(numbering:none,[Acknowledgments])
       if not meta.is_blind and has(s("acknowledgements")){s("acknowledgements")}
@@ -208,7 +208,7 @@
     }
   } else {acknowledgments()}
   sec("ethics-statement",[Ethics Statement]);sec("consent",[Consent])
-  if target!="opr"{sec("funding",[Funding])}
+  if target not in ("opr","tihort"){sec("funding",[Funding])}
   sec("competing-interests",[Conflict of Interest])
   sec("data-availability",[Data Availability])
   sec("ai-declaration",[Declaration of AI-assisted writing])

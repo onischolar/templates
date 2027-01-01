@@ -1,0 +1,222 @@
+{
+  "id": "global-health-science-and-practice-research-submission",
+  "name": {
+    "en": "Global Health: Science and Practice Research Submission",
+    "zh": "《Global Health: Science and Practice》研究投稿稿"
+  },
+  "description": {
+    "en": "Global Health: Science and Practice original articles and reviews, with separate title page, key messages, AMA references and initial/revision artwork handling.",
+    "zh": "适用《Global Health: Science and Practice》原创论文及综述，独立题页、关键要点、AMA引文与初投/返修图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-health-science-and-practice-research-submission/references.csl",
+  "reference": {
+    "label": "Global Health: Science and Practice – Author Guidelines",
+    "url": "https://ghspjournal.org/index.php/ghsp/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Separate author title page; main follows submission stage. Complete preserves title-page declarations and all artwork.",
+        "zh": "独立作者题页；主稿按阶段排图表。完整稿保留题页声明和全部图表。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required in the submission main text. Turn off only for checking a complete copy.",
+        "zh": "投稿主稿须连续行号；核对完整稿时可关闭。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title of no more than 10 words; full title should be no more than 20 words.",
+        "zh": "短题不超过10词，完整题名不超过20词。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission: inline artwork",
+          "zh": "初投：图表正文内嵌"
+        },
+        "revision": {
+          "en": "Revised submission: separate artwork",
+          "zh": "返修：图表独立提交"
+        }
+      },
+      "description": {
+        "en": "Initial figures/tables are embedded; at revision export separate artwork and upload the editable originals.",
+        "zh": "初投图表在正文；返修独立图表稿，另上传可编辑原件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abstract-limitations",
+    "credit",
+    "credit-blind",
+    "supplementary",
+    "supplementary-caption",
+    "key-findings",
+    "key-implications",
+    "abstract-introduction"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography",
+      "credit"
+    ]
+  }
+}

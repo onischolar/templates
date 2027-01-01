@@ -1,0 +1,265 @@
+{
+  "id": "new-zealand-journal-of-geology-and-geophysics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "New Zealand Journal of Geology and Geophysics",
+    "zh": "New Zealand Journal of Geology and Geophysics 投稿预览"
+  },
+  "description": {
+    "en": "Free-format research for five Royal Society of New Zealand journals, with continuous review line numbering and selected short formats.",
+    "zh": "适用于新西兰皇家学会五刊自由格式研究稿及适用短讯，审稿连续行号默认开启。"
+  },
+  "reference": {
+    "label": "Royal Society of New Zealand / Wiley — journal author guidelines",
+    "url": "https://rsnz.onlinelibrary.wiley.com/hub/journal/11758791/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "geology",
+      "setup": true,
+      "options": [
+        "geology",
+        "botany",
+        "royal",
+        "marine",
+        "zoology"
+      ],
+      "optionLabels": {
+        "geology": {
+          "en": "NZ Journal of Geology and Geophysics",
+          "zh": "NZ Journal of Geology and Geophysics"
+        },
+        "botany": {
+          "en": "NZ Journal of Botany",
+          "zh": "NZ Journal of Botany"
+        },
+        "royal": {
+          "en": "Journal of the Royal Society of NZ",
+          "zh": "Journal of the Royal Society of NZ"
+        },
+        "marine": {
+          "en": "NZ Journal of Marine and Freshwater Research",
+          "zh": "NZ Journal of Marine and Freshwater Research"
+        },
+        "zoology": {
+          "en": "NZ Journal of Zoology",
+          "zh": "NZ Journal of Zoology"
+        }
+      },
+      "description": {
+        "en": "Select your journal. Royal Society research: up to 2 pages of figures; longer papers contact its Editor.",
+        "zh": "选择目标刊；Royal Society研究图最多2页，长稿须先联系编辑。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "首投主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words, ≤7 keywords. Submit Word or LaTeX plus PDF as applicable. Export title, main, supporting files or private proof.",
+        "zh": "摘要≤250词、关键词≤7；正式按须知交Word/LaTeX，可导主稿、题页、支持文件及预览。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Actual manuscript word count when supplied; check the journal’s current instructions for the applicable limit.",
+        "zh": "作者填写真实字数；具体限额请以当前个刊须知为准。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短讯"
+        }
+      },
+      "description": {
+        "en": "Research excl. refs: Geol/Marine 7000, Botany 7500, Royal/Zoology 5000. Short: Geol/Botany/Zoology 1500–3000, Marine <2000; not Royal.",
+        "zh": "研究不含文献：地/海7000、植7500、皇家/动物5000；短讯地/植/动物1500–3000、海<2000，皇家无。"
+      }
+    },
+    "art_placement": {
+      "type": "string",
+      "label": {
+        "en": "Artwork files",
+        "zh": "图表文件"
+      },
+      "default": "end",
+      "setup": true,
+      "options": [
+        "end",
+        "figures-separate",
+        "all-separate"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "At end of main document",
+          "zh": "主稿文末"
+        },
+        "figures-separate": {
+          "en": "Figures separate",
+          "zh": "图件独立"
+        },
+        "all-separate": {
+          "en": "Tables and figures separate",
+          "zh": "图表独立"
+        }
+      },
+      "description": {
+        "en": "Main order: references, tables, figures/captions, appendix. Choose separate files if needed.",
+        "zh": "主稿文末依次文献、表、图及图题、附录；可选择独件。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Keep enabled for the initial and revised peer-review manuscript. Disable only for private proof.",
+        "zh": "首投及修订审稿稿必须开启；仅私人预览可关。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "biography",
+    "figure-legends",
+    "conclusion",
+    "data-citation",
+    "data-citation-blind",
+    "data-sharing",
+    "data-sharing-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "consent-publication",
+      "biography",
+      "data-citation",
+      "data-sharing"
+    ]
+  }
+}

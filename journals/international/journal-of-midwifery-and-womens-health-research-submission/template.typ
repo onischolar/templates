@@ -43,7 +43,7 @@
       if p==none {return if not only {f}}
       let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,n:n,numbering:f.numbering,supplement:f.supplement))<submission-art>])
-      if not only {[Figure #numbering(f.numbering,n) is submitted separately. Select Export mode → Separate artwork.]}
+      if not only {[Figure #numbering(f.numbering,n) is submitted separately.]}
     }
     if only {
       show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,n:none,numbering:none,supplement:[Table]))<submission-art>])
@@ -234,7 +234,7 @@
       parbreak()
     }
     if has(s("figures")) {
-      if main {[Select Export mode → Separate artwork to export figures.]} else {s("figures")}
+      if main {[Figures are supplied separately.]} else {s("figures")}
     }
     field([Figure legends],s("figure-legends"))
     if main {capture-art(print-appendices())} else {print-appendices()}
@@ -242,8 +242,9 @@
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and complete { field([Cover letter], s("cover-letter")) }
+    else if named and has(s("cover-letter")) { block(above:8pt)[The cover letter is supplied separately.] }
   }
 }

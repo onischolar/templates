@@ -1,0 +1,167 @@
+{
+  "id": "deutsche-vierteljahrsschrift-submission",
+  "name": {
+    "en": "Deutsche Vierteljahrsschrift Submission",
+    "zh": "《德国文学与思想史季刊》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Deutsche Vierteljahrsschrift für Literaturwissenschaft und Geistesgeschichte, with bilingual title and abstract and journal-specific note citations.",
+    "zh": "适用于德国文学与思想史季刊投稿稿：德英双语题名及摘要、本刊脚注引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "de-DE",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/deutsche-vierteljahrsschrift-submission/citation.csl",
+  "reference": {
+    "label": "DVjs: Autorenhinweise / Submission guidelines",
+    "url": "https://link.springer.com/journal/41245/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete submission",
+          "zh": "完整投稿稿"
+        },
+        "title": {
+          "en": "Title / author details",
+          "zh": "题名及作者信息"
+        },
+        "figures": {
+          "en": "Figure source preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter / AI record",
+          "zh": "投稿信/AI记录"
+        }
+      },
+      "description": {
+        "en": "Editable Word source + PDF. Abstract 150–250 words and other-language title/abstract. German instructions: grouped figure captions at end.",
+        "zh": "提交可编辑Word源稿及PDF；摘要150–250词，另附另一语种题名及摘要；德文须知图题集中稿末。"
+      }
+    },
+    "reference_list": {
+      "type": "string",
+      "label": {
+        "en": "Reference list",
+        "zh": "文后书目"
+      },
+      "default": "notes",
+      "options": [
+        "notes",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "notes": {
+          "en": "Footnotes (optional manual bibliography)",
+          "zh": "脚注（手录书目可选）"
+        },
+        "bibliography": {
+          "en": "Footnotes and bibliography",
+          "zh": "脚注及书目"
+        }
+      },
+      "description": {
+        "en": "Full first note and repeated surname/note number. Manual references always print; complete copy retains automatic list.",
+        "zh": "首次脚注全引、再引姓氏及首引注号；手录书目始终印，完整稿保留自动书目。"
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "另一语种题名"
+      },
+      "description": {
+        "en": "For a German manuscript, enter the English title; for English, enter the German title.",
+        "zh": "德文稿填写英文题名，英文稿填写德文题名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "materials-availability",
+    "code-availability",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "source-note",
+    "author-note",
+    "contact-details",
+    "cover-letter",
+    "source-note-blind",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "materials-availability-blind",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "source-note",
+      "author-note",
+      "contact-details",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

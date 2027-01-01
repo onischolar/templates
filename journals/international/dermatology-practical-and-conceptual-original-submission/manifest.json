@@ -1,0 +1,205 @@
+{
+  "id": "dermatology-practical-and-conceptual-original-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Dermatology Practical & Conceptual 原著投稿预览",
+    "en": "Dermatology Practical & Conceptual original article preview"
+  },
+  "description": {
+    "zh": "Dermatology Practical & Conceptual 英文原著文稿布局预览，双盲分件及文末图表。正式提交必须使用期刊Word模板。",
+    "en": "Original-article layout preview for Dermatology Practical & Conceptual, with anonymized manuscript, declarations and end matter. The journal requires its Word templates for upload."
+  },
+  "reference": {
+    "label": "Dermatology Practical & Conceptual Author Guidelines",
+    "url": "https://dpcj.org/index.php/dpc/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dermatology-practical-and-conceptual-original-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿布局",
+          "en": "Main manuscript preview"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立题名页预览",
+          "en": "Title page preview"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件预览",
+          "en": "Figures preview"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料预览",
+          "en": "Supplementary material preview"
+        }
+      },
+      "description": {
+        "zh": "原著3000词、摘要250、关键词≤5、图表≤10、Key Message约30词。正式用期刊Word模板。",
+        "en": "Original 3000 words; abstract 250; ≤5 keywords, ≤10 displays; Key Message about 30 words. Official Word templates required."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": false
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author academic degrees"
+      },
+      "default": "",
+      "description": {
+        "zh": "按作者次序用分号分隔。",
+        "en": "Enter author degrees in author order, separated by semicolons."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "default": ""
+    },
+    "confirmed_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "确认的声明键",
+        "en": "Confirmed declarations"
+      },
+      "default": "",
+      "description": {
+        "zh": "仅作者确认；分号分隔。如 consent-na; fund-none; data-na。",
+        "en": "Confirmed keys only: consent-na; competing-none; fund-none; fund-na; data-na; ai-none; ack-none."
+      }
+    },
+    "confirmed_declarations_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名安全声明键",
+        "en": "Anonymous confirmed declarations"
+      },
+      "default": "",
+      "description": {
+        "zh": "匿名仅填确认可公开的声明键，同具名键规则；不回退具名。",
+        "en": "Only explicitly confirmed anonymous-safe keys; same keys as named declarations, no fallback."
+      }
+    }
+  },
+  "slotOrder": [
+    "key-message",
+    "abstract",
+    "abstract-introduction",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-registration",
+    "abstract-registration-blind",
+    "abstract-dataset",
+    "abstract-dataset-blind",
+    "body",
+    "ethics-methods",
+    "ethics-methods-blind",
+    "ai-research",
+    "ai-research-blind",
+    "authorship",
+    "authorship-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-note",
+    "cover-letter",
+    "ai-cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "abstract-registration",
+      "abstract-dataset",
+      "authorship",
+      "ethics",
+      "ethics-methods",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "ai-writing",
+      "ai-research",
+      "acknowledgements",
+      "author-note",
+      "cover-letter",
+      "ai-cover-letter"
+    ],
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "confirmed_declarations"
+    ]
+  }
+}

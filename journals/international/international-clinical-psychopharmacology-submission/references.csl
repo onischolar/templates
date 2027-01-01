@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US">
+  <info>
+    <title>International Clinical Psychopharmacology (Harvard)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-clinical-psychopharmacology-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-clinical-psychopharmacology-submission/references.csl" rel="self" />
+    <author>
+      <name>Jens Allmer</name>
+      <email>jens@allmer.de</email>
+      <uri>http://jens.allmer.de</uri>
+    </author>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <category citation-format="author-date" />
+    <summary>International Clinical Psychopharmacology current Harvard author-date, locator and DOI links.</summary>
+    <issn>0268-1315</issn>
+    <eissn>1473-5857</eissn>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://edmgr.ovid.com/icp/accounts/ifauth.htm" rel="documentation" />
+  </info>
+  <locale>
+    <terms>
+      <term name="edition" form="short">ed.</term>
+    </terms>
+  </locale>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" />
+      <substitute>
+        <names variable="editor" />
+        <names variable="translator" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" />
+      <label form="short" strip-periods="true" prefix=" (" suffix=")" />
+      <substitute>
+        <names variable="editor" />
+        <names variable="translator" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="long-ordinal" text-case="capitalize-first" />
+          <text term="edition" />
+        </group>
+      </if>
+      <else>
+        <text variable="edition" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="book">
+        <group delimiter=". ">
+          <text variable="title" font-style="italic" />
+          <text macro="edition" />
+        </group>
+      </if>
+      <else>
+        <text variable="title" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="year-parenth">
+    <date prefix="(" suffix=")." variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <macro name="sort-count">
+    <names variable="author">
+      <name form="count" et-al-min="4" et-al-use-first="3" />
+    </names>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year-suffix" year-suffix-delimiter=", ">
+    <sort>
+      <key macro="author" names-min="3" names-use-first="1" />
+      <key variable="issued" />
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author-short" />
+          <text macro="year" />
+        </group>
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" et-al-min="7" et-al-use-first="6">
+    <sort>
+      <key macro="author" names-min="2" names-use-first="1" names-use-last="false" />
+      <key macro="sort-count" />
+      <key macro="author" names-min="3" names-use-first="1" names-use-last="false" />
+      <key variable="issued" />
+    </sort>
+    <layout>
+      <group delimiter=" ">
+        <text macro="author" />
+        <text macro="year-parenth" />
+        <text macro="title" />
+      </group>
+      <choose>
+        <if type="chapter paper-conference" match="any">
+          <group delimiter=" " prefix=". ">
+            <text term="in" text-case="capitalize-first" suffix=":" />
+            <names variable="editor">
+              <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" />
+              <label form="long" prefix=" " suffix="." />
+            </names>
+            <group delimiter=", ">
+              <text variable="container-title" font-style="italic" />
+              <text macro="edition" />
+            </group>
+          </group>
+          <group prefix=". " delimiter="; ">
+            <group delimiter=": ">
+              <text variable="publisher-place" />
+              <text variable="publisher" />
+            </group>
+            <group delimiter=" ">
+              <label variable="page" form="short" />
+              <text variable="page" />
+            </group>
+          </group>
+        </if>
+        <else-if type="article-journal">
+          <choose>
+            <if variable="page volume issue" match="any">
+              <group delimiter=" " prefix=". ">
+                <text variable="container-title" form="short" strip-periods="true" font-style="italic" />
+                <group delimiter=":">
+                  <choose>
+                    <if variable="volume">
+                      <text variable="volume" font-weight="bold" />
+                    </if>
+                    <else>
+                      <text variable="issue" prefix="(" suffix=")" />
+                    </else>
+                  </choose>
+                  <text variable="page" />
+                </group>
+              </group>
+              <text prefix=". https://doi.org/" variable="DOI" />
+            </if>
+            <else>
+              <group prefix=". " delimiter=". ">
+                <text variable="container-title" form="short" strip-periods="true" font-style="italic" />
+                <text prefix="https://doi.org/" variable="DOI" />
+              </group>
+            </else>
+          </choose>
+        </else-if>
+        <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group prefix=". " delimiter=": ">
+            <text variable="publisher-place" />
+            <text variable="publisher" />
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any">
+          <group prefix=". " delimiter=". ">
+            <choose>
+              <if variable="container-title">
+                <text variable="container-title" form="short" />
+              </if>
+              <else>
+                <text variable="publisher" />
+              </else>
+            </choose>
+            <text variable="URL" />
+            <date variable="accessed">
+              <date-part prefix="Accessed " name="day" suffix=" " />
+              <date-part name="month" form="long" suffix=" " strip-periods="true" />
+              <date-part name="year" />
+            </date>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group prefix=". " delimiter=", ">
+            <text variable="genre" text-case="capitalize-first" />
+            <text variable="publisher" />
+          </group>
+        </else-if>
+        <else>
+          <group prefix=". " delimiter=" ">
+            <text variable="container-title" form="short" />
+            <group delimiter=":">
+              <text variable="volume" />
+              <text variable="page" />
+            </group>
+          </group>
+        </else>
+      </choose>
+      <choose>
+        <if type="article-journal" match="none">
+          <text variable="DOI" prefix=". https://doi.org/" />
+        </if>
+      </choose>
+      <choose>
+        <if variable="DOI" match="none">
+          <choose>
+            <if variable="URL">
+              <choose>
+                <if type="webpage post-weblog" match="none">
+                  <text variable="URL" prefix=". " />
+                </if>
+              </choose>
+            </if>
+            <else>
+              <text value="." />
+            </else>
+          </choose>
+        </if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

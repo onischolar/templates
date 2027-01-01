@@ -226,8 +226,8 @@
   refs()
   
   if mode=="main"{
-    notice("supporting-information",[Supporting information: export separately using Document output → Supporting information.])
-    notice("review-only",[Review-only material: export separately using Document output → Review-only information.])
+    notice("supporting-information",[Supporting information is supplied separately.])
+    notice("review-only",[Material for review only is supplied separately.])
   }
   if mode=="preview"{
     if has(s("supporting-information")){

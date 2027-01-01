@@ -7,7 +7,7 @@
   let field(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
   let filled(v)=v not in (none,"",[],[ ],())
-  let authors=if meta.is_blind{()}else{meta.authors.slice(0,calc.min(2,meta.authors.len()))}
+  let authors=if meta.is_blind{()}else{meta.authors}
   let first-units(a)=a.affiliation_list.slice(0,calc.min(1,a.affiliation_list.len()))
   let affiliations=authors.map(a=>first-units(a)).flatten()
   let units=affiliations.map(a=>a.name).filter(filled).dedup()

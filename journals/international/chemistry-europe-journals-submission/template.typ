@@ -196,8 +196,8 @@
         part("figure-legends", "Figure legends")
       }
       if mode=="main"{
-        if has("appendix") or has("supporting-information"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information and appendices: Export separately using Export file → Separate supporting material.]))}
-        if named and has("cover-letter"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter: Export separately using Export file → Cover letter.]))}
+        if has("appendix") or has("supporting-information"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information and appendices are supplied separately.]))}
+        if named and has("cover-letter"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[The cover letter is supplied separately.]))}
       }else{
         part("appendix", "Appendix")
         part("supporting-information", "Supporting information")

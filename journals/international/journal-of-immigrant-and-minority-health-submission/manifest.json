@@ -1,0 +1,282 @@
+{
+  "id": "journal-of-immigrant-and-minority-health-submission",
+  "name": {
+    "zh": "《Journal of Immigrant and Minority Health》投稿稿",
+    "en": "Journal of Immigrant and Minority Health Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Immigrant and Minority Health 原著、简报及综述。",
+    "en": "Original articles, brief reports and reviews for Journal of Immigrant and Minority Health."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-immigrant-and-minority-health-submission/references.csl",
+  "reference": {
+    "title": "Journal of Immigrant and Minority Health Submission Guidelines",
+    "url": "https://link.springer.com/journal/10903/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著≤3000词，简报≤1500/10文献，综述≤6000；摘要150–250/必要450，原著须贡献栏。",
+        "en": "Orig≤3000; brief≤1500/10 refs; review≤6000. Abstract150–250/max450. Body: Background/Framework/Methods/Results/Discussion/New Contribution."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "匿名开关导匿名主稿，独立题页含声明；图通常原位，部分身份/声明须系统界面另填。",
+        "en": "Blind switch for anonymous main, separate title page with declarations; inline figures. Provide required author fields in submission portal."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者填写真实完整署名及单位；富文本栏优先。",
+        "en": "Supply actual authors and affiliations; rich-text author byline takes precedence."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Competing interest confirmation"
+      },
+      "description": {
+        "zh": "仅作者确认适用时选择无；匿名空值不自动宣告。",
+        "en": "Choose none only after author confirmation; no automatic claim for an empty anonymous field."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号和日期",
+        "en": "Registration and date"
+      },
+      "description": {
+        "zh": "如适用，填写真实注册号、日期及回顾性注册信息。",
+        "en": "If applicable, actual registration number, date and retrospective status."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者实际确认无资助时选无。",
+        "en": "Choose none only after actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Figure placement"
+      },
+      "description": {
+        "zh": "默认原位，文件过大时可选图件独立，另导原图。",
+        "en": "Default inline. When file size requires separate upload, choose separate figures and export actual artwork."
+      },
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文原位",
+          "en": "Inline"
+        },
+        "separate": {
+          "zh": "大型图另交",
+          "en": "Large figures separately"
+        }
+      },
+      "default": "inline",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "new-contribution",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "consent-publication"
+    ]
+  }
+}

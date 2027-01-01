@@ -51,13 +51,13 @@
         pdf.artifact([#metadata((kind: f.kind, body: if p==none {f.body}else{p.body}, title: if p==none {if f.caption==none {none}else{f.caption.body}}else{p.title}, translated: if p==none {none}else{p.translated}, note: if p==none {none}else{p.note}, n: n, numbering: f.numbering, supplement: f.supplement))<oni-submission-art>])
         if not source-only {
           block(width: 100%, above: 6pt, below: 6pt)[
-            #if f.kind == table {[Table]} else {[Figure]} #n is submitted separately. Select Export mode → Separate artwork.
+            #if f.kind == table {[Table]} else {[Figure]} #n is submitted separately.
           ]
         }
       }
     }
     show table: t => {
-      pdf.artifact([#metadata((kind: table, body: t, title: none, translated: none, note: none, n: none, numbering: none, supplement: [Table]))<oni-submission-art>#if not source-only {block(above:6pt,below:6pt)[Unnumbered table is submitted separately. Select Export mode → Separate artwork.]}])
+      pdf.artifact([#metadata((kind: table, body: t, title: none, translated: none, note: none, n: none, numbering: none, supplement: [Table]))<oni-submission-art>#if not source-only {block(above:6pt,below:6pt)[Unnumbered table is submitted separately.]}])
     }
     if source-only {
       show text: none
@@ -246,14 +246,13 @@
     if complete {
       for k in ("tables", "figures", "figure-legends") { if has(s(k)) { s(k); parbreak() } }
     } else if ("tables", "figures", "figure-legends").any(k => has(s(k))) {
-      block(above: 8pt)[Tables and figures are supplied separately. Select Export mode → Separate artwork.]
+      block(above: 8pt)[Tables and figures are supplied separately.]
     }
-    if named and has(s("cover-letter")) {
-      block(above: 8pt)[Select Export mode → Cover letter to export the separate submission letter.]
-    }
+    if named and complete { field([Cover letter],s("cover-letter")) }
+    else if named and has(s("cover-letter")) { block(above: 8pt)[The cover letter is supplied separately.] }
     if supplement-present {
       if complete { heading(numbering: none, outlined: false)[Supplementary material]; supplement-content() }
-      else { block(above: 8pt)[Additional material is supplied separately. Select Export mode → Supplementary material.] }
+      else { block(above: 8pt)[Additional material is supplied separately.] }
     }
   }
 }

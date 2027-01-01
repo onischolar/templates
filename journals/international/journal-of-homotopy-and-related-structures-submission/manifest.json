@@ -1,0 +1,150 @@
+{
+  "id": "journal-of-homotopy-and-related-structures-submission",
+  "name": {
+    "en": "Journal of Homotopy and Related Structures Submission",
+    "zh": "《同伦及相关结构杂志》初投稿"
+  },
+  "description": {
+    "en": "Initial PDF manuscript for Journal of Homotopy and Related Structures, using the permitted numeric reference format.",
+    "zh": "适用于同伦及相关结构杂志初投PDF稿，采用须知允许的数字文献样式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-homotopy-and-related-structures-submission/citation.csl",
+  "reference": {
+    "label": "JHRS — TCMS Instructions to Authors",
+    "url": "https://tcms.org.ge/Journals/JHRS/instruct.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Submission details / cover",
+          "zh": "投稿资料/投稿信"
+        },
+        "declarations": {
+          "en": "Submission declaration information",
+          "zh": "投稿声明资料"
+        }
+      },
+      "description": {
+        "en": "Initial single PDF, 10pt; add English abstract for French/German. Numeric style allowed; editable source needed for later stages.",
+        "zh": "初投单一PDF，10pt；法德稿补英文摘要。允许标准数字样式，修改及录用需作者自备编辑源。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC分类号"
+      },
+      "description": {
+        "en": "Enter actual MSC codes required in the submission form.",
+        "zh": "填写投稿表单要求的实际MSC分类号。"
+      }
+    },
+    "suggested_editor": {
+      "type": "string",
+      "label": {
+        "en": "Suggested editor",
+        "zh": "建议编辑"
+      },
+      "description": {
+        "en": "Author-selected responsible editor for the submission form. Printed only in named submission details/complete copy.",
+        "zh": "作者自行选择投稿表单负责编辑；仅具名投稿资料/完整稿显示。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "suggested_editor"
+    ]
+  }
+}

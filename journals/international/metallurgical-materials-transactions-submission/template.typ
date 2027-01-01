@@ -121,7 +121,7 @@
     bib()
     appendix(reset:false)
     if part=="main" and has(s("supplementary")){
-      block(width:100%,above:6pt,below:6pt,[Supplementary material: export separately using Document output → Supplementary material.])
+      block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately.])
     }
   }
   if part=="supplement" or (part=="preview" and has(s("supplementary"))){

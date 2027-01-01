@@ -243,7 +243,7 @@
   if has(s("figures")){s("figures")}
   if mode=="main" {
     for (k,t) in (("supporting-information",[Supporting information]),("review-only",[Review-only information])) {
-      if has(s(k)){notice([#t: export separately using Document output → #t.])}
+      if has(s(k)){notice([#t is supplied separately.])}
     }
   }
   if has(s("toc-graphic")){

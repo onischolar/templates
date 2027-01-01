@@ -1,0 +1,197 @@
+{
+  "id": "polish-journal-of-neurology-and-neurosurgery-submission",
+  "name": {
+    "en": "Polish Journal of Neurology and Neurosurgery Submission",
+    "zh": "《波兰神经病学与神经外科杂志》投稿稿"
+  },
+  "description": {
+    "en": "Polish Journal of Neurology and Neurosurgery research papers and short communications with separate artwork and submission declarations.",
+    "zh": "适用《波兰神经病学与神经外科杂志》研究论文和简报，独立图表及投稿声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-neurology-and-neurosurgery-submission/references.csl",
+  "reference": {
+    "label": "Polish Journal of Neurology and Neurosurgery — Guide for Authors",
+    "url": "https://journals.viamedica.pl/neurologia_neurochirurgia_polska/about/customPage/aboutPlugin-page-518?adapted=1"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "declarations": {
+          "en": "Submission panel declarations",
+          "zh": "投稿声明"
+        }
+      },
+      "description": {
+        "en": "Main includes figure captions and end tables. Separate artwork, excess supplementary material and author declarations are available.",
+        "zh": "主稿含图题及文末表。可另导图表原件预览、超额补材及作者声明。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Postal address of corresponding author.",
+        "zh": "通讯作者邮寄地址。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Optional continuous line numbers for author checking.",
+        "zh": "可选连续行号，便于核对。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Research: 3500 words, 350-word abstract, ≤2 each figures/tables. Short: 1500 words, 200-word abstract, ≤1 each.",
+        "zh": "研究论文3500词、摘要350词、各≤2张图表；简报1500词、摘要200词、各≤1张。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-rationale",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "notes",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "acknowledgements",
+    "source-note",
+    "contact-details",
+    "author-note",
+    "funding",
+    "conflicts",
+    "ethics",
+    "ai-declaration",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "cover-letter",
+    "author-statement",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "author-contributions-blind",
+    "credit-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "contact-details",
+      "author-note",
+      "funding",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "author-contributions",
+      "credit",
+      "cover-letter",
+      "author-statement"
+    ]
+  }
+}

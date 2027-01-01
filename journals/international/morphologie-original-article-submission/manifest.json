@@ -1,0 +1,159 @@
+{
+  "id": "morphologie-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Morphologie 英文原著投稿",
+    "en": "Morphologie original article submission"
+  },
+  "description": {
+    "zh": "Morphologie 英文原著投稿，编号正文、数字方括号引文、独立可选亮点和图摘。",
+    "en": "English original articles for Morphologie, numbered sections, bracketed numerical citations and optional separate highlights and graphical abstract."
+  },
+  "reference": {
+    "label": "Morphologie Guide for Authors (Elsevier Masson)",
+    "url": "https://www.em-consulte.com/getInfoProduit/MORPHO/instructionsAuteurs/MORPHO.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/morphologie-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著≤3000词、20作者、50文献、8图表、6关键词。结构摘要可自写或分栏填；正式用Word。",
+        "en": "Original ≤3000 words, 20 authors, 50 refs, 8 displays, 6 keywords. Use own structured abstract or optional labels. Word required."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "graphical-abstract",
+        "supplement",
+        "highlights",
+        "cover-letter",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "声明核对稿",
+          "en": "Declarations"
+        }
+      },
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无特定资助",
+        "en": "No specific financial support"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅作者确认无资助时勾选。",
+        "en": "Select only if authors confirm no funding."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅所有作者确认无利益冲突时勾选。",
+        "en": "Select only when all authors confirm no interests."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮寄地址",
+        "en": "Correspondence postal address"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "glossary",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter",
+    "declarations-form"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-writing",
+      "cover-letter",
+      "declarations-form"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

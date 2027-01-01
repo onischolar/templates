@@ -1,0 +1,184 @@
+{
+  "id": "fisheries-feature-perspective-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Fisheries Feature/Perspective 投稿",
+    "en": "Fisheries Feature and Perspective submission"
+  },
+  "description": {
+    "zh": "Fisheries 学会杂志 Feature 与 Perspective 投稿（非 Fisheries Research），APA、双倍行距、连续行号与独立图件。",
+    "en": "Feature and Perspective manuscripts for Fisheries (not Fisheries Research), APA, double spacing, continuous lines and separate figures."
+  },
+  "reference": {
+    "label": "Fisheries — Oxford Academic general instructions",
+    "url": "https://academic.oup.com/fisheries/pages/general-instructions"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "建议≤4500词、文献≤40、通俗摘要≤280字符；Feature一级标题依次引言、方法、结果、讨论。",
+        "en": "≤4,500 words excluding references/displays; ≤40 refs; lay summary ≤280 chars. Feature: Introduction, Methods, Results, Discussion."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "featured-image",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立标题页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "featured-image": {
+          "zh": "独立封面图",
+          "en": "Featured image"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "response": {
+          "zh": "独立修回信",
+          "en": "Revision cover letter"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无经费",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅实际无经费时勾选。",
+        "en": "Select only if authors confirm no funding."
+      },
+      "default": false
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅全部作者确认无利益冲突时勾选。",
+        "en": "Select only if all authors confirm no interests."
+      },
+      "default": false
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一或资深作者",
+        "en": "Joint lead or senior authorship"
+      },
+      "default": ""
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence details"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "native-language-abstract",
+    "lay-summary",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "featured-image",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_positions",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics-statement",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ai-research",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

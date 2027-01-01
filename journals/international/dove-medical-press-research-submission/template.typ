@@ -92,7 +92,7 @@
     paired("Informed consent","consent-participate","consent-blind")
     if named{sect("Consent for publication","consent-publication")}
     paired("Data availability","data-availability","data-availability-blind")
-    sect("Trial registration","trial-registration")
+    paired("Trial registration","trial-registration","trial-registration-blind")
     paired("Funding","funding","funding-blind")
     let v=(if named{("conflicts","competing-interests","conflict-of-interest")}else{("conflicts-blind","competing-interests-blind")}).map(s).filter(has)
     heading(numbering:none)[Disclosure]

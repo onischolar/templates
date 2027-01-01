@@ -1,0 +1,251 @@
+{
+  "id": "american-journal-of-nursing-submission",
+  "name": {
+    "zh": "《American Journal of Nursing》投稿",
+    "en": "American Journal of Nursing Submission"
+  },
+  "description": {
+    "zh": "AJN普通原著及综述的版式预览；官方禁用参考文献软件，投稿前须自行手录并核对。",
+    "en": "AJN original/review layout preview. Reference software is prohibited; manually prepare and verify references before submission."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AJN official Author Guidelines",
+    "url": "https://edmgr.ovid.com/ajn/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著等通常5000词，超过6000不建议；按稿型实际填写摘要。",
+        "en": "Original and feature manuscripts generally 5,000 words; >6,000 discouraged. Fill the appropriate abstract."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创稿",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "other": {
+          "zh": "其他普通稿",
+          "en": "Other ordinary article"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "署名仅投稿信；主稿行号从正文起。手录References，投稿请自行核对。",
+        "en": "Author names and affiliations belong only in cover letter. Main line numbers start at text; manually verify references."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿（文末图表）",
+          "en": "Main manuscript (end figures/tables)"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflicts of interest status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "作者确认无",
+          "en": "Author confirms none"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "仅作者确认无利益冲突时选无。",
+        "en": "Choose none only after the author confirms no conflict."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "作者与学历",
+        "en": "Author byline and degrees"
+      },
+      "description": {
+        "zh": "可填写完整署名、最高学历及现任职务、部门、单位和所在地；优先富文本栏。",
+        "en": "List actual authors, degrees, positions, affiliations and locations; rich text byline takes precedence."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "各页页眉短标题。",
+        "en": "Short title printed in page header."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "官方主稿从正文开始连续行号；关闭仅用于另行预览。",
+        "en": "Submission requires continuous line numbers starting at main text; off is a preview-only control."
+      },
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "开启",
+          "en": "On"
+        },
+        "off": {
+          "zh": "关闭",
+          "en": "Off"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号",
+        "en": "Registration number"
+      },
+      "description": {
+        "zh": "若本稿实际需要，投稿信填写真实注册号。",
+        "en": "If applicable, supply actual registration number for cover letter."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "disclaimer",
+    "cover-letter",
+    "prior-publication",
+    "permissions",
+    "supplement-list",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_byline",
+      "correspondence_phone",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "acknowledgements",
+      "ai-disclosure",
+      "ethics-statement",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "disclaimer",
+      "cover-letter",
+      "prior-publication",
+      "permissions"
+    ]
+  }
+}

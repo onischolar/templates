@@ -8,8 +8,8 @@
     "en": "AME Medical Research Journals Submission"
   },
   "description": {
-    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery；Translational Pediatrics；Translational Gastroenterology and Hepatology。",
-    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery; Translational Pediatrics; Translational Gastroenterology and Hepatology."
+    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery；Translational Pediatrics；Translational Gastroenterology and Hepatology。另适用Annals of Breast Surgery。",
+    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery; Translational Pediatrics; Translational Gastroenterology and Hepatology. Also Annals of Breast Surgery."
   },
   "reference": {
     "label": "Journal of Thoracic Disease author instructions updated November 19, 2026",
@@ -183,12 +183,13 @@
         "en": "Document part"
       },
       "description": {
-        "en": "Anonymity is independent. Use blind-safe fields. Disclose AI use by name/version, purpose, timing, verification and method in cover letter.",
-        "zh": "匿名开关独立控制；匿名稿填匿名安全栏。投稿信披露AI名称、版本、用途、时间、核验及方法。"
+        "zh": "ABS默认正文，其他期刊默认完整稿；匿名开关独立。按要求另交图表，投稿信填写真实AI信息。",
+        "en": "ABS defaults to main; others complete. Anonymity is independent. Separate artwork as required; disclose actual AI use in cover letter."
       },
       "setup": true,
-      "default": "Complete manuscript",
+      "default": "auto",
       "options": [
+        "auto",
         "Complete manuscript",
         "Anonymous manuscript",
         "Title page",
@@ -225,6 +226,10 @@
         "Cover letter": {
           "en": "Cover letter",
           "zh": "投稿信"
+        },
+        "auto": {
+          "zh": "按所选期刊默认",
+          "en": "Journal default"
         }
       }
     },
@@ -321,7 +326,8 @@
       "options": [
         "shared",
         "tp",
-        "tgh"
+        "tgh",
+        "abs"
       ],
       "optionLabels": {
         "shared": {
@@ -335,11 +341,15 @@
         "tgh": {
           "en": "Translational Gastroenterology and Hepatology",
           "zh": "Translational Gastroenterology and Hepatology"
+        },
+        "abs": {
+          "zh": "Annals of Breast Surgery",
+          "en": "Annals of Breast Surgery"
         }
       },
       "description": {
-        "en": "Original research: abstract 200–450 words; 3-part highlight box. TGH, TP/AOJ: reporting and ethics in body and footnote.",
-        "zh": "原著摘要200–450词，三项亮点框；TGH、TP/AOJ的报告清单和伦理同时排入正文与文后。"
+        "zh": "原著摘要200–450词；ABS不要求亮点框。TP、TGH及ABS报告清单和伦理同时排正文与文后。",
+        "en": "Research abstract 200–450 words. ABS needs no highlight box. TP, TGH and ABS place reporting/ethics in body and footnote."
       },
       "setup": true
     }

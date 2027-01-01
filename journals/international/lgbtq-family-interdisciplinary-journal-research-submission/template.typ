@@ -21,7 +21,7 @@
   show heading.where(level:1):set align(left)
   show heading.where(level:2):set align(left)
   show heading.where(level:2):set text(weight:"bold",style:"italic")
-  show heading.where(level:3):set text(weight:"bold",style:"italic")
+  show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):set text(weight:"bold",style:"normal")
   show heading.where(level:5):set text(weight:"bold",style:"italic")
   set footnote(numbering:"1")

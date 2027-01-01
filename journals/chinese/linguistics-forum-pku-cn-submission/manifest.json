@@ -1,0 +1,91 @@
+{
+  "id": "linguistics-forum-pku-cn-submission",
+  "name": {
+    "zh": "《语言学论丛》投稿稿",
+    "en": "Linguistics Forum — Submission Manuscript (Peking University)"
+  },
+  "description": {
+    "zh": "适用于北京大学《语言学论丛》中文论文投稿及具名核对稿。",
+    "en": "Chinese-language research manuscript layout for Linguistics Forum, Peking University, in named and anonymous review forms."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/linguistics-forum-pku-cn-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "《语言学论丛》稿约及稿件格式",
+    "url": "https://ccl.pku.edu.cn/journal/yyxlc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "5000字以上稿件须有与中文题名一致的英文题名。",
+        "en": "English title matching the Chinese title; required for manuscripts longer than 5,000 Chinese characters."
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author details"
+      },
+      "description": {
+        "zh": "作者主要研究方向等信息，具名稿使用。",
+        "en": "Author details, including main areas of study."
+      }
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题注",
+        "en": "Title note"
+      },
+      "description": {
+        "zh": "标题注释，具名时显示。",
+        "en": "Title note shown in the named copy."
+      }
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Contact address"
+      },
+      "description": {
+        "zh": "通讯作者联络地址及其他联系方式。",
+        "en": "Corresponding author’s postal and other contact details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "title_note",
+      "contact"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "classical-sources",
+    "appendix",
+    "supplement",
+    "abstract-en"
+  ]
+}

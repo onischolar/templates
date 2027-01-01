@@ -8,7 +8,7 @@
     let x=meta.at(k,default:default)
     if x==none{default}else{x}
   }
-  let part=m("document_part",default:"Complete manuscript")
+  let part=if m("document_part",default:"auto")=="auto"{if m("journal_profile",default:"shared")=="abs"{"Anonymous manuscript"}else{"Complete manuscript"}}else{m("document_part")}
   let blind=meta.is_blind
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
@@ -18,8 +18,8 @@
   let orgs=units.flatten().dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false))
   let art=m("article_type",default:"Original Article")
-  let tgh=m("journal_profile",default:"shared")=="tgh"
-  let tp=tgh or m("journal_profile",default:"shared")=="tp"
+  let tgh=m("journal_profile",default:"shared")=="tgh" or (m("journal_profile",default:"shared")=="abs" and part=="Complete manuscript")
+  let tp=tgh or m("journal_profile",default:"shared") in ("tp","abs")
   let tp-value(k)=s(if blind{k+"-blind"}else{k})
   set document(title:m("title"),author:authors.map(a=>a.at("name",default:"")))
   set page(paper:"a4",margin:(x:1.25in,y:1in),numbering:"1",number-align:center+bottom)

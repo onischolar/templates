@@ -1,0 +1,157 @@
+{
+  "id": "railway-engineering-science-submission",
+  "name": {
+    "en": "Railway Engineering Science",
+    "zh": "Railway Engineering Science（铁道工程科学）"
+  },
+  "description": {
+    "en": "Ordinary research manuscripts for Railway Engineering Science and Carbon Letters, with Springer Basic numbered citations and separate supplementary information.",
+    "zh": "适用于 Railway Engineering Science 与 Carbon Letters 的普通研究投稿，采用 Springer Basic 顺序编码引文，含独立补充资料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/railway-engineering-science-submission/citation.csl",
+  "reference": {
+    "label": "Railway Engineering Science — Submission guidelines",
+    "url": "https://link.springer.com/journal/40534/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250; 4–6 keywords. ACK on title page. Word source; Carbon Letters math allows LaTeX. PDF is a layout preview.",
+        "zh": "摘要150—250词、关键词4—6；题页致谢。Word源稿，Carbon数学内容可用LaTeX。PDF核对版式。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "目标期刊"
+      },
+      "setup": true,
+      "default": "res",
+      "options": [
+        "res",
+        "carbon-letters"
+      ],
+      "optionLabels": {
+        "res": {
+          "en": "Railway Engineering Science",
+          "zh": "Railway Engineering Science"
+        },
+        "carbon-letters": {
+          "en": "Carbon Letters",
+          "zh": "Carbon Letters"
+        }
+      },
+      "description": {
+        "en": "Choose the journal for the supplementary information title.",
+        "zh": "选择目标刊名，用于补充资料题名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,195 @@
+{
+  "id": "london-journal-submission",
+  "name": {
+    "en": "The London Journal",
+    "zh": "The London Journal 投稿稿"
+  },
+  "description": {
+    "en": "Ordinary research manuscript for The London Journal, with numbered notes and separate title, artwork and supporting information exports.",
+    "zh": "适用于 The London Journal 普通研究初投稿，采用连续注释并支持题页、图表和补材分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/london-journal-submission/citation.csl",
+  "reference": {
+    "label": "The London Journal — official submissions",
+    "url": "https://www.thelondonjournal.org/submissions.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Initial submissions use notes, not a bibliography. About 150 abstract words and 4–8 keywords not already in the title.",
+        "zh": "初投稿用注释，不另列书目；摘要约150词，4–8个关键词不与题名重复。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Actual word count, including notes; initial article submissions must not exceed 9,000 words.",
+        "zh": "实际总字数（含注释），初投文章不得超过9000词。"
+      },
+      "default": ""
+    },
+    "artwork_placement": {
+      "type": "string",
+      "label": {
+        "en": "Artwork placement",
+        "zh": "图表位置"
+      },
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "End tables and separate figures",
+          "zh": "文末表格与单独图片"
+        },
+        "inline": {
+          "en": "Embedded in text",
+          "zh": "正文嵌入"
+        }
+      },
+      "default": "inline",
+      "description": {
+        "en": "Use inline artwork in the ordinary authoring copy; select end tables and separate artwork only if requested.",
+        "zh": "普通写作稿默认原位图表；如编辑要求，可另选文末及独立图件。"
+      }
+    },
+    "note_placement": {
+      "type": "string",
+      "label": {
+        "en": "Citation notes",
+        "zh": "注释位置"
+      },
+      "options": [
+        "endnotes",
+        "footnotes"
+      ],
+      "default": "endnotes",
+      "optionLabels": {
+        "endnotes": {
+          "en": "Endnotes",
+          "zh": "尾注"
+        },
+        "footnotes": {
+          "en": "Footnotes",
+          "zh": "脚注"
+        }
+      },
+      "description": {
+        "en": "The journal accepts footnotes or endnotes on initial submission. Manually entered source notes are retained with Notes.",
+        "zh": "初投可用脚注或尾注；手写文献作为来源注释保留，不另列书目。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

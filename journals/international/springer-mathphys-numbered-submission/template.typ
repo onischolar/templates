@@ -28,12 +28,22 @@
   let jjiam=target=="jjiam"
   let jgeo=target=="jgeo"
   let rnt=target=="rnt"
-  let next=pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt
-  let portal-target=ptrf or pot or jga or jgeo
+  let coap=target=="coap"
+  let nalg=target=="nalg"
+  let amo=target=="amo"
+  let ms=target=="ms"
+  let jpdoa=target=="jpdoa"
+  let amp=target=="amp"
+  let rmsci=target=="rmsci"
+  let bmms=target=="bmms"
+  let optl=target=="optl"
+  let sva=target=="sva"
+  let next=pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt or coap or nalg or amo or ms or jpdoa or amp or rmsci or bmms or optl or sva
+  let portal-target=ptrf or pot or jga or jgeo or jpdoa or amp or sva
   let extra=mp or nm or ptrf or next
-  let required-msc=mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt
+  let required-msc=mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt or amo or ms or jpdoa or amp or rmsci or bmms or sva
   let mode=meta.at("document_part",default:"main")
-  let venue=if next{("pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
+  let venue=if next{("pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory","coap":"Computational Optimization and Applications","nalg":"Numerical Algorithms","amo":"Applied Mathematics & Optimization","ms":"Mathematical Sciences","jpdoa":"Journal of Pseudo-Differential Operators and Applications","amp":"Analysis and Mathematical Physics","rmsci":"Research in the Mathematical Sciences","bmms":"Bulletin of the Malaysian Mathematical Sciences Society","optl":"Optimization Letters","sva":"Set-Valued and Variational Analysis").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
   let authors=if named{meta.authors}else{()}
   let s(key)=slots.at(key,default:none)
   let has(v)=v not in (none,"",[],[ ])
@@ -105,6 +115,7 @@
   set page(paper:"a4",margin:(x:32mm,y:28mm),numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,size:if extra{10pt}else{11pt},lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:1em,all:false),leading:lead,spacing:lead,justify:true)
+  set par.line(numbering:"1",numbering-scope:"document",number-align:left) if sva and mode in ("main","complete") and meta.at("sva_line_numbers",default:true)
   set heading(numbering:"1.1")
   show heading:set text(size:11pt,weight:"bold")
   show heading:set par(first-line-indent:0pt)
@@ -158,14 +169,15 @@
   s("figures");s("tables")
   if named and not im and not archive and not extra{part("acknowledgements",[Acknowledgements])}
   part("notes",[Additional notes])
-  if has(s("body")) or has(s("abstract")){
+  let declarations()=if has(s("body")) or has(s("abstract")){
     heading(numbering:none)[Statements and Declarations]
-    let decls=(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))
+    let decls=if amo{(("Funding","funding"),("Competing Interests","competing-interests"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"))}else{(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))}
     for (title,k) in decls{
       let key=if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"}
-      if (not (archive and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not im and not nm and not bjma and k=="data-availability") or (mp and k=="materials-availability")){heading(level:2,numbering:none,title);s(key);parbreak()}
+      if (not (archive and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not im and not nm and not bjma and not amo and not ms and not bmms and k=="data-availability") or (mp and k=="materials-availability") or ((amo or sva) and k=="funding")){heading(level:2,numbering:none,title);s(key);parbreak()}
     }
   }
+  if not amo{declarations()}
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
@@ -174,12 +186,13 @@
   }
   if jee and named{part("acknowledgements",[Acknowledgements])}
   refs()
+  if amo{declarations()}
   if portal-target and (has(s("competing-interests")) or has(s(if named{"author-contributions"}else{"author-contributions-blind"}))){
-    if mode=="complete"{portal()}else{block([Author contributions and competing interests are supplied through the submission system.])}
+    if mode=="complete"{portal()}else if not sva{block([Author contributions and competing interests are supplied through the submission system.])}
   }
   if (mp or rnt) and named and ((mp and has(meta.at("arxiv_link",default:""))) or (rnt and has(meta.at("preprint_link",default:""))) or has(s("cover-letter"))){
     if mode=="complete"{arxiv();part("cover-letter",[Cover letter])}else{block(if rnt{[Preprint information and cover letter are supplied separately.]}else{[The arXiv link and cover letter accompany the submission separately.]})}
-  }else if named and has(s("cover-letter")){if mode=="complete"{part("cover-letter",[Cover letter])}else{block([The cover letter accompanies the submission separately.])}}
+  }else if named and has(s("cover-letter")){if mode=="complete"{part("cover-letter",[Cover letter])}else if not sva{block([The cover letter accompanies the submission separately.])}}
   if has(s(add-key)){if mode=="complete"{part(add-key,[Additional review material])}else{block([Additional review material is supplied separately.])}}
   part("figure-legends",[Figure legends]);part("table-legends",[Table legends])
   if not extra or mode!="complete" or not has(s("supplement")){part("supplementary-caption",[Supplementary material captions])}

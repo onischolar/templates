@@ -1,0 +1,211 @@
+{
+  "id": "world-journal-of-traditional-chinese-medicine-submission",
+  "name": {
+    "zh": "《World Journal of Traditional Chinese Medicine》投稿",
+    "en": "World Journal of Traditional Chinese Medicine Submission"
+  },
+  "description": {
+    "zh": "《世界中医药杂志（英文）》普通原著、系统综述及综述，双倍行距、AMA、文末表或独件，原图另交。",
+    "en": "World Journal of Traditional Chinese Medicine original and reviews, double spacing, AMA, tables at end or separate, figures separate."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/world-journal-of-traditional-chinese-medicine-submission/references.csl",
+  "reference": {
+    "label": "World Journal of Traditional Chinese Medicine official author instructions",
+    "url": "https://www.ovid.com/jnls/wtcm/pages/instructions-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "普通原著及综述建议≤6000词；摘要400词，原著/系统四段，综述非结构。",
+        "en": "Original and reviews preferably ≤6,000 words; abstract ≤400, structured in four parts for original/systematic, unstructured for narrative."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "普通原著",
+          "en": "Original research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review / meta-analysis"
+        },
+        "review": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "题页含支持与冲突声明；正文不嵌图，文末表或另交二选，完整稿保全。",
+        "en": "Title page includes support and disclosures; main has no embedded figures, tables at end or separate; complete preview retains all."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "main-separate-tables",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（含文末表）",
+          "en": "Main (tables at end)"
+        },
+        "main-separate-tables": {
+          "zh": "主稿（表另交）",
+          "en": "Main (separate tables)"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写真实通讯电话。",
+        "en": "Actual correspondence telephone."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号",
+        "en": "Registration information"
+      },
+      "description": {
+        "zh": "适用时真实注册名称、编号和日期；题页及摘要。",
+        "en": "Actual registry name, identifier and date if applicable; title page and abstract."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资金资助状态",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "作者确认无资助",
+          "en": "Author confirms no funding"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "仅实际确无资助时选择，不替作者声明。",
+        "en": "Choose no funding only when actually confirmed by the author."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "conclusion",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "disclaimer",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

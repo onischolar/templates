@@ -159,15 +159,15 @@
   section("notation",[Notation])
   
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information is supplied separately.])}
   refs()
   
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("appendix")){notice([Appendix: Export separately using Document output → Separate appendix.])}
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
-  if mode=="main" and has(s("graphical-abstract-text")){notice([Graphical abstract caption: Export separately using Document output → Graphical abstract caption.])}
+  if mode in ("main","revision") and has(s("appendix")){notice([The appendix is supplied with the separate supporting material.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([The graphical abstract is supplied separately.])}
+  if mode=="main" and has(s("graphical-abstract-text")){notice([The graphical abstract caption is supplied separately.])}
   if mode=="preview"{
     if has(s("graphical-abstract-text")){pagebreak(weak:true);section("graphical-abstract-text",[Graphical abstract caption])}
     if has(s("appendix")){pagebreak(weak:true);appendix()}

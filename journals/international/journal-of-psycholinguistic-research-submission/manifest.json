@@ -1,0 +1,174 @@
+{
+  "id": "journal-of-psycholinguistic-research-submission",
+  "name": {
+    "en": "Journal of Psycholinguistic Research Submission",
+    "zh": "《心理语言学研究》投稿稿"
+  },
+  "description": {
+    "en": "Submissions for Journal of Psycholinguistic Research, with APA 7 references and a data availability section.",
+    "zh": "适用于《心理语言学研究》投稿稿，APA 7 引文，设数据可用性栏目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Psycholinguistic Research Submission Guidelines",
+    "url": "https://link.springer.com/journal/10936/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words (up to 450 when justified); 4–6 keywords. Include access details for anonymized data in the manuscript.",
+        "zh": "摘要150–250词（确有需要可至450词），4–6关键词；正文填写匿名数据访问说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "methods",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-to-publish",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

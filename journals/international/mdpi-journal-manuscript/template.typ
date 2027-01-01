@@ -13,8 +13,8 @@
   let journal = value("journal_name")
   let med=lower(journal) in ("medicina","medicina-lithuania","medicina (lithuania)","medicina (kaunas)")
   let nursing=lower(journal)=="nursing reports"
-  let targeted=lower(journal) in ("cells","metabolites","proteomes","journal of molecular pathology","jmp","oceans","poultry")
-  let plain-abstract=lower(journal) in ("cells","proteomes","oceans","poultry")
+  let targeted=lower(journal) in ("cells","metabolites","proteomes","journal of molecular pathology","jmp","oceans","poultry","epidemiologia","women","appliedmath","applied math","hydrology","sustainable chemistry","agriengineering","hydrogen")
+  let plain-abstract=lower(journal) in ("cells","proteomes","oceans","poultry","women","appliedmath","applied math","hydrology","sustainable chemistry","agriengineering","hydrogen")
   let safe-slot(k)=slots.at(if meta.is_blind{k+"-blind"}else{k},default:none)
   let abs-parts=if med {
     (("abstract-background-objectives",[Background and Objectives:]),("abstract-methods",[Materials and Methods:]),

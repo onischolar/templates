@@ -1,0 +1,222 @@
+{
+  "id": "journal-of-reconstructive-microsurgery-submission",
+  "name": {
+    "zh": "《Journal of Reconstructive Microsurgery》投稿",
+    "en": "Journal of Reconstructive Microsurgery Submission"
+  },
+  "description": {
+    "zh": "本刊普通原创：双倍12pt、1英寸边距，双盲及文末表、图独立、指定AMA上标体例。",
+    "en": "JRM ordinary original manuscript: 12 pt double spacing, 1-inch margins, double-blind and separate figures with journal AMA superscripts."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-reconstructive-microsurgery-submission/references.csl",
+  "reference": {
+    "label": "Current JRM author guidelines and linked PDF",
+    "url": "https://connect.thieme.com/en/journals/journal-of-reconstructive-microsurgery/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "原图另交；主文件图题后另页排列表格。摘要250–300词，题名≤80字符。",
+        "en": "Figures separately; main tables after figure captions. Abstract 250–300 words, title ≤80 characters."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图题后表）",
+          "en": "Main manuscript (tables after legends)"
+        },
+        "title-page": {
+          "zh": "题页预览",
+          "en": "Title page preview"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "实际作者姓名、学历、职务、部门、单位、邮箱；富文本栏优先。",
+        "en": "Actual names, degrees, titles, departments, affiliations and emails; rich text byline takes priority."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding fax"
+      },
+      "description": {
+        "zh": "填写真实联系方式。",
+        "en": "Actual corresponding author fax."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "author-details",
+      "cover-letter"
+    ]
+  }
+}

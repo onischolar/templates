@@ -1,0 +1,134 @@
+{
+  "id": "birkhauser-mathematics-submission",
+  "name": {
+    "en": "Birkhäuser Mathematics Journal Manuscript",
+    "zh": "Birkhäuser 数学期刊投稿稿"
+  },
+  "description": {
+    "en": "Manuscript PDF layout for Aequationes Mathematicae and Milan Journal of Mathematics, based on the official Birkhäuser class. Supply editable files separately as required.",
+    "zh": "依据Birkhäuser原版类文件，适用于 Aequationes Mathematicae 与 Milan Journal of Mathematics 投稿稿；依官规另备可编辑源。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/birkhauser-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Aequationes Mathematicae submission guidelines",
+    "url": "https://link.springer.com/journal/10/submission-guidelines"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "description": {
+        "en": "Choose the journal; manuscript page size and type size follow the relevant class option.",
+        "zh": "选择目标期刊，自动采用对应版心和字号。"
+      },
+      "default": "aem",
+      "setup": true,
+      "options": [
+        "aem",
+        "mjm"
+      ],
+      "optionLabels": {
+        "aem": {
+          "en": "Aequationes Mathematicae",
+          "zh": "Aequationes Mathematicae"
+        },
+        "mjm": {
+          "en": "Milan Journal of Mathematics",
+          "zh": "Milan Journal of Mathematics"
+        }
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC 2020",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter applicable Mathematical Subject Classification codes; the Aequationes guide explicitly mentions MSC 2000.",
+        "zh": "填写适用的数学主题分类；Aequationes现行须知注明MSC 2000。"
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出部分"
+      },
+      "description": {
+        "en": "Export main manuscript, complete preview, separate supplementary material or cover letter. Aequationes requires LaTeX source.",
+        "zh": "可导出主稿、完整预览、补材或附信。Aequationes另需LaTeX源。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整预览"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "附信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title, required up to 50 characters for Aequationes Mathematicae.",
+        "zh": "供页眉使用；Aequationes Mathematicae要求不超过50字符。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

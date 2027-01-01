@@ -1,12 +1,12 @@
 {
   "id": "pensoft-taxonomy-manuscript",
   "name": {
-    "zh": "Pensoft 分类学期刊投稿稿",
-    "en": "Pensoft Taxonomy Journal Manuscript"
+    "zh": "Pensoft 期刊投稿稿",
+    "en": "Pensoft Journal Manuscript"
   },
   "description": {
-    "zh": "适用于 MycoKeys、PhytoKeys 和 ZooKeys 的投稿稿及独立图件、图注与补充材料。",
-    "en": "For MycoKeys, PhytoKeys and ZooKeys submissions, with separate artwork, figure legends and supplementary material."
+    "zh": "适用 MycoKeys、PhytoKeys、ZooKeys、Fossil Record、ZSE、Alpine Entomology 及 NeoBiota 投稿与独立图件。",
+    "en": "Submissions for MycoKeys, PhytoKeys, ZooKeys, Fossil Record, ZSE, Alpine Entomology and NeoBiota, with separate artwork."
   },
   "category": "journal",
   "lang": "en-US",
@@ -106,14 +106,15 @@
         "en": "Submission layout"
       },
       "description": {
-        "en": "Standard single; Fossil Record/ZSE 1.5 (ZSE may double); Alpine single, 3 cm margins and end tables.",
-        "zh": "常规单倍；Fossil Record/ZSE用1.5倍（ZSE可双倍）；Alpine单倍3cm边距、文末表。"
+        "en": "Standard/Alpine single; Fossil Record/ZSE/NeoBiota 1.5. ZSE and NeoBiota may use double. Alpine uses 3 cm margins and end tables.",
+        "zh": "常规和Alpine单倍；Fossil Record/ZSE/NeoBiota 1.5倍，后两刊可双倍；Alpine末表。"
       },
       "options": [
         "standard",
         "fossil-record",
         "zse",
-        "alpine"
+        "alpine",
+        "neobiota"
       ],
       "optionLabels": {
         "standard": {
@@ -131,6 +132,10 @@
         "alpine": {
           "en": "Alpine Entomology",
           "zh": "《高山昆虫学》"
+        },
+        "neobiota": {
+          "en": "NeoBiota",
+          "zh": "NeoBiota"
         }
       },
       "default": "standard",
@@ -170,6 +175,30 @@
         "en": "Optional manuscript line numbering for Zoosystematics and Evolution.",
         "zh": "ZSE审稿可选行号。"
       }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "NeoBiota 行号",
+        "en": "NeoBiota line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "仅 NeoBiota，投稿主稿默认行号；独立图件无需。",
+        "en": "NeoBiota only: required main-text line numbers; not separate artwork."
+      }
+    },
+    "neobiota_double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "NeoBiota 双倍行距",
+        "en": "NeoBiota double spacing"
+      },
+      "default": false,
+      "description": {
+        "zh": "正文默认1.5倍，也可选双倍；图题、表、文献始终单倍。",
+        "en": "Default 1.5 spacing; double allowed. Captions, tables and references remain single-spaced."
+      }
     }
   },
   "slotOrder": [
@@ -180,12 +209,18 @@
     "abstract-results",
     "abstract-conclusions",
     "body",
+    "ai-disclosure",
+    "ai-disclosure-blind",
     "figures",
     "tables",
     "acknowledgements",
+    "acknowledgements-blind",
     "consortium-members",
+    "consortium-members-blind",
     "author-contributions",
+    "author-contributions-blind",
     "funding",
+    "funding-blind",
     "conflicts",
     "conflicts-blind",
     "data-availability",
@@ -210,7 +245,8 @@
       "data-availability",
       "contact-details",
       "present-address",
-      "consortium-members"
+      "consortium-members",
+      "ai-disclosure"
     ]
   },
   "class": "article"

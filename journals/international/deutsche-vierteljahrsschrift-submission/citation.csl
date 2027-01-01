@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="de-DE" page-range-format="expanded" demote-non-dropping-particle="never">
+ <info>
+  <title>Deutsche Vierteljahrsschrift für Literaturwissenschaft und Geistesgeschichte</title>
+  <id>http://www.zotero.org/styles/dvjs-onischolar</id>
+  <link href="http://www.zotero.org/styles/dvjs-onischolar" rel="self"/>
+  <link href="https://link.springer.com/journal/41245/submission-guidelines" rel="documentation"/>
+  <category citation-format="note"/>
+  <updated>2027-01-01T00:00:00+00:00</updated>
+ </info>
+ <locale xml:lang="de"><terms>
+  <term name="note" form="short">Anm.</term>
+  <term name="editor" form="short"><single>Hrsg.</single><multiple>Hrsg.</multiple></term>
+  <term name="editor" form="verb-short">hrsg.</term>
+  <term name="editor" form="verb">herausgegeben von</term>
+  <term name="at">hier:</term>
+ </terms></locale>
+ <locale xml:lang="en"><terms>
+  <term name="open-quote">“</term><term name="close-quote">”</term>
+  <term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term>
+  <term name="note" form="short">note</term>
+  <term name="editor" form="short"><single>Ed.</single><multiple>Eds.</multiple></term>
+  <term name="editor" form="verb-short">ed.</term>
+  <term name="at">here:</term>
+ </terms></locale>
+ <macro name="full-author">
+  <names variable="author"><name initialize="false" delimiter=", "/><substitute>
+   <names variable="editor"><name initialize="false" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names>
+  </substitute></names>
+ </macro>
+ <macro name="short-author"><names variable="author"><name form="short" delimiter=", "/><substitute><names variable="editor"><name form="short"/></names><text variable="title" form="short"/></substitute></names></macro>
+ <macro name="bib-author"><names variable="author"><name initialize="false" name-as-sort-order="first" sort-separator=", " delimiter=", "/><substitute><names variable="editor"><name initialize="false" name-as-sort-order="first" sort-separator=", " delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="imprint"><group delimiter=" "><text variable="publisher-place"/><text macro="year"/></group></macro>
+ <macro name="editor"><names variable="editor"><name initialize="false" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="editor-after"><names variable="editor"><label form="verb-short" suffix=" "/><name initialize="false" delimiter=", "/></names></macro>
+ <macro name="title"><choose><if type="book thesis motion_picture dataset report" match="any"><text variable="title" font-style="italic"/></if><else><text variable="title" quotes="true"/></else></choose></macro>
+ <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+ <macro name="journal-source"><group delimiter=" ">
+  <text variable="container-title" font-style="italic"/>
+  <group delimiter="/"><text variable="volume"/><text variable="issue"/></group>
+  <text macro="year" prefix="(" suffix=")"/>
+ </group></macro>
+ <macro name="collection-source"><group prefix="in: " delimiter=", ">
+  <text macro="editor"/><text variable="container-title" font-style="italic"/>
+  <text macro="edition"/><text macro="imprint"/><text variable="volume"/><text variable="page"/>
+ </group></macro>
+ <macro name="online-source"><group delimiter=" ">
+  <group prefix="in: " delimiter=", "><text variable="container-title"/><text variable="URL"/></group>
+  <date variable="accessed" delimiter="." prefix="(" suffix=")"><date-part name="day" form="numeric"/><date-part name="month" form="numeric"/><date-part name="year"/></date>
+ </group></macro>
+ <macro name="source">
+  <choose>
+   <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text macro="journal-source"/><text variable="page"/><choose><if variable="page" match="none"><text variable="DOI" prefix="https://doi.org/"/></if></choose></group></if>
+   <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any"><text macro="collection-source"/></else-if>
+   <else-if type="webpage post post-weblog" match="any"><text macro="online-source"/></else-if>
+   <else><group delimiter=", "><text macro="editor-after"/><text macro="edition"/><text macro="imprint"/><text variable="volume"/><text variable="page"/><choose><if variable="URL"><text variable="URL"/></if><else-if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></else-if></choose></group></else>
+  </choose>
+ </macro>
+ <macro name="pinpoint"><choose><if variable="locator"><choose>
+  <if type="article-journal article-magazine article-newspaper chapter paper-conference entry-encyclopedia" match="any"><choose><if variable="page"><group delimiter=" "><text term="at"/><text variable="locator"/></group></if><else><text variable="locator"/></else></choose></if>
+  <else><text variable="locator"/></else>
+ </choose></if></choose></macro>
+ <citation><layout delimiter="; " suffix=".">
+  <choose><if position="subsequent"><group delimiter=", "><group delimiter=" "><text macro="short-author"/><group prefix="(" suffix=")" delimiter=" "><text term="note" form="short"/><text variable="first-reference-note-number"/></group></group><text variable="locator"/></group></if>
+  <else><group delimiter=", "><choose><if type="webpage post post-weblog" match="any"><text macro="bib-author"/></if><else><text macro="full-author"/></else></choose><text macro="title"/><text macro="source"/><text macro="pinpoint"/></group></else></choose>
+ </layout></citation>
+ <bibliography hanging-indent="true" entry-spacing="0" line-spacing="1"><sort><key macro="bib-author"/><key variable="issued"/><key variable="title"/></sort><layout suffix="."><group delimiter=", "><text macro="bib-author"/><text macro="title"/><text macro="source"/></group></layout></bibliography>
+</style>

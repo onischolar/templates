@@ -1,0 +1,198 @@
+{
+  "id": "veterinary-record-open-research-submission",
+  "name": {
+    "en": "Veterinary Record Open Research Submission",
+    "zh": "《Veterinary Record Open》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Veterinary Record Open original research with continuous line numbering, Vancouver superscript citations, separate artwork and appendices.",
+    "zh": "《Veterinary Record Open》研究投稿稿，连续行号、Vancouver上标引文，独立图件与附录。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/veterinary-record-open-research-submission/references.csl",
+  "reference": {
+    "label": "Veterinary Record Open: Author Guidelines",
+    "url": "https://bvajournals.onlinelibrary.wiley.com/hub/journal/20526113/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Main: tables and legends at end; figures, appendices and supporting files separate. Complete preserves all.",
+        "zh": "主稿文末表和图题；图件、附录、补材另交。完整稿保留全部。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required in the submission main text. Turn off only for checking a complete copy.",
+        "zh": "投稿主稿须连续行号；核对完整稿时可关闭。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Fewer than 40 characters.",
+        "zh": "少于40个字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abstract-limitations",
+    "credit",
+    "credit-blind",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography",
+      "credit"
+    ]
+  }
+}

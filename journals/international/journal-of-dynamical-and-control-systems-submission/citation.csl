@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" demote-non-dropping-particle="sort-only" page-range-format="minimal">
+  <info>
+    <title>Journal of Dynamical and Control Systems</title>
+    <id>http://www.zotero.org/styles/journal-of-dynamical-and-control-systems-onischolar</id>
+    <link href="http://www.zotero.org/styles/journal-of-dynamical-and-control-systems-onischolar" rel="self"/>
+    <link href="https://link.springer.com/journal/10883/submission-guidelines" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" initialize-with="" delimiter=", " sort-separator=" "/>
+      <substitute>
+        <names variable="editor">
+          <name name-as-sort-order="all" initialize-with="" delimiter=", " sort-separator=" "/>
+          <label form="long" prefix=", "/>
+        </names>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose>
+      <if variable="issued"><date variable="issued"><date-part name="year"/></date></if>
+      <else><text term="no date" form="short"/></else>
+    </choose>
+  </macro>
+  <macro name="volume-pages">
+    <group delimiter=":">
+      <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+      <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+    </group>
+  </macro>
+  <macro name="journal">
+    <group delimiter=" ">
+      <text variable="container-title" form="short" suffix="."/>
+      <group delimiter=";">
+        <text macro="year"/>
+        <text macro="volume-pages"/>
+      </group>
+    </group>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+  </macro>
+  <macro name="imprint">
+    <group delimiter="; "><text macro="publisher"/><text macro="year"/></group>
+  </macro>
+  <macro name="editors">
+    <names variable="editor">
+      <name name-as-sort-order="all" initialize-with="" delimiter=", " sort-separator=" "/>
+      <label form="long" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose><if variable="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><label variable="edition" form="short"/></group></if></choose>
+  </macro>
+  <macro name="access">
+    <group delimiter=". ">
+      <choose>
+        <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+        <else><text variable="URL"/></else>
+      </choose>
+      <choose>
+        <if variable="accessed">
+          <group delimiter=" ">
+            <text term="accessed" text-case="capitalize-first"/>
+            <date variable="accessed" delimiter=" ">
+              <date-part name="day"/><date-part name="month" form="short" strip-periods="true"/><date-part name="year"/>
+            </date>
+          </group>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="source">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <choose>
+          <if variable="volume page number" match="any">
+            <group delimiter=". "><text macro="journal"/><text macro="access"/></group>
+          </if>
+          <else-if variable="DOI">
+            <group delimiter="; ">
+              <text macro="journal"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+          <else><group delimiter=". "><text macro="journal"/><text macro="access"/></group></else>
+        </choose>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=". ">
+          <group delimiter=". ">
+            <choose>
+              <if variable="editor">
+                <group delimiter=" ">
+                  <text term="in" text-case="capitalize-first" suffix=":"/>
+                  <text macro="editors"/>
+                </group>
+                <choose>
+                  <if variable="container-title"><text variable="container-title"/></if>
+                  <else-if variable="event"><text variable="event"/></else-if>
+                </choose>
+              </if>
+              <else>
+                <group delimiter=" ">
+                  <text term="in" text-case="capitalize-first" suffix=":"/>
+                  <choose>
+                    <if variable="container-title"><text variable="container-title"/></if>
+                    <else-if variable="event"><text variable="event"/></else-if>
+                  </choose>
+                </group>
+              </else>
+            </choose>
+            <group delimiter=" "><text term="volume" form="short"/><text variable="volume"/></group>
+            <text macro="edition"/>
+            <text macro="imprint"/>
+            <text variable="page" prefix="pp. "/>
+          </group>
+          <text macro="access"/>
+        </group>
+      </else-if>
+      <else-if type="webpage post-weblog" match="any">
+        <group delimiter=". ">
+          <text variable="container-title" prefix="In: "/>
+          <text variable="publisher"/>
+          <text macro="year"/>
+          <text macro="access"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=". ">
+          <text macro="edition"/>
+          <text variable="genre"/>
+          <text variable="container-title"/>
+          <group delimiter=" "><text term="volume" form="short"/><text variable="volume"/></group>
+          <text macro="imprint"/>
+          <text macro="access"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", "><text variable="citation-number"/><text macro="locator"/></group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <text variable="title"/>
+        <text macro="source"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

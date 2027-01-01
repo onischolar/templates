@@ -1,0 +1,188 @@
+{
+  "id": "pain-reports-submission",
+  "name": {
+    "zh": "《PAIN Reports》投稿",
+    "en": "PAIN Reports Submission"
+  },
+  "description": {
+    "zh": "本刊普通原著、综述、简报：独立短摘要、图表另交、文献按姓氏排序编号且全列作者。",
+    "en": "PAIN Reports original, review and brief manuscripts: separate short summary, separate figures/tables and alphabetic numeric references."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pain-reports-submission/references.csl",
+  "reference": {
+    "label": "PAIN Reports official Information for Authors",
+    "url": "https://edmgr.ovid.com/painreports/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "正文原著≤4000词、综述≤8000、简报≤1500；摘要≤250；短摘要≤25。",
+        "en": "Text: original ≤4,000 words, review ≤8,000, brief ≤1,500; abstract ≤250, separate summary ≤25 words."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "短摘要、原图、表格、投稿信及补材分别导出；完整预览保所有已填内容。",
+        "en": "Export summary, original figures, tables, cover and supplementary materials separately; complete preview retains all."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "summary",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（文末图题）",
+          "en": "Main manuscript (legends at end)"
+        },
+        "summary": {
+          "zh": "独立短摘要",
+          "en": "Separate summary"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者填写真实完整署名及单位；富文本栏优先。",
+        "en": "Supply actual authors and affiliations; rich-text author byline takes precedence."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "summary",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

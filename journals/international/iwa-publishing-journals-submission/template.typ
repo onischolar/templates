@@ -1,13 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let bgs=lower(meta.at("journal_name",default:""))=="blue-green systems"
   let slots={
     let out=slots
     for (k,safe) in (("data-availability","data-availability-blind"),) {
       let v=slots.at(safe,default:none)
       if meta.is_blind {out.insert(k,v)}
-      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+      else if not bgs and slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
     }
+    if bgs and meta.is_blind{for k in ("funding","competing-interests","author-contributions","ethics","ai-research","ai-disclosure"){out.insert(k,slots.at(k+"-blind",default:none))}}
     out
   }
   show: oni-academic-defaults
@@ -15,7 +17,9 @@
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
-  let mode = get("document_mode", default: "review-copy")
+  let requested = get("document_mode", default: "auto")
+  let mode = if requested=="auto"{if bgs{"main"}else{"review-copy"}}else{requested}
+  let keywords=if bgs{meta.keywords_list.sorted(key:lower)}else{meta.keywords_list}
   let named = not meta.is_blind and mode != "anonymous-main"
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
@@ -52,7 +56,7 @@
   show heading.where(level: 4): set text(size: 12pt, weight: "regular", style: "italic")
   show heading.where(level: 5): set text(size: 12pt, weight: "regular")
   show heading.where(level: 6): set text(size: 12pt, weight: "regular", style: "italic")
-  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true)
+  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true) and (not bgs or mode in ("main","review-copy"))
   show raw: set par.line(numbering: none)
   show figure: set par.line(numbering: none)
   show footnote.entry: set par.line(numbering: none)
@@ -69,6 +73,7 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
+  show footnote.entry:f=>context{if not (bgs and mode in ("figures-file","tables-file","legends-file")) or not query(<independent-note>).any(m=>m.value==f.note.location()){f}}
   let separate(kind, legends:false, each-page:false) = {
     {
       show figure: f => context {
@@ -85,9 +90,10 @@
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
       show selector(list).or(enum).or(parbreak):none
       pdf.artifact({
-        for k in ("abstract", "introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") {if has(k){slot(k)}}
+        for k in (("abstract", "introduction", "methods", "results", "body", "discussion", "conclusion", "tables", "figures") + (if bgs{("appendix",)}else{()})) {if has(k){slot(k)}}
       })
     }
+    if bgs{counter(footnote).update(0)}
     context {
       let shown=false
       for p in query(<independent-object>).map(x=>x.value).filter(p=>p.kind==kind) {
@@ -105,7 +111,10 @@
       }
     }
   }
-  if mode == "supplement" {
+  if mode == "graphical-abstract" {
+    set figure(numbering:none)
+    if has("graphical-abstract"){slot("graphical-abstract")}
+  } else if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
@@ -160,28 +169,45 @@
       if has("correspondence") {slot("correspondence"); parbreak()}
     }
     if mode == "title-page" {
-      if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")]; parbreak()}
+      if keywords.len() > 0 {[*Keywords:* #keywords.join(", ")]; parbreak()}
     } else {
       if has("abstract") {
         heading(numbering: none)[Abstract]
         if has("abstract") {slot("abstract"); parbreak()}
       }
-      if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
+      if keywords.len() > 0 {[*Keywords:* #keywords.join(", ")];parbreak()}
       part("highlights", "Highlights")
-      {set figure(numbering:none);part("graphical-abstract", "Graphical abstract")}
+      if not bgs or mode!="main"{{set figure(numbering:none);part("graphical-abstract", "Graphical abstract")}}
+      else if has("graphical-abstract"){[The graphical abstract is supplied separately.];parbreak()}
       part("introduction", "Introduction")
       part("methods", "Materials and Methods")
+      let extra()=if bgs{
+        if has("ethics"){heading(level:2,numbering:none,[Ethical statement]);slot("ethics")}
+        if has("ai-research"){heading(level:2,numbering:none,[Use of AI in research]);slot("ai-research")}
+      }
+      if has("methods"){extra()}
       part("results", "Results")
-      if has("body") {slot("body");parbreak()}
+      if has("body"){
+        let doc=slot("body")
+        if bgs and not has("methods") and (has("ethics") or has("ai-research")){
+          let nodes=doc.at("children",default:(doc,))
+          let method=nodes.position(e=>e.func()==heading and e.depth==1 and lower(number-text(e.body)) in ("methods","materials and methods","methodology"))
+          let stop=if method==none{nodes.len()}else{let n=nodes.slice(method+1).position(e=>e.func()==heading and e.depth==1);if n==none{nodes.len()}else{method+1+n}}
+          for (i,e) in nodes.enumerate(){if i==stop{extra()};e}
+          if stop==nodes.len(){if method==none{heading(numbering:none,[Materials and Methods])};extra()}
+        }else{doc}
+        parbreak()
+      }else if bgs and not has("methods") and (has("ethics") or has("ai-research")){heading(numbering:none,[Materials and Methods]);extra()}
       part("discussion", "Discussion")
       part("conclusion", "Conclusion")
       part("data-availability", "Data availability")
-      if named {part("funding", "Funding")}
+      if named or bgs {part("funding", "Funding")}
       if named {part("acknowledgements", "Acknowledgements")}
-      if named {part("competing-interests", "Conflict of interest")}
-      if has("bibliography") {
+      if named or bgs {part("competing-interests", "Conflict of interest")}
+      if bgs{part("author-contributions","Author Contributions");part("ai-disclosure","Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")}
+      if has("bibliography") or bgs and has("bib_manual") {
         heading(numbering: none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+        if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)}else{slot("bib_manual")}
       }
       part("tables", "Tables")
       part("figures", "Figures")

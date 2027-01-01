@@ -1,0 +1,148 @@
+{
+  "id": "policy-and-politics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Policy & Politics",
+    "zh": "Policy & Politics 投稿稿"
+  },
+  "description": {
+    "en": "Policy & Politics ordinary research authoring manuscript, with a text-only review file and separate submission metadata.",
+    "zh": "适用于 Policy & Politics 普通研究写作稿，提供正文审稿文件和独立投稿资料。"
+  },
+  "reference": {
+    "label": "Policy & Politics — editorial submission instructions",
+    "url": "https://policyandpoliticsblog.com/submit-to-journal/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/policy-and-politics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "text-only",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Authoring manuscript",
+          "zh": "编辑主稿"
+        },
+        "title-page": {
+          "en": "Title and submission metadata",
+          "zh": "题名及投稿资料"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "text-only": {
+          "en": "Text-only submission file",
+          "zh": "正文投稿文件"
+        }
+      },
+      "description": {
+        "en": "For review, export Text-only with anonymity on, and title metadata with anonymity off. Authoring/complete retains front matter.",
+        "zh": "审稿导出正文投稿文件并开匿名；题名及资料关匿名导出。编辑/完整稿保首页。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Actual author-supplied word count; the editors’ submission page specifies 5,000–8,000 words including references.",
+        "zh": "作者实填字数；编辑须知普通稿5000–8000字（含参考文献）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "biography",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "consent-publication",
+      "biography"
+    ]
+  }
+}

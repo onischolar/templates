@@ -1,0 +1,231 @@
+{
+  "id": "cardiology-in-review-submission",
+  "name": {
+    "zh": "《Cardiology in Review》投稿稿",
+    "en": "Cardiology in Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Cardiology in Review 非邀普通综述投稿。",
+    "en": "For unsolicited review manuscripts for Cardiology in Review."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiology-in-review-submission/references.csl",
+  "reference": {
+    "title": "Cardiology in Review Instructions for Authors",
+    "url": "https://edmgr.ovid.com/cir/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "无结构摘要≤250词、关键词3–5；图表与投稿信另交，文献注释可随手写条目录入。",
+        "en": "Unstructured abstract ≤250, 3–5 keywords. Figures/tables and cover separate; optional annotations with manually entered references."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图注另页）",
+          "en": "Main manuscript (legends separately paged)"
+        },
+        "title-page": {
+          "zh": "题页预览",
+          "en": "Title page preview"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "实际作者姓名、学历、职务、部门、单位、邮箱；富文本栏优先。",
+        "en": "Actual names, degrees, titles, departments, affiliations and emails; rich text byline takes priority."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding fax"
+      },
+      "description": {
+        "zh": "填写真实联系方式。",
+        "en": "Actual corresponding author fax."
+      },
+      "default": ""
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印通讯地址",
+        "en": "Reprint address"
+      },
+      "description": {
+        "zh": "与通讯地址不同时填写真实重印联系地址。",
+        "en": "Actual reprint address if different from correspondence address."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline",
+      "correspondence_fax",
+      "reprint_address"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "author-details",
+      "cover-letter"
+    ]
+  }
+}

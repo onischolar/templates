@@ -1,0 +1,234 @@
+{
+  "id": "bulletin-of-the-american-museum-of-natural-history-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Bulletin of the American Museum of Natural History",
+    "zh": "Bulletin of the American Museum of Natural History 投稿预览"
+  },
+  "description": {
+    "en": "Formatting preview for eligible AMNH Bulletin monographs and Novitates shorter works; submit text in Word and figures in PDF.",
+    "zh": "适用于符合馆方资格的 AMNH Bulletin 专著及 Novitates 短篇排版预览；正式正文须交Word、图件PDF。"
+  },
+  "reference": {
+    "label": "AMNH Scientific Publications — submission and current linked style manual",
+    "url": "https://www.amnh.org/research/scientific-publications/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulletin-of-the-american-museum-of-natural-history-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "series": {
+      "type": "string",
+      "label": {
+        "en": "Publication series",
+        "zh": "出版系列"
+      },
+      "default": "bulletin",
+      "setup": true,
+      "options": [
+        "bulletin",
+        "novitates"
+      ],
+      "optionLabels": {
+        "bulletin": {
+          "en": "Bulletin",
+          "zh": "Bulletin 专著"
+        },
+        "novitates": {
+          "en": "Novitates",
+          "zh": "Novitates 短篇"
+        }
+      },
+      "description": {
+        "en": "Bulletin normally ≥80 printed pages; Novitates normally <80. Select the series approved by the museum.",
+        "zh": "Bulletin通常印刷≥80页，Novitates通常<80页；按馆方确认的系列选择。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "首投主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Abstract: Bulletin about 5,000 characters, Novitates about 1,900. Submit text in Word; export figures PDF or other proofs.",
+        "zh": "Bulletin摘要约5000字符、Novitates约1900；正式正文须交Word，可导图件PDF或其他预览。"
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "en": "Table placement",
+        "zh": "表格位置"
+      },
+      "description": {
+        "en": "Use separate tables when large or landscape.",
+        "zh": "大表或横向表格选独立输出。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "separate"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "End of main text",
+          "zh": "主稿文末"
+        },
+        "separate": {
+          "en": "Separate file",
+          "zh": "独立文件"
+        }
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "en": "Appendix placement",
+        "zh": "附录位置"
+      },
+      "description": {
+        "en": "Separate all appendices if any require landscape.",
+        "zh": "任一附录需横排时全部附录独立输出。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "separate"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "End of main text",
+          "zh": "主稿文末"
+        },
+        "separate": {
+          "en": "Separate file",
+          "zh": "独立文件"
+        }
+      }
+    },
+    "include_contents": {
+      "type": "boolean",
+      "label": {
+        "en": "Contents",
+        "zh": "目录"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Bulletin normally includes contents; Novitates does not print contents.",
+        "zh": "Bulletin通常包括目录；Novitates不印目录。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "biography",
+    "figure-legends",
+    "reviewers",
+    "reviewers-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "consent-publication",
+      "biography",
+      "reviewers"
+    ]
+  }
+}

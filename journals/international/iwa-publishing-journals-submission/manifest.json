@@ -5,8 +5,8 @@
     "en": "IWA Publishing Research Article Submission"
   },
   "description": {
-    "zh": "适用于国际水协会 IWA 研究期刊（Water Science & Technology、Water Supply 等）。",
-    "en": "For IWA Publishing research journals including Water Science & Technology and Water Supply."
+    "en": "IWA research journals including Water Science & Technology, Water Supply and Blue-Green Systems.",
+    "zh": "适用于 IWA 研究期刊（Water Science & Technology、Water Supply、Blue-Green Systems 等）。"
   },
   "class": "article",
   "lang": "en-GB",
@@ -23,7 +23,11 @@
         "zh": "期刊名",
         "en": "Journal"
       },
-      "description": "Enter the selected journal name."
+      "description": {
+        "en": "Enter the exact selected journal name. Blue-Green Systems uses alphabetical keywords and separate graphical abstract.",
+        "zh": "填写所选刊名。Blue-Green Systems 关键词按字母顺序、图摘另交。"
+      },
+      "setup": true
     },
     "orcid_list": {
       "type": "string",
@@ -39,10 +43,16 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "The complete copy retains all content. For individual exports, use the matching slots; separate supporting material includes appendices.",
+      "description": {
+        "zh": "Blue-Green Systems 默认主稿，图摘另交；其他期刊默认完整审阅稿。",
+        "en": "Blue-Green Systems defaults to main manuscript with separate graphical abstract; other journals retain complete review copy."
+      },
       "setup": true,
-      "default": "review-copy",
+      "default": "auto",
       "options": [
+        "auto",
+        "main",
+        "graphical-abstract",
         "review-copy",
         "supplement",
         "figures-file",
@@ -69,6 +79,18 @@
         "legends-file": {
           "zh": "独立图说明",
           "en": "Separate figure legends"
+        },
+        "auto": {
+          "zh": "目标期刊默认",
+          "en": "Target default"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
         }
       }
     },
@@ -99,6 +121,16 @@
     "funding",
     "acknowledgements",
     "competing-interests",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding-blind",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
     "bibliography",
     "tables",
     "figures",
@@ -118,7 +150,9 @@
       "author-contributions",
       "competing-interests",
       "ai-disclosure",
-      "data-availability"
+      "data-availability",
+      "ethics",
+      "ai-research"
     ]
   }
 }

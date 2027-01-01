@@ -1,0 +1,154 @@
+{
+  "id": "diasporas-histoire-et-societes-submission",
+  "name": {
+    "en": "Diasporas. Histoire et sociétés",
+    "zh": "Diasporas. Histoire et sociétés 投稿稿"
+  },
+  "description": {
+    "en": "Ordinary Varia research submission for Diasporas, with French footnotes and a separate bilingual author-information and captions file.",
+    "zh": "适用于 Diasporas 的 Varia 普通投稿，采用法文脚注，支持独立双语作者资料与图题文件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "fr-FR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/diasporas-histoire-et-societes-submission/citation.csl",
+  "reference": {
+    "label": "Diasporas — normes de la revue",
+    "url": "https://journals.openedition.org/diasporas/210"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Author information (UTIL)",
+          "zh": "作者资料（UTIL）"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "For Varia: ≤50,000 characters including notes/spaces; anonymize article and export UTIL separately. Supply editable Word/OpenOffice.",
+        "zh": "Varia正文含注释空格≤50000字符；匿名正文与UTIL另导出。正式须交可编辑Word/OpenOffice。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-provided English title, up to 15 words.",
+        "zh": "作者自填英文译题，最多15词。"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
+      "default": "",
+      "description": {
+        "en": "Five English keywords, singular, comma separated, matching the French terms.",
+        "zh": "五个英文关键词，单数、逗号分隔，与法语关键词对应。"
+      }
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "en": "Character count",
+        "zh": "字符数"
+      },
+      "default": "",
+      "description": {
+        "en": "Actual count including notes and spaces; ordinary Varia up to 50,000.",
+        "zh": "实际总字符数含注释和空格；Varia至50000。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-bios",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "image-credits",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

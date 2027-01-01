@@ -121,7 +121,7 @@
     let children=c.at("children",default:());if c.has("body"){children.push(c.body)}
     children.map(graphic-alt).flatten()
   }
-  let capture(body,source-only:false)={
+  let capture(body,source-only:false,markers:true)={
     show figure:f=>context{
       if f.kind==image or f.kind==table{
         let p=oni-parts(f)
@@ -130,10 +130,10 @@
         let alts=graphic-alt(original).filter(v=>has(v) and v!=number-text(title))
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:alts.join("; ")))<psa-art>])
-        if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[#text("Insert ")#f.supplement #n#text(" here")]))}
+        if not source-only and markers{block(width:100%,above:6pt,below:6pt,align(center,[#text("Insert ")#f.supplement #n#text(" here")]))}
       }else if not source-only{f}
     }
-    show table:t=>{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:""))<psa-art>]);if not source-only{block(align(center,[#text("Insert Table here")]))}}
+    show table:t=>pdf.artifact({[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table],alt:""))<psa-art>];if not source-only and markers{block(align(center,[#text("Insert Table here")]))}})
     if source-only{
       set heading(outlined:false)
       show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
@@ -145,14 +145,14 @@
   let display-content()={body-with-ai();s("tables");s("figures")}
   let deferred(kind,captions:false,artwork:false)=context{
     let entries=query(<psa-art>).map(m=>m.value).filter(r=>r.kind==kind)
-    if captions and entries.len()>0{heading(numbering:none)[Figure captions]}
+    if captions and entries.len()>0{if mode not in ("figures","tables","captions"){pagebreak(weak:true)};heading(numbering:none)[Figure captions]}
     for (i,r) in entries.enumerate(){
-      if (i==0 and mode not in ("figures","tables","captions")) or i>0{pagebreak(weak:true)}
+      if not captions and ((i==0 and mode not in ("figures","tables","captions")) or i>0){pagebreak(weak:true)}
       let cap=if r.n!=none{block(width:100%,sticky:true,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
       if kind==table{table-body(cap);table-body(r.body)}
       else if captions{cap;if has(r.alt){block([Alt Text: #r.alt])}}
-      else if artwork{oni-figure(r.body,kind:image,caption:none);cap}
-      if kind==table or captions or artwork{
+      else if artwork{oni-figure(r.body,kind:image,caption:none);if mode in ("manuscript","complete"){if r.n!=none{block([#r.supplement #r.n])}}else{cap}}
+      if kind==table or captions or (artwork and mode not in ("manuscript","complete")){
         if r.translated!=none{block(r.translated)}
         if r.note!=none{block(r.note)}
         r.footnotes
@@ -177,13 +177,18 @@
     if available("abstract"){heading(numbering:none)[Abstract];s("abstract");parbreak()}
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,[#emph[Keywords:] #meta.keywords_list.join("; ")])}
 
-    display-content()
+    capture(body-with-ai())
+    capture(s("tables"),markers:false)
+    capture(s("figures"),markers:false)
     endnotes()
     if named{sect("Acknowledgments","acknowledgements")}
     declarations()
     contributors()
     refs()
-    appendix()
+    capture(appendix())
+    deferred(table)
+    if mode=="complete"{deferred(image,artwork:true)}
+    deferred(image,captions:true)
     if mode=="complete"{sect("Supplementary material","supplement");sect("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
     else{
       

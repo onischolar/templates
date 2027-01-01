@@ -1,0 +1,146 @@
+{
+  "id": "quantitative-plant-biology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Quantitative Plant Biology 原创投稿",
+    "en": "Quantitative Plant Biology original research submission"
+  },
+  "description": {
+    "zh": "Quantitative Plant Biology 普通原著，APA引文、连续行号、图表原位，图摘单独提交。",
+    "en": "Original research for Quantitative Plant Biology, APA references, numbered lines, inline displays, separate graphical abstract."
+  },
+  "reference": {
+    "label": "Quantitative Plant Biology: preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/quantitative-plant-biology/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著2000–5000词（长稿），摘要≤150词，图表≤5，至少3个关键词。图摘必须单独提交。",
+        "en": "Long-form article 2,000–5,000 words, abstract ≤150 words, ≤5 displays and ≥3 keywords. Submit graphical abstract separately."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填实际正文及文字部分字数，不含图表和文献。",
+        "en": "Actual word count including all text but excluding tables, figures and references."
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无特定资助",
+        "en": "No specific financial support"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅作者确认无特定资助时勾选。",
+        "en": "Select only if the authors confirm no specific grant funding."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅所有作者确认无利益冲突时勾选。",
+        "en": "Select only when all authors confirm no interests."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "ai-research",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-writing"
+    ]
+  }
+}

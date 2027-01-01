@@ -134,16 +134,16 @@
   }
   section("ai-declaration",[Declaration of AI use])
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information is supplied separately.])}
   section("notation",[Notation])
   refs()
   
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("appendix")){notice([Appendix: Export separately using Document output → Separate appendix.])}
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
-  if mode in ("main","revision") and has(s("plain-language-summary")){notice([Plain-language summary: Export separately using Document output → Plain-language summary.])}
+  if mode in ("main","revision") and has(s("appendix")){notice([The appendix is supplied with the separate supporting material.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([The graphical abstract is supplied separately.])}
+  if mode in ("main","revision") and has(s("plain-language-summary")){notice([The plain-language summary is supplied separately.])}
   if mode=="preview"{
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}

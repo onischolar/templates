@@ -1,0 +1,139 @@
+{
+  "id": "element-mathematics-submission",
+  "name": {
+    "en": "Element Mathematics Journal Manuscript",
+    "zh": "Element 数学期刊投稿稿"
+  },
+  "description": {
+    "en": "Manuscript PDF layout preview for Mathematical Inequalities & Applications and Journal of Mathematical Inequalities. Submit the required LaTeX source separately.",
+    "zh": "适用于 Mathematical Inequalities & Applications 和 Journal of Mathematical Inequalities 投稿稿PDF预览；正式投稿需另备LaTeX源文件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/element-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Element instructions for authors",
+    "url": "https://ele-math.com/instructions-for-authors"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "description": {
+        "en": "Select Mathematical Inequalities & Applications or Journal of Mathematical Inequalities; both use the same author instructions.",
+        "zh": "选择目标期刊；两刊现行投稿要求相同。"
+      },
+      "default": "mia",
+      "setup": true,
+      "options": [
+        "mia",
+        "jmi"
+      ],
+      "optionLabels": {
+        "mia": {
+          "en": "Mathematical Inequalities & Applications",
+          "zh": "Mathematical Inequalities & Applications"
+        },
+        "jmi": {
+          "en": "Journal of Mathematical Inequalities",
+          "zh": "Journal of Mathematical Inequalities"
+        }
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC 2020",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter the primary MSC 2020 classification first, followed by other applicable codes.",
+        "zh": "填写MSC 2020主分类，其他分类随后。"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Optional continuous line numbers for review; page numbers are always printed.",
+        "zh": "审稿行号选填；始终印页码。"
+      },
+      "default": false,
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出部分"
+      },
+      "description": {
+        "en": "Main is the manuscript PDF; cover, supplementary material and reply are separate objects. Authors must supply LaTeX source.",
+        "zh": "主稿为PDF预览；附信、补材及回复可另导出。作者另备LaTeX源。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement",
+        "reply"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整预览"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "附信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "reply": {
+          "en": "Reply to reviewers",
+          "zh": "审稿回复"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter",
+    "reply-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "reply-to-reviewers"
+    ]
+  },
+  "class": "article"
+}

@@ -12,7 +12,7 @@
   let units=all.map(a=>a.name).filter(present).dedup()
   let authors=writers.map(a=>a.name).join("　")
   let units-line=units.join("；")
-  set document(title:meta.title,author:writers.map(a=>a.name))
+  set document(title:meta.title,author:if meta.is_blind{()}else{meta.authors.map(a=>a.name)})
   set page(paper:"a4",margin:25.4mm,columns:2,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -33,6 +33,7 @@
     line(meta.title,font:zh-serif,weight:"bold",size:20pt,a:left,sticky:true,space:9pt)
     line(get("title_en"),font:latin-serif,weight:"bold",size:13pt,a:left,sticky:true,space:6pt)
     line(authors,a:left,sticky:true)
+    if not meta.is_blind and meta.authors.len()>2{line([本刊每篇最多两位作者。另列作者（供核对，非投稿署名）：#meta.authors.slice(2).map(a=>a.name).join("、")],size:10.5pt,a:left)}
     if units.len()>0{line(units-line,size:10.5pt,a:left,sticky:true)}
     if present(content("abstract")){line([#strong[〖摘　要〗] #content("abstract")],size:10.5pt)}
     if meta.keywords_list.len()>0{line([#strong[〖关键词〗] #meta.keywords_list.join("；")],size:10.5pt)}

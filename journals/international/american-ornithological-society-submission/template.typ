@@ -11,7 +11,8 @@
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
-  set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
+  let front-fields-allowed=g("article_type",d:"Research article") not in ("Book review","Commentary","In Memoriam") or mode=="complete"
+  set document(title:meta.title,author:authors.map(a=>a.name),keywords:if front-fields-allowed{meta.keywords_list}else{()})
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt,hyphenate:false)
   set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
@@ -81,6 +82,12 @@
     section("ai-declaration",[Declaration of generative AI in the writing process])
   }
   let front()={
+    if not front-fields-allowed{
+      if has(s("abstract")) or has(s("foreign-abstract")) or has(g("foreign_title")) or has(g("foreign_keywords")) or meta.keywords_list.len()>0 or has(s("lay-summary")){
+        block([This article type omits abstracts, keywords and lay summaries. Any supplied front matter is retained in the complete copy.])
+      }
+      return
+    }
     section("abstract",[Abstract])
     if has(s("foreign-abstract")) or has(g("foreign_title")) or has(g("foreign_keywords")){
       let lang=g("foreign_language",d:"Spanish")

@@ -1,0 +1,132 @@
+{
+  "id": "journal-of-analysis-submission",
+  "name": {
+    "en": "The Journal of Analysis Submission",
+    "zh": "The Journal of Analysis 投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for The Journal of Analysis with its specified Humanities author–date reference style.",
+    "zh": "The Journal of Analysis 采用期刊规定的著者—年份全姓名文献格式的投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-analysis-submission/citation.csl",
+  "reference": {
+    "label": "The Journal of Analysis: submission guidelines",
+    "url": "https://link.springer.com/journal/41478/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "8–10k words; abstract 150–250; 4–6 keywords. The journal requires editable Word or LaTeX sources for submission.",
+        "zh": "建议8–10千词、摘要150–250词、4–6关键词。正式投稿须提交Word或LaTeX可编辑源。"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC分类号"
+      },
+      "description": {
+        "en": "Optional Mathematics Subject Classification codes, if applicable to the manuscript.",
+        "zh": "如适用可填写数学主题分类MSC。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

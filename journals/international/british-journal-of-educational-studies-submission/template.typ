@@ -63,8 +63,12 @@
       for v in (a.at("address",default:""),a.at("email",default:"")){if has(v){block(v)}}
     }
   }
-  section("Abstract","abstract")
-  if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
+  if not is-review or g("document_part",d:"submission")=="complete"{
+    section("Abstract","abstract")
+    if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
+  }else if present("abstract") or meta.keywords_list.len()>0{
+    block(width:100%,[Book reviews are submitted without an abstract or keywords. Any supplied abstract and keywords are retained in the complete copy.])
+  }
   s("body");s("figures");s("tables")
   if named{section("Acknowledgments","acknowledgements")}
   let conflict=if named{"conflicts"}else{"conflicts-blind"}

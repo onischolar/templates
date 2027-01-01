@@ -1,0 +1,272 @@
+{
+  "id": "netherlands-heart-journal-submission",
+  "name": {
+    "zh": "《Netherlands Heart Journal》投稿稿",
+    "en": "Netherlands Heart Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 Netherlands Heart Journal 原著、研究设计稿、简报及综述。",
+    "en": "Original, study design, short research reports and reviews for Netherlands Heart Journal."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/netherlands-heart-journal-submission/references.csl",
+  "reference": {
+    "title": "Netherlands Heart Journal Instructions for Authors, November 2026",
+    "url": "https://link.springer.com/journal/12471/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著/设计2200词、摘要250；简报750无摘要；综述3000、英荷摘要200。原著/综述须作者自供图摘。",
+        "en": "Original/design 2,200/250; short 750/no abstract; review 3,000/200 (EN/NL). Original/review require author-supplied infographic."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "design",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "design": {
+          "zh": "研究设计稿",
+          "en": "Study design article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Short research report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "图件另交，图注留主稿；图摘作者自供、另导；简报无摘要，完整稿保留已填值。",
+        "en": "Figures separate with legends in main; author-supplied infographic separate. Short has no abstract; complete keeps supplied content."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "complete",
+        "infographic"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "infographic": {
+          "zh": "独立图摘",
+          "en": "Infographic"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者填写真实完整署名及单位；富文本栏优先。",
+        "en": "Supply actual authors and affiliations; rich-text author byline takes precedence."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Competing interest confirmation"
+      },
+      "description": {
+        "zh": "仅作者确认适用时选择无；匿名空值不自动宣告。",
+        "en": "Choose none only after author confirmation; no automatic claim for an empty anonymous field."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号和日期",
+        "en": "Registration and date"
+      },
+      "description": {
+        "zh": "仅适用时填写真实注册号和日期。",
+        "en": "Provide actual registration number and date only where applicable."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "资助说明按刊方要求以“This work was supported by…”起；仅实际确认无资助时选无。",
+        "en": "Funding begins “This work was supported by…”. Choose none only after actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-dutch",
+    "author-details",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "supplement",
+    "infographic"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "author-details"
+    ]
+  }
+}

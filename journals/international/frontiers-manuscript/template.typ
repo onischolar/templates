@@ -184,7 +184,6 @@
     let method=parts.position(p=>p.func()==heading and p.depth==1 and lower(number-text(p.body)) in ("methods","materials and methods","methodology"))
     let after=if method==none{parts.len()}else{let next=parts.slice(method+1).position(p=>p.func()==heading and p.depth==1);if next==none{parts.len()}else{method+1+next}}
     let extra()=if not supp{
-      if has("ethics"){heading(level:2,numbering:none,[Ethics approval]);slots.at("ethics")}
       if has("ai-research"){heading(level:2,numbering:none,[Use of artificial intelligence in the research]);slots.at("ai-research")}
     }
     let results=false

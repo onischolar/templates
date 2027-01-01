@@ -13,13 +13,14 @@
   let alpine=g("manuscript_profile",d:"standard")=="alpine"
   set page(paper:"a4",margin:if alpine{3cm}else{(left:21.5mm,right:21.5mm,top:27.5mm,bottom:27.5mm)},numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  let neo=g("manuscript_profile",d:"standard")=="neobiota"
   let fossil=g("manuscript_profile",d:"standard")=="fossil-record"
   let zse=g("manuscript_profile",d:"standard")=="zse"
   let local(en,de,fr,it)=if alpine{(de:de,fr:fr,it:it).at(meta.lang_code,default:en)}else{en}
-  let lead=if zse and g("zse_double_spacing",d:false){15.6pt}else if fossil or zse{8.7pt}else{1.8pt}
-  let paragraph-gap=if zse and g("zse_double_spacing",d:false){27.6pt}else if fossil or zse{20.7pt}else{13.8pt}
+  let lead=if (zse and g("zse_double_spacing",d:false)) or (neo and g("neobiota_double_spacing",d:false)){15.6pt}else if fossil or zse or neo{8.7pt}else{1.8pt}
+  let paragraph-gap=if (zse and g("zse_double_spacing",d:false)) or (neo and g("neobiota_double_spacing",d:false)){27.6pt}else if fossil or zse or neo{20.7pt}else{13.8pt}
   set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap,justify:false)
-  set par.line(numbering:"1",numbering-scope:"document") if zse and g("zse_line_numbers",d:false) and mode in ("manuscript","review-copy")
+  set par.line(numbering:"1",numbering-scope:"document") if ((zse and g("zse_line_numbers",d:false)) or (neo and g("line_numbers",d:true))) and mode in ("manuscript","review-copy")
   show figure:set par.line(numbering:none)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -31,13 +32,14 @@
   show heading.where(level:5):set text(style:"italic",weight:"regular")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:image):set figure(supplement:if neo{[Figure]}else{[Fig.]})
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap)
+  set figure.caption(separator:[. ]) if neo
+  show figure.caption:set par(first-line-indent:0pt,leading:if neo{1.8pt}else{lead},spacing:if neo{13.8pt}else{paragraph-gap})
   show figure:set block(above:10pt,below:10pt)
-  set table(align:left+top,inset:4pt,stroke:.5pt+black)
+  set table(align:left+top,inset:4pt,stroke:if neo{none}else{.5pt+black})
   show table:set text(size:12pt)
-  show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead)
+  show table.cell:set par(first-line-indent:0pt,leading:if neo{1.8pt}else{lead},spacing:if neo{1.8pt}else{lead})
   set footnote.entry(separator:none)
   show footnote.entry:none
   show footnote:f=>[#h(.2em) (#f.body)]
@@ -72,7 +74,7 @@
   })
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
-  let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(center,strong(t)))}
+  let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(center,if neo{t}else{strong(t)}))}
   let notice(en,zh,tw)=block(width:100%,above:6pt,below:6pt,text(style:"italic",if g("lang") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}))
   let refs()=if present("bibliography") or present("bib_manual"){
     heading(numbering:none,local([References],[Literatur],[Références],[Bibliografia]))
@@ -111,6 +113,11 @@
       section("Consortium members","consortium-members")
       section("Author contributions","author-contributions")
       section("Funding","funding")
+    }else if neo{
+      section("Acknowledgements","acknowledgements-blind")
+      section("Consortium members","consortium-members-blind")
+      section("Author contributions","author-contributions-blind")
+      section("Funding","funding-blind")
     }
     section("Ethics statement","ethics")
     heading(numbering:none)[Conflict of interest]
@@ -186,6 +193,7 @@
     }else{body}
   }
   let deferred(kind, artwork:false)=context{
+    set par(leading:1.8pt,spacing:13.8pt) if neo
     let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
     
     if kind==image and not artwork and rows.len()>0 {if mode!="legends"{pagebreak(weak:true)};heading(numbering:none,local([Figure legends],[Abbildungslegenden],[Légendes des figures],[Didascalie delle figure]))}
@@ -203,7 +211,19 @@
       if r.footnotes!=none{r.footnotes}
     }
   }
-  let main-text()={s("body");s("figures");s("tables")}
+  let main-text()={
+    let body=s("body")
+    let ai=if neo{s(if meta.is_blind{"ai-disclosure-blind"}else{"ai-disclosure"})}else{none}
+    if has(ai){
+      let nodes=if has(body){body.at("children",default:(body,))}else{()}
+      let i=nodes.position(n=>n.func()==heading and n.depth==1 and lower(number-text(n.body)) in ("methods","materials and methods","material and methods","methodology"))
+      let stop=if i==none{nodes.len()}else{let n=nodes.slice(i+1).position(e=>e.func()==heading and e.depth==1);if n==none{nodes.len()}else{i+1+n}}
+      let extra()={if i==none{heading[Methods]};heading(level:2)[AI disclosure];ai}
+      for (j,n) in nodes.enumerate(){if j==stop{extra()};n}
+      if stop==nodes.len(){extra()}
+    }else{body}
+    s("figures");s("tables")
+  }
   if mode in ("figures","tables","legends"){
     if mode!="legends"{title(t:if mode=="tables"{[Separate tables]}else{[Separate artwork]})}
     capture({s("abstract");main-text();appendix()},source-only:true,tables:mode=="tables",images:mode!="tables")
@@ -220,7 +240,7 @@
     if mode=="manuscript"{capture(appendix(),tables:alpine)}else{appendix()}
     refs()
     if mode=="manuscript"{if alpine{deferred(table)};deferred(image)}
-    section("Figure legends","figure-legends")
+    {set par(leading:1.8pt,spacing:13.8pt) if neo;section("Figure legends","figure-legends")}
     section("Supplementary material","supplement-description")
     if present("supplement"){
       if mode=="review-copy"{section("Supporting information","supplement")}

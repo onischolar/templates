@@ -1,0 +1,158 @@
+{
+  "id": "behaviour-submission",
+  "name": {
+    "en": "Behaviour Submission",
+    "zh": "Behaviour 投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Behaviour, including continuous line numbering, double spacing, separate figures and its reference style.",
+    "zh": "Behaviour 投稿稿，含连续行号、双倍行距、独立图件及期刊规定引文格式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/behaviour-submission/citation.csl",
+  "reference": {
+    "label": "Behaviour: Instructions for Authors",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/BEH.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "title",
+        "supplement",
+        "submission-info"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "submission-info": {
+          "en": "Submission information",
+          "zh": "投稿资料"
+        }
+      },
+      "description": {
+        "en": "Figures separately; grouped legends at end of manuscript. PDF accepted initially; editable Word or equivalent required for final revision.",
+        "zh": "图件另交、图题集中主稿末。初投稿可用PDF，最终修订须可编辑Word等源文件。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter a short title of at most 50 characters, including spaces.",
+        "zh": "填写不超过50字符的短标题，含空格。"
+      }
+    },
+    "summary_language": {
+      "type": "string",
+      "label": {
+        "en": "Additional summary language",
+        "zh": "补充摘要语言"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional name of the language used for the additional summary. English summary remains required.",
+        "zh": "如有第二语言摘要，填写其实际语言名称；英文摘要仍需填写。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Continuous line numbers are required in the submission manuscript; disable only for checking or an accessible preview.",
+        "zh": "投稿主稿须连续行号；仅核对或无障碍预览时关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "ethics",
+    "consent",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "recommended-reviewers",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "recommended-reviewers",
+      "source-note"
+    ]
+  }
+}

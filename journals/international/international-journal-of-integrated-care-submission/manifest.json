@@ -1,0 +1,208 @@
+{
+  "id": "international-journal-of-integrated-care-submission",
+  "name": {
+    "zh": "《International Journal of Integrated Care》投稿",
+    "en": "International Journal of Integrated Care Submission"
+  },
+  "description": {
+    "zh": "IJIC普通Research & Theory稿：五段摘要、末注、数字文献、图件另交及图注替代文字。",
+    "en": "IJIC Research & Theory manuscript: five-part abstract, endnotes, numeric references and separate figures with legends and alt text."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-integrated-care-submission/references.csl",
+  "reference": {
+    "label": "IJIC current Submission guidelines",
+    "url": "https://ijic.org/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "Research & Theory：全文≤8000词，摘要五段≤200词，关键词≤6。",
+        "en": "Research & Theory: overall ≤8,000 words, structured abstract ≤200, keywords ≤6."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "theory"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "普通原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "theory": {
+          "zh": "理论文章",
+          "en": "Theory article"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "图件另交，图题/真实替代文字列于文末。作者填写Alt，不生成图或描述。",
+        "en": "Upload figures separately; legends and actual alt text at end. Supply real alt text; no images/descriptions generated."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图题文末）",
+          "en": "Main manuscript (legends at end)"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate table preview"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "作者填写真实完整署名及单位；富文本栏优先。",
+        "en": "Supply actual authors and affiliations; rich-text author byline takes precedence."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Competing interest confirmation"
+      },
+      "description": {
+        "zh": "仅作者确认适用时选择无；匿名空值不自动宣告。",
+        "en": "Choose none only after author confirmation; no automatic claim for an empty anonymous field."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "notes",
+    "lived-experience",
+    "lived-experience-blind",
+    "data-accessibility",
+    "data-accessibility-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "data-accessibility",
+      "lived-experience"
+    ]
+  }
+}

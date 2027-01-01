@@ -1,0 +1,223 @@
+{
+  "id": "journal-of-cardiovascular-nursing-submission",
+  "name": {
+    "zh": "《Journal of Cardiovascular Nursing》投稿",
+    "en": "Journal of Cardiovascular Nursing Submission"
+  },
+  "description": {
+    "zh": "本刊普通原著、综述及简报：双倍行距、双盲独立题页、结构摘要和 AMA 体例。",
+    "en": "JCN ordinary full articles and brief reports: double spacing, separate title page, structured abstracts and AMA references."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cardiovascular-nursing-submission/references.csl",
+  "reference": {
+    "label": "Journal of Cardiovascular Nursing Author Guide",
+    "url": "https://edmgr.ovid.com/jcn/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "长文正文≤5500、摘要≤250词；简报≤3000、摘要≤150词、图表各≤1；What’s New? 2–3点。",
+        "en": "Full text ≤5,500 words and abstract ≤250; brief ≤3,000 words and abstract ≤150, one figure and one table. What’s New? 2–3 bullets."
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Full-length research"
+        },
+        "review": {
+          "zh": "综述或其他长文",
+          "en": "Full-length non-research/review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief research report"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "题页独立；主稿关闭署名也仅正文。只投稿Word/RTF，本工具生成PDF预览。正文勿用脚注。",
+        "en": "Export title page separately; main includes end matter. Submit Word/RTF only; this is a PDF-format preview. No body footnotes."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（文末图表）",
+          "en": "Main manuscript (end matter)"
+        },
+        "title-page": {
+          "zh": "独立题页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflicts of interest status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "none": {
+          "zh": "作者确认无",
+          "en": "Author confirms none"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "仅作者确认无利益冲突时选无。",
+        "en": "Choose none only after the author confirms no conflict."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "作者与学历",
+        "en": "Author byline and degrees"
+      },
+      "description": {
+        "zh": "可填写完整署名、最高学历及现任职务、部门、单位和所在地；优先富文本栏。",
+        "en": "List actual authors, degrees, positions, affiliations and locations; rich text byline takes precedence."
+      },
+      "default": ""
+    },
+    "social_handles": {
+      "type": "string",
+      "label": {
+        "zh": "作者社交账号",
+        "en": "Author social handles"
+      },
+      "description": {
+        "zh": "仅填写作者已有账号。",
+        "en": "Supply actual author handles if any."
+      },
+      "default": ""
+    },
+    "social_summary": {
+      "type": "string",
+      "label": {
+        "zh": "宣传摘要",
+        "en": "Social summary"
+      },
+      "description": {
+        "zh": "作者自填不超过240字符；不自动生成内容。",
+        "en": "Author supplied, maximum 240 characters."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-implications",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "whats-new",
+    "disclaimer",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement-list",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_byline",
+      "correspondence_phone",
+      "social_handles",
+      "social_summary"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

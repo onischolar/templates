@@ -1,0 +1,265 @@
+{
+  "id": "journal-of-rheumatology-submission",
+  "name": {
+    "zh": "《Journal of Rheumatology》投稿",
+    "en": "Journal of Rheumatology Submission"
+  },
+  "description": {
+    "zh": "本刊普通原著、系统综述、综述与简报：双倍行距、官方题页、圆括号数字引文、图表另交。",
+    "en": "The Journal of Rheumatology original, systematic/review and brief manuscripts: double spacing, title page and separate figures/tables."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-rheumatology-submission/references.csl",
+  "reference": {
+    "label": "Journal of Rheumatology current Guide for Authors",
+    "url": "https://www.jrheum.org/guideforauthors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著≤3500词、系统综述/综述≤4000、简报≤2500；摘要≤250。",
+        "en": "Original ≤3,500 words; systematic/review ≤4,000; brief ≤2,500; all abstracts ≤250."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Full-length original"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief communication"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "原图和每张表另交；原表需作者用Word准备。完整预览保所有已填内容。",
+        "en": "Upload each figure/table separately (tables require author-prepared Word). Complete preview retains original inputs."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（题页与图题）",
+          "en": "Main manuscript (title page and legends)"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate table preview"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写实际通讯电话。",
+        "en": "Enter the actual telephone number."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "完整作者与ORCID；富文本栏优先。另填学历及职务单位在作者详情栏。",
+        "en": "Full authors with ORCID; rich byline takes precedence. Supply actual degrees/appointments/affiliations in Author details."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "最多4词且不超过30字符。",
+        "en": "At most 4 words and 30 characters."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "correspondence_number": {
+      "type": "string",
+      "label": {
+        "zh": "第二通讯作者",
+        "en": "Second correspondent"
+      },
+      "description": {
+        "zh": "原件允许至多两位；可填写真实姓名、地址及邮箱。",
+        "en": "Up to two correspondents; supply actual second name/address/email if applicable."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_byline",
+      "correspondence_number"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "cover-letter",
+      "author-details"
+    ]
+  }
+}

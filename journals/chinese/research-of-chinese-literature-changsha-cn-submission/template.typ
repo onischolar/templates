@@ -15,7 +15,7 @@
     if has(get("contact")){notes.push([联系方式：#get("contact")])}
     if has(author.at("email",default:none)){notes.push([E-mail：#author.email])}
   }
-  set document(title:meta.title,author:if author==none{()}else{(author.name,)})
+  set document(title:meta.title,author:if meta.is_blind{()}else{meta.authors.map(a=>a.name)})
   set page(paper:"a4",margin:(x:28mm,y:25mm),numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
@@ -35,6 +35,7 @@
       #if notes.len()>0{footnote(numbering:"*",notes.join(linebreak()))}
     ],fs:14pt,where:center)
     if units.len()>0{row([（#units.join("；")）],fs:11pt,where:center)}
+    if meta.authors.len()>1{row([本刊仅收独署稿。另列作者（供核对，非投稿署名）：#meta.authors.slice(1).map(a=>a.name).join("、")],fs:10pt,where:center)}
   }
   set footnote(numbering:n=>{
     let i=n - if notes.len()>0{1}else{0}

@@ -1,0 +1,182 @@
+{
+  "id": "plastic-and-aesthetic-research-original-submission",
+  "name": {
+    "zh": "Plastic and Aesthetic Research 原著投稿",
+    "en": "Plastic and Aesthetic Research original article submission"
+  },
+  "description": {
+    "zh": "Plastic and Aesthetic Research 英文原创论文投稿，结构摘要、原位图表、独立投稿信、修回图摘。",
+    "en": "Original articles for Plastic and Aesthetic Research, structured abstract, inline displays, separate cover letter and revision graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plastic-and-aesthetic-research-original-submission/citation-locator.csl",
+  "reference": {
+    "label": "Plastic and Aesthetic Research author instructions",
+    "url": "https://www.oaepublish.com/par/author_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "zh": "摘要≤250词，3–8关键词；投稿信和补材另交，修回图摘≥1228×730像素另交。",
+        "en": "Abstract ≤250 words, 3–8 keywords. Separate cover letter and supplement; revision graphical abstract ≥1228×730 px."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Confirmed keys only: data-availability; ai-declaration; funding; competing-interests; ethics-statement; consent-publication.",
+        "zh": "仅作者确认不适用时填声明键，分号分隔，如 data-availability; funding。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记平台及注册号。",
+        "en": "Registry and trial registration number, if applicable."
+      },
+      "default": ""
+    },
+    "trial_registration_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous-safe registration",
+        "zh": "匿名安全注册信息"
+      },
+      "default": "",
+      "description": {
+        "en": "If using anonymous mode, enter only registration information you confirm is safe to disclose. Never falls back to named value.",
+        "zh": "匿名稿仅填写作者确认可披露的注册信息，不回退到具名注册号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "methods-ethics",
+    "methods-ethics-blind",
+    "ai-research",
+    "ai-research-blind",
+    "body",
+    "results",
+    "discussion",
+    "results-and-discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "generative-ai-use",
+    "generative-ai-use-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "appendix",
+    "supplementary-information",
+    "graphical-abstract",
+    "abbreviations",
+    "author-note",
+    "cover-letter",
+    "supporting-note"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-statement",
+      "consent-publication",
+      "methods-ethics",
+      "ai-research",
+      "generative-ai-use"
+    ],
+    "privateFields": [
+      "corresponding_postal_address",
+      "trial_registration"
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "id": "image-analysis-and-stereology-submission",
+  "name": {
+    "en": "Image Analysis & Stereology Submission",
+    "zh": "《图像分析与体视学》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Image Analysis & Stereology, using its two-column layout and separate cover letter.",
+    "zh": "适用于图像分析与体视学期刊投稿稿，采用本刊双栏版式及独立投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/image-analysis-and-stereology-submission/citation.csl",
+  "reference": {
+    "label": "Image Analysis & Stereology — Author Guidelines",
+    "url": "https://www.ias-iss.org/ojs/IAS/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial PDF with figures/tables; cover letter required. Two-column: 15 typeset pages; short 6. Editable source after acceptance.",
+        "zh": "初投PDF含图表，另交投稿信；双栏限15排版页，短篇6页，录用后须另交可编辑源。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "applied",
+      "options": [
+        "applied",
+        "mathematical",
+        "review",
+        "technical",
+        "short"
+      ],
+      "optionLabels": {
+        "applied": {
+          "en": "Original research paper (applied/numerical)",
+          "zh": "原创研究（应用/数值）"
+        },
+        "mathematical": {
+          "en": "Original research paper (mathematical)",
+          "zh": "原创研究（数学）"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "technical": {
+          "en": "Technical note",
+          "zh": "技术札记"
+        },
+        "short": {
+          "en": "Short research communication",
+          "zh": "短篇研究通讯"
+        }
+      },
+      "description": {
+        "en": "Applied/numerical originals use Introduction, Materials and Methods, Results, Discussion. Others follow appropriate structure.",
+        "zh": "应用/数值原创稿须引言、材料与方法、结果、讨论；其他稿型按其内容结构。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Provide an author-written running title; main title should not exceed 120 characters including spaces.",
+        "zh": "填写作者自写短标题；完整标题最多120字符（含空格）。"
+      }
+    },
+    "language_checked": {
+      "type": "boolean",
+      "label": {
+        "en": "English language checked",
+        "zh": "已核英文语言"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only when the English manuscript has been reviewed for language quality; confirmed in the cover letter.",
+        "zh": "仅在稿件英文已实际核对时勾选，投稿信据此印确认。"
+      }
+    },
+    "issia_member": {
+      "type": "string",
+      "label": {
+        "en": "ISSIA member author",
+        "zh": "ISSIA会员作者"
+      },
+      "description": {
+        "en": "If applicable, enter the actual member author name; shown only in named cover letter.",
+        "zh": "如适用填写实际会员作者姓名，仅具名投稿信显示。"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "en": "Short author list",
+        "zh": "页眉简称"
+      },
+      "description": {
+        "en": "Enter the author-approved abbreviated author list for the running head; omitted when anonymous.",
+        "zh": "填写作者确认的人名简称用于页眉；匿名时不印。"
+      }
+    },
+    "applied_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Applied research structure",
+        "zh": "应用研究结构"
+      },
+      "default": false,
+      "description": {
+        "en": "Applied originals always use four major sections; enable for other applied/numerical manuscript types where applicable.",
+        "zh": "应用原创稿自动采用四主节；其他数值/应用稿如适用可勾选。"
+      }
+    },
+    "authors_approved": {
+      "type": "boolean",
+      "label": {
+        "en": "All authors approve submission",
+        "zh": "全体作者确认投稿"
+      },
+      "default": false,
+      "description": {
+        "en": "Check only if all authors contributed directly and read and approved the submitted manuscript; printed in cover letter.",
+        "zh": "仅在全部作者实际直接参与、阅读并同意当前投稿稿时勾选；据此印投稿信。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "suggested-reviewers"
+    ],
+    "privateFields": [
+      "issia_member",
+      "short_authors"
+    ]
+  }
+}

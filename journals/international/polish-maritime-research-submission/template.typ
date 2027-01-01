@@ -60,6 +60,13 @@
         }).join(", "))
         for (i,u) in units.enumerate(){align(center,[#if units.len()>1{super(str(i+1))} #u])}
         for a in authors.filter(a=>has(a.at("email",default:""))){align(center,[#if a.at("corresponding",default:false){[#("*") ]}#a.name: #a.email])}
+        for a in authors{
+          let detail=("department","location","address","phone").map(k=>a.at(k,default:"")).filter(has)
+          if detail.len()>0{align(center,[#a.name: #detail.join("; ")])}
+          let orcid=a.at("orcid",default:"")
+          if has(orcid){let uri=if orcid.starts-with("https://") or orcid.starts-with("http://"){orcid}else{"https://orcid.org/"+orcid};align(center,[#a.name: #link(uri)])}
+          if has(a.at("present_address",default:"")){align(center,[#a.name — Present address: #a.present_address])}
+        }
       })
     }
   }
@@ -101,7 +108,8 @@
       if has(s("acknowledgements")){heading[Acknowledgements];s("acknowledgements")}
       if has(s("funding")){heading[Funding];s("funding")}
     }
-    if has(s("conflict-of-interest")){heading[Conflict of interest];s("conflict-of-interest")}
+    let ck=if blind{"conflict-of-interest-blind"}else{"conflict-of-interest"}
+    if has(s(ck)){heading[Conflict of interest];s(ck)}
     if has(s("appendix")){
       counter(heading).update(0)
       set heading(numbering:"A.1",supplement:[Appendix])
@@ -110,7 +118,7 @@
     s("figures")
     s("tables")
     refs()
-    if not blind and has(s("cover-letter")){block(text(style:"italic",[Your cover letter is provided separately. Select Export file — Cover letter.]))}
-    if has(s("supplementary")){block(text(style:"italic",[Supplementary information is provided separately. Select Export file — Supplementary material.]))}
+    if not blind and has(s("cover-letter")){block(text(style:"italic",[The cover letter accompanies the submission separately.]))}
+    if has(s("supplementary")){block(text(style:"italic",[Supplementary information accompanies the submission separately.]))}
   }
 }

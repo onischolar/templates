@@ -1,0 +1,127 @@
+{
+  "id": "journal-of-scientific-computing-submission",
+  "name": {
+    "en": "Journal of Scientific Computing Submission",
+    "zh": "《Journal of Scientific Computing》投稿稿"
+  },
+  "description": {
+    "en": "Initial manuscript for the Journal of Scientific Computing, using the recommended smallextended single-column author layout.",
+    "zh": "适用于 Journal of Scientific Computing 初投稿，采用 smallextended 单栏作者版式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-scientific-computing-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Scientific Computing: submission guidelines and author files",
+    "url": "https://link.springer.com/journal/10915/submission-guidelines"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "Mathematics Subject Classification",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter the required Mathematics Subject Classification (MSC) codes appropriate to this manuscript.",
+        "zh": "按本刊要求填写适合本稿的数学主题分类MSC代码。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial PDF is accepted; source is required after acceptance. Cover letter and supplementary material are separate files.",
+        "zh": "初投可用PDF，录用后需源文件；投稿信及补充材料另件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "bibliography",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "supplement",
+    "figures",
+    "tables",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "source-note",
+      "author-contributions",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.18.4"
+}

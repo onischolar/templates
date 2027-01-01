@@ -1,0 +1,154 @@
+{
+  "id": "obesity-pillars-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Obesity Pillars 原著投稿",
+    "en": "Obesity Pillars original research submission"
+  },
+  "description": {
+    "zh": "Obesity Pillars 原著投稿，Letter双倍行距、编号正文、原位图表与独立图摘。",
+    "en": "Obesity Pillars original research manuscripts with Letter double-spacing, numbered sections, inline displays and separate graphical abstract."
+  },
+  "reference": {
+    "label": "Obesity Pillars Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/obesity-pillars/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/obesity-pillars-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著<5000词、图表合计<7、摘要<300词、≤6关键词、必需图摘；图表原位。",
+        "en": "Original <5,000 words, <7 displays, abstract <300 words, ≤6 keywords, required separate original GA; figures/tables inline."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "graphical-abstract",
+        "supplement",
+        "highlights",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮寄地址",
+        "en": "Correspondence postal address"
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "≤60字符（不计空格/符号），应含稿型。",
+        "en": "≤60 characters excluding spaces and punctuation, including article type."
+      },
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "registration",
+    "registration-blind",
+    "body",
+    "limitations",
+    "takeaways",
+    "ethics",
+    "ethics-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "data-availability",
+    "data-availability-blind",
+    "highlights",
+    "graphical-abstract",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-description",
+    "bibliography",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "registration",
+      "ethics",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ai-declaration",
+      "acknowledgements",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "submission_date"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "lithuanian-mathematical-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Lithuanian Mathematical Journal Submission",
+    "zh": "《Lithuanian Mathematical Journal》投稿稿"
+  },
+  "description": {
+    "en": "Initial PDF manuscript for the Lithuanian Mathematical Journal, following its author-version manuscript layout.",
+    "zh": "适用于 Lithuanian Mathematical Journal 初投稿，依作者版原件排版。"
+  },
+  "reference": {
+    "label": "Lithuanian Mathematical Journal: author instructions and manuscript files",
+    "url": "https://klevas.mif.vu.lt/~ash/LMJ/submissions.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/lithuanian-mathematical-journal-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Short running title, 45–50 characters including spaces.",
+        "zh": "页眉短题名，含空格45–50字符。"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "en": "Abbreviated author names for the running header.",
+        "zh": "页眉作者姓名缩写。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "response",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial submission uses the manuscript PDF; response and supplementary documents are separate files.",
+        "zh": "初投仅主稿PDF；审稿回复、补充材料另件导出。"
+      }
+    },
+    "dedicatory": {
+      "type": "string",
+      "label": {
+        "en": "Dedication",
+        "zh": "题献"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional author-written dedication.",
+        "zh": "作者自填题献，可选。"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "MSC 2010",
+        "zh": "MSC 2010分类"
+      },
+      "description": {
+        "en": "Enter your Mathematics Subject Classification (MSC 2010) codes.",
+        "zh": "填写作者的MSC 2010数学主题分类代码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "source-note",
+    "source-note-blind",
+    "author-details",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "response-letter",
+    "response-letter-blind",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "dedicatory"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "response-letter",
+      "author-details",
+      "source-note",
+      "author-contributions",
+      "conflicts",
+      "data-availability"
+    ]
+  }
+}

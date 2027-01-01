@@ -102,7 +102,6 @@
               <date-part name="year" prefix="(" suffix=")" />
             </date>
           </group>
-          <text macro="access" prefix=". " />
         </else-if>
         <else-if type="chapter paper-conference" match="any">
           <group delimiter=" ">
@@ -137,7 +136,7 @@
             <text macro="title" />
             <choose><if variable="container-title"><text variable="container-title"/></if><else><text variable="publisher"/></else></choose>
             <group delimiter=" ">
-              <text variable="URL"/>
+              <choose><if variable="DOI"><text macro="access"/></if><else><text variable="URL"/></else></choose>
               <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
             </group>
             <date variable="accessed" prefix="Accessed " delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
@@ -156,13 +155,14 @@
         <else>
           <group delimiter=", ">
             <text macro="title" />
-            <text variable="URL" />
+            <choose><if variable="DOI" match="none"><text variable="URL"/></if></choose>
             <date variable="issued">
               <date-part name="year" prefix="(" suffix=")" />
             </date>
           </group>
         </else>
       </choose>
+      <choose><if type="webpage" match="none"><text macro="access" prefix=". " /></if></choose>
     </layout>
   </bibliography>
 </style>

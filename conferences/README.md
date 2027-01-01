@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-397 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+395 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -348,8 +348,6 @@
 | [Power Systems Computation Conference (PSCC) Full Paper](pscc-full-paper) | 电力系统计算会议（PSCC）全文论文 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/pscc-full-paper/references.csl) | [PSCC 2026 Full Paper Template and Call for Papers](https://pscc2026.cy/call-for-papers/) |
 | [Procedia Computer Science Proceedings Paper](elsevier-procedia-computer-science-submission) | Procedia Computer Science 会议论文 | [citation-locator.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/elsevier-procedia-computer-science-submission/citation-locator.csl) | [EDI40 2026 official Elsevier Procedia Computer Science master manuscript sample](https://cs-conferences.acadiau.ca/edi40-26/templates/EDI26-Template-Generic.pdf) |
 | [Proceedings of Machine Learning Research Paper](pmlr-proceedings-manuscript) | PMLR 机器学习会议论文 | `chicago-author-date` | [PMLR FAQ and official single- and double-column sample PDFs](https://proceedings.mlr.press/faq) |
-| [Proceedings of the ACM on Computer Graphics and Interactive Techniques (PACMCGIT)](acm-pacmcgit-submission) | ACM 图形学与交互技术论文集投稿稿 | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/acm-pacmcgit-submission/references.csl) | [ACM SIGGRAPH Author Instructions / PACMCGIT acmsmall](https://www.siggraph.org/preparing-your-content/author-instructions/) |
-| [Proceedings of the Bulgarian Academy of Sciences — Manuscript](proceedings-of-the-bulgarian-academy-of-sciences-submission) | 《保加利亚科学院院刊》投稿论文 | [crabs.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/proceedings-of-the-bulgarian-academy-of-sciences-submission/crabs.csl) | [Proceedings of the Bulgarian Academy of Sciences — Instructions to Authors (24 October 2026)](https://proceedings.bas.bg/index.php/cr/instructions-to-authors) |
 | [Proceedings on Privacy Enhancing Technologies (PoPETs / PETS) Research Paper](popets-pets-research-paper) | 隐私增强技术会议 PETS／PoPETs 研究论文 | `association-for-computing-machinery` | [PoPETs 2027 Information for Authors and LaTeX Template](https://petsymposium.org/authors-2027.php) |
 | [Psychonomic Society Annual Meeting Research Abstract](psychonomic-society-annual-meeting-abstract) | 心理科学学会年会研究摘要 | `apa` | [Psychonomic Society 2026 Annual Meeting Call for Abstracts](https://www.psychonomic.org/page/2026callforabstracts) |
 | [PVLDB Vol. 20 / VLDB 2027 Two-Column Submission](pvldb-v20-submission) | PVLDB 第20卷／VLDB 2027 双栏投稿稿 | `association-for-computing-machinery` | [VLDB 2027 / PVLDB Vol. 20 official formatting guidelines and manuscript template](https://www.vldb.org/2027/formatting-guidelines.html) |

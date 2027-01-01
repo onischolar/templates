@@ -14,8 +14,8 @@
   let p(k,default:"")=meta.at(k,default:default)
   let has(x)=x not in (none,"",[],[ ])
   let dash(x)=if has(x){x}else{[–]}
-  let names=if meta.is_blind{()}else{meta.authors.slice(0,calc.min(3,meta.authors.len())).map(a=>a.name)}
-  let author=names.join(", ")
+  let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
+  let author=names.slice(0,calc.min(3,names.len())).join(", ")
   let master=p("degree",default:"bachelor")=="master"
   let degree=if master{tr("магістр","Master’s")}else{tr("бакалавр","Bachelor’s")}
   let school=tr("КИЇВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ БУДІВНИЦТВА І АРХІТЕКТУРИ","KYIV NATIONAL UNIVERSITY OF CONSTRUCTION AND ARCHITECTURE")
@@ -64,7 +64,7 @@
   centered(tr("на тему:","Title:"))
   centered(meta.title)
   v(48pt)
-  centered(dash(author))
+  centered(if names.len()>3{[#author #linebreak() #text(size:10pt,[#tr("Для перевірки: КР — до 3 здобувачів. Інші вказані імена:","For review: maximum three candidates. Additional entered names:") #names.slice(3).join(", ")])]}else{dash(author)})
   centered(text(size:10pt,tr("(прізвище, ім’я та по батькові здобувача повністю)","(candidate’s full name)")))
   v(1fr)
   centered([#tr("Київ","Kyiv") #dash(p("year")) #tr("р.","")])

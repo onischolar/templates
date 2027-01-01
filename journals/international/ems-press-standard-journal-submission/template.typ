@@ -8,9 +8,11 @@
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
   let has(v)=v not in (none,"",[],[ ],())
-  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.",ggd:"Groups Geom. Dyn.",jncg:"J. Noncommut. Geom.").at(g("journal_layout",d:"emss"))
-  let next=g("journal_layout",d:"emss") in ("ggd","jncg")
-  let large=g("journal_layout",d:"emss") in ("cmh","qt","jfg","jca")
+  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.",ggd:"Groups Geom. Dyn.",jncg:"J. Noncommut. Geom.",jst:"J. Spectr. Theory",dm:"Doc. Math.").at(g("journal_layout",d:"emss"))
+  let next=g("journal_layout",d:"emss") in ("ggd","jncg","jst","dm")
+  let large=g("journal_layout",d:"emss") in ("cmh","qt","jfg","jca","jst")
+  let dm=g("journal_layout",d:"emss")=="dm"
+  let msg(en,fr,de)=if dm and meta.lang_code=="fr"{fr}else if dm and meta.lang_code=="de"{de}else{en}
   let size=if large{10.46pt}else{9.96pt}
   let baseline=if large{13.95pt}else{12.95pt}
   let small=if large{9.36pt}else{8.97pt}
@@ -29,7 +31,7 @@
       grid(columns:(1fr,1fr),align:(left,right),if odd{short}else{str(p)},if odd{str(p)}else{shortnames})
     }
   })
-  set text(font:if next{latin-serif}else{("TeX Gyre Termes",)+latin-serif},size:size,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set text(font:if next{latin-serif}else{("TeX Gyre Termes",)+latin-serif},size:size,lang:if dm{meta.lang_code}else{"en"},top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:1.5em,leading:baseline - size,spacing:baseline - size,justify:true)
   set heading(numbering:"1.1.")
   show heading:set text(size:size,weight:"bold")
@@ -142,8 +144,8 @@
     if named{section([Acknowledgements.],s("acknowledgements"))}
     section([Funding.],s(if named{"funding"}else{"funding-blind"}))
     section([AI disclosure.],s(if named{"ai-declaration"}else{"ai-declaration-blind"}))
-    if has(s("supplementary")) and mode=="main"{[Supplementary material is supplied separately.];parbreak()}
-    if has(cover) and mode=="main"{[The cover letter is supplied separately.];parbreak()}
+    if has(s("supplementary")) and mode=="main"{msg([Supplementary material is supplied separately.],[Le matériel supplémentaire est fourni séparément.],[Das Zusatzmaterial wird separat eingereicht.]);parbreak()}
+    if has(cover) and mode=="main"{msg([The cover letter is supplied separately.],[La lettre de soumission est fournie séparément.],[Das Anschreiben wird separat eingereicht.]);parbreak()}
     bib()
     details()
     if mode=="complete"{

@@ -199,8 +199,10 @@
     }
     if has(s("graphical-abstract")) { s("graphical-abstract") }
   } else if mode == "cover" {
-    field([Cover letter], s("cover-letter"))
-    field([AI disclosure],s("ai-disclosure"))
+    if named {
+      field([Cover letter], s("cover-letter"))
+      field([AI disclosure],s("ai-disclosure"))
+    }
   } else if mode == "title-page" {
     title-page()
   } else {
@@ -209,8 +211,8 @@
     abstract-block()
     print-body()
     field([Consent for publication],s("consent-publication"))
-    if complete { field([AI disclosure],s("ai-disclosure")) }
-    else if named and has(s("ai-disclosure")) { block(above:8pt)[AI disclosure belongs in the cover letter. Select Export mode → Cover letter.] }
+    if complete and named { field([AI disclosure],s("ai-disclosure")) }
+    else if named and has(s("ai-disclosure")) { block(above:8pt)[The AI use disclosure is provided in the separate cover letter.] }
     refs()
     if has(s("tables")) {
       s("tables")
@@ -223,14 +225,17 @@
     field([Figure legends],s("figure-legends"))
     if has(s("graphical-abstract")) {
       if complete { field([Graphical abstract],s("graphical-abstract")) }
-      else { block(above:8pt)[Select Export mode → Graphical abstract to export the separate graphic.] }
+      else { block(above:8pt)[The graphical abstract is supplied separately.] }
     }
     if supplement-present {
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) {
+      if complete { field([Cover letter], s("cover-letter")) }
+      else { block(above:8pt)[The cover letter is supplied separately.] }
+    }
   }
 }

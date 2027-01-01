@@ -105,6 +105,7 @@
     declaration()
     return
   }
+  if part=="cover-letter"{sect("cover-letter",[Cover letter],allow:named);return}
   if part=="toc"{toc();return}
   if part=="supplement"{set page(numbering:"S1");supplement();refs();return}
   title()
@@ -143,11 +144,13 @@
   }
   refs()
   if part=="main"{
-    notice("supplementary-information",[Electronic supplementary material: export separately using Document output → Electronic supplementary material.])
-    if has(s("toc-graphic")) or has(s("toc-text")){block(width:100%,above:6pt,text(style:"italic",[TOC artwork: export separately using Document output → Table of contents.]))}
+    notice("supplementary-information",[Electronic supplementary material is supplied separately.])
+    if has(s("toc-graphic")) or has(s("toc-text")){block(width:100%,above:6pt,text(style:"italic",[Table of contents artwork is supplied separately.]))}
+    if named{notice("cover-letter",[The cover letter is supplied separately.])}
   }
   if part=="preview"{
     if has(s("toc-graphic")) or has(s("toc-text")){pagebreak(weak:true);toc()}
     if has(s("supplementary-information")){pagebreak(weak:true);supplement()}
+    if named and has(s("cover-letter")){pagebreak(weak:true);sect("cover-letter",[Cover letter])}
   }
 }

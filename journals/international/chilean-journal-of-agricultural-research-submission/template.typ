@@ -126,7 +126,7 @@
       if has(s("funding")){s("funding");parbreak()}
     }
   }
-  field([Conflict of interest],s("conflict-of-interest"))
+  field([Conflict of interest],s(if blind{"conflict-of-interest-blind"}else{"conflict-of-interest"}))
   field([AI declaration],s("ai-disclosure"))
   if has(s("bibliography")){
     heading(level:2,numbering:none)[References]

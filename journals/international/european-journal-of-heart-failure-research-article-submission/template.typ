@@ -129,7 +129,7 @@
   show footnote.entry:e=>context if not query(<text-note>).any(m=>m.value==e.note.location()) and (mode not in ("figures-file","tables-file") or not query(<art-source-note>).any(m=>m.value==e.note.location())) {e}
   let record(f)=context {
     art-data(f)
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} #if f.kind==image {[is supplied separately; see Figure Legends after the references. Export Separate figures to view the original.]}else{[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} #if f.kind==image {[is supplied separately; see Figure Legends after the references.]}else{[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact({raw-data(t);block(above:6pt)[Unnumbered table follows the references.]})
   let body-art(kind,legend:false)=context {
@@ -219,7 +219,7 @@
     title-page()
     if has(meta.title) and ("abstract","body","introduction","methods","results","discussion").any(k=>has(s(k))) or abs-labs.any(x=>x.first().any(k=>has(s(k)))) {pagebreak(weak:true)}
     if complete {abstract-block()}
-    else if has(s("abstract")) or abs-labs.any(x=>x.first().any(k=>has(s(k)))) {block(above:8pt)[Text abstract is uploaded as a separate file. Select Export mode → Text abstract.]}
+    else if has(s("abstract")) or abs-labs.any(x=>x.first().any(k=>has(s(k)))) {block(above:8pt)[Text abstract is supplied in a separate file.]}
     if not complete and meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
     {
       show figure.where(kind:image):set figure(alt:"The figure is supplied separately; its caption is in Figure Legends.")
@@ -246,14 +246,14 @@
     }
     body-art(image,legend:not complete)
     if complete and has(s("graphical-abstract")) {pagebreak(weak:true);show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
-    else if has(s("graphical-abstract")) {block(above:8pt)[The graphical abstract image is supplied separately from the Graphical abstract export; its caption and Alt text are in Figure Legends.]}
+    else if has(s("graphical-abstract")) {block(above:8pt)[The graphical abstract image is supplied separately; its caption and Alt text are in Figure Legends.]}
     if ("appendix","supplementary","supplementary-references",).any(k=>has(s(k))) {
       if complete {pagebreak(weak:true);supplements()}
-      else {pdf.artifact({show selector(text).or(heading,raw,table,parbreak,math.equation):none;show figure:none;show footnote:f=>context{pdf.artifact([#metadata(f.location())<text-note>])};supplements()});block(above:8pt)[Supplementary material is submitted separately. Select Export mode → Supplementary material.]}
+      else {pdf.artifact({show selector(text).or(heading,raw,table,parbreak,math.equation):none;show figure:none;show footnote:f=>context{pdf.artifact([#metadata(f.location())<text-note>])};supplements()});block(above:8pt)[Supplementary material is submitted separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is submitted separately. Select Export mode → Cover letter.]}
+      else {block(above:8pt)[Cover letter is submitted separately.]}
     }
   }
 }

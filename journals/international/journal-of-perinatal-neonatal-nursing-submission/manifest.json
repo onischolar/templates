@@ -1,0 +1,249 @@
+{
+  "id": "journal-of-perinatal-neonatal-nursing-submission",
+  "name": {
+    "en": "Journal of Perinatal & Neonatal Nursing Submission",
+    "zh": "《Journal of Perinatal & Neonatal Nursing》投稿稿"
+  },
+  "description": {
+    "en": "Submission layout preview for JPNN original research, systematic and scoping reviews, and other regular articles.",
+    "zh": "JPNN 普通原著、系统综述、范围综述和其他普通稿件的投稿版式预览。"
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "title": "Journal of Perinatal & Neonatal Nursing Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jpnnjournal/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "双匿名主稿；题页及图表另交。作者自行匿名自引。官方要求Word，PDF仅预览。",
+        "en": "Double-anonymous main; separate title and artwork. Authors mask own citations. Word required; PDF preview."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图表题注尾列）",
+          "en": "Main manuscript (legends at end)"
+        },
+        "title-page": {
+          "zh": "题页预览",
+          "en": "Title page preview"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充文件",
+          "en": "Supplementary files"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "实际作者姓名、学历、职务、部门、单位、邮箱；富文本栏优先。",
+        "en": "Actual names, degrees, titles, departments, affiliations and emails; rich text byline takes priority."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著/系统综述分5栏，范围综述分4栏；其他普通稿填通用摘要。均≤250词。",
+        "en": "Use five abstract fields for original/systematic, four for scoping; use general abstract for other regular articles. All ≤250 words."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic-review",
+        "scoping-review",
+        "regular"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "systematic-review": {
+          "zh": "系统综述或荟萃分析",
+          "en": "Systematic review or meta-analysis"
+        },
+        "scoping-review": {
+          "zh": "范围综述",
+          "en": "Scoping review"
+        },
+        "regular": {
+          "zh": "其他普通稿",
+          "en": "Other regular manuscript"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿应开启；仅预览可关闭。",
+        "en": "Required for submission; disable only for preview."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-purpose",
+    "abstract-discussion",
+    "abstract-implications",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "author-details",
+      "cover-letter"
+    ]
+  }
+}

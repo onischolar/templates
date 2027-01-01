@@ -1,0 +1,187 @@
+{
+  "id": "electronic-journal-of-probability-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Electronic Journal of Probability Submission",
+    "zh": "《Electronic Journal of Probability》投稿稿"
+  },
+  "description": {
+    "en": "Full-length submission manuscript for the Electronic Journal of Probability, using the official EJP preprint layout.",
+    "zh": "适用于Electronic Journal of Probability长篇投稿，采用EJP预印稿版式。"
+  },
+  "reference": {
+    "label": "Electronic Journal of Probability: Manuscript submission",
+    "url": "https://imstat.org/journals-and-publications/electronic-journal-of-probability/electronic-journal-of-probability-manuscript-submission/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/electronic-journal-of-probability-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉使用的短题名。",
+        "en": "Short running title."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "偶数页页眉使用的作者姓名缩写。",
+        "en": "Abbreviated author names for the running header."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 主分类",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 主分类，例如 65N30。",
+        "en": "Primary MSC 2020 code, e.g. 65N30."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 次分类",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "MSC 2020 次分类，例如 65F10、65M12。",
+        "en": "Secondary MSC 2020 codes, e.g. 65F10, 65M12."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "en": "Initial PDF; full-length articles, normally shorter than 12 pages go first to ECP. Enter actual MSC2020 and keywords.",
+        "zh": "初投PDF；通常不足12页的短稿先投ECP。填写真实MSC2020及关键词。"
+      }
+    },
+    "dedicatory": {
+      "type": "string",
+      "label": {
+        "en": "Dedication",
+        "zh": "题献"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional author-written dedication.",
+        "zh": "作者自填题献，可选。"
+      }
+    },
+    "arxiv_id": {
+      "type": "string",
+      "label": {
+        "en": "arXiv identifier",
+        "zh": "arXiv编号"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional actual earlier preprint identifier, without URL.",
+        "zh": "可选，填真实前稿编号，不含网址。"
+      }
+    },
+    "hal_id": {
+      "type": "string",
+      "label": {
+        "en": "HAL identifier",
+        "zh": "HAL编号"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional actual earlier preprint identifier, without URL.",
+        "zh": "可选，填真实前稿编号，不含网址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-details",
+    "appendix-authors",
+    "figures",
+    "tables",
+    "notes",
+    "source-note",
+    "source-note-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "dedicatory",
+      "arxiv_id",
+      "hal_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "author-details",
+      "appendix-authors",
+      "source-note",
+      "author-contributions"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "contemporary-research-in-foreign-languages-cn-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "当代外语研究投稿论文",
+    "en": "Contemporary Foreign Language Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《当代外语研究》普通论文投稿，双语摘要与独立作者信息页。",
+    "en": "Ordinary research manuscripts for Contemporary Foreign Language Studies with bilingual abstracts and separate author information."
+  },
+  "reference": {
+    "label": "《当代外语研究》投稿指南及2025年双向匿名规范",
+    "url": "https://www.qk.sjtu.edu.cn/cfls/CN/column/item130.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/contemporary-research-in-foreign-languages-cn-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "作者提供与中文题名对应的英文题名。",
+        "en": "Author-supplied title matching the Chinese title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称和编号，盲审稿不印。",
+        "en": "Real funder and award identification; omitted from blind manuscript."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "作者真实职称、学历、研究方向等信息，另页列出。",
+        "en": "Real biographical details on the separate author sheet."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子邮箱。",
+        "en": "Actual postal address, phone, postcode and email."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "统计作者实际正文等字数。",
+        "en": "Author-supplied manuscript count."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "author-page",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页",
+          "en": "Separate author page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete authoring copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿双语题名、摘要300–500字、关键词3–5。作者资料另页，匿名开关只控制身份。",
+        "en": "Bilingual title/abstract (Chinese abstract 300–500 characters); 3–5 keywords. Author information on a separate page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "biography",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

@@ -10,7 +10,7 @@
   let named=not meta.is_blind
   let invited=p("invited",default:"regular")=="invited"
   let authors=if not named{()}else if invited{meta.authors}else{meta.authors.slice(0,calc.min(1,meta.authors.len()))}
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
   let lead=5.25pt
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
@@ -98,6 +98,7 @@
     let units=authors.map(a=>a.affiliation_list).flatten().map(u=>u.name).filter(has).dedup()
     let emails=authors.map(a=>a.at("email",default:none)).filter(has).dedup()
     row([#strong[作者简介：] #authors.map(a=>a.name).join("、")#if units.len()>0{[，#units.join("；")]}#if emails.len()>0{[，#emails.join("；")]}#if has(p("author_bio")){[。#p("author_bio")]}],above:10pt)
+    if not invited and meta.authors.len()>1{row([本刊非约稿仅收独署。另列作者（供核对，非投稿署名）：#meta.authors.slice(1).map(a=>a.name).join("、")])}
     if has(s("author-note")){s("author-note")}
     if has(p("contact_address")){row([#strong[通信地址：]#p("contact_address")])}
   }

@@ -1,0 +1,148 @@
+{
+  "id": "mediterranean-journal-of-mathematics-submission",
+  "name": {
+    "en": "Mediterranean Journal of Mathematics Submission",
+    "zh": "《Mediterranean Journal of Mathematics》投稿稿"
+  },
+  "description": {
+    "en": "Mediterranean Journal of Mathematics author layout preview. Submission requires LaTeX source; supply monochrome images at 300 dpi or above.",
+    "zh": "Mediterranean Journal of Mathematics 作者版式预览；提交需LaTeX源文件，图片应黑白且至少300dpi。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mediterranean-journal-of-mathematics-submission/citation.csl",
+  "reference": {
+    "label": "Mediterranean Journal of Mathematics: submission guidelines and author class",
+    "url": "https://link.springer.com/journal/9/submission-guidelines"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "Mathematics Subject Classification",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Enter MSC codes; the journal-specific editorial instructions specify MSC 2000.",
+        "zh": "填写数学主题分类MSC；本刊编辑专条指定MSC 2000。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Manuscript preview; LaTeX source is required for submission and the official class is required after acceptance.",
+        "zh": "稿件排版预览；提交需LaTeX源文件，录用后需本刊作者类。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "页眉短题名"
+      },
+      "description": {
+        "en": "Short manuscript title for the running header.",
+        "zh": "页眉使用的简短稿件题名。"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running authors",
+        "zh": "页眉短署名"
+      },
+      "description": {
+        "en": "Abbreviated author names for even-page running headers.",
+        "zh": "偶数页页眉的作者姓名缩写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "bibliography",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "supplement",
+    "figures",
+    "tables",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability",
+      "source-note",
+      "author-contributions",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "running_authors"
+    ]
+  },
+  "requires": "0.18.4"
+}

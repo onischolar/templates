@@ -7,6 +7,7 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
+  let jwt=g("journal_profile",d:"air-space-law")=="journal-world-trade"
   let named=not meta.is_blind and mode in ("manuscript","revised","complete","title","cover","response")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -42,7 +43,7 @@
   set footnote.entry(gap:1.8pt)
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt) if mode in ("artwork","tables","captions")
   show footnote.entry:e=>context{if not query(<export-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
-  let notes()=if present("endnotes"){heading(numbering:none,outlined:false)[Additional notes];s("endnotes")}
+  let notes()=if present("endnotes"){if jwt{footnote(s("endnotes"))}else{heading(numbering:none,outlined:false)[Additional notes];s("endnotes")}}
   let table-body(body,after:none)=context {
     let start=here()
     counter("export-table-note").update(0)
@@ -184,13 +185,13 @@
   let title-block()={title()}
   let submission-title()={
     title()
-    if named and (people.len()>0 or present("biography")){
+    if named and (people.len()>0 or present("biography") or (jwt and present("notes-preface"))){
       let bio=people.map(a=>{
         let units=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has)
         let details=("department","location","address","email","phone","fax","orcid","present_address","note").map(k=>a.at(k,default:"")).filter(has)
         [#a.name#if units.len()>0{[; #units.join("; ")]}#if details.len()>0{[; #details.join("; ")]}]
       }).join([; ])
-      block(width:100%,above:6pt,below:6pt,[#people.map(a=>a.name).join(", ")#footnote([#bio#if present("biography"){[. #s("biography")]}#if present("contact-details"){[. #s("contact-details")]}#if present("present-address"){[. #s("present-address")]}])])
+      block(width:100%,above:6pt,below:6pt,[#people.map(a=>a.name).join(", ")#footnote([#bio#if present("biography"){[. #s("biography")]}#if present("contact-details"){[. #s("contact-details")]}#if present("present-address"){[. #s("present-address")]}#if jwt and present("notes-preface"){[. #s("notes-preface")]}])])
     }
   }
   let coi()=if named{section("Competing interests","conflicts")}else{section("Competing interests","conflicts-blind")}
@@ -210,11 +211,13 @@
     }
   }
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");s("supplementary");section("Transcripts","transcripts");notes()}
+  else if mode=="reference-check"{title(t:[Manual references for checking]);if has(meta.title){title()};if present("bib_manual"){s("bib_manual")}}
   else if mode=="cover"{if named{section("Cover letter","cover-letter")}}
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
   else{
     submission-title()
     abstract()
+    if jwt and not named and present("notes-preface-blind"){footnote(s("notes-preface-blind"))}
     section("Legislation or decisions discussed","legal-decisions")
     if mode=="complete"{main-text()}else{capture(main-text(),tables:false)}
     section("Multimedia excerpts","multimedia")
@@ -223,7 +226,7 @@
     if mode=="complete"{section("Supplementary material","supplement");s("supplementary");section("Transcripts","transcripts");if named{section("Cover letter","cover-letter");section("Response to reviewers","reviewer-response")}}
     else if present("supplement") or present("supplementary") or present("transcripts"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
     notes()
-    if g("journal_profile",d:"air-space-law") not in ("intertax","legal-issues-economic-integration") and present("bib_manual"){section("Additional references","bib_manual")}
+    if not jwt and g("journal_profile",d:"air-space-law") not in ("intertax","legal-issues-economic-integration") and present("bib_manual"){section("Additional references","bib_manual")}
     section("Table of cases","case-reference-table")
     section("Table of legislation","legislation-reference-table")
     if mode=="complete"{appendix()}else{capture(appendix(),tables:false)}
@@ -231,5 +234,6 @@
     section("Table notes","table-legends")
     if mode=="complete" and named{section("Permissions","permissions")}
     if g("journal_profile",d:"air-space-law") in ("intertax","legal-issues-economic-integration"){refs()}
+    if jwt and mode=="complete" and present("bib_manual"){pagebreak(weak:true);section("Manual references for checking","bib_manual")}
   }
 }

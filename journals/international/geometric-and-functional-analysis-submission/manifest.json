@@ -1,0 +1,127 @@
+{
+  "id": "geometric-and-functional-analysis-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Geometric and Functional Analysis Submission",
+    "zh": "《Geometric and Functional Analysis》投稿稿"
+  },
+  "description": {
+    "en": "Initial PDF manuscript for Geometric and Functional Analysis, using the publication layout with alphanumeric citations.",
+    "zh": "适用于 Geometric and Functional Analysis 初投稿，按成刊版式及字母数字引文排版。"
+  },
+  "reference": {
+    "label": "Geometric and Functional Analysis: submission guidelines",
+    "url": "https://link.springer.com/journal/39/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geometric-and-functional-analysis-submission/citation.csl",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "en": "Concise running title used in the manuscript header.",
+        "zh": "页眉使用的简明短题名。"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "en": "Abbreviated author names for the running header.",
+        "zh": "页眉作者姓名缩写。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial manuscript PDF; optionally export a cover letter or supplementary material separately.",
+        "zh": "初投稿PDF；投稿信或补充材料可另件导出。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "source-note",
+    "source-note-blind",
+    "author-details",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "author-details",
+      "source-note",
+      "author-contributions",
+      "conflicts",
+      "data-availability"
+    ]
+  }
+}

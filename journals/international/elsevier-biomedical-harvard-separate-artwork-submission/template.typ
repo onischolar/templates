@@ -36,7 +36,7 @@
       if has(x.at("email",default:"")) or x.at("corresponding",default:false){
         block(width:100%,[#if x.at("corresponding",default:false){[Corresponding author: ]}#x.name#if has(x.at("email",default:"")){[, #x.email]}])
       }
-      if g("include_orcid",d:false) and has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
+      if (target=="jmbbm" or g("include_orcid",d:false)) and has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
     }
   }
   let author-front()={
@@ -67,18 +67,19 @@
   show figure.caption.where(position:top): set block(sticky:true)
   show table: set text(size:if target=="taap"{12pt}else{9pt})
   show table.cell: set par(leading:if target=="taap"{15.6pt}else{3pt},spacing:if target=="taap"{15.6pt}else{3pt},first-line-indent:0pt)
-  set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:if target=="taap"{12pt}else{8pt})
   show footnote.entry: set par(first-line-indent:0pt,leading:if target=="taap"{15.6pt}else{2pt})
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
-  let source-art(content) = {
-    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
-      let p=oni-parts(f)
-      if p!=none {
-        let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
-        pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<export-art>])
-      }
+  let capture-figure(f)=context {
+    let p=oni-parts(f)
+    if p==none and target=="jmbbm"{p=(body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}
+    if p!=none {
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
+      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<export-art>])
     }
+  }
+  let source-art(content) = {
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): capture-figure
     show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<export-art>])
     show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
     show footnote:f=>context {pdf.artifact([#metadata(f.location())<export-hidden-note>])}
@@ -113,8 +114,9 @@
       if p.note!=none{block(width:100%,above:4pt,p.note)}
     }else{oni-figure-layout(p)}
   })
-  let separate-art(kind, legends:false)=context {
+  let separate-art(kind, legends:false, main-captions:false)=context {
     let items=query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind)
+    if main-captions and (items.len()>0 or has(s("figure-legends"))){heading(numbering:none)[Figure captions]}
     for (i,x) in items.enumerate(){
       let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
       if not legends and i>0{pagebreak(weak:true)}
@@ -123,8 +125,9 @@
       if kind!=table and caption!=none{block(width:100%,above:6pt,caption)}
       if x.translated!=none{block(x.translated)}
       if x.note!=none{block(x.note)}
-      if not legends{x.footnotes}
+      if not legends or target=="jmbbm"{x.footnotes}
     }
+    if main-captions{s("figure-legends")}
   }
   let render-appendix() = {
       if has(s("appendix")) {
@@ -173,7 +176,7 @@
   if part=="declaration"{author-front();sec("competing-interests",[Declaration of competing interest]);return}
   if part in ("preview","main"){
     show figure.where(kind:image):f=>context{
-      if part=="main"{
+      if part=="main" and target=="jmbbm"{capture-figure(f)}else if part=="main"{
         let p=oni-parts(f)
         block(width:100%,breakable:true,{
           if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
@@ -184,7 +187,7 @@
     }
     author-front()
     if has(s("abstract")) or has(s("trial-registration")){
-      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene","fisheries","arid","ppees","cbpa","behavioural-processes","tissue-and-cell","bab"){[Abstract]}else{[Summary]})
+      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene","fisheries","arid","ppees","cbpa","behavioural-processes","tissue-and-cell","bab","jmbbm"){[Abstract]}else{[Summary]})
       s("abstract")
       if has(s("trial-registration")){parbreak();[#strong[Trial registration:] #s("trial-registration")];parbreak()}
     }
@@ -213,20 +216,17 @@
     sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],if target=="taap"{12pt}else{11pt},if target=="taap"{15.6pt}else if double-spaced{14.3pt}else{4pt})
-    if part=="main" and has(s("figure-legends")){sec("figure-legends",[Figure captions])}
-    if part == "main" {
+    if part=="main" and target=="jmbbm"{separate-art(image,legends:true,main-captions:true)}else if part=="main" and has(s("figure-legends")){sec("figure-legends",[Figure captions])}
+    if part == "main" and target!="jmbbm" {
       if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
-      if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights are supplied in a separate file.]))
-      }
-      if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [The graphical abstract is supplied in a separate file.]))
-      }
-      if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material is supplied in a separate file.]))
-      }
-      if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [The biographies are supplied in a separate file.]))
+      let notices=(
+        ("highlights",[Highlights are supplied in a separate file.]),
+        ("graphical-abstract",[The graphical abstract is supplied in a separate file.]),
+        ("supplementary",[Supplementary material is supplied in a separate file.]),
+        ("author-biographies",[The biographies are supplied in a separate file.]),
+      )
+      for (key,note) in notices{
+        if has(s(key)) and (key!="author-biographies" or not meta.is_blind){block(width:100%,above:6pt,below:6pt,text(style:"italic",note))}
       }
     }
   }

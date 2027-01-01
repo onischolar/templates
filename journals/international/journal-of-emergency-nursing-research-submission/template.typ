@@ -222,8 +222,11 @@
       if complete {
         heading(numbering:none, outlined:false)[Supplementary material]
         supplement-content()
-      } else { block(above:8pt)[Supplementary material is supplied separately. Select Export mode → Supplementary material.] }
+      } else { block(above:8pt)[Supplementary material is supplied separately.] }
     }
-    if named and has(s("cover-letter")) { block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.] }
+    if named and has(s("cover-letter")) {
+      if complete { field([Cover letter], s("cover-letter")) }
+      else { block(above:8pt)[The cover letter is supplied separately.] }
+    }
   }
 }

@@ -1,0 +1,233 @@
+{
+  "id": "pediatric-physical-therapy-submission",
+  "name": {
+    "en": "Pediatric Physical Therapy Submission",
+    "zh": "《Pediatric Physical Therapy》投稿稿"
+  },
+  "description": {
+    "en": "For ordinary original, review and brief manuscripts submitted to Pediatric Physical Therapy.",
+    "zh": "适用于本刊普通原著、综述及简报的投稿稿。"
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-physical-therapy-submission/references.csl",
+  "reference": {
+    "title": "Pediatric Physical Therapy Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ped-pt/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "摘要≤150词；证据栏≤300词；图表另交（表题Title Case），附录作为补材。Word投稿。",
+        "en": "Abstract ≤150; Evidence Adds ≤300. Separate figures/tables (title case captions), appendices as SDC. Word submission."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（图注尾列）",
+          "en": "Main manuscript (figure legends at end)"
+        },
+        "title-page": {
+          "zh": "题页预览",
+          "en": "Title page preview"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格预览",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充数字内容（含附录）",
+          "en": "Supplemental digital content (incl. appendices)"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "署名",
+        "en": "Author byline"
+      },
+      "description": {
+        "zh": "实际姓名、学位、部门、单位、城市、州省和国家；富文本栏优先。",
+        "en": "Actual names, degrees, departments, institutions, city, state or province and country; rich text takes priority."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突确认",
+        "en": "Conflict confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无时选无。",
+        "en": "Choose none only upon actual author confirmation."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金确认",
+        "en": "Funding confirmation"
+      },
+      "description": {
+        "zh": "仅作者明确确认无资助时选无。",
+        "en": "Choose none only upon actual author confirmation of no support."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未声明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirmed none"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著3500词；综述4500词；简报1500词。摘要均≤150词，依稿型填写四栏。",
+        "en": "Original ≤3,500 words; review ≤4,500; brief ≤1,500. All abstracts ≤150 words; use four fields for selected type."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "author-byline",
+    "author-details",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-key-points",
+    "abstract-conclusions",
+    "abstract-recommendations",
+    "evidence-adds",
+    "evidence-before",
+    "evidence-added",
+    "evidence-implications",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "disclaimer",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_byline"
+    ],
+    "privateSlots": [
+      "author-byline",
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "author-details",
+      "cover-letter"
+    ]
+  }
+}

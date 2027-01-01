@@ -1,0 +1,223 @@
+{
+  "id": "journal-of-prevention-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Prevention Submission",
+    "zh": "《Journal of Prevention》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, brief reports and literature reviews for the Journal of Prevention.",
+    "zh": "适用于《Journal of Prevention》原著、简报和文献综述。"
+  },
+  "reference": {
+    "label": "Journal of Prevention Submission Guidelines",
+    "url": "https://link.springer.com/journal/10935/submission-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "首投主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Structured abstract 150–250 words (up to 450 if needed), 4–6 keywords. Word manuscript required; PDF is an author preview.",
+        "zh": "结构摘要150–250词（必要时最多450），关键词4–6个。期刊要求Word稿，PDF供排版核对。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Excludes title page, abstract and references. See article type limits.",
+        "zh": "不含题页、摘要及参考文献。各稿型限额见稿型说明。"
+      }
+    },
+    "art_placement": {
+      "type": "string",
+      "label": {
+        "en": "Figure and table placement",
+        "zh": "图表位置"
+      },
+      "default": "inline",
+      "setup": true,
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Inline",
+          "zh": "原位"
+        },
+        "end": {
+          "en": "After text",
+          "zh": "文末"
+        }
+      },
+      "description": {
+        "en": "The journal permits inline artwork and separate large files.",
+        "zh": "期刊允许原位图表及大文件另交。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Optional continuous line numbers as observed in a public accepted manuscript.",
+        "zh": "公开接受稿印有连续行号；可按需启用。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原创研究"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review of the Literature",
+          "zh": "文献综述"
+        }
+      },
+      "description": {
+        "en": "Research 6000 words, 5 items, 40 refs; Brief 2000/2/15; Review 6000/5/unlimited refs.",
+        "zh": "原著6000词/5图表/40文献；简报2000/2/15；综述6000/5/不限文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "biography",
+    "figure-legends",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "consent-publication",
+      "biography",
+      "code-availability"
+    ],
+    "privateFields": []
+  }
+}

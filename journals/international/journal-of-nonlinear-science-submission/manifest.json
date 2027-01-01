@@ -1,0 +1,150 @@
+{
+  "id": "journal-of-nonlinear-science-submission",
+  "name": {
+    "en": "Journal of Nonlinear Science Submission",
+    "zh": "《Journal of Nonlinear Science》投稿稿"
+  },
+  "description": {
+    "en": "Initial Journal of Nonlinear Science research, review and short-letter manuscripts, with separate reference and illustration legend pages.",
+    "zh": "适用于 Journal of Nonlinear Science 的研究、综述和短通信投稿稿，独立文献页及图题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nonlinear-science-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Nonlinear Science: manuscript preparation",
+    "url": "https://link.springer.com/journal/332/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Manuscript includes title, body, references and a separate illustration legend page. Supplementary information can export separately.",
+        "zh": "主稿含题页、正文、文献和独立图题页；补充材料可另件导出。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abbreviated title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "At most 50 characters, printed at the bottom of the title page.",
+        "zh": "不超过50字符，印于题页底部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Short letter",
+          "zh": "短通信"
+        }
+      },
+      "description": {
+        "en": "Original research and review manuscripts, or preliminary short letters.",
+        "zh": "原创研究、综述或初步研究短通信。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "contact-details",
+    "author-note",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "source-note",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}
