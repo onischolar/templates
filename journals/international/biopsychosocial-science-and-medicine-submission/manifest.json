@@ -1,0 +1,368 @@
+{
+  "id": "biopsychosocial-science-and-medicine-submission",
+  "name": {
+    "en": "Biopsychosocial Science and Medicine",
+    "zh": "《生物心理社会科学与医学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, brief communications and registered reports for Biopsychosocial Science and Medicine.",
+    "zh": "适用于《生物心理社会科学与医学》的研究、综述、简报及注册报告投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biopsychosocial-science-and-medicine-submission/citation.csl",
+  "reference": {
+    "label": "Biopsychosocial Science and Medicine Instructions for Authors",
+    "url": "https://edmgr.ovid.com/bsam/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Initial manuscript may embed tables and figures. Revision puts tables after bibliography and figure legends last; graphics separate.",
+        "zh": "初投可内嵌图表；修订时表在文献后，图题在末尾，图原件另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "letter",
+        "stage1",
+        "stage2"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (≤4500 words/3 items)",
+          "zh": "原创（≤4500词/3图表）"
+        },
+        "brief": {
+          "en": "Brief Communication (≤2000 words/2 items)",
+          "zh": "简报（≤2000词/2图表）"
+        },
+        "review": {
+          "en": "Systematic Review/Meta-Analysis (≤4500 words/3 items)",
+          "zh": "系统综述/荟萃分析（≤4500词/3图表）"
+        },
+        "letter": {
+          "en": "Letter (≤750 words/1 item)",
+          "zh": "来信（≤750词/1图表）"
+        },
+        "stage1": {
+          "en": "Registered Report, Stage 1 (≤2000 words/3 items)",
+          "zh": "注册报告阶段1（≤2000词/3图表）"
+        },
+        "stage2": {
+          "en": "Registered Report, Stage 2 (≤4500 words/3 items)",
+          "zh": "注册报告阶段2（≤4500词/3图表）"
+        }
+      },
+      "description": {
+        "en": "Word limits exclude Methods, references and table text. Structured abstract ≤250 words, up to 6 keywords.",
+        "zh": "词数不含方法、文献和表内文字；结构摘要≤250词、关键词最多6个。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address with postal code and country.",
+        "zh": "通讯作者完整地址、邮编和国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者电话含国际区号。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Highest academic degrees",
+        "zh": "最高学位"
+      },
+      "description": {
+        "en": "Separate degrees in author order with semicolons, e.g. MD; PhD.",
+        "zh": "按作者顺序用分号隔开，如MD; PhD。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Required for revised submission if title exceeds 45 characters; fewer than 46 characters including spaces.",
+        "zh": "标题超过45字符的修订稿须填；连空格不足46字符。"
+      }
+    },
+    "sdc_file_list": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "SDC file list",
+        "zh": "补充文件清单"
+      },
+      "description": {
+        "en": "List file numbers and file types, e.g. Supplemental Digital Content 1.wmv.",
+        "zh": "逐项写编号与文件类型，如 Supplemental Digital Content 1.wmv。"
+      }
+    },
+    "preprint_doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Preprint DOI",
+        "zh": "预印本DOI"
+      },
+      "description": {
+        "en": "Persistent DOI of the preprint, if applicable.",
+        "zh": "如有，填写预印本DOI。"
+      }
+    },
+    "preprint_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Preprint URL",
+        "zh": "预印本网址"
+      },
+      "description": {
+        "en": "URL of the posted preprint, if applicable.",
+        "zh": "如有，填写预印本网址。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
+      },
+      "description": {
+        "en": "Excluding Methods, references, and table text.",
+        "zh": "不含方法、文献和表内文字。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Number of figures in manuscript.",
+        "zh": "稿件所含图数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Number of tables in manuscript.",
+        "zh": "稿件所含表数。"
+      }
+    },
+    "sdc_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of SDC files",
+        "zh": "补充文件数"
+      },
+      "description": {
+        "en": "Number of Supplemental Digital Content files.",
+        "zh": "补充数字内容的文件数量。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and URL; printed at abstract end and in Methods.",
+        "zh": "注册号、网址；排在摘要末尾与方法部分。"
+      }
+    },
+    "revision": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Invited revision",
+        "zh": "受邀修订稿"
+      },
+      "description": {
+        "en": "Use revision formatting: title disclosure, end tables, figure legends, and separate artwork.",
+        "zh": "修订版：题页声明，表置文末、图题末页，图件单交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "study-registration",
+    "study-protocol",
+    "analysis-plan",
+    "materials-availability",
+    "code-availability",
+    "reporting-guideline",
+    "abbreviations",
+    "open-science-information",
+    "response-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter",
+      "study-registration",
+      "study-protocol",
+      "analysis-plan",
+      "materials-availability",
+      "code-availability",
+      "open-science-information",
+      "response-letter"
+    ]
+  }
+}

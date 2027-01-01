@@ -1,0 +1,189 @@
+{
+  "id": "advances-in-developing-human-resources-submission",
+  "name": {
+    "en": "Advances in Developing Human Resources manuscript",
+    "zh": "《人力资源开发进展》投稿稿"
+  },
+  "description": {
+    "en": "Research and scholarly manuscripts for Advances in Developing Human Resources, including separate title page, declarations and supplementary files.",
+    "zh": "适用于《人力资源开发进展》研究稿，含独立题名页、声明及补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Advances in Developing Human Resources — Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/ADH"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research up to 8,000 words inclusive; abstract 150 words, Problem/Solution/Stakeholders; 4–5 keywords. Enable anonymity for review.",
+        "zh": "研究稿≤8000词，摘要150词分问题/方案/相关方，关键词4–5；审稿开匿名。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author’s institutional postal address.",
+        "zh": "通信作者的机构邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone including country code.",
+        "zh": "通信作者电话，含国家区号。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费资助"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-problem",
+    "abstract-solution",
+    "abstract-stakeholders",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "writing-assistance",
+    "cover-letter",
+    "supplement",
+    "conflicts-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "clinical-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "writing-assistance",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "conflict_status",
+      "funding_status"
+    ]
+  }
+}

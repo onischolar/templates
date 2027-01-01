@@ -1,0 +1,118 @@
+{
+  "id": "chinese-journal-of-mycology-cn-submission",
+  "name": {
+    "zh": "《中国真菌学杂志》投稿稿",
+    "en": "Chinese Journal of Mycology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国真菌学杂志》临床、基础研究论著及综述等稿件，1.5倍行距。",
+    "en": "Clinical and basic research and review submissions with 1.5 line spacing."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-mycology-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国真菌学杂志》投稿指南",
+    "url": "https://zjxz.cbpt.cnki.net/portal/journal/portal/client/news/ZJXZ_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。中文一般20字以内；英文摘要署名前3作者，其余et al。",
+        "en": "Match Chinese title, usually ≤20 Chinese characters; English abstract lists up to 3 authors followed by et al."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金、课题项目名称及编号，首页左下脚注。",
+        "en": "Funding project name and grant number in first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "第一作者姓名、职称及联系信息（如需）。",
+        "en": "First author name, professional title and contact details if needed."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者姓名、详细地址及电子邮箱。",
+        "en": "Corresponding author name, postal address and email."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

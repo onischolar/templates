@@ -1,0 +1,225 @@
+{
+  "id": "applications-in-plant-sciences-resource-and-application-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Applications in Plant Sciences 资源与应用论文投稿",
+    "en": "Applications in Plant Sciences resource and application articles"
+  },
+  "description": {
+    "zh": "APPS Resource 与 Application Articles，结构摘要、双倍行距、行页码、文末表图、附录及独立补材。",
+    "en": "APPS Resource and Application Articles with structured abstract, double spacing, continuous line/page numbers, end artwork, appendices and supporting files."
+  },
+  "reference": {
+    "label": "Applications in Plant Sciences Author Guidelines",
+    "url": "https://bsapubs.onlinelibrary.wiley.com/hub/journal/21680450/homepage/forauthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applications-in-plant-sciences-resource-and-application-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正文≤6000词，题名≤125字符、摘要≤200词、4–8关键词；初投图文末，修回图另交。",
+        "en": "Body ≤6,000 words, title ≤125 characters, abstract ≤200, 4–8 keywords. Initial end figures, revision originals separate."
+      },
+      "options": [
+        "complete",
+        "main",
+        "revision-main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "revision-main": {
+          "zh": "修回正文（图件另交）",
+          "en": "Revised text (separate figures)"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "≤65字符（含空格）",
+        "en": "Maximum 65 characters including spaces."
+      },
+      "default": ""
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者姓",
+        "en": "Running author surname(s)"
+      },
+      "description": {
+        "zh": "首作者姓；两人写两姓，三人以上首姓加 et al.。复姓可在此填。",
+        "en": "First surname; two surnames for two authors, or first surname + et al. for three or more. Override for compound surnames."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "正文词数（不含摘要、参考文献）",
+        "en": "Count the main text excluding abstract and references."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须开行号。仅无障碍检查可暂时关闭。",
+        "en": "Keep on for submission; switch off only for an accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "application",
+        "resource"
+      ],
+      "optionLabels": {
+        "application": {
+          "zh": "应用论文",
+          "en": "Application Article"
+        },
+        "resource": {
+          "zh": "资源论文",
+          "en": "Resource Article"
+        }
+      },
+      "default": "application",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-premise",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "running_author"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "chinese-journal-of-joint-surgery-electronic-edition-cn-submission",
+  "name": {
+    "zh": "《中华关节外科杂志（电子版）》投稿稿",
+    "en": "Chinese Journal of Joint Surgery (Electronic Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《中华关节外科杂志（电子版）》论著、综述及病例投稿，双倍行距、文末图与独立作者信息页。",
+    "en": "Research, review and case submissions with double-spaced text, end-matter figures and a separate author-information page."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-joint-surgery-electronic-edition-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华关节外科杂志（电子版）》稿约",
+    "url": "https://zhgjwkzz.cma-cmc.com.cn/CN/column/column42331.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著≤5000字含图表文献，中文摘要≤400字、英文约250实词。",
+        "en": "Research ≤5000 Chinese characters including figures and references; Chinese abstract ≤400, English around 250 content words."
+      },
+      "options": [
+        "research",
+        "review",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报道/临床笔记",
+          "en": "Case report or clinical note"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文对照题名；中文通常20字以内。",
+        "en": "English counterpart; Chinese title generally within 20 characters."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯地址及邮编。",
+        "en": "Postal address and postcode."
+      },
+      "default": ""
+    },
+    "degree_position": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First-author biography"
+      },
+      "description": {
+        "zh": "第一作者简介≤200字，另交免冠正面JPG原图。",
+        "en": "First-author biography ≤200 Chinese characters; submit the original portrait JPG separately."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿文末附图；作者信息另导，完整稿包含两者。",
+        "en": "Main places figures after the references; export author information separately or include it in Complete."
+      },
+      "options": [
+        "main",
+        "author-info",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "第一及通信作者信息",
+        "en": "First and corresponding author details"
+      },
+      "description": {
+        "zh": "姓名、性别、出生年月、单位、通信地址、邮编、电话、传真和电子邮件。",
+        "en": "Names, gender, birth month/year, affiliation, postal address, postcode, telephone, fax and email."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Manuscript word count"
+      },
+      "description": {
+        "zh": "正文字数。",
+        "en": "Word/character count of the manuscript."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "degree_position",
+      "funding",
+      "author_details"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

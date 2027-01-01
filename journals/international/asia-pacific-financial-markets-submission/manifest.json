@@ -1,0 +1,155 @@
+{
+  "id": "asia-pacific-financial-markets-submission",
+  "name": {
+    "en": "Asia-Pacific Financial Markets",
+    "zh": "亚太金融市场期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Asia-Pacific Financial Markets.",
+    "zh": "适用于《亚太金融市场》的研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asia-pacific-financial-markets-submission/citation.csl",
+  "reference": {
+    "label": "Asia-Pacific Financial Markets — Instructions for authors",
+    "url": "https://link.springer.com/journal/10690/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      },
+      "description": {
+        "en": "Separate title page, main manuscript, complete manuscript or supplementary information.",
+        "zh": "单独导出题名页、主稿、完整稿或补充材料。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Appropriate Journal of Economic Literature codes, e.g. C23, G21.",
+        "zh": "按研究主题填写JEL分类号，如C23、G21。"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC分类号"
+      },
+      "description": {
+        "en": "Mathematical Subject Classification codes, e.g. 91G10, 62P05.",
+        "zh": "数学主题分类号，如91G10、62P05。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "description": {
+        "en": "Fax number with international dialing code, if available.",
+        "zh": "填写含国际区号的传真号码（如有）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "animal-welfare",
+      "materials-availability",
+      "code-availability",
+      "source-note"
+    ],
+    "privateFields": [
+      "corresponding_fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,190 @@
+{
+  "id": "acta-neuropathologica-submission",
+  "name": {
+    "en": "Acta Neuropathologica Manuscript",
+    "zh": "《神经病理学学报》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews, case reports and correspondence for Acta Neuropathologica.",
+    "zh": "适用于《神经病理学学报》的原著、综述、病例报告和来信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-neuropathologica-submission/citation.csl",
+  "reference": {
+    "label": "Acta Neuropathologica – Submission guidelines",
+    "url": "https://link.springer.com/journal/401/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立图片稿"
+        }
+      },
+      "description": {
+        "en": "Main includes tables and figure legends after references; artwork is separate. Complete copy includes all material.",
+        "zh": "主稿文献后排表和图题；图片另交；完整稿保留全部内容。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "case",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Exceptional Case Report",
+          "zh": "例外病例报告"
+        },
+        "letter": {
+          "en": "Correspondence (≤1000 words and 2 printed pages)",
+          "zh": "来信（≤1000词及2刊页）"
+        }
+      },
+      "description": {
+        "en": "Abstract 200–300 words, one paragraph; 4–6 keywords. Most individual cases use Correspondence.",
+        "zh": "摘要200–300词、单段；4–6关键词。个案通常选择来信。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者国际区号及电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax, including country code.",
+        "zh": "通讯作者传真号码及国际区号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "consent-publication",
+    "animal-compliance",
+    "animal-compliance-blind",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-compliance"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

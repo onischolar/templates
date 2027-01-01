@@ -1,0 +1,219 @@
+{
+  "id": "british-journal-of-nutrition-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "British Journal of Nutrition 研究论文",
+    "en": "British Journal of Nutrition Research Article"
+  },
+  "description": {
+    "zh": "适用于 British Journal of Nutrition 原创研究，单段摘要、上标圆括号引文、文末表格与独立图件。",
+    "en": "Research Article for British Journal of Nutrition, with unstructured abstract, superscript parenthetical citations, end tables and separate artwork."
+  },
+  "reference": {
+    "label": "British Journal of Nutrition Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/british-journal-of-nutrition/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-nutrition-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abbreviations",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical Abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿含文末表格及图题，图件另交；完整稿保留全部图表。",
+        "en": "Main manuscript includes end tables and figure legends; artwork is exported separately. Complete manuscript retains all displays."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding author fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过45字符（含空格）。",
+        "en": "No more than 45 characters including spaces."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无专项资助",
+          "en": "Confirmed no specific funding"
+        }
+      }
+    }
+  }
+}

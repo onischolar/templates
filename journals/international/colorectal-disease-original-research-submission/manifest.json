@@ -1,0 +1,216 @@
+{
+  "id": "colorectal-disease-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Colorectal Disease 原创研究投稿稿",
+    "en": "Colorectal Disease Original Research"
+  },
+  "description": {
+    "zh": "适用于 Colorectal Disease 原创研究投稿，含四段结构摘要、文献贡献说明和文末表格。",
+    "en": "Original research submissions to Colorectal Disease with four-part abstract, contribution statement and end tables."
+  },
+  "reference": {
+    "label": "Colorectal Disease Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14631318/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/colorectal-disease-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "permissions",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "contribution-statement",
+    "graphical-abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "permissions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "可视摘要",
+          "en": "Visual abstract"
+        }
+      },
+      "description": {
+        "en": "Original ≤3000 words excluding abstract, references and displays; abstract ≤250, ≤4 illustrations, contribution statement ≤50 words.",
+        "zh": "原创研究≤3000词（不含摘要、文献、图表），摘要≤250、图表≤4，贡献声明≤50词。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Choose no funding only when no funding was received.",
+        "zh": "未获资助时选择无资助。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "id": "anatomical-science-international-manuscript-submission",
+  "name": {
+    "zh": "《国际解剖科学》投稿稿",
+    "en": "Anatomical Science International Manuscript"
+  },
+  "description": {
+    "zh": "适用于国际解剖科学期刊原著、综述、病例及方法学稿件。",
+    "en": "Anatomical Science International original, review, case and methodology manuscripts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anatomical-science-international-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Anatomical Science International Instructions for Authors",
+    "url": "https://link.springer.com/journal/12565/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "The main includes appendix, legends, tables and figures. Separate title, cover and supplement available.",
+        "zh": "主稿文末附录、图例、表、图。可分别导出题页、投稿信、补材。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Case ≤2000; methodology ≤3000 excluding refs; miscellaneous ≤1000 without refs. Abstract ≤250; mini-abstract ≤30; 5 keywords.",
+        "zh": "病例≤2000、方法≤3000不含文献、其他≤1000无文献；摘要≤250、微摘要≤30、5个关键词。"
+      },
+      "default": "Original article",
+      "options": [
+        "Original article",
+        "Review",
+        "Case report",
+        "Methodology",
+        "Miscellaneous"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if no financial support was received.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Short running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title, fewer than 40 characters including spaces.",
+        "zh": "含空格少于40字符。"
+      }
+    },
+    "cadaver_research": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Cadaver research",
+        "zh": "遗体捐献研究"
+      },
+      "description": {
+        "en": "Include the required cadaver ethics and donor acknowledgment statements.",
+        "zh": "印本刊规定的遗体研究伦理和捐献者致谢声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "mini-abstract",
+    "abbreviations",
+    "author-contributions-blind",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

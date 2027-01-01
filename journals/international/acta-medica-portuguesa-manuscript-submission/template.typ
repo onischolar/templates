@@ -27,11 +27,11 @@
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.where(kind:image):set figure(supplement:tr([Figura],[Figure]))
+  show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   show figure.caption:c=>context{
     let n=if c.numbering==none{none}else{c.counter.display(c.numbering)}
-    block(width:100%,sticky:true,[#strong([#c.supplement#if n!=none{[ #n]}])#linebreak()#emph(c.body)])
+    block(width:100%,sticky:true,[#strong([ #if c.kind==image {tr([Figura],[Figure])}else{c.supplement}#if n!=none{[ #n]}])#linebreak()#emph(c.body)])
   }
   set table(align:left+top,inset:(x:4pt,y:4pt))
   set footnote.entry(separator:none)
@@ -59,7 +59,7 @@
     }
   }
   let art-caption(kind,n,t)={
-    if n!=none{block(width:100%,sticky:true,strong([#if kind==table{tr([Tabela],[Table])}else{tr([Fig.],[Fig.])} #n]))}
+    if n!=none{block(width:100%,sticky:true,strong([#if kind==table{tr([Tabela],[Table])}else{tr([Figura],[Figure])} #n]))}
     if has(t){block(width:100%,sticky:true,emph(t))}
   }
   show: if mode in ("tables","figures","legends"){it=>it}else{oni-figures.with(layout:p=>context{

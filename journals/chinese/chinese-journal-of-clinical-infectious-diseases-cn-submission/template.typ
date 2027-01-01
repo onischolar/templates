@@ -1,142 +1,167 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
-#let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
-  let g(k) = meta.at(k, default: "")
-  let s(k) = slots.at(k, default: none)
-  let has(v) = v not in (none, "", [], [ ])
-  let named = not meta.is_blind
-  let authors = if named { meta.authors } else { () }
-  let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
-  let all-units = authors.map(units).flatten()
-  let names = all-units.map(u => u.name).dedup()
-  let byline(en: false) = {
-    let key = if en { "name_en" } else { "name" }
-    authors.filter(a => has(a.at(key, default: ""))).map(a => {
-      let ids = units(a).map(u => str(names.position(v => v == u.name) + 1)).dedup()
-      [#a.at(key)#if names.len() > 1 and ids.len() > 0 { super(ids.join(",")) }]
-    }).join(if en { [, ] } else { [　] })
-  }
-  let addresses(en: false) = names.enumerate().map(((i, n)) => {
-    let match = all-units.find(u => u.name == n and has(u.at("name_en", default: "")))
-    let val = if en { if match != none { match.name_en } } else { n }
-    if has(val) { [#if names.len() > 1 { super(str(i + 1)) }#val] }
-  }).filter(has).join(if en { [; ] } else { [；] })
-  set document(title: meta.title, author: authors.map(a => a.name))
-  set page(paper: "a4", margin: 25mm, numbering: "1", number-align: center + bottom)
-  let lead = 8pt
-  set text(font: zh-serif, size: 10.5pt, lang: "zh", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead, justify: true)
-  set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)
-  show footnote.entry: set text(font: zh-serif, size: 9pt)
-  show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt)
-  let line-row(value, fs: 10.5pt, font: zh-serif, en: false, weight: "regular", edge: left, gap: 5pt) = if has(value) {
-    block(width: 100%, below: gap, {
-      set text(font: font, size: fs, lang: if en { "en" } else { "zh" }, weight: weight)
-      set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: edge == left)
-      align(edge, value)
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let has(x)=x not in (none,[],[ ],"",())
+  let s(k)=slots.at(k,default:none)
+  let m(k,d:"")=meta.at(k,default:d)
+  let merge(a,b)=if has(a) and has(b){if a==b{a}else{[#a#parbreak()#b]}}else if has(a){a}else{b}
+  let named=not meta.is_blind
+  let people=if meta.is_blind{()}else{meta.authors}
+  let units=people.map(a=>a.affiliation_list).flatten().dedup(key:u=>u.name)
+  let byline(en:false)=people.map(a=>{
+    let n=a.at(if en{"name_en"}else{"name"},default:"")
+    let ix=a.affiliation_list.map(u=>units.position(x=>x.name==u.name)+1).dedup()
+    if has(n){[#n#if units.len()>1 and ix.len()>0{super(ix.map(str).join(","))}#if a.at("corresponding",default:false) or (not people.any(x=>x.at("corresponding",default:false)) and a==people.first()){super(sym.ast)}]}
+  }).filter(has).join(if en{", "}else{"，"})
+  let unitline(en:false)=units.enumerate().map(((i,u))=>{
+    let n=u.at(if en{"name_en"}else{"name"},default:"")
+    if has(n){[#if units.len()>1{[(#(i+1)) ]}#n]}
+  }).filter(has).join(if en{"; "}else{"；"})
+  let cor=people.filter(a=>a.at("corresponding",default:false))
+  if cor.len()==0 and people.len()>0{cor=(people.first(),)}
+  set document(title:meta.title,author:people.map(a=>a.name))
+  set page(paper:"a4",margin:25mm,numbering:"1",number-align:center+bottom)
+  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
+  let row(c,font:zh-serif,size:10.5pt,bold:false,base:16pt,space:0pt,sticky:false)=if has(c){
+    block(width:100%,above:space,below:space,sticky:sticky,{
+      set text(font:font,size:size,weight:if bold{"bold"}else{"regular"},top-edge:1em,bottom-edge:0pt)
+      set par(first-line-indent:0pt,leading:calc.max(0pt,base - size),spacing:0pt,justify:false)
+      c
     })
   }
-  let field(tag, value, en: false) = if has(value) {
-    line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
-  }
-  line-row(meta.title, fs: 16pt, font: zh-strong, weight: "bold", edge: left, gap: 8pt)
-  line-row(byline(), fs: 11pt, font: zh-serif, edge: left)
-  line-row(addresses(), edge: left)
-  if named {
-    if has(g("correspondence")) { field([通信作者：], g("correspondence")) }
-    else if has(g("corresponding_name")) or has(g("correspondence_en")) { field([通信作者：], [#g("corresponding_name") #g("correspondence_en")]) }
-    field([DOI：], g("doi"))
-    field([稿件编号：], g("article_number"))
-  }
-  let english-byline = {
-    line-row(g("title_en"), fs: 14pt, font: latin-serif, en: true, weight: "bold", edge: left, gap: 7pt)
-    line-row(byline(en: true), font: latin-serif, en: true, edge: left)
-    line-row(addresses(en: true), font: latin-serif, en: true, edge: left)
-    if named and has(g("correspondence_en")) { field([Corresponding author: ], g("correspondence_en"), en: true) }
-  }
-  let display-abstract(en: false) = {
-    let labels = if en { ("Objective","Methods","Results","Conclusions") } else { ("目的","方法","结果","结论") }
-    let keys = ("objective","methods","results","conclusions")
-    let parts = keys.zip(labels).map(((k,tag)) => {
-      let v = s("abstract-" + (if en {"en"} else {"zh"}) + "-" + k)
-      if has(v) { [#strong(tag)　#v] }
-    }).filter(has)
-    let value = if parts.len() > 0 { parts.join([　]) } else { s(if en {"abstract-en"} else {"abstract"}) }
-    if has(value) { field(if en {[【Abstract】]} else {[【摘要】]}, value, en: en) }
-  }
-  let chinese-abstract = {
-    display-abstract()
-    if meta.keywords_list.len() > 0 { field([【关键词】　], meta.keywords_list.join("；")) }
-  }
-  let english-abstract = {
-    display-abstract(en: true)
-    if meta.keywords_en_list.len() > 0 { field([【Key words】 ], meta.keywords_en_list.join("; "), en: true) }
-  }
-  chinese-abstract
-  if named {
-    field([基金项目：], g("funding"))
-    field([临床试验注册：], g("registration"))
-  }
-  english-byline
-  english-abstract
-  if named {
-    field([Fund programs: ], g("funding_en"), en: true)
-    field([Trial Registration: ], g("registration_en"), en: true)
-  }
-  let body = slots.body
-  let first = body.at("children", default: (body,)).find(x => x.func() == heading and x.depth == 1)
-  let intro = first != none and first.body in ([引言], [前言], [绪论], [Introduction])
-  let section-number(..args) = {
-    let n = args.pos()
-    if n.len() == 1 { [] }
-    else if n.len() == 2 { numbering("1.", n.last()) }
-    else if n.len() == 3 { numbering("（1）", n.last()) }
-    else { numbering("①", n.last()) }
-  }
-  set heading(numbering: section-number, supplement: [节])
-  show heading: h => context {
-    if not (intro and h.depth == 1 and h.body == first.body) {
-      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
-      block(width: 100%, sticky: true, above: lead, below: lead, {
-        set text(font: zh-strong, size: if h.depth == 1 { 12pt } else { 10.5pt })
-        set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
-        align(if h.depth == 1 { center } else { left }, [#if n != [] { [#n　] }#h.body])
+  let correspondence(en:false)={
+    let legacy=if named{if en{m("correspondence_en")}else{merge(m("correspondence"),if has(m("corresponding_name")) or has(m("correspondence_en")){[#m("corresponding_name") #m("correspondence_en")]})}}
+    if has(legacy){row([#strong(if en{[Corresponding author: ]}else{[通信作者：]})#legacy],font:if en{latin-serif}else{zh-serif},size:10pt,base:15pt,space:2pt)}
+    else if cor.len()>0{
+      let items=cor.map(a=>{
+        let n=a.at(if en{"name_en"}else{"name"},default:"")
+        if not has(n){n=a.name}
+        [#n#if has(a.at("email",default:"")){[, Email: #a.email]}]
       })
+      row([#strong(if en{[Corresponding author: ]}else{[通信作者：]})#items.join(if en{"; "}else{"；"})],font:if en{latin-serif}else{zh-serif},size:10pt,base:15pt,space:2pt)
     }
   }
-  show: oni-figures.with(translated: (image: [Figure], table: [Table]), layout: p => {
-    let caption = block(width: 100%, sticky: p.above, below: if p.above { 6pt } else { 0pt }, align(left, p.captions))
-    if p.above { p.words; caption }
-    p.body
-    if not p.above { v(4pt); caption }
-    if p.note != none { block(width: 100%, above: 4pt, align(left, text(size: 9pt, p.note))) }
-    p.footnotes
-  })
-  set figure(numbering: "1", gap: 4pt)
-  show figure: set block(above: 5pt, below: 5pt)
-  show figure.where(kind: image): set figure(supplement: [图])
-  show figure.where(kind: table): set figure(supplement: [表])
-  show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.where(kind: table): set figure.caption(position: top)
-  set figure.caption(separator: [　])
-  show figure.caption: set text(font: zh-serif, size: 9pt, weight: "regular")
-  show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
-  set math.equation(numbering: "(1)", number-align: right)
-  if named { field([伦理审批：], g("ethics")) }
-  body
-  if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
-  if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
-  if named {
-    field([协作组成员：], g("group_members"))
-    field([利益冲突：], g("conflict"))
-    field([作者贡献声明：], g("contributions"))
+  let titles(en:false)={
+    if en{
+      row(m("title_en"),font:latin-serif,size:14pt,base:20pt,bold:true,sticky:true,space:4pt)
+      row(byline(en:true),font:latin-serif,size:11pt,base:16pt)
+      row(unitline(en:true),font:latin-serif,size:10pt,base:15pt)
+      correspondence(en:true)
+    }else{
+      row(meta.title,font:zh-strong,size:16pt,base:22pt,bold:true,sticky:true,space:4pt)
+      row(byline(),size:11pt,base:16pt)
+      row(unitline(),size:10pt,base:15pt)
+      correspondence()
+      if named and has(m("doi")){row([#strong[DOI：]#m("doi")],size:10pt)}
+      if named and has(m("article_number")){row([#strong[稿件编号：]#m("article_number")],size:10pt)}
+    }
   }
-  let bib = s("bibliography")
-  let manual = s("bib_manual")
-  if has(bib) or has(manual) {
-    block(sticky: true, above: lead, below: lead, text(font: zh-strong, size: 12pt, weight: "bold")[参考文献])
-    render-bib(bib, size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt, hanging-indent: 18pt)
+  let abs(en:false)={
+    let labels=if en{("Objective","Methods","Results","Conclusions")}else{("目的","方法","结果","结论")}
+    let keys=("objective","methods","results","conclusions")
+    let parts=keys.zip(labels).map(((k,l))=>{
+      let c=if en{s("abstract-en-"+k)}else{merge(s("abstract-zh-"+k),s("abstract-"+k))}
+      if has(c){[#text(font:if en{latin-serif}else{zh-strong},weight:"bold",l)#h(1em)#c]}
+    }).filter(has)
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    if has(raw) or parts.len()>0{
+      row([#text(font:if en{latin-serif}else{zh-strong},weight:"bold",if en{[【Abstract】]}else{[【摘要】]})#if has(raw){raw}#if parts.len()>0{if has(raw){parbreak()};parts.join(parbreak())}],font:if en{latin-serif}else{zh-serif},size:10pt,base:16pt,space:2pt)
+    }
+    let kw=if en{meta.keywords_en_list}else{meta.keywords_list}
+    if kw.len()>0{row([#strong(if en{[Key words: ]}else{[关键词：]})#kw.join(if en{"; "}else{"；"})],font:if en{latin-serif}else{zh-serif},size:10pt,base:16pt)}
+    let fund=m(if en{if meta.is_blind{"funding_en_blind"}else{"funding_en"}}else{if meta.is_blind{"funding_blind"}else{"funding"}})
+    if has(fund){row([#strong(if en{[Fund program: ]}else{[基金项目：]})#fund],font:if en{latin-serif}else{zh-serif},size:10pt,base:16pt,space:2pt)}
+    let reg=if meta.is_blind{s(if en{"trial-registration-en-blind"}else{"trial-registration-blind"})}
+      else{merge(m(if en{"registration_en"}else{"registration"}),s(if en{"trial-registration-en"}else{"trial-registration"}))}
+    if has(reg){row([#strong(if en{[Trial registration: ]}else{[临床试验注册：]})#reg],font:if en{latin-serif}else{zh-serif},size:10pt,base:16pt,space:2pt)}
   }
-  if named { field([作者简介：], g("author_bio")) }
+  let statement(tag,k,size:8pt)={
+    let v=if not meta.is_blind and k=="ethics-statement"{merge(m("ethics"),s(k))}else{s(if meta.is_blind{k+"-blind"}else{k})}
+    if has(v){row([#text(font:zh-strong,weight:"bold",tag)#h(1em)#v],size:size,base:14pt,space:2pt)}
+  }
+  let section-number(..args)={
+    let n=args.pos()
+    if n.len()==1{[]}
+    else if n.len()==2{numbering("1.",n.last())}
+    else if n.len()==3{numbering("（1）",n.last())}
+    else{numbering("①",n.last())}
+  }
+  set heading(numbering:section-number,supplement:[节])
+  show heading:set text(font:zh-strong,size:11pt,weight:"bold")
+  show heading.where(level:1):set text(size:12pt)
+  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1):set align(center)
+  show heading:set block(above:9pt,below:5pt,sticky:true)
+  show:oni-figures.with(translated:(image:[Figure],table:[Table]))
+  set figure(numbering:"1",gap:5pt)
+  show figure.where(kind:image):set figure(supplement:[图])
+  show figure.where(kind:table):set figure(supplement:[表])
+  show figure.where(kind:table):set figure.caption(position:top)
+  set figure.caption(separator:h(.5em))
+  show figure.caption:set text(size:9pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},align:center+horizon,inset:(x:3pt,y:3pt))
+  show table.cell:set text(size:9pt)
+  show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  show footnote.entry:set text(size:9pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:2pt)
+  set math.equation(numbering:"(1)",supplement:[式])
+  let appendices(doc)={
+    counter(heading).update(0)
+    set heading(supplement:[附录],numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1{[附录 #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+    })
+    let nodes=doc.fields().at("children",default:(doc,))
+    let cuts=range(nodes.len()).filter(i=>nodes.at(i).func()==heading and nodes.at(i).fields().at("depth",default:1)==1)
+    let part(c,letter)={
+      for kind in (image,table){counter(figure.where(kind:kind)).update(0)}
+      counter(math.equation).update(0)
+      let n(i)=letter+str(i)
+      show figure.where(kind:image).or(figure.where(kind:table)):set figure(numbering:n)
+      set math.equation(numbering:i=>"("+n(i)+")")
+      c
+    }
+    if cuts.len()==0{heading(numbering:none)[附录 A];counter(heading).update(1);part(doc,"A")}
+    else{for (i,start) in cuts.enumerate(){
+      let stop=cuts.at(i+1,default:nodes.len())
+      nodes.at(start)
+      let pre=if i==0{nodes.slice(0,start)}else{()}
+      part((pre+nodes.slice(start+1,stop)).join(),numbering("A",i+1))
+    }}
+  }
+  let has-native-line(c)=c.func()==linebreak or c.fields().at("children",default:()).any(has-native-line)
+  let refs()=if has(s("bib_manual")) or has(s("bibliography")) or slots.bib_entries.len()>0{
+    heading(numbering:none)[参考文献]
+    let tr=(:)
+    for ln in m("translated_refs").split("\n"){
+      let v=ln.split("=")
+      if v.len()>1 and v.first()!=""{tr.insert(v.first(),v.slice(1).join("="))}
+    }
+    if slots.bib_entries.len()>0 and tr.len()>0{
+      render-bib(s("bib_manual"),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+      let entries=slots.bib_entries.map(e=>{
+        let v=tr.at(e.key,default:none)
+        if has(v) and e.lang=="zh" and not has-native-line(e.body){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,v)#if not v.contains("(in Chinese)"){[ (in Chinese)]}])}
+        e
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+    }else{render-bib(s("bibliography"),size:10.5pt,leading:5.25pt,hanging-indent:2em)}
+  }
+  titles();abs();titles(en:true);abs(en:true)
+    if has(s("introduction")){s("introduction")}
+    if has(s("body")){s("body")}
+    statement([伦理审批及知情同意：],"ethics-statement",size:10pt)
+    if has(s("appendix")){appendices(s("appendix"))}
+    if not meta.is_blind and has(s("acknowledgements")){row([#strong[志谢]#h(1em)#s("acknowledgements")],size:10pt,space:2pt)}
+    if named and has(m("group_members")){row([#strong[协作组成员：]#m("group_members")],size:10pt,space:2pt)}
+    let coi=if meta.is_blind{s("competing-interests-blind")}else{merge(m("conflict"),s("competing-interests"))}
+    row([#strong[利益冲突：]#if has(coi){coi}],space:2pt)
+    let contrib=if meta.is_blind{s("author-contributions-blind")}else{merge(m("contributions"),s("author-contributions"))}
+    if m("article_type",d:"research")=="research" or has(contrib){row([#strong[作者贡献声明：]#if has(contrib){contrib}],space:2pt)}
+    statement([生成式AI使用声明：],"ai-disclosure",size:10pt)
+  refs()
+  if named and has(m("author_bio")){row([#strong[作者简介：]#m("author_bio")],size:10pt,space:2pt)}
 }

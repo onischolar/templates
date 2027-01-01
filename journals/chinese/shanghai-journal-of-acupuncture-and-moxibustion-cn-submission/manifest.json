@@ -1,0 +1,156 @@
+{
+  "id": "shanghai-journal-of-acupuncture-and-moxibustion-cn-submission",
+  "name": {
+    "zh": "《上海针灸杂志》投稿稿",
+    "en": "Shanghai Journal of Acupuncture and Moxibustion Submission"
+  },
+  "description": {
+    "zh": "适用于《上海针灸杂志》临床、实验、系统评价及综述等双语稿，含独立投稿说明页。",
+    "en": "Bilingual research, systematic review and review submissions with a separate submission statement."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/shanghai-journal-of-acupuncture-and-moxibustion-cn-submission/references.csl",
+  "reference": {
+    "label": "《上海针灸杂志》投稿须知",
+    "url": "https://www.acumoxj.com/ask.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名≤20字，英文对应题名≤120字符（含空格），实词首字母大写。",
+        "en": "Chinese title ≤20 characters; English title ≤120 characters including spaces; capitalize significant words."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称及编号，可写多个项目。",
+        "en": "Grant names and numbers."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "第一作者姓名、出生年份、职位、职称、邮箱及研究方向。",
+        "en": "First author name, year of birth, position, title, email and research interest."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者姓名、出生年份、职位、职称、邮箱及研究方向。",
+        "en": "Corresponding author name, year of birth, position, title, email and research interest."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文和图表；投稿说明页另交，完整核对稿合并。",
+        "en": "Main includes text and artwork; submission statement is separate; complete combines both."
+      },
+      "options": [
+        "main",
+        "complete",
+        "statement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "statement": {
+          "zh": "投稿说明页",
+          "en": "Submission statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "submission-statement",
+    "submission-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "submission-statement",
+      "trial-registration"
+    ]
+  }
+}

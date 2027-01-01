@@ -1,0 +1,129 @@
+{
+  "id": "bulletin-of-the-geological-society-of-finland-submission",
+  "name": {
+    "en": "Bulletin of the Geological Society of Finland",
+    "zh": "《芬兰地质学会通报》投稿稿"
+  },
+  "description": {
+    "en": "Initial research and short communication manuscripts for the Bulletin of the Geological Society of Finland, with separate tables and electronic appendices.",
+    "zh": "适用于《芬兰地质学会通报》研究论文及短通讯初投稿，表格和电子附录另交。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "url": "https://www.geologinenseura.fi/fi/bulletin/instructions",
+    "label": "Bulletin of the Geological Society of Finland author instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "artwork",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Electronic appendices",
+          "zh": "电子附录"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research <10000 words; short communication ≤3000 words and 2–3 figures/tables. Initial references may use any complete style.",
+        "zh": "研究稿通常少于10000词；短通讯约3000词、2–3图表。初投稿文献格式不限。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短通讯"
+        }
+      },
+      "description": {
+        "en": "Research: about 200-word abstract; short communication: shorter. Both use 5–10 semicolon-separated keywords.",
+        "zh": "研究稿摘要约200词；短通讯更短；两者均5–10关键词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; off only for accessibility checking of long tables.",
+        "zh": "投稿保持开启；关闭仅用于长表无障碍核对。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-suggestions"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -13,12 +13,14 @@
   let fr=m("manuscript_language")=="fr"
   let L(en,frtext)=if fr{frtext}else{en}
   set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+right)
+  set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:if fr{"fr"}else{"en"},region:"CA",top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
+  set par(leading:lead,spacing:lead,first-line-indent:(amount:.5in,all:true),justify:false)
   set heading(numbering:none)
   show table:set par.line(numbering:none)
   show heading:set text(weight:"bold",size:12pt)
+  show heading:set par(first-line-indent:0pt)
+  show heading.where(level:1):set align(center)
   show heading.where(level:3):set text(style:"italic")
   show heading:set block(above:lead+4pt,below:lead,sticky:true)
   show table.cell:set par(leading:lead,spacing:0pt,first-line-indent:0pt)
@@ -36,7 +38,7 @@
   let safe(k)=s(if named{k}else{k+"-blind"})
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
-  let title()=if has(meta.title){block(width:100%,below:lead,sticky:true,strong(meta.title))}
+  let title()=if has(meta.title){block(width:100%,below:lead,sticky:true,align(center,strong(meta.title)))}
   let signatures(details:true)=if named{
     if authors.len()>0{
       authors.map(a=>[

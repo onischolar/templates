@@ -1,0 +1,165 @@
+{
+  "id": "chinese-journal-of-radiological-medicine-and-protection-cn-submission",
+  "name": {
+    "zh": "《中华放射医学与防护杂志》投稿稿",
+    "en": "Chinese Journal of Radiological Medicine and Protection Submission"
+  },
+  "description": {
+    "zh": "适用于《中华放射医学与防护杂志》原创论著与综述投稿稿。论著一般不超过6000字。",
+    "en": "Original research and review submissions for Chinese Journal of Radiological Medicine and Protection."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-radiological-medicine-and-protection-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华放射医学与防护杂志》作者须知",
+    "url": "https://cs.medjournals.cn/cn/zhfsyxyfhzz/authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名一般25字以内；英文不宜超过10个实词。",
+        "en": "Chinese title usually ≤25 characters; English title ≤10 significant words."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "课题中文正式名称及编号；列在中文关键词后。",
+        "en": "Official Chinese funding source and grant number after Chinese keywords."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "课题英文正式名称及编号；列在英文关键词后。",
+        "en": "Official English funding source and grant number after English keywords."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著双语结构摘要（英文约400实词）；综述可用指示性摘要。",
+        "en": "Research: structured bilingual abstract, English ~400 substantive words; review may use narrative abstract."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line where no native translation exists."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration",
+      "ai-disclosure",
+      "trial-registration-en"
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "climatic-change-submission",
+  "name": {
+    "en": "Climatic Change Manuscript",
+    "zh": "《气候变化》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, letters and commentaries for Climatic Change; title page and separate artwork submission files.",
+    "zh": "适用于《气候变化》研究、综述、来信和评论稿，支持独立题页和图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/climatic-change-submission/citation.csl",
+  "reference": {
+    "label": "Climatic Change submission guidelines",
+    "url": "https://link.springer.com/journal/10584/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "description": {
+        "en": "Default main keeps figure/table placement and captions; separate artwork exports preserve all original items. Complete copy includes all.",
+        "zh": "默认主稿保留图表位置与题注；图件表件独立完整导出；完整稿显示全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "letter",
+        "commentary",
+        "essay",
+        "springboard",
+        "attribution",
+        "book"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article (≤10,000 equivalents)",
+          "zh": "原著（≤10000等效词）"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Letter (≤3500 equivalents)",
+          "zh": "来信（≤3500等效词）"
+        },
+        "commentary": {
+          "en": "Commentary / Response (≈3000 words)",
+          "zh": "评论/回应（约3000词）"
+        },
+        "essay": {
+          "en": "Essay (≈3000 words)",
+          "zh": "随笔（约3000词）"
+        },
+        "springboard": {
+          "en": "Springboard Commentary (precleared)",
+          "zh": "专题评论（经编辑同意）"
+        },
+        "attribution": {
+          "en": "Attribution Research Article",
+          "zh": "归因研究稿"
+        },
+        "book": {
+          "en": "Invited Book Review (≈3000 words)",
+          "zh": "约稿书评（约3000词）"
+        }
+      },
+      "description": {
+        "en": "Word equivalents include references; from the fourth display item, add 300 words each. Abstract 150–250 words (up to 450 when justified).",
+        "zh": "等效词数含文献，第4个起每图表计300词；摘要150–250词，必要时≤450词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; turn off for a review copy if needed.",
+        "zh": "投稿保持行号；核对稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "working-paper-relationship",
+    "data-archive",
+    "reviewer-suggestions",
+    "working-paper-relationship-blind",
+    "data-archive-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "working-paper-relationship",
+      "data-archive"
+    ]
+  }
+}

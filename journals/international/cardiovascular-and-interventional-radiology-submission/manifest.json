@@ -1,0 +1,276 @@
+{
+  "id": "cardiovascular-and-interventional-radiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《心血管与介入放射学》投稿稿",
+    "en": "CardioVascular and Interventional Radiology Submission"
+  },
+  "description": {
+    "zh": "适用于《心血管与介入放射学》临床及实验研究、综述、病例、方案、短通信及来信。",
+    "en": "Clinical/laboratory investigations, reviews, cases, protocols, short communications and letters for CardioVascular and Interventional Radiology."
+  },
+  "reference": {
+    "title": "CardioVascular and Interventional Radiology Submission Guidelines",
+    "url": "https://link.springer.com/journal/270/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiovascular-and-interventional-radiology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "实名题页末五项伦理声明；匿名正文不含；主稿图表在参考文献后。可选图文摘要另交。",
+        "en": "Five ethical statements on title page; excluded from blinded main. Figures/tables after references; optional visual abstract separate."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract",
+        "data-availability",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图例",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "data-availability": {
+          "zh": "数据可用性声明",
+          "en": "Data availability statement"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表",
+          "en": "Reporting checklist"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "临床/实验/科研/方案≤2400，综述≤3000，病例≤1000，短报≤1200，来信≤900词；社论评论仅邀请。",
+        "en": "Clinical/lab/other/protocol ≤2400 words; review ≤3000; case ≤1000; brief ≤1200; letter ≤900. Editorial/commentary invited only."
+      },
+      "options": [
+        "clinical",
+        "laboratory",
+        "other",
+        "review",
+        "case",
+        "protocol",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical investigation"
+        },
+        "laboratory": {
+          "zh": "实验室研究",
+          "en": "Laboratory investigation"
+        },
+        "other": {
+          "zh": "其他科研",
+          "en": "Scientific paper (other)"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "protocol": {
+          "zh": "研究方案",
+          "en": "Study protocol"
+        },
+        "brief": {
+          "zh": "短通信",
+          "en": "Short communication"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter to the editor"
+        }
+      },
+      "default": "clinical",
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "公开试验注册号。",
+        "en": "Public clinical trial registry identifier."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "题名页通讯作者电话。",
+        "en": "Telephone of corresponding author."
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "题名页通讯作者传真。",
+        "en": "Fax of corresponding author."
+      }
+    },
+    "evidence_level": {
+      "type": "string",
+      "label": {
+        "zh": "证据等级",
+        "en": "Level of Evidence"
+      },
+      "description": {
+        "zh": "填写完整等级及研究分类；综述、动物及基础研究可按官规写No level of evidence。",
+        "en": "Full level and study category; use No level of evidence when applicable to a review or basic/animal study."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "graphical-abstract",
+    "code-availability",
+    "code-availability-blind",
+    "abbreviations",
+    "visual-takeaway"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "reporting-checklist",
+      "contact-details",
+      "cover-letter",
+      "code-availability"
+    ]
+  }
+}

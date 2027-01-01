@@ -1,0 +1,211 @@
+{
+  "id": "conservation-physiology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Conservation Physiology 原创研究投稿",
+    "en": "Conservation Physiology research submission"
+  },
+  "description": {
+    "zh": "原创研究投稿，题页通俗摘要、次页摘要，文末声明和替代文字，修稿图件独立。",
+    "en": "Research manuscripts with title-page lay summary, second-page abstract, declarations and figure alt text."
+  },
+  "reference": {
+    "label": "Conservation Physiology Author Guidelines",
+    "url": "https://academic.oup.com/conphys/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/conservation-physiology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "主稿、完整稿或按需导出图件、题页、补材与信件。",
+        "en": "Main, complete draft, or independent figures, title page, supplement and letters."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response",
+        "graphical-abstract"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "submission_stage": {
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "type": "string",
+      "default": "initial",
+      "description": {
+        "zh": "初投或修订／终稿；自动安排图件。",
+        "en": "Initial or revision/final manuscript; figures are placed automatically."
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "initial": {
+          "zh": "初次投稿",
+          "en": "Initial submission"
+        },
+        "revision": {
+          "zh": "修订／终稿",
+          "en": "Revision / final"
+        }
+      }
+    },
+    "line_numbers": {
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "主稿默认印连续行号，预览需要时可关闭。",
+        "en": "Print continuous line numbers by default; turn off for a reading copy."
+      },
+      "setup": false
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "word_count": {
+      "label": {
+        "zh": "总词数",
+        "en": "Total word count"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "题页填写总词数；常见原著3000–6000词，通俗摘要约50词，摘要≤300词。",
+        "en": "Total word count for title page; typical research 3,000–6,000 words, lay summary ~50, abstract ≤300."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "lay-summary",
+    "translated-abstract",
+    "abbreviations",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

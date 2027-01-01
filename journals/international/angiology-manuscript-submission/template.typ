@@ -5,7 +5,7 @@
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
-  let mode=g("document_part",d:"complete")
+  let mode=g("document_part",d:"manuscript")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let lead=15.6pt

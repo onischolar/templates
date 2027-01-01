@@ -1,0 +1,233 @@
+{
+  "id": "american-journal-of-physical-medicine-and-rehabilitation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "American Journal of Physical Medicine & Rehabilitation 投稿稿",
+    "en": "American Journal of Physical Medicine & Rehabilitation"
+  },
+  "description": {
+    "zh": "适用于 American Journal of Physical Medicine & Rehabilitation 原创研究投稿，包括结构摘要及已知与新发现。",
+    "en": "Research article submissions to American Journal of Physical Medicine & Rehabilitation, including structured abstract and What is Known/What is New."
+  },
+  "reference": {
+    "label": "AJPM&R Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ajpmr/accounts/ifauth.htm"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-results",
+    "abstract-conclusions",
+    "what-is-known",
+    "what-is-new",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "financial-benefits",
+    "prior-presentation",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "financial-benefits",
+      "prior-presentation",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Research ≤4000 words, abstract ≤200, exactly 4 keywords, Known/New ≤100 words total, ≤4 tables and 4 figures, ≤30 refs.",
+        "zh": "研究≤4000词，摘要≤200，恰4关键词，已知/新发现合计≤100词，图表各≤4，参考≤30。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "All financial relationships in the past 36 months; use written disclosure when applicable.",
+        "zh": "过去36个月内所有财务关系；如有则填写声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "传真。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for submission; disable only for a separate accessibility reading copy if necessary.",
+        "zh": "投稿要求连续行号；无障碍阅读副本必要时可关闭。"
+      }
+    }
+  }
+}

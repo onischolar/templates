@@ -1,0 +1,247 @@
+{
+  "id": "apmis-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "APMIS 病理学、微生物学与免疫学原创研究投稿",
+    "en": "APMIS Original Research"
+  },
+  "description": {
+    "zh": "适用于 APMIS（PMI Journal）原创研究，含行号、题名页、独立图表和可选通俗摘要。",
+    "en": "Original research submissions to APMIS (PMI Journal) with line numbers, title page, separate artwork options and optional plain-language summary."
+  },
+  "reference": {
+    "label": "APMIS Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16000463/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/apmis-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "presentation",
+    "abstract",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "graphical-abstract",
+    "permissions",
+    "permissions-blind",
+    "plain-language-summary",
+    "suggested-reviewers",
+    "funding-blind",
+    "conflict-of-interest-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "presentation",
+      "permissions",
+      "suggested-reviewers"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract",
+        "plain-summary"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "revision": {
+          "en": "Main manuscript (separate artwork)",
+          "zh": "投稿主稿（图件分交）"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "plain-summary": {
+          "en": "Plain language summary",
+          "zh": "通俗摘要"
+        }
+      },
+      "description": {
+        "en": "Original article with up to 5 keywords; abstract length/style not numerically specified in the current guide.",
+        "zh": "原创稿关键词≤5；现行须知未明确摘要长度和结构。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Less than 40 characters.",
+        "zh": "少于40字符。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for submission. Disable only for an accessible reading copy.",
+        "zh": "投稿必须带行号；仅制作无障碍阅读稿时关闭。"
+      }
+    }
+  }
+}

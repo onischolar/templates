@@ -1,0 +1,272 @@
+{
+  "id": "canadian-journal-of-anesthesia-submission",
+  "name": {
+    "en": "Canadian Journal of Anesthesia / Journal canadien d’anesthésie",
+    "zh": "《加拿大麻醉学杂志》投稿稿"
+  },
+  "description": {
+    "en": "English or French clinical research, review, case and correspondence manuscripts for the Canadian Journal of Anesthesia.",
+    "zh": "适用于《加拿大麻醉学杂志》英文或法文研究、综述、病例及通信稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-journal-of-anesthesia-submission/citation.csl",
+  "reference": {
+    "label": "Canadian Journal of Anesthesia author instructions (English / French)",
+    "url": "https://link.springer.com/journal/12630/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript and artwork",
+          "zh": "完整稿及插图"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Tables follow references; separate artwork and supplements are available as independent documents.",
+        "zh": "表格置于参考文献后，可独立导出插图和补充材料。"
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "稿件语言"
+      },
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "en",
+        "fr"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Manuscript language",
+          "zh": "跟随稿件"
+        },
+        "en": {
+          "en": "English",
+          "zh": "英文"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法文"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "case",
+        "clinical",
+        "letter",
+        "image",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "clinical": {
+          "en": "Clinical/equipment report",
+          "zh": "临床或设备报告"
+        },
+        "letter": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "image": {
+          "en": "Images in Anesthesia",
+          "zh": "麻醉图像"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Research: 3000 words, 50 refs; case or clinical: 2000, 25 refs; review: 7500, 100 refs. Abstract up to 250 words.",
+        "zh": "研究稿3000词/50篇文献，病例或临床稿2000词/25篇，综述7500词/100篇；摘要250词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title of up to 40 characters.",
+        "zh": "40字符以内的短题名。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Highest academic degrees",
+        "zh": "最高学位"
+      },
+      "description": {
+        "en": "Each author’s highest academic degree, alongside their name.",
+        "zh": "各作者姓名及最高学位。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal correspondence address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone with international code.",
+        "zh": "含国际区号的电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Fax number with international code.",
+        "zh": "含国际区号的传真号码。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry name, number and date of registration.",
+        "zh": "登记平台、编号及日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "implication-statement",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-clinical-features",
+    "abstract-source",
+    "abstract-principal-findings",
+    "abstract-translation",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

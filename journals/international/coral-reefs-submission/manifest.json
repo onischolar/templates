@@ -1,0 +1,220 @@
+{
+  "id": "coral-reefs-submission",
+  "name": {
+    "en": "Coral Reefs Manuscript",
+    "zh": "《珊瑚礁》投稿稿"
+  },
+  "description": {
+    "en": "Coral Reefs journal submissions with an optional second-language abstract in the six permitted languages.",
+    "zh": "适用于《珊瑚礁》投稿，支持官方允许的六种语言第二摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/coral-reefs-submission/citation.csl",
+  "reference": {
+    "label": "Coral Reefs submission guidelines",
+    "url": "https://link.springer.com/journal/338/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Required cover letter confirms all co-authors approve the final manuscript. Three highlights, each ≤120 characters.",
+        "zh": "必交投稿信须全体作者同意最终稿；三条亮点各≤120字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "English abstract required, 150–250 words; optional second-language abstract; keywords 4–6.",
+        "zh": "英文摘要必需150–250词，可选第二语言摘要；关键词4–6。"
+      }
+    },
+    "second_abstract_language": {
+      "type": "string",
+      "default": "none",
+      "label": {
+        "en": "Second abstract language",
+        "zh": "第二摘要语言"
+      },
+      "options": [
+        "none",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "zh-CN",
+        "zh-TW",
+        "ja"
+      ],
+      "optionLabels": {
+        "none": {
+          "en": "Not selected",
+          "zh": "未选择"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        },
+        "pt": {
+          "en": "Portuguese",
+          "zh": "葡萄牙语"
+        },
+        "zh-CN": {
+          "en": "Chinese (simplified)",
+          "zh": "简体中文"
+        },
+        "zh-TW": {
+          "en": "Chinese (traditional)",
+          "zh": "繁体中文"
+        },
+        "ja": {
+          "en": "Japanese",
+          "zh": "日语"
+        }
+      },
+      "description": {
+        "en": "Choose the language of your optional second abstract; provide the translated text yourself.",
+        "zh": "选择第二摘要的语言，并填写作者提供的译文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "second-abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ]
+  }
+}

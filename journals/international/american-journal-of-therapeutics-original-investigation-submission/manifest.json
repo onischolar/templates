@@ -1,0 +1,248 @@
+{
+  "id": "american-journal-of-therapeutics-original-investigation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "American Journal of Therapeutics original investigation",
+    "zh": "《美国治疗学杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "American Journal of Therapeutics Original Investigation submissions, including separate figure files and a reviewer list.",
+    "zh": "适用于《美国治疗学杂志》原创研究投稿，支持图件分件及推荐审稿人名单。"
+  },
+  "reference": {
+    "label": "American Journal of Therapeutics Instructions for Authors",
+    "url": "https://edmgr.ovid.com/ajt/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-therapeutics-original-investigation-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "abstract-background",
+    "abstract-study-question",
+    "abstract-study-design",
+    "abstract-measures-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "source-support",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "correspondence_fax",
+      "reprint_address"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "present-addresses",
+      "cover-letter",
+      "ai-writing",
+      "trial-registration",
+      "suggested-reviewers",
+      "source-support"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reviewers": {
+          "en": "Suggested reviewers list",
+          "zh": "推荐审稿人名单"
+        }
+      },
+      "description": {
+        "en": "Original Investigation ≤3,000 words excluding title page, tables and references; structured abstract ≤300 words. Figures separate.",
+        "zh": "原创≤3000词（不含题名页、表及文献），六段摘要≤300词；原图另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Disclose NIH, Wellcome Trust, HHMI and any other funding for this work.",
+        "zh": "披露本研究所获NIH、Wellcome Trust、HHMI及其他资助。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": {
+        "zh": "按署名顺序填写各作者学位，以分号分隔。",
+        "en": "Degrees in author order, separated by semicolons."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印联系地址",
+        "en": "Reprint address"
+      },
+      "default": "",
+      "description": {
+        "zh": "与通讯地址不同时填写。",
+        "en": "If different from the corresponding author address."
+      }
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "acta-haematologica-submission",
+  "name": {
+    "en": "Acta Haematologica",
+    "zh": "《血液学学报》投稿稿"
+  },
+  "description": {
+    "en": "Manuscripts for Acta Haematologica, including research, review, systematic review, case, brief, methods, guidelines and letters.",
+    "zh": "适用于《血液学学报》研究、综述、系统综述、病例、简报、方法、指南及来信。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-haematologica-submission/references.csl",
+  "reference": {
+    "label": "Acta Haematologica — Author Guidelines and Manuscript Templates",
+    "url": "https://academic.oup.com/aha/pages/author-guidelines"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Manuscript, complete copy, separate title page, artwork, graphical abstract, supplement or cover letter.",
+        "zh": "主稿、完整稿、题页、图件、图文摘要、补材或投稿信。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "supplement",
+        "cover",
+        "complete",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Systematic Review",
+        "Brief Report",
+        "Case Report",
+        "Methods Article",
+        "Guidelines",
+        "Letter"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Research/review/systematic/guidelines typically 5,000 words; brief/methods 3,000; case 2,500; letter 1,000.",
+        "zh": "研究、综述、指南通常5000词；简报及方法3000词；病例2500词；来信1000词。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title for the running head.",
+        "zh": "用于页眉的短标题。"
+      }
+    },
+    "equal_contributor_names": {
+      "type": "string",
+      "label": {
+        "en": "Equal-contribution authors",
+        "zh": "同等贡献作者"
+      },
+      "description": {
+        "en": "List full names exactly as in the author list, separated by semicolons. Add details in the equal-contribution statement.",
+        "zh": "按作者姓名原样填写同等贡献者姓名，以分号分隔；在同等贡献声明栏填写具体说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "equal-contribution",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-summary",
+    "abstract-key-messages",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract-data-registration",
+    "abstract-data-registration-blind",
+    "lay-summary",
+    "graphical-abstract",
+    "abstract-case-presentation",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address",
+      "equal_contributor_names"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration",
+      "equal-contribution",
+      "abstract-data-registration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

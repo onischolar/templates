@@ -1,22 +1,22 @@
 {
   "id": "chinese-journal-of-clinical-infectious-diseases-cn-submission",
   "name": {
-    "zh": "中华临床感染病杂志（中英文）投稿",
+    "zh": "《中华临床感染病杂志（中英文）》投稿稿",
     "en": "Chinese Journal of Clinical Infectious Diseases Submission"
   },
   "description": {
-    "zh": "适用于《中华临床感染病杂志（中英文）》中文论著及综述稿件投稿。",
-    "en": "For research articles and reviews submitted to Chinese Journal of Clinical Infectious Diseases."
+    "zh": "适用于《中华临床感染病杂志（中英文）》论著及综述等双语稿，论著一般6000字以内。",
+    "en": "Bilingual original research and review submissions for Chinese Journal of Clinical Infectious Diseases."
   },
+  "lang": "zh-CN",
   "category": "journal",
   "class": "article",
-  "lang": "zh-CN",
-  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-clinical-infectious-diseases-cn-submission/references.csl",
   "reference": {
-    "label": "中华医学会现行作者须知第2.6与3.2–3.13条（2026）",
+    "label": "《中华临床感染病杂志（中英文）》稿约",
     "url": "https://cs.medjournals.cn/cn/zhlcgrbzz/authors"
   },
-  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "requires": "0.19.0",
   "params": {
     "title_en": {
       "type": "string",
@@ -24,9 +24,11 @@
         "zh": "英文题名",
         "en": "English title"
       },
-      "description": "填写与中文题名对应的英文题名。",
-      "default": "",
-      "setup": false
+      "description": {
+        "zh": "中文一般25字以内，英文对应题名不宜超过10个实词。",
+        "en": "Chinese title generally ≤25 characters; the corresponding English title ≤10 significant words."
+      },
+      "default": ""
     },
     "funding": {
       "type": "string",
@@ -34,9 +36,86 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写基金名称及项目编号。",
-      "default": "",
-      "setup": false
+      "description": {
+        "zh": "课题中文正式名称及编号；列在中文关键词后。",
+        "en": "Official Chinese funding source and grant number after Chinese keywords."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "课题英文正式名称及编号；列在英文关键词后。",
+        "en": "Official English funding source and grant number after English keywords."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著中英结构摘要（中文≤400字、英文约250词）；综述叙述摘要。",
+        "en": "Research: structured Chinese ≤400 characters and English ~250 words; narrative review abstract."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述或其他",
+          "en": "Review or other"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；程序附(in Chinese)，已有不重复。",
+        "en": "One citation key=full English entry per line when native translation is absent; (in Chinese) added if absent."
+      },
+      "default": ""
     },
     "author_bio": {
       "type": "string",
@@ -95,16 +174,6 @@
         "en": "Author contributions"
       },
       "description": "填写各作者贡献。",
-      "default": "",
-      "setup": false
-    },
-    "funding_en": {
-      "type": "string",
-      "label": {
-        "zh": "英文基金",
-        "en": "Funding in English"
-      },
-      "description": "填写基金项目英文全称及编号。",
       "default": "",
       "setup": false
     },
@@ -168,5 +237,65 @@
       "default": "",
       "setup": false
     }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh-objective",
+    "abstract-zh-methods",
+    "abstract-zh-results",
+    "abstract-zh-conclusions",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "article_number",
+      "author_bio",
+      "conflict",
+      "contributions",
+      "correspondence",
+      "correspondence_en",
+      "corresponding_name",
+      "doi",
+      "ethics",
+      "funding",
+      "funding_en",
+      "group_members",
+      "registration",
+      "registration_en"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration",
+      "ai-disclosure",
+      "trial-registration-en"
+    ]
   }
 }

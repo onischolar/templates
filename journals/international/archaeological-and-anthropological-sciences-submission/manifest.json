@@ -1,0 +1,173 @@
+{
+  "id": "archaeological-and-anthropological-sciences-submission",
+  "name": {
+    "en": "Archaeological and Anthropological Sciences manuscript",
+    "zh": "《考古与人类学科学》投稿稿"
+  },
+  "description": {
+    "en": "Original papers, reviews and brief reports for Archaeological and Anthropological Sciences, with site coordinates, line numbers and separate supplementary information.",
+    "zh": "适用于《考古与人类学科学》研究论文、综述和简报，含遗址坐标、行号和独立补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archaeological-and-anthropological-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Archaeological and Anthropological Sciences — Submission guidelines",
+    "url": "https://link.springer.com/journal/12520/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        }
+      },
+      "description": {
+        "en": "Named main for single-anonymous review; use title page and supplement exports when required.",
+        "zh": "单盲审稿使用具名主稿，按需导出独立题名页和补充信息。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "comment"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "comment": {
+          "en": "Comment / Reply",
+          "zh": "评论或回复"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; keywords 4–6. Brief reports ≤3000 words/3 figures or tables; comments/replies ≤2 published pages.",
+        "zh": "摘要150–250词、关键词4–6个。简报≤3000词、至多3个图表；评论或回复限出版2页。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous line numbers for submission. Disable for layout-only review or PDF/UA when long tables cross pages.",
+        "zh": "投稿稿印连续行号；仅检查版面或跨页长表无障碍导出时可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "geographical-coordinates",
+    "geographical-coordinates-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

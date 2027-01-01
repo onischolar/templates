@@ -1,0 +1,118 @@
+{
+  "id": "shanghai-journal-of-traditional-chinese-medicine-cn-submission",
+  "name": {
+    "zh": "《上海中医药杂志》投稿稿",
+    "en": "Shanghai Journal of Traditional Chinese Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《上海中医药杂志》临床试验、实验研究和综述类来稿，双语摘要和2026参考文献规范。",
+    "en": "Clinical trials, experimental studies and reviews with bilingual abstracts and the 2026 reference rules."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/shanghai-journal-of-traditional-chinese-medicine-cn-submission/references.csl",
+  "reference": {
+    "label": "《上海中医药杂志》投稿须知",
+    "url": "https://shzyyzz.shzyyzz.com/zh/info/8152/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "临床中文题名原则≤20字，其他≤26字；汉语拼音署名姓大写、名全拼。",
+        "en": "Clinical Chinese title preferably ≤20 characters; other ≤26. Pinyin surname uppercase, given name spelled out."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金名称及编号，首页脚注。",
+        "en": "Grant names and numbers, first-page note."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "性别、最高学位、职称、研究领域、邮箱。",
+        "en": "Gender, highest degree, position, research field and email."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "职称、学位、研究领域、联系地址、电话及邮箱。",
+        "en": "Degree, position, research field, address, telephone and email."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

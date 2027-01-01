@@ -1,0 +1,259 @@
+{
+  "id": "clinical-and-translational-discovery-original-research-submission",
+  "name": {
+    "zh": "临床与转化发现",
+    "en": "Clinical and Translational Discovery Original Research"
+  },
+  "description": {
+    "zh": "适用于《Clinical and Translational Discovery》原创研究；结构式摘要，关键词3–10个，正文及参考文献不限。摘要总则300词、专题页350词，以300词为稳妥。",
+    "en": "Original research for Clinical and Translational Discovery: structured abstract (300 words conservatively; article-type limit 350), 3–10 keywords, no text or reference cap."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-and-translational-discovery-original-research-submission/citation.csl",
+  "reference": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/27680622/homepage/author-guidelines",
+    "label": "Clinical and Translational Discovery Author Guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末表与图题；原图、附录、补充材料和投稿信独立导出。",
+        "en": "Main includes end tables and legends. Figures, appendices, supporting information and cover letter are separate."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures without legends"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix file"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Complete mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": {
+        "zh": "只有确认无资助时选择无资助；有资助时填写资助声明。",
+        "en": "Select No funding only when confirmed; otherwise provide the funding statement."
+      }
+    },
+    "registration_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于40个字符。",
+        "en": "Running title, fewer than 40 characters."
+      }
+    },
+    "ethics_applicability": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "动物或人体数据",
+        "en": "Ethics applicability"
+      },
+      "options": [
+        "unspecified",
+        "not-applicable",
+        "applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不涉及",
+          "en": "Not applicable"
+        },
+        "applicable": {
+          "zh": "涉及",
+          "en": "Applicable"
+        }
+      },
+      "description": {
+        "zh": "仅确认研究不涉及相应对象时选不涉及；其余填写相应声明。",
+        "en": "Choose Not applicable only if the work does not involve the relevant human, animal or individual data; otherwise supply the statement."
+      }
+    },
+    "publication_consent_applicability": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "个人数据",
+        "en": "Consent for publication applicability"
+      },
+      "options": [
+        "unspecified",
+        "not-applicable",
+        "applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不涉及",
+          "en": "Not applicable"
+        },
+        "applicable": {
+          "zh": "涉及",
+          "en": "Applicable"
+        }
+      },
+      "description": {
+        "zh": "仅确认研究不涉及相应对象时选不涉及；其余填写相应声明。",
+        "en": "Choose Not applicable only if the work does not involve the relevant human, animal or individual data; otherwise supply the statement."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "consent",
+    "consent-for-publication",
+    "tool-permission",
+    "tool-permission-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ethics",
+    "consent-blind",
+    "consent-for-publication-blind",
+    "ethics-blind",
+    "author-contributions",
+    "credit",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "funding_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "consent",
+      "consent-for-publication",
+      "tool-permission",
+      "ai-research"
+    ]
+  }
+}

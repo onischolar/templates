@@ -1,0 +1,196 @@
+{
+  "id": "chinese-journal-of-applied-clinical-pediatrics-cn-submission",
+  "name": {
+    "zh": "《中华实用儿科临床杂志》投稿稿",
+    "en": "Chinese Journal of Applied Clinical Pediatrics Submission"
+  },
+  "description": {
+    "zh": "适用于《中华实用儿科临床杂志》中文论著、综述和病例报告的双语投稿稿。",
+    "en": "Bilingual Chinese original research, review and case-report submissions."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-applied-clinical-pediatrics-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华实用儿科临床杂志》作者须知",
+    "url": "https://cs.medjournals.cn/cn/zhsyeklczz/authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名一般25字以内；对应英文题名。",
+        "en": "Chinese title usually ≤25 characters, with corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "课题中文正式名称及编号；列在中文关键词后。",
+        "en": "Official Chinese funding source and grant number after Chinese keywords."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "课题英文正式名称及编号；列在英文关键词后。",
+        "en": "Official English funding source and grant number after English keywords."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著双语结构摘要约400字；综述200–300字、病例100–200字叙述摘要。",
+        "en": "Research: structured abstract about 400 Chinese characters; review 200–300; case report 100–200, narrative."
+      },
+      "options": [
+        "research",
+        "review",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "artwork_location": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork placement"
+      },
+      "description": {
+        "zh": "图表可在正文原位或自动集中排在参考文献后。图题和注释提供中英文。",
+        "en": "Place figures and tables inline or move them automatically after references; provide bilingual captions and notes."
+      },
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文内",
+          "en": "Inline"
+        },
+        "end": {
+          "zh": "集中于文末",
+          "en": "End of manuscript"
+        }
+      },
+      "default": "inline"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration",
+      "ai-disclosure",
+      "trial-registration-en"
+    ]
+  }
+}

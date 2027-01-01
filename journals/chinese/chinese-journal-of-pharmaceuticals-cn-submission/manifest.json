@@ -1,0 +1,169 @@
+{
+  "id": "chinese-journal-of-pharmaceuticals-cn-submission",
+  "name": {
+    "zh": "《中国医药工业杂志》投稿稿",
+    "en": "Chinese Journal of Pharmaceuticals Submission"
+  },
+  "description": {
+    "zh": "适用于《中国医药工业杂志》研究论文及综述的双语投稿稿，研究一般5000字、综述8000字以内。",
+    "en": "Bilingual research papers and reviews following the journal’s 2026 instructions."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-pharmaceuticals-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国医药工业杂志》征稿简则（2026）",
+    "url": "https://castjournals.cast.org.cn/joweb/zgyygy/CN/download"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。作者拼音姓全大写、名首字母大写，双名不加空格或连字符。",
+        "en": "Match Chinese title; uppercase Chinese surnames, capitalized given names without hyphens or spaces."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称及编号，可写多个项目。",
+        "en": "Grant names and numbers."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "姓名、学位、现单位职务或职称及专业领域。",
+        "en": "First author name, degree, position or title, and specialty."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者限1名；填写姓名、学位、职务或职称及专业领域。",
+        "en": "One corresponding author; name, degree, position or title, and specialty."
+      },
+      "default": ""
+    },
+    "first_author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系信息",
+        "en": "First author contact"
+      },
+      "description": {
+        "zh": "单位、地址、邮编、电话及电子邮箱。",
+        "en": "First author institution, address, postcode, telephone and email."
+      },
+      "default": ""
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者联系信息",
+        "en": "Corresponding contact"
+      },
+      "description": {
+        "zh": "通信作者地址、邮编、电话。",
+        "en": "Corresponding author address, postcode and telephone."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含图形摘要，增强出版附件另交；完整核对稿保留全部。",
+        "en": "Main includes graphical abstract; enhanced-publication attachments separately; complete retains all."
+      },
+      "options": [
+        "main",
+        "complete",
+        "attachments"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "attachments": {
+          "zh": "增强出版附件",
+          "en": "Enhanced-publication attachments"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "graphical-abstract",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "first_author_contact",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "acta-ichthyologica-et-piscatoria-submission",
+  "name": {
+    "en": "Acta Ichthyologica et Piscatoria",
+    "zh": "《鱼类学学报》"
+  },
+  "description": {
+    "en": "Research, review and short communications for Acta Ichthyologica et Piscatoria, with separate artwork and mandatory Additional information.",
+    "zh": "适用于《鱼类学学报》研究、综述与短篇通讯，文末图表、附加声明和独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-ichthyologica-et-piscatoria-submission/citation.csl",
+  "reference": {
+    "label": "Acta Ichthyologica et Piscatoria Author Guidelines",
+    "url": "https://aiep.pensoft.net/about#AuthorGuidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main preview includes end tables, figure legends and Additional information; submit editable native text and original figures.",
+        "zh": "主稿核对PDF含文末表格、图题与附加声明；另交可编辑原稿与原图。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短篇通讯"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Length–weight papers use Short Communication. Results and Discussion are separate unless the editor approves a brief Short Communication.",
+        "zh": "体长体重关系论文用短篇通讯。结果、讨论通常分开，极短通讯可经编辑同意合并。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "页眉短题"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-supplied short title, up to 50 characters.",
+        "zh": "填写作者建议的短题，不超过50字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplementary-caption",
+    "supplement",
+    "accession-numbers",
+    "cover-letter",
+    "suggested-reviewers",
+    "response-to-reviewers",
+    "author-note",
+    "contact-details",
+    "notes",
+    "source-note",
+    "source-note-blind",
+    "index"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts",
+      "ethics",
+      "ai-declaration",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "suggested-reviewers",
+      "response-to-reviewers",
+      "author-note",
+      "contact-details",
+      "source-note"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

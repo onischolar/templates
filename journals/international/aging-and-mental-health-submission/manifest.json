@@ -1,0 +1,208 @@
+{
+  "id": "aging-and-mental-health-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Aging & Mental Health Research Submission",
+    "zh": "《老龄化与心理健康》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Initial quantitative or qualitative research submissions to Aging & Mental Health, with structured abstract, anonymous ethical statements, APA references and separate artwork.",
+    "zh": "适用于《老龄化与心理健康》定量、定性研究初投稿，结构摘要、匿名伦理、APA引文和独立图件。"
+  },
+  "reference": {
+    "label": "Aging & Mental Health Author Instructions",
+    "url": "https://livrepository.liverpool.ac.uk/3165306/2/201456453_Sep2022_edited_version.pdf#page=96"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main: end tables, captions; figures separate. Complete proof retains all content.",
+        "zh": "主稿含逐页表和图说明，图件另交；完整稿保留全部内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author’s full contact address and details, including social handles if available.",
+        "zh": "通讯作者的完整地址、联系方式及社交账号。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none only when confirmed; otherwise provide all authors’ disclosure statement.",
+        "zh": "确认无竞争利益时选无，否则填写所有作者的声明。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm no specific funding was received.",
+        "zh": "作者确认未获专项经费时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Manuscript word count. 2022 archive suggests 7,000 for quantitative and 8,000 for qualitative research; refer to current portal for limits.",
+        "zh": "稿件字数；2022归档建议定量7000词、定性8000词，现行限制依投稿系统。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-details",
+    "trial-details-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "methods-ai",
+    "methods-ai-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate",
+      "data-availability",
+      "code-availability",
+      "methods-ai",
+      "consent-publication",
+      "trial-registration",
+      "trial-details"
+    ]
+  }
+}

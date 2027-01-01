@@ -1,0 +1,182 @@
+{
+  "id": "cell-stress-and-chaperones-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Cell Stress and Chaperones 原创研究投稿",
+    "en": "Cell Stress and Chaperones research article"
+  },
+  "description": {
+    "zh": "适用于 Cell Stress and Chaperones 原创研究（摘要≤250词、关键词1–6），方法后置、图件另交、图注与表格文末编排。",
+    "en": "Original research with abstract ≤250 words, 1–6 keywords, Methods after conclusions, separate figures, and end-of-manuscript legends and tables."
+  },
+  "reference": {
+    "label": "Cell Stress and Chaperones Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/cell-stress-and-chaperones/publish/guide-for-authors"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "affiliation-addresses",
+    "author-note",
+    "abstract",
+    "abbreviations",
+    "body",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "diversity-statement",
+    "diversity-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "figure-legends",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "affiliation-addresses",
+      "author-note",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "ai-writing",
+      "diversity-statement",
+      "data-availability",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Separate highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "正文写引言、结果、讨论和结论；方法填写独立栏目。图件另交，图注及表格文末。",
+        "en": "Write Introduction, Results, Discussion and Conclusion in the body; place Methods in its own slot. Figures separate; tables at end."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    }
+  }
+}

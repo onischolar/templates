@@ -1,0 +1,113 @@
+{
+  "id": "renmin-university-of-china-education-journal-cn-submission",
+  "name": {
+    "zh": "《中国人民大学教育学刊》投稿稿",
+    "en": "Renmin University of China Education Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《中国人民大学教育学刊》普通学术研究投稿，建议8000字以上。",
+    "en": "Ordinary scholarly research submissions to Renmin University of China Education Journal; recommended at least 8,000 Chinese characters."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/renmin-university-of-china-education-journal-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国人民大学教育学刊》投稿须知",
+    "url": "https://rdxk.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、籍贯、职称职务、学位、最后学历、研究方向。",
+        "en": "Names, birth years, gender, origins, titles/positions, degrees, highest education and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者所在单位、所在省市、通讯地址、邮编、电话、电子邮箱。",
+        "en": "Affiliation, province/city, postal address and code, telephone, and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

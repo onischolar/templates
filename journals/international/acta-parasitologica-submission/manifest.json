@@ -1,0 +1,274 @@
+{
+  "id": "acta-parasitologica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《寄生虫学学报》投稿稿",
+    "en": "Acta Parasitologica Submission"
+  },
+  "description": {
+    "zh": "适用于《寄生虫学学报》原创、短讯、研究札记、评论及长短综述。",
+    "en": "Original articles, short communications, research notes, comments and full/mini reviews for Acta Parasitologica."
+  },
+  "reference": {
+    "title": "Acta Parasitologica Submission Guidelines",
+    "url": "https://link.springer.com/journal/11686/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-parasitologica-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿图表自动尾排；图表说明置文献前。投稿信、返修信、补材或单独大图可另导。",
+        "en": "Legends before references, artwork after. Cover/response letters, supplement, separate large figures available."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response-letter",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        },
+        "captions": {
+          "zh": "图注",
+          "en": "Figure legends"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "短讯≤1500词，札记2000–3500，迷你综述3000，长综述5000，评论2500字符。",
+        "en": "Short ≤1500 words; note 2000–3500; mini-review 3000; review 5000; comment 2500 characters."
+      },
+      "options": [
+        "original",
+        "short",
+        "note",
+        "review",
+        "mini",
+        "comment"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创",
+          "en": "Original Article"
+        },
+        "short": {
+          "zh": "短讯",
+          "en": "Short Communication"
+        },
+        "note": {
+          "zh": "研究札记",
+          "en": "Research Note"
+        },
+        "review": {
+          "zh": "完整综述",
+          "en": "Full Review"
+        },
+        "mini": {
+          "zh": "简短综述",
+          "en": "Mini-Review"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写真实临床试验注册号及日期。",
+        "en": "Clinical trial registration number and date, when applicable."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求逐行编号；核对稿可按需关闭。",
+        "en": "Continuous line numbering required in the submission manuscript; may be disabled in a proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "用于投稿题名页的简短标题。",
+        "en": "A concise running title for the title page."
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

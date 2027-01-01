@@ -1,0 +1,205 @@
+{
+  "id": "breast-cancer-submission",
+  "name": {
+    "en": "Breast Cancer",
+    "zh": "《乳腺癌》投稿稿"
+  },
+  "description": {
+    "en": "Original research, review, case reports, rapid communications and correspondence for Breast Cancer.",
+    "zh": "适用于《乳腺癌》原创研究、综述、病例、快速通信及通信稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/breast-cancer-submission/citation.csl",
+  "reference": {
+    "label": "Breast Cancer submission guidelines",
+    "url": "https://link.springer.com/journal/12282/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript and artwork",
+          "zh": "完整稿及插图"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Tables follow references; separate artwork and supplements are available as independent documents.",
+        "zh": "表格置于参考文献后，可独立导出插图和补充材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "case",
+        "rapid",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "rapid": {
+          "en": "Rapid communication",
+          "zh": "快速通信"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "通信"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Original 4000 words/40 refs/7 items; review 4000/80/7; case or rapid 2000/25/4; letter 500/4; editorial about 1000/4.",
+        "zh": "原创4000词/40篇/7图表；综述4000/80/7；病例或快速通信2000/25/4；通信500/4。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal correspondence address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone with international code.",
+        "zh": "含国际区号的电话。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry name, number and date of registration.",
+        "zh": "登记平台、编号及日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplementary-caption",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

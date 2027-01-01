@@ -1,0 +1,155 @@
+{
+  "id": "chinese-journal-of-respiratory-and-critical-care-medicine-cn-submission",
+  "name": {
+    "zh": "《中国呼吸与危重监护杂志》投稿稿",
+    "en": "Chinese Journal of Respiratory and Critical Care Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《中国呼吸与危重监护杂志》论著、综述及病例报告投稿，双语摘要与双盲评审。",
+    "en": "Research, review and case manuscripts with bilingual abstracts and double-blind review."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-respiratory-and-critical-care-medicine-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国呼吸与危重监护杂志》稿约",
+    "url": "https://one.hxyx.com/journal/67843jJY/guide"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著中文四段摘要约400字。",
+        "en": "Research articles use a four-part Chinese abstract of approximately 400 characters."
+      },
+      "options": [
+        "research",
+        "review",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名；中文题名宜20字内。",
+        "en": "English counterpart; Chinese title preferably within 20 characters."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "作者通讯地址、邮编。",
+        "en": "Author postal address and postcode."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

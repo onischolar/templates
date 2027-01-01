@@ -1,0 +1,233 @@
+{
+  "id": "annali-di-igiene-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Annali di Igiene 原创研究投稿稿",
+    "en": "Annali di Igiene Original Research"
+  },
+  "description": {
+    "zh": "适用于 Annali di Igiene, Medicina Preventiva e di Comunità 原创研究及综述，含独立题页和投稿信。",
+    "en": "Original Research and Reviews for Annali di Igiene, Medicina Preventiva e di Comunità, with separate title page and cover letter."
+  },
+  "reference": {
+    "label": "Annali di Igiene Author Guidelines",
+    "url": "https://www.mattioli1885journals.com/index.php/annali-igiene/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annali-di-igiene-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "trial-registration",
+    "abstract-discussion",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "supplementary-description",
+    "cover-letter",
+    "ai-reference-disclosure",
+    "ai-reference-disclosure-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "family_names"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "consent-publication",
+      "code-availability",
+      "materials-availability",
+      "cover-letter",
+      "ai-reference-disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "选择投稿主稿、具名题页、完整核对稿或投稿信。",
+        "en": "Export main manuscript, separate title page, cover letter, or complete manuscript."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "family_names": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author family names"
+      },
+      "description": {
+        "zh": "按作者顺序填写与作者姓名一致的完整姓氏，以分号分隔；如 Bianchi; Brown; Ali。姓氏印红。",
+        "en": "List full family names exactly as entered, in author order, separated by semicolons: Bianchi; Brown; Ali. They print in red."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "含国家区号的通讯作者电话。",
+        "en": "Corresponding author telephone number, including country code."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "原创正文最多4000词、60条文献；综述最多5000词、120条文献。摘要均最多300词，图表合计最多8个。",
+        "en": "Original: 4,000 words, 60 references. Review: 5,000 words, 120 references. Both: abstract 300 words, up to 8 displays."
+      }
+    }
+  }
+}

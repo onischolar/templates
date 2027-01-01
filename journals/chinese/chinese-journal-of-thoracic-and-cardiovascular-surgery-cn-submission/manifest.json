@@ -1,0 +1,245 @@
+{
+  "id": "chinese-journal-of-thoracic-and-cardiovascular-surgery-cn-submission",
+  "name": {
+    "zh": "《中华胸心血管外科杂志》投稿稿",
+    "en": "Chinese Journal of Thoracic and Cardiovascular Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于《中华胸心血管外科杂志》论著、综述、病例及临床经验投稿，中文文献中英双语著录。",
+    "en": "Research, reviews, cases and clinical experience submissions with bilingual Chinese references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-thoracic-and-cardiovascular-surgery-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华胸心血管外科杂志》作者须知",
+    "url": "https://cs.medjournals.cn/cn/zhxxxgwkzz/authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著/综述等≤6000字，其他≤3000。中文摘要约300字、英文约800实词。",
+        "en": "Research and review ≤6000 Chinese characters; others ≤3000. Chinese abstract around 300, English around 800 content words."
+      },
+      "options": [
+        "research",
+        "review",
+        "case",
+        "clinical",
+        "technical"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著/实验研究",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例",
+          "en": "Case report"
+        },
+        "clinical": {
+          "zh": "临床经验",
+          "en": "Clinical experience"
+        },
+        "technical": {
+          "zh": "技术交流",
+          "en": "Technical report"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应英文题名，中文通常20字以内。",
+        "en": "English counterpart; Chinese title preferably within 20 characters."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含作者贡献和利益声明；签署附件另导，完整稿合并。",
+        "en": "Main includes manuscript statements; separate author-contribution and conflict forms are available in Complete."
+      },
+      "options": [
+        "main",
+        "contributions",
+        "conflicts",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "contributions": {
+          "zh": "作者贡献声明",
+          "en": "Author contribution form"
+        },
+        "conflicts": {
+          "zh": "利益冲突公开声明",
+          "en": "Conflict disclosure"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "基金的英文正式名称和编号。",
+        "en": "Official English funding name and grant number."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名英文基金项目",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "已去除身份线索的英文基金声明。",
+        "en": "English funding text with identifying information removed."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文文献缺原生英译时，每行引用键=完整英文题录；有原生英译则不重复。",
+        "en": "One citation key=complete English entry per line for Chinese references lacking a native translation."
+      },
+      "default": ""
+    },
+    "first_author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系信息",
+        "en": "First-author contact"
+      },
+      "description": {
+        "zh": "第一作者单位科室、邮编、电话、电子邮件。",
+        "en": "First author’s department, postcode, telephone and email."
+      },
+      "default": ""
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者联系信息",
+        "en": "Corresponding-author contact"
+      },
+      "description": {
+        "zh": "通信作者的不同单位科室、地址邮编、电话和电子邮件。",
+        "en": "Corresponding author’s department, address, postcode, telephone and email if different."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "competing-interests-form",
+    "competing-interests-form-blind",
+    "author-contributions-form",
+    "author-contributions-form-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "first_author_contact",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration-en",
+      "competing-interests-form",
+      "author-contributions-form"
+    ]
+  }
+}

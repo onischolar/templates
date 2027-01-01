@@ -1,0 +1,181 @@
+{
+  "id": "biocontrol-submission",
+  "name": {
+    "en": "BioControl",
+    "zh": "《生物防治》投稿稿"
+  },
+  "description": {
+    "en": "BioControl original articles, forum papers, approved reviews and letters to the editor.",
+    "zh": "适用于《生物防治》原著、论坛论文、获准综述及编辑来信投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biocontrol-submission/citation.csl",
+  "reference": {
+    "label": "BioControl submission guidelines",
+    "url": "https://link.springer.com/journal/10526/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "The main manuscript automatically places figure captions, then tables and figures on separate pages after references.",
+        "zh": "主稿自动将图题、表格、插图依序置于文献后；各表和各图另页。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "forum",
+        "review",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article (≤25 double-spaced pages)",
+          "zh": "原著（≤25双倍页）"
+        },
+        "forum": {
+          "en": "Forum paper",
+          "zh": "论坛论文"
+        },
+        "review": {
+          "en": "Approved review (≤40 double-spaced pages)",
+          "zh": "获准综述（≤40双倍页）"
+        },
+        "letter": {
+          "en": "Letter to the Editor (≤4 typed pages)",
+          "zh": "编辑来信（≤4页）"
+        }
+      },
+      "description": {
+        "en": "Page limits include abstract, tables, figures, and references. Ordinary reviews need invitation or proposal approval.",
+        "zh": "页数含摘要、表图和文献；综述须受邀或提案获准。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required on each manuscript page; disable only for an accessible reading copy.",
+        "zh": "投稿每页须有行号；阅读副本可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "code-availability",
+    "materials-availability",
+    "consent",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "author-note",
+    "contact-details",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "code-availability-blind",
+    "materials-availability-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "trial-registration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "consent",
+      "consent-publication",
+      "author-contributions",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "source-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

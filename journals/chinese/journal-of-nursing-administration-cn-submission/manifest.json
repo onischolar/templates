@@ -1,0 +1,154 @@
+{
+  "id": "journal-of-nursing-administration-cn-submission",
+  "name": {
+    "zh": "《护理管理杂志》投稿稿",
+    "en": "Journal of Nursing Administration Submission"
+  },
+  "description": {
+    "zh": "适用于《护理管理杂志》科研、综述类论文的双语投稿稿（正文5000字以上）。",
+    "en": "Bilingual research and review submissions following the journal’s Word specimens."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-nursing-administration-cn-submission/references.csl",
+  "reference": {
+    "label": "《护理管理杂志》稿约",
+    "url": "https://hlgl.cbpt.cnki.net/portal/journal/portal/client/news/hlgl_cbf759cf-db17-44d0-8e88-d88efe6c66c6"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应中文题名（宜20字以内）；英文机构名顺序为科室、单位、地区、邮编、中国。",
+        "en": "Match Chinese title; English affiliations: department, institution, city, postcode, China."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称及编号，可写多个项目。",
+        "en": "Grant names and numbers."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "最高学历、职称及职务。",
+        "en": "Highest degree, professional title and position."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者姓名及电子邮箱。",
+        "en": "Corresponding author name and email."
+      },
+      "default": ""
+    },
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "zh": "文章DOI",
+        "en": "Article DOI"
+      },
+      "description": {
+        "zh": "仅填编辑部已分配的本篇文章DOI。",
+        "en": "DOI assigned by the journal for this article."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": {
+        "zh": "综述如已核定，填写中图分类号。",
+        "en": "Chinese Library Classification code for reviews, if confirmed."
+      },
+      "default": ""
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": {
+        "zh": "综述如已核定，填写文献标识码。",
+        "en": "Document code for reviews, if confirmed."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

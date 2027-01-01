@@ -1,0 +1,151 @@
+{
+  "id": "chinese-journal-of-viral-diseases-cn-submission",
+  "name": {
+    "zh": "《中国病毒病杂志》投稿稿",
+    "en": "Chinese Journal of Viral Diseases Submission"
+  },
+  "description": {
+    "zh": "适用于《中国病毒病杂志》论著、综述及其他普通来稿，双语摘要和中文文献中英对照。",
+    "en": "Research, reviews and other submissions with bilingual abstracts and translated Chinese references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-viral-diseases-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国病毒病杂志》投稿须知",
+    "url": "https://zryx.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "中文摘要≤400字、英文≤300实词；论著四段，综述叙述。",
+        "en": "Chinese abstract ≤400 characters, English ≤300 content words; research structured, reviews narrative."
+      },
+      "options": [
+        "research",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "other": {
+          "zh": "其他普通来稿",
+          "en": "Other manuscript"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名宜15个实词以内；中文题名宜20汉字以内。",
+        "en": "English title preferably ≤15 content words and Chinese title ≤20 characters."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文文献缺原生英译时，每行引用键=完整英文题录；有原生英译则不重复。",
+        "en": "One citation key=complete English entry per line for Chinese references lacking a native translation."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯联系方式",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "电话、传真、通讯地址及邮编。英文署名请用大写姓、双字名间连字符。",
+        "en": "Telephone, fax, postal address and postcode. English byline uses uppercase surname and hyphenated given name."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

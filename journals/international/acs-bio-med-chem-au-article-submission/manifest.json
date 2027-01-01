@@ -1,0 +1,167 @@
+{
+  "id": "acs-bio-med-chem-au-article-submission",
+  "name": {
+    "en": "ACS Bio & Med Chem Au Article",
+    "zh": "《ACS 生物与药物化学 Au》原创研究投稿稿"
+  },
+  "description": {
+    "en": "ACS Bio & Med Chem Au Articles with embedded artwork, experimental disclosures, separate supporting information and TOC graphic.",
+    "zh": "适用于 ACS Bio & Med Chem Au 原创研究投稿，支持正文图表、实验声明、独立支持材料与目录图。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-bio-med-chem-au-article-submission/citation-locator.csl",
+  "reference": {
+    "label": "ACS Bio & Med Chem Au Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=abmcb8"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supporting",
+        "toc-graphic",
+        "cover-letter",
+        "review-only"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting Information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-only": {
+          "en": "Supporting information for review only",
+          "zh": "仅供审稿的材料"
+        }
+      },
+      "description": {
+        "en": "Articles: abstract ≤300 words, 5–8 keywords, inline displays, TOC 3.25×1.75 in. Appendices in separate supporting information.",
+        "zh": "研究摘要≤300词、关键词5–8；正文图表、目录图3.25×1.75英寸，附录入独立支持材料。"
+      },
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "可按通讯作者列出姓名及电话号码。",
+        "en": "List the corresponding authors and phone numbers, if available."
+      }
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯邮寄地址"
+      },
+      "description": {
+        "en": "Full postal contact address for the corresponding author.",
+        "zh": "通讯作者完整邮寄地址。"
+      }
+    },
+    "number_sections": {
+      "type": "boolean",
+      "label": {
+        "en": "Number sections",
+        "zh": "标题编号"
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "previous-submission",
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "consent",
+    "consent-blind",
+    "ethics-blind",
+    "schemes",
+    "charts",
+    "graphs",
+    "figures",
+    "tables",
+    "figure-legends",
+    "abbreviations",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-approval",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary-caption",
+    "author-note",
+    "safety-statement",
+    "safety-statement-blind",
+    "ai-research-methods",
+    "ai-research-methods-blind",
+    "review-only",
+    "reviewer-suggestions",
+    "site-disclosures",
+    "review-only-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_phone",
+      "corresponding_postal_address"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "previous-submission",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-approval",
+      "author-note",
+      "consent",
+      "ai-declaration",
+      "safety-statement",
+      "ai-research-methods",
+      "reviewer-suggestions",
+      "site-disclosures",
+      "review-only"
+    ]
+  }
+}

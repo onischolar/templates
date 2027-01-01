@@ -1,0 +1,287 @@
+{
+  "id": "cardiovascular-drugs-and-therapy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《心血管药物与治疗》投稿稿",
+    "en": "Cardiovascular Drugs and Therapy Submission"
+  },
+  "description": {
+    "zh": "适用于《心血管药物与治疗》原创、综述、简报、试验设计和来信。",
+    "en": "Research, reviews, short communications, trial designs and letters for Cardiovascular Drugs and Therapy."
+  },
+  "reference": {
+    "title": "Cardiovascular Drugs and Therapy Submission Guidelines",
+    "url": "https://link.springer.com/journal/10557/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiovascular-drugs-and-therapy-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含原位图表；题名页、独立图表、投稿信、报告核对表及补材可另导。",
+        "en": "Main includes inline artwork. Export title page, figures, tables, cover letter, reporting checklist and supplement separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创≤5000词、短报≤2500、来信<1000；普通结构摘要150–250词。",
+        "en": "Original ≤5000 words; short communication ≤2500; letters <1000; structured abstract 150–250 words."
+      },
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "trial",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Short communication"
+        },
+        "trial": {
+          "zh": "试验设计",
+          "en": "Trial design"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter to the editor"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册平台、编号及日期；如回顾性注册注明。",
+        "en": "Registry, registration number and date; indicate retrospective registration when applicable."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": true
+    },
+    "sample_size": {
+      "type": "string",
+      "label": {
+        "zh": "目标样本量",
+        "en": "Target sample size"
+      },
+      "description": {
+        "zh": "填写目标样本量及功效估计依据。",
+        "en": "Target sample size and basis of power calculations."
+      }
+    },
+    "dsmb_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据安全委员会",
+        "en": "Data and Safety Monitoring Board"
+      },
+      "description": {
+        "zh": "注明是否有或拟设数据安全监测委员会。",
+        "en": "State whether there is or will be a Data and Safety Monitoring Board."
+      }
+    },
+    "trial_stage": {
+      "type": "string",
+      "label": {
+        "zh": "试验阶段",
+        "en": "Trial stage"
+      },
+      "description": {
+        "zh": "填写审批、入组前、正在招募或入组完成阶段。",
+        "en": "Current trial stage: before approval, pre-enrollment, active or completed enrollment."
+      }
+    },
+    "enrollment_timeline": {
+      "type": "string",
+      "label": {
+        "zh": "入组随访时间线",
+        "en": "Enrollment and follow-up"
+      },
+      "description": {
+        "zh": "填写招募入组和随访计划。",
+        "en": "Planned enrollment and follow-up timeline."
+      }
+    },
+    "patients_enrolled": {
+      "type": "string",
+      "label": {
+        "zh": "已入组人数",
+        "en": "Enrolled participants"
+      },
+      "description": {
+        "zh": "试验已开展时填写投稿日已入组人数。",
+        "en": "Number enrolled as of submission, if enrollment has begun."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability"
+    ]
+  }
+}

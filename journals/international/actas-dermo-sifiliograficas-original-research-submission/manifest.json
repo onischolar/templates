@@ -1,0 +1,210 @@
+{
+  "id": "actas-dermo-sifiliograficas-original-research-submission",
+  "name": {
+    "en": "Actas Dermo-Sifiliográficas — Original Research (English)",
+    "zh": "《Actas Dermo-Sifiliográficas》英文原创研究投稿"
+  },
+  "description": {
+    "en": "English original research submissions to Actas Dermo-Sifiliográficas with first-page disclosures and an anonymized main manuscript option.",
+    "zh": "适用于《Actas Dermo-Sifiliográficas》英文原创研究投稿，含题名页声明及匿名主稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Actas Dermo-Sifiliográficas Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/actas-dermo-sifiliograficas/publish/guide-for-authors?via%3Dihub="
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Original research: 2500 words excluding front matter, refs, tables and captions; abstract ≤250, ≤6 keywords; 30 refs, 6 figures/6 tables.",
+        "zh": "原创2500词不含题页摘要文献表格图例；摘要≤250词、关键词≤6，文献30，图表各6。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no external funding.",
+        "zh": "仅在研究无外部基金支持时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running title no longer than 80 characters.",
+        "zh": "短题不超过80字符。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text up to 2500 words excluding title page, abstract, references, tables and figure legends.",
+        "zh": "正文最多2500词，不含题页、摘要、文献、表格及图例。"
+      },
+      "setup": false
+    },
+    "no_ai": {
+      "type": "boolean",
+      "label": {
+        "en": "No generative AI use",
+        "zh": "未使用生成式AI"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if no generative AI was used in writing the manuscript.",
+        "zh": "仅在写作中未使用生成式AI时选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "figure-legends",
+    "ai-writing",
+    "ai-writing-blind",
+    "abstract-background-objectives",
+    "abbreviations",
+    "highlights",
+    "graphical-abstract",
+    "funding-role",
+    "funding-role-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "ai-writing",
+      "funding-role"
+    ]
+  }
+}

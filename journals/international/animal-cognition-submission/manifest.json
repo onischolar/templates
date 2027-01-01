@@ -1,0 +1,197 @@
+{
+  "id": "animal-cognition-submission",
+  "name": {
+    "en": "Animal Cognition",
+    "zh": "《动物认知》投稿稿"
+  },
+  "description": {
+    "en": "Animal Cognition research, brief reports, reviews, comments, methodology and correspondence manuscripts.",
+    "zh": "适用于《动物认知》研究、简报、综述、评论、方法及通信投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-cognition-submission/citation.csl",
+  "reference": {
+    "label": "Animal Cognition submission guidelines",
+    "url": "https://link.springer.com/journal/10071/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research, brief and methodology require an Animal Ethics statement; original research also requires a Data Availability statement.",
+        "zh": "原研、简报及方法稿须动物伦理声明；原研须数据可用性声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "comment",
+        "methodology",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Brief Report (~2000 words, 3 items, 20 refs)",
+          "zh": "简报（约2000词/3图表/20文献）"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "comment": {
+          "en": "Comment (1500–2000 words, 10 refs, 2 items)",
+          "zh": "评论（1500–2000词/10文献/2图表）"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "方法论文"
+        },
+        "correspondence": {
+          "en": "Correspondence (1500–2000 words, 10 refs, 2 items)",
+          "zh": "通信（1500–2000词/10文献/2图表）"
+        }
+      },
+      "description": {
+        "en": "Research/brief/methodology: 150–250-word unstructured abstract; Discussion includes a short concluding paragraph.",
+        "zh": "研究/简报/方法稿摘要150–250词不分段；讨论末含结论短段。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required in the submission manuscript; switch off only for a reading copy.",
+        "zh": "投稿主稿必须连续编号；阅读副本可取消。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "ethics",
+    "ethics-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "contact-details",
+    "source-note",
+    "source-note-blind",
+    "trial-registration",
+    "preprint",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "human-animal-compliance",
+      "funding",
+      "conflicts",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "author-contributions",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "source-note",
+      "cover-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "preprint"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "chinese-journal-of-physical-medicine-and-rehabilitation-cn-submission",
+  "name": {
+    "zh": "《中华物理医学与康复杂志》投稿稿",
+    "en": "Chinese Journal of Physical Medicine and Rehabilitation Submission"
+  },
+  "description": {
+    "zh": "适用于《中华物理医学与康复杂志》基础、临床研究及综述，论著一般6000字以内。",
+    "en": "Clinical and basic research and review submissions for the Chinese Journal of Physical Medicine and Rehabilitation."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-physical-medicine-and-rehabilitation-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华物理医学与康复杂志》稿约",
+    "url": "https://cjpmr.tjh.com.cn/ch/common_item.aspx?menu_id=20160725103310474&parent_id=20141227035609001"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应中文题名；英文摘要列全部作者拼音，英文单位列第一作者单位。",
+        "en": "Match Chinese title; all author romanized names and first author institution for English abstract."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金、课题项目名称及编号，首页左下脚注。",
+        "en": "Funding project name and grant number in first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者姓名、详细通讯地址、电话、传真及电子邮箱。",
+        "en": "Corresponding author name, full postal address, telephone, fax and email."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历职称",
+        "en": "Author qualifications"
+      },
+      "description": {
+        "zh": "按署名顺序填写每位作者姓名、最高学历和职称。",
+        "en": "Each author name, highest degree and professional title in byline order."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "英文正式基金名称和编号，首页脚注。",
+        "en": "Official English funding source and grant number in first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的英文基金说明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "corresponding_bio",
+      "author_details"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

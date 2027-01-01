@@ -91,29 +91,20 @@
     }
   }
   let declarations()={
-    if named{sect("Acknowledgements","acknowledgements");sect("Funding","funding");sect("Author contributions","author-contributions")}
-    sect("Data availability",safe("data-availability","data-availability-blind"))
-    sect("Ethical approval",safe("ethics-statement","ethics-statement-blind"))
-    sect("Consent to participate",safe("consent","consent-blind"))
-    sect("Consent for publication",safe("consent-publication","consent-publication-blind"))
-    sect("Competing interests",safe("competing-interests","competing-interests-blind"))
+    if named{sect("Acknowledgements","acknowledgements")}
+    let pairs=(("Funding","funding"),("Author contributions","author-contributions"),("Data availability",safe("data-availability","data-availability-blind")),("Ethical approval",safe("ethics-statement","ethics-statement-blind")),("Consent to participate",safe("consent","consent-blind")),("Consent for publication",safe("consent-publication","consent-publication-blind")),("Competing interests",safe("competing-interests","competing-interests-blind")))
+    let required=("Funding","Competing interests","Ethical approval")
+    let shown=pairs.filter(p=>available(p.at(1)) or (named and p.at(0) in required))
+    if shown.len()>0{
+      heading(numbering:none)[Statements and Declarations]
+      for (label,k) in shown{heading(level:2,numbering:none,label);s(k);parbreak()}
+    }
     sect("AI use",safe("ai-declaration","ai-declaration-blind"))
   }
   let title-page()={
     if has(meta.title){v(72pt)}
     title()
-    if named{
-      ident()
-      sect("Funding","funding")
-      sect("Author contributions","author-contributions")
-      sect("Acknowledgements","acknowledgements")
-      sect("Data availability","data-availability")
-      sect("Ethical approval","ethics-statement")
-      sect("Consent to participate","consent")
-      sect("Consent for publication","consent-publication")
-      sect("Competing interests","competing-interests")
-      sect("AI use","ai-declaration")
-    }
+    if named{ident();declarations()}
   }
   let cover()=if named{title();sect("Cover letter","cover-letter")}
   if mode=="title"{title-page();return}

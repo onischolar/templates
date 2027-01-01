@@ -1,0 +1,184 @@
+{
+  "id": "biophysical-reviews-submission",
+  "name": {
+    "en": "Biophysical Reviews Manuscript",
+    "zh": "《生物物理学评论》投稿稿"
+  },
+  "description": {
+    "en": "Short and long reviews for Biophysical Reviews; editor-approved contributions and commissioned commentaries.",
+    "zh": "适用于《生物物理学评论》短篇、长篇综述及经编辑同意的评论稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biophysical-reviews-submission/citation.csl",
+  "reference": {
+    "label": "Biophysical Reviews submission guidelines",
+    "url": "https://link.springer.com/journal/12551/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Named manuscript includes a distinct title page and body. Separate title page and SI are available; anonymity hides identity only.",
+        "zh": "具名主稿含独立题页和正文；可导出题页、补材，匿名仅隐身份。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "long",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "long",
+        "short",
+        "commentary"
+      ],
+      "optionLabels": {
+        "long": {
+          "en": "Long Review (≈10,000 words)",
+          "zh": "长篇综述（约10000词）"
+        },
+        "short": {
+          "en": "Short Review (3,000–4,000 words)",
+          "zh": "短篇综述（3000–4000词）"
+        },
+        "commentary": {
+          "en": "Commissioned Commentary (200–400 words)",
+          "zh": "约稿评论（200–400词）"
+        }
+      },
+      "description": {
+        "en": "Consult the editor first; long/short reviews ≈10/3 figures, abstract 150–250 words, 4–6 keywords. Commentary ≈1 figure and 10 references.",
+        "zh": "先联系编辑；长、短综述约10、3幅图；摘要150–250词、关键词4–6；评论约1图、10文献。"
+      }
+    },
+    "declaration_location": {
+      "type": "string",
+      "default": "title",
+      "label": {
+        "en": "Declarations location",
+        "zh": "声明位置"
+      },
+      "options": [
+        "title",
+        "checklist"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "Current guidelines: title page",
+          "zh": "现行须知：题页"
+        },
+        "checklist": {
+          "en": "Linked checklist: before references",
+          "zh": "核对表：参考文献前"
+        }
+      },
+      "description": {
+        "en": "Default follows current guidelines. If requested by the editor, linked checklist places declarations and acknowledgments before references.",
+        "zh": "默认现行须知题页；编辑要求旧核对表时，声明与致谢放参考文献前。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

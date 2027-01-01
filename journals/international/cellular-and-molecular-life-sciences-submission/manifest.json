@@ -1,0 +1,217 @@
+{
+  "id": "cellular-and-molecular-life-sciences-submission",
+  "name": {
+    "en": "Cellular and Molecular Life Sciences Manuscript",
+    "zh": "《细胞与分子生命科学》投稿稿"
+  },
+  "description": {
+    "en": "Cellular and Molecular Life Sciences research, review, correspondence and perspective manuscripts.",
+    "zh": "适用于《细胞与分子生命科学》研究、综述、通信与观点稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cellular-and-molecular-life-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Cellular and Molecular Life Sciences submission guidelines",
+    "url": "https://link.springer.com/journal/18/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "correspondence",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (suggested 12 printed pages)",
+          "zh": "研究（建议12印页）"
+        },
+        "review": {
+          "en": "Review (suggested 20 printed pages)",
+          "zh": "综述（建议20印页）"
+        },
+        "correspondence": {
+          "en": "Correspondence (2–3 double-spaced pages)",
+          "zh": "通信（2–3双倍行距页）"
+        },
+        "perspective": {
+          "en": "Visions and Reflections (suggested 8 printed pages)",
+          "zh": "观点（建议8印页）"
+        }
+      },
+      "description": {
+        "en": "Correspondence discusses a CMLS paper from the past 6 months. Other page counts are recommendations. Abstract 150–250; 4–6 keywords.",
+        "zh": "通信评论近6个月CMLS文章；其他页数为建议。摘要150–250词、关键词4–6。"
+      }
+    },
+    "declarations_position": {
+      "type": "string",
+      "default": "after",
+      "setup": true,
+      "label": {
+        "en": "Position of declarations",
+        "zh": "声明位置"
+      },
+      "options": [
+        "after",
+        "before"
+      ],
+      "optionLabels": {
+        "after": {
+          "en": "After references (detailed instructions)",
+          "zh": "文献后（专节须知）"
+        },
+        "before": {
+          "en": "Before references (general instructions)",
+          "zh": "文献前（总则）"
+        }
+      },
+      "description": {
+        "en": "Official sections conflict. Complete competing interests, ethics approval and informed consent; use either stated position.",
+        "zh": "官网两处顺序不同；需填写利益冲突、伦理批准、知情同意三项声明。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title for correspondence",
+        "zh": "通信短标题"
+      },
+      "description": {
+        "en": "Short title on the separate correspondence title page.",
+        "zh": "通信题名页的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material",
+    "abbreviations",
+    "commented-article",
+    "cover-scope",
+    "cover-expertise"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance",
+      "cover-scope",
+      "cover-expertise"
+    ]
+  }
+}

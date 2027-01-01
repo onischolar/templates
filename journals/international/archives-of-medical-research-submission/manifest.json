@@ -1,0 +1,270 @@
+{
+  "id": "archives-of-medical-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《医学研究档案》投稿稿",
+    "en": "Archives of Medical Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Archives of Medical Research 的原创研究、综述、初步报告、观点及读者来信。支持双匿名主稿和独立题页、签署协议投稿信。",
+    "en": "For Archives of Medical Research original research, reviews, preliminary reports, opinions and letters, with separate title page and signed cover agreement."
+  },
+  "reference": {
+    "label": "Archives of Medical Research: Guide for Authors",
+    "url": "https://www.elsevier.com/journals/archives-of-medical-research/0188-4409/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-medical-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-aim",
+    "supplementary-references",
+    "permissions",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "author-contributions-blind",
+    "originality-statement",
+    "integrity-statement",
+    "individual-conflicts",
+    "cover-author-addresses"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "trial-registration",
+      "permissions",
+      "consent-to-publish",
+      "originality-statement",
+      "integrity-statement",
+      "individual-conflicts",
+      "cover-author-addresses"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "declaration": {
+          "zh": "独立利益声明",
+          "en": "Separate competing interests"
+        }
+      },
+      "description": {
+        "zh": "双匿名投稿分别导出具名题页和匿名主稿；图件、补材、签署投稿信另交。",
+        "en": "Export named title and blind main separately; original artwork, supplements and signed cover agreement separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "meta",
+        "review",
+        "preliminary",
+        "opinion",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "meta": {
+          "en": "Systematic review/meta-analysis",
+          "zh": "系统综述/荟萃分析"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "preliminary": {
+          "en": "Preliminary report",
+          "zh": "初步报告"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "zh": "原著及系统综述结构摘要≤250词；综述≤7000词、初报≤2500、观点≤850、来信≤500。",
+        "en": "Original/meta structured abstract ≤250 words; reviews ≤7,000, preliminary ≤2,500, opinion ≤850, letter ≤500."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "主稿按须知保留连续行号，完整稿可关闭核对。",
+        "en": "Continuous line numbers required in main manuscript; may be switched off for complete proof."
+      }
+    }
+  }
+}

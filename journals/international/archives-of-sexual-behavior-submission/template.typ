@@ -156,7 +156,7 @@
     for (lab,k) in (("Funding","funding"),("Conflicts of interest/Competing interests","conflicts"),("Availability of data and material","data-availability"),("Code availability","code-availability")){
       let key=if named{k}else{k+"-blind"}
       heading(level:2,numbering:none,lab)
-      if present(key){s(key)}else{[Not applicable]}
+      if present(key){s(key)}else if named{[Not provided.]}else{[Not disclosed for anonymous review.]}
       parbreak()
     }
     section("Authors’ contributions",if named{"author-contributions"}else{"author-contributions-blind"})

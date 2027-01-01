@@ -210,7 +210,14 @@
       x.footnotes
     }
   }
-  if mode=="title"{named-title();if named{author-details();sect("Acknowledgments","acknowledgements");sect("Funding","funding")};abstract()}
+  let named-declarations()=if named{
+    sect("Acknowledgments","acknowledgements")
+    heading(numbering:none)[Statements and Declarations]
+    for (label,k) in (("Funding","funding"),("Competing interests","conflicts"),("Ethics approval","ethics"),("Consent to participate","consent-participate"),("Consent to publication","consent-publication"),("Author contributions","author-contributions"),("Data availability","data-availability")){
+      if available(k) or k=="conflicts"{heading(level:2,numbering:none,label);s(k);parbreak()}
+    }
+  }
+  if mode=="title"{named-title();if named{author-details();named-declarations()};abstract()}
   else if mode=="biography"{if named{title-block(t:[Author biographies]);s("author-biography")}}
   else if mode in ("figures","captions","tables"){
     show footnote.entry:e=>context{if not query(<ahv-hidden-source-note>).any(m=>m.value==e.note.location()){e}}
@@ -225,27 +232,18 @@
     if named{named-title()}else{title-block()}
     if named and (authors.len()>0 or ("group-authorship","author-note","contact-details","acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","ai-declaration").any(available)){
       author-details()
+      named-declarations()
       if available("body") or available("abstract"){pagebreak(weak:true);counter(footnote).update(0);title-block()}
     }
-    if named or mode=="complete"{abstract()}
+    abstract()
     if named and available("abstract") and available("body"){pagebreak(weak:true);title-block()}
     deferred({oni-run-in-headings(s("body"),levels:(4,5));s("tables");s("figures");appendix()})
-    if named and ("conflicts","ethics","consent-participate","consent-publication","author-contributions","ai-declaration").any(available){
-      heading(numbering:none)[Declarations]
-      sect("Competing interests","conflicts")
-      sect("Ethics approval","ethics")
-      sect("Consent to participate","consent-participate")
-      sect("Consent to publication","consent-publication")
-      sect("Author contributions","author-contributions")
-      sect("Use of generative AI","ai-declaration")
-    }
-    if named{sect("Data availability","data-availability")}
+    if named{sect("Use of generative AI","ai-declaration")}
     else{
       sect("Data availability","data-availability-blind")
       sect("Competing interests","conflicts-blind")
       sect("Use of generative AI","ai-declaration-blind")
     }
-    if named{sect("Acknowledgments","acknowledgements");sect("Funding","funding")}
     sect("Abbreviations","abbreviations")
     notes()
     refs()

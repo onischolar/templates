@@ -1,0 +1,209 @@
+{
+  "id": "chinese-journal-of-nursing-education-cn-submission",
+  "name": {
+    "zh": "《中华护理教育》投稿稿",
+    "en": "Chinese Journal of Nursing Education Submission"
+  },
+  "description": {
+    "zh": "适用于《中华护理教育》研究与综述等中英文摘要投稿，含独立作者信息页、匿名声明和英文题录对照。",
+    "en": "Research and review submissions, with bilingual abstracts, author information sheet and anonymous declarations."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-nursing-education-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华护理教育》作者须知",
+    "url": "https://cs.medjournals.cn/cn/zhhljy/authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿可按匿名开关隐藏身份；作者资料页单独导出。",
+        "en": "Main follows the anonymous switch. Export the author information sheet separately."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "作者信息页",
+          "en": "Author information sheet"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究型采用目的、方法、结果、结论四段摘要；其他类型用叙述摘要。",
+        "en": "Research manuscripts use Objective, Methods, Results, Conclusions. Other article types use narrative abstracts."
+      },
+      "options": [
+        "research",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究型",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应英文题名，中文题名宜25字以内。",
+        "en": "English counterpart; Chinese title preferably within 25 characters."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯地址及邮编。",
+        "en": "Postal address and postcode."
+      },
+      "default": ""
+    },
+    "degree_position": {
+      "type": "string",
+      "label": {
+        "zh": "学历职称",
+        "en": "Degree and position"
+      },
+      "description": {
+        "zh": "第一作者或通信作者学历及职称。",
+        "en": "First or corresponding author degree and position."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文文献英文对照，每行引用键=完整英文题录；已含自动译文无需重复。",
+        "en": "One citation key=full English entry per line for Chinese references without an automatic translation."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "degree_position",
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

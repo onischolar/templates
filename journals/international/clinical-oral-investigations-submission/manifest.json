@@ -1,0 +1,696 @@
+{
+  "id": "clinical-oral-investigations-submission",
+  "name": {
+    "en": "Clinical Oral Investigations",
+    "zh": "《临床口腔研究》投稿稿"
+  },
+  "description": {
+    "en": "Research, review and short manuscripts for Clinical Oral Investigations, World Journal of Urology and related Springer journals.",
+    "zh": "适用于《临床口腔研究》《世界泌尿学杂志》等Springer期刊研究、综述及短稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-oral-investigations-submission/citation.csl",
+  "reference": {
+    "label": "Clinical Oral Investigations submission guidelines",
+    "url": "https://link.springer.com/journal/784/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "WJU correspondence cover: list relevant research papers from last 3 years. ESJ cover letter is not supplementary material.",
+        "zh": "WJU通信须投稿信列近3年相关研究论文；ESJ投稿信不是补充材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "correspondence",
+        "debate",
+        "case",
+        "arising",
+        "guideline",
+        "position",
+        "protocol",
+        "genetics-brief",
+        "genetics-research",
+        "ijcars-original",
+        "ijcars-short",
+        "ici",
+        "laser-original",
+        "laser-review",
+        "laser-brief",
+        "laser-letter",
+        "nrp-original",
+        "nrp-review",
+        "ear-original",
+        "ear-review",
+        "ear-short",
+        "ear-comment",
+        "ear-letter",
+        "ear-case",
+        "ear-how",
+        "ecap-research",
+        "ecap-review",
+        "ecap-meta",
+        "ecap-letter",
+        "dys-research",
+        "dys-case",
+        "dys-comment",
+        "dys-arising",
+        "sppe-research",
+        "sppe-review",
+        "sppe-protocol",
+        "sppe-brief",
+        "sppe-editorial",
+        "sppe-letter",
+        "sppe-comment",
+        "ejn-original",
+        "ejn-review",
+        "ejn-short",
+        "ejn-letter",
+        "ejn-comment",
+        "jei-original",
+        "jei-rapid",
+        "jei-full-review",
+        "jei-short-review",
+        "jei-systematic",
+        "jei-opinion",
+        "jei-letter",
+        "jei-therapy",
+        "jei-position",
+        "jei-consensus",
+        "jei-guidelines",
+        "jei-art",
+        "ncr-original",
+        "ncr-overview",
+        "ncr-comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "debate": {
+          "en": "Debate / Letter",
+          "zh": "讨论或来信"
+        },
+        "case": {
+          "en": "Case report (ESJ only)",
+          "zh": "病例报告（仅ESJ）"
+        },
+        "arising": {
+          "en": "Matters Arising (NRP, ≤500 words)",
+          "zh": "学术回应（NRP，≤500词）"
+        },
+        "guideline": {
+          "en": "Guidelines (NRP, ≤8000 words)",
+          "zh": "指南（NRP，≤8000词）"
+        },
+        "position": {
+          "en": "Position Statement (NRP, ≤3000 words)",
+          "zh": "立场声明（NRP，≤3000词）"
+        },
+        "protocol": {
+          "en": "Study Protocol (NRP)",
+          "zh": "研究方案（NRP）"
+        },
+        "genetics-brief": {
+          "en": "Population genetic Brief Report (IJLM, ≤6 pages)",
+          "zh": "群体遗传简报（IJLM，≤6页）"
+        },
+        "genetics-research": {
+          "en": "Population genetic Research Article (IJLM)",
+          "zh": "群体遗传研究（IJLM）"
+        },
+        "ijcars-original": {
+          "en": "Original Article (IJCARS, 3000–5000 words)",
+          "zh": "原著（IJCARS，3000–5000词）"
+        },
+        "ijcars-short": {
+          "en": "Short communication (IJCARS, 1500–3000 words)",
+          "zh": "短通讯（IJCARS，1500–3000词）"
+        },
+        "ici": {
+          "en": "Innovative Clinical Investigations (IJCARS)",
+          "zh": "临床创新研究（IJCARS）"
+        },
+        "laser-original": {
+          "en": "Original (Lasers, 4000 words/45 refs/5 figs)",
+          "zh": "原著（Laser，4000词/45文献/5图）"
+        },
+        "laser-review": {
+          "en": "Review (Lasers, 5000 words/50 refs/5 figs)",
+          "zh": "综述（Laser，5000词/50文献/5图）"
+        },
+        "laser-brief": {
+          "en": "Brief Report (Lasers, 2000 words/25 refs/4 figs)",
+          "zh": "简报（Laser，2000词/25文献/4图）"
+        },
+        "laser-letter": {
+          "en": "Letter (Lasers, ≤600 words)",
+          "zh": "来信（Laser，≤600词）"
+        },
+        "nrp-original": {
+          "en": "Research Article (NRP, ≤5000 words)",
+          "zh": "研究论文（NRP，≤5000词）"
+        },
+        "nrp-review": {
+          "en": "Review Article (NRP, ≤8000 words)",
+          "zh": "综述（NRP，≤8000词）"
+        },
+        "ear-original": {
+          "en": "EAORL Original (5000 words/45 refs/5 figs)",
+          "zh": "EAORL原著（5000词/45文献/5图）"
+        },
+        "ear-review": {
+          "en": "EAORL Review (7000 words/50 refs/5 figs)",
+          "zh": "EAORL综述（7000词/50文献/5图）"
+        },
+        "ear-short": {
+          "en": "EAORL Short Communication (2000/25/4)",
+          "zh": "EAORL短通讯（2000词/25文献/4图）"
+        },
+        "ear-comment": {
+          "en": "EAORL Comment (1000–1500 words/10 refs/1 fig)",
+          "zh": "EAORL评论（1000–1500词/10文献/1图）"
+        },
+        "ear-letter": {
+          "en": "EAORL Letter (600 words/5 refs)",
+          "zh": "EAORL来信（600词/5文献）"
+        },
+        "ear-case": {
+          "en": "EAORL Exceptional Case Report (1000–1500 words)",
+          "zh": "EAORL特殊病例（1000–1500词）"
+        },
+        "ear-how": {
+          "en": "EAORL How I do It (1200 words/10 refs/6 figs)",
+          "zh": "EAORL手术方法（1200词/10文献/6图）"
+        },
+        "ecap-research": {
+          "en": "ECAP Research (6000 words)",
+          "zh": "ECAP研究（6000词）"
+        },
+        "ecap-review": {
+          "en": "ECAP Review (12000 words)",
+          "zh": "ECAP综述（12000词）"
+        },
+        "ecap-meta": {
+          "en": "ECAP Systematic Review / Meta-analysis (12000 words)",
+          "zh": "ECAP系统综述/Meta分析（12000词）"
+        },
+        "ecap-letter": {
+          "en": "ECAP Correspondence (1500 words/10 refs)",
+          "zh": "ECAP通信（1500词/10文献）"
+        },
+        "dys-research": {
+          "en": "Dysphagia Research",
+          "zh": "Dysphagia研究"
+        },
+        "dys-case": {
+          "en": "Dysphagia Clinical Conundrum (Case Report)",
+          "zh": "Dysphagia临床疑案（病例报告）"
+        },
+        "dys-comment": {
+          "en": "Dysphagia Comment (1000–1500 words)",
+          "zh": "Dysphagia评论（1000–1500词）"
+        },
+        "dys-arising": {
+          "en": "Dysphagia Matters Arising (600 words/5 refs)",
+          "zh": "Dysphagia学术回应（600词/5文献）"
+        },
+        "sppe-research": {
+          "en": "SPPE Research (4500 words/5 items)",
+          "zh": "SPPE研究（4500词/5图表）"
+        },
+        "sppe-review": {
+          "en": "SPPE Review (4500 words/5 items)",
+          "zh": "SPPE综述（4500词/5图表）"
+        },
+        "sppe-protocol": {
+          "en": "SPPE Study Protocol (4500 words)",
+          "zh": "SPPE研究方案（4500词）"
+        },
+        "sppe-brief": {
+          "en": "SPPE Brief Report (1500 words/1 item)",
+          "zh": "SPPE简报（1500词/1图表）"
+        },
+        "sppe-editorial": {
+          "en": "SPPE Editorial (1500 words)",
+          "zh": "SPPE社论（1500词）"
+        },
+        "sppe-letter": {
+          "en": "SPPE Correspondence (1500 words)",
+          "zh": "SPPE通信（1500词）"
+        },
+        "sppe-comment": {
+          "en": "SPPE Comment (≤10000 characters/<10 refs)",
+          "zh": "SPPE评论（≤10000字符/<10文献）"
+        },
+        "ejn-original": {
+          "en": "EJN Original (50k characters)",
+          "zh": "EJN原著（5万字符）"
+        },
+        "ejn-review": {
+          "en": "EJN Review (100k characters)",
+          "zh": "EJN综述（10万字符）"
+        },
+        "ejn-short": {
+          "en": "EJN Short Communication (25k chars/10 refs/4 authors)",
+          "zh": "EJN简报（2.5万字符/10文献/4作者）"
+        },
+        "ejn-letter": {
+          "en": "EJN Letter (25k chars/10 refs/4 authors)",
+          "zh": "EJN来信（2.5万字符/10文献/4作者）"
+        },
+        "ejn-comment": {
+          "en": "EJN Comment (50k chars)",
+          "zh": "EJN评论（5万字符）"
+        },
+        "jei-original": {
+          "en": "JEI Original (preferably 4500 words/60 refs)",
+          "zh": "JEI原著（建议4500词/60文献）"
+        },
+        "jei-rapid": {
+          "en": "JEI Rapid Communication (2000 words/30 refs/1 fig+1 table)",
+          "zh": "JEI快报（2000词/30文献/1图1表）"
+        },
+        "jei-full-review": {
+          "en": "JEI Full Review (8000 words/200 refs); consult editor",
+          "zh": "JEI完整综述（8000词/200文献）；先咨询编辑"
+        },
+        "jei-short-review": {
+          "en": "JEI Short Review (5000 words/100 refs); consult editor",
+          "zh": "JEI短综述（5000词/100文献）；先咨询编辑"
+        },
+        "jei-systematic": {
+          "en": "JEI Systematic Review/Meta-analysis (10000 words; PROSPERO); consult editor",
+          "zh": "JEI系统综述（1万词；PROSPERO）；先咨询编辑"
+        },
+        "jei-opinion": {
+          "en": "JEI Opinion/Comment (3000 words/4 authors)",
+          "zh": "JEI观点/评论（3000词/4作者）"
+        },
+        "jei-letter": {
+          "en": "JEI Letter (1000 words/3 authors)",
+          "zh": "JEI来信（1000词/3作者）"
+        },
+        "jei-therapy": {
+          "en": "JEI Therapy in Practice (5000 words)",
+          "zh": "JEI治疗实践（5000词）"
+        },
+        "jei-position": {
+          "en": "JEI Position Statement (10000 words)",
+          "zh": "JEI立场声明（1万词）"
+        },
+        "jei-consensus": {
+          "en": "JEI Consensus Statement (10000 words)",
+          "zh": "JEI共识（1万词）"
+        },
+        "jei-guidelines": {
+          "en": "JEI Guidelines (30000 words)",
+          "zh": "JEI指南（3万词）"
+        },
+        "jei-art": {
+          "en": "JEI Endo&Art (500 words/2 figs/3 refs/3 authors); consult editor",
+          "zh": "JEI内分泌与艺术（500词/2图/3文献/3作者）；先咨询编辑"
+        },
+        "ncr-original": {
+          "en": "NCR Original (usually ≤8000 words)",
+          "zh": "NCR原著（通常≤8000词）"
+        },
+        "ncr-overview": {
+          "en": "NCR Overview (≤20 pages incl figures; Future Directions)",
+          "zh": "NCR综述（≤20页含图；未来方向）"
+        },
+        "ncr-comment": {
+          "en": "NCR Comment (≤1500 words)",
+          "zh": "NCR评论（≤1500词）"
+        }
+      },
+      "description": {
+        "en": "COI research 4000 words/6 items/60 refs; WJU research 3000 incl each figure/table 250, correspondence 600/5; ESJ research 2500/25.",
+        "zh": "COI研究4000词/6图表/60篇；WJU研究3000含每图表250词、通信600/5；ESJ研究2500/25。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Trial registry and date. COI title page; WJU and ESJ last line of the abstract.",
+        "zh": "试验注册号和日期：COI题页，WJU及ESJ摘要末行。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone number with international code.",
+        "zh": "含国际区号的电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Fax number with international code.",
+        "zh": "含国际区号的传真。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "coi",
+      "setup": true,
+      "options": [
+        "coi",
+        "wju",
+        "esj",
+        "nrp",
+        "ijlm",
+        "ijcars",
+        "lasers",
+        "eaorl",
+        "ecap",
+        "dys",
+        "sppe",
+        "ejn",
+        "jei",
+        "ncr"
+      ],
+      "optionLabels": {
+        "coi": {
+          "en": "Clinical Oral Investigations",
+          "zh": "临床口腔研究"
+        },
+        "wju": {
+          "en": "World Journal of Urology",
+          "zh": "世界泌尿学杂志"
+        },
+        "esj": {
+          "en": "European Spine Journal",
+          "zh": "欧洲脊柱杂志"
+        },
+        "nrp": {
+          "en": "Neurological Research and Practice",
+          "zh": "神经病学研究与实践"
+        },
+        "ijlm": {
+          "en": "International Journal of Legal Medicine",
+          "zh": "国际法医学杂志"
+        },
+        "ijcars": {
+          "en": "International Journal of Computer Assisted Radiology and Surgery",
+          "zh": "国际计算机辅助放射学与外科学杂志"
+        },
+        "lasers": {
+          "en": "Lasers in Medical Science",
+          "zh": "医学激光科学"
+        },
+        "eaorl": {
+          "en": "European Archives of Oto-Rhino-Laryngology",
+          "zh": "欧洲耳鼻咽喉科档案"
+        },
+        "ecap": {
+          "en": "European Child & Adolescent Psychiatry",
+          "zh": "欧洲儿童与青少年精神病学"
+        },
+        "dys": {
+          "en": "Dysphagia",
+          "zh": "吞咽障碍"
+        },
+        "sppe": {
+          "en": "Social Psychiatry and Psychiatric Epidemiology",
+          "zh": "社会精神病学与精神病流行病学"
+        },
+        "ejn": {
+          "en": "European Journal of Nutrition",
+          "zh": "欧洲营养学杂志"
+        },
+        "jei": {
+          "en": "Journal of Endocrinological Investigation",
+          "zh": "内分泌学研究杂志"
+        },
+        "ncr": {
+          "en": "Neurochemical Research",
+          "zh": "神经化学研究"
+        }
+      },
+      "description": {
+        "en": "COI 5 heads; WJU item=250 words; ESJ/LAS double blind; EJN chars incl refs/captions; JEI excludes abstract/refs; NCR unstructured.",
+        "zh": "COI五结构；WJU图表250词；ESJ/LAS双盲；EJN字符含文献题注；JEI不含摘要文献；NCR非结构。"
+      }
+    },
+    "junior_scientist_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "IJLM junior scientist cover note",
+        "zh": "IJLM青年科研人员投稿信说明"
+      },
+      "description": {
+        "en": "If eligible and desired, enter the statement that the submitting researcher is under 35, for the cover letter only.",
+        "zh": "符合资格且愿意注明时，填写投稿人未满35岁说明，仅用于投稿信。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Total word count",
+        "zh": "总词数"
+      },
+      "description": {
+        "en": "IJCARS includes all text and tables; ECAP includes abstract, keywords, tables, captions, references (research 6000, review 12000).",
+        "zh": "IJCARS总词数含全部文字及表；ECAP含摘要关键词、表图题和文献，研究6000/综述12000。"
+      }
+    },
+    "ear_how_summary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "How I do It: ten key points",
+        "zh": "手术方法：十条要点"
+      },
+      "description": {
+        "en": "Ten key points for How I do It, at the end of the manuscript; provide all ten as text.",
+        "zh": "How I do It稿件末尾的十条关键要点，请按顺序填写。"
+      }
+    },
+    "ecap_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Systematic review registration",
+        "zh": "系统综述注册"
+      },
+      "description": {
+        "en": "PROSPERO or other registry identifier for systematic reviews and meta-analyses, when registered.",
+        "zh": "系统综述及Meta分析的PROSPERO等注册号（如已注册）。"
+      }
+    },
+    "dys_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Clinical question (optional)",
+        "zh": "临床问题（选填）"
+      },
+      "description": {
+        "en": "For Clinical Conundrum case reports, pose a question and avoid revealing the diagnosis in the title or abstract; reveal it at the end.",
+        "zh": "临床疑案可填写病例问题；题名摘要不揭示诊断，正文最后揭晓。"
+      }
+    },
+    "sppe_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "SPPE manuscript word count",
+        "zh": "SPPE稿件词数"
+      },
+      "description": {
+        "en": "State manuscript word count; research/review exclude references. Brief abstract ≤100 words; comment no abstract or keywords.",
+        "zh": "填写稿件词数；研究/综述不含参考文献；简报摘要≤100词，评论无摘要关键词。"
+      }
+    },
+    "ejn_no_clinical_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "EJN: no clinical studies or patient data",
+        "zh": "EJN：无临床研究或患者数据"
+      },
+      "description": {
+        "en": "Select for an EJN manuscript without clinical studies or patient data.",
+        "zh": "EJN稿件不含临床研究或患者数据时选中。"
+      }
+    },
+    "ejn_no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "EJN: no conflict of interest",
+        "zh": "EJN：无利益冲突"
+      },
+      "description": {
+        "en": "Select when the authors declare no conflict of interest for EJN.",
+        "zh": "EJN作者声明无利益冲突时选中。"
+      }
+    },
+    "jei_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEI: PROSPERO registration",
+        "zh": "JEI：PROSPERO注册"
+      },
+      "description": {
+        "en": "Registration number and link for systematic reviews/meta-analyses; prior registration required.",
+        "zh": "系统综述或荟萃分析的预注册编号及链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-relevance",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "consent-publication",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "research-hypothesis",
+    "statistical-methods",
+    "clinical-significance",
+    "reporting-guideline",
+    "patient-perspective",
+    "population-description",
+    "sampling-period",
+    "quality-assurance",
+    "future-directions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ]
+  }
+}

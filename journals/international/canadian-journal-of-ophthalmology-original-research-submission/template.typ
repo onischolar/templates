@@ -80,7 +80,9 @@
         [#super(numbering("a",i+1)) #u]
         parbreak()
       }
-      for a in authors.filter(a=>a.at("corresponding",default:false)) {
+      let cs=authors.filter(a=>a.at("corresponding",default:false))
+      if cs.len()==0{let es=authors.filter(a=>has(a.at("email",default:"")));cs=es.slice(0,calc.min(1,es.len()))}
+      for a in cs {
         pair([Corresponding author],a.name)
         pair([Email],a.at("email",default:""))
         pair([Postal address],a.at("address",default:""))
@@ -97,6 +99,7 @@
         if keys.any(k=>has(s(k))) {pair(label,keys.map(s).filter(has).join([ ]))}
       }
     }
+    if has(s("trial-registration")){pair([Trial registration],s("trial-registration"))}
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
   }
   let art-data(f)=context {
@@ -153,7 +156,7 @@
     }
   }
   let methods-notes()={
-    if named {field([Ethics approval],s("ethics"),level:2);field([Informed consent],s("consent"),level:2)}
+    field([Ethics approval],s(if meta.is_blind {"ethics-blind"}else{"ethics"}),level:2);field([Informed consent],s(if meta.is_blind {"consent-blind"}else{"consent"}),level:2)
   }
   let text-body()={
     let body=s("body")
@@ -172,13 +175,14 @@
       if i==1 {methods-notes()}
       parbreak()
     }
-    for i in range(2) {
-      if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
-    }
+    if indices.at(0)==none and has(s("introduction")){heading(defs.at(0).first());content-of(0)}
+    let insert-methods=if indices.at(1)==none and has(s("methods")){indices.slice(2).filter(i=>i!=none).sorted().at(0,default:parts.len())}else{none}
     for (i,el) in parts.enumerate() {
+      if i==insert-methods{heading(defs.at(1).first());content-of(1)}
       el
       if i in indices {content-of(indices.position(v=>v==i))}
     }
+    if insert-methods==parts.len(){heading(defs.at(1).first());content-of(1)}
     if indices.at(1)==none and not has(s("methods")) {methods-notes()}
     for i in range(2,defs.len()) {
       if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
@@ -198,7 +202,7 @@
   else if mode=="cover-letter" {title-top();field([Cover letter],s("cover-letter"))}
   else {
     title-page()
-    if has(meta.title) and (("abstract","body","introduction","methods","results","discussion").any(k=>has(s(k))) or abs-labs.any(x=>x.first().any(k=>has(s(k))))) {pagebreak(weak:true)}
+    if named and has(meta.title) and (("abstract","body","introduction","methods","results","discussion").any(k=>has(s(k))) or abs-labs.any(x=>x.first().any(k=>has(s(k))))) {pagebreak(weak:true)}
     abstract-block()
         {
       show figure.where(kind:image):f=>if complete {f} else {record(f)}
@@ -212,6 +216,10 @@
       field([CRediT authorship contribution statement],s("credit"))
       field([Author contributions],s("author-contributions"))
       field([Data availability],s("data-availability"))
+    }else{
+      field([Funding],s("funding-blind"))
+      field([Conflict of Interest Statement],s("conflict-of-interest-blind"))
+      field([Data availability],s("data-availability-blind"))
     }
     if not complete and has(s("figures")) {
       show figure.where(kind:image):art-data

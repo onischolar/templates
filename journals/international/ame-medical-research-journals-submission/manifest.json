@@ -8,8 +8,8 @@
     "en": "AME Medical Research Journals Submission"
   },
   "description": {
-    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery；Translational Pediatrics。",
-    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery; Translational Pediatrics."
+    "zh": "适用于AME出版社共享结构及版式的英文投稿：Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery；Translational Pediatrics；Translational Gastroenterology and Hepatology。",
+    "en": "For submissions to the AME journals sharing the manuscript structure: Journal of Thoracic Disease; Translational Lung Cancer Research; Journal of Gastrointestinal Oncology; Translational Andrology and Urology; Translational Cancer Research; HepatoBiliary Surgery and Nutrition; Gland Surgery; Translational Pediatrics; Translational Gastroenterology and Hepatology."
   },
   "reference": {
     "label": "Journal of Thoracic Disease author instructions updated November 19, 2026",
@@ -32,8 +32,12 @@
     "highlight-key-findings",
     "highlight-known-and-new",
     "highlight-implication",
+    "ai-research-methods",
+    "ai-research-methods-blind",
     "body",
     "author-contributions",
+    "ai-writing-acknowledgments",
+    "ai-writing-acknowledgments-blind",
     "acknowledgements",
     "reporting-guidelines",
     "reporting-guidelines-blind",
@@ -53,7 +57,9 @@
     "videos",
     "figure-legends",
     "appendix",
-    "supplementary"
+    "supplementary",
+    "cover-letter",
+    "ai-cover-letter"
   ],
   "params": {
     "article_type": {
@@ -177,8 +183,8 @@
         "en": "Document part"
       },
       "description": {
-        "zh": "匿名开关独立控制；报告清单、数据及审稿档案设匿名安全栏。",
-        "en": "Anonymity is independent. Use blind-safe reporting, data and peer-review-file fields for anonymous manuscripts."
+        "en": "Anonymity is independent. Use blind-safe fields. Disclose AI use by name/version, purpose, timing, verification and method in cover letter.",
+        "zh": "匿名开关独立控制；匿名稿填匿名安全栏。投稿信披露AI名称、版本、用途、时间、核验及方法。"
       },
       "setup": true,
       "default": "Complete manuscript",
@@ -188,7 +194,8 @@
         "Title page",
         "Tables file",
         "Figures file",
-        "Supplementary appendix"
+        "Supplementary appendix",
+        "Cover letter"
       ],
       "optionLabels": {
         "Complete manuscript": {
@@ -214,6 +221,10 @@
         "Supplementary appendix": {
           "zh": "补充附录",
           "en": "Supplementary appendix"
+        },
+        "Cover letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
         }
       }
     },
@@ -309,7 +320,8 @@
       "default": "shared",
       "options": [
         "shared",
-        "tp"
+        "tp",
+        "tgh"
       ],
       "optionLabels": {
         "shared": {
@@ -319,11 +331,15 @@
         "tp": {
           "zh": "Translational Pediatrics / Annals of Joint",
           "en": "Translational Pediatrics / Annals of Joint"
+        },
+        "tgh": {
+          "en": "Translational Gastroenterology and Hepatology",
+          "zh": "Translational Gastroenterology and Hepatology"
         }
       },
       "description": {
-        "zh": "原著：摘要200–450词，三项亮点框，报告清单和伦理声明同时排入正文与文后。",
-        "en": "Original research: 200–450-word abstract, three-part highlight box, reporting and ethics statements in the text and footnote."
+        "en": "Original research: abstract 200–450 words; 3-part highlight box. TGH, TP/AOJ: reporting and ethics in body and footnote.",
+        "zh": "原著摘要200–450词，三项亮点框；TGH、TP/AOJ的报告清单和伦理同时排入正文与文后。"
       },
       "setup": true
     }
@@ -334,7 +350,11 @@
       "data-availability",
       "peer-review-file",
       "ethical-statement",
-      "ai-disclosure"
+      "ai-disclosure",
+      "ai-research-methods",
+      "ai-writing-acknowledgments",
+      "cover-letter",
+      "ai-cover-letter"
     ]
   }
 }

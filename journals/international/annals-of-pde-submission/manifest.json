@@ -1,0 +1,174 @@
+{
+  "id": "annals-of-pde-submission",
+  "name": {
+    "en": "Annals of PDE",
+    "zh": "《偏微分方程年刊》投稿稿"
+  },
+  "description": {
+    "en": "Annals of PDE mathematical research manuscripts, including MSC classification, decimal headings and alphabetical numeric references.",
+    "zh": "适用于偏微分方程年刊数学研究稿，含MSC分类、十进制标题和字母序编号文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-pde-submission/citation.csl",
+  "reference": {
+    "label": "Annals of PDE submission guidelines",
+    "url": "https://link.springer.com/journal/40818/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript, title page, complete copy, or separately submitted supplementary material.",
+        "zh": "选择主稿、题名页、完整稿或独立补充材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review paper",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords; provide MSC codes and original research data availability.",
+        "zh": "摘要150–250词及4–6关键词；须MSC，原创研究须声明数据可用性。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "Mathematics Subject Classification",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Required MSC codes, e.g. 35Q55, 65M12.",
+        "zh": "填写必需MSC分类编号，如35Q55、65M12。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ]
+  }
+}

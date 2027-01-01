@@ -7,6 +7,7 @@
     for (field,anonymous) in (
       ("ethics","anonymous_ethics"),
       ("conflict","anonymous_conflict"),
+      ("contributions","anonymous_contributions"),
     ){
       result.insert(field,meta.at(anonymous,default:""))
     }
@@ -60,20 +61,30 @@
   if people.len()>0{front([#byline()#if notices.len()>0{footnote(numbering:_=>[],notices.join(linebreak()))}],where:center,sticky:true)}
   else if notices.len()>0{footnote(numbering:_=>[],notices.join(linebreak()))}
   if notices.len()>0{counter(footnote).update(0)}
-  if has(s("abstract")){labelled([［摘要］],s("abstract"))}
+  let abs(en:false)={
+    let labels=if en{("Objective","Methods","Results","Conclusion")}else{("目的","方法","结果","结论")}
+    let parts=("objective","methods","results","conclusions").zip(labels).map(((k,l))=>{
+      let c=s("abstract-"+if en{"en-"+k}else{k})
+      if has(c){[#strong(l)#h(.75em)#c]}
+    }).filter(has)
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    if has(raw){raw}
+    if parts.len()>0{if has(raw){parbreak()};parts.join(parbreak())}
+  }
+  if has(abs()){labelled([［摘要］],abs())}
   if meta.keywords_list.len()>0{labelled([［关键词］],meta.keywords_list.join("；"))}
   let codes=(
     if has(m("classification")){[［中图分类号］#m("classification")]},
     if has(m("document_code")){[［文献标志码］#m("document_code")]},
   ).filter(has)
   if codes.len()>0{front(codes.join(h(1.5em)))}
-  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+  let has-english-content = (has(m("title_en")) or has(abs(en:true)) or meta.keywords_en_list.len()>0
     or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
   if has-english-content {
     if has(m("title_en")){front(m("title_en"),size:10.5pt,font:latin-serif,weight:"bold",sticky:true,above:8pt)}
     if has(byline(en:true)){front(byline(en:true),font:latin-serif,style:"italic",sticky:true)}
     if orgs.any(n=>enunit(n)!=none){front(addresses(en:true),font:latin-serif,style:"italic")}
-    if has(s("abstract-en")){labelled([［Abstract］],s("abstract-en"),en:true)}
+    if has(abs(en:true)){labelled([［Abstract］],abs(en:true),en:true)}
     if meta.keywords_en_list.len()>0{labelled([［Key words］],meta.keywords_en_list.join("; "),en:true)}
   }
   set heading(numbering:"1.1.1")
@@ -141,7 +152,7 @@
   if named and has(s("acknowledgements")){labelled([致谢],s("acknowledgements"))}
   labelled([伦理学声明],m("ethics"))
   labelled([利益冲突声明],m("conflict"))
-  if named{labelled([作者贡献声明],m("contributions"))}
+  labelled([作者贡献声明],m("contributions"))
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){
     front([［参考文献］],weight:"bold",where:center,sticky:true,above:8pt)

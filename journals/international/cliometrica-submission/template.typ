@@ -15,6 +15,9 @@
   let econ=venue=="Journal of Economics"
   let ail=venue=="Artificial Intelligence and Law"
   let mrq=venue=="Management Review Quarterly"
+  let rms=venue=="Review of Managerial Science"
+  let mtdm=venue=="Mechanics of Time-Dependent Materials"
+  let ijmmd=venue=="International Journal of Mechanics and Materials in Design"
   let jel=meta.at("jel_codes",default:"")
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
@@ -50,7 +53,7 @@
     context{
       let ns=query(selector(<phil-table-note>).after(start).before(here()))
       for m in ns{block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}
-      if (itt or population or omr or econ or ail or mrq) and ns.len()>0{counter(footnote).update(n=>n - ns.len())}
+      if (itt or population or omr or econ or ail or mrq or rms) and ns.len()>0{counter(footnote).update(n=>n - ns.len())}
     }
   }
   show footnote.entry:e=>context{if not query(<phil-table-note>).any(m=>m.value.loc==e.note.location()){e}}
@@ -65,10 +68,12 @@
   let section(title,k)=if present(k){heading(numbering:none,title);s(k);parbreak()}
   let title()=if has(meta.title){block(width:100%,below:9pt,text(size:14pt,weight:"bold",meta.title))}
   let identity()=if named{
+    let chosen=people.filter(a=>a.at("corresponding",default:false))
+    let fallback=people.find(a=>has(a.at("email",default:"")))
     for a in people{
       let units=a.at("affiliation_list",default:()).map(v=>if has(v.at("name_en",default:"")){v.name_en}else{v.at("name",default:"")}).filter(has).dedup()
       let details=units+("department","location","address","email","phone","orcid").map(k=>a.at(k,default:"")).filter(has)
-      if a.at("corresponding",default:false){details.push("Corresponding author")}
+      if a.at("corresponding",default:false) or ((mtdm or ijmmd) and chosen.len()==0 and a==fallback){details.push("Corresponding author")}
       block(width:100%,[#strong(a.name)#if details.len()>0{[: #details.join("; ")]}])
     }
     section("Contact details","contact-details")
@@ -77,8 +82,17 @@
     heading(numbering:none)[References]
     if present("bibliography"){render-bib(slots.bibliography,size:10pt,leading:3.8pt,entry-spacing:6pt)}else{s("bib_manual")}
   }
+  let rms-declarations()={
+    heading(numbering:none)[Declarations]
+    for (label,k) in (("Funding","funding"),("Competing interests","conflicts"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Authors’ contributions","author-contributions")){
+      let key=if named{k}else{k+"-blind"}
+      if k in ("conflicts","data-availability") or present(key){heading(numbering:none,label);s(key);parbreak()}
+    }
+  }
   let declarations()={
-    let pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("AI use declaration","ai-declaration"))
+    if rms or mtdm or ijmmd{rms-declarations();return}
+
+    let pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("AI use declaration","ai-declaration"))
     if true{
       heading(numbering:none)[Statements and Declarations]
       for (label,k) in pairs{
@@ -90,21 +104,21 @@
       }
     }
   }
-  if mode=="title"{title();identity();if named{section("Title note","source-note");section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note")};section("Abstract","abstract");if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])};if has(jel) or population or econ or mrq{block(width:100%,[*JEL Classification* #jel])};declarations();return}
-  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");references();return}
-  let separate=(itt or omr or ail or mrq) and named and (people.len()>0 or ("source-note","acknowledgements","funding","author-note","contact-details","conflicts","author-contributions","ethics","consent","data-availability").any(present))
+  if mode=="title"{title();identity();if named{section("Title note","source-note");section("Acknowledgements","acknowledgements");if not rms and not mtdm and not ijmmd{section("Funding","funding")};section("Author note","author-note")};section("Abstract","abstract");if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])};if has(jel) or population or econ or mrq or rms{block(width:100%,[*JEL Classification* #jel])};if not mtdm{declarations()};return}
+  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
+  let separate=(itt or omr or ail or mrq or rms or ijmmd) and named and (people.len()>0 or ("source-note","acknowledgements","funding","author-note","contact-details","conflicts","author-contributions","ethics","consent","data-availability").any(present))
   if separate{
-    title();identity();section("Title note","source-note");section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note");if mrq{section("Competing interests","conflicts")}else{declarations()};pagebreak(weak:true)
+    title();identity();section("Title note","source-note");section("Acknowledgements","acknowledgements");if not rms and not mtdm and not ijmmd{section("Funding","funding")};section("Author note","author-note");if mrq{section("Competing interests","conflicts")}else{declarations()};pagebreak(weak:true)
   }
   title()
   if not separate{
     identity()
     section("Title note",if named{"source-note"}else{"source-note-blind"})
-    if named{section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note")}
+    if named{section("Acknowledgements","acknowledgements");if not rms and not mtdm and not ijmmd{section("Funding","funding")};section("Author note","author-note")}
   }
   section("Abstract","abstract")
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
-  if has(jel) or population or econ or mrq{block(width:100%,[*JEL Classification* #jel])}
+  if has(jel) or population or econ or mrq or rms{block(width:100%,[*JEL Classification* #jel])}
   {
     let b=s("body")
     let items=if has(b){b.at("children",default:(b,))}else{()}
@@ -118,13 +132,13 @@
   }
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
-  if not named and not mrq{section("Funding","funding-blind")}
+  if not named and not mrq and not rms and not mtdm and not ijmmd{section("Funding","funding-blind")}
   if not separate and not mrq{declarations()}
   section("Additional notes","notes")
   references()
   if mrq and (present("body") or present("abstract") or ("funding","conflicts","author-contributions","ethics","consent","data-availability","funding-blind","conflicts-blind","data-availability-blind").any(present)){
     heading(numbering:none)[Statements and Declarations]
-    for (label,k) in (("Funding","funding"),("Competing Interests","conflicts"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability")){
+    for (label,k) in (("Funding","funding"),("Competing Interests","conflicts"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability")){
       let key=if named{k}else{k+"-blind"}
       if k in ("funding","conflicts","data-availability") or present(key){
         heading(level:2,numbering:none,label);s(key);parbreak()
@@ -133,5 +147,10 @@
   }
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
-  if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}
+  if present("supplementary-caption") and (not (mtdm or ijmmd) or mode!="complete"){section("Supplementary material captions","supplementary-caption")}
+  if present("supplement"){if mode=="complete"{
+    if mtdm or ijmmd{heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);s("supplement");section("Supplementary material captions","supplementary-caption")}
+    else{section("Supplementary material","supplement")}
+  }else{block([Supplementary material is supplied separately.])}}
+  else if (mtdm or ijmmd) and mode=="complete"{section("Supplementary material captions","supplementary-caption")}
 }

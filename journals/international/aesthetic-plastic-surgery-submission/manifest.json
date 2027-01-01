@@ -1,0 +1,239 @@
+{
+  "id": "aesthetic-plastic-surgery-submission",
+  "name": {
+    "en": "Aesthetic Plastic Surgery",
+    "zh": "《美容整形外科》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews, special topics, innovative techniques and letters for Aesthetic Plastic Surgery.",
+    "zh": "适用于《美容整形外科》原创研究、综述、专题、创新技术及通信稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aesthetic-plastic-surgery-submission/citation.csl",
+  "reference": {
+    "label": "Aesthetic Plastic Surgery Instructions for Authors (2026)",
+    "url": "https://link.springer.com/journal/266/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript and artwork",
+          "zh": "完整稿及插图"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Separate title page and blinded manuscript; submission includes figure legends and tables after references, artwork separate.",
+        "zh": "独立题名页和匿名主稿；书目后列图题及表格，插图单独导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "basic",
+        "review",
+        "special",
+        "innovative",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article (clinical)",
+          "zh": "原创研究（临床）"
+        },
+        "basic": {
+          "en": "Original article (basic/animal/cadaver/experimental)",
+          "zh": "原创研究（基础/动物/尸体/实验）"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "special": {
+          "en": "Special topic article",
+          "zh": "专题"
+        },
+        "innovative": {
+          "en": "Innovative technique",
+          "zh": "创新技术"
+        },
+        "letter": {
+          "en": "Viewpoint / Letter",
+          "zh": "观点或通信"
+        }
+      },
+      "description": {
+        "en": "Original/review/special 3000 words/20 figs; original/review 3–4 key bullets; innovative 1000/4/20+video; letters 500/2/5 and ≤3 authors.",
+        "zh": "原创/综述/专题3000词/20图；原著综述3–4要点；创新1000/4/20及视频；通信500/2/5、≤3作者。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal correspondence address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone with international code.",
+        "zh": "含国际区号的电话。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Trial registration number and date, if applicable.",
+        "zh": "适用时填写临床试验注册号及日期。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running head, at most 30 characters including spaces.",
+        "zh": "短题名，含空格最多30字符。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Fax number with international code.",
+        "zh": "含国际区号的传真。"
+      }
+    },
+    "evidence_level": {
+      "type": "string",
+      "label": {
+        "en": "Level of Evidence",
+        "zh": "证据等级"
+      },
+      "description": {
+        "en": "If applicable, level and study type, e.g. Level II, therapeutic study. Not required for review/basic/animal/cadaver/experimental studies.",
+        "zh": "适用时填等级及类型，如 Level II, therapeutic study；综述、基础等免填。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplementary-caption",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts-blind",
+    "key-points"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

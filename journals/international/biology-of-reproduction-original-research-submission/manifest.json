@@ -1,0 +1,190 @@
+{
+  "id": "biology-of-reproduction-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Biology of Reproduction 原创研究投稿",
+    "en": "Biology of Reproduction original research submission"
+  },
+  "description": {
+    "zh": "Biology of Reproduction 原创研究稿，双倍行距和连续行号、独页图表、独立图形摘要。",
+    "en": "Biology of Reproduction original research manuscript with double spacing, continuous lines, end displays and separate graphical abstract."
+  },
+  "reference": {
+    "label": "Biology of Reproduction Author Guidelines",
+    "url": "https://academic.oup.com/biolreprod/pages/Author_Guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biology-of-reproduction-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤250词、关键词≤10；图表约8项、图摘另交；修回图表各独页。",
+        "en": "Abstract ≤250 words; ≤10 keywords; around eight displays; separate graphical abstract and each display on its own page."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要核对稿",
+          "en": "Graphical abstract proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须开行号。仅无障碍检查可暂时关闭。",
+        "en": "Keep on for submission; switch off only for an accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短标题≤50字符，含空格。",
+        "en": "Running title ≤50 characters including spaces."
+      }
+    },
+    "key_summary": {
+      "type": "string",
+      "label": {
+        "zh": "一句话摘要",
+        "en": "Summary sentence"
+      },
+      "description": {
+        "zh": "一句关键发现≤250字符，含空格。",
+        "en": "One sentence stating key finding, ≤250 characters including spaces."
+      }
+    }
+  },
+  "slotOrder": [
+    "geo-accession",
+    "geo-accession-blind",
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "geo-accession",
+      "consent"
+    ]
+  }
+}

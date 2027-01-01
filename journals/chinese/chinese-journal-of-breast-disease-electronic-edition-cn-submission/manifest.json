@@ -1,0 +1,126 @@
+{
+  "id": "chinese-journal-of-breast-disease-electronic-edition-cn-submission",
+  "name": {
+    "zh": "《中华乳腺病杂志（电子版）》投稿稿",
+    "en": "Chinese Journal of Breast Disease (Electronic Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《中华乳腺病杂志（电子版）》论著、综述及病例报告投稿。",
+    "en": "Research, reviews and case reports for the Chinese Journal of Breast Disease (Electronic Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-breast-disease-electronic-edition-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华乳腺病杂志（电子版）》稿约",
+    "url": "https://zhrxbzz.cma-cmc.com.cn/CN/column/column42330.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著支持结构摘要，综述与病例可填写叙述摘要。",
+        "en": "Research supports structured abstracts; reviews and cases can use narrative abstracts."
+      },
+      "options": [
+        "research",
+        "review",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报道/临床笔记",
+          "en": "Case report or clinical note"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应英文题名。",
+        "en": "English counterpart."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

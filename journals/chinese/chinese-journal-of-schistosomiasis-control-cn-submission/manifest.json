@@ -11,10 +11,10 @@
   "category": "journal",
   "class": "article",
   "lang": "zh-CN",
-  "requires": "0.18.4",
-  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-schistosomiasis-control-cn-submission/references.csl",
   "reference": {
-    "label": "《中国血吸虫病防治杂志（中英文）》投稿指南（2025年1月修订，2025-02-11官网发布）",
+    "label": "《中国血吸虫病防治杂志（中英文）》投稿指南",
     "url": "https://www.zgxfzz.com/CN/column/column3.shtml"
   },
   "params": {
@@ -121,11 +121,31 @@
         "en": "Anonymous conflicts of interest"
       },
       "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_contributions": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献",
+        "en": "Anonymous contributions"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的实际声明。",
+        "en": "Statement without identifying author or institution details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
     "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
     "body",
     "appendix",
     "acknowledgements",

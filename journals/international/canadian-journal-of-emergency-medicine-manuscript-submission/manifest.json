@@ -1,0 +1,275 @@
+{
+  "id": "canadian-journal-of-emergency-medicine-manuscript-submission",
+  "name": {
+    "zh": "《加拿大急诊医学杂志》投稿稿",
+    "en": "Canadian Journal of Emergency Medicine Manuscript"
+  },
+  "description": {
+    "zh": "适用于加拿大急诊医学杂志原著、短篇、定性研究、质量改进及教育创新投稿。",
+    "en": "CJEM original, brief and qualitative research, quality improvement and educational innovation submissions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-journal-of-emergency-medicine-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Canadian Journal of Emergency Medicine — Instructions for Authors",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/43678_CJEM%20Instructions%20for%20Authors%202026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main with tables and figures at end; title-page file includes cover letter. Supplement contains appendices.",
+        "zh": "主稿文末图表；题页文件含投稿信；附录随独立补材。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original/QI 2500w; brief1500; qualitative5000−500 per display; educational1000. Research abstract300/capsule4×20w; education150.",
+        "zh": "原著/质改2500词、短篇1500、定性5000减每图表500、教育1000；摘要300、要点4×20；教育摘要150。"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Brief Original Research",
+        "Qualitative Research",
+        "Quality Improvement",
+        "Brief Quality Report",
+        "Educational Innovation"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if no financial support was received.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main-text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Exclude abstract and references.",
+        "zh": "正文词数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of abstract words.",
+        "zh": "摘要词数。"
+      }
+    },
+    "all_authors_approved": {
+      "type": "boolean",
+      "label": {
+        "en": "All authors reviewed and approved",
+        "zh": "全体作者审核同意"
+      },
+      "description": {
+        "en": "Select only after all authors have reviewed and approved publication.",
+        "zh": "全体作者审核同意。"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-study-design",
+    "abbreviations",
+    "capsule-known",
+    "capsule-question",
+    "capsule-findings",
+    "capsule-matter",
+    "method-study-design",
+    "method-study-setting",
+    "method-participants",
+    "method-interventions",
+    "method-outcomes",
+    "method-data-collection",
+    "method-data-analysis",
+    "method-sample-size",
+    "research-questions",
+    "discussion-interpretation",
+    "discussion-comparison",
+    "discussion-strengths-limitations",
+    "discussion-clinical-implications",
+    "discussion-research-implications",
+    "discussion-conclusion",
+    "trial-registration-blind",
+    "author-contributions-blind",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "author-details",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

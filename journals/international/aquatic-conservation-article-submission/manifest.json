@@ -1,0 +1,297 @@
+{
+  "id": "aquatic-conservation-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Aquatic Conservation 原创研究投稿",
+    "en": "Aquatic Conservation research article submission"
+  },
+  "description": {
+    "zh": "Aquatic Conservation 原创研究稿，编号正文与伦理完整性声明、可选双语摘要、初投图表内嵌。",
+    "en": "Research articles with numbered sections and ethics/integrity statements, optional translated abstract and inline initial displays."
+  },
+  "reference": {
+    "label": "Aquatic Conservation Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990755/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aquatic-conservation-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "funding-blind",
+    "reviewer-response",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions-blind",
+    "translated-abstract",
+    "permissions",
+    "permissions-blind",
+    "cover-related-work",
+    "cover-editor-discussion",
+    "cover-relevance"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "reporting-checklist",
+      "writing-assistance",
+      "reviewer-response",
+      "ai-research",
+      "permissions",
+      "cover-related-work",
+      "cover-editor-discussion",
+      "cover-relevance"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response",
+        "figures",
+        "captions"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        },
+        "figures": {
+          "zh": "独立图件核对",
+          "en": "Separate artwork proof"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate captions"
+        }
+      },
+      "description": {
+        "zh": "原著标题≤180字符、摘要250词、正文6000词含图表说明、≤6图表框；建议≤60文献。",
+        "en": "Article: title ≤180 characters, abstract 250 words, text ≤6,000 incl captions; ≤6 displays; about ≤60 references."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实无/不适用",
+          "en": "Not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确认研究无需伦理或许可批准时选择不适用。",
+        "en": "Select not applicable only if no ethical or permit approval was required."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明状态",
+        "en": "AI use status"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认未使用",
+          "en": "Confirmed no use"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "确认稿件准备和研究均未使用人工智能后选择未使用。",
+        "en": "Select no use only after confirming no AI use in preparing or conducting this work."
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "initial",
+        "final"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初稿（图表内嵌）",
+          "en": "Initial (inline figures)"
+        },
+        "final": {
+          "zh": "终稿（图件另交）",
+          "en": "Final (separate figures)"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    }
+  }
+}

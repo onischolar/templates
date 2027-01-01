@@ -1,0 +1,165 @@
+{
+  "id": "accounting-and-finance-submission",
+  "name": {
+    "en": "Accounting & Finance manuscript",
+    "zh": "《会计与金融》投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Accounting & Finance, including JEL classifications, title page, declarations and separate artwork.",
+    "zh": "适用于《会计与金融》研究稿，含JEL分类、题名页、声明及图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/accounting-and-finance-submission/citation.csl",
+  "reference": {
+    "label": "Accounting & Finance — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1467629X/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "revision": {
+          "en": "Revised main manuscript",
+          "zh": "修订主稿"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Initial may embed artwork; revised layout places tables and figures after references.",
+        "zh": "审稿开匿名。初稿可内嵌图表，修订稿文献后排表图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Research manuscript up to 8,000 words; abstract <=100 words, up to five keywords.",
+        "zh": "研究稿最多8000词，摘要100词，关键词最多5个。"
+      },
+      "default": ""
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL分类"
+      },
+      "description": {
+        "en": "At least one Journal of Economic Literature classification code, e.g. M41, G32.",
+        "zh": "至少一个JEL分类代码，例如M41、G32。"
+      },
+      "default": ""
+    },
+    "membership_number": {
+      "type": "string",
+      "label": {
+        "en": "AFAANZ membership number",
+        "zh": "AFAANZ会员号"
+      },
+      "description": {
+        "en": "If a current member, enter the number for the cover letter.",
+        "zh": "现有会员填写会员号，用于投稿信。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "reproduction-permission",
+    "reproduction-permission-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "reproduction-permission"
+    ],
+    "privateFields": [
+      "membership_number"
+    ]
+  },
+  "requires": "0.19.0"
+}

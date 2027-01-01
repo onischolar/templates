@@ -1,0 +1,136 @@
+{
+  "id": "bulletin-of-indonesian-economic-studies-submission",
+  "name": {
+    "en": "Bulletin of Indonesian Economic Studies manuscript",
+    "zh": "《印度尼西亚经济研究通报》投稿稿"
+  },
+  "description": {
+    "en": "General research articles for Bulletin of Indonesian Economic Studies, with named and anonymised text, JEL classifications and figures and tables at the end.",
+    "zh": "适用于《印度尼西亚经济研究通报》普通研究论文，含具名/匿名稿、JEL分类及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "ANU Indonesia Project — Information for authors",
+    "url": "https://crawford.anu.edu.au/indonesia-project/research-publications"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Manuscript includes all figures and tables after the references; supplementary file is separate.",
+        "zh": "盲审开启匿名，主稿图表列于参考文献后，补材另导。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Optional manuscript word count including notes and references.",
+        "zh": "稿件总字数（含注文及参考文献，可选）。"
+      },
+      "default": ""
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL分类"
+      },
+      "description": {
+        "en": "JEL codes separated by commas, e.g. J01, F63, O14.",
+        "zh": "填写JEL分类，以逗号分隔，例如 J01、F63、O14。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

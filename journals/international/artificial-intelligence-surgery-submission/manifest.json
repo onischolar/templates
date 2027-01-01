@@ -1,0 +1,173 @@
+{
+  "id": "artificial-intelligence-surgery-submission",
+  "name": {
+    "zh": "Artificial Intelligence Surgery 投稿稿",
+    "en": "Artificial Intelligence Surgery"
+  },
+  "description": {
+    "zh": "适用于 Artificial Intelligence Surgery 原创研究投稿，含结构摘要、声明及独立附件。",
+    "en": "Original research manuscripts for Artificial Intelligence Surgery, with structured abstract, declarations and supporting files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/artificial-intelligence-surgery-submission/citation-locator.csl",
+  "reference": {
+    "label": "Artificial Intelligence Surgery Author Instructions",
+    "url": "https://www.oaepublish.com/ais/author_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Original research: title preferably ≤16 words, abstract ≤250 words, 3–8 keywords. GA ≥1228×730 px; supporting files and cover separate.",
+        "zh": "原创研究：题名宜≤16词，摘要≤250词，3–8关键词。图摘≥1228×730；支持材料和投稿信另交。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Confirmed inapplicable keys: data-availability; ai-declaration; funding; competing-interests; ethics-statement; consent-publication.",
+        "zh": "填写确认不适用的声明键，以分号隔开，如 data-availability; funding。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写登记平台及注册号。",
+        "en": "Registry and trial registration number, if applicable."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "JCA: 2–4 words; other journals as required.",
+        "zh": "JCA 须填2–4词，其他刊按须知。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "methods-ethics",
+    "methods-ethics-blind",
+    "body",
+    "results",
+    "discussion",
+    "results-and-discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "appendix",
+    "supporting-note",
+    "supplementary-information",
+    "graphical-abstract",
+    "abbreviations",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-statement",
+      "consent-publication",
+      "methods-ethics"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "id": "archives-of-physiotherapy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Archives of Physiotherapy Submission",
+    "zh": "《物理治疗档案》投稿稿"
+  },
+  "description": {
+    "en": "Original research, systematic reviews, viewpoints, methodology reports, case reports and correspondence for Archives of Physiotherapy.",
+    "zh": "适用于《Archives of Physiotherapy》的原创、系统综述、观点、方法报告、病例及通信。"
+  },
+  "reference": {
+    "label": "Archives of Physiotherapy Guidelines for Authors",
+    "url": "https://www.archivesofphysiotherapy.com/index.php/aop/guidelines_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-physiotherapy-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿内嵌图，表置参考文献前；题页、投稿信和补材另导。",
+        "en": "Main has inline figures and end tables before references. Export title page, cover and supplement separately; supply original figures."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "captions": {
+          "zh": "图注",
+          "en": "Figure legends"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklist and attachments"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创4000词、综述5000、观点/方法3000、病例1500、通信500；摘要≤250词。",
+        "en": "Original 4000 words, review 5000, viewpoint/methods 3000, case 1500, correspondence 500; abstract ≤250."
+      },
+      "options": [
+        "original",
+        "review",
+        "viewpoint",
+        "methods",
+        "case",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        },
+        "methods": {
+          "en": "Methodology report",
+          "zh": "方法报告"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Correspondence",
+          "zh": "通信"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写真实临床试验注册号及日期。",
+        "en": "Clinical trial registration number and date, when applicable."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求逐行编号；核对稿可按需关闭。",
+        "en": "Continuous line numbering required in the submission manuscript; may be disabled in a proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题名页短标题，最长75字符（含空格）。",
+        "en": "Short title, up to 75 characters including spaces."
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Highest academic/medical degree per author, in author order.",
+        "zh": "按作者顺序列各人最高学术或医学学位。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case",
+    "abstract-interventions",
+    "key-known",
+    "key-adds",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "supplementary-list",
+    "contact-details",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reporting-checklist",
+    "conclusion"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "ai-declaration",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "consent-publication",
+      "contact-details",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "chinese-journal-of-interventional-cardiology-cn-submission",
+  "name": {
+    "zh": "《中国介入心脏病学杂志》投稿稿",
+    "en": "Chinese Journal of Interventional Cardiology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国介入心脏病学杂志》研究与综述等投稿，双语摘要、文末逐页图表及独立声明。",
+    "en": "Clinical research and reviews, with bilingual abstracts, separate declaration files and one figure or table per end-matter page."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-interventional-cardiology-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国介入心脏病学杂志》投稿指南",
+    "url": "https://zjxb.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著四段摘要不少于400字；综述不少于300字。",
+        "en": "Research: structured abstract ≥400 Chinese characters; review: narrative abstract ≥300."
+      },
+      "options": [
+        "research",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "other": {
+          "zh": "其他稿件",
+          "en": "Other article"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应英文题名，中文题名宜20字以内。",
+        "en": "English counterpart; Chinese title preferably within 20 characters."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末图表；作者贡献和利益冲突各自单独导出，完整稿含两声明。",
+        "en": "Main includes end-matter figures and tables. Export each declaration separately; complete proof includes both."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "contributions",
+        "conflicts",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "contributions": {
+          "zh": "作者贡献声明",
+          "en": "Author contributions"
+        },
+        "conflicts": {
+          "zh": "利益冲突声明",
+          "en": "Conflict of interest disclosure"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "group_organizer": {
+      "type": "string",
+      "label": {
+        "zh": "整理者",
+        "en": "Group manuscript organizer"
+      },
+      "description": {
+        "zh": "集体署名稿件的整理者姓名。",
+        "en": "Organizer of a collectively authored article."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "collaborator-group",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "group_organizer"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "collaborator-group"
+    ]
+  }
+}

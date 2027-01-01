@@ -1,0 +1,146 @@
+{
+  "id": "archiv-der-pharmazie-submission",
+  "name": {
+    "en": "Archiv der Pharmazie",
+    "zh": "《药学档案》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, short communications, reviews and minireviews for Archiv der Pharmazie.",
+    "zh": "适用于《药学档案》原创研究、简报、综述及短综述。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Archiv der Pharmazie — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15214184/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archiv-der-pharmazie-submission/citation.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "experimental-methods",
+    "statistical-analysis",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supporting-note",
+    "appendix",
+    "bibliography",
+    "supporting-information",
+    "toc-text",
+    "toc-graphic",
+    "author-addresses"
+  ],
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "manuscript",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "supporting",
+        "complete",
+        "toc"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "toc": {
+          "en": "Table of contents graphic",
+          "zh": "目录图摘"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main manuscript includes the graphical table-of-contents entry as its final page.",
+        "zh": "主稿末页包含图文目录摘要。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Short Communication",
+        "Review",
+        "Minireview"
+      ],
+      "description": {
+        "en": "Short Communications: up to four pages. Abstract up to 200 words.",
+        "zh": "简报不超过4页；摘要不超过200词。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通讯作者完整邮寄地址。"
+      },
+      "default": ""
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select if all authors have no financial or commercial conflicts.",
+        "zh": "全体作者无财务或商业利益冲突时选择。"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "ethics-statement",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "conflict-of-interest",
+      "data-availability"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,230 @@
+{
+  "id": "clinical-and-experimental-metastasis-submission",
+  "name": {
+    "en": "Clinical & Experimental Metastasis",
+    "zh": "《临床与实验转移》投稿稿"
+  },
+  "description": {
+    "en": "For Clinical & Experimental Metastasis manuscripts and review articles for Food Engineering Reviews and Topics in Current Chemistry.",
+    "zh": "适用于《临床与实验转移》投稿稿及《食品工程评论》《当代化学专题》综述稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-and-experimental-metastasis-submission/citation.csl",
+  "reference": {
+    "label": "Clinical & Experimental Metastasis Submission Guidelines",
+    "url": "https://link.springer.com/journal/10585/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Named main includes authors and body. Separate title page, review cover letter and supplementary material available.",
+        "zh": "具名主稿含作者和正文；题页、综述投稿信及补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "short",
+        "clinical",
+        "technical",
+        "molecule",
+        "comment",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original (no fixed length or figure cap)",
+          "zh": "原著（不限字数及图数）"
+        },
+        "review": {
+          "en": "Review (no fixed length or figure cap)",
+          "zh": "综述（不限字数及图数）"
+        },
+        "short": {
+          "en": "Short communication (4000 incl refs; 4 figures/2 tables)",
+          "zh": "短通讯（含文献4000词；4图/2表）"
+        },
+        "clinical": {
+          "en": "Clinical & translational perspectives (2000–3000; ~30 refs)",
+          "zh": "临床与转化观点（2000–3000词；约30文献）"
+        },
+        "technical": {
+          "en": "Technical note (~3000 words/50 refs)",
+          "zh": "技术报告（约3000词/50文献）"
+        },
+        "molecule": {
+          "en": "Molecules in metastasis (~2500 words/70 refs/3 items)",
+          "zh": "转移相关分子（约2500词/70文献/3图表）"
+        },
+        "comment": {
+          "en": "Commentary (~1500 words/10 refs/2 items)",
+          "zh": "评论（约1500词/10文献/2图表）"
+        },
+        "letter": {
+          "en": "Letter (1000 words/5 refs)",
+          "zh": "来信（1000词/5文献）"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; technical note ≤150. Keywords 4–6. Unsolicited review cover: lead-author publication history and advance.",
+        "zh": "摘要150–250词，技术报告≤150；关键词4–6。非邀约综述投稿信写主要作者研究经历及新增贡献。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "cem",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "cem",
+        "fer",
+        "tcc"
+      ],
+      "optionLabels": {
+        "cem": {
+          "en": "Clinical & Experimental Metastasis",
+          "zh": "《临床与实验转移》"
+        },
+        "fer": {
+          "en": "Food Engineering Reviews",
+          "zh": "《食品工程评论》"
+        },
+        "tcc": {
+          "en": "Topics in Current Chemistry",
+          "zh": "《当代化学专题》"
+        }
+      },
+      "description": {
+        "en": "FER: reviews only, no “A Review” in title. TCC: in-depth reviews only, typically 25 printed pages/8100 words/20 figures/100 refs.",
+        "zh": "FER只收综述、题名不加“A Review”；TCC深度综述典型25刊页/8100词/20图/100文献。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "review-publication-history",
+    "review-advance"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "review-publication-history",
+      "review-advance"
+    ]
+  }
+}

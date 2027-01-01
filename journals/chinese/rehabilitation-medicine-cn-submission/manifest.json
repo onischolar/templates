@@ -1,0 +1,143 @@
+{
+  "id": "rehabilitation-medicine-cn-submission",
+  "name": {
+    "zh": "《康复学报》投稿稿",
+    "en": "Rehabilitation Medicine Submission"
+  },
+  "description": {
+    "zh": "临床及基础研究使用双语四段摘要；综述等可用叙述式摘要。",
+    "en": "Bilingual clinical and basic research and review manuscripts for Rehabilitation Medicine."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/rehabilitation-medicine-cn-submission/references.csl",
+  "reference": {
+    "label": "《康复学报》投稿须知",
+    "url": "https://www.scicloudcenter.com/RM/fileNotLogin/instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应；中文一般20字以内，英文不超过15个实词。",
+        "en": "Match Chinese title; at most 15 significant English words."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "省部级及以上课题名称、来源和编号。",
+        "en": "Funding source, name and grant number at provincial/ministerial level or above."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "第一作者姓名、详细通讯地址、电话、传真和电子邮箱。",
+        "en": "First author name, full postal address, phone, fax, email."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author details"
+      },
+      "description": {
+        "zh": "通信作者姓名、详细通讯地址、电话、传真和电子邮箱。",
+        "en": "Corresponding author name, full postal address, phone, fax and email."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历职称",
+        "en": "Author qualifications"
+      },
+      "description": {
+        "zh": "按署名顺序填写每位作者姓名、最高学历及职称。",
+        "en": "List each author’s name, highest qualification and professional title in byline order."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文文献缺原生英译时，每行引用键=完整英文题录；有原生英译则不重复。",
+        "en": "One citation key=complete English entry per line for Chinese references lacking a native translation."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "author_details"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

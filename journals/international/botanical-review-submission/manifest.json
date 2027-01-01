@@ -1,0 +1,174 @@
+{
+  "id": "botanical-review-submission",
+  "name": {
+    "zh": "《植物学评论》投稿稿",
+    "en": "The Botanical Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于The Botanical Review投稿稿，含独立图表和文末图题。",
+    "en": "The Botanical Review research and review manuscript, with separate artwork and end-of-manuscript figure captions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/botanical-review-submission/citation.csl",
+  "reference": {
+    "label": "Botanical Review Formatting Instructions (November 2024)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/docx/12229_Botanical%20Review%20Formatting_Instructions_November_2024.docx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "description": {
+        "en": "Manuscript omits artwork but includes figure captions; use separate figures or tables, or complete copy for inline artwork.",
+        "zh": "主稿含文末图题，图表另交；独立导出图件、表件或完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Abstract without citations or abbreviations, ≤6 title-independent keywords in alphabetical order.",
+        "zh": "摘要不列文献或缩写，关键词最多6个，勿与题名重复，按字母排序。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "页眉短题"
+      },
+      "description": {
+        "en": "Full running head, including surnames and brief title, e.g. MITCHELL ET AL.: NEW GENERA (≤65 characters).",
+        "zh": "完整短题含作者姓与短标题，如MITCHELL ET AL.: NEW GENERA，≤65字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

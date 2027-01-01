@@ -1,0 +1,181 @@
+{
+  "id": "chinese-journal-of-drug-dependence-cn-submission",
+  "name": {
+    "zh": "《中国药物依赖性杂志》投稿稿",
+    "en": "Chinese Journal of Drug Dependence Submission"
+  },
+  "description": {
+    "zh": "适用于《中国药物依赖性杂志》论著、综述、专论和病例等投稿。",
+    "en": "Research, reviews, special topics and case manuscripts for the Chinese Journal of Drug Dependence."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-drug-dependence-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国药物依赖性杂志》投稿须知及稿件模板",
+    "url": "https://ywyb.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "约7000字、一般不超过6版页；论著四段摘要≤300字。",
+        "en": "Around 7000 Chinese characters, generally ≤6 printed pages; research has a structured abstract ≤300."
+      },
+      "options": [
+        "research",
+        "review",
+        "special",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "special": {
+          "zh": "专论",
+          "en": "Special topic"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名采用句首大写，其余按专名等正常规则。",
+        "en": "English title in sentence case, preserving proper names."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "作者地址变更",
+        "en": "Author address change"
+      },
+      "description": {
+        "zh": "如有作者地址变更，填写新地址。",
+        "en": "Updated address for any author whose affiliation changed."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "class_number": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": {
+        "zh": "中图分类号，例如 R749.6。",
+        "en": "Chinese Library Classification, e.g. R749.6."
+      },
+      "default": ""
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": {
+        "zh": "仅已获编辑部收稿日期时填写。",
+        "en": "Date provided by the editorial office, when available."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

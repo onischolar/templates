@@ -181,7 +181,7 @@
       if has(s("funding")){part("funding",[Funding])}
       else if g("no_funding",d:false){heading(numbering:none)[Funding];[No funding was received.]}
       part("author-contributions",[Authors' Contributions])
-    }
+    }else{safe("funding",[Funding]);safe("author-contributions",[Authors' Contributions])}
     let ck=if named{"competing-interests"}else{"competing-interests-blind"}
     heading(numbering:none)[Conflict of Interest]
     if has(s(ck)){s(ck)}else if g("no_conflict",d:false){[The authors declare no conflicts of interest.]}

@@ -1,0 +1,173 @@
+{
+  "id": "chinese-journal-of-otorhinolaryngology-skull-base-surgery-cn-submission",
+  "name": {
+    "zh": "《中国耳鼻咽喉颅底外科杂志》投稿稿",
+    "en": "Chinese Journal of Otorhinolaryngology–Skull Base Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于《中国耳鼻咽喉颅底外科杂志》论著、临床报道、综述及短篇，附基金、伦理、作者贡献及AI声明。",
+    "en": "Research, clinical reports, reviews and brief articles, with bilingual abstracts and author-supplied disclosures."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-otorhinolaryngology-skull-base-surgery-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国耳鼻咽喉颅底外科杂志》投稿须知",
+    "url": "https://zgebyheldwkzz.ijournals.cn/zgebyheldwkzz/site/menus/20251103151457001"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著及综述3500–4500字；临床、病案、技术等800–2000字。",
+        "en": "Research and review: 3500–4500 Chinese characters. Clinical, case and technical reports: 800–2000."
+      },
+      "options": [
+        "research",
+        "clinical",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "clinical": {
+          "zh": "临床报道",
+          "en": "Clinical report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "病案及技术方法",
+          "en": "Case report or technical method"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名宜20字以内，英文题名宜10个实词以内。",
+        "en": "Chinese title preferably ≤20 characters; English title ≤10 substantive words."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯地址及邮编。",
+        "en": "Postal address and postcode."
+      },
+      "default": ""
+    },
+    "degree_position": {
+      "type": "string",
+      "label": {
+        "zh": "学历职称",
+        "en": "Degree and position"
+      },
+      "description": {
+        "zh": "第一作者职称、最高学历与研究方向。",
+        "en": "First author professional title, highest qualification and research interests."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "degree_position",
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration"
+    ]
+  }
+}

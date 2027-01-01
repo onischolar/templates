@@ -94,14 +94,12 @@
       heading(numbering:none,l)
       let v=s(q)
       if has(v){v}
-      else if q=="funding" and g("no_funding",d:false){[Ninguna.]}
+      else if q=="funding" and g("no_funding",d:false){[La presente investigación no ha recibido ayudas específicas provenientes de agencias del sector público, sector comercial o entidades sin ánimo de lucro.]}
       else if q=="conflicts" and g("no_competing_interests",d:false){[Declaraciones de interés: ninguna.]}
       parbreak()
     }
-    section("ai-declaration",[Uso de inteligencia artificial generativa])
     section("author-contributions",[Autorías])
     section("consent-publication",[Consentimiento para publicación])
-    section("data-availability",[Disponibilidad de datos])
     section("acknowledgements",[Agradecimientos])
   }
   let abstract()={
@@ -167,11 +165,8 @@
   }
   let main-content()={
     let body=s("body")
-    let ethical=s(safe("ethics"))
-    let consent=s(safe("consent"))
-    let reg=s("trial-registration")
     let insert()={section(safe("ethics"),[Consideraciones éticas]);section(safe("consent"),[Consentimiento informado]);section("trial-registration",[Registro del ensayo])}
-    if has(body) and (has(ethical) or has(consent) or has(reg)){
+    if has(body) and (safe("ethics"),safe("consent"),"trial-registration").any(k=>has(s(k))){
       let items=body.at("children",default:(body,))
       let i=items.position(x=>x.func()==heading and x.depth<=2 and x.body in ([Métodos],[Material y métodos],[Materiales y métodos],[Methods],[Materials and Methods]))
       if i==none{body;insert()}else{let j=items.slice(i+1).position(x=>x.func()==heading and x.depth<=items.at(i).depth);let stop=if j==none{items.len()}else{i+1+j};items.slice(0,stop).join();insert();items.slice(stop).join()}
@@ -241,6 +236,11 @@
     if has(s("abbreviations")){block([Abreviaturas#footnote(s("abbreviations"))])}
     if has(s("body")) and (has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or ("objectives","design","methods","results","conclusions","setting","participants","data-sources","study-selection","data-extraction","interventions","main-outcomes").any(k=>has(s("abstract-"+k)) or has(s("abstract-en-"+k)))){pagebreak(weak:true)}
     collect(main-content(),images:true,tables:true,move:true,tail:false)
+    for (key,label) in (("funding-blind",[Financiación]),("conflicts-blind",[Conflicto de intereses]),("consent-publication-blind",[Consentimiento para publicación])){
+      if not named{section(key,label)}
+    }
+    section(safe("data-availability"),[Disponibilidad de datos])
+    section(safe("ai-declaration"),[Declaración de la IA Generativa y las tecnologías asistidas por IA en el proceso de escritura])
     refs()
     appendix()
     if has(s("key-points-known")) or has(s("key-points-contribution")){pagebreak(weak:true);keypoints()}

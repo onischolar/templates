@@ -58,7 +58,7 @@
     if p.note!=none{block(p.note)}
     p.footnotes
   })
-  let section(title,k)=if present(k){heading(numbering:none,title);s(k);parbreak()}
+  let section(title,k,level:1)=if present(k){heading(level:level,numbering:none,title);s(k);parbreak()}
   let title()=if has(meta.title){let kind=meta.at("article_format",default:"original");block(text(size:10pt,if kind=="review"{"Review"}else if kind=="short"{"Brief Report"}else if kind=="comment"{"Comment"}else if kind=="correspondence"{"Correspondence"}else if kind=="highlights"{"Research Highlights"}else{"Research"}));block(width:100%,below:9pt,text(size:14pt,weight:"bold",meta.title))}
   let identity()=if named{
     for a in people{
@@ -109,16 +109,16 @@
     let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
     let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
     for (i,x) in items.enumerate(){
-      if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+      if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"},level:2)}
       x
     }
-    if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+    if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"},level:if mi==none{1}else{2})}
   }
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
   section("Additional notes","notes")
-  references()
   declarations()
+  references()
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
   if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}

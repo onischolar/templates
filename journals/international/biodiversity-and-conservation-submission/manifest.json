@@ -1,0 +1,185 @@
+{
+  "id": "biodiversity-and-conservation-submission",
+  "name": {
+    "en": "Biodiversity and Conservation Manuscript",
+    "zh": "《生物多样性与保护》投稿稿"
+  },
+  "description": {
+    "en": "Biodiversity and Conservation original, review, systematic review, commentary and letter manuscripts.",
+    "zh": "适用于《生物多样性与保护》原著、综述、系统综述、评论和来信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biodiversity-and-conservation-submission/citation.csl",
+  "reference": {
+    "label": "Biodiversity and Conservation submission guidelines",
+    "url": "https://link.springer.com/journal/10531/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "description": {
+        "en": "Main manuscript automatically places figure captions, figures and tables after references; complete copy shows artwork inline.",
+        "zh": "主稿自动按图题、图、表的顺序排在文献后；完整稿图表随文。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "systematic",
+        "commentary",
+        "letter",
+        "book"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (≤9,000 words)",
+          "zh": "原著（≤9000词）"
+        },
+        "review": {
+          "en": "Review (≤12,000 words)",
+          "zh": "综述（≤12000词）"
+        },
+        "systematic": {
+          "en": "Systematic Review (≤12,000 words)",
+          "zh": "系统综述（≤12000词）"
+        },
+        "commentary": {
+          "en": "Commentary (≤2,000 words, abstract required)",
+          "zh": "评论（≤2000词，须摘要）"
+        },
+        "letter": {
+          "en": "Letter to Editor (≤1,000 words, no abstract)",
+          "zh": "来信（≤1000词，无摘要）"
+        },
+        "book": {
+          "en": "Book review (consult editor first)",
+          "zh": "书评（须先咨询编辑）"
+        }
+      },
+      "description": {
+        "en": "Word count includes title, abstract, keywords, body, figures and tables; excludes affiliations, references and online supplements.",
+        "zh": "词数含题名、摘要、关键词、正文和图表，不含单位、文献和在线补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "serc-incentive"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "serc-incentive"
+    ]
+  }
+}

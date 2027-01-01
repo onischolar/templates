@@ -5,8 +5,11 @@
   let get(k)=meta.at(k,default:"")
   let part=meta.at("document_part",default:"main")
   let jbji=get("journal_profile")=="jbji"
+  let jm=get("journal_profile")=="jm"
+  let npg=get("journal_profile")=="npg"
+  let letter-notes=jbji or npg
   show footnote.entry:f=>context {
-    if not jbji or not query(<jbji-table-note>).any(m=>m.value.loc==f.note.location()){f}
+    if not letter-notes or not query(<jbji-table-note>).any(m=>m.value.loc==f.note.location()){f}
   }
   let slot(k)=slots.at(k,default:none)
   let has(k)=slot(k) not in (none,[],[ ])
@@ -26,7 +29,7 @@
     header:none,footer-descent:17pt,numbering:none,footer:context align(center,text(font:latin-serif,size:12pt,str(counter(page).get().first()))))
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,justify:true,leading:8.7pt,spacing:8.7pt)
-  set par.line(numbering:if jbji and not meta.at("jbji_line_numbers",default:true){none}else{n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]}},
+  set par.line(numbering:if (jbji or jm or npg) and not meta.at("jbji_line_numbers",default:true){none}else{n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]}},
     number-margin:left,number-clearance:11.35pt,number-align:right,numbering-scope:"document")
   let head-text(body,sz,lead,before,after,bold:false)=block(width:100%,above:before,below:after,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -80,7 +83,7 @@
   show figure.caption.where(position:top):set block(sticky:true)
   show figure:set par.line(numbering:none)
   show table:set par.line(numbering:none)
-  set table(stroke:.45pt,inset:3pt)
+  set table(stroke:if jm {(_, y)=>if y==0{(top:.75pt,bottom:.45pt)}} else {.45pt},inset:3pt)
   show table:set text(size:10pt)
   show table:set par(leading:2pt,spacing:2pt)
   show footnote.entry:set par.line(numbering:none)
@@ -107,7 +110,7 @@
       }
     }
   }
-  show: if jbji{oni-figures.with(layout:p=>{
+  show: if letter-notes{oni-figures.with(layout:p=>{
     if p.kind==table{
       p.words
       if p.above{p.captions;v(4pt,weak:true)}
@@ -145,10 +148,10 @@
       ([Video supplement],"video_supplement"),([Team list],"team_members"),
       ([Author contribution],if meta.is_blind{"anonymous_contribution"}else{"author_contribution"}),
       ([Competing interests],if meta.is_blind{"anonymous_disclosures"}else{"disclosures"})){
-    let body=get(key)
+    let body=if jm and meta.is_blind and key=="team_members"{""}else{get(key)}
     let conflict=key in ("anonymous_disclosures","disclosures")
     let required=conflict or key in ("anonymous_data_availability","data_availability","anonymous_contribution","author_contribution")
-    if conflict and body=="" and meta.at("no_competing_interests",default:false){
+    if conflict and body=="" and (not npg or not meta.is_blind) and meta.at("no_competing_interests",default:false){
       note(title,[The authors declare that they have no conflict of interest.])
     }else if required or body!=""{note(title,body)}
   }

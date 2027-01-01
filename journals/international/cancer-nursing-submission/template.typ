@@ -28,10 +28,10 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.caption:it=>context if it.kind in (table,image){
-    block(width:100%,sticky:true,below:4pt,align(left,[#it.supplement#if it.numbering!=none and (it.kind!=image or query(figure.where(kind:image)).len()!=1){[ #it.counter.display(it.numbering)]}. #it.body]))
+    block(width:100%,sticky:true,below:4pt,align(left,[#it.supplement#if it.numbering!=none and query(figure.where(kind:it.kind)).len()!=1{[ #it.counter.display(it.numbering)]}. #it.body]))
   }else{it}
   show ref:r=>context{
-    if r.element!=none and r.element.func()==figure and r.element.kind==image and query(figure.where(kind:image)).len()==1{link(r.element.location())[Figure]}else{r}
+    if r.element!=none and r.element.func()==figure and r.element.kind in (image,table) and query(figure.where(kind:r.element.kind)).len()==1{link(r.element.location(),if r.element.kind==table{[the Table]}else{[Figure]})}else{r}
   }
   set table(align:left+top,inset:4pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -171,7 +171,7 @@
     let rows=query(<jnr-display>).map(m=>m.value).filter(r=>r.kind==k)
     for (i,r) in rows.enumerate(){
       if not captions and i>0{pagebreak(weak:true)}
-      let caption=if r.n!=none{block(width:100%,sticky:true,below:6pt,[#r.supplement#if k!=image or rows.len()>1{[ #r.n]}. #r.title])}
+      let caption=if r.n!=none{block(width:100%,sticky:true,below:6pt,[#r.supplement#if rows.len()>1{[ #r.n]}. #r.title])}
       if captions{caption}
       else if k==table{caption;table-body(r.body)}
       else{

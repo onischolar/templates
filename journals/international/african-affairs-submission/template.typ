@@ -32,6 +32,24 @@
   show figure.where(kind:image):set figure(supplement:t([Figura],[Figure]))
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
+  let image-alts(c)={
+    if c==none{return ()}
+    if c.func()==image{return (c.at("alt",default:none),)}
+    let kids=c.at("children",default:())
+    if c.has("body"){kids.push(c.body)}
+    kids.map(image-alts).flatten()
+  }
+  show:oni-figures.with(layout:p=>{
+    if p.kind!=image{oni-figure-layout(p)}else{
+      p.body
+      p.words
+      p.captions
+      let alts=image-alts(p.body).filter(a=>a!=none and a!="" and a!=number-text(p.title))
+      block(width:100%,above:3pt,[Alt text: #if alts.len()>0{alts.join("; ")}else{[Not provided.]}])
+      if p.note!=none{block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+      p.footnotes
+    }
+  })
   show figure.caption:set text(size:12pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:15.6pt,spacing:15.6pt)
   set table(align:left+top,inset:4pt,stroke:(_,y)=>if y==0{(top:1pt,bottom:.5pt)})

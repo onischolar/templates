@@ -87,12 +87,19 @@
         let p=oni-parts(f)
         let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:descriptions(if p==none{f.body}else{p.body},if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title})))<bri-art>])
+        if not only{
+          block(width:100%,above:6pt,below:6pt,align(left,[#if f.kind==image{l("Fig.","Fig.","Abb.")}else{l("Table","Tableau","Tabelle")} #n #l("here","ici","hier")]))
+        }
       }else if not only{f}
     }
     show image:i=>{
       pdf.artifact([#metadata((kind:image,n:none,body:i,title:none,translated:none,note:none,footnotes:none,alt:descriptions(i,none)))<bri-art>])
+      if not only{block(width:100%,[ #l("Illustration here","Illustration ici","Abbildung hier") ])}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<bri-art>])
+    show table:t=>{
+      pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<bri-art>])
+      if not only{block(width:100%,[ #l("Unnumbered table here","Tableau non numéroté ici","Unnummerierte Tabelle hier") ])}
+    }
     if only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,line,rect,pagebreak):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<bri-source-footnote>])}

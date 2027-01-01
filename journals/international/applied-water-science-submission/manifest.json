@@ -1,0 +1,150 @@
+{
+  "id": "applied-water-science-submission",
+  "name": {
+    "en": "Applied Water Science Manuscript",
+    "zh": "《应用水科学》投稿稿"
+  },
+  "description": {
+    "en": "Double-anonymous Applied Water Science research manuscripts with a separate author title page and financial disclosure.",
+    "zh": "适用于《应用水科学》双盲投稿，支持独立题名页及财务披露。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-water-science-submission/citation.csl",
+  "reference": {
+    "label": "Applied Water Science – Submission guidelines",
+    "url": "https://link.springer.com/journal/13201/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Named main includes title page and body; anonymous main hides identities. Export named title page separately for double-anonymous review.",
+        "zh": "具名主稿含题页和正文；匿名主稿隐身份。双盲投稿需独立导出具名题页。"
+      }
+    },
+    "unfunded": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only if the study received no specific funding.",
+        "zh": "研究未获专项资助时勾选。"
+      }
+    },
+    "no_funder_role": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Funders had no role",
+        "zh": "资助方未参与研究"
+      },
+      "description": {
+        "en": "Select only if funders had no role in design, data analysis, publication decision or manuscript preparation.",
+        "zh": "仅当资助方未参与设计、分析、发表决策及写稿时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

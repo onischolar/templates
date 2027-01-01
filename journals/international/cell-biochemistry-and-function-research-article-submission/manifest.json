@@ -1,0 +1,185 @@
+{
+  "id": "cell-biochemistry-and-function-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Cell Biochemistry and Function 原创研究投稿",
+    "en": "Cell Biochemistry and Function research article"
+  },
+  "description": {
+    "zh": "适用于 Cell Biochemistry and Function 原创研究，含研究意义、伦理声明、APA 6引文及独立图件。",
+    "en": "Cell Biochemistry and Function research articles with significance, ethics statements, APA 6 references and separate artwork."
+  },
+  "reference": {
+    "label": "Cell Biochemistry and Function Author Guidelines",
+    "url": "https://analyticalsciencejournals.onlinelibrary.wiley.com/hub/journal/10990844/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤300词、研究意义<120词、MeSH关键词5–7；正文图件另交，图注文末。",
+        "en": "Abstract ≤300 words, significance <120, MeSH keywords 5–7; figures separately and legends at end."
+      },
+      "options": [
+        "complete",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文≤5000词（含文献、图表图注），图表合计≤5，文献≤50。",
+        "en": "≤5,000 words including references, display legends; up to five displays and 50 references."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title shorter than 40 characters.",
+        "zh": "少于40个字符的短标题。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Check only if all authors confirm that they have no conflict of interest.",
+        "zh": "所有作者确认无利益冲突时勾选。"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance-statement",
+    "rrid",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "ai-writing",
+    "ai-writing-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "equal-contribution"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "acknowledgements",
+      "ai-writing",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "contact-details",
+      "equal-contribution"
+    ]
+  }
+}

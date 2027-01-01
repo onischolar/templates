@@ -1,0 +1,183 @@
+{
+  "id": "cardiovascular-therapeutics-original-research-submission",
+  "name": {
+    "en": "Cardiovascular Therapeutics — Original Research",
+    "zh": "《Cardiovascular Therapeutics》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research submissions to Cardiovascular Therapeutics in Free Format, with structured abstract, title-page declarations and separate supporting files.",
+    "zh": "适用于《Cardiovascular Therapeutics》原创研究自由格式投稿，结构摘要、题页声明及独立支持材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiovascular-therapeutics-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Cardiovascular Therapeutics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/4702/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        }
+      },
+      "description": {
+        "en": "Free Format research; structured abstract ≤300 words, up to 7 keywords. Main includes title page and displays; supplement separate.",
+        "zh": "自由格式原创研究结构摘要≤300词，关键词≤7；主稿含题页图表，补材另交。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no external funding.",
+        "zh": "仅在研究无外部基金支持时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running title, fewer than 40 characters.",
+        "zh": "短题少于40字符。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "preregistration-study",
+    "preregistration-study-blind",
+    "analysis-plan",
+    "analysis-plan-blind",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "author-contributions-blind"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "preregistration-study",
+      "analysis-plan",
+      "reporting-guidelines",
+      "permissions",
+      "ai-writing"
+    ]
+  }
+}

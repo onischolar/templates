@@ -1,0 +1,207 @@
+{
+  "id": "child-and-adolescent-social-work-journal-submission",
+  "name": {
+    "en": "Child and Adolescent Social Work Journal Submission",
+    "zh": "《儿童与青少年社会工作期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research, review and theoretical manuscripts for Child and Adolescent Social Work Journal.",
+    "zh": "适用于 Child and Adolescent Social Work Journal 的研究、综述及理论稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Child and Adolescent Social Work Journal Submission Guidelines",
+    "url": "https://link.springer.com/journal/10560/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "No fixed word limit; abstract 150–250 words, 4–6 keywords. Include implications for child and adolescent social work practice or policy.",
+        "zh": "不设篇幅上限；摘要150–250词、关键词4–6个；提供儿童与青少年社工实践或政策意义。"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "theory"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "theory": {
+          "en": "Theoretical paper",
+          "zh": "理论研究"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Author details and declarations",
+          "zh": "作者资料及声明"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Title/author details and contribution/COI statements are entered in the submission interface.",
+        "zh": "作者资料、贡献及利益冲突声明通过投稿系统填写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "methods",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "practice-implications",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-to-publish",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

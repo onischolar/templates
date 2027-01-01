@@ -1,0 +1,246 @@
+{
+  "id": "australian-veterinary-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Australian Veterinary Journal Submission",
+    "zh": "《澳大利亚兽医杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, critical reviews, CATs, case series, short contributions, historical reviews, conference papers and correspondence for AVJ.",
+    "zh": "适用于《澳大利亚兽医杂志》的研究、批判综述、临床证据主题、病例、简报、历史综述、会议稿及来信。"
+  },
+  "reference": {
+    "title": "Australian Veterinary Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17510813/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/australian-veterinary-journal-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Initial main includes figures and tables; revised main uses separate figure/table files. Appendices are separate.",
+        "zh": "初投稿含图表，修改稿分别导出图表文件；附录单独导出。"
+      },
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "appendix",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修改稿"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "cat",
+        "case",
+        "short",
+        "history",
+        "conference",
+        "letter",
+        "book"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Critical review",
+          "zh": "批判综述"
+        },
+        "cat": {
+          "en": "Critically appraised topic",
+          "zh": "临床证据主题"
+        },
+        "case": {
+          "en": "Case report / series",
+          "zh": "病例报告/系列"
+        },
+        "short": {
+          "en": "Short contribution",
+          "zh": "简报"
+        },
+        "history": {
+          "en": "Historical review",
+          "zh": "历史综述"
+        },
+        "conference": {
+          "en": "AVA conference paper",
+          "zh": "AVA会议稿"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "来信"
+        },
+        "book": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Original/conference ≤6500, CAT ≤2000, case ≤3500, history ≤5000, letter ≤800 and book review 500–1000 words.",
+        "zh": "研究/会议≤6500、CAT≤2000、病例≤3500、历史≤5000、来信≤800、书评500–1000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permission-statement",
+    "permission-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "data-availability",
+      "animal-studies",
+      "permission-statement"
+    ]
+  }
+}

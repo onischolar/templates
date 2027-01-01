@@ -1,0 +1,199 @@
+{
+  "id": "chinese-journal-integrated-traditional-western-medicine-intensive-critical-care-cn-submission",
+  "name": {
+    "zh": "《中国中西医结合急救杂志》投稿稿",
+    "en": "Chinese Journal of Integrated Traditional and Western Medicine in Intensive and Critical Care Submission"
+  },
+  "description": {
+    "zh": "适用于《中国中西医结合急救杂志》论著、临床经验、综述、病例及指南共识投稿。",
+    "en": "Research, clinical experience, review, case and guideline manuscripts in integrated intensive and critical care."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-integrated-traditional-western-medicine-intensive-critical-care-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国中西医结合急救杂志》投稿论文写作规范",
+    "url": "https://zxys.cbpt.cnki.net/portal/journal/portal/client/news/d5cac20dd89bf6faf424f2e4825de5b3"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著和临床经验使用结构式摘要，其余支持指示性摘要。",
+        "en": "Research and clinical experience use structured abstracts; other supported categories use descriptive abstracts."
+      },
+      "options": [
+        "research",
+        "clinical",
+        "review",
+        "case",
+        "guideline"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research"
+        },
+        "clinical": {
+          "zh": "临床经验",
+          "en": "Clinical experience"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例",
+          "en": "Case report"
+        },
+        "guideline": {
+          "zh": "指南/共识",
+          "en": "Guideline or consensus"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名宜10个实词以内，中文通常20字以内。",
+        "en": "English title preferably ≤10 content words, Chinese title generally ≤20 characters."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含正文声明；公开声明另导，完整稿两者合并。",
+        "en": "Main includes manuscript disclosure; export the separate disclosure independently or with Complete."
+      },
+      "options": [
+        "main",
+        "conflicts",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "conflicts": {
+          "zh": "利益冲突公开声明",
+          "en": "Conflict of interest disclosure"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "基金的英文正式名称和编号。",
+        "en": "Official English funding name and grant number."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名英文基金项目",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "已去除身份线索的英文基金声明。",
+        "en": "English funding text with identifying information removed."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "competing-interests-form",
+    "competing-interests-form-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration-en",
+      "competing-interests-form"
+    ]
+  }
+}

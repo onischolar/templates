@@ -171,7 +171,6 @@
     if not meta.is_blind and has(g("phone")){block([Telephone: #g("phone")])}
     if has(g("short_title")){block([Short Title: #g("short_title")])}
     if not meta.is_blind{sec("group-authorship",[Group authorship])}
-    if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
   }
   let manuscript-body()={
     let body=s("body")
@@ -210,6 +209,7 @@
       s("data-identifier")
     }
   }
+  if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
   sec("lay-summary",[Lay summary])
   if has(s("body")){pagebreak(weak:true)}
   source-art({manuscript-body();s("tables");s("figures")},main:true)

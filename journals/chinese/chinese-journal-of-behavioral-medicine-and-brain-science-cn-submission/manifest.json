@@ -1,0 +1,148 @@
+{
+  "id": "chinese-journal-of-behavioral-medicine-and-brain-science-cn-submission",
+  "name": {
+    "zh": "《中华行为医学与脑科学杂志》投稿稿",
+    "en": "Chinese Journal of Behavioral Medicine and Brain Science Submission"
+  },
+  "description": {
+    "zh": "适用于《中华行为医学与脑科学杂志》论著及系统综述等双语稿，论著一般不超过10000字。",
+    "en": "Bilingual original research and systematic review submissions following the journal’s manuscript instructions."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-behavioral-medicine-and-brain-science-cn-submission/references.csl",
+  "reference": {
+    "label": "《中华行为医学与脑科学杂志》稿约",
+    "url": "https://www.xwyx.cn/2025/0217/c4428a165725/page.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应；中文一般25字以内，不用副题名。",
+        "en": "Match Chinese title, usually within 25 Chinese characters, without subtitle."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "课题中文正式名称及编号；列在中文关键词后。",
+        "en": "Official Chinese funding source and grant number after Chinese keywords."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文文献缺原生英译时，每行引用键=完整英文题录；有原生英译则不重复。",
+        "en": "One citation key=complete English entry per line for Chinese references lacking a native translation."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "课题英文正式名称及编号；列在英文关键词后。",
+        "en": "Official English funding source and grant number after English keywords."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "zh": "文章 DOI",
+        "en": "Article DOI"
+      },
+      "description": {
+        "zh": "编辑部已分配的本文 DOI；未分配留空。",
+        "en": "Article DOI assigned by the journal; leave empty before assignment."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "article_doi"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration",
+      "ai-disclosure"
+    ]
+  }
+}

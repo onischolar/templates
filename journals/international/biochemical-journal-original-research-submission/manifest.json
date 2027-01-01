@@ -1,0 +1,158 @@
+{
+  "id": "biochemical-journal-original-research-submission",
+  "name": {
+    "en": "Biochemical Journal Original Research",
+    "zh": "《生物化学杂志》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research for Biochemical Journal, arranging Methods after Discussion and retaining all main methods and Data Availability Statement.",
+    "zh": "适用于 Biochemical Journal 原创研究，方法置于讨论后，保留主稿方法全文及数据可用性声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Biochemical Journal submission checklist (Portland Press)",
+    "url": "https://portlandpress.com/pages/submission_checklist"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biochemical-journal-original-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Title ≤20 words, abstract ≤250; figures and tables inline, all methods in main after Discussion; supplement, cover and response separately.",
+        "zh": "标题≤20词、摘要≤250，图表原位、方法在讨论后；补材、投稿信、回复另交。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "zh": "仅在确认无资助时选择。",
+        "en": "Select only if no funding was received."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if there is nothing to declare.",
+        "zh": "仅确实没有需申报事项时选择。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Excluding abstract, references and figure legends.",
+        "zh": "不含摘要、文献和图题。"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "reviewer-response",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "ai-writing"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "abbreviations",
+    "glossary",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "author-contributions-blind",
+    "funding-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-writing",
+    "ai-writing-blind"
+  ],
+  "requires": "0.19.0"
+}

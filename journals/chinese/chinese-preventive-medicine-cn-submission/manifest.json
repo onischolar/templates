@@ -1,0 +1,157 @@
+{
+  "id": "chinese-preventive-medicine-cn-submission",
+  "name": {
+    "zh": "《中国预防医学杂志》投稿稿",
+    "en": "Chinese Preventive Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《中国预防医学杂志》论著、综述、专题报道及经验交流投稿稿。",
+    "en": "Submission manuscripts for research, reviews, special reports and experience articles in Chinese Preventive Medicine."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国预防医学杂志》稿约",
+    "url": "https://zgyfyxzz.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究≤6000字、综述≤8000字、专题及经验约3000字。",
+        "en": "Research ≤6000 Chinese characters, reviews ≤8000, special reports and experience articles around 3000."
+      },
+      "options": [
+        "research",
+        "review",
+        "report",
+        "experience"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著/研究",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "report": {
+          "zh": "专题报道",
+          "en": "Special report"
+        },
+        "experience": {
+          "zh": "经验交流",
+          "en": "Experience article"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名宜10个实词以内。中文题名宜20字以内。",
+        "en": "English title preferably ≤10 content words; Chinese title ≤20 characters."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写第一作者或通信作者电话。",
+        "en": "First or corresponding author telephone."
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "作者通讯地址、邮编。",
+        "en": "Author postal address and postcode."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称及编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含可识别身份的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "address",
+      "funding"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

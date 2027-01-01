@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-shenyang-pharmaceutical-university-cn-submission",
+  "name": {
+    "zh": "《沈阳药科大学学报》投稿稿",
+    "en": "Journal of Shenyang Pharmaceutical University Submission"
+  },
+  "description": {
+    "zh": "适用于《沈阳药科大学学报》研究论文（文献10–30篇）与综述（20–70篇），双语摘要约400字。",
+    "en": "Research (10–30 references) and reviews (20–70), with single-paragraph bilingual abstracts."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-shenyang-pharmaceutical-university-cn-submission/references.csl",
+  "reference": {
+    "label": "《沈阳药科大学学报》撰稿要求与规范",
+    "url": "https://syyd.cbpt.cnki.net/portal/journal/portal/client/news/syyd_07478a6b-d767-431d-89cb-f57dcdfa950f"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文对应；中文题名不超过25字。",
+        "en": "English title matching the Chinese title (≤25 Chinese characters)."
+      },
+      "default": ""
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": {
+        "zh": "编辑部已提供的文章编号。",
+        "en": "Article identifier supplied by the editor."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": {
+        "zh": "按《中国图书馆分类法》第5版填写。",
+        "en": "Chinese Library Classification code."
+      },
+      "default": ""
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": {
+        "zh": "如编辑部确认的 A。",
+        "en": "Document code, e.g. A if confirmed."
+      },
+      "default": ""
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": {
+        "zh": "由编辑部确认的收稿日期。",
+        "en": "Date received, as provided by the editor."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目名称及编号。",
+        "en": "Grant name and number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者身份的基金说明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": {
+        "zh": "出生年、性别、职称、学位、研究方向及邮箱。",
+        "en": "Birth year, gender, degree, position, research area and email."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "通信作者职称、学位、研究方向及邮箱。",
+        "en": "Position, degree, research area and email of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   let meta = {
     let out = meta
@@ -167,6 +167,19 @@
   if has(f("conflict")){row([#strong[利益冲突声明：]#f("conflict")],size:12pt)}
   if has(s("bib_manual")) or has(s("bibliography")){
     row([参考文献],font:zh-strong,bold:true,size:14pt,sticky:true)
-    render-bib(s("bibliography"),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+    let tr=(:)
+    for ln in f("translated_refs").split("\n"){
+      let parts=ln.split("=")
+      if parts.len()>1 and parts.first()!=""{tr.insert(parts.first(),parts.slice(1).join("="))}
+    }
+    if slots.bib_entries.len()>0 and tr.len()>0{
+      render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+      let entries=slots.bib_entries.map(e=>{
+        let trans=tr.at(e.key,default:none)
+        if has(trans){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,trans)])}
+        e
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+    }else{render-bib(s("bibliography"),size:10.5pt,leading:5.25pt,hanging-indent:2em)}
   }
 }

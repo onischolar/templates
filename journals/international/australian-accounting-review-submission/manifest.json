@@ -1,0 +1,149 @@
+{
+  "id": "australian-accounting-review-submission",
+  "name": {
+    "en": "Australian Accounting Review manuscript",
+    "zh": "《澳大利亚会计评论》投稿稿"
+  },
+  "description": {
+    "en": "Original and review manuscripts for Australian Accounting Review, including a separate title page, summary at a glance, endnotes and artwork.",
+    "zh": "适用于《澳大利亚会计评论》研究和综述稿，含独立题名页、简述、尾注及图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/australian-accounting-review-submission/citation.csl",
+  "reference": {
+    "label": "Australian Accounting Review — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18352561/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Main text includes endnotes, references, tables and figure legends; export figures and supplements separately.",
+        "zh": "审稿开匿名。主稿含尾注、文献、表格和图题；图及补材另导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Commentary"
+      ],
+      "description": {
+        "en": "No manuscript word limit. Original article abstract up to 200 words; up to 5 keywords.",
+        "zh": "全文不限词数；研究摘要200词，关键词最多5个。"
+      }
+    },
+    "summary_at_a_glance": {
+      "type": "string",
+      "label": {
+        "en": "Summary at a glance",
+        "zh": "研究简述"
+      },
+      "description": {
+        "en": "About 60 words stating what the article examines and finds; used for the table of contents.",
+        "zh": "约60词，概述文章研究内容及发现，供目录使用。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

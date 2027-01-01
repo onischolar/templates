@@ -1,0 +1,150 @@
+{
+  "id": "clinical-autonomic-research-submission",
+  "name": {
+    "en": "Clinical Autonomic Research",
+    "zh": "《临床自主神经研究》投稿稿"
+  },
+  "description": {
+    "en": "Clinical Autonomic Research research articles, reviews, letters and viewpoints.",
+    "zh": "适用于《临床自主神经研究》研究、综述、来信及观点稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-autonomic-research-submission/citation.csl",
+  "reference": {
+    "label": "Clinical Autonomic Research submission guidelines",
+    "url": "https://link.springer.com/journal/10286/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Research/review structured 150–250 word abstract, 4–6 keywords. Clinical trial registration appears in abstract and Methods.",
+        "zh": "研究与综述结构摘要150–250词，4–6关键词；临床试验注册号同时印于摘要和方法。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "letter",
+        "viewpoint"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research article",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "来信"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        }
+      },
+      "description": {
+        "en": "Research ≤5,000 words, review ≤10,000, both ≤100 refs; letters <1,500/<15 refs; viewpoints ≤2,500/15 refs; no abstract.",
+        "zh": "研究≤5000词、综述≤10000词，两者≤100文献；来信<1500词及15条；观点≤2500词及15条，无摘要。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

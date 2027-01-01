@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" page-range-format="minimal" default-locale="en-US">
+  <info>
+    <title>Biomedical Engineering Letters</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biomedical-engineering-letters-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biomedical-engineering-letters-submission/references.csl" rel="self" />
+    <link href="https://www.zotero.org/styles/vancouver" rel="template" />
+    <link href="https://link.springer.com/journal/13534/submission-guidelines" rel="documentation" />
+    <author>
+      <name>Sebastian Karcher</name>
+    </author>
+    <category citation-format="numeric" />
+    <category field="medicine" />
+    <issn>2093-9868</issn>
+    <eissn>2093-985X</eissn>
+    <summary>Biomedical Engineering Letters Vancouver per current instructions; numeric Vancouver and specific APA-style proceedings.</summary>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="proceedings-author">
+    <names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="proceedings-editor">
+    <names variable="editor"><name initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="always"/><label form="short" prefix=" (" suffix=")," text-case="capitalize-first"/></names>
+  </macro>
+  <macro name="author">
+    <names variable="author" suffix=". ">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" />
+      <label form="short" prefix=", " />
+      <substitute>
+        <names variable="editor" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor" suffix=". ">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" />
+      <label form="short" prefix=", " />
+    </names>
+  </macro>
+  <macro name="publisher">
+    <text variable="publisher-place" suffix=": " />
+    <text variable="publisher" suffix="; " />
+    <group>
+      <date variable="issued">
+        <date-part name="year" />
+      </date>
+    </group>
+  </macro>
+  <macro name="access">
+    <group delimiter=". ">
+      <text variable="URL" prefix="Available from: " />
+      <text macro="accessed-date" />
+    </group>
+  </macro>
+  <macro name="accessed-date">
+    <choose>
+      <if variable="accessed">
+        <date variable="accessed" prefix="Accessed " suffix=".">
+          <date-part name="month" />
+          <date-part name="day" prefix=" " />
+          <date-part name="year" prefix=", " />
+        </date>
+      </if>
+    </choose>
+  </macro>
+  <macro name="journal-title">
+    <choose>
+      <if type="article-journal article-magazine" match="any">
+        <group suffix=". ">
+          <text variable="container-title" form="short" />
+        </group>
+      </if>
+      <else>
+        <text variable="container-title" suffix=". " form="short" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <group delimiter=" ">
+      <text variable="title" />
+      <choose>
+        <if type="thesis">
+          <text variable="genre" prefix="(" suffix=")" />
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal" />
+          <text term="edition" form="short" />
+        </group>
+      </if>
+      <else>
+        <text variable="edition" suffix="." />
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout delimiter=", " prefix="[" suffix="]">
+      <text variable="citation-number" />
+      <group prefix=", " delimiter=" ">
+        <label variable="locator" form="short" />
+        <text variable="locator" />
+      </group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=". " />
+      <choose><if type="paper-conference"><group delimiter=". " suffix=". "><text macro="proceedings-author"/><date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date><text macro="title"/></group></if><else><text macro="author"/><text macro="title" suffix=". "/></else></choose>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+          <text macro="edition" prefix=" " suffix=" " />
+          <group suffix=".">
+            <text macro="publisher" prefix=" " />
+            <text variable="number-of-pages" suffix=" p." prefix=" " />
+          </group>
+        </if>
+        <else-if type="paper-conference">
+          <choose><if variable="container-title"><group delimiter=". " suffix=". "><group prefix="In " delimiter=" "><text macro="proceedings-editor"/><text variable="container-title" font-style="italic"/><group prefix="(" suffix=")" delimiter=" "><label variable="page" form="short" plural="always"/><text variable="page"/></group></group><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></group></if><else><group delimiter=", " prefix="Paper presented at: " suffix=". "><choose><if variable="event-title"><text variable="event-title"/></if><else><text variable="event"/></else></choose><text variable="event-place"/></group></else></choose>
+        </else-if>
+        <else-if type="chapter">
+          <group prefix=" " suffix=". ">
+            <text term="in" suffix=": " text-case="capitalize-first" />
+            <text macro="editor" />
+            <text variable="container-title" />
+          </group>
+          <text macro="publisher" prefix=" " />
+          <text variable="page" prefix=":" suffix="." />
+        </else-if>
+        <else-if type="webpage post-weblog post" match="any">
+          <text variable="publisher" suffix=". " />
+          <text macro="access" />
+        </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter=". " suffix=".">
+            <text variable="publisher" />
+            <text variable="version" prefix="Version " />
+            <date variable="issued">
+              <date-part name="year" />
+            </date>
+          </group>
+        </else-if>
+        <else>
+          <text macro="journal-title" />
+          <group suffix=";">
+            <date variable="issued">
+              <date-part name="year" />
+            </date>
+          </group>
+          <group suffix=". ">
+            <text variable="volume" />
+            <text variable="issue" prefix="(" suffix=")" />
+            <text variable="page" prefix=":" />
+          </group>
+        </else>
+      </choose>
+      <choose>
+        <if variable="DOI">
+          <text variable="DOI" prefix=" https://doi.org/" suffix="." />
+        </if>
+      </choose>
+      <choose>
+        <if type="webpage post-weblog post" match="none">
+          <choose><if type="paper-conference"><choose><if variable="DOI" match="none"><text variable="URL" prefix="Retrieved from "/></if></choose></if><else><text macro="access"/></else></choose>
+        </if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

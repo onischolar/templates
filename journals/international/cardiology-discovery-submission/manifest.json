@@ -1,0 +1,261 @@
+{
+  "id": "cardiology-discovery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《心血管病探索》（英文）投稿稿",
+    "en": "Cardiology Discovery Submission"
+  },
+  "description": {
+    "zh": "适用于 Cardiology Discovery 原创研究、荟萃分析、临床试验设计、综述、指南与来信投稿。",
+    "en": "Original research, meta-analysis, trial designs, reviews, consensus/guidelines and correspondence for Cardiology Discovery."
+  },
+  "reference": {
+    "title": "Cardiology Discovery Information for Authors",
+    "url": "https://cs.medjournals.cn/en/cd/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiology-discovery-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿包含题名、脚注、缩略语及文末表、图例；图件和补材另导。",
+        "en": "Main includes title, footnotes, abbreviations, end tables and legends. Figures and additional files export separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图例",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental digital content"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创最多8000词，荟萃5000词，综述8000–10000词。",
+        "en": "Original articles up to 8,000 words; meta-analysis 5,000; reviews 8,000–10,000."
+      },
+      "options": [
+        "original",
+        "meta",
+        "trial",
+        "review",
+        "guideline",
+        "perspective",
+        "correspondence",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "meta": {
+          "zh": "荟萃分析",
+          "en": "Meta Analysis"
+        },
+        "trial": {
+          "zh": "临床试验设计",
+          "en": "Trial Design"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "guideline": {
+          "zh": "共识与指南",
+          "en": "Consensus and Guideline"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "correspondence": {
+          "zh": "来信",
+          "en": "Correspondence"
+        },
+        "editorial": {
+          "zh": "受邀社论",
+          "en": "Invited Editorial"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "review_abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "综述摘要格式",
+        "en": "Review abstract format"
+      },
+      "description": {
+        "zh": "稿型说明非结构式；检查清单亦要求结构式，按实际投稿选择。",
+        "en": "Article-type instructions request an unstructured review abstract; the checklist also describes a structured version."
+      },
+      "options": [
+        "unstructured",
+        "structured"
+      ],
+      "optionLabels": {
+        "unstructured": {
+          "zh": "非结构式",
+          "en": "Unstructured"
+        },
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        }
+      },
+      "default": "unstructured",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及电子邮箱。",
+        "en": "Full mailing address and email of corresponding author."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "不含摘要、图例及文献。",
+        "en": "Main text word count excluding abstract, legends and references."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构及编号。",
+        "en": "Registry name and registration identifier."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-data-sources",
+    "abstract-study-selection",
+    "abbreviations",
+    "body",
+    "reporting-statement",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-methods",
+      "animal-studies",
+      "ai-declaration",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "reporting-checklist"
+    ]
+  }
+}

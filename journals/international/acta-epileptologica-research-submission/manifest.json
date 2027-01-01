@@ -1,0 +1,179 @@
+{
+  "id": "acta-epileptologica-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《癫痫学报》（英文）研究论文投稿稿",
+    "en": "Acta Epileptologica Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Acta Epileptologica 原创研究论文投稿。",
+    "en": "Research articles for Acta Epileptologica."
+  },
+  "reference": {
+    "title": "Acta Epileptologica Research Submission Guidelines",
+    "url": "https://link.springer.com/journal/42494/submission-guidelines/research"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-epileptologica-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿包含正文图表、声明；补材及图表可另导。",
+        "en": "Main includes figures, tables and declarations. Export supplemental material and artwork separately if needed."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "附加文件",
+          "en": "Additional files"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者邮寄地址及邮件。",
+        "en": "Corresponding author mailing address and email."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册号、日期，回顾性注册请注明。",
+        "en": "Registration number and date; specify retrospective registration if applicable."
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "仅确认不适用的声明键名以分号分隔：ethics-statement; funding 等。",
+        "en": "Semicolon-separated confirmed inapplicable keys, e.g. ethics-statement; funding; acknowledgements."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "须知要求连续行号。",
+        "en": "Consecutive line numbering required."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "abbreviations",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "not_applicable_declarations"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-methods",
+      "animal-studies",
+      "acknowledgements",
+      "authors-information",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

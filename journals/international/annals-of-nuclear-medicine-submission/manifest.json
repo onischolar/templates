@@ -1,0 +1,199 @@
+{
+  "id": "annals-of-nuclear-medicine-submission",
+  "name": {
+    "en": "Annals of Nuclear Medicine Submission",
+    "zh": "《核医学年鉴》投稿稿"
+  },
+  "description": {
+    "en": "Annals of Nuclear Medicine original articles, short communications and reviews, with separate title page and acknowledgments.",
+    "zh": "适用于《核医学年鉴》原著、简讯及综述，含独立题名页与致谢稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-nuclear-medicine-submission/references.csl",
+  "reference": {
+    "label": "Annals of Nuclear Medicine Instructions for Authors",
+    "url": "https://link.springer.com/journal/12149/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "declarations",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "declarations": {
+          "en": "Separate acknowledgments",
+          "zh": "独立致谢声明"
+        }
+      },
+      "description": {
+        "en": "Main starts with abstract; figure legends and tables follow references. Title, acknowledgments and original figures are separate.",
+        "zh": "主稿摘要起页，文献后图注和表格；题页、致谢和原图另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简讯"
+        }
+      },
+      "description": {
+        "en": "Original ≤6000 words, short ≤3000, including all items; abstract ≤350 structured; review abstract ≤200 unstructured; 3–5 keywords.",
+        "zh": "原著6000、简讯3000词含全部内容，结构摘要≤350词；综述自由摘要≤200词，关键词3–5个。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Short title up to 30 characters.",
+        "zh": "页眉短题名不超过30字符。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Sole corresponding author telephone including country code.",
+        "zh": "唯一通讯作者的电话，含国家代码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url"
+    ]
+  }
+}

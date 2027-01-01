@@ -4,13 +4,17 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let photonics=get("submission_profile")=="photonics"
+  let therap=get("submission_profile")=="advanced-therapeutics"
+  let safek(k)=if meta.is_blind{k+"-blind"}else{k}
+  let mabi=get("submission_profile")=="macromolecular-bioscience"
+  let title-statements=photonics or mabi
   let people=if meta.is_blind{()}else{meta.authors}
   let support=get("output_part")=="supporting"
   let complete=get("output_part")=="complete"
   let has(k)=slots.at(k,default:none) not in (none,[],[ ])
   let explicit=people.filter(a=>a.at("corresponding",default:false))
   let eligible=people.filter(a=>a.at("email",default:"")!="")
-  let is-cor(a)=if photonics{if explicit.len()>0{a in explicit}else{eligible.len()>0 and a==eligible.first()}}else{a.at("corresponding",default:a.at("email",default:"")!="")}
+  let is-cor(a)=if title-statements{if explicit.len()>0{a in explicit}else{eligible.len()>0 and a==eligible.first()}}else{a.at("corresponding",default:a.at("email",default:"")!="")}
   let initialed(n)={
     let words=n.split(" ").filter(s=>s!="")
     if words.len()<=1{n}
@@ -39,15 +43,15 @@
       else{
         for u in ua{
           let p=people.filter(a=>u in membership(a))
-          let emails=p.filter(a=>photonics or is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+          let emails=p.filter(a=>title-statements or is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
           block(width:100%,below:4pt,text(size:10pt,[#p.map(a=>initialed(a.name)).join(", ")#linebreak()#u#if emails.len()>0{[#linebreak()E-mail: #emails.map(e=>link("mailto:"+e,e)).join([; ])]}]))
         }
-        let other=people.filter(a=>membership(a).len()==0 and (photonics or is-cor(a))).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+        let other=people.filter(a=>membership(a).len()==0 and (title-statements or is-cor(a))).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
         if other.len()>0{block(width:100%,below:4pt,text(size:10pt,[E-mail: #other.map(e=>link("mailto:"+e,e)).join([; ])]))}
       }
     }
   }
-  if photonics and not support {
+  if title-statements and not support {
     for a in people{let o=a.at("orcid",default:"");if o not in ("",none){block(width:100%,text(size:10pt,[#a.name: ORCID #o]))}}
     if not meta.is_blind and get("funding")!=""{block(width:100%,[*Funding statement:* #get("funding")])}
     for (label,k) in (([Data Availability Statement],"data-availability"),([Conflict of Interest],"conflict-of-interest"),([Ethics Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){
@@ -59,7 +63,8 @@
   if not support{
     let keys=meta.at("keywords_list",default:())
     if keys.len()>0{block(width:100%,above:7pt,below:8pt,[*Keywords:* #keys.join(", ")])}
-    if "abstract" in slots{block(width:100%,above:8pt,below:10pt,[*Abstract:* #slots.abstract])}
+    if "abstract" in slots{block(width:100%,above:8pt,below:10pt,[*Abstract:* #slots.abstract#if therap and has(safek("trial-registration")){parbreak();[*Clinical trial registration:* #slots.at(safek("trial-registration"))]}])}
+    else if therap and has(safek("trial-registration")){block(width:100%,above:8pt,below:10pt,[*Clinical trial registration:* #slots.at(safek("trial-registration"))])}
   }
   set figure.caption(separator:[. ])
   set figure(gap:5pt)
@@ -104,28 +109,34 @@
   else{slots.body}
   if not support{
     section([Experimental Section],"experimental-methods")
-    if not photonics{
-      for (label,k) in (([Ethics Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){
-        let key=if meta.is_blind{k+"-blind"}else{k}
-        if has(key){section(label,key)}
+    if therap{
+      for (label,k) in (([AI use disclosure],"ai-research"),([Sponsor role],"sponsor-role"),([Adverse events],"adverse-events")){
+        if has(safek(k)){heading(level:2,numbering:none,label);slots.at(safek(k));parbreak()}
       }
     }
+    if not title-statements{
+      for (label,k) in (([Ethics Statement],"ethics-statement"),([Patient consent],"consent"),([Permission to reproduce material],"permission-to-reproduce"),([Clinical trial registration],"trial-registration")){
+        let key=if meta.is_blind{k+"-blind"}else{k}
+        if has(key){if therap{heading(level:2,numbering:none,label);slots.at(key);parbreak()}else{section(label,key)}}
+      }
+    }
+    if therap and has("statistical-analysis"){heading(level:2,numbering:none)[Statistical Analysis];slots.at("statistical-analysis");parbreak()}
     section([Supporting Information],"supporting-note")
     if not complete and has("supporting-information"){
       block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information is supplied separately.]))
     }
-    if not meta.is_blind and ("acknowledgements" in slots or (not photonics and get("funding")!="")){
+    if not meta.is_blind and ("acknowledgements" in slots or (not title-statements and get("funding")!="")){
       heading[Acknowledgements]
       if "acknowledgements" in slots{slots.acknowledgements}
-      if not photonics and get("funding")!=""{parbreak();get("funding")}
+      if not title-statements and get("funding")!=""{parbreak();get("funding")}
     }
-    if not photonics{section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"});section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})}
+    if not title-statements{section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"});section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})}
   }
   if "appendix" in slots and (not support or "supporting-information" not in slots){slots.appendix}
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
-  }
+  }else if therap and has("bib_manual"){heading[References];slots.at("bib_manual")}
   if not support{
     if not meta.is_blind {section([Author Biographies],"author-biographies")}
     let graphic=slots.at("toc-graphic",default:[])
