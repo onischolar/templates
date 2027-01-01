@@ -1,0 +1,299 @@
+{
+  "id": "information-polity-submission",
+  "name": {
+    "zh": "Information Polity 投稿",
+    "en": "Information Polity Submission"
+  },
+  "description": {
+    "zh": "Information Polity 原著，200词摘要、4–5个关键词及3–5条实践要点；独立题页和主稿。",
+    "en": "Information Polity original research: 200-word abstract, 4–5 keywords, 3–5 practitioner key points, separate title page and manuscript."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Information Polity official author instructions",
+    "url": "https://journals.sagepub.com/author-instructions/IPO"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "选择导出部分；匿名开关独立控制作者及私有信息。",
+        "en": "Select what to export. The anonymity switch independently controls identities and private information."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者实际机构邮寄地址。",
+        "en": "Actual institutional mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明状态",
+        "en": "Ethical considerations status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    },
+    "participate_status": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意状态",
+        "en": "Consent to participate status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    },
+    "publication_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意状态",
+        "en": "Consent for publication status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Declaration of conflicting interest status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金声明状态",
+        "en": "Funding statement status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性状态",
+        "en": "Data availability status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "确实不适用或无",
+          "en": "Confirmed none / not applicable"
+        }
+      },
+      "description": {
+        "zh": "仅在确实不适用或无时选择；已填写的声明优先。",
+        "en": "Select only when truly not applicable or none; a written statement takes precedence."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-points-practitioners",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-biographies",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "present-address",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "reporting-checklist",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "present-address",
+      "ai-disclosure",
+      "cover-letter",
+      "author-biographies"
+    ]
+  }
+}

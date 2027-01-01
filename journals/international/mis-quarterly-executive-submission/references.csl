@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>MIS Quarterly Executive</title>
+    <id>http://www.zotero.org/styles/mis-quarterly-executive</id>
+    <link href="http://www.zotero.org/styles/mis-quarterly-executive" rel="self"/>
+    <link href="https://aisel.aisnet.org/misqe/styleguide.html" rel="documentation"/>
+    <category citation-format="note"/>
+    <category field="business"/>
+    <issn>1540-1960</issn>
+    <eissn>1540-1979</eissn>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <locale xml:lang="en">
+    <terms><term name="page-range-delimiter">-</term><term name="ibid">Ibid.</term></terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="date">
+    <date variable="issued" delimiter=" ">
+      <date-part name="month" form="long"/><date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="full-date">
+    <date variable="issued" delimiter=" ">
+      <date-part name="month" form="long"/><date-part name="day" suffix=","/><date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="page">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group>
+  </macro>
+  <macro name="access">
+    <choose><if variable="URL"><text variable="URL" prefix="available at "/></if><else><text variable="DOI" prefix="https://doi.org/"/></else></choose>
+  </macro>
+  <macro name="entry">
+    <group delimiter=", ">
+      <text macro="author"/>
+      <choose>
+        <if type="article-journal article-magazine" match="any">
+          <text variable="title" quotes="true"/>
+          <group delimiter=" ">
+            <text variable="container-title" font-style="italic"/>
+            <group prefix="(" suffix=")" delimiter=":"><text variable="volume"/><text variable="issue"/></group>
+          </group>
+          <text macro="date"/>
+          <text macro="page"/>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <text variable="title" quotes="true"/>
+          <group delimiter=", " prefix="in ">
+            <text variable="container-title" font-style="italic"/>
+            <names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with=". " and="text"/><label form="short" prefix=" (" suffix=")"/></names>
+          </group>
+          <choose><if variable="container-title" match="none"><text variable="event-title"/><text variable="event-place"/></if></choose>
+          <text macro="publisher"/>
+          <text macro="date"/>
+          <text macro="page"/>
+        </else-if>
+        <else-if type="webpage post-weblog post article-newspaper" match="any">
+          <text variable="title" font-style="italic"/>
+          <text variable="container-title"/>
+          <text macro="full-date"/>
+          <text macro="page"/>
+        </else-if>
+        <else>
+          <text variable="title" font-style="italic"/>
+          <number variable="edition" form="ordinal" suffix=" ed."/>
+          <text variable="genre"/>
+          <text macro="publisher"/>
+          <text macro="date"/>
+          <text macro="page"/>
+        </else>
+      </choose>
+      <text macro="access"/>
+      <text macro="locator"/>
+    </group>
+  </macro>
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <choose>
+        <if position="ibid-with-locator"><group delimiter=", "><text term="ibid"/><text macro="locator"/></group></if>
+        <else-if position="ibid"><text term="ibid"/></else-if>
+        <else-if position="subsequent"><group delimiter=", "><text macro="author"/><text value="op. cit."/><text macro="date"/><text macro="locator"/></group></else-if>
+        <else><text macro="entry"/></else>
+      </choose>
+    </layout>
+  </citation>
+</style>

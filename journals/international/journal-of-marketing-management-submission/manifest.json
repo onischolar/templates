@@ -1,0 +1,155 @@
+{
+  "id": "journal-of-marketing-management-submission",
+  "name": {
+    "en": "Journal of Marketing Management",
+    "zh": "Journal of Marketing Management 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscript for the Academy of Marketing’s Journal of Marketing Management.",
+    "zh": "适用于 Academy of Marketing 的 Journal of Marketing Management 研究稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JMM — Editor guidance for ordinary papers",
+    "url": "https://www.jmmnews.com/why-do-papers-get-desk-rejected-from-jmm/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Editor cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Online supplement",
+          "zh": "在线补材"
+        }
+      },
+      "description": {
+        "en": "Two complete versions: named for editors and anonymous for referees; contribution statement (≤75 words) after abstract.",
+        "zh": "向编辑交具名稿，评审交匿名稿；摘要后贡献说明不超过75词。"
+      }
+    },
+    "art_layout": {
+      "type": "string",
+      "label": {
+        "en": "Figures and tables",
+        "zh": "图表版式"
+      },
+      "setup": true,
+      "default": "nearby-pages",
+      "options": [
+        "nearby-pages",
+        "inline"
+      ],
+      "optionLabels": {
+        "nearby-pages": {
+          "en": "Individual pages at text position",
+          "zh": "原位各自分页"
+        },
+        "inline": {
+          "en": "Inline near references",
+          "zh": "正文原位"
+        }
+      },
+      "description": {
+        "en": "Keep figures and tables near their first textual reference. Submit original figure artwork as required.",
+        "zh": "图表置于正文首次引用附近，按要求另交原图。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Optional line numbering for peer-review copy.",
+        "zh": "可选审稿稿件行号。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-contribution",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "author-note",
+    "cover-letter",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "author-biographies",
+      "author-note",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -88,8 +88,10 @@
     section("Abbreviations","abbreviations");section("Notation","symbols")
   }
   let declarations()={
-    if named{section("Acknowledgments","acknowledgements");section("Author contributions","author-contributions");section("Funding","funding")}
-    heading(numbering:none)[Conflict of interest]
+    if named{section("Acknowledgments","acknowledgements");section("Author contributions","author-contributions")}
+    heading(numbering:none)[Compliance with Ethical Standards]
+    if named and present("funding"){heading(level:2,numbering:none)[Funding];s("funding");parbreak()}
+    heading(level:2,numbering:none)[Conflict of interest]
     if named and present("conflicts"){s("conflicts")}else if meta.at("no_conflict",default:false){[None declared.]};parbreak()
     if named{section("Data availability","data-availability")}
   }

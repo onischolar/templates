@@ -1,0 +1,141 @@
+{
+  "id": "service-business-submission",
+  "name": {
+    "en": "Service Business",
+    "zh": "服务商业期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Service Business with author-date references and consolidated figure legends.",
+    "zh": "适用于 Service Business 的研究论文投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/service-business-submission/citation.csl",
+  "reference": {
+    "label": "Service Business — Submission guidelines",
+    "url": "https://link.springer.com/journal/11628/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Double-anonymous SNAPP review. Enter identity and required statements in the portal; abstract ≤100 words, 3–5 keywords.",
+        "zh": "双匿名审稿，作者身份和声明填入投稿系统；摘要不超过100词，关键词3—5。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "mathematical-proofs"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": [
+      "correspondence_phone"
+    ]
+  },
+  "requires": "0.19.0"
+}

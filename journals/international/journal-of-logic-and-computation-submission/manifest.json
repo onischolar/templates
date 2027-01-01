@@ -1,0 +1,143 @@
+{
+  "id": "journal-of-logic-and-computation-submission",
+  "name": {
+    "en": "Journal of Logic and Computation Submission",
+    "zh": "《逻辑与计算杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Logic and Computation free-format initial manuscript, using the journal’s current alphabetically numbered reference practice.",
+    "zh": "适用于《逻辑与计算杂志》研究投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-logic-and-computation-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Logic and Computation author instructions",
+    "url": "https://academic.oup.com/logcom/pages/general_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Free-format initial PDF with separate cover message. A Corner submission should identify its intended Corner in that message.",
+        "zh": "自由版式初投PDF，投稿信另交；专题稿在投稿信注明目标Corner。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Optional corresponding author telephone.",
+        "zh": "可填通讯作者电话。"
+      }
+    },
+    "corner": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corner",
+        "zh": "专题栏目"
+      },
+      "description": {
+        "en": "If submitting a Corner article, enter the exact Corner name for the separate cover message.",
+        "zh": "专题稿填写实际Corner名称，供独立投稿信使用。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "author-note-blind",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "author-contributions-blind",
+    "funding-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "telephone"
+    ]
+  },
+  "requires": "0.19.0"
+}

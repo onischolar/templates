@@ -110,7 +110,7 @@
     },levels:(4,5))
   }
   let title-page()={
-    title();identity();private-front();if not named{section("Title note","source-note-blind")}
+    title();field([Word count:],meta.at("word_count",default:""));identity();private-front();if not named{section("Title note","source-note-blind")}
   }
   let appendix()=if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);set figure(numbering:n=>"A"+str(n));set math.equation(numbering:n=>"(A"+str(n)+")");counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);s("appendix")}}
   let main-body()={manuscript-body();s("figures");s("tables")}

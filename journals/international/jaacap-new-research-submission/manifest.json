@@ -5,8 +5,8 @@
     "en": "JAACAP New Research Submission"
   },
   "description": {
-    "zh": "适用于 Journal of the American Academy of Child & Adolescent Psychiatry 原创研究论文投稿。",
-    "en": "For New Research articles submitted to the Journal of the American Academy of Child & Adolescent Psychiatry."
+    "zh": "适用于 JAACAP 和 JAACAP Open 逐刊核对的原创研究稿；4500词、最多50条文献和5个图表。",
+    "en": "New Research manuscripts for JAACAP and JAACAP Open, up to 4,500 body words, 50 references and five combined figures/tables."
   },
   "category": "journal",
   "lang": "en-US",
@@ -23,11 +23,12 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "默认完整核对稿；投稿题页、匿名主稿、独立图件、图摘及补材可分别导出。",
-        "en": "Complete proof default. Export title page, anonymous submission manuscript, artwork, graphical abstract and supplements separately."
+        "en": "Default: JAACAP complete copy; JAACAP Open submission main. Name/anonymous switch is independent. Other files remain selectable.",
+        "zh": "默认JAACAP完整核对稿、Open投稿主稿；署名与匿名开关独立。其他分件可选。"
       },
-      "default": "complete",
+      "default": "auto",
       "options": [
+        "auto",
         "complete",
         "manuscript",
         "title",
@@ -37,7 +38,8 @@
         "graphical",
         "supplement",
         "cover",
-        "response"
+        "response",
+        "plain-summary"
       ],
       "optionLabels": {
         "complete": {
@@ -79,6 +81,14 @@
         "response": {
           "zh": "审稿回复",
           "en": "Response to reviewers"
+        },
+        "plain-summary": {
+          "en": "Plain language summary (JAACAP Open)",
+          "zh": "通俗摘要（JAACAP Open）"
+        },
+        "auto": {
+          "en": "Default for selected journal",
+          "zh": "按所选期刊默认"
         }
       },
       "setup": true
@@ -166,8 +176,8 @@
         "en": "Running title"
       },
       "description": {
-        "zh": "短题",
-        "en": "Running title, fewer than 60 characters."
+        "zh": "填写短题；JAACAP Open 投稿系统≤40字符。",
+        "en": "Short running title; JAACAP Open submission metadata uses 40 characters or fewer."
       },
       "default": ""
     },
@@ -194,6 +204,59 @@
         "en": "Corresponding author fax number."
       },
       "default": ""
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "jaacap",
+      "options": [
+        "jaacap",
+        "jaacap-open"
+      ],
+      "optionLabels": {
+        "jaacap": {
+          "zh": "JAACAP",
+          "en": "JAACAP"
+        },
+        "jaacap-open": {
+          "zh": "JAACAP Open 原创研究",
+          "en": "JAACAP Open New Research"
+        }
+      },
+      "description": {
+        "zh": "两刊正文≤4500词、文献≤50、图表合计≤5。Open另有通俗摘要等资料栏。",
+        "en": "Both limit the main text to 4,500 words, 50 references and five displays. JAACAP Open has a plain-language summary and extra fields."
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Total manuscript words",
+        "zh": "全稿字数"
+      },
+      "description": {
+        "en": "JAACAP Open: total including title page, abstract, text, references, tables, figures and legends. Body limit is separate.",
+        "zh": "JAACAP Open：全稿含题页、摘要、正文、文献、表图及图题的字数；正文上限另计。"
+      },
+      "setup": false
+    },
+    "region_of_origin": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Region of origin",
+        "zh": "稿件来源地区"
+      },
+      "description": {
+        "en": "JAACAP Open: region of origin supplied for the submission metadata.",
+        "zh": "填写 JAACAP Open 所需的稿件来源地区。"
+      },
+      "setup": false
     }
   },
   "slotOrder": [
@@ -204,16 +267,22 @@
     "competing-interests",
     "competing-interests-blind",
     "prior-presentation",
+    "statistical-experts",
+    "author-contributions",
     "abstract",
     "abstract-objective",
     "abstract-method",
     "abstract-results",
     "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
     "body",
     "ethics",
     "ethics-blind",
     "consent",
     "consent-blind",
+    "ai-research",
+    "ai-research-blind",
     "data-availability",
     "data-availability-blind",
     "ai-declaration",
@@ -226,14 +295,16 @@
     "appendix",
     "supplement",
     "cover-letter",
-    "reviewer-response"
+    "reviewer-response",
+    "plain-language-summary"
   ],
   "review": {
     "privateFields": [
       "correspondence_address",
       "correspondence_phone",
       "correspondence_fax",
-      "author_degrees"
+      "author_degrees",
+      "region_of_origin"
     ],
     "privateSlots": [
       "contact-details",
@@ -245,7 +316,11 @@
       "data-availability",
       "ai-declaration",
       "acknowledgements",
-      "cover-letter"
+      "cover-letter",
+      "statistical-experts",
+      "author-contributions",
+      "trial-registration",
+      "ai-research"
     ]
   },
   "class": "article"

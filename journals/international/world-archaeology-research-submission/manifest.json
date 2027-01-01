@@ -1,0 +1,182 @@
+{
+  "id": "world-archaeology-research-submission",
+  "name": {
+    "en": "World Archaeology Research Submission",
+    "zh": "《世界考古学》研究论文投稿稿"
+  },
+  "description": {
+    "en": "World Archaeology research manuscript for open themed calls, Chicago author–date, double-spaced text and end tables and figure captions.",
+    "zh": "《世界考古学》主题公开征稿研究论文稿，芝加哥作者年份、双倍行距及文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "taylor-and-francis-chicago-author-date",
+  "reference": {
+    "label": "World Archaeology: Journal Information and Author Instructions",
+    "url": "https://www.tandfonline.com/action/journalInformation?journalCode=rwar20&show=instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Main puts tables and figure captions at the end; upload original figures separately. Complete keeps figures and tables inline.",
+        "zh": "主稿文末排表和图题，原图另交；完整稿将图表保留在正文内。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "layout_style": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript layout"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "author_sample"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "常规双倍行距",
+          "en": "Standard double-spaced"
+        },
+        "author_sample": {
+          "zh": "作者稿示例版式",
+          "en": "Accepted manuscript layout"
+        }
+      },
+      "description": {
+        "zh": "常规A4双倍行距，或公开作者稿的Arial 11号版式。",
+        "en": "Standard double-spaced A4 or the observed Arial 11 pt layout of a published author manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

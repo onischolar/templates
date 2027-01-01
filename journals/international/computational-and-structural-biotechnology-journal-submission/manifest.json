@@ -1,0 +1,181 @@
+{
+  "id": "computational-and-structural-biotechnology-journal-submission",
+  "name": {
+    "zh": "Computational and Structural Biotechnology Journal 研究投稿",
+    "en": "Computational and Structural Biotechnology Journal research submission"
+  },
+  "description": {
+    "zh": "Computational and Structural Biotechnology Journal（CSBJ）普通研究投稿，按现行官方双栏原件，主稿含单一书目与可独立补充材料。",
+    "en": "For Computational and Structural Biotechnology Journal ordinary research submissions using the current official two-column author template, with one bibliography and optional separate supplement."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computational-and-structural-biotechnology-journal-submission/citation.csl",
+  "reference": {
+    "label": "Computational and Structural Biotechnology Journal Guidelines for Authors",
+    "url": "https://spj.science.org/page/csbj/for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "main-only",
+        "supplement",
+        "cover-letter",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿及补充材料",
+          "en": "Main manuscript with supplement"
+        },
+        "main-only": {
+          "zh": "主稿（补材另交）",
+          "en": "Main manuscript, separate supplement"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "figures": {
+          "zh": "独立图件核对稿",
+          "en": "Separate artwork proof"
+        }
+      },
+      "description": {
+        "zh": "正文依次引言、方法、结果、讨论；摘要≤250；推荐≤15000词、25页、10图5表。",
+        "en": "Body: Introduction, Methods, Results, Discussion; abstract ≤250; recommended ≤15,000 words, 25 pages, 10 figures and 5 tables."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": false,
+      "description": {
+        "zh": "按需开启，官方现行LaTeX原件默认不印行号。",
+        "en": "Enable if needed; the current official LaTeX example has no printed line numbers."
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "proof",
+      "options": [
+        "proof",
+        "single",
+        "one_and_half"
+      ],
+      "optionLabels": {
+        "proof": {
+          "zh": "原件1.15倍",
+          "en": "Official 1.15"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one_and_half": {
+          "zh": "1.5倍",
+          "en": "One and a half"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "default": "initial",
+      "setup": true,
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投图表合稿",
+          "en": "Initial inline displays"
+        },
+        "revision": {
+          "zh": "修回图件另交",
+          "en": "Revision separate artwork"
+        }
+      },
+      "description": {
+        "zh": "初投主稿含图表；修回独立交原图，主稿保图题及去向。",
+        "en": "Initial manuscript includes displays; revision submits original artwork separately, retaining captions in manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "cover-confirmation",
+    "suggested-reviewers",
+    "related-paper",
+    "abstract",
+    "body",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-note",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-information",
+    "supplementary-caption",
+    "author-note",
+    "funding-blind",
+    "author-contributions-blind",
+    "bibliography"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "cover-letter",
+      "cover-confirmation",
+      "suggested-reviewers",
+      "related-paper",
+      "ethics-approval",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "author-note",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "journal-of-organization-design-submission",
+  "name": {
+    "en": "Journal of Organization Design",
+    "zh": "组织设计期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and other ordinary submission manuscripts for Journal of Organization Design, with independent title page, declarations and JEL codes.",
+    "zh": "适用于 Journal of Organization Design 的普通投稿稿，含独立题页、声明与 JEL 分类。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-organization-design-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Organization Design — Instructions for Authors",
+    "url": "https://link.springer.com/journal/41469/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Submit named title page with declarations and the anonymized main separately. Figures may be embedded at submission.",
+        "zh": "具名题名页（含声明）与匿名主稿分开提交；初投稿允许嵌入图表。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "primer",
+        "translational",
+        "point-of-view"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "primer": {
+          "en": "Research Primer",
+          "zh": "研究导论"
+        },
+        "translational": {
+          "en": "Translational Article",
+          "zh": "转化研究"
+        },
+        "point-of-view": {
+          "en": "Point of View",
+          "zh": "观点文章"
+        }
+      },
+      "description": {
+        "en": "Primer about 5,000 words; translational 3,000–4,000; point of view about 2,500. Exclude title page, abstract, artwork and references.",
+        "zh": "导论约5000词，转化研究3000—4000词，观点约2500词；不计题页、摘要、图表及文献。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL 分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Journal of Economic Literature classification codes, e.g. D23; L22.",
+        "zh": "经济学文献分类号，例如 D23；L22。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

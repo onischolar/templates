@@ -1,0 +1,186 @@
+{
+  "id": "journal-of-academic-librarianship-submission",
+  "name": {
+    "zh": "Journal of Academic Librarianship 投稿",
+    "en": "The Journal of Academic Librarianship Submission"
+  },
+  "description": {
+    "zh": "普通研究、综述、案例、技术稿与专栏；APA 7，独立标题页、高亮与图件。",
+    "en": "Empirical research, reviews, cases, technical papers and columns; APA 7, separate title page, highlights and artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The Journal of Academic Librarianship official Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-journal-of-academic-librarianship/publish/guide-for-authors"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "empirical",
+      "description": {
+        "zh": "研究5000–10000词，综述6000–10000，案例3000–7000，技术稿与专栏2000–3000。",
+        "en": "Empirical 5,000–10,000; review 6,000–10,000; case 3,000–7,000; technical and column 2,000–3,000 words."
+      },
+      "options": [
+        "empirical",
+        "review",
+        "case",
+        "technical",
+        "column"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "zh": "实证研究",
+          "en": "Empirical research"
+        },
+        "review": {
+          "zh": "文献综述与证据综合",
+          "en": "Literature review and evidence synthesis"
+        },
+        "case": {
+          "zh": "案例研究",
+          "en": "Case study"
+        },
+        "technical": {
+          "zh": "技术论文",
+          "en": "Technical paper"
+        },
+        "column": {
+          "zh": "专栏",
+          "en": "Column"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "main",
+      "description": {
+        "zh": "匿名独立控制署名；普通图件另交，主稿图题保留。",
+        "en": "Anonymity independently controls identities; artwork exports separately and captions remain in the main manuscript."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "highlights",
+        "supplement",
+        "declaration",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "declaration": {
+          "zh": "利益冲突声明",
+          "en": "Declaration of competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding author address"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写通讯作者实际完整通讯地址。",
+        "en": "Enter the actual full corresponding author address."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Manuscript word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "包括题名、摘要、表格和说明，不含文献和补材。",
+        "en": "Includes title, abstract, tables and captions; excludes references and supplements."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "present-address",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "highlights",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "present-address",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

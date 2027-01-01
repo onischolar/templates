@@ -1,0 +1,199 @@
+{
+  "id": "restorative-dentistry-and-endodontics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Restorative Dentistry & Endodontics research submission",
+    "zh": "Restorative Dentistry & Endodontics 研究投稿"
+  },
+  "description": {
+    "en": "Restorative Dentistry & Endodontics ordinary Research Article, structured abstract and double-anonymous review.",
+    "zh": "Restorative Dentistry & Endodontics 普通研究稿，结构摘要、双盲审稿。"
+  },
+  "reference": {
+    "label": "RDE Instructions for Authors",
+    "url": "https://www.rde.ac/authors/authors.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/restorative-dentistry-and-endodontics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Research: title ≤20 words, running title ≤7; structured abstract ≤250, ≤6 keywords; maximum 40 references and 8 figures/tables.",
+        "zh": "研究稿题名≤20词，短题≤7；结构摘要≤250，关键词≤6；参考≤40，图表合计≤8。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "declaration",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        },
+        "title-page": {
+          "zh": "具名题页",
+          "en": "Named title page"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "conflict_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认全体作者确无利益冲突时启用。",
+        "en": "Select only after confirming all authors have no competing interests."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "七词以内。",
+        "en": "At most seven words."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位与职务",
+        "en": "Author degrees and positions"
+      },
+      "description": {
+        "zh": "填写每位作者的真实学位、职务。",
+        "en": "List actual degree(s) and positions of each author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "reporting-checklist",
+    "reporting-checklist-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reporting-checklist"
+    ]
+  }
+}

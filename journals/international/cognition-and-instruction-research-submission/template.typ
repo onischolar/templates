@@ -20,7 +20,7 @@
   show heading.where(level:1):set align(left)
   show heading.where(level:2):set align(left)
   show heading.where(level:2):set text(style:"italic")
-  show heading.where(level:3):set text(weight:"bold",style:"italic")
+  show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):set text(weight:"regular",style:"italic")
   show heading.where(level:5):set text(weight:"regular")
   set footnote(numbering:"1")
@@ -121,7 +121,7 @@
   title()
   if not named{section("Title note","source-note-blind")}
   abstract-block()
-  if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
+  if meta.keywords_list.len()>0{if mode=="complete"{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}else{block([Keywords are retained in the complete copy but are not included in the submission manuscript.])}}
   main-body()
   declarations();section("Additional notes","notes");references();appendix()
   section("Figure captions","figure-legends");section("Table captions","table-legends")

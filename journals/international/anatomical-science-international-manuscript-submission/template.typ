@@ -101,8 +101,9 @@
       s("acknowledgements")
       if g("cadaver_research",d:false){parbreak();[The authors sincerely thank those who donated their bodies to science so that anatomical research could be performed. Results from such research can potentially increase mankind’s overall knowledge that can then improve patient care. Therefore, these donors and their families deserve our highest gratitude.]}
     }
+    heading(numbering:none)[Declarations]
     for (k,l) in (("funding",[Funding]),("conflicts",[Conflict of interest]),("author-contributions",[Author contributions]),("consent",[Informed consent]),("consent-publication",[Consent for publication]),("data-availability",[Data availability])){
-      if k in ("funding","conflicts") or has(s(safe(k))){heading(numbering:none,l);if has(s(safe(k))){s(safe(k))}else if named and k=="funding" and g("no_funding",d:false){[No funding was received.]}else if named and k=="conflicts" and g("no_competing_interests",d:false){[The authors declare that they have no conflict of interest.]};parbreak()}
+      if k in ("funding","conflicts") or has(s(safe(k))){heading(level:2,numbering:none,l);if has(s(safe(k))){s(safe(k))}else if named and k=="funding" and g("no_funding",d:false){[No funding was received.]}else if named and k=="conflicts" and g("no_competing_interests",d:false){[The authors declare that they have no conflict of interest.]};parbreak()}
     }
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){

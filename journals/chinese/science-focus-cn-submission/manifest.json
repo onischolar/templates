@@ -1,0 +1,199 @@
+{
+  "id": "science-focus-cn-submission",
+  "name": {
+    "zh": "《科学观察》投稿稿",
+    "en": "Science Focus Submission"
+  },
+  "description": {
+    "zh": "《科学观察》普通学术投稿稿，前沿观察、评述、资料观察、观点类稿件，中英题摘、GB/T 7714-2005文献。",
+    "en": "Science Focus manuscripts for ordinary scholarly submission, bilingual metadata and numeric GB/T 7714-2005 references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/science-focus-cn-submission/references.csl",
+  "reference": {
+    "label": "《科学观察》2026年官方投稿指南",
+    "url": "https://kxgc.magtechjournal.com/CN/instruction"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写真实对应英文题名。",
+        "en": "Provide the corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "数据8–12千字≥50文献；评述6–10千≥50；展望约5千≥20；焦点≤3千≤20；政策5–12千≥30。",
+        "en": "Data 8–12k/≥50 refs; review 6–10k/≥50; outlook ~5k/≥20; focus ≤3k/≤20; policy 5–12k/≥30. English abstract ~200 words."
+      },
+      "options": [
+        "research",
+        "review",
+        "outlook",
+        "focus",
+        "policy"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "数据观察",
+          "en": "Data observation"
+        },
+        "review": {
+          "zh": "前沿评述",
+          "en": "Frontier review"
+        },
+        "outlook": {
+          "zh": "前沿展望",
+          "en": "Frontier outlook"
+        },
+        "focus": {
+          "zh": "科学焦点",
+          "en": "Science focus"
+        },
+        "policy": {
+          "zh": "政策观察",
+          "en": "Policy observation"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "真实姓名、出生年、性别、籍贯、学历、职称、研究方向及邮箱。",
+        "en": "Actual name, birth year, gender, hometown, education, title, research interests and email."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "据实填写出生年、职称、研究方向等；不填写虚构内容。",
+        "en": "Provide only true corresponding author details, such as birth year, position and interests."
+      },
+      "default": ""
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯联系地址与电话",
+        "en": "Contact address and phone"
+      },
+      "description": {
+        "zh": "作者实际通信地址和电话。",
+        "en": "Actual author contact address and telephone."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

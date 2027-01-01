@@ -1,0 +1,169 @@
+{
+  "id": "nanoscale-horizons-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Nanoscale Horizons 研究投稿",
+    "en": "Nanoscale Horizons research submission"
+  },
+  "description": {
+    "zh": "Nanoscale Horizons Communication及Full Paper投稿，包括必交独立研究突破声明、补充材料及修回目录图文。",
+    "en": "Nanoscale Horizons Communications and Full Papers, with mandatory separate Research Breakthrough Statement, supplementary information and revision TOC."
+  },
+  "reference": {
+    "label": "Nanoscale Horizons Author Guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/nanoscale-horizons"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nanoscale-horizons-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要约50–250词，研究突破声明≤200词必交；补材另交，修回目录图8×4cm，文字≤250字符。",
+        "en": "Abstract about 50–250 words; separate mandatory breakthrough statement ≤200 words; revision TOC graphic 8×4 cm and text ≤250 characters."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "breakthrough",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "breakthrough": {
+          "zh": "独立研究突破声明",
+          "en": "Research Breakthrough Statement"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "独立审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": {
+        "zh": "默认官规Word双栏版式，也可单栏核对。",
+        "en": "Official two-column Word layout by default; single-column proof also available."
+      },
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏核对稿",
+          "en": "Single-column proof"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript type.",
+      "options": [
+        "Full Paper",
+        "Communication"
+      ],
+      "optionLabels": {
+        "Full Paper": {
+          "zh": "Full Paper（完整研究）",
+          "en": "Full Paper"
+        },
+        "Communication": {
+          "zh": "Communication（通讯）",
+          "en": "Communication"
+        }
+      },
+      "default": "Full Paper",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "appendix",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "research-breakthrough",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-research",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

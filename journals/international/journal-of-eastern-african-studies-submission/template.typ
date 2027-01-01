@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
@@ -77,11 +77,15 @@
     if stop==none{bits.join();heading(level:if method==none{1}else{2},numbering:none)[Use of generative AI];s(key);parbreak()}
     else{bits.slice(0,stop).join();heading(level:2,numbering:none)[Use of generative AI];s(key);parbreak();bits.slice(stop).join()}
   }
-  let refs()=if available("bibliography") or available("bib_manual"){
-    pagebreak(weak:true)
-    heading(numbering:none)[Bibliography]
-    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:leading,entry-spacing:15.6pt,hanging-indent:.5in)}
-    else{s("bib_manual")}
+  let refs()={
+    let entries=slots.at("bib_entries",default:()).filter(e=>e.type not in ("article-newspaper","manuscript"))
+    if entries.len()>0 or available("bib_manual"){
+      pagebreak(weak:true)
+      heading(numbering:none)[Bibliography]
+      s("bib_manual")
+      set text(size:12pt)
+      oni-bib-default(mode:"hanging",entries:entries,leading:leading,entry-spacing:15.6pt,hanging-indent:.5in)
+    }
   }
   let appendix() = {
     let material=s("appendix")
@@ -121,6 +125,8 @@
     let entries=query(<jeas-endnote>).map(m=>m.value)
     if entries.len()>0 or (manual and (available("endnotes") or available("notes"))){
       heading(numbering:none)[Notes]
+      set text(size:11pt,top-edge:1em,bottom-edge:0pt)
+      set par(leading:1.65pt,spacing:1.65pt,first-line-indent:0pt)
       for e in entries{block(width:100%,[#metadata(none)#label("jeas-endnote-"+str(e.n))#e.n. #e.body])}
       if manual{s("endnotes");s("notes")}
     }
@@ -163,7 +169,7 @@
       pdf.artifact(body)
     }else{body}
   }
-  let display-content()={body-with-ai();s("tables");s("figures")}
+  let display-content()={{set par(first-line-indent:.5in);body-with-ai()};s("tables");s("figures")}
   let deferred(kind,captions:false,artwork:false)=context{
     let entries=query(<jeas-art>).map(m=>m.value).filter(r=>r.kind==kind)
     if captions and entries.len()>0{if mode!="captions"{pagebreak(weak:true)};heading(numbering:none)[Figure captions]}

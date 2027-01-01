@@ -1,0 +1,219 @@
+{
+  "id": "journal-of-the-institute-of-mathematics-of-jussieu-submission",
+  "name": {
+    "en": "Journal of the Institute of Mathematics of Jussieu Submission",
+    "zh": "《朱西厄数学研究所杂志》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Journal of the Institute of Mathematics of Jussieu, with its alphabetical numbered reference style.",
+    "zh": "适用于朱西厄数学研究所杂志投稿稿，采用姓氏排序数字引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-institute-of-mathematics-of-jussieu-submission/citation.csl",
+  "reference": {
+    "label": "Journal of the Institute of Mathematics of Jussieu: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "accessibility"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "accessibility": {
+          "en": "Accessibility descriptions",
+          "zh": "无障碍描述"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤200 words, 3–6 keywords, at least one MSC 2020. LaTeX preferred; supply accessibility descriptions and actual competing interests.",
+        "zh": "摘要≤200词、3–6关键词、至少一个MSC 2020。建议LaTeX源稿，提供无障碍描述与真实利益声明。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short title for the running header.",
+        "zh": "填写页眉短题名（可选）。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC primary",
+        "zh": "MSC主分类"
+      },
+      "default": "",
+      "description": {
+        "en": "2020 Mathematics Subject Classification primary code, at least one required.",
+        "zh": "填2020数学分类主分类号，至少一个。"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "en": "MSC secondary",
+        "zh": "MSC次分类"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional up to three 2020 MSC secondary codes.",
+        "zh": "可选，最多三个2020数学次分类号。"
+      }
+    },
+    "colour_print": {
+      "type": "string",
+      "label": {
+        "en": "Figure colour",
+        "zh": "图件色彩"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "online",
+        "print"
+      ],
+      "optionLabels": {
+        "online": {
+          "en": "Colour online only",
+          "zh": "仅在线彩图"
+        },
+        "print": {
+          "en": "Colour online and print",
+          "zh": "在线及印刷彩图"
+        },
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        }
+      },
+      "description": {
+        "en": "Choose the journal’s required colour preference if relevant; print colour may incur fees.",
+        "zh": "按需选择彩图在线或印刷，印刷彩图或需付费。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if all authors have no competing interests; otherwise enter the actual declaration.",
+        "zh": "仅在全部作者确无竞争利益时勾选，否则填写真实声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "table-descriptions",
+    "media-descriptions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

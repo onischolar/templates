@@ -1,0 +1,184 @@
+{
+  "id": "oncology-and-translational-medicine-submission",
+  "name": {
+    "zh": "肿瘤学与转化医学（英文） 投稿稿",
+    "en": "Oncology and Translational Medicine Submission"
+  },
+  "description": {
+    "zh": "《肿瘤学与转化医学（英文）》普通原著、系统综述和叙述综述投稿稿，双倍行距、AMA与分件。",
+    "en": "Oncology and Translational Medicine original and review submissions; double spacing, AMA citations, separate art."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oncology-and-translational-medicine-submission/references.csl",
+  "reference": {
+    "label": "Oncology and Translational Medicine Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/otm/pages/instructions-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著≤6000词/结构摘要400，讨论不单列结论；系统结构400，叙述综述非结构400。",
+        "en": "Original ≤6,000 words, structured abstract ≤400; no labeled conclusion. Systematic structured / narrative unstructured ≤400."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "普通原著",
+          "en": "Original research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review / meta-analysis"
+        },
+        "review": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿不嵌图，文末表各页与图题；表可单独导出，勿重复上传；完整预览保全部。",
+        "en": "Main: no embedded figures; tables on separate end pages, figure legends at end. Use separate-table option when uploading tables."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "main-separate-tables",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（含文末表）",
+          "en": "Main (tables at end)"
+        },
+        "main-separate-tables": {
+          "zh": "主稿（表另交）",
+          "en": "Main (separate tables)"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写真实通讯电话。",
+        "en": "Actual correspondence telephone."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号",
+        "en": "Registration information"
+      },
+      "description": {
+        "zh": "适用时真实注册名称、编号和日期；题页及摘要。",
+        "en": "Actual registry name, identifier and date if applicable; title page and abstract."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "disclaimer",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "disclaimer",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

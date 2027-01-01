@@ -5,8 +5,8 @@
     "en": "Springer Mathematical Physics Manuscript"
   },
   "description": {
-    "zh": "适用于Inventiones Mathematicae、Communications in Mathematical Physics及理性力学与分析档案投稿。",
-    "en": "Research manuscripts for Inventiones Mathematicae, Communications in Mathematical Physics and Archive for Rational Mechanics and Analysis."
+    "en": "Springer mathematics journal manuscripts with MathPhys numeric references and journal-specific target options.",
+    "zh": "适用于采用MathPhys数字文献样式的Springer数学期刊，按目标期刊配置投稿稿。"
   },
   "class": "article",
   "category": "journal",
@@ -23,7 +23,10 @@
         "en": "Mathematics Subject Classification",
         "zh": "数学主题分类"
       },
-      "description": "Enter MSC codes, e.g. 35Q55, 81Q05."
+      "description": {
+        "en": "MSC codes, e.g. 35Q55, 81Q05; required in MP, NM and PTRF.",
+        "zh": "MSC分类号，如35Q55、81Q05；MP、NM及PTRF须填写。"
+      }
     },
     "review_spacing": {
       "type": "boolean",
@@ -46,7 +49,20 @@
       "options": [
         "cmp",
         "inventiones",
-        "archive"
+        "archive",
+        "mp",
+        "nm",
+        "ptrf",
+        "pot",
+        "cvpde",
+        "ma",
+        "jee",
+        "jga",
+        "bjma",
+        "aam",
+        "jjiam",
+        "jgeo",
+        "rnt"
       ],
       "optionLabels": {
         "cmp": {
@@ -60,11 +76,63 @@
         "archive": {
           "en": "Archive for Rational Mechanics and Analysis",
           "zh": "理性力学与分析档案"
+        },
+        "mp": {
+          "en": "Mathematical Programming",
+          "zh": "Mathematical Programming"
+        },
+        "nm": {
+          "en": "Numerische Mathematik",
+          "zh": "Numerische Mathematik"
+        },
+        "ptrf": {
+          "en": "Probability Theory and Related Fields",
+          "zh": "Probability Theory and Related Fields"
+        },
+        "pot": {
+          "en": "Potential Analysis",
+          "zh": "Potential Analysis"
+        },
+        "cvpde": {
+          "en": "Calculus of Variations and Partial Differential Equations",
+          "zh": "Calculus of Variations and Partial Differential Equations"
+        },
+        "ma": {
+          "en": "Mathematische Annalen",
+          "zh": "Mathematische Annalen"
+        },
+        "jee": {
+          "en": "Journal of Evolution Equations",
+          "zh": "Journal of Evolution Equations"
+        },
+        "jga": {
+          "en": "Journal of Geometric Analysis",
+          "zh": "Journal of Geometric Analysis"
+        },
+        "bjma": {
+          "en": "Banach Journal of Mathematical Analysis",
+          "zh": "Banach Journal of Mathematical Analysis"
+        },
+        "aam": {
+          "en": "Acta Applicandae Mathematicae",
+          "zh": "Acta Applicandae Mathematicae"
+        },
+        "jjiam": {
+          "en": "Japan Journal of Industrial and Applied Mathematics",
+          "zh": "Japan Journal of Industrial and Applied Mathematics"
+        },
+        "jgeo": {
+          "en": "Journal of Geometry",
+          "zh": "Journal of Geometry"
+        },
+        "rnt": {
+          "en": "Research in Number Theory",
+          "zh": "Research in Number Theory"
         }
       },
       "description": {
-        "en": "CMP: acknowledgments before references; Inventiones and Archive: title-page acknowledgments.",
-        "zh": "CMP致谢在文献前；Inventiones与Archive致谢在题名页。"
+        "en": "CMP and JEE: acknowledgments before references; other targets on title page. MP: arXiv and prior publication disclosure.",
+        "zh": "CMP及JEE致谢在文献前，其余在题页；MP须arXiv及先前发表说明。"
       }
     },
     "document_part": {
@@ -79,7 +147,10 @@
         "main",
         "complete",
         "title",
-        "supplement"
+        "supplement",
+        "cover",
+        "declarations",
+        "additional"
       ],
       "optionLabels": {
         "main": {
@@ -97,7 +168,85 @@
         "supplement": {
           "en": "Supplementary information",
           "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declaration information",
+          "zh": "投稿声明资料"
+        },
+        "additional": {
+          "en": "Additional review material",
+          "zh": "其他审稿材料"
         }
+      },
+      "description": {
+        "en": "MP short ≤12 pages; >30 pages scrutinized. PTRF, Potential Analysis and JGA contributions/conflicts via submission portal.",
+        "zh": "MP短通讯≤12页、逾30页须审查；PTRF、Potential Analysis及JGA的贡献/利益由投稿系统提交。"
+      }
+    },
+    "mp_type": {
+      "type": "string",
+      "label": {
+        "en": "MP article type",
+        "zh": "MP稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "short"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短通讯"
+        }
+      },
+      "description": {
+        "en": "Mathematical Programming only. Short Communications must not exceed 12 pages.",
+        "zh": "仅Mathematical Programming，短通讯不超过12页。"
+      }
+    },
+    "arxiv_link": {
+      "type": "string",
+      "label": {
+        "en": "MP arXiv link",
+        "zh": "MP arXiv链接"
+      },
+      "default": "",
+      "description": {
+        "en": "Mathematical Programming requires the posted manuscript URL, e.g. https://arxiv.org/abs/xxxx.xxxxx.",
+        "zh": "Mathematical Programming须填写已上传的arXiv稿件链接。"
+      }
+    },
+    "prior_publication": {
+      "type": "string",
+      "label": {
+        "en": "MP prior publication disclosure",
+        "zh": "MP既有发表说明"
+      },
+      "default": "",
+      "description": {
+        "en": "Mathematical Programming: disclose whether any parts were published, submitted elsewhere, or will be submitted during review.",
+        "zh": "MP须说明有无既有发表、其他投稿及审稿期间拟投稿的部分。"
+      }
+    },
+    "preprint_link": {
+      "type": "string",
+      "label": {
+        "en": "Preprint DOI or link",
+        "zh": "预印本DOI或链接"
+      },
+      "default": "",
+      "description": {
+        "en": "For Research in Number Theory, enter the actual arXiv or other preprint DOI/link, if available, for the cover letter.",
+        "zh": "Research in Number Theory 投稿信：如有实际arXiv或其他预印本DOI/链接，请填写。"
       }
     }
   },
@@ -133,7 +282,10 @@
     "tables",
     "notes",
     "figure-legends",
-    "table-legends"
+    "table-legends",
+    "cover-letter",
+    "additional-material",
+    "additional-material-blind"
   ],
   "review": {
     "privateSlots": [
@@ -147,7 +299,14 @@
       "ethics",
       "consent",
       "materials-availability",
-      "code-availability"
+      "code-availability",
+      "cover-letter",
+      "additional-material"
+    ],
+    "privateFields": [
+      "arxiv_link",
+      "prior_publication",
+      "preprint_link"
     ]
   },
   "requires": "0.18.4"

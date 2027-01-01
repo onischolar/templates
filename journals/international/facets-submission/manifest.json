@@ -1,0 +1,237 @@
+{
+  "id": "facets-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "FACETS",
+    "zh": "FACETS 投稿稿"
+  },
+  "description": {
+    "en": "Research, review, communication, note and perspective manuscripts for FACETS, in English or French, with separate summary and artwork files.",
+    "zh": "适用于 FACETS 英语或法语研究、综述、简报、札记、观点稿和独立补材。"
+  },
+  "reference": {
+    "label": "FACETS Instructions to Authors",
+    "url": "https://www.facetsjournal.com/for-authors/instructions-to-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/facets-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "plain-summary",
+        "graphical-abstract",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "首投主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "plain-summary": {
+          "en": "Plain language summary",
+          "zh": "通俗摘要"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Double-spaced manuscript with continuous line numbers; abstract ≤200 words, ≤6 keywords. Separate summary, figures and supplement as needed.",
+        "zh": "主稿双倍行距、连续行号；摘要≤200词、关键词≤6。通俗摘要、图件与补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "communication",
+        "note",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "communication": {
+          "en": "Communication",
+          "zh": "简报"
+        },
+        "note": {
+          "en": "Note",
+          "zh": "札记"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        }
+      },
+      "description": {
+        "en": "Most paper types generally 5,000–10,000 words; figures and tables count towards length, according to the editor’s guide.",
+        "zh": "多数稿型通常5000–10000词；图表按须知计入篇幅。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "The journal requires continuous line numbering in the manuscript.",
+        "zh": "投稿主稿须连续行号。"
+      }
+    },
+    "plain_title": {
+      "type": "string",
+      "label": {
+        "en": "Plain language title",
+        "zh": "通俗摘要题名"
+      },
+      "description": {
+        "en": "Optional distinct plain-language title, 80–95 characters; summary 250–500 words.",
+        "zh": "可选独立通俗题名80–95字符，通俗摘要250–500词。"
+      }
+    },
+    "primary_subject": {
+      "type": "string",
+      "label": {
+        "en": "Primary subject",
+        "zh": "主要学科"
+      }
+    },
+    "secondary_subject": {
+      "type": "string",
+      "label": {
+        "en": "Secondary subject",
+        "zh": "次要学科"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "figure-legends",
+    "plain-language-summary",
+    "graphical-abstract",
+    "symbols",
+    "abbreviations",
+    "table-legends",
+    "reviewer-suggestions",
+    "reviewer-opposition",
+    "response-to-reviewers",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-opposition",
+      "code-availability"
+    ]
+  }
+}

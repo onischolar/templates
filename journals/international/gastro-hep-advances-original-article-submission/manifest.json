@@ -1,0 +1,252 @@
+{
+  "id": "gastro-hep-advances-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Gastro Hep Advances original article submission",
+    "zh": "Gastro Hep Advances 原创研究投稿"
+  },
+  "description": {
+    "en": "Gastro Hep Advances ordinary Original Article, structured abstract and initial inline or revised separate artwork.",
+    "zh": "Gastro Hep Advances 普通原创稿，结构摘要、初投内嵌与修回分件。"
+  },
+  "reference": {
+    "label": "Gastro Hep Advances Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/gastro-hep-advances/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gastro-hep-advances-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Original ≤7000 incl refs/legends; abstract ≤275, 4–5 keywords, 7 displays. Initial PDF, revision separate files; GA 5×2in/300ppi.",
+        "zh": "稿≤7000词含文献图题；摘要≤275，关键词4–5，图表≤7；初投PDF，修回分件；图摘要5×2in/300ppi。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter",
+        "declaration",
+        "reporting-checklist",
+        "reporting-flow-diagram"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        },
+        "title-page": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "reporting-flow-diagram": {
+          "zh": "报告流程图",
+          "en": "Reporting flow diagram"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Optional actual manuscript word count.",
+        "zh": "选填真实稿件字数。"
+      }
+    },
+    "conflict_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认全体作者确无利益冲突时启用。",
+        "en": "Select only after confirming all authors have no competing interests."
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "description": {
+        "en": "Initial: figures/tables in text. Revision: figures/tables supplied separately, with actual content kept in complete proof.",
+        "zh": "初投图表原位；修回图表分件且完整核对稿保留原内容。"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投",
+          "en": "Initial"
+        },
+        "revision": {
+          "zh": "修回",
+          "en": "Revision"
+        }
+      },
+      "default": "initial"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "题名≤120字符；短题≤50字符。",
+        "en": "Title ≤120 characters; short title ≤50 characters."
+      },
+      "default": ""
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author positions"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "transcript-profiling",
+    "writing-assistance",
+    "data-availability",
+    "data-availability-blind",
+    "reporting-guidelines",
+    "reporting-guidelines-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "reporting-flow-diagram"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "author_positions"
+    ],
+    "privateSlots": [
+      "transcript-profiling",
+      "writing-assistance",
+      "data-availability",
+      "reporting-guidelines",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reporting-checklist"
+    ]
+  }
+}

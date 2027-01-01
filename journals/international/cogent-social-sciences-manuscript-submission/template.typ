@@ -50,7 +50,7 @@
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,hyphenate:false,lang:"en",region:"US")
   set par(leading:15.6pt,spacing:12pt,justify:false,first-line-indent:0pt)
   let part=g("document_part",d:"main")
-  let journal=(social:"Cogent Social Sciences",business:"Cogent Business & Management",economics:"Cogent Economics & Finance").at(g("journal_target",d:"social"),default:"Cogent Social Sciences")
+  let journal=(social:"Cogent Social Sciences",business:"Cogent Business & Management",economics:"Cogent Economics & Finance",education:"Cogent Education").at(g("journal_target",d:"social"),default:"Cogent Social Sciences")
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,justify:false)
@@ -173,6 +173,7 @@
   let manuscript-body()={oni-run-in-headings(s("body"));sec("conclusion",[Conclusion])}
   let declarations()={
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
+    else if journal=="Cogent Education"{sec("acknowledgements-blind",[Acknowledgements])}
     sec("author-contributions",[Author contributions (CRediT)])
     sec("ethics-statement",[Ethical approval])
     sec("consent-participate",[Informed consent])

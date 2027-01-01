@@ -9,17 +9,17 @@
   let mode=g("document_part",d:"manuscript")
   let sans=false
   let end-art=g("artwork_placement",d:"end")=="end"
-  let leading=15.6pt
+  let leading=8.7pt
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   set document(title:g("title"),author:authors.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:if sans{latin-sans}else{("Times New Roman",)+latin-serif},size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:0pt,all:false),leading:leading,spacing:15.6pt,justify:false)
-  set heading(numbering:none)
+  set par(first-line-indent:(amount:0pt,all:false),leading:leading,spacing:leading,justify:false)
+  set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:12pt,below:6pt,sticky:true)
-  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,leading:leading,spacing:15.6pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,leading:leading,spacing:leading)
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"bold",style:"italic")
   show heading.where(level:1):set align(left)
@@ -81,7 +81,7 @@
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)
     heading(numbering:none)[References]
-    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:leading,entry-spacing:15.6pt,hanging-indent:.5in)}
+    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:leading,entry-spacing:leading,hanging-indent:.5in)}
     else{s("bib_manual")}
   }
   let appendix() = {

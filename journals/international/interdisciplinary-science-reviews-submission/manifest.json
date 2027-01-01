@@ -1,0 +1,366 @@
+{
+  "id": "interdisciplinary-science-reviews-submission",
+  "name": {
+    "en": "Interdisciplinary Science Reviews",
+    "zh": "Interdisciplinary Science Reviews 投稿稿"
+  },
+  "description": {
+    "en": "Interdisciplinary Science Reviews research, commentary and opinion manuscripts, with Chicago author-date references and separate title-page declarations.",
+    "zh": "适用于Interdisciplinary Science Reviews原著、评论与观点稿，Chicago作者年引文及独立题页声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Interdisciplinary Science Reviews submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/IDS"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "Separate named title page and anonymized main manuscript; preferred Word or accepted LaTeX source.",
+        "zh": "具名题页与匿名主稿分件；官方优先Word，也接受LaTeX源文件。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "commentary",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "观点"
+        }
+      },
+      "description": {
+        "en": "Research 4000–8000 words incl. abstract/references; commentary 2500 and opinion 1500 excluding abstract/references.",
+        "zh": "原著4000–8000词含摘要文献；评论2500词、观点1500词不含摘要文献。"
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "en": "Ethical considerations status",
+        "zh": "伦理声明状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "en": "Consent to participate status",
+        "zh": "参与同意状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "publication_consent_status": {
+      "type": "string",
+      "label": {
+        "en": "Consent for publication status",
+        "zh": "发表同意状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicting interests status",
+        "zh": "利益冲突状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "基金资助状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "en": "Data availability status",
+        "zh": "数据可用性状态"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Enter statement",
+          "zh": "填写声明"
+        },
+        "not-applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        }
+      },
+      "description": {
+        "en": "Select Not applicable only if it does not apply; otherwise provide the statement.",
+        "zh": "仅确实不适用时选择“不适用”，否则填写对应声明。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Institutional contact information for the corresponding author.",
+        "zh": "通讯作者所在单位的联系方式。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author address",
+        "zh": "通讯作者地址"
+      },
+      "default": "",
+      "description": {
+        "en": "Institutional contact information for the corresponding author.",
+        "zh": "通讯作者所在单位的联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "present-address",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "clinical-registration",
+      "consent-publication",
+      "writing-assistance",
+      "present-address",
+      "author-note"
+    ],
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

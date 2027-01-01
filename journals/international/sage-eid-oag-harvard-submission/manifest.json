@@ -1,0 +1,217 @@
+{
+  "id": "sage-eid-oag-harvard-submission",
+  "name": {
+    "en": "Economic and Industrial Democracy / Outlook on Agriculture",
+    "zh": "经济与劳资民主／农业展望投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Economic and Industrial Democracy and Outlook on Agriculture, with Sage Harvard references and separate title pages.",
+    "zh": "适用于《经济与劳资民主》《农业展望》的研究稿，Sage Harvard 引文及独立题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Economic and Industrial Democracy Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/EID"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "eid",
+      "options": [
+        "eid",
+        "oag"
+      ],
+      "optionLabels": {
+        "eid": {
+          "en": "Economic and Industrial Democracy",
+          "zh": "Economic and Industrial Democracy"
+        },
+        "oag": {
+          "en": "Outlook on Agriculture",
+          "zh": "Outlook on Agriculture"
+        }
+      },
+      "description": {
+        "en": "EID: 5,000–10,000 words, 100-word abstract, 5–6 keywords. OAG: 6,000–8,000 words, ≥5 keywords and about 30 references.",
+        "zh": "EID 5000–10000词、摘要100词、关键词5–6；OAG 6000–8000词、至少5关键词、建议30文献。"
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Choose the export part. The anonymity switch hides identifying information without switching files.",
+        "zh": "选择导出部分；匿名开关只隐藏身份，不改变导出内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author’s institutional postal address.",
+        "zh": "通信作者的机构邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone including country code.",
+        "zh": "通信作者电话，含国家区号。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No competing interests",
+          "zh": "无利益冲突"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费资助"
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Provide statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No funding",
+          "zh": "无资助"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "writing-assistance",
+    "cover-letter",
+    "supplement",
+    "conflicts-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "cover-letter-blind",
+    "submission-note",
+    "author-professional-status"
+  ],
+  "review": {
+    "privateSlots": [
+      "clinical-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "writing-assistance",
+      "cover-letter",
+      "submission-note",
+      "author-professional-status"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "conflict_status",
+      "funding_status"
+    ]
+  }
+}

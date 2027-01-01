@@ -1,0 +1,193 @@
+{
+  "id": "communications-faculty-ankara-a1-mathematics-statistics-submission",
+  "name": {
+    "en": "Communications Faculty of Sciences University of Ankara Series A1 Mathematics and Statistics",
+    "zh": "Ankara University A1 Mathematics and Statistics 投稿稿"
+  },
+  "description": {
+    "en": "Communications Faculty of Sciences University of Ankara Series A1 Mathematics and Statistics original research manuscript format.",
+    "zh": "适用于安卡拉大学科学学院数学与统计A1期刊原创研究投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-faculty-ankara-a1-mathematics-statistics-submission/citation.csl",
+  "reference": {
+    "label": "Communications A1 Mathematics and Statistics author guidelines",
+    "url": "https://dergipark.org.tr/en/pub/cfsuasmas/writing-rules"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Prepare the journal’s manuscript layout. Official LaTeX source, bibliography and other required files must be submitted separately.",
+        "zh": "按期刊投稿版式排稿；须另交正式LaTeX、BibTeX及其他必交文件。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title, at most 70 characters.",
+        "zh": "短题名，不超过70字符。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter at least three 2020 MSC codes, e.g. 00A05, 01A05, 03A05.",
+        "zh": "填至少三个2020 MSC分类号，如00A05, 01A05, 03A05。"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "en": "Short author names",
+        "zh": "作者简名"
+      },
+      "default": "",
+      "description": {
+        "en": "Initials and family names, e.g. A. Smith, B. Jones; only if applicable.",
+        "zh": "填作者名缩写和姓，如A. Smith, B. Jones。"
+      }
+    },
+    "ror_links": {
+      "type": "string",
+      "label": {
+        "en": "ROR links",
+        "zh": "机构ROR链接"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter each author or affiliation with its real ROR URL, e.g. A. Smith: https://ror.org/…",
+        "zh": "逐作者或单位填写真实ROR链接，如A. Smith: https://ror.org/…"
+      }
+    },
+    "prepared_date": {
+      "type": "string",
+      "label": {
+        "en": "Preparation date",
+        "zh": "制稿日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Date prepared, e.g. 2026-12-08; leave blank to use today.",
+        "zh": "如2026-12-08；留空采用当日日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "short_authors",
+      "ror_links"
+    ]
+  }
+}

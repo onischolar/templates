@@ -186,7 +186,8 @@
   }else{
     if named{front();contributors()}else{title-block()};word-count()
     if available("abstract"){heading(numbering:none)[Abstract];s("abstract");parbreak()}
-    if meta.keywords_list.len()>0{block(width:100%,above:8pt,[#emph[Keywords:] #meta.keywords_list.join("; ")])}
+    if mode=="complete" and meta.keywords_list.len()>0{block(width:100%,above:8pt,[#emph[Keywords:] #meta.keywords_list.join("; ")])}
+    else if meta.keywords_list.len()>0{block([Keywords are retained in the complete copy but are not included in the submission manuscript.])}
 
     if available("abstract") or meta.keywords_list.len()>0{parbreak()}
     if end-art{capture(display-content())}else{display-content()}

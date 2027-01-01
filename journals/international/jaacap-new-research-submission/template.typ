@@ -6,7 +6,9 @@
   let s(k)=slots.at(k,default:none)
   let m(k,default:"")=meta.at(k,default:default)
   let has(x)=x not in (none,"",[],[ ],())
-  let out=m("output",default:"complete")
+  let open-journal=m("target_journal",default:"jaacap")=="jaacap-open"
+  let selected=m("output",default:"auto")
+  let out=if selected=="auto"{if open-journal{"manuscript"}else{"complete"}}else{selected}
   let complete=out=="complete"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -53,6 +55,12 @@
       let c=if has(s("competing-interests")){s("competing-interests")}else if m("conflict_status")=="none"{[The authors report no biomedical financial interests or potential conflicts of interest.]}
       field([Disclosures],c)
       field([Presentation information],s("prior-presentation"))
+      if open-journal{
+        pair([Total manuscript word count],m("word_count"))
+        pair([Region of origin],m("region_of_origin"))
+        field([Statistical experts],s("statistical-experts"))
+        field([Author contributions],s("author-contributions"))
+      }
     }
     if meta.keywords_list.len()>0{pair([Key words],meta.keywords_list.join("; "))}
   }
@@ -63,6 +71,7 @@
       s("abstract")
       if has(s("abstract")){parbreak()}
       for (k,l) in rows{pair(l,s(k))}
+      if open-journal{pair([Trial registration],priv("trial-registration"))}
     }
     if meta.keywords_list.len()>0{pair([Key words],meta.keywords_list.join("; "))}
   }
@@ -73,8 +82,17 @@
   let body-content()={
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
-    let start=nodes.position(e=>e.func()==heading and e.depth==1 and e.body in ([Methods],[Materials and Methods],[Materials and methods]))
-    if start!=none{for (i,e) in nodes.enumerate(){e;if i==start{method-extra()}}}else{s("body");method-extra()}
+    let start=nodes.position(e=>e.func()==heading and e.depth==1 and (e.body in ([Methods],[Materials and Methods],[Materials and methods]) or (open-journal and e.body==[Method])))
+    if open-journal and start!=none{
+      let next=nodes.slice(start+1).position(e=>e.func()==heading and e.depth==1)
+      let stop=if next==none{nodes.len()}else{start+1+next}
+      for (i,e) in nodes.enumerate(){
+        e
+        if i==start{method-extra()}
+        if i==stop - 1{field([Use of AI in research],priv("ai-research"),level:2)}
+      }
+    }else if start!=none{for (i,e) in nodes.enumerate(){e;if i==start{method-extra()}}}
+    else{s("body");method-extra();if open-journal{field([Use of AI in research],priv("ai-research"),level:2)}}
     s("tables");s("figures")
   }
   let statements()={
@@ -82,7 +100,7 @@
       field([Funding],s("funding-blind"))
       field([Disclosures],s("competing-interests-blind"))
     }
-    heading(numbering:none)[Data sharing statement]
+    if not open-journal or has(priv("data-availability")){heading(numbering:none)[Data sharing statement]}
     if has(priv("data-availability")){priv("data-availability");parbreak()}
     field([Declaration of generative AI and AI-assisted technologies in the writing process],priv("ai-declaration"))
   }
@@ -163,6 +181,7 @@
   if out=="title"{title()}
   else if out=="graphical"{set page(width:13cm,height:5.2cm,margin:0pt,numbering:none);align(center+horizon,graph())}
   else if out=="cover"{heading(numbering:none)[Cover letter];if named{s("cover-letter")}}
+  else if out=="plain-summary"{field([Plain language summary],s("plain-language-summary"))}
   else if out=="response"{heading(numbering:none)[Response to reviewers];s("reviewer-response")}
   else if out in ("figures","tables","captions"){
     capture(body-content(),source-only:true)
@@ -190,9 +209,11 @@
       if has(s("graphical-abstract")){pagebreak(weak:true);heading(numbering:none)[Graphical abstract];graph()}
       if named{field([Cover letter],s("cover-letter"))}
       field([Response to reviewers],s("reviewer-response"))
+      if open-journal{field([Plain language summary],s("plain-language-summary"))}
     }else{
       if has(s("appendix")) or has(s("supplement")){[Supplementary material is supplied separately.];parbreak()}
       if has(s("graphical-abstract")){[Graphical abstract is supplied separately.];parbreak()}
+      if open-journal and has(s("plain-language-summary")){[Plain language summary is supplied separately.];parbreak()}
     }
   }
 }

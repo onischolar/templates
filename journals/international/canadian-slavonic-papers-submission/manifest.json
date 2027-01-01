@@ -1,0 +1,143 @@
+{
+  "id": "canadian-slavonic-papers-submission",
+  "name": {
+    "en": "Canadian Slavonic Papers / Revue canadienne des slavistes",
+    "zh": "Canadian Slavonic Papers 投稿稿"
+  },
+  "description": {
+    "en": "Canadian Slavonic Papers / Revue canadienne des slavistes English or French manuscripts with short Chicago footnotes, bibliography, and separate title page.",
+    "zh": "适用于Canadian Slavonic Papers英法文稿，Chicago短脚注、独立书目、匿名主稿及题名页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-CA",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-slavonic-papers-submission/citation.csl",
+  "reference": {
+    "label": "Canadian Slavonic Papers style guide",
+    "url": "https://slavists.ca/journal/submissions/style-guide/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图片"
+        }
+      },
+      "description": {
+        "en": "English or French, 5–6 keywords. Use initial short footnotes and bibliography; place figures/tables at the end.",
+        "zh": "英文或法文，5–6关键词；初投采用短脚注及书目，图表排文末。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

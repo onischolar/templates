@@ -5,8 +5,10 @@
   let slots = if meta.is_blind {slots + ("ai-disclosure": slots.at("ai-disclosure-blind", default: none))} else {slots}
   let en=meta.lang_code=="en"
   let m(k)=meta.at(k,default:"")
-  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
-  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
+  let local-extra=slots.at(if en{"abstract-en"}else{"abstract-zh"},default:none)
+  let primary-abstract=slots.at("abstract",default:none)
+  let both-local=primary-abstract not in (none,[],[ ],"") and local-extra not in (none,[],[ ],"") and primary-abstract!=local-extra
+  let s(k)=if k=="abstract" and primary-abstract in (none,[],[ ],""){local-extra}else{slots.at(k,default:none)}
   let has(c)=c not in (none,"",[])
   let authors=if meta.is_blind{()}else{meta.authors}
   let named=not meta.is_blind
@@ -78,7 +80,7 @@
   if has(s("abstract")){
     row(if en{[Abstract]}else{[摘　要]},f:face,size:12pt,weight:"bold",pos:center,sticky:true,above:10pt)
     row(s("abstract"),indent:if en{.2in}else{2em},ld:lead)
-    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。],f:zh-serif,ld:lead)}
+    if both-local{row(local-extra,indent:if en{.2in}else{2em},ld:lead)}
   }
   if meta.keywords_list.len()>0{row([#if en{[Keywords: ]}else{[關鍵字：]}#meta.keywords_list.join(if en{"; "}else{"、"})])}
   if not en{

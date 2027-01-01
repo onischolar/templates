@@ -29,6 +29,14 @@
   set table(align:left+top,inset:4pt)
   show table.cell:set par(first-line-indent:0pt,leading:15.6pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:right)
+  set footnote(numbering:"1")
+  show footnote:f=>if f.numbering!="1"{f}else{
+    counter("ejf-endnote").step()
+    context{
+      let n=counter("ejf-endnote").get().first()
+      [#super(link(label("ejf-endnote-"+str(n)),str(n)))#metadata((n:n,loc:f.location(),body:f.body))<ejf-endnote>]
+    }
+  }
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:4pt)
   show raw.where(block:true):oni-raw-block
@@ -77,7 +85,7 @@
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)
     heading(numbering:none)[References]
-    if available("bibliography"){render-bib(s("bibliography"),size:11.5pt,leading:1.7pt,entry-spacing:0pt,hanging-indent:.5in)}
+    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:0pt,hanging-indent:.5in)}
     else{s("bib_manual")}
   }
   let appendix() = {
@@ -104,7 +112,14 @@
       }
     }
   }
-  let endnotes()={sect("Notes","endnotes");if available("notes"){s("notes")}}
+  let endnotes()=context{
+    let rows=query(<ejf-endnote>).map(x=>x.value)
+    if rows.len()>0 or available("endnotes") or available("notes"){
+      pagebreak(weak:true);heading(numbering:none)[Notes]
+      for r in rows{[#block(width:100%,above:6pt,[#r.n. #r.body])#label("ejf-endnote-"+str(r.n))]}
+      s("endnotes");s("notes")
+    }
+  }
   let table-body(body)=context{
     let owner=here()
     let c=counter("ejf-table-note")
@@ -115,21 +130,21 @@
     }
     context for e in query(<ejf-note>).map(m=>m.value).filter(e=>e.owner==owner){block(width:100%,above:4pt,[#super(e.mark) #e.body])}
   }
-  show footnote.entry:e=>context{if not query(<ejf-note>).any(m=>m.value.loc==e.note.location()){e}}
-  let capture(body,source-only:false)={
+  show footnote.entry:e=>context{if not query(<ejf-note>).any(m=>m.value.loc==e.note.location()) and not query(<ejf-hidden-body-note>).any(m=>m.value==e.note.location()) and not query(<ejf-endnote>).any(m=>m.value.loc==e.note.location()){e}}
+  let capture(body,source-only:false,markers:true)={
     show figure:f=>context{
       if f.kind==image or f.kind==table{
         let p=oni-parts(f)
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement))<ejf-art>])
-        if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[#text("Insert ")#f.supplement #n#text(" here")]))}
+        if not source-only and markers{block(width:100%,above:6pt,below:6pt,align(center,[#text("Insert ")#f.supplement #n#text(" here")]))}
       }else if not source-only{f}
     }
-    show table:t=>{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table]))<ejf-art>]);if not source-only{block(align(center,[#text("Insert Table here")]))}}
+    show table:t=>pdf.artifact({[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table]))<ejf-art>];if not source-only and markers{block(align(center,[#text("Insert Table here")]))}})
     if source-only{
       set heading(outlined:false)
       show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
-      show footnote:none
+      show footnote:f=>{pdf.artifact([#metadata(f.location())<ejf-hidden-body-note>]);[]}
       show footnote.entry:none
       pdf.artifact(body)
     }else{body}
@@ -137,9 +152,9 @@
   let display-content()={body-with-ai();s("tables");s("figures")}
   let deferred(kind,captions:false,artwork:false)=context{
     let entries=query(<ejf-art>).map(m=>m.value).filter(r=>r.kind==kind)
-    if captions and entries.len()>0{heading(numbering:none)[Figure captions]}
+    if captions and entries.len()>0{if mode not in ("figures","tables","captions"){pagebreak(weak:true)};heading(numbering:none)[Figure captions]}
     for (i,r) in entries.enumerate(){
-      if (i==0 and mode not in ("figures","tables","captions")) or i>0{pagebreak(weak:true)}
+      if not captions and ((i==0 and mode not in ("figures","tables","captions")) or i>0){pagebreak(weak:true)}
       let cap=if r.n!=none{block(width:100%,sticky:true,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
       if kind==table{table-body(cap);table-body(r.body)}
       else if captions{cap}
@@ -164,21 +179,25 @@
   else if mode in ("figures","tables","captions"){
     capture(source(),source-only:true)
     deferred(if mode=="tables"{table}else{image},artwork:mode!="captions",captions:mode=="captions")
-  }else{
+  }else if mode=="appendix"{capture(appendix());deferred(table);deferred(image,artwork:true);endnotes()}else{
     title-block()
     if named{identity();word-count()}
-    if available("abstract"){block(width:100%,{set par(first-line-indent:0pt,leading:11.4pt,spacing:11.4pt);align(center,strong[Abstract]);s("abstract")});parbreak()}
+    if available("abstract"){block(width:100%,{set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt);align(center,strong[Abstract]);s("abstract")});parbreak()}
     if has(g("jel_codes")){block([#strong[JEL Classification:] #g("jel_codes")])}
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,[#emph[Keywords:] #meta.keywords_list.join("; ")])}
     if available("abstract") and available("body"){pagebreak(weak:true)}
-    display-content()
-    endnotes()
+    capture(body-with-ai());capture(s("tables"),markers:false);capture(s("figures"),markers:false)
     if named{sect("Acknowledgements","acknowledgements")}
     declarations()
     contributors()
     sect("AI declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})
     refs()
-    appendix()
+    if mode=="complete"{capture(appendix());deferred(table);deferred(image,artwork:true)}else{
+      if available("appendix"){block([Appendix is supplied separately.])}
+      if available("tables"){block([Tables are supplied separately.])}
+      if available("figures"){block([Figures are supplied separately.])}
+    }
+    endnotes()
     if mode=="complete"{sect("Supplementary material","supplement");sect("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
     else{
       

@@ -8,7 +8,8 @@
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
   let has(v)=v not in (none,"",[],[ ],())
-  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.").at(g("journal_layout",d:"emss"))
+  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.",ggd:"Groups Geom. Dyn.",jncg:"J. Noncommut. Geom.").at(g("journal_layout",d:"emss"))
+  let next=g("journal_layout",d:"emss") in ("ggd","jncg")
   let large=g("journal_layout",d:"emss") in ("cmh","qt","jfg","jca")
   let size=if large{10.46pt}else{9.96pt}
   let baseline=if large{13.95pt}else{12.95pt}
@@ -28,7 +29,7 @@
       grid(columns:(1fr,1fr),align:(left,right),if odd{short}else{str(p)},if odd{str(p)}else{shortnames})
     }
   })
-  set text(font:("TeX Gyre Termes",)+latin-serif,size:size,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set text(font:if next{latin-serif}else{("TeX Gyre Termes",)+latin-serif},size:size,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:1.5em,leading:baseline - size,spacing:baseline - size,justify:true)
   set heading(numbering:"1.1.")
   show heading:set text(size:size,weight:"bold")
@@ -55,10 +56,12 @@
         set text(size:small)
         set par(first-line-indent:0pt,justify:false,leading:2.5pt,spacing:2.5pt)
         strong(a.name)
-        if a.at("corresponding",default:false){[ (corresponding author)]}
+        let marked=authors.filter(x=>x.at("corresponding",default:false))
+        let fallback=authors.find(x=>has(x.at("email",default:"")))
+        if a.at("corresponding",default:false) or (next and marked.len()==0 and a==fallback){[ (corresponding author)]}
         parbreak()
         if units.len()>0{units.join("; ");parbreak()}
-        for k in ("address","present_address","email","orcid","note"){if has(a.at(k,default:"")){if k=="present_address"{[Present address: ]};a.at(k);parbreak()}}
+        for k in (if next{("department","location","city","country","address","present_address","email","orcid","note")}else{("address","present_address","email","orcid","note")}){if has(a.at(k,default:"")){if k=="present_address"{[Present address: ]};a.at(k);parbreak()}}
       })
     }
     if has(s("author-details")){s("author-details");parbreak()}

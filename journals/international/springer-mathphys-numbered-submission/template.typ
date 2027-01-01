@@ -14,8 +14,26 @@
   let named=not meta.is_blind
   let im=meta.at("target_journal",default:"cmp")=="inventiones"
   let archive=meta.at("target_journal",default:"cmp")=="archive"
+  let mp=meta.at("target_journal",default:"cmp")=="mp"
+  let nm=meta.at("target_journal",default:"cmp")=="nm"
+  let ptrf=meta.at("target_journal",default:"cmp")=="ptrf"
+  let target=meta.at("target_journal",default:"cmp")
+  let pot=target=="pot"
+  let cvpde=target=="cvpde"
+  let ma=target=="ma"
+  let jee=target=="jee"
+  let jga=target=="jga"
+  let bjma=target=="bjma"
+  let aam=target=="aam"
+  let jjiam=target=="jjiam"
+  let jgeo=target=="jgeo"
+  let rnt=target=="rnt"
+  let next=pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt
+  let portal-target=ptrf or pot or jga or jgeo
+  let extra=mp or nm or ptrf or next
+  let required-msc=mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt
   let mode=meta.at("document_part",default:"main")
-  let venue=if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
+  let venue=if next{("pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
   let authors=if named{meta.authors}else{()}
   let s(key)=slots.at(key,default:none)
   let has(v)=v not in (none,"",[],[ ])
@@ -33,7 +51,13 @@
       }).join(", "))
       for (i,u) in units.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
       for a in contacts{if a.at("email",default:"")!=""{[#a.name: #link("mailto:"+a.email,a.email)];parbreak()}}
-      for a in authors{if has(a.at("orcid",default:"")){[#a.name, ORCID: #a.orcid];parbreak()}}
+      for a in authors{
+        if next{
+          let fields=("department","location","address").map(k=>a.at(k,default:"")).filter(has).dedup()
+          if fields.len()>0{[#a.name: #fields.join(", ")];parbreak()}
+        }
+        if has(a.at("orcid",default:"")){[#a.name, ORCID: #a.orcid];parbreak()}
+      }
     }
   }
   let part(k,t)=if has(s(k)){heading(numbering:none,t);s(k)}
@@ -79,7 +103,7 @@
   show footnote.entry:set text(size:8pt)
   let lead=if meta.at("review_spacing",default:false){9pt}else{4pt}
   set page(paper:"a4",margin:(x:32mm,y:28mm),numbering:"1",number-align:bottom+center)
-  set text(font:latin-serif,size:11pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set text(font:latin-serif,size:if extra{10pt}else{11pt},lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:1em,all:false),leading:lead,spacing:lead,justify:true)
   set heading(numbering:"1.1")
   show heading:set text(size:11pt,weight:"bold")
@@ -95,20 +119,32 @@
     it
   }
   let title-info()={
+  if mp and mode in ("main","complete","title") and meta.at("mp_type",default:"article")=="short"{block(text(style:"italic")[Short Communication])}
   if has(meta.title){block(width:100%,below:16pt,sticky:true,align(center,text(size:16pt,weight:"bold",meta.title)))}
   {
     set par(first-line-indent:0pt,justify:false)
     name-line()
   }
-    if named{if has(s("source-note")){footnote(numbering:n=>"")[#s("source-note")]};if im or archive{part("acknowledgements",[Acknowledgements])};if archive{part("author-contributions",[Author contributions])}}else{if has(s("source-note-blind")){footnote(numbering:n=>"")[#s("source-note-blind")]}}
+    if named{if has(s("source-note")){footnote(numbering:n=>"")[#s("source-note")]};if mp and has(meta.at("prior_publication",default:"")){footnote(numbering:n=>"")[#meta.prior_publication]};if im or archive or (extra and not jee){part("acknowledgements",[Acknowledgements])};if archive{part("author-contributions",[Author contributions])}}else{if has(s("source-note-blind")){footnote(numbering:n=>"")[#s("source-note-blind")]}}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:5pt,hanging-indent:16pt)}else{s("bib_manual")}}
+  let arxiv()=if mp and named and has(meta.at("arxiv_link",default:"")){block([*arXiv:* #meta.arxiv_link])}else if rnt and named and has(meta.at("preprint_link",default:"")){block([*Preprint DOI or link:* #meta.preprint_link])}
+  let add-key=if named{"additional-material"}else{"additional-material-blind"}
+  let portal()={
+    heading(numbering:none)[Submission declaration information]
+    let ks=(("Author contributions","author-contributions"),("Competing interests","competing-interests"))
+    for (label,k) in ks{let key=if named or k=="competing-interests"{k}else{k+"-blind"};part(key,label)}
+  }
+  if mode=="cover"{title-info();arxiv();if named{part("cover-letter",[Cover letter])};return}
+  if mode=="additional"{title-info();block(venue);part(add-key,[Additional review material]);return}
+  if mode=="declarations"{title-info();portal();return}
   if mode=="title"{title-info();return}
-  if mode=="supplement"{title-info();block(venue);heading(numbering:none)[Supplementary information];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");part("supplementary-caption",[Supplementary material captions]);refs();return}
+  if mode=="supplement"{if extra{block(width:100%,text(size:16pt,weight:"bold",meta.title));name-line()}else{title-info()};block(venue);heading(numbering:none)[Supplementary information];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");part("supplementary-caption",[Supplementary material captions]);refs();return}
   title-info()
   part("abstract",[Abstract])
-  if has(meta.at("msc",default:"")){block(below:8pt,[*Mathematics Subject Classification:* #meta.msc])}
+  if has(meta.at("msc",default:"")) or required-msc{block(below:8pt,[*Mathematics Subject Classification:* #meta.at("msc",default:"")])}
   if meta.keywords_list.len()>0{block(below:8pt,[*Keywords:* #meta.keywords_list.join("; ")])}
+  if extra{counter(footnote).update(0)}
   let render-body()=oni-run-in-headings({
     let b=s("body")
     let items=if has(b){b.at("children",default:(b,))}else{()}
@@ -120,14 +156,14 @@
   },levels:(4,5))
   render-body()
   s("figures");s("tables")
-  if named and not im and not archive{part("acknowledgements",[Acknowledgements])}
+  if named and not im and not archive and not extra{part("acknowledgements",[Acknowledgements])}
   part("notes",[Additional notes])
   if has(s("body")) or has(s("abstract")){
     heading(numbering:none)[Statements and Declarations]
     let decls=(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))
     for (title,k) in decls{
       let key=if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"}
-      if (not (archive and named and k=="author-contributions")) and (has(s(key)) or k=="competing-interests" or (not im and k=="data-availability")){heading(level:2,numbering:none,title);s(key);parbreak()}
+      if (not (archive and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not im and not nm and not bjma and k=="data-availability") or (mp and k=="materials-availability")){heading(level:2,numbering:none,title);s(key);parbreak()}
     }
   }
   if has(s("appendix")){
@@ -136,8 +172,22 @@
     set math.equation(numbering:n=>numbering("(A.1)",calc.max(1,counter(heading).get().first(default:0)),n))
     oni-run-in-headings(s("appendix"),levels:(4,5))
   }
+  if jee and named{part("acknowledgements",[Acknowledgements])}
   refs()
+  if portal-target and (has(s("competing-interests")) or has(s(if named{"author-contributions"}else{"author-contributions-blind"}))){
+    if mode=="complete"{portal()}else{block([Author contributions and competing interests are supplied through the submission system.])}
+  }
+  if (mp or rnt) and named and ((mp and has(meta.at("arxiv_link",default:""))) or (rnt and has(meta.at("preprint_link",default:""))) or has(s("cover-letter"))){
+    if mode=="complete"{arxiv();part("cover-letter",[Cover letter])}else{block(if rnt{[Preprint information and cover letter are supplied separately.]}else{[The arXiv link and cover letter accompany the submission separately.]})}
+  }else if named and has(s("cover-letter")){if mode=="complete"{part("cover-letter",[Cover letter])}else{block([The cover letter accompanies the submission separately.])}}
+  if has(s(add-key)){if mode=="complete"{part(add-key,[Additional review material])}else{block([Additional review material is supplied separately.])}}
   part("figure-legends",[Figure legends]);part("table-legends",[Table legends])
-  part("supplementary-caption",[Supplementary material captions])
-  if has(s("supplement")){if mode=="complete"{part("supplement",[Supplementary information])}else{block([Supplementary information is supplied separately.])}}
+  if not extra or mode!="complete" or not has(s("supplement")){part("supplementary-caption",[Supplementary material captions])}
+  if has(s("supplement")){if mode=="complete"{if extra{
+    pagebreak(weak:true)
+    block(width:100%,text(size:16pt,weight:"bold",meta.title));name-line();block(venue);heading(numbering:none)[Supplementary information]
+    set figure(numbering:"S1");set math.equation(numbering:"(S1)")
+    counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+    s("supplement");part("supplementary-caption",[Supplementary material captions])
+  }else{part("supplement",[Supplementary information])}}else{block([Supplementary information is supplied separately.])}}
 }

@@ -1,0 +1,145 @@
+{
+  "id": "plateau-science-research-cn-submission",
+  "name": {
+    "zh": "《高原科学研究》投稿稿",
+    "en": "Plateau Science Research Submission"
+  },
+  "description": {
+    "zh": "《高原科学研究》普通学术投稿稿，中英题摘及图表题注，顺序编码文献，文末作者简介、基金及联系资料。",
+    "en": "Plateau Science Research ordinary submissions, bilingual metadata and artwork captions/notes, numeric references and author details at end."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《高原科学研究》2026年官方投稿须知",
+    "url": "https://xzzk.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写真实对应英文题名。",
+        "en": "Provide the corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "实际基金名称与编号，文稿末尾。",
+        "en": "Actual fund name and grant number, printed at end of manuscript."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "实际姓名、性别、民族、籍贯、单位、职称、学位及主要研究方向；文末。",
+        "en": "Actual name, gender, ethnicity, hometown, affiliation, position, degree and interests; at end."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "实际姓名、性别、民族、籍贯、单位、职称、学位及主要研究方向；文末。",
+        "en": "Actual name, gender, ethnicity, hometown, affiliation, position, degree and interests; at end."
+      },
+      "default": ""
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯联系地址与电话",
+        "en": "Contact address and phone"
+      },
+      "description": {
+        "zh": "真实联系人的姓名、单位、详细联系地址、电话、邮箱及邮编；文末。",
+        "en": "Actual contact name, institution, postal address, phone, email and postal code; at end."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

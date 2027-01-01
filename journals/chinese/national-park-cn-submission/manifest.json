@@ -1,0 +1,188 @@
+{
+  "id": "national-park-cn-submission",
+  "name": {
+    "zh": "《国家公园（中英文）》中文投稿稿",
+    "en": "National Park Chinese Submission"
+  },
+  "description": {
+    "zh": "《国家公园（中英文）》普通研究、综述投稿稿，五号宋1.5倍、全文连续行号、中英题摘及图表。",
+    "en": "National Park ordinary research and reviews: 10.5 pt, 1.5 spacing, continuous line numbers, bilingual metadata and artwork."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/national-park-cn-submission/references.csl",
+  "reference": {
+    "label": "《国家公园（中英文）》2026年官方投稿须知",
+    "url": "https://gjgy.xml-journal.net/fileGJGY/news/gjgy/107e1cee-8852-4da9-9b90-c8ecf0f445a2.docx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "题名宜≤20个汉字；填真实对应英文题名。",
+        "en": "Chinese title preferably ≤20 characters; furnish the corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究≤8版≥30文献，英文摘要≥500词；综述≤10版≥50文献，学生署名受限。",
+        "en": "Research ≤8 pages, ≥30 refs, English abstract ≥500 words; review ≤10 pages, ≥50 refs. Student authorship restrictions apply."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "真实姓名、出生年、性别、籍贯、学历、职称、研究方向及邮箱。",
+        "en": "Actual name, birth year, gender, hometown, education, title, research interests and email."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "据实填写出生年、职称、研究方向等；不填写虚构内容。",
+        "en": "Provide only true corresponding author details, such as birth year, position and interests."
+      },
+      "default": ""
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯联系地址与电话",
+        "en": "Contact address and phone"
+      },
+      "description": {
+        "zh": "作者实际通信地址和电话。",
+        "en": "Actual author contact address and telephone."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿全文必须有行号；仅非投稿预览时关闭。",
+        "en": "Required for submissions; disable only for non-submission previews."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure",
+      "data-availability"
+    ]
+  }
+}

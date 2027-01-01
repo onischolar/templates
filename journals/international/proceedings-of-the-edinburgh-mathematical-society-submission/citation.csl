@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="expanded">
+ <info><title>Proceedings of the Edinburgh Mathematical Society</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proceedings-of-the-edinburgh-mathematical-society-submission/citation.csl</id><link href="https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/information/author-instructions/preparing-your-materials" rel="documentation"/><category citation-format="numeric"/><updated>2027-01-01T00:00:00+00:00</updated></info>
+ <locale><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
+ <locale xml:lang="en-US"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
+ <locale xml:lang="en-GB"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="sort-author"><names variable="author"><name name-as-sort-order="all" initialize-with=". "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+ <macro name="editor"><names variable="editor"><label form="short" suffix=" "/><name initialize-with=". " and="text" delimiter=", "/></names></macro>
+ <macro name="doi"><choose><if variable="DOI"><group delimiter=", "><text variable="DOI" prefix="https://doi.org/"/></group></if><else><text variable="URL"/></else></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=","><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography second-field-align="flush"><sort><key macro="sort-author"/><key variable="issued"/><key variable="title"/></sort><layout suffix="."><text variable="citation-number" suffix=". "/><group delimiter=", "><text macro="author"/><choose>
+ <if type="article-journal"><text variable="title"/><group delimiter=" "><text variable="container-title" form="short" font-style="italic"/><group><text variable="volume" font-weight="bold"/><text variable="issue" prefix="(" suffix=")"/></group><text macro="year" prefix="(" suffix=")"/></group><text variable="page"/></if>
+ <else-if type="book"><group delimiter=" "><text variable="title" font-style="italic"/><group delimiter=", " prefix="(" suffix=")"><text macro="publisher"/><text macro="year"/></group></group></else-if>
+ <else-if type="chapter paper-conference" match="any"><text variable="title"/><group delimiter=" " prefix="in: "><choose><if variable="container-title"><text variable="container-title" font-style="italic"/></if><else><text variable="event" font-style="italic"/></else></choose><text macro="editor" prefix="(" suffix=")"/><text variable="volume"/><group delimiter=", " prefix="(" suffix=")"><text macro="publisher"/><text macro="year"/></group></group><text variable="page"/></else-if>
+ <else-if type="thesis"><text variable="title" font-style="italic"/><text variable="genre"/><text macro="publisher"/><text macro="year"/></else-if>
+ <else><text variable="title"/><text variable="container-title"/><text macro="publisher"/><text macro="year"/><text variable="page"/></else>
+ </choose><text macro="doi"/></group></layout></bibliography>
+</style>

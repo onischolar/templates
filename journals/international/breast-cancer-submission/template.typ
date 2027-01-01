@@ -180,14 +180,17 @@
   }
   if present("body"){pagebreak(weak:true);counter(footnote).update(0)}
   capture(body(),tables:true,images:true)
-  section(tr("Ethics approval","Approbation éthique"),if named{"ethics"}else{"ethics-blind"})
-  section(tr("Patient consent","Consentement du patient"),if named{"consent"}else{"consent-blind"})
   section(tr("AI use declaration","Déclaration d’utilisation de l’IA"),if named{"ai-declaration"}else{"ai-declaration-blind"})
   section(tr("Data availability","Disponibilité des données"),if named{"data-availability"}else{"data-availability-blind"})
   section("Additional notes","notes")
-  if named and (present("acknowledgements") or present("funding")){pagebreak(weak:true);section("Acknowledgments","acknowledgements");section("Funding","funding")}
-  if present("body") or present("conflicts"){heading(numbering:none)[Conflict of interest];s(if named{"conflicts"}else{"conflicts-blind"})}
-  section("Consent for publication",if named{"consent-publication"}else{"consent-publication-blind"})
+  if named and (present("acknowledgements") or present("funding")){pagebreak(weak:true);section("Acknowledgments","acknowledgements")}
+  heading(numbering:none,tr("Compliance with Ethical Standards","Conformité aux normes éthiques"))
+  let compliance(t,k)=if present(k){heading(level:2,numbering:none,t);s(k);parbreak()}
+  if named{compliance("Funding","funding")}
+  compliance(tr("Ethics approval","Approbation éthique"),if named{"ethics"}else{"ethics-blind"})
+  compliance(tr("Patient consent","Consentement du patient"),if named{"consent"}else{"consent-blind"})
+  if present("body") or present("conflicts"){heading(level:2,numbering:none)[Conflict of interest];s(if named{"conflicts"}else{"conflicts-blind"})}
+  compliance("Consent for publication",if named{"consent-publication"}else{"consent-publication-blind"})
   if named{section("Author contributions","author-contributions")}
   if present("bibliography") or present("bib_manual"){pagebreak(weak:true);refs()}
   context if query(<submission-art>).any(m=>m.value.kind==image) or present("figure-legends"){pagebreak(weak:true)}

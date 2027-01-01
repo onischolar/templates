@@ -1,0 +1,140 @@
+{
+  "id": "campbell-systematic-reviews-methods-submission",
+  "name": {
+    "zh": "《Campbell Systematic Reviews》方法论文投稿",
+    "en": "Campbell Systematic Reviews Methods Research Paper"
+  },
+  "description": {
+    "zh": "Campbell Systematic Reviews 可直接投稿的方法论文，3500词、APA体例，保留作者实填声明与文内图表。",
+    "en": "Campbell Systematic Reviews Methods Research Paper, 3,500 words, APA references, actual declarations and inline figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Campbell Systematic Reviews official submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/cam"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "主稿不设摘要；若已填摘要，完整预览保留，附加材料另导。",
+        "en": "The main manuscript has no abstract. Complete preview retains any supplied abstract; export supporting material separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者实际机构邮寄地址。",
+        "en": "Actual institutional mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "方法论文正文限3500词，填写作者实际字数。",
+        "en": "Methods Research Paper limit: 3,500 words. Enter your actual word count."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "competing-interests",
+      "data-availability",
+      "consent-participate",
+      "consent-publication",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

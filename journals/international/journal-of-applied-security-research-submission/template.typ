@@ -7,16 +7,17 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
+  let line-lead=if g("line_spacing",d:"one-and-half")=="single"{1.8pt}else{8.7pt}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   set document(title:g("title"),author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right,header:context{[#if has(g("short_title")){text(size:12pt,g("short_title"))}#h(1fr)#counter(page).display("1")]})
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:36pt,all:false),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:36pt,all:false),leading:line-lead,spacing:line-lead,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:18pt,below:8pt,sticky:true)
-  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,leading:line-lead,spacing:line-lead)
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"bold",style:"italic")
   show heading.where(level:1):set align(center)
@@ -27,10 +28,10 @@
   set figure.caption(separator:[: ])
   show figure.where(kind:table):set figure.caption(position:top)
   set table(align:left+top,inset:4pt)
-  show table.cell:set par(first-line-indent:0pt,leading:12pt,spacing:4pt)
+  show table.cell:set par(first-line-indent:0pt,leading:line-lead,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set text(size:12pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:12pt,spacing:4pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:line-lead,spacing:4pt)
   show raw.where(block:true):oni-raw-block
   let sect(label,key)=if available(key){heading(numbering:none,label);s(key);parbreak()}
   let title-block(t:g("title"))=if has(t){block(width:100%,below:12pt,sticky:true,align(center,text(size:12pt,weight:"bold",t)))}
@@ -77,7 +78,7 @@
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)
     heading(numbering:none)[References]
-    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt,hanging-indent:.5in)}
+    if available("bibliography"){render-bib(s("bibliography"),size:12pt,leading:line-lead,entry-spacing:line-lead,hanging-indent:.5in)}
     else{s("bib_manual")}
   }
   let appendix() = {

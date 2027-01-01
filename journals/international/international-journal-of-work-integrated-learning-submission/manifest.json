@@ -1,0 +1,165 @@
+{
+  "id": "international-journal-of-work-integrated-learning-submission",
+  "name": {
+    "zh": "《International Journal of Work-Integrated Learning》投稿",
+    "en": "International Journal of Work-Integrated Learning Submission"
+  },
+  "description": {
+    "zh": "IJWIL 普通研究或专题讨论，4500–6500词、150词摘要，APA7，双匿名，文内图表。",
+    "en": "IJWIL research and topical discussion, 4,500–6,500 words, 150-word abstract, APA 7, double-anonymous review, inline figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IJWIL 2026 official styles",
+    "url": "https://www.ijwil.org/assets/IJWIL_Styles_2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "匿名主稿请开匿名；附录若已填写保持，提交前须获编辑同意。",
+        "en": "Enable anonymity for submission. Any supplied appendix is retained; obtain editorial permission before submission."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "4500–6500词，不计摘要、文献和附录。",
+        "en": "4,500–6,500 words excluding abstract, references and appendices."
+      },
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "GenAI use"
+      },
+      "options": [
+        "unspecified",
+        "used",
+        "not-used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "used": {
+          "zh": "已使用，填写声明",
+          "en": "Used; supply disclosure"
+        },
+        "not-used": {
+          "zh": "确认未使用",
+          "en": "Confirm not used"
+        }
+      },
+      "default": "unspecified",
+      "description": {
+        "zh": "按实选择；未填写不会代为声明未使用。",
+        "en": "Confirm your actual choice; leaving it blank does not declare non-use."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "可选短标题，无冒号且一行；编辑部最终确定。",
+        "en": "Optional brief running title, without a colon and within one line; editors finalize it."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "discussion"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research publication"
+        },
+        "discussion": {
+          "zh": "专题讨论",
+          "en": "Topical discussion"
+        }
+      },
+      "default": "research",
+      "description": {
+        "zh": "普通研究或专题讨论，遵循本刊对应内容要求。",
+        "en": "Ordinary research or topical discussion; follow the relevant journal requirements."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics-statement",
+      "competing-interests",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

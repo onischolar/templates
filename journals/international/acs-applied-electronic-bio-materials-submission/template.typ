@@ -223,8 +223,8 @@
   }
   refs()
   if mode=="main" {
-    if has(s("supporting-information")){notice([Supporting information: Not included in this submission — export Document output → Supporting information.])}
-    if has(s("review-only")){notice([Review-only information: Not included in this submission — export Document output → Review-only information.])}
+    if has(s("supporting-information")){notice([Supporting information is submitted separately.])}
+    if has(s("review-only")){notice([Information for review only is submitted separately.])}
   }
   if has(s("toc-graphic")){
     heading(numbering:none)[TOC Graphic]

@@ -1,0 +1,154 @@
+{
+  "id": "research-evaluation-submission",
+  "name": {
+    "zh": "《Research Evaluation》投稿稿",
+    "en": "Research Evaluation Submission"
+  },
+  "description": {
+    "zh": "《Research Evaluation》普通投稿，8000–10000词、摘要250词以内，独立题页、附录补材、Oxford HUMSOC引文。",
+    "en": "Research Evaluation, 8,000–10,000 words, abstract ≤250, separate title page and supplement; Oxford HUMSOC references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/research-evaluation-submission/references.csl",
+  "reference": {
+    "label": "Research Evaluation official author guidelines",
+    "url": "https://academic.oup.com/rev/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "在线补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "匿名独立控制署名；图表自动定位，附录与补材分别导出。",
+        "en": "Anonymity independently controls identities. Tables are placed on separate pages; appendices and supplements export separately."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "正文、图表、文献和致谢总词数，不计摘要。",
+        "en": "Total words including text, tables, figures, references and acknowledgements, excluding abstract."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定通讯作者实际完整机构通讯地址。",
+        "en": "Actual full corresponding author address."
+      },
+      "default": ""
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职位",
+        "en": "Present positions"
+      },
+      "description": {
+        "zh": "作者现职及联系资料，印于星号作者脚注。",
+        "en": "Current author positions and contact details, printed as the starred author note."
+      },
+      "default": ""
+    },
+    "joint_first_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Joint first authors"
+      },
+      "description": {
+        "zh": "只填写作者确认的共同第一作者说明。",
+        "en": "Enter the confirmed joint first author statement only."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_positions",
+      "joint_first_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "city-planning-review-cn-submission",
+  "name": {
+    "zh": "《城市规划》投稿稿",
+    "en": "City Planning Review Submission"
+  },
+  "description": {
+    "zh": "《城市规划》普通论文。正文≤8000字、中文标题≤20字、摘要≤300字、关键词3–8；匿名主稿与作者信息页。",
+    "en": "City Planning Review ordinary papers: body ≤8,000 characters, title ≤20, abstract ≤300, 3–8 keywords; separate author sheet."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/city-planning-review-cn-submission/references.csl",
+  "reference": {
+    "label": "《城市规划》官方撰稿须知",
+    "url": "https://csgh.cbpt.cnki.net/EditorE2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、学位、单位、职务职称、通讯地址及邮编、电话、邮箱；作者页另导。",
+        "en": "Actual name, birth year, gender, degree, institution, role/title, postal address, telephone and email; submit author sheet."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者联系电话或电子邮箱，置于文末。",
+        "en": "Author telephone or email, at the end of the manuscript."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "有明确标识时填写。",
+        "en": "Enter the identifier if known."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "匿名开关独立；作者资料、基金、致谢另在作者页。正式稿Word另备。",
+        "en": "Anonymity is independent. Author sheet contains identities, funding and acknowledgments. Word submission required."
+      },
+      "options": [
+        "main",
+        "complete",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文参考文献补充",
+        "en": "English reference translations"
+      },
+      "description": {
+        "zh": "仅补无原生英文译录的中文文献：每行引用键=完整英文条目；自行翻译请注明。",
+        "en": "For Chinese sources lacking an automatic translation, one citation key=full English entry per line; label self-translations."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -59,18 +59,25 @@
     
     let key=if named{"conflicts"}else{"conflicts-blind"}
     sect("Author contributions",if named{"author-contributions"}else{"author-contributions-blind"});sect("Preregistration",if named{"preregistration"}else{"preregistration-blind"});if available(key){sect("Disclosure statement",key)}
-    for (label,k) in (("Ethics","ethics"),("Data availability statement","data-availability")){sect(label,if named{k}else{k+"-blind"})}
+    sect("Data availability statement",if named{"data-availability"}else{"data-availability-blind"})
+  }
+  let label-text(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(label-text).join("")}else if x.has("body"){label-text(x.body)}else{""}
   }
   let body-with-ai()={
     let b=s("body")
-    let key=if named{"ai-methods"}else{"ai-methods-blind"}
-    if not available(key){return b}
-    let raw=b
-    let bits=if has(raw){raw.at("children",default:(raw,))}else{()}
-    let method=bits.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods],[Methodology]))
-    let stop=if method==none{none}else{range(method+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).at("depth",default:1)==1)}
-    if stop==none{bits.join();heading(level:if method==none{1}else{2},numbering:none)[Use of generative AI];s(key);parbreak()}
-    else{bits.slice(0,stop).join();heading(level:2,numbering:none)[Use of generative AI];s(key);parbreak();bits.slice(stop).join()}
+    let ai=if named{"ai-methods"}else{"ai-methods-blind"}
+    let ethics=if named{"ethics"}else{"ethics-blind"}
+    if not available(ai) and not available(ethics){return b}
+    let bits=if has(b){b.at("children",default:(b,))}else{()}
+    let method=bits.position(x=>x.func()==heading and label-text(x.body).match(regex("(?i)(methods?|methodology)"))!=none)
+    let depth=if method==none{0}else{bits.at(method).at("depth",default:1)}
+    let stop=if method==none{none}else{range(method+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).at("depth",default:1)<=depth)}
+    let extras()={
+      if available(ethics){heading(level:depth+1,numbering:none)[Ethics];s(ethics);parbreak()}
+      if available(ai){heading(level:depth+1,numbering:none)[Use of generative AI];s(ai);parbreak()}
+    }
+    if stop==none{bits.join();extras()}else{bits.slice(0,stop).join();extras();bits.slice(stop).join()}
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)
@@ -112,21 +119,21 @@
     }
     context for e in query(<cje-note>).map(m=>m.value).filter(e=>e.owner==owner){block(width:100%,above:4pt,[#super(e.mark) #e.body])}
   }
-  show footnote.entry:e=>context{if not query(<cje-note>).any(m=>m.value.loc==e.note.location()){e}}
-  let capture(body,source-only:false)={
+  show footnote.entry:e=>context{if not query(<cje-note>).any(m=>m.value.loc==e.note.location()) and not query(<cje-hidden-body-note>).any(m=>m.value==e.note.location()){e}}
+  let capture(body,source-only:false,markers:true)={
     show figure:f=>context{
       if f.kind==image or f.kind==table{
         let p=oni-parts(f)
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement))<cje-art>])
-        if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[#text("<Insert ")#f.supplement #n#text(">")]))}
+        if not source-only and markers{block(width:100%,above:6pt,below:6pt,align(center,[#text("<Insert ")#f.supplement #n#text(">")]))}
       }else if not source-only{f}
     }
-    show table:t=>{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table]))<cje-art>]);if not source-only{block(align(center,[#text("<Insert Table>")]))}}
+    show table:t=>pdf.artifact({[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:[],supplement:[Table]))<cje-art>];if not source-only and markers{block(align(center,[#text("<Insert Table>")]))}})
     if source-only{
       set heading(outlined:false)
       show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
-      show footnote:none
+      show footnote:f=>{pdf.artifact([#metadata(f.location())<cje-hidden-body-note>]);[]}
       show footnote.entry:none
       pdf.artifact(body)
     }else{body}
@@ -134,14 +141,14 @@
   let display-content()={body-with-ai();s("tables");s("figures")}
   let deferred(kind,captions:false,artwork:false)=context{
     let entries=query(<cje-art>).map(m=>m.value).filter(r=>r.kind==kind)
-    if captions and entries.len()>0{heading(numbering:none)[Figure captions]}
+    if captions and entries.len()>0{if mode not in ("figures","tables","captions"){pagebreak(weak:true)};heading(numbering:none)[Figure captions]}
     for (i,r) in entries.enumerate(){
-      if (i==0 and mode not in ("figures","tables","captions")) or i>0{pagebreak(weak:true)}
+      if not captions and ((i==0 and mode not in ("figures","tables","captions")) or i>0){pagebreak(weak:true)}
       let cap=if r.n!=none{block(width:100%,sticky:true,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
       if kind==table{table-body(cap);table-body(r.body)}
       else if captions{cap}
-      else if artwork{oni-figure(r.body,kind:image,caption:none);cap}
-      if kind==table or captions or artwork{
+      else if artwork{oni-figure(r.body,kind:image,caption:none);if mode=="complete"{if r.n!=none{block([#r.supplement #r.n])}}else{cap}}
+      if kind==table or captions or (artwork and mode!="complete"){
         if r.translated!=none{block(r.translated)}
         if r.note!=none{block(r.note)}
         r.footnotes
@@ -166,14 +173,19 @@
     title-block()
     if available("abstract"){heading(numbering:none)[Abstract];s("abstract");parbreak()}
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
-    display-content()
+    capture(body-with-ai())
+    capture(s("tables"),markers:false)
+    capture(s("figures"),markers:false)
     if named{sect("Acknowledgements","acknowledgements")}
     declarations()
     if named{sect("Funding","funding")}
     sect("AI declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})
     contributors()
     refs()
-    appendix()
+    capture(appendix())
+    deferred(table)
+    if mode=="complete"{deferred(image,artwork:true)}
+    deferred(image,captions:true)
     if mode=="complete"{sect("Supplementary material","supplement");sect("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
     else{
       

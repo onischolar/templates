@@ -188,7 +188,7 @@
     title-block();block([Interventions — Supplementary material]);identity(bio:false)
     set figure(numbering:"S1")
     set math.equation(numbering:"(S1)")
-    s("supplement");endnotes();refs()
+    s("supplement");refs();endnotes()
   }
   else if mode in ("figures","tables","captions"){
     capture(source(),source-only:true)
@@ -203,8 +203,8 @@
     if named{sect("Acknowledgements","acknowledgements")}
     declarations()
     sect("AI statement",if named{"ai-declaration"}else{"ai-declaration-blind"})
-    endnotes()
     refs()
+    endnotes()
     if end-art{capture(appendix());deferred(table);if mode=="complete"{deferred(image,artwork:true)}else{deferred(image,captions:true)}}else{appendix()}
     if mode=="complete"{sect("Supplementary material","supplement");sect("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
     else{

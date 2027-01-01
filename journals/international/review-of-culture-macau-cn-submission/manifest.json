@@ -11,8 +11,8 @@
   "category": "journal",
   "class": "article",
   "lang": "zh-TW",
-  "requires": "0.18.4",
-  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1.csl",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-culture-macau-cn-submission/references.csl",
   "reference": {
     "label": "2026年11月11日正式稿約與2022年10月修訂中文版體例",
     "url": "https://edocs.icm.gov.mo/RC/styleC.pdf?v=202302"
@@ -56,10 +56,14 @@
         "zh": "稿件類型",
         "en": "Manuscript type"
       },
-      "description": "投稿時可分開匯出匿名正文及作者資料。",
+      "description": {
+        "zh": "匯出投稿正文、作者資料或獨立圖題及來源。原圖由作者另交。",
+        "en": "Export the manuscript, author details, or separate figure titles and sources. Submit original images separately."
+      },
       "options": [
         "manuscript",
-        "author-info"
+        "author-info",
+        "figure-captions"
       ],
       "optionLabels": {
         "manuscript": {
@@ -69,6 +73,10 @@
         "author-info": {
           "zh": "作者資料",
           "en": "Author information"
+        },
+        "figure-captions": {
+          "zh": "圖題及來源",
+          "en": "Figure titles and sources"
         }
       },
       "default": "manuscript",

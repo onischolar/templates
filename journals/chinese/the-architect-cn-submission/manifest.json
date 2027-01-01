@@ -1,0 +1,138 @@
+{
+  "id": "the-architect-cn-submission",
+  "name": {
+    "zh": "《建筑师》投稿稿",
+    "en": "The Architect Submission"
+  },
+  "description": {
+    "zh": "《建筑师》普通匿名稿；小四宋单倍、中英摘要、正文插图及独立尾注。期刊要求Word，导出为核对PDF。",
+    "en": "The Architect anonymous submission preview: 12pt Song, single spacing, bilingual abstracts, inline artwork and separate endnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/the-architect-cn-submission/references.csl",
+  "reference": {
+    "label": "《建筑师》编辑部官方投稿须知",
+    "url": "https://jzss.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、单位、职称、学历及识别资料；实际资料另填投稿系统。",
+        "en": "Actual author names, affiliations, titles, degrees and identifiers; provide these in the submission portal."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者联系电话或电子邮箱，置于文末。",
+        "en": "Author telephone or email, at the end of the manuscript."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "投稿需匿名正文；个人资料在投稿系统填。完整稿和作者资料仅供核对。",
+        "en": "Submit blind manuscript and enter actual author information in the portal. Complete proof and author sheet are for review."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "author-info": {
+          "zh": "作者资料",
+          "en": "Author information"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "figure-sources",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

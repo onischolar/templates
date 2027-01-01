@@ -50,17 +50,17 @@
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
   show: oni-figures
   let m(k)=meta.at(k,default:"")
-  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
-  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
+  let s(k)=slots.at(k,default:none)
   let has(c)=c not in (none,"",[])
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
+  let name(a)=if en and has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let face=if en{latin-serif}else{zh-kai}
-  let lead=if en{12pt}else{7pt}
+  let lead=if en{15.6pt}else{7pt}
   let tokens(c)=if has(c){str(c).split().filter(has)}else{()}
   let old=tokens(m("traditional_keys"))
   let sort-keys=tokens(m("order_keys"))
-  set document(title:meta.title,author:au.map(a=>a.name))
+  set document(title:meta.title,author:au.map(name))
   set page(paper:"a4",margin:28mm,numbering:"–1–",number-align:bottom+center,header:context{
     if counter(page).get().first()>1{
       set text(font:if en{latin-serif}else{zh-kai},size:9pt)
@@ -83,7 +83,7 @@
   }
   let who={
     for a in au{
-      for u in a.at("affiliation_list",default:()){if has(u.name){[#a.name　#u.name];linebreak()}}
+      for u in a.at("affiliation_list",default:()){if has(u.name){[#name(a)　#u.name];linebreak()}}
       if has(a.at("email",default:"")){[E-mail: #a.email];linebreak()}
     }
     if has(m("author_bio")){m("author_bio");linebreak()}
@@ -97,10 +97,13 @@
     if en{str(local)}else if local<=50{numbering("①",local)}else{str(local)}
   })
   row(meta.title,size:if en{18pt}else{21pt},weight:if en{"bold"}else{"regular"},pos:center,above:28pt,below:28pt,sticky:true)
-  if au.len()>0{row([#au.map(a=>a.name).join(if en{", "}else{"　"})#if star{footnote(numbering:"*",who)}],size:15pt,pos:center,above:12pt,below:20pt,sticky:true)}
-  if has(s("abstract")){
-    row([#strong(if en{[Abstract: ]}else{[【摘要】]})#s("abstract")],font:if en{latin-serif}else{zh-serif},size:if en{12pt}else{10.5pt},above:10pt)
-    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。],size:10.5pt)}
+  if au.len()>0{row([#au.map(name).join(if en{", "}else{"　"})#if star{footnote(numbering:"*",who)}],size:15pt,pos:center,above:12pt,below:20pt,sticky:true)}
+  let same-language=s(if en{"abstract-en"}else{"abstract-zh"})
+  if has(s("abstract")) or has(same-language){
+    row([#strong(if en{[Abstract: ]}else{[【摘要】]})#if has(s("abstract")){s("abstract")}else{same-language}],font:if en{latin-serif}else{zh-serif},size:if en{12pt}else{10.5pt},above:10pt)
+    if has(s("abstract")) and has(same-language) and s("abstract")!=same-language{
+      row(same-language,font:if en{latin-serif}else{zh-serif},size:if en{12pt}else{10.5pt})
+    }
   }
   if meta.keywords_list.len()>0{row([#strong(if en{[Keywords: ]}else{[關鍵詞：]})#meta.keywords_list.join(if en{", "}else{"、"})],font:if en{latin-serif}else{zh-serif},size:10.5pt,below:18pt)}
   let fmt(..v)={
@@ -116,7 +119,7 @@
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,above:12pt,below:12pt,sticky:true)
   show quote.where(block:true):it=>block(width:100%,inset:(left:2em),above:8pt,below:8pt,{
-    set text(font:face,size:11pt)
+    set text(font:face,size:11.5pt)
     set par(first-line-indent:0pt,leading:lead,spacing:lead)
     it.body
   })
@@ -141,7 +144,12 @@
   if has(s("appendix")){render-appendix(s("appendix"), appendix-label: if en{"Appendix"}else{"附錄"})}
   if has(s("notes")){s("notes")}
   let entries=s("bib_entries")
-  let all=if entries==none{()}else{entries.map(e=>{let copy=e;copy.insert("label",none);copy})}
+  let all=if entries==none{()}else{entries.map(e=>{
+    let copy=e
+    if e.label!=none{copy.insert("body",[#e.label#linebreak()#h(2em)#e.body])}
+    copy.insert("label",none)
+    copy
+  })}
   let manual=s("bib_manual")
   let is-old(e)=e.type=="classic" or e.key in old or e.id in old
   let is-web(e)=e.type in ("webpage","post","post-weblog")
@@ -163,9 +171,7 @@
     pagebreak(weak:true)
     row(if en{[Bibliography]}else{[引用書目]},size:15pt,weight:if en{"bold"}else{"regular"},sticky:true)
     if has(manual){row(manual,size:11pt)}
-    if slots.bib_entries.any(e=>e.label!=none){
-      {set text(font:face,size:11pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
-    }else{
+    {
       bib-group(if en{[Primary Sources]}else{[傳統文獻]},ancient)
       if modern.len()>0{
         row(if en{[Secondary Studies]}else{[近人論著]},weight:"bold",sticky:true)

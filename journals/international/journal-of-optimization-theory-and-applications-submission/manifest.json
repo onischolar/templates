@@ -1,0 +1,164 @@
+{
+  "id": "journal-of-optimization-theory-and-applications-submission",
+  "name": {
+    "en": "Journal of Optimization Theory and Applications",
+    "zh": "最优化理论与应用期刊投稿稿"
+  },
+  "description": {
+    "en": "Single-column submission manuscripts for the Journal of Optimization Theory and Applications.",
+    "zh": "适用于《最优化理论与应用期刊》的单栏投稿论文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-optimization-theory-and-applications-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Optimization Theory and Applications submission guidelines",
+    "url": "https://link.springer.com/journal/10957/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Title ≤12 words; abstract 150–250 words, 4–5 keywords. Numbered single-spaced manuscript.",
+        "zh": "题名≤12词；摘要150–250词，4–5关键词。单倍行距、页码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "technical",
+        "forum",
+        "survey"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "technical": {
+          "en": "Technical paper",
+          "zh": "技术论文"
+        },
+        "forum": {
+          "en": "Forum paper",
+          "zh": "论坛论文"
+        },
+        "survey": {
+          "en": "Survey paper",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Usually ≤25 journal pages; Technical and Forum papers 8–10 pages. Surveys longer at editorial discretion.",
+        "zh": "通常不超过25印页；技术及论坛论文8–10页；综述由编辑决定能否加长。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Mathematics Subject Classification or other appropriate code, e.g. 49J53, 49K99.",
+        "zh": "AMS或其他适用分类号，如49J53、49K99。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "appendix",
+    "notes",
+    "source-note",
+    "source-note-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

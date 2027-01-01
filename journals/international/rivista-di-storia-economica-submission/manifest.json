@@ -1,0 +1,183 @@
+{
+  "id": "rivista-di-storia-economica-submission",
+  "name": {
+    "en": "Rivista di Storia Economica / Italian Review of Economic History",
+    "zh": "意大利经济史评论投稿稿"
+  },
+  "description": {
+    "en": "Research articles and research notes for Rivista di Storia Economica / Italian Review of Economic History, with a separate cover sheet.",
+    "zh": "适用于《意大利经济史评论》的研究论文及研究札记，含独立封面。"
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rivista-di-storia-economica-submission/citation.csl",
+  "reference": {
+    "label": "Rivista di Storia Economica author instructions",
+    "url": "https://www.rivisteweb.it/issn/0393-3415/informazioni"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "cover",
+        "complete",
+        "supplement",
+        "letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "cover": {
+          "en": "Cover sheet",
+          "zh": "封面"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补充材料"
+        },
+        "letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Normally ≤10,000 words including notes and references; cover abstract ≤150 words, 3–5 keywords and JEL codes.",
+        "zh": "通常不超过10000词（含注释和文献）；封面摘要≤150词、3–5关键词、JEL分类。"
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript spacing",
+        "zh": "主稿行距"
+      },
+      "default": "onehalf",
+      "setup": true,
+      "options": [
+        "onehalf",
+        "single"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "en": "1.5 spacing (journal-specific guide)",
+          "zh": "1.5倍（个刊须知）"
+        },
+        "single": {
+          "en": "Single spacing (submission checklist)",
+          "zh": "单倍（投稿核对项）"
+        }
+      },
+      "description": {
+        "en": "Journal-specific instructions require 1.5 spacing; the portal checklist requests single spacing. Footnotes are always single-spaced.",
+        "zh": "个刊须知要求1.5倍，投稿核对项要求单倍；脚注始终单倍。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "note": {
+          "en": "Research note",
+          "zh": "研究札记"
+        }
+      },
+      "description": {
+        "en": "Research articles and research notes are peer reviewed.",
+        "zh": "研究论文及研究札记均同行评审。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Cover-sheet JEL codes, e.g. N13, N33, O14.",
+        "zh": "封面JEL分类号，如N13、N33、O14。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "contact-details",
+    "author-note",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "source-note",
+    "source-note-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-note",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "source-note",
+      "cover-letter"
+    ]
+  }
+}

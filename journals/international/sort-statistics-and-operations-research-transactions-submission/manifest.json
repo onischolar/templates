@@ -1,0 +1,169 @@
+{
+  "id": "sort-statistics-and-operations-research-transactions-submission",
+  "name": {
+    "en": "SORT: Statistics and Operations Research Transactions",
+    "zh": "《统计与运筹研究汇刊》投稿稿"
+  },
+  "description": {
+    "en": "SORT initial research manuscripts and a revised-layout preview, including MSC classification and journal-specific author-year references.",
+    "zh": "适用于 SORT 初投稿及修订版预览，含 MSC 分类与本刊著者年份引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sort-statistics-and-operations-research-transactions-submission/citation.csl",
+  "reference": {
+    "label": "SORT — author guidelines",
+    "url": "https://www.idescat.cat/sort/normes.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Initial PDF includes figures/tables inline. Use supplementary export for extra material. Abstract: 75–100 words.",
+        "zh": "初投 PDF 图表留正文，补充材料另导；摘要75—100词。"
+      }
+    },
+    "manuscript_style": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript layout",
+        "zh": "稿件版式"
+      },
+      "options": [
+        "initial",
+        "revision-preview"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial PDF (12 pt)",
+          "zh": "初投 PDF（12 pt）"
+        },
+        "revision-preview": {
+          "en": "Revised layout preview",
+          "zh": "修订版预览"
+        }
+      },
+      "default": "initial",
+      "description": {
+        "en": "Initial PDF normally ≤25 pages. Revised preview follows linked template (40 pages); official LaTeX source is required upon revision.",
+        "zh": "初投约25页以内；修订预览依官方模板约40页，修订须官方 LaTeX 源文件。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC 分类号"
+      },
+      "description": {
+        "en": "Mathematics Subject Classification codes; use MSC2020 per the current checklist. Example: 62J05, 62F15.",
+        "zh": "填写数学主题分类号，现行核对表使用 MSC2020，如 62J05、62F15。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

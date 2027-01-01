@@ -1,0 +1,209 @@
+{
+  "id": "natural-protected-areas-cn-submission",
+  "name": {
+    "zh": "《自然保护地》投稿稿",
+    "en": "Natural Protected Areas Submission"
+  },
+  "description": {
+    "zh": "《自然保护地》研究、试验研究与综述投稿稿，五号宋1.5倍、双语题录图表、GB/T 7714-2015中英对照。",
+    "en": "Natural Protected Areas research, experimental research and reviews; 10.5pt, 1.5 spacing, bilingual metadata and GB/T 7714-2015 references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/natural-protected-areas-cn-submission/references.csl",
+  "reference": {
+    "label": "《自然保护地》现行官方投稿须知",
+    "url": "https://www.npa.net.cn/news/41"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名一般≤20字，关键词5–8；填写真实英文题名。",
+        "en": "Chinese title generally ≤20 characters, 5–8 keywords; provide corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究6–10千字≥15文献，综述>1万字≥35；中文400–500字，英300–400词，试验研究结构式。",
+        "en": "Research 6–10k chars ≥15 refs; review >10k ≥35. Chinese abstract 400–500 chars; English 300–400 words; structured experimental abstract."
+      },
+      "options": [
+        "research",
+        "experimental",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "experimental": {
+          "zh": "试验研究",
+          "en": "Experimental research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "真实姓名、出生年、性别、籍贯、学历、职称、研究方向及邮箱。",
+        "en": "Actual name, birth year, gender, hometown, education, title, research interests and email."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "真实姓名、性别、职称、学位；首页脚注。",
+        "en": "Actual corresponding author name, gender, position and degree; printed in first-page note."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "default": ""
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

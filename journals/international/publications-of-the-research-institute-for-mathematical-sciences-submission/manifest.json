@@ -1,0 +1,212 @@
+{
+  "id": "publications-of-the-research-institute-for-mathematical-sciences-submission",
+  "name": {
+    "en": "Publications of the Research Institute for Mathematical Sciences Submission",
+    "zh": "《京都大学数学解析研究所纪要》投稿稿"
+  },
+  "description": {
+    "en": "Publications of the Research Institute for Mathematical Sciences original mathematics manuscript with separate submission cover letter.",
+    "zh": "适用于京都大学数学解析研究所纪要原创数学投稿稿，含独立投稿信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/publications-of-the-research-institute-for-mathematical-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Publications of RIMS: Submit",
+    "url": "https://ems.press/journals/prims/submit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "Supply a separate cover letter with actual page count and submission date. Figure width ≤125 mm; original EPS files after acceptance.",
+        "zh": "独立投稿信填写实际页数、提交日期；图宽≤125毫米，录用后提供EPS原图。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short running title.",
+        "zh": "可填页眉短题名。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter actual MSC 2020 codes and mark primary/secondary; the current class/sample uses MSC 2020.",
+        "zh": "填写实际MSC 2020主次分类号，现行官方样张使用2020版。"
+      }
+    },
+    "submission_pages": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript pages",
+        "zh": "稿件页数"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter actual pages of the manuscript being submitted.",
+        "zh": "填写实际提交的主稿页数。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "提交日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the actual date of submission.",
+        "zh": "填写实际投稿日期。"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "en": "Dedication",
+        "zh": "题赠"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional dedication, hidden in anonymous copy.",
+        "zh": "可填作者题赠；匿名稿隐藏。"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Running authors",
+        "zh": "页眉作者"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional abbreviated author list for the running header.",
+        "zh": "可填页眉作者姓名缩写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "author-identifiers",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "author-identifiers",
+      "contact-details"
+    ],
+    "privateFields": [
+      "dedication",
+      "running_authors"
+    ]
+  }
+}

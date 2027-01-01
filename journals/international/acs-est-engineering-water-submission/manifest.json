@@ -10,7 +10,7 @@
   },
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "american-chemical-society",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-est-engineering-water-submission/citation.csl",
   "requires": "0.18.4",
   "reference": {
     "label": "ACS ES&T Engineering Author Guidelines",
@@ -55,7 +55,10 @@
         }
       },
       "setup": true,
-      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+      "description": {
+        "zh": "选择主稿或独立附件。图表、Scheme、Chart按稿件内容及首次引用位置自动排。",
+        "en": "Choose main manuscript or separate upload. Schemes and charts follow first citation when possible; existing graphs retain Figure numbering."
+      }
     },
     "word_count": {
       "type": "string",
@@ -63,7 +66,10 @@
         "zh": "正文词数",
         "en": "Word count"
       },
-      "description": "Enter word-equivalents according to the article type and journal instructions."
+      "description": {
+        "zh": "摘要150–200词。工程刊原著通常8000、最多10000等词，≤5关键词；水刊通常7000、5–8关键词。",
+        "en": "Abstract 150–200. Engineering research: usually 8,000, max 10,000 word-equivalents, ≤5 keywords; Water: usually 7,000, 5–8 keywords."
+      }
     }
   },
   "slotOrder": [

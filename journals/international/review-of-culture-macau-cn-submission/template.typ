@@ -6,12 +6,12 @@
     counter(heading).update(0)
     set heading(numbering: (..args) => {
       let ns = args.pos()
-      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
-      else { numbering("A.1", ..ns) }
-    }, supplement: [附录])
+      if ns.len() == 1 { "附件 " + str(ns.first()) }
+      else { numbering("1.1", ..ns) }
+    }, supplement: [])
     let part(run) = if run.len() > 0 { context {
-      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
-      let num(n) = letter + str(n)
+      let letter = str(calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + "." + str(n)
       show figure.where(kind: image): set figure(numbering: num)
       show figure.where(kind: table): set figure(numbering: num)
       set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
@@ -20,7 +20,8 @@
     let items = if doc.func() == [].func() { doc.children } else { (doc,) }
     let run = ()
     if not items.any(it => it.func() == heading and it.depth == 1) {
-      heading[ ]
+      heading(numbering:none)[附件 1]
+      counter(heading).update(1)
       counter(figure.where(kind: image)).update(0)
       counter(figure.where(kind: table)).update(0)
       counter(math.equation).update(0)
@@ -37,17 +38,18 @@
     }
     part(run)
   }
-  show: oni-academic-defaults.with(continued: (i,last)=>if i>0 {block({[（續）];v(4pt)})},repeat-caption:true)
-  show: oni-figures
+  show: oni-academic-defaults.with(quote-inset:(x:2em),continued: (i,last)=>if i>0 {block({[（續）];v(4pt)})},repeat-caption:true)
   let m(k)=meta.at(k,default:"")
+  show: if m("document_kind")=="figure-captions"{it=>it}else{oni-figures}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
   let authors=if meta.is_blind{()}else{meta.authors}
+  let paper-serif=latin-text.slice(0,2)+("PMingLiU","Songti TC")+zh-serif
   let note-mark(n)=str(n)
   let note-label(n)=label("macao-rc-endnote-"+str(n))
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+center)
-  set text(font:zh-serif,size:12pt,lang:"zh",region:"TW",top-edge:12pt,bottom-edge:0pt)
+  set text(font:paper-serif,size:12pt,lang:"zh",region:"TW",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
   set footnote(numbering:note-mark)
   set footnote.entry(separator:[],clearance:0pt,gap:0pt)
@@ -56,7 +58,7 @@
     let n=counter(footnote).at(f.location()).first()
     super(link(note-label(n),note-mark(n)))
   }
-  let line(c,face:zh-serif,size:12pt,weight:"regular",pos:left,above:5pt,below:5pt,sticky:false)=if has(c){
+  let line(c,face:paper-serif,size:12pt,weight:"regular",pos:left,above:5pt,below:5pt,sticky:false)=if has(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
       set text(font:face,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:pos==left)
@@ -73,11 +75,35 @@
     if has(m("author_bio")){line([作者簡介：#m("author_bio")])}
     if has(m("contact")){line([聯絡資訊：#m("contact")])}
   }
-  if m("document_kind")=="author-info" and not meta.is_blind{
+  let captions-source(doc)=if has(doc){
+    show figure.where(kind:image):f=>context{
+      let data=oni-parts(f)
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}
+      let title=if data==none{if f.caption==none{none}else{f.caption.body}}else{data.title}
+      let note=if data==none{none}else{data.note}
+      pdf.artifact([#metadata((n:n,title:title,note:note))<rc-caption>])
+    }
+    show figure.where(kind:table):none
+    show image:none
+    show table:none
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(rect):none
+    show footnote:none
+    doc
+  }
+  if m("document_kind")=="figure-captions"{
+    set figure(numbering:"1")
+    pdf.artifact([#captions-source(s("body"))#captions-source(s("figures"))#captions-source(render-appendix(s("appendix")))])
+    context{
+      for a in query(<rc-caption>).map(e=>e.value){
+        if a.title!=none{line([圖 #a.n　#a.title],size:12pt,sticky:true)}
+        if a.note!=none{line(a.note,size:10.5pt)}
+      }
+    }
+  }else if m("document_kind")=="author-info"{
     line([作者資料],size:16pt,weight:"bold",pos:center,sticky:true)
     line(meta.title,size:16pt,pos:center,sticky:true)
     if has(m("title_en")){line(m("title_en"),face:latin-serif,size:14pt,pos:center)}
-    info
+    if not meta.is_blind{info}
   }else{
   line(meta.title,size:18pt,weight:"bold",pos:center,above:10pt,below:10pt,sticky:true)
   if has(m("subtitle")){line([——#m("subtitle")],size:14pt,pos:center,sticky:true)}
@@ -143,7 +169,6 @@
   }
   if has(s("appendix")){
     pagebreak(weak:true)
-    heading(numbering:none)[附件]
     render-appendix(s("appendix"))
   }
   }

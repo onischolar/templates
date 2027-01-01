@@ -1,0 +1,178 @@
+{
+  "id": "world-sci-tech-r-and-d-cn-submission",
+  "name": {
+    "zh": "《世界科技研究与发展》投稿稿",
+    "en": "World Sci-Tech R&D Submission"
+  },
+  "description": {
+    "zh": "《世界科技研究与发展》普通论文、综述投稿稿，单栏中英题录、图表及GB/T 7714-2015文献。",
+    "en": "World Sci-Tech R&D ordinary research articles and reviews, single-column bilingual metadata and captions, GB/T 7714-2015."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/world-sci-tech-r-and-d-cn-submission/references.csl",
+  "reference": {
+    "label": "《世界科技研究与发展》官方投稿须知",
+    "url": "https://files.sciengine.com/gridfs/1993140155908620288/20241204113956.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写与中文题目相对应的真实英文题名。",
+        "en": "Provide the actual English title corresponding to the Chinese manuscript title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究或综述；中文摘要300–500字，英文内容对应。",
+        "en": "Research or review; Chinese abstract 300–500 characters and corresponding English abstract."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究报告",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "第一作者简介可选；如填写请据实提供，并在对应栏目附本人证件照。",
+        "en": "Optional first-author biography. Supply only real details and your own portrait in the corresponding slot."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": {
+        "zh": "通讯作者必须填写真实职称、身份、代表成果和研究方向；证件照在对应栏目由作者提供。",
+        "en": "Required: actual title, identity, representative achievements and interests. Provide your own portrait in the corresponding slot."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "author-contributions",
+    "author-contributions-blind",
+    "corresponding-photo",
+    "author-photo",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure",
+      "data-availability",
+      "corresponding-photo",
+      "author-photo"
+    ]
+  }
+}

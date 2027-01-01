@@ -48,7 +48,7 @@
       if ns.len()>0{counter(footnote).update(n=>n - ns.len())}
     }
   }
-  show footnote.entry:e=>context{if not query(<phil-table-note>).any(m=>m.value.loc==e.note.location()){e}}
+  show footnote.entry:e=>context{if not query(<phil-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<idn-hidden-body-note>).any(m=>m.value==e.note.location()){e}}
   show: oni-figures.with(layout:p=>{
     let captions={p.words;if p.number!=none{block(width:100%,sticky:p.above,[#strong(p.number) #p.title]);if p.translated!=none{block(p.translated)}}else{p.captions}}
     if p.above{captions;v(5pt,weak:true)}
@@ -115,22 +115,32 @@
       p.footnotes
     }
   }
-  let capture-art(content)={
+  let capture-art(content,source-only:false)={
     show figure.where(kind:image):f=>context{
       let p=oni-parts(f)
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},note:if p==none{none}else{p.note},translated:if p==none{none}else{p.translated},footnotes:if p==none{[]}else{p.footnotes}))<tox-art>])
-      block(width:100%,above:4pt,below:4pt,[#f.supplement #n appears after the figure legends.])
+      if not source-only{block(width:100%,above:4pt,below:4pt,[#f.supplement #n appears after the figure legends.])}
     }
-    content
+    if source-only{
+      set heading(bookmarked:false,outlined:false)
+      show selector(text).or(ref,heading,math.equation,raw,list,enum,parbreak,quote,line,rect,table):none
+      show figure.where(kind:table):none
+      show footnote:f=>{pdf.artifact([#metadata(f.location())<idn-hidden-body-note>]);[]}
+      show footnote.entry:none
+      pdf.artifact(content)
+    }else{content}
   }
   let artwork(legend:false)=context{
     for p in query(<tox-art>).map(x=>x.value){
-      if not legend{pagebreak(weak:true);align(center,p.body)}
+      if not legend{
+        pagebreak(weak:true);align(center,p.body)
+        if mode=="figures" and p.title!=none{block([#strong[Figure #p.n] #p.title])}
+      }
       if legend and p.title!=none{block(width:100%,above:4pt,[#strong[Figure #p.n] #p.title])}
-      if has(p.translated) and legend{p.translated}
-      if has(p.note) and legend{p.note}
-      if has(p.footnotes) and legend{p.footnotes}
+      if has(p.translated) and (legend or mode=="figures"){p.translated}
+      if has(p.note) and (legend or mode=="figures"){p.note}
+      if has(p.footnotes) and (legend or mode=="figures"){p.footnotes}
     }
   }
   let front()={
@@ -150,6 +160,12 @@
   if mode=="highlights"{section("Highlights","highlights");return}
   if mode=="graphical-abstract"{section("Graphical Abstract","graphical-abstract");return}
   if mode=="supplement"{title();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");references();return}
+  if mode=="figures"{
+    capture-art({set heading(numbering:"1.1");body-with-ai();s("figures");s("tables")
+      if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
+    },source-only:true)
+    artwork();return
+  }
   front()
   if ("abstract","abstract-objectives","abstract-methods","abstract-results","abstract-conclusions").any(present) or meta.keywords_list.len()>0{pagebreak(weak:true);abstract()}
   if present("body"){pagebreak(weak:true)}

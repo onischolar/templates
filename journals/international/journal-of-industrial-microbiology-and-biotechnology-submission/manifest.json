@@ -1,0 +1,200 @@
+{
+  "id": "journal-of-industrial-microbiology-and-biotechnology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Industrial Microbiology & Biotechnology 原创投稿",
+    "en": "Journal of Industrial Microbiology & Biotechnology original paper submission"
+  },
+  "description": {
+    "zh": "Journal of Industrial Microbiology & Biotechnology 普通原创投稿，默认双倍行距与行号、首投图表原位，独立图摘及补材。",
+    "en": "Journal of Industrial Microbiology & Biotechnology original paper submission, double spaced with line numbers, initial inline displays and separate graphical abstract and supplements."
+  },
+  "reference": {
+    "label": "Journal of Industrial Microbiology & Biotechnology Author Guidelines",
+    "url": "https://academic.oup.com/jimb/pages/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正文≤10000词、图表≤10，摘要150–300词，关键词≤3；必交一句摘要、独立图摘、投稿信。",
+        "en": "≤10,000 words, ≤10 figures/tables, abstract 150–300, ≤3 keywords; one-sentence summary, separate graphic abstract and cover required."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract (4:3; original ≥400 dpi)",
+          "zh": "图形摘要（4:3；原图≥400 dpi）"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "response": {
+          "zh": "独立审稿回复",
+          "en": "Separate reviewer response"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial (free format)",
+          "zh": "自由格式初投"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "按刊规修订稿"
+        }
+      },
+      "description": {
+        "zh": "首投图表原位；修回图原件另交，主稿保图题与Alt。",
+        "en": "Initial figures and tables inline. Revision: original artwork separate; main retains captions and alt text."
+      },
+      "setup": true
+    },
+    "line_number_mode": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Default (on)",
+          "zh": "默认开启"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      },
+      "description": {
+        "zh": "默认连续行号；可关闭用于独立核对。",
+        "en": "Continuous line numbering by default; turn off for a separate proof if needed."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "one-sentence-summary",
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "contact-details",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "permission",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

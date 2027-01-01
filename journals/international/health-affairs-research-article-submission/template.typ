@@ -17,7 +17,7 @@
   let statement(label,v)=if has(v){heading(numbering:none,label);v;parbreak()}
   let title()=block(width:100%,sticky:true,below:15.6pt,strong(meta.title))
   let order()={
-    let all=query(<ha-art>).map(x=>x.value+(key:if x.value.loc==none{x.location()}else{x.value.loc}))
+    let all=query(<ha-art>).map(x=>x.value+(key:if x.value.loc==none{x.value.at("raw-id",default:x.location())}else{x.value.loc}))
     let locs=all.map(x=>x.key)
     let mentions=query(ref).map(r=>r.element).filter(e=>e!=none and e.func()==figure and e.kind in (image,table)).map(e=>e.location()).filter(x=>x in locs).dedup()
     let sequence=mentions+locs.filter(x=>x not in mentions)
@@ -65,14 +65,17 @@
       pdf.artifact([#metadata((loc:f.location(),kind:f.kind,body:v.body,title:v.title,translated:v.translated,note:v.note,footnotes:v.footnotes,alt:v.at("alt",default:f.at("alt",default:none))))<ha-art>])
       if not only and markers{let n=exhib-number(f);block(width:100%,[#if n!=none{[Exhibit #n]}else{[Exhibit]} about here.])}
     }
-    show table:t=>pdf.artifact([
-      #metadata((loc:none,kind:table,body:t,title:none,translated:none,note:none,footnotes:none,alt:none))<ha-art>
-      #if not only and markers {context{
-        let own=query(selector(<ha-art>).before(here())).last()
-        let n=order().position(x=>x.key==own.location())
-        [Exhibit #if n!=none{str(n+1)} about here.]
-      }}
-    ])
+    show table:t=>pdf.artifact({
+      counter("ha-raw-exhibit").step()
+      context{
+        let key="raw-table-"+str(counter("ha-raw-exhibit").get().first())
+        pdf.artifact([#metadata((loc:none,raw-id:key,kind:table,body:t,title:none,translated:none,note:none,footnotes:none,alt:none))<ha-art>])
+        if not only and markers{
+          let n=order().position(x=>x.key==key)
+          block(width:100%,[#if n!=none{[Exhibit #str(n+1)]}else{[Exhibit]} about here.])
+        }
+      }
+    })
     if only{
       set heading(bookmarked:false,outlined:false)
       show selector(text).or(ref,heading,math.equation,raw,list,enum,parbreak,quote,line,rect):none

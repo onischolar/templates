@@ -1,0 +1,221 @@
+{
+  "id": "history-of-european-ideas-submission",
+  "name": {
+    "en": "History of European Ideas",
+    "zh": "《欧洲思想史》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary research submissions to History of European Ideas, using Chicago notes and bibliography.",
+    "zh": "适用于《欧洲思想史》普通研究投稿，采用芝加哥注释及书目引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/history-of-european-ideas-submission/citation.csl",
+  "reference": {
+    "label": "History of European Ideas — journal information",
+    "url": "https://www.tandfonline.com/rhei"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Export the writing manuscript, title, complete version, artwork or supplement. Enable anonymity if required for review.",
+        "zh": "可导出主稿、题页、完整稿、图表或补材，按审稿要求开启匿名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Total manuscript word count if requested.",
+        "zh": "如有需要，填写稿件总字数。"
+      },
+      "default": ""
+    },
+    "artwork_placement": {
+      "type": "string",
+      "label": {
+        "en": "Artwork placement",
+        "zh": "图表位置"
+      },
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "End tables and separate figures",
+          "zh": "文末表格与单独图片"
+        },
+        "inline": {
+          "en": "Embedded in text",
+          "zh": "正文嵌入"
+        }
+      },
+      "default": "inline",
+      "description": {
+        "en": "Embed tables and figures or place them at the end. Artwork can also export separately.",
+        "zh": "选择图表嵌入正文或集中置于文末，也可单独导出。"
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美式Letter"
+        }
+      },
+      "default": "a4",
+      "description": {
+        "en": "Choose A4 or US Letter for the manuscript.",
+        "zh": "选择 A4 或 US Letter 纸。"
+      }
+    },
+    "note_placement": {
+      "type": "string",
+      "label": {
+        "en": "Citation notes",
+        "zh": "引文注释"
+      },
+      "options": [
+        "foot",
+        "end"
+      ],
+      "optionLabels": {
+        "foot": {
+          "en": "Page footnotes",
+          "zh": "逐页脚注"
+        },
+        "end": {
+          "en": "Endnotes",
+          "zh": "尾注"
+        }
+      },
+      "default": "foot",
+      "description": {
+        "en": "Use consecutive page footnotes or collect numbered notes at the end. Both include a bibliography.",
+        "zh": "选择连续编号的逐页脚注或集中尾注，均附书目。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

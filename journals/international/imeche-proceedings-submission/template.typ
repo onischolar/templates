@@ -136,7 +136,7 @@
     }
     if part=="complete"{sec("supplementary",[Supplementary material])}
     else if has(s("supplementary")){
-      block(width:100%,text(style:"italic",[Supplementary material: use Document output → Supplementary material to export separately.]))
+      block(width:100%,text(style:"italic",[Supplementary material is supplied separately.]))
     }
   }else if has(s("supplementary")){
     set heading(numbering:none)

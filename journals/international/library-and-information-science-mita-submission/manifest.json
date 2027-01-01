@@ -1,0 +1,165 @@
+{
+  "id": "library-and-information-science-mita-submission",
+  "name": {
+    "zh": "Library and Information Science（三田图书馆・情报学会）投稿",
+    "en": "Library and Information Science (Mita Society) Submission"
+  },
+  "description": {
+    "zh": "三田图书馆·信息学会原著与展望论文，双语摘要、APA 7、40字×40行及文末图表。",
+    "en": "Mita Society original and review articles: 40×40 grid, Japanese and English abstracts, APA 7, end-positioned figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ja-JP",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/library-and-information-science-mita-submission/references.csl",
+  "reference": {
+    "label": "Library and Information Science 投稿規程・論文執筆要綱",
+    "url": "https://www.libinformsci.com/submit/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "main",
+        "figures-appendices"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "正文及文献",
+          "en": "Main document and references"
+        },
+        "figures-appendices": {
+          "zh": "图表及附录",
+          "en": "Figures, tables and appendices"
+        }
+      },
+      "description": {
+        "zh": "官规允许一份完整稿或正文与图表附录两份文件。",
+        "en": "The journal accepts either one complete file or two files with figures, tables and appendices separated."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "展望论文",
+          "en": "Review article"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与日文题名对应。",
+        "en": "English title corresponding to the Japanese title."
+      },
+      "default": ""
+    },
+    "first_author_address": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者地址（日文）",
+        "en": "First-author address (Japanese)"
+      },
+      "description": {
+        "zh": "实际日文地址；不能公开请按官规填「記載不可」。",
+        "en": "Actual Japanese first-author address; use 記載不可 if disclosure is declined."
+      },
+      "default": ""
+    },
+    "first_author_address_en": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者地址（英文）",
+        "en": "First-author address (English)"
+      },
+      "description": {
+        "zh": "实际英文地址。",
+        "en": "Actual English first-author address."
+      },
+      "default": ""
+    },
+    "english_editing": {
+      "type": "string",
+      "label": {
+        "zh": "英文校阅者或服务",
+        "en": "English language editing"
+      },
+      "description": {
+        "zh": "实际校阅人、机构或AI/机器翻译服务名。",
+        "en": "Actual language editor, organisation, or AI/machine translation service."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文行号",
+        "en": "Body line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "采用官方Word示例的逐页行号；预览需要时可关闭。",
+        "en": "Use the page-based line numbers shown in the official Word sample; may be disabled for preview."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-en",
+    "abstract-en-purpose",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "body",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "first_author_address",
+      "first_author_address_en",
+      "english_editing"
+    ],
+    "privateSlots": [
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "selecta-mathematica-submission",
+  "name": {
+    "en": "Selecta Mathematica",
+    "zh": "Selecta Mathematica 投稿稿"
+  },
+  "description": {
+    "en": "Selecta Mathematica manuscripts using the specified 10pt LaTeX article text block.",
+    "zh": "适用于Selecta Mathematica指定10磅 article 单栏投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/selecta-mathematica-submission/citation.csl",
+  "reference": {
+    "label": "Selecta Mathematica submission guidelines",
+    "url": "https://link.springer.com/journal/29/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "English abstract, keywords and AMS classification as appropriate; 10pt article format. Numbered references alphabetized.",
+        "zh": "英文摘要、关键词及适用AMS分类；10磅article格式，书目按作者姓排序。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Required abbreviated running title, no more than 50 characters including spaces.",
+        "zh": "必填页眉短题，含空格不超过50字符。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "AMS subject classification, e.g. 35Q55, 81Q05, where appropriate.",
+        "zh": "适用的AMS学科分类号，如35Q55、81Q05。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

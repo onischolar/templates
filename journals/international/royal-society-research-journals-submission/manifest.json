@@ -5,8 +5,8 @@
     "en": "Royal Society Research Journals"
   },
   "description": {
-    "zh": "适用于 Proceedings A/B、Biology Letters、Open Biology、Royal Society Open Science、Interface 及 Philosophical Transactions 等英国皇家学会研究论文及独立补充材料。 普通正文不印附录；切换「导出文件」单独生成补充材料。",
-    "en": "Research articles and separate supplementary information for Royal Society journals, including Proceedings A/B, Biology Letters, Open Biology, Royal Society Open Science, Interface and Philosophical Transactions. Export the Appendix separately via Export file. Cite items in the other PDF by their printed labels."
+    "en": "Research submissions for Royal Society journals, with a separate title-page profile for Proceedings B and independent supplementary information.",
+    "zh": "适用于英国皇家学会研究论文及独立补充材料，含Proceedings B的独立题名页选项。"
   },
   "category": "journal",
   "class": "article",
@@ -24,10 +24,15 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Write in Appendix, export Article, then switch to Separate supplement. For independent references, use a new supplement manuscript.",
+      "description": {
+        "en": "Article excludes supplementary material. Select Proceedings B for its separate title page; complete copy is for checking.",
+        "zh": "正文不含补充材料；Proceedings B另交署名题名页，完整稿用于核对。"
+      },
       "options": [
         "article",
-        "supplement"
+        "supplement",
+        "title-page",
+        "complete"
       ],
       "optionLabels": {
         "article": {
@@ -37,6 +42,14 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Separate supplement (appendix)"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
         }
       },
       "default": "article",
@@ -130,6 +143,93 @@
         "zh": "匿名审稿使用的声明，不包含作者、机构及可辨认的链接。",
         "en": "Statement for anonymised review, without author names, affiliations or identifying links."
       }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "general",
+      "label": {
+        "en": "Journal profile",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "general",
+        "proceedings-b"
+      ],
+      "optionLabels": {
+        "general": {
+          "en": "Royal Society general research",
+          "zh": "皇家学会通用研究稿"
+        },
+        "proceedings-b": {
+          "en": "Proceedings B (double-anonymous)",
+          "zh": "Proceedings B（双盲）"
+        }
+      },
+      "description": {
+        "en": "Proceedings B: ≤10,000 words, abstract ≤200, 3–10 keywords. Submit a Word manuscript for initial review, plus separate named title page.",
+        "zh": "Proceedings B稿件最多10000词，摘要≤200、关键词3–10。初投须Word主稿并另交署名题页。"
+      },
+      "setup": true
+    },
+    "author_contributions_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymised contributions",
+        "zh": "匿名作者贡献"
+      },
+      "description": {
+        "en": "Statement for anonymised review, without identifying details.",
+        "zh": "匿名审稿用声明，不含可识别身份信息。"
+      },
+      "setup": false
+    },
+    "competing_interests_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymised competing interests",
+        "zh": "匿名利益冲突"
+      },
+      "description": {
+        "en": "Statement for anonymised review, without identifying details.",
+        "zh": "匿名审稿用声明，不含可识别身份信息。"
+      },
+      "setup": false
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymised funding",
+        "zh": "匿名资助"
+      },
+      "description": {
+        "en": "Statement for anonymised review, without identifying details.",
+        "zh": "匿名审稿用声明，不含可识别身份信息。"
+      },
+      "setup": false
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "en": "AI disclosure",
+        "zh": "AI工具声明"
+      },
+      "description": {
+        "en": "State use of AI tools and the purpose, if applicable.",
+        "zh": "填写AI工具及使用目的（如适用）。"
+      },
+      "setup": false
+    },
+    "ai_statement_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymised AI disclosure",
+        "zh": "匿名AI工具声明"
+      },
+      "description": {
+        "en": "Statement for anonymised review, without identifying details.",
+        "zh": "匿名审稿用声明，不含可识别身份信息。"
+      },
+      "setup": false
     }
   },
   "review": {
@@ -140,7 +240,8 @@
       "independent_author_note",
       "author_contributions",
       "competing_interests",
-      "funding"
+      "funding",
+      "ai_statement"
     ],
     "privateSlots": [
       "acknowledgements"

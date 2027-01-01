@@ -153,8 +153,9 @@
     s("appendix")
   }}
   section("Additional notes","notes")
-  if present("body") or present("abstract"){declarations()}
+  if cm and (present("body") or present("abstract")){declarations()}
   references()
+  if not cm and (present("body") or present("abstract")){declarations()}
   section("Additional figure legends","figure-legends");section("Table legends","table-legends");section("Supplementary material captions","supplementary-caption")
   if named and present("cover-letter"){if mode=="complete"{cover()}else{block([The cover letter accompanies the submission separately.])}}
   if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}

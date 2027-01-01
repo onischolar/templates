@@ -1,0 +1,252 @@
+{
+  "id": "journal-of-accounting-and-public-policy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Accounting and Public Policy",
+    "zh": "会计与公共政策期刊投稿稿"
+  },
+  "description": {
+    "en": "Research, review and Accounting Letters for Journal of Accounting and Public Policy, with separate author title page and artwork.",
+    "zh": "适用于 Journal of Accounting and Public Policy 研究、综述及 Accounting Letters，含独立题页和图件。"
+  },
+  "reference": {
+    "label": "Journal of Accounting and Public Policy — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-accounting-and-public-policy/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Separate named title page and anonymized main, with artwork separate; abstract ≤250 and 1–7 keywords; Data Option C.",
+        "zh": "具名题页与匿名主稿分件，图件另交；摘要≤250词，关键词1—7，数据遵Option C。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "en": "Use double spacing for a review copy if desired; official ordinary submission does not mandate spacing.",
+        "zh": "需要时可用双倍行距审阅；普通投稿须知未限定行距。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "funding_status": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认本研究无专项资助时启用。",
+        "en": "Enable only if this research received no specific funding."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "accounting-letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "accounting-letter": {
+          "en": "Accounting Letter",
+          "zh": "会计快报"
+        }
+      },
+      "description": {
+        "en": "Accounting Letters are short research papers of approximately 3,000 words; ordinary research and review articles have no stated limit.",
+        "zh": "Accounting Letters为约3000词短研究论文；普通研究及综述无明确限额。"
+      }
+    },
+    "coi_separate": {
+      "type": "boolean",
+      "label": {
+        "en": "Separate competing interest form",
+        "zh": "另交利益冲突声明"
+      },
+      "default": false,
+      "description": {
+        "en": "Enable when submitting a separate competing-interest document; otherwise the declaration is included on the named title page.",
+        "zh": "另交独立利益冲突声明时开启；否则声明印在具名题页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "supplementary-main"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent"
+    ]
+  }
+}

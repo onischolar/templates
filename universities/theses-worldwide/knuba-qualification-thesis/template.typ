@@ -3,9 +3,12 @@
 #let oni-template(meta:(:),slots:(:))={
   let en=meta.lang_code=="en"
   let tr(uk,english)=if en{english}else{uk}
+  let current-table=state("knuba-current-table",none)
   show: oni-academic-defaults.with(continued:(page,last)=>if page==0{none}else{
-    let f=query(selector(figure.where(kind:table)).before(here())).last()
-    [#tr("Продовження табл.","Continued Table") #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]
+    let number=current-table.get()
+    if number==none{tr([Продовження таблиці],[Continued table])}
+    else if en{[Continued #number]}
+    else{[Продовження #lower(number)]}
   })
   let s(k)=slots.at(k,default:[])
   let p(k,default:"")=meta.at(k,default:default)
@@ -198,7 +201,11 @@
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     outline(title:none,depth:4,indent:14pt)
   }
-  show: oni-figures
+  show: oni-figures.with(layout:p=>{
+    if p.kind==table{current-table.update(p.number)}
+    oni-figure-layout(p)
+    if p.kind==table{current-table.update(none)}
+  })
   let fn(n)=[#counter(heading).get().first().#n]
   show figure.where(kind:image):set figure(numbering:fn,supplement:tr([Рис.],[Fig.]))
   show figure.where(kind:table):set figure(numbering:fn,supplement:tr([Табл.],[Table]))

@@ -137,20 +137,21 @@
     }
   }
   let body()={s("body");s("figures");s("tables");appendix()}
-  let declarations()={
-    if mode in ("complete","title"){
-      section("Competing interests",if named{"conflicts"}else{"conflicts-blind"})
-      section("Author contributions",if named{"author-contributions"}else{"author-contributions-blind"})
-    }else if named and (present("conflicts") or present("author-contributions")){
-      block([Competing interests and author contributions are provided separately through the submission system.])
+  let declaration-fields=(("Funding","funding"),("Competing interests","conflicts"),("Ethics statement","ethics"),("Consent","consent"),("Data availability","data-availability"),("Author contributions","author-contributions"))
+  let decl-key(k)=if named{k}else{k+"-blind"}
+  let has-declarations=declaration-fields.any(x=>present(decl-key(x.at(1))))
+  let declarations()=if has-declarations{
+    heading(numbering:none)[Declarations]
+    for (t,k) in declaration-fields{
+      if present(decl-key(k)){heading(level:2,numbering:none,t);s(decl-key(k));parbreak()}
     }
-    section("Ethics statement",if named{"ethics"}else{"ethics-blind"})
-    section("Consent",if named{"consent"}else{"consent-blind"})
-    if mode!="title"{heading(numbering:none)[Data availability];s(if named{"data-availability"}else{"data-availability-blind"});parbreak()}
-    else{section("Data availability",if named{"data-availability"}else{"data-availability-blind"})}
-    section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})
   }
-  if mode=="title"{title();identity();if named{section("Source note","source-note");section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note");declarations()};return}
+  if mode=="title"{
+    title();identity()
+    if named{section("Source note","source-note");section("Author note","author-note")}
+    declarations();section("AI use declaration",decl-key("ai-declaration"))
+    return
+  }
   if mode=="figures"{capture({s("body");s("figures");s("tables");appendix()},source-only:true,tables:true);deferred(image,artwork:true);return}
   if mode=="tables"{capture({s("body");s("figures");s("tables");appendix()},source-only:true,tables:true);deferred(table,artwork:true);return}
   if mode=="supplement"{heading[Supplementary material];s("supplement");if present("bib_manual"){s("bib_manual")};return}
@@ -159,8 +160,9 @@
   section("Abstract","abstract")
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
   if mode=="complete"{body()}else{capture(body(),tables:true)}
-  if named{section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note")}
-  declarations()
+  if named{section("Acknowledgements","acknowledgements");section("Author note","author-note")}
+  if mode=="complete"{declarations()}else if has-declarations{block([Declarations are provided on the separate title page.])}
+  section("AI use declaration",decl-key("ai-declaration"))
   section("Additional notes","notes")
   if present("bib_manual"){heading(numbering:none)[References];s("bib_manual")}
   if mode!="complete"{deferred(image,captions-only:true)}

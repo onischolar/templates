@@ -161,12 +161,12 @@
   } }
   appendix()
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si {notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si {notice([Supporting information is supplied separately.])}
   refs()
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode=="main" and has(s("graphical-abstract")) {notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
+  if mode=="main" and has(s("graphical-abstract")) {notice([Graphical abstract is supplied separately.])}
   if mode=="preview" {
     if has(s("graphical-abstract")) {pagebreak(weak:true);graphical()}
     if has-si {pagebreak(weak:true);supplement()}

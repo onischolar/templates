@@ -82,7 +82,7 @@
 
   }
   let key(k)=if named{k}else{k+"-blind"}
-  let abs-parts=(("Purpose","abstract-objective"),("Materials and Methods","abstract-methods"),("Results","abstract-results"),("Discussion","abstract-discussion"),("Conclusion","abstract-conclusion"))
+  let abs-parts=(("Purpose","abstract-objective"),("Method","abstract-methods"),("Results","abstract-results"),("Discussion","abstract-discussion"),("Conclusion","abstract-conclusion"))
   let has-abstract=present("abstract") or abs-parts.any(x=>present(x.at(1)))
   let abstract-block()=if has-abstract{
     heading(numbering:none)[Abstract]

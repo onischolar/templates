@@ -5,7 +5,9 @@
   show: oni-caption-en-above
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
-  set document(title:meta.title,author:())
+  let named=not meta.is_blind
+  let authors=if named{meta.authors}else{()}
+  set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:12pt,lang:"zh",region:"TW",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -21,6 +23,14 @@
     })
   }
   row(meta.title,size:18pt,weight:"bold",pos:center,above:12pt,below:18pt,sticky:true)
+  if authors.len()>0{
+    row(authors.map(a=>a.name).join("、"),size:12pt,pos:center,above:0pt,below:10pt,sticky:true)
+    for a in authors{
+      let units=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
+      let details=units+("email","address","phone").map(k=>a.at(k,default:"")).filter(has)
+      if details.len()>0{row([#a.name：#details.join("；")],size:10pt,pos:center,above:0pt,below:4pt)}
+    }
+  }
   if has(s("abstract")){row([#strong[摘要：]#s("abstract")])}
   if meta.keywords_list.len()>0{row([#strong[關鍵詞：]#meta.keywords_list.join("、")],below:12pt)}
   set heading(numbering:(..v)=>{
@@ -106,5 +116,6 @@
   if has(s("figures")){s("figures")}
   if has(s("tables")){s("tables")}
   if has(s("notes")){s("notes")}
+  if named and has(s("acknowledgements")){row([誌謝],weight:"bold",sticky:true);s("acknowledgements")}
   if has(s("bib_manual")){footnote(s("bib_manual"))}
 }

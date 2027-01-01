@@ -1,0 +1,274 @@
+{
+  "id": "theology-and-science-submission",
+  "name": {
+    "en": "Theology and Science",
+    "zh": "Theology and Science 投稿稿"
+  },
+  "description": {
+    "en": "Theology and Science articles and book reviews with Chicago/Turabian endnotes, separate figure files and anonymous review.",
+    "zh": "适用于Theology and Science文章及书评投稿，Chicago/Turabian尾注、独立图件和匿名审稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/theology-and-science-submission/citation.csl",
+  "reference": {
+    "label": "Theology and Science instructions for authors",
+    "url": "https://www.ctns.org/research/journal/author-instructions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图片"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Export main twice with and without anonymity for peer review; figures separately, complete copy includes all content.",
+        "zh": "主稿分别具名及匿名导出供审稿；图片另交，完整稿保留全部内容。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "文章"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Articles about 5000–8000 words; abstract about 100 words, 5–7 keywords. Book review maximum 1000 words.",
+        "zh": "文章约5000–8000词，摘要约100词、关键词5–7个；书评最多1000词。"
+      }
+    },
+    "include_bibliography": {
+      "type": "boolean",
+      "label": {
+        "en": "Additional bibliography",
+        "zh": "附加书目"
+      },
+      "default": false,
+      "description": {
+        "en": "Endnotes contain full source references. Include a separate bibliography if needed.",
+        "zh": "尾注已含完整出处；需要时另排书目。"
+      }
+    },
+    "book_author": {
+      "type": "string",
+      "label": {
+        "en": "Book author",
+        "zh": "书籍作者"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual book author.",
+        "zh": "书评所评书籍的书籍作者。"
+      }
+    },
+    "book_title": {
+      "type": "string",
+      "label": {
+        "en": "Book title",
+        "zh": "书名"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual book title.",
+        "zh": "书评所评书籍的书名。"
+      }
+    },
+    "book_city": {
+      "type": "string",
+      "label": {
+        "en": "Publication city",
+        "zh": "出版城市"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual publication city.",
+        "zh": "书评所评书籍的出版城市。"
+      }
+    },
+    "book_publisher": {
+      "type": "string",
+      "label": {
+        "en": "Publisher",
+        "zh": "出版社"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual publisher.",
+        "zh": "书评所评书籍的出版社。"
+      }
+    },
+    "book_year": {
+      "type": "string",
+      "label": {
+        "en": "Publication year",
+        "zh": "出版年"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual publication year.",
+        "zh": "书评所评书籍的出版年。"
+      }
+    },
+    "book_pages": {
+      "type": "string",
+      "label": {
+        "en": "Page count",
+        "zh": "页数"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual page count.",
+        "zh": "书评所评书籍的页数。"
+      }
+    },
+    "book_price": {
+      "type": "string",
+      "label": {
+        "en": "Price",
+        "zh": "价格"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual price.",
+        "zh": "书评所评书籍的价格。"
+      }
+    },
+    "book_isbn": {
+      "type": "string",
+      "label": {
+        "en": "ISBN",
+        "zh": "ISBN"
+      },
+      "default": "",
+      "description": {
+        "en": "For a book review, the book’s actual isbn.",
+        "zh": "书评所评书籍的ISBN。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

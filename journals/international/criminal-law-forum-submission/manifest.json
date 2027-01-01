@@ -1,0 +1,188 @@
+{
+  "id": "criminal-law-forum-submission",
+  "name": {
+    "en": "Criminal Law Forum",
+    "zh": "《刑法论坛》投稿稿"
+  },
+  "description": {
+    "en": "Research papers, case notes and review essays for Criminal Law Forum.",
+    "zh": "适用于《刑法论坛》的研究论文、案例评注和评论文章。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/criminal-law-forum-submission/citation.csl",
+  "reference": {
+    "label": "Criminal Law Forum Instructions for Authors",
+    "url": "https://link.springer.com/journal/10609/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "manual-references",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "manual-references": {
+          "en": "Manually supplied reference list",
+          "zh": "手录文献列表"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Citations and manual references appear in footnotes; the complete or separate copy retains the manual reference list.",
+        "zh": "引用和手录文献排脚注；完整稿或独立稿可查看手录列表。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "case",
+        "review",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Paper",
+          "zh": "研究论文"
+        },
+        "case": {
+          "en": "Case Note",
+          "zh": "案例评注"
+        },
+        "review": {
+          "en": "Review Essay",
+          "zh": "评论文章"
+        },
+        "book-review": {
+          "en": "Book Review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Research normally <=15,000 incl. notes (exceptional <=20,000); case note <=6,000 incl. notes.",
+        "zh": "研究常规不超15000词含注（特殊不超20000）；案例评注不超6000词含注。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Shortened article title for the running head; omit identifying information in anonymous review.",
+        "zh": "页眉短题名；匿名审稿时不含可识别内容。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Postal address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full corresponding author postal address.",
+        "zh": "通讯作者完整邮寄地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "ethics",
+    "consent",
+    "ai-declaration",
+    "data-availability",
+    "author-contributions",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "source-note",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "author-contributions-blind",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "author-contributions",
+      "source-note"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "journal-of-agricultural-resources-and-environment-cn-submission",
+  "name": {
+    "zh": "《农业资源与环境学报》投稿稿",
+    "en": "Journal of Agricultural Resources and Environment Submission"
+  },
+  "description": {
+    "zh": "《农业资源与环境学报》研究报告与综述，现稿约10000–12000字，中英题录、图表与国标2025文献。",
+    "en": "Journal of Agricultural Resources and Environment articles and reviews: bilingual abstracts/captions, GB/T 7714-2025, 10,000–12,000 characters."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-agricultural-resources-and-environment-cn-submission/references.csl",
+  "reference": {
+    "label": "《农业资源与环境学报》官方稿件格式要求与写作示例",
+    "url": "https://www.aed.org.cn/download_upload_file.aspx?file_name=%2Fuploadfile%2Fnews_images%2Fnyzyyhjxb%2F2026-01-05%2F%E5%AD%A6%E6%8A%A5%E5%86%99%E4%BD%9C%E6%A8%A1%E7%89%88.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名宜≤20字；提供真实英文题名。",
+        "en": "Chinese title preferably ≤20 characters; provide its corresponding English title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究报告摘要含目的、方法、结果、结论；综述使用一般摘要。关键词5–8。",
+        "en": "Research abstracts have objective, methods, results and conclusions. Reviews use narrative abstracts. 5–8 keywords."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究报告",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "真实姓名、出生年、性别、籍贯、学历、职称、研究方向及邮箱。",
+        "en": "Actual name, birth year, gender, hometown, education, title, research interests and email."
+      },
+      "default": ""
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": {
+        "zh": "仅编辑部已给出时填写。",
+        "en": "Enter only when supplied by the editorial office."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "ars-mathematica-contemporanea-submission",
+  "name": {
+    "en": "Ars Mathematica Contemporanea Submission",
+    "zh": "Ars Mathematica Contemporanea 投稿稿"
+  },
+  "description": {
+    "en": "Ars Mathematica Contemporanea initial research submission PDF with the current journal layout and required title information.",
+    "zh": "适用于Ars Mathematica Contemporanea原创研究初投稿，包含期刊要求的首页信息。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ars-mathematica-contemporanea-submission/citation.csl",
+  "reference": {
+    "label": "Ars Mathematica Contemporanea Author Guidelines",
+    "url": "https://amc-journal.eu/index.php/amc/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "English initial PDF. Accepted papers require the journal’s official LaTeX class and source graphics. Keywords: 2–6.",
+        "zh": "英文PDF初投；录用后必须另交期刊LaTeX及原图。关键词2–6个。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "A concise running title; e.g. Neutral layout.",
+        "zh": "简短页眉题名，如Neutral layout。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter one or more 2020 Mathematics Subject Classification codes, e.g. 00A05.",
+        "zh": "填一个或多个2020数学分类号，如00A05。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

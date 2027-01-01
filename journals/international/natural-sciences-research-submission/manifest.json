@@ -1,0 +1,197 @@
+{
+  "id": "natural-sciences-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Natural Sciences Research Submission",
+    "zh": "《自然科学》研究投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Natural Sciences with flexible initial submission and journal-specific revised manuscript files.",
+    "zh": "适用于 Natural Sciences 原创研究与综述，含自由格式初投及刊规修订稿。"
+  },
+  "reference": {
+    "label": "Natural Sciences Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/26986248/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/natural-sciences-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Up to 7 keywords and 3 one-sentence interdisciplinary key points. Figure legends also in the main file; revised artwork separate.",
+        "zh": "关键词最多7个、跨学科要点最多3条每条一句。主稿含完整图题；修订图件另交。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "en": "Graphical TOC (≤80 words or 3 sentences; image 50 × 60 mm)",
+          "zh": "图形目录（≤80词或3句、图50×60毫米）"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial (free format)",
+          "zh": "自由格式初投"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "按刊规修订稿"
+        }
+      },
+      "description": {
+        "en": "Revision uses continuous body line numbers, separate artwork, appendices/supporting files, and a graphical abstract for research/reviews.",
+        "zh": "修订稿正文连续行号；图件、附录和补材另交，研究/综述须图摘。"
+      },
+      "setup": true
+    },
+    "line_number_mode": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Automatic by stage",
+          "zh": "按投稿阶段"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      },
+      "description": {
+        "en": "Automatic: optional line numbers off for initial submission, on for revised main text.",
+        "zh": "自动：初投稿默认不印可选行号，修订正文默认印连续行号。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "key-points",
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-summary",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "permission",
+      "trial-registration",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

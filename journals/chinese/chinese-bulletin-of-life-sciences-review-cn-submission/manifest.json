@@ -1,0 +1,152 @@
+{
+  "id": "chinese-bulletin-of-life-sciences-review-cn-submission",
+  "name": {
+    "zh": "《生命科学》综述投稿稿",
+    "en": "Chinese Bulletin of Life Sciences Review"
+  },
+  "description": {
+    "zh": "《生命科学》综述、评述投稿稿，小四1.5倍、中英文摘要及图文摘要，数字顺序双语题录。",
+    "en": "Chinese Bulletin of Life Sciences review submissions; 12 pt, 1.5 spacing, bilingual abstracts and graphical abstract."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-bulletin-of-life-sciences-review-cn-submission/references.csl",
+  "reference": {
+    "label": "《生命科学》现行投稿须知",
+    "url": "https://lifescience.sinh.ac.cn/notice.php"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名≤20字，中文摘要约200字、英语300–400词，关键词3–8。",
+        "en": "Chinese title ≤20 characters, Chinese abstract about 200 characters, English 300–400 words, 3–8 keywords."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实规范基金项目名称及编号；首页脚注。",
+        "en": "Actual official fund name and grant number, printed in the first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=英文完整题录；已有英译不重复。",
+        "en": "One citation key=complete English entry per line if native translated bibliographic data is absent."
+      },
+      "default": ""
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "实际通讯电话，首页脚注。",
+        "en": "Actual corresponding telephone, in first-page footnote."
+      },
+      "default": ""
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿含图摘，AI附件另导或完整预览；签名声明请上传作者原件。",
+        "en": "Manuscript includes graphical abstract; export AI attachment separately or in full preview. Upload actual signed declaration."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "graphical-abstract",
+        "ai-attachment"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "ai-attachment": {
+          "zh": "AI使用附件",
+          "en": "AI disclosure attachment"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "graphical-abstract",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "ai-attachment",
+    "ai-attachment-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure",
+      "ai-attachment"
+    ]
+  }
+}

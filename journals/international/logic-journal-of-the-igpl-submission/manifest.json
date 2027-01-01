@@ -1,0 +1,131 @@
+{
+  "id": "logic-journal-of-the-igpl-submission",
+  "name": {
+    "en": "Logic Journal of the IGPL Submission",
+    "zh": "《IGPL逻辑期刊》投稿稿"
+  },
+  "description": {
+    "en": "Logic Journal of the IGPL research manuscript, using alphabetically numbered references and the journal’s separate figure and table arrangement.",
+    "zh": "适用于《IGPL逻辑期刊》研究投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/logic-journal-of-the-igpl-submission/citation.csl",
+  "reference": {
+    "label": "Logic Journal of the IGPL author instructions",
+    "url": "https://academic.oup.com/jigpal/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "About 300-word abstract, five keywords and 30 printed pages. Supply figures separately and send a cover message.",
+        "zh": "摘要约300词、5个关键词，成刊约30页；图件和投稿信另交。"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Optional corresponding author telephone.",
+        "zh": "可填通讯作者电话。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "author-note-blind",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "author-contributions-blind",
+    "funding-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "telephone"
+    ]
+  },
+  "requires": "0.19.0"
+}

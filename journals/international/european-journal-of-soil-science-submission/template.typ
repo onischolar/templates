@@ -131,7 +131,7 @@
   section("ai-declaration",[Declaration of AI use])
   appendix()
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si{notice([Supporting information is supplied separately.])}
   refs()
   
   section("tables",[Tables])

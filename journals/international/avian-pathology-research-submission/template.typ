@@ -13,7 +13,7 @@
   set page(paper:"a4",margin:(x:85pt,y:72pt),numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(leading:15.6pt,spacing:15.6pt,justify:false)
-  set par.line(numbering:if meta.at("line_numbers",default:false) and mode in ("main","complete"){"1"}else{none},numbering-scope:"document",number-margin:left,number-align:right,number-clearance:12pt)
+  set par.line(numbering:if meta.at("line_numbers",default:true) and mode in ("main","complete"){"1"}else{none},numbering-scope:"document",number-margin:left,number-align:right,number-clearance:12pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:11pt,below:6pt,sticky:true)

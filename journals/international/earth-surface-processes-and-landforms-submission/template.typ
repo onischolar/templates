@@ -139,14 +139,14 @@
   section("ai-declaration",[Declaration of AI use])
   appendix()
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si{notice([Supporting information is supplied separately.])}
   refs()
   
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode=="main" and has(s("graphical-abstract-text")){notice([Graphical abstract text: Export separately using Document output → Graphical abstract text.])}
-  if mode=="main" and has(s("graphical-abstract")){notice([Graphical abstract image: Export separately using Document output → Graphical abstract image.])}
+  if mode=="main" and has(s("graphical-abstract-text")){notice([The graphical abstract text is supplied separately.])}
+  if mode=="main" and has(s("graphical-abstract")){notice([The graphical abstract image is supplied separately.])}
   if mode=="preview"{
     if has(s("graphical-abstract-text")){pagebreak(weak:true);section("graphical-abstract-text",[Graphical abstract text])}
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical-image()}

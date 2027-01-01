@@ -1,0 +1,247 @@
+{
+  "id": "turkish-journal-of-mathematics-research-submission",
+  "name": {
+    "en": "Turkish Journal of Mathematics Research Submission",
+    "zh": "《土耳其数学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Turkish Journal of Mathematics original research manuscript, with the journal’s LaTeX-template layout and numbered references.",
+    "zh": "适用于《土耳其数学杂志》原创研究稿，期刊作者原件版式及编号文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-mathematics-research-submission/citation.csl",
+  "reference": {
+    "label": "Turkish Journal of Mathematics Information for Authors and Manuscript Template",
+    "url": "https://journals.tubitak.gov.tr/math/styleguide.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "Research: ≤30 pages, ≤300 words abstract, ≤60 references, ≤10 figures and tables total. Submit official LaTeX and graphics files.",
+        "zh": "研究稿≤30页、摘要≤300词、文献≤60条、图表合计≤10；另交官方LaTeX及原图。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Running title for a blind manuscript; e.g. Neutral study.",
+        "zh": "匿名稿短题名，如Neutral study。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "AMS Mathematics Subject Classification code(s), e.g. 00A05, 01A05.",
+        "zh": "填写AMS数学分类号，如00A05, 01A05。"
+      }
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "en": "Author surnames",
+        "zh": "作者姓氏"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the exact family names in author order, separated by semicolons, e.g. ÖZDEMİR; SMITH.",
+        "zh": "依作者次序填准确的姓，分号隔开，如ÖZDEMİR; SMITH。"
+      }
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "en": "Received date",
+        "zh": "收稿日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Only fill the journal-assigned date if known.",
+        "zh": "已知期刊实际日期才填写。"
+      }
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "en": "Accepted date",
+        "zh": "录用日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Only fill the journal-assigned date if known.",
+        "zh": "已知期刊实际日期才填写。"
+      }
+    },
+    "final_date": {
+      "type": "string",
+      "label": {
+        "en": "Final version date",
+        "zh": "最终日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Only fill the journal-assigned date if known.",
+        "zh": "已知期刊实际日期才填写。"
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "en": "Layout",
+        "zh": "版式"
+      },
+      "default": "latex",
+      "options": [
+        "latex",
+        "double"
+      ],
+      "optionLabels": {
+        "latex": {
+          "en": "Official new LaTeX template",
+          "zh": "期刊新LaTeX原件"
+        },
+        "double": {
+          "en": "Website double-spaced style",
+          "zh": "网页双倍行距版"
+        }
+      },
+      "description": {
+        "en": "The mandatory journal LaTeX file uses 10pt; the web guidelines also describe 12pt double-spaced. Choose only if your editor requests it.",
+        "zh": "官方必交新LaTeX原件10pt；网页另有12pt双倍要求，按编辑要求选择。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for review; restart at 1 on each page.",
+        "zh": "审稿必需，每页从1开始。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "preprint"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "preprint"
+    ],
+    "privateFields": [
+      "author_surnames"
+    ]
+  }
+}

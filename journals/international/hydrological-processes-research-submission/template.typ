@@ -167,16 +167,16 @@
     section("ethics-statement",[Ethics statement])
   }
   section("ai-declaration",[Declaration of AI use])
-  if mode=="main" and has(s("appendix")){notice([Appendix: Export separately using Document output → Separate appendix.])}
+  if mode=="main" and has(s("appendix")){notice([The appendix is supplied separately.])}
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si{notice([Supporting information is supplied separately.])}
   refs()
   section("references-suggested",[References added after presubmission review])
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode=="main" and has(s("graphical-abstract")){notice([Graphical abstract: Export separately using Document output → Graphical abstract.])}
-  if mode=="main" and has(s("novelty-statement")){notice([Novelty statement: Export separately using Document output → Novelty statement.])}
+  if mode=="main" and has(s("graphical-abstract")){notice([The graphical abstract is supplied separately.])}
+  if mode=="main" and has(s("novelty-statement")){notice([The novelty statement is supplied separately.])}
   if mode=="preview"{
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}
     if has(s("novelty-statement")){pagebreak(weak:true);section("novelty-statement",[Novelty and international significance])}

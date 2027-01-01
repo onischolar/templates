@@ -117,8 +117,8 @@
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
   section("Additional notes","notes")
-  references()
   declarations()
+  references()
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
   if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}

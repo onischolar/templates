@@ -1,0 +1,165 @@
+{
+  "id": "egyptian-journal-of-aquatic-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Egyptian Journal of Aquatic Research Submission",
+    "zh": "《埃及水生研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions for the Egyptian Journal of Aquatic Research, with its prescribed 12-point, 1.5-spaced manuscript and APA references.",
+    "zh": "适用于该刊原创研究，正文12磅、1.5倍行距，APA引文。"
+  },
+  "reference": {
+    "label": "Egyptian Journal of Aquatic Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/egyptian-journal-of-aquatic-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/egyptian-journal-of-aquatic-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main: max. 15 pages incl. figures/tables; ≤6 keywords. Anonymous review; submit named title page and original figures separately.",
+        "zh": "主稿含图表最多15页，关键词≤6。匿名审稿另交署名题页和原始图件。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "cover-letter",
+        "declaration",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "en": "Declaration text (official form separate)",
+          "zh": "利益声明文字（官表另交）"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no competing interests.",
+        "zh": "仅当所有作者确认无利益冲突时勾选。"
+      },
+      "setup": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no funding.",
+        "zh": "仅在研究未获任何资助时勾选。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "graphical-abstract",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-research",
+      "author-contributions",
+      "data-availability",
+      "funding",
+      "ai-declaration",
+      "competing-interests",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

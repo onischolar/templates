@@ -1,0 +1,183 @@
+{
+  "id": "statistics-in-biopharmaceutical-research-submission",
+  "name": {
+    "en": "Statistics in Biopharmaceutical Research Submission",
+    "zh": "《生物制药统计研究》论文投稿稿"
+  },
+  "description": {
+    "en": "Statistics in Biopharmaceutical Research manuscripts following the American Statistical Association journal style, with fully double-spaced US Letter paper.",
+    "zh": "《生物制药统计研究》投稿稿，遵从美国统计学会期刊格式，US Letter纸张及全稿双倍行距。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/statistics-in-biopharmaceutical-research-submission/references.csl",
+  "reference": {
+    "label": "American Statistical Association Journal Style Guide (includes SBR)",
+    "url": "https://files.taylorandfrancis.com/asa-style-guide.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "description": {
+        "en": "Main is the article; online supplement includes separately assigned appendices. Complete includes every part.",
+        "zh": "主稿为文章，在线补材含分开提交的附录，完整稿保留各部分。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "appendix_location": {
+      "type": "string",
+      "default": "supplement",
+      "label": {
+        "en": "Appendix location",
+        "zh": "附录位置"
+      },
+      "options": [
+        "supplement",
+        "main"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "supplement": {
+          "en": "Online appendix",
+          "zh": "在线附录"
+        },
+        "main": {
+          "en": "Short appendix in article",
+          "zh": "主稿内短附录"
+        }
+      },
+      "description": {
+        "en": "The ASA directs appendices longer than two paragraphs to online supplements. Choose in-article only for short appendices.",
+        "zh": "美国统计学会要求超过两段的附录另作在线补材，短附录可随主稿。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

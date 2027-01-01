@@ -1,0 +1,221 @@
+{
+  "id": "journal-of-sport-for-development-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Sport for Development",
+    "zh": "Journal of Sport for Development 投稿稿"
+  },
+  "description": {
+    "en": "Research, evaluation protocol, review, commentary and research note manuscripts for Journal of Sport for Development, including separate artwork and appendices.",
+    "zh": "适用于 Journal of Sport for Development 的研究稿、评估方案、综述、评论、研究札记及独立图表和附录。"
+  },
+  "reference": {
+    "label": "Journal of Sport for Development: Authors instructions",
+    "url": "https://jsfd.org/authors/authors-instructions/"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "首投主稿"
+        },
+        "title-page": {
+          "en": "Submission metadata",
+          "zh": "投稿信息"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "独立补材"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main cover and text; tables, figures and appendix are separate. Turn on anonymity for review; enter author details in the journal form.",
+        "zh": "主稿含封面和正文；图表和附录另交。审稿时开启匿名，作者信息填投稿系统。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Actual word count on the first page; exclude refs, figures, tables and appendices except research notes include references.",
+        "zh": "首页真实字数；除研究札记含参考文献外，其余不含参考文献、图表和附录。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "protocol",
+        "systematic-review",
+        "integrative-review",
+        "commentary",
+        "research-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research (5,000–8,000 words)",
+          "zh": "原创研究（5000–8000词）"
+        },
+        "protocol": {
+          "en": "Evaluation protocol (≤3,000 words)",
+          "zh": "评估方案（≤3000词）"
+        },
+        "systematic-review": {
+          "en": "Systematic review (5,000–8,000 words)",
+          "zh": "系统综述（5000–8000词）"
+        },
+        "integrative-review": {
+          "en": "Integrative review (5,000–8,000 words)",
+          "zh": "整合综述（5000–8000词）"
+        },
+        "commentary": {
+          "en": "Commentary (1,500–3,000 words)",
+          "zh": "评论（1500–3000词）"
+        },
+        "research-note": {
+          "en": "Research note (≤5,000 words incl. references)",
+          "zh": "研究札记（含文献≤5000词）"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤200 words, up to 5 keywords; artwork ≤4 (commentary ≤2), references ≤20 for protocol or ≤25 for commentary.",
+        "zh": "摘要≤200词、关键词≤5；图表≤4（评论≤2）；方案参考文献≤20、评论≤25。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "The journal requires continuous line numbers in the review manuscript.",
+        "zh": "审稿主稿须印连续行号。"
+      }
+    },
+    "primary_theme": {
+      "type": "string",
+      "label": {
+        "en": "Primary theme",
+        "zh": "主要主题"
+      }
+    },
+    "secondary_theme": {
+      "type": "string",
+      "label": {
+        "en": "Secondary theme",
+        "zh": "次要主题"
+      }
+    },
+    "study_region": {
+      "type": "string",
+      "label": {
+        "en": "Region",
+        "zh": "地区"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-references",
+    "prisma-checklist",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-note",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplement",
+    "cover-letter",
+    "cover-letter-blind",
+    "present-address",
+    "present-address-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "present-address"
+    ]
+  }
+}

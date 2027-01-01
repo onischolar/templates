@@ -1,0 +1,126 @@
+{
+  "id": "chinese-journal-of-environmental-management-cn-submission",
+  "name": {
+    "zh": "《中国环境管理》投稿稿",
+    "en": "Chinese Journal of Environmental Management Submission"
+  },
+  "description": {
+    "zh": "《中国环境管理》普通投稿稿，双语题录，首页作者与基金脚注，GB/T 7714-2015顺序编码。",
+    "en": "Chinese Journal of Environmental Management regular submissions; bilingual metadata, first-page footnotes and GB/T 7714-2015 numeric."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国环境管理》官方投稿须知",
+    "url": "https://sthjqkjq.cesp.com.cn/cn/zghjgl/info/27119"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名一般≤20字，中文摘要约400字、英文半A4页，关键词3–8。",
+        "en": "Chinese title generally ≤20 characters, Chinese abstract about 400 characters, longer English abstract, 3–8 keywords."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "填写实际基金类别、名称及编号；首页脚注。",
+        "en": "Enter actual grant category, name and number; first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、学位/学历、职称及真实简介。",
+        "en": "Enter the actual author information or classification as applicable."
+      },
+      "default": ""
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "责任作者简介",
+        "en": "Responsible author biography"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、学位/学历、职称及真实简介。",
+        "en": "Enter the actual author information or classification as applicable."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "按2015年第五版填写实际分类号，可多项。",
+        "en": "Enter the actual author information or classification as applicable."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "ecological-civilization-research-cn-submission",
+  "name": {
+    "zh": "《生态文明研究》普通实证论文投稿稿",
+    "en": "Ecological Civilization Research Empirical Article Submission"
+  },
+  "description": {
+    "zh": "《生态文明研究》普通实证稿。约17000字、题名≤30字、摘要≤400字、关键词3–5；不含理论页注体例。",
+    "en": "Empirical papers for Ecological Civilization Research: about 17,000 Chinese characters, title ≤30, abstract ≤400, 3–5 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《生态文明研究》编辑部2026年投稿须知",
+    "url": "https://riecoori.ajcass.com/Home/Show/?ChannelID=1631"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者排序、单位、职称职务、学历学位、通讯地址及电子邮箱；通讯作者请明确标记。",
+        "en": "Author order, affiliation, position/title, degree, postal address and email; identify the corresponding author."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "真实通信地址、邮编、邮箱及补充联系方式。",
+        "en": "Actual address, postal code, email and additional contact details."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "双向匿名；主稿、完整稿及作者页分别导出。查重、AIGC报告及参考文献影印件另备。",
+        "en": "Double-anonymous review. Export manuscript, complete proof or author sheet. Supply originality, AI report and reference copies separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿（含作者页）",
+          "en": "Complete manuscript"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "clinical-nuclear-medicine-submission",
+  "name": {
+    "zh": "Clinical Nuclear Medicine 投稿稿",
+    "en": "Clinical Nuclear Medicine Submission"
+  },
+  "description": {
+    "zh": "Clinical Nuclear Medicine 普通原著及综述投稿稿，独立题页、图表与投稿信，数字引文。",
+    "en": "Clinical Nuclear Medicine original manuscripts and reviews; title page, separate figures and tables, cover letter, numeric references."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-nuclear-medicine-submission/references.csl",
+  "reference": {
+    "label": "Clinical Nuclear Medicine Instructions for Authors",
+    "url": "https://edmgr.ovid.com/cnm/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著约≤4500词；综述同普通稿式。结构摘要≤250词，关键词3–6，通常作者≤7。",
+        "en": "Original up to 4,500 words; reviews use same format. Structured abstract ≤250; 3–6 keywords; normally ≤7 authors."
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "普通原著",
+          "en": "Original manuscript"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿图表另交，盲开时首页仅题名；独立题页/图/表/投稿信；完整预览保全部。",
+        "en": "Submit figures and tables separately. With anonymity enabled, the first main page is title only. Complete preview retains all."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写真实通讯地址。",
+        "en": "Actual correspondence address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "填写真实通讯电话。",
+        "en": "Actual correspondence telephone."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过45字符（含空格）。",
+        "en": "At most 45 characters including spaces."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者最高学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者实际姓名填写各作者最高学位，不自动推断。",
+        "en": "Enter actual highest academic degrees for all authors in author order."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "description": {
+        "zh": "填写真实传真。",
+        "en": "Enter the actual fax number."
+      },
+      "default": ""
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "印本邮寄地址",
+        "en": "Reprint address"
+      },
+      "description": {
+        "zh": "与通讯地址不同才填实际地址。",
+        "en": "Actual reprint address, if different from correspondence address."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "reprint_address",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

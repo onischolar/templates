@@ -109,6 +109,65 @@
   } }
   
   
+  let graphic-alt(c)={
+    if c==none{return ()}
+    if c.func()==image{return (c.at("alt",default:none),)}
+    let children=c.at("children",default:())
+    if c.has("body"){children.push(c.body)}
+    children.map(graphic-alt).flatten()
+  }
+  let capture-art(body,kind)={
+    show figure:f=>context{
+      if f.kind==kind{
+        let p=oni-parts(f)
+        let original=if p==none{f.body}else{p.body}
+        let descriptions=graphic-alt(original).filter(has)
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,n:n,body:original,title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<cl-separate-art>])
+      }
+    }
+    show table:t=>if kind==table{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<cl-separate-art>])}
+    show text:none
+    show raw:none
+    show quote:q=>q.body
+    show line:none
+    show heading:none
+    show ref:none
+    show math.equation:none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<cl-source-footnote>])}
+    show list:none
+    show enum:none
+    show parbreak:none
+    show pagebreak:none
+    pdf.artifact(body)
+  }
+  let deferred(kind)=context{
+    let artwork=kind==image
+    let rows=query(<cl-separate-art>).map(m=>m.value).filter(r=>r.kind==kind)
+    
+    for (i,r) in rows.enumerate(){
+      if i>0{pagebreak(weak:true)}
+      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
+      if kind==table{caption;r.body}else if artwork{
+        {
+          set figure(supplement:r.supplement,numbering:_=>r.n,alt:if has(r.alt){r.alt}else{"Figure"})
+          oni-figure(r.body,kind:image,caption:r.title)
+        }
+      }else{caption}
+      if r.translated!=none{block(r.translated)}
+      if r.note!=none{block(r.note)}
+      if r.footnotes!=none{r.footnotes}
+    }
+  }
+  if mode in ("figures","tables"){
+    let kind=if mode=="tables"{table}else{image}
+    show footnote.entry:e=>context{if not query(<cl-source-footnote>).any(m=>m.value==e.note.location()){e}}
+    title()
+    capture-art({s("body");appendix();s("tables");s("figures")},kind)
+    deferred(kind)
+    if kind==image{section("figure-legends",[Figure captions])}
+    return
+  }
   if mode=="supplement"{supplement();refs();return}
   let graphical()={
     set page(numbering:none)
@@ -138,14 +197,14 @@
   section("ai-declaration",[Declaration of AI use])
   
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information is supplied in a separate file.])}
   refs()
   appendix()
   section("tables",[Tables])
   section("figures",[Figures])
   section("figure-legends",[Figure captions])
-  if mode in ("main","revision") and has(s("graphical-abstract")){notice([Social media image: Export separately using Document output → Social media image.])}
-  if mode in ("main","revision") and has(s("postable-abstract")){notice([Social media summary: Export separately using Document output → Social media summary.])}
+  if mode in ("main","revision") and has(s("graphical-abstract")){notice([The social media image is supplied separately.])}
+  if mode in ("main","revision") and has(s("postable-abstract")){notice([The social media summary is supplied separately.])}
   if mode=="preview"{
     if has(s("graphical-abstract")){pagebreak(weak:true);graphical()}
     if has(s("postable-abstract")){pagebreak(weak:true);section("postable-abstract",[Social media summary])}

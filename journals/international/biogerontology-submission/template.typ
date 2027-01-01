@@ -22,8 +22,9 @@
   let car=meta.at("target_journal",default:"bio")=="car"
   let veg=meta.at("target_journal",default:"bio")=="veg"
   let geo=meta.at("target_journal",default:"bio")=="geo"
+  let ijhs=meta.at("target_journal",default:"bio")=="ijhs"
   let vr=meta.at("target_journal",default:"bio")=="vr"
-  let venue=if vr{"Virtual Reality"}else if eja{"European Journal of Ageing"}else if bsf{"Brain Structure and Function"}else if serra{"Stochastic Environmental Research and Risk Assessment"}else if jnt{"Journal of Neural Transmission"}else if awmh{"Archives of Women’s Mental Health"}else if cnd{"Cognitive Neurodynamics"}else if mbd{"Metabolic Brain Disease"}else if ntr{"Neurotoxicity Research"}else if bmdv{"Biomedical Microdevices"}else if rect{"Reviews of Environmental Contamination and Toxicology"}else if resb{"Reviews in Environmental Science and Bio/Technology"}else if geo{"Journal of Geovisualization and Spatial Analysis"}else if veg{"Vegetation History and Archaeobotany"}else if car{"Carbonates and Evaporites"}else{"Biogerontology"}
+  let venue=if ijhs{"Indian Journal of History of Science"}else if vr{"Virtual Reality"}else if eja{"European Journal of Ageing"}else if bsf{"Brain Structure and Function"}else if serra{"Stochastic Environmental Research and Risk Assessment"}else if jnt{"Journal of Neural Transmission"}else if awmh{"Archives of Women’s Mental Health"}else if cnd{"Cognitive Neurodynamics"}else if mbd{"Metabolic Brain Disease"}else if ntr{"Neurotoxicity Research"}else if bmdv{"Biomedical Microdevices"}else if rect{"Reviews of Environmental Contamination and Toxicology"}else if resb{"Reviews in Environmental Science and Bio/Technology"}else if geo{"Journal of Geovisualization and Spatial Analysis"}else if veg{"Vegetation History and Archaeobotany"}else if car{"Carbonates and Evaporites"}else{"Biogerontology"}
   let lead=3.8pt
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
@@ -98,14 +99,17 @@
         let geo-private=k in ("funding","conflicts","author-contributions","ethics","consent")
         if not ((mode!="title" or cnd) and k=="ai-declaration") and (not geo or (if title-only{geo-private}else{not named or not geo-private})){
           let key=if named{k}else{k+"-blind"}
-          if ((k=="conflicts" and (not geo or title-only or present(key))) or (k=="funding" and not jnt and not awmh and not cnd and (not geo or title-only or present(key)))) or (k=="data-availability" and not rect and not resb and not veg and meta.at("article_type",default:"research") in ("research","methodology","awmh-research","awmh-short","cnd-research","cnd-brief","mbd-research","mbd-short")){heading(numbering:none,label);s(key);parbreak()}
+          if ((k=="conflicts" and (not geo or title-only or present(key))) or (k=="funding" and not ijhs and not jnt and not awmh and not cnd and (not geo or title-only or present(key)))) or (k=="data-availability" and not ijhs and not rect and not resb and not veg and meta.at("article_type",default:"research") in ("research","methodology","awmh-research","awmh-short","cnd-research","cnd-brief","mbd-research","mbd-short")){heading(numbering:none,label);s(key);parbreak()}
           else{section(label,key)}
         }
       }
     }
   }
   let abstract()={
-    if jnt or awmh{
+    if ijhs{
+      let pairs=(("Purpose","abstract-objective"),("Methods","abstract-methods"),("Results","abstract-results"),("Conclusion","abstract-conclusions"))
+      if present("abstract") or pairs.any(((_,k))=>present(k)){heading(numbering:none)[Abstract];if present("abstract"){s("abstract");parbreak()};for (label,k) in pairs{if present(k){block([#strong(label): #s(k)])}}}
+    }else if jnt or awmh{
       let typ=meta.at("article_type",default:"research")
       let pairs=(("Purpose","abstract-objective"),("Methods","abstract-methods"),("Results","abstract-results"),(if awmh{"Conclusions"}else{"Conclusion"},"abstract-conclusions"))
       if present("abstract") or pairs.any(((_,k))=>present(k)){
@@ -124,9 +128,9 @@
   let ga()={set figure(numbering:none);s("graphical-abstract")}
   if mode=="graphical"{set page(numbering:none);ga();return}
   if mode=="cover"{title();if named{identity();section("Cover letter","cover-letter")};return}
-  if mode=="title"{title();identity();wordcount();if named{title-note();section("Acknowledgements","acknowledgements");section("Author note","author-note");if cnd{declarations()}else if geo{declarations(title-only:true)}};abstract();return}
+  if mode=="title"{title();identity();wordcount();if named{title-note();if not ijhs{section("Acknowledgements","acknowledgements")};section("Author note","author-note");if cnd{declarations()}else if geo{declarations(title-only:true)}};abstract();return}
   if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
-  let separate=not jnt and named and (people.len()>0 or ("source-note","acknowledgements","funding","author-note","contact-details","conflicts","author-contributions","ethics","consent","data-availability").any(present))
+  let separate=not jnt and not ijhs and named and (people.len()>0 or ("source-note","acknowledgements","funding","author-note","contact-details","conflicts","author-contributions","ethics","consent","data-availability").any(present))
   if separate{
     title();identity();wordcount();title-note();section("Acknowledgements","acknowledgements");section("Author note","author-note");if cnd{declarations()}else if geo{declarations(title-only:true)};pagebreak(weak:true)
   }
@@ -134,7 +138,7 @@
   if not separate{
     identity();wordcount()
     if bsf or serra or awmh or cnd or mbd or ntr or bmdv or rect or resb or geo or veg or car or vr{let key=if named{"source-note"}else{"source-note-blind"};if present(key){footnote(numbering:n=>"")[#s(key)]}}else{section("Title note",if named{"source-note"}else{"source-note-blind"})}
-    if named{section("Acknowledgements","acknowledgements");section("Author note","author-note")}
+    if named{if not ijhs{section("Acknowledgements","acknowledgements")};section("Author note","author-note")}
   }
   abstract()
   if present("graphical-abstract"){
@@ -148,7 +152,7 @@
     let items=if has(b){b.at("children",default:(b,))}else{()}
     let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
     let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-    let ai()=if serra or jnt or awmh or cnd or mbd or ntr or bmdv or rect or resb or geo or veg or car or vr{let k=if named{"ai-declaration"}else{"ai-declaration-blind"};if present(k){heading(level:2,numbering:none)[AI use declaration];s(k);parbreak()}}else{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+    let ai()=if ijhs or serra or jnt or awmh or cnd or mbd or ntr or bmdv or rect or resb or geo or veg or car or vr{let k=if named{"ai-declaration"}else{"ai-declaration-blind"};if present(k){heading(level:2,numbering:none)[AI use declaration];s(k);parbreak()}}else{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
     for (i,x) in items.enumerate(){
       if stop!=none and i==stop{ai()}
       x
@@ -176,13 +180,14 @@
   }
   section("Additional notes","notes")
   if bsf or serra or mbd{references()}
-  if (not cnd or not separate or not named) and (present("body") or present("abstract") or ((jnt or awmh or cnd or mbd or ntr or bmdv or rect or resb or geo or veg or car or vr) and ("abstract-objective","abstract-methods","abstract-results","abstract-conclusions").any(present)) or ("funding","conflicts","data-availability","materials-availability","code-availability","author-contributions","ethics","consent").any(k=>present(if named{k}else{k+"-blind"}))){declarations()}
+  if (not cnd or not separate or not named) and (present("body") or present("abstract") or ((ijhs or jnt or awmh or cnd or mbd or ntr or bmdv or rect or resb or geo or veg or car or vr) and ("abstract-objective","abstract-methods","abstract-results","abstract-conclusions").any(present)) or ("funding","conflicts","data-availability","materials-availability","code-availability","author-contributions","ethics","consent").any(k=>present(if named{k}else{k+"-blind"}))){declarations()}
+  if ijhs{if named{section("Acknowledgements","acknowledgements")};block([The view(s) expressed in the articles are of the author(s) and INSA does not necessarily own responsibility for the same.])}
   if not (bsf or serra or mbd){references()}
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
   section("Supplementary material captions","supplementary-caption")
   if named and present("cover-letter"){if mode=="complete"{section("Cover letter","cover-letter")}else{block[The cover letter accompanies the submission separately.]}}
-  if present("supplement"){if mode=="complete"{if veg or car or vr{
+  if present("supplement"){if mode=="complete"{if ijhs or veg or car or vr{
     pagebreak(weak:true);title();block(venue);identity();heading(numbering:none)[Supplementary material]
     set figure(numbering:"S1");set math.equation(numbering:"(S1)")
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)

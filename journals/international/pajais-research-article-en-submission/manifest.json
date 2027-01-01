@@ -5,48 +5,93 @@
     "en": "PAJAIS English Submission"
   },
   "description": {
-    "zh": "适用于 Pacific Asia Journal of the Association for Information Systems 的英文研究论文及研究观点投稿稿。",
-    "en": "Research article and research perspective submission for Pacific Asia Journal of the Association for Information Systems."
+    "zh": "PAJAIS 英文研究论文及研究观点投稿；结构摘要、独立题页、逐点修订回复与录用终稿。",
+    "en": "PAJAIS research and research perspective submissions; structured abstract, separate title page, revision response and accepted manuscript."
   },
   "category": "journal",
   "class": "article",
   "lang": "en",
+  "requires": "0.19.0",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pajais-research-article-en-submission/pajais-apa-6th-edition-no-doi.csl",
   "reference": {
-    "label": "PAJAIS Guide for Authors",
+    "label": "PAJAIS official author guidelines and Word templates",
     "url": "https://aisel.aisnet.org/pajais/styleguide.html"
   },
   "params": {
     "document_part": {
       "type": "string",
       "label": {
-        "zh": "输出内容",
-        "en": "Document output"
+        "zh": "导出部分",
+        "en": "Export part"
       },
       "default": "preview",
+      "description": {
+        "zh": "匿名开关独立控制署名；请按当前投稿阶段选择导出部分。",
+        "en": "Anonymity controls identity independently. Choose the export appropriate for the submission stage."
+      },
       "options": [
         "preview",
         "main",
-        "title-page"
+        "title-page",
+        "final",
+        "cover-letter",
+        "response",
+        "supplement"
       ],
       "optionLabels": {
-        "preview": {
-          "zh": "完整核对稿",
-          "en": "Complete checking copy"
-        },
         "main": {
           "zh": "投稿主稿",
           "en": "Main manuscript"
         },
         "title-page": {
-          "zh": "独立编辑署名页",
-          "en": "Separate editorial title page"
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "final": {
+          "zh": "录用终稿",
+          "en": "Accepted manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "逐点回复",
+          "en": "Revision response"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
         }
       },
-      "setup": true,
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
       "description": {
-        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
-        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+        "zh": "普通研究稿建议约12000词。",
+        "en": "Approximately 12,000 words for research manuscripts; no formal page limit."
+      }
+    },
+    "conflict_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "确认无利益冲突",
+        "en": "Confirm no conflict of interest"
+      },
+      "default": false,
+      "description": {
+        "zh": "仅实际无利益冲突才选择；已填写声明优先。",
+        "en": "Select only when the authors confirm no conflict; a written declaration takes precedence."
       }
     },
     "correspondence_postal_address": {
@@ -114,12 +159,65 @@
       "description": "Structured abstract: Conclusions"
     }
   },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "previous-publications",
+    "author-biographies",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "cover-letter",
+    "response-reviewer-comments",
+    "response-author-reply",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "present-address",
+    "supplement",
+    "reporting-checklist"
+  ],
   "review": {
     "privateFields": [
       "publication_history",
       "correspondence_postal_address",
       "conflict_statement",
       "funding_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "previous-publications",
+      "author-biographies",
+      "ai-disclosure",
+      "cover-letter",
+      "response-reviewer-comments",
+      "response-author-reply",
+      "author-contributions",
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "present-address"
     ]
   }
 }

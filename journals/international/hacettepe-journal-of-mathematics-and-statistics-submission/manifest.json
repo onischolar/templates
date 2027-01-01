@@ -1,0 +1,195 @@
+{
+  "id": "hacettepe-journal-of-mathematics-and-statistics-submission",
+  "name": {
+    "en": "Hacettepe Journal of Mathematics and Statistics",
+    "zh": "Hacettepe Journal of Mathematics and Statistics 投稿稿"
+  },
+  "description": {
+    "en": "Hacettepe Journal of Mathematics and Statistics research and survey manuscripts with the journal style geometry and alphabetically numbered references.",
+    "zh": "适用于Hacettepe Journal of Mathematics and Statistics研究及综述稿，期刊原定版式与姓氏排序数字文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hacettepe-journal-of-mathematics-and-statistics-submission/citation.csl",
+  "reference": {
+    "label": "Hacettepe Journal of Mathematics and Statistics author guidelines",
+    "url": "https://dergipark.org.tr/en/pub/hujms/writing-rules"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        }
+      },
+      "description": {
+        "en": "English PDF; submit the journal’s LaTeX source and original graphics as required. Abstract ≤250 words.",
+        "zh": "英文PDF版式；按须知提交期刊LaTeX源及原图，摘要≤250词。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "A concise running title; e.g. Neutral layout.",
+        "zh": "简短页眉题名，如Neutral layout。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "AMS classification",
+        "zh": "AMS分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Required 2020 AMS codes, comma-separated; e.g. 00A05, 01A05.",
+        "zh": "必填2020 AMS分类号，逗号分隔，如00A05, 01A05。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "survey"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "survey": {
+          "en": "Survey article",
+          "zh": "综述论文"
+        }
+      },
+      "description": {
+        "en": "Choose the journal’s regular research or survey article type.",
+        "zh": "选择本刊研究论文或综述论文。"
+      }
+    },
+    "abstract_citation_note": {
+      "type": "string",
+      "label": {
+        "en": "Abstract citation details",
+        "zh": "摘要引文详情"
+      },
+      "default": "",
+      "description": {
+        "en": "If citing in the abstract, enter the authors, title, journal and year in full; leave empty if not applicable.",
+        "zh": "若摘要含引文，填完整作者、题名、期刊及出版年；不适用可留空。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet", "manuscript")
+  let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -26,10 +26,10 @@
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
   show figure.where(kind:table): set figure.caption(position:top)
-  show figure.caption: set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
+  show figure.caption: set par(first-line-indent:0pt,leading:14.3pt,spacing:14.3pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt,sticky:true)
   set table(align:left+top,inset:(x:4pt,y:4pt))
-  show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  show table.cell: set par(first-line-indent:0pt,leading:14.3pt,spacing:14.3pt)
   show table: set text(size:11pt)
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
   show footnote.entry: note => []
@@ -49,7 +49,8 @@
     let parts=(("Problem definition","abstract-problem"),("Methodology/results","abstract-methodology"),("Managerial implications","abstract-implications"))
     if parts.any(p=>available(p.at(1))) {
       heading(numbering:none)[Abstract]
-      for (h,k) in parts {if available(k){block([#strong(h): #s(k)])}}
+      if available("abstract"){s("abstract");parbreak()}
+      for (h,k) in parts {block([#strong(h): #s(k)])}
     } else {section("Abstract","abstract")}
     keywords()
   }
@@ -77,6 +78,11 @@
     section("Data availability","data-availability")
     section("AI use statement","ai-declaration")
     section("Author biographies","biography")
+  }
+  let blind-declarations() = {
+    for (h,k) in (("Funding","funding-blind"),("Declaration of competing interest","conflicts-blind"),("Author contributions","author-contributions-blind"),("Ethics statement","ethics-blind"),("Data availability","data-availability-blind"),("AI use statement","ai-declaration-blind")){
+      section(h,k)
+    }
   }
   let refs() = {
     if available("bibliography") or available("bib_manual") {
@@ -113,23 +119,22 @@
   }
 
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {first-title(t:[Online Appendix / E-Companion]);first-title();flow(s("supplement"));if available("supplement"){refs()}}
-  else if mode=="appendix" {first-title(t:[Online Appendix]);first-title();appendices();if available("appendix"){refs()}}
+  else if mode=="supplement" {first-title(t:[Online Appendix / E-Companion]);first-title();if named{ident()};flow(s("supplement"));if available("supplement"){refs()}}
+  else if mode=="appendix" {first-title(t:[Online Appendix]);first-title();if named{ident()};appendices();if available("appendix"){refs()}}
   else {
     first-title()
     if named{ident()}
     abstract()
     flow(s("body"))
-    if named{private()}
+    flow(s("tables"))
+    flow(s("figures"))
+    if named{private()}else{blind-declarations()}
     refs()
     appendices()
     if mode=="review-copy"{section("Supplementary material","supplement")}
   }
 
-  // Non-empty sections left out of a submission variant must remain findable.
-  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
-  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
-  if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+  if mode=="manuscript" and available("supplement"){
+    block(width:100%,above:6pt,text(style:"italic",[Electronic companion supplied separately.]))
   }
 }

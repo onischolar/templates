@@ -84,7 +84,7 @@
     title();identity()
     if named{
       if present("source-note"){footnote(numbering:n=>"")[#s("source-note")]}
-      section("Acknowledgments","acknowledgements");section("Funding","funding");section("Disclosures","conflicts");section("Author note","author-note")
+      section("Acknowledgments","acknowledgements");section("Author note","author-note")
     }else{if present("source-note-blind"){footnote(numbering:n=>"")[#s("source-note-blind")]}}
   }
   let pairs=(("Background","abstract-background"),("Objective","abstract-objective"),("Materials and methods","abstract-methods"),("Results","abstract-results"),("Conclusion","abstract-conclusions"))
@@ -101,10 +101,11 @@
       if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
     }
   }
+  let declaration-fields=(("Funding","funding"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent for publication","consent-publication"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","conflicts"))
   let declarations()={
-    let fields=(("Funding","funding"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent for publication","consent-publication"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","conflicts"))
+    let fields=declaration-fields
     if present("body") or fields.any(((_,k))=>present(if named{k}else{k+"-blind"})){
-      heading(numbering:none)[Statements and Declarations]
+      heading(numbering:none)[Declarations]
       for (label,k) in fields{
         let key=if named{k}else{k+"-blind"}
         if present(key) or (typ=="research" and k=="data-availability") or k=="conflicts"{
@@ -113,10 +114,10 @@
       }
     }
   }
-  if mode=="title"{title-info();return}
+  if mode=="title"{title-info();declarations();return}
   if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary information];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
   if mode=="graphical"{s("graphical-abstract");return}
-  if mode=="complete"{title-info()}else{title();identity();if named and (present("acknowledgements") or present("author-note") or present("source-note")){block([Author notes and acknowledgments are included on the separate title page.])}}
+  if mode=="complete"{title-info();declarations()}else{title();identity();if named and (present("acknowledgements") or present("author-note") or present("source-note") or declaration-fields.any(((_,k))=>present(k))){block([Declarations, acknowledgments and author notes are supplied on the separate title page.])}}
   if present("body") or present("abstract") or pairs.any(((_,k))=>present(k)){abstract()}
   counter(footnote).update(0)
   if typ=="arising"{block([Dear Editor,])}
@@ -141,7 +142,6 @@
     oni-run-in-headings(s("appendix"),levels:(4,5))
   }}
   section("Additional notes","notes")
-  declarations()
   references()
   section("Additional figure legends","figure-legends");section("Table legends","table-legends")
   section("Supplementary material captions","supplementary-caption")

@@ -1,0 +1,247 @@
+{
+  "id": "south-african-journal-of-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "South African Journal of Science",
+    "zh": "South African Journal of Science 投稿稿"
+  },
+  "description": {
+    "en": "Peer-reviewed research articles, review articles and research letters for the South African Journal of Science.",
+    "zh": "适用于 South African Journal of Science 同行评审研究、综述和研究札记。"
+  },
+  "reference": {
+    "label": "South African Journal of Science Guidelines for Authors",
+    "url": "https://sajs.co.za/index.php/sajs/guidelines-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/south-african-journal-of-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "contributors",
+        "preview",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main document",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "contributors": {
+          "en": "Contributions and acknowledgements",
+          "zh": "贡献与致谢"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "回复审稿人"
+        }
+      },
+      "description": {
+        "en": "Submit Word or LaTeX, the independent title and contributor files, and the original journal AI form. PDF is for checking layout.",
+        "zh": "投稿使用 Word 或 LaTeX，另交题页、贡献致谢和官方 AI 表；PDF 用于排版核查。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "letter": {
+          "en": "Research Letter",
+          "zh": "研究札记"
+        }
+      },
+      "description": {
+        "en": "Research 6000 words/60 refs/10 figures+tables; Review 6000/80/10; Letter 2000/30/5. Counts include abstract, significance and references.",
+        "zh": "研究6000词/60文献/10图表；综述6000/80/10；札记2000/30/5。含摘要、意义、文献。"
+      }
+    },
+    "ai_disclosure_form": {
+      "type": "string",
+      "label": {
+        "en": "AI disclosure notes",
+        "zh": "AI 披露备忘"
+      },
+      "default": "",
+      "description": {
+        "en": "Complete the original journal AI disclosure form for all submissions; use these notes to prepare it.",
+        "zh": "所有投稿必须作者填写官方 AI 披露原表；此处仅作备忘。"
+      }
+    },
+    "sdg": {
+      "type": "string",
+      "label": {
+        "en": "SDGs",
+        "zh": "可持续发展目标"
+      },
+      "default": "",
+      "description": {
+        "en": "List relevant UN Sustainable Development Goals or enter None yourself.",
+        "zh": "填写实际相关目标；如无由作者填写 None。"
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "en": "Data availability",
+        "zh": "数据状态"
+      },
+      "default": "unselected",
+      "setup": true,
+      "options": [
+        "unselected",
+        "Open data set",
+        "All data included",
+        "On request from authors",
+        "Not available",
+        "Not applicable"
+      ],
+      "optionLabels": {
+        "Open data set": {
+          "en": "Open data set",
+          "zh": "开放数据"
+        },
+        "All data included": {
+          "en": "All data included",
+          "zh": "全部数据已含"
+        },
+        "On request from authors": {
+          "en": "On request from authors",
+          "zh": "向作者索取"
+        },
+        "Not available": {
+          "en": "Not available",
+          "zh": "不可用"
+        },
+        "Not applicable": {
+          "en": "Not applicable",
+          "zh": "不适用"
+        },
+        "unselected": {
+          "en": "Not selected",
+          "zh": "未选"
+        }
+      },
+      "description": {
+        "en": "Choose the actual status and elaborate under Data availability.",
+        "zh": "按实际情况选择，并在数据可用性栏补充说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "notes",
+    "bibliography",
+    "author-note",
+    "present-address",
+    "present-address-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "permissions",
+    "permissions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "contributors",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "supplement",
+    "supplement-references",
+    "cover-letter",
+    "cover-letter-blind",
+    "reviewer-suggestions",
+    "reviewer-opposition",
+    "response-to-reviewers",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "conflicts",
+      "funding",
+      "ethics",
+      "consent-participate",
+      "permissions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "present-address",
+      "author-contributions",
+      "reviewer-suggestions",
+      "reviewer-opposition",
+      "contributors"
+    ]
+  }
+}

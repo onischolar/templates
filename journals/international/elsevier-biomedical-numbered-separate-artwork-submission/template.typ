@@ -6,6 +6,7 @@
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let target=g("target_journal",d:"peptides")
+  let double-spaced=target=="process" or g("double_spacing",d:false)
   let a = if meta.is_blind { () } else { meta.authors }
   set document(title: if has(meta.title) { meta.title } else { "Manuscript" }, author: a.map(x => x.name))
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
@@ -49,13 +50,13 @@
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:if g("double_spacing",d:false){15.6pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else{8pt},justify:false,first-line-indent:0pt)
+  set par(leading:if double-spaced{15.6pt}else{9pt},spacing:if double-spaced{15.6pt}else{8pt},justify:false,first-line-indent:0pt)
   set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:8pt) if target=="repro" and g("document_part",d:"main")=="main"
   show selector(raw).or(figure,footnote.entry):set par.line(numbering:none) if target=="repro"
   set heading(numbering:if target in ("alcohol","cbm"){none}else{"1.1"})
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(above:if g("double_spacing",d:false){20pt}else{12pt},below:if g("double_spacing",d:false){15.6pt}else{6pt},sticky:true)
+  show heading:set block(above:if double-spaced{20pt}else{12pt},below:if double-spaced{15.6pt}else{6pt},sticky:true)
   show heading.where(level:2):set text(size:11pt,style:"italic")
   show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
   show heading.where(level:4):set text(size:10pt,weight:"regular")
@@ -68,7 +69,6 @@
   show figure.caption.where(position:top): set block(sticky:true)
   show table: set text(size:9pt)
   show table.cell: set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
-  set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
@@ -142,7 +142,7 @@
           counter(math.equation).update(0)
           {
             set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-            show heading.where(level:1): h=>block(width:100%,above:if g("double_spacing",d:false){20pt}else{12pt},below:if g("double_spacing",d:false){15.6pt}else{6pt},sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+            show heading.where(level:1): h=>block(width:100%,above:if double-spaced{20pt}else{12pt},below:if double-spaced{15.6pt}else{6pt},sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
             show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
             show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
             set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
@@ -212,7 +212,7 @@
     if not meta.is_blind{sec("group-members",[Group members])}
     sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
-    bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})
+    bib([References],11pt,if double-spaced{14.3pt}else{4pt})
     if part=="main" and has(s("figure-legends")){sec("figure-legends",[Figure captions])}
     if part == "main" {
       if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
@@ -246,7 +246,7 @@
   if part=="supplement" or (part=="preview" and has(s("supplementary"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
-    if part=="supplement" and has(s("supplementary")) {bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})}
+    if part=="supplement" and has(s("supplementary")) {bib([References],11pt,if double-spaced{14.3pt}else{4pt})}
   }
   if part=="preview" and has(s("figure-legends")) {
     if part=="preview" {pagebreak(weak:true)}

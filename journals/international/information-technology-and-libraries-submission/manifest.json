@@ -1,0 +1,196 @@
+{
+  "id": "information-technology-and-libraries-submission",
+  "name": {
+    "en": "Information Technology and Libraries",
+    "zh": "信息技术与图书馆投稿稿"
+  },
+  "description": {
+    "en": "Peer-reviewed articles and communications for Information Technology and Libraries, with double-spaced text and Chicago endnotes.",
+    "zh": "适用于 Information Technology and Libraries 的同行评议文章及简报，采用双倍行距与芝加哥尾注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/information-technology-and-libraries-submission/citation.csl",
+  "reference": {
+    "label": "Information Technology and Libraries — Author guidelines",
+    "url": "https://ital.corejournals.org/index.php/ital/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Anonymous review main keeps figures and tables inline. Final references use Chicago endnotes; editable document files are required.",
+        "zh": "匿名主稿图表留正文，最终文献用芝加哥尾注；投稿需可编辑文档。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Article commonly 3,000–5,000 words; communication usually 1,000–3,000 words. Longer articles may be considered.",
+        "zh": "文章通常3000—5000词，简报通常1000—3000词；可考虑较长文章。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "communication"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "文章"
+        },
+        "communication": {
+          "en": "Communication",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Peer-reviewed original research or in-depth analysis; communications are brief reports. AI-generated articles are not allowed.",
+        "zh": "同行评议原创研究或深入分析；简报为短报告。不得使用 AI 撰写文章。"
+      }
+    },
+    "ai_support_details": {
+      "type": "string",
+      "label": {
+        "en": "AI support disclosure",
+        "zh": "AI 辅助使用说明"
+      },
+      "default": "",
+      "description": {
+        "en": "For disclosed author-performed AI support, specify tools used, prompts, and enhanced manuscript sections. Write your own factual account.",
+        "zh": "如作者实际使用 AI 辅助，填写工具、提示及所辅助的稿件章节，按实自行说明。"
+      }
+    },
+    "ai_support_details_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous AI support disclosure",
+        "zh": "匿名 AI 辅助说明"
+      },
+      "default": "",
+      "description": {
+        "en": "Author’s anonymous AI support disclosure with specific tools, prompts and manuscript sections; omit identifying details.",
+        "zh": "作者填写去除身份信息的 AI 辅助说明，列明工具、提示及稿件章节。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": [
+      "ai_support_details"
+    ]
+  },
+  "requires": "0.19.0"
+}

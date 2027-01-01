@@ -95,9 +95,16 @@
   let cover()={title();if named{sect("Cover letter","cover-letter")}else{sect("Cover letter","cover-letter-blind")}}
   let back-matter()={
     if named{sect("Acknowledgements","acknowledgements")}
-    sect("Funding",key("funding"));sect("Competing interests",key("conflicts"));sect("Author contributions",key("author-contributions"))
-    if typ in ("research","short"){heading(numbering:none)[Data availability];s(key("data-availability"));parbreak()}else{sect("Data availability",key("data-availability"))}
-    sect("AI declaration",key("ai-declaration"))
+    let required=typ in ("research","short")
+    let declarations=(("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions"),("Data availability","data-availability"),("AI declaration","ai-declaration"))
+    if required or declarations.any(x=>available(key(x.at(1)))){
+      heading(numbering:none)[Declarations]
+      for (t,k) in declarations{
+        if available(key(k)) or (required and k=="data-availability"){
+          heading(level:2,numbering:none,t);s(key(k));parbreak()
+        }
+      }
+    }
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     heading(numbering:none)[References]

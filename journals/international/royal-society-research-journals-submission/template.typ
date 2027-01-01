@@ -45,6 +45,67 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 11pt)
   show figure.caption: set par(leading: 4pt, spacing: 4pt)
+  if g("target_journal")=="proceedings-b" or g("document_type") in ("title-page","complete"){
+    let part=g("document_type")
+    let blind=meta.is_blind
+    let safe(k)=g(if blind{k+"_blind"}else{k})
+    let bfront()={
+      if has(g("title")){block(width:100%,sticky:true,below:14pt,text(size:20pt,weight:"bold",g("title")))}
+      if authors.len()>0{
+        block(width:100%,below:5pt,names)
+        for (i,u) in units.enumerate(){block(width:100%,above:0pt,below:4pt,[#super(str(i+1)) #u])}
+        if contacts.len()>0{block(width:100%,below:4pt,[*Correspondence:* #contacts.map(a=>[#a.name (#a.email)]).join("; ")])}
+        for a in authors{
+          if has(a.at("address",default:"")) and a.address not in aff(a){block([#a.name: #a.address])}
+          if has(a.at("orcid",default:"")){block([#a.name: #a.orcid])}
+          if has(a.at("note",default:"")) or has(a.at("present_address",default:"")){block([#a.name: #a.at("note",default:"")#if has(a.at("present_address",default:"")){[ Present address: #a.present_address]}])}
+        }
+        if has(g("independent_author_note")){block(g("independent_author_note"))}
+      }
+    }
+    let bdecls()={
+      for (label,key) in (([Ethics],"ethics_statement"),([Data accessibility],"data_availability"),([Code availability],"code_availability"),([Authors’ contributions],"author_contributions"),([Competing interests],"competing_interests"),([Funding],"funding"),([Use of Artificial Intelligence],"ai_statement")){
+        section(label,safe(key))
+      }
+      if not blind{section([Acknowledgements],s("acknowledgements"))}
+    }
+    let bbib()={
+      if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries",default:()).len()>0{
+        heading(numbering:none,[References])
+        if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:4pt,entry-spacing:5pt)}
+        else{s("bib_manual")}
+      }
+    }
+    let bsupp()={
+      if has(s("appendix")) or has(s("supplementary")){
+        s("appendix");s("supplementary")
+      }else{s("body")}
+    }
+    if part=="title-page"{bfront();bdecls();return}
+    if part=="supplement"{
+      block(sticky:true)[#strong[Supplementary Information]]
+      bfront();bsupp();bbib();return
+    }
+    let with-title=part=="complete" and (not blind or ("ethics_statement","data_availability","code_availability","author_contributions","competing_interests","funding","ai_statement").any(k=>has(safe(k))))
+    if with-title{bfront();bdecls();pagebreak(weak:true)}
+    bfront()
+    section([Abstract],s("abstract"))
+    if meta.keywords_list.len()>0{block(width:100%,below:6pt,[#strong[Keywords:] #meta.keywords_list.join(", ")])}
+    s("body");s("tables");s("figures")
+    if not with-title{bdecls()}
+    bbib()
+    if has(s("appendix")) or has(s("supplementary")){
+      if part=="complete"{
+        pagebreak(weak:true)
+        counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        set math.equation(numbering:"(S1)")
+        show figure.where(kind:image):set figure(numbering:"S1",supplement:[Supplementary Fig.])
+        show figure.where(kind:table):set figure(numbering:"S1",supplement:[Supplementary Table])
+        heading(numbering:none,[Supplementary Information]);bsupp()
+      }else{block(width:100%,[Supplementary information is supplied separately.])}
+    }
+    return
+  }
   if supplement { block(sticky: true)[#strong[Supplementary Information]] }
   block(width: 100%, sticky: true, below: 14pt)[#text(size: 20pt, weight: "bold", g("title"))]
   if authors.len() > 0 {
@@ -59,7 +120,7 @@
   }
   if supplement {
     set heading(numbering: none)
-    if has(s("appendix")) { s("appendix") } else { s("body") }
+    if has(s("appendix")) or has(s("supplementary")) { s("appendix"); s("supplementary") } else { s("body") }
     if has(s("bibliography")) {
       heading(numbering: none)[References]
       render-bib(s("bibliography"), size: 11pt, leading: 4pt, entry-spacing: 5pt)
@@ -71,16 +132,19 @@
       block(width: 100%, below: 6pt)[#strong[Keywords:] #meta.keywords_list.join(", ")]
     }
     s("body")
-    if has(s("appendix")) {block(width:100%,above:6pt,below:6pt,[The appendix is supplied separately as supplementary information.])}
+    if has(s("appendix")) or has(s("supplementary")) {
+      block(width:100%,above:6pt,below:6pt,if has(s("appendix")) and has(s("supplementary")){[The appendix and supplementary material are supplied separately as supplementary information.]}else if has(s("appendix")){[The appendix is supplied separately as supplementary information.]}else{[Supplementary information is supplied separately.]})
+    }
     section([Ethics], g(if meta.at("is_blind",default:false) {"ethics_statement_blind"} else {"ethics_statement"}))
     section([Data accessibility], g(if meta.at("is_blind",default:false) {"data_availability_blind"} else {"data_availability"}))
     section([Code availability], g(if meta.at("is_blind",default:false) {"code_availability_blind"} else {"code_availability"}))
-    if not meta.at("is_blind", default: false) {
-      section([Authors’ contributions], g("author_contributions"))
-      section([Competing interests], g("competing_interests"))
-      section([Funding], g("funding"))
-      section([Acknowledgements], s("acknowledgements"))
-    }
+    let blind=meta.at("is_blind",default:false)
+    let safe(k)=g(if blind{k+"_blind"}else{k})
+    section([Authors’ contributions],safe("author_contributions"))
+    section([Competing interests],safe("competing_interests"))
+    section([Funding],safe("funding"))
+    section([Use of Artificial Intelligence],safe("ai_statement"))
+    if not blind{section([Acknowledgements],s("acknowledgements"))}
     if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries", default: ()).len() > 0 {
       heading(numbering: none)[References]
       render-bib(s("bibliography"), size: 11pt, leading: 4pt, entry-spacing: 5pt)

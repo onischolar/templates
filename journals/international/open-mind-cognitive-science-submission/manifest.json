@@ -1,0 +1,169 @@
+{
+  "id": "open-mind-cognitive-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Open Mind: Discoveries in Cognitive Science submission",
+    "zh": "Open Mind: Discoveries in Cognitive Science 投稿"
+  },
+  "description": {
+    "en": "Research Reports and Perspectives for Open Mind, APA 7 and double-anonymous review.",
+    "zh": "Open Mind 研究报告和观点稿，APA7与双盲审稿。"
+  },
+  "reference": {
+    "label": "Open Mind Submission Checklist",
+    "url": "https://submissions.janeway.systems/opmi/submissions/"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "code-and-data",
+    "code-and-data-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ai-research",
+    "ai-research-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "response-to-reviewers",
+    "response-to-reviewers-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "contact-details",
+      "ai-research",
+      "code-and-data",
+      "response-to-reviewers"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "running_head"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      },
+      "description": {
+        "en": "Initial submission PDF with embedded figures; revision also submits original figure files and separate response to reviewers.",
+        "zh": "初投PDF内嵌图；修回另交原图、审稿回复。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50字符，匿名稿不含身份。",
+        "en": "At most 50 characters, without identifying details in anonymized review."
+      },
+      "default": ""
+    },
+    "running_head_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名短页眉",
+        "en": "Anonymous running head"
+      },
+      "description": {
+        "zh": "作者确认不含身份的短页眉，最多50字符。",
+        "en": "Author-confirmed anonymous running head, at most 50 characters."
+      },
+      "default": ""
+    }
+  }
+}

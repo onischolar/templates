@@ -1,0 +1,243 @@
+{
+  "id": "nagoya-mathematical-journal-submission",
+  "name": {
+    "en": "Nagoya Mathematical Journal Submission",
+    "zh": "《名古屋数学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Nagoya Mathematical Journal, with alphabetical numbered references.",
+    "zh": "适用于名古屋数学杂志普通投稿稿，采用姓氏排序数字引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nagoya-mathematical-journal-submission/citation.csl",
+  "reference": {
+    "label": "Nagoya Mathematical Journal: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/nagoya-mathematical-journal/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "accessibility"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "accessibility": {
+          "en": "Accessibility descriptions",
+          "zh": "无障碍描述"
+        }
+      },
+      "description": {
+        "en": "Initial review PDF ≤10 MB. Provide 3–5 keywords, MSC2010, contact phone/fax and corresponding author ORCID.",
+        "zh": "初投稿PDF不超10 MB；填写3–5关键词、MSC2010、联系电话传真及通讯作者ORCID。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "For long titles, provide a running title of at most 50 characters.",
+        "zh": "长标题需填写50字符以内的短标题。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC primary",
+        "zh": "MSC主分类"
+      },
+      "default": "",
+      "description": {
+        "en": "Actual primary 2010 Mathematics Subject Classification code, as requested by the journal.",
+        "zh": "填写期刊要求的真实2010数学分类主分类号。"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "en": "MSC secondary",
+        "zh": "MSC次分类"
+      },
+      "default": "",
+      "description": {
+        "en": "Actual optional secondary 2010 Mathematics Subject Classification codes.",
+        "zh": "填写真实适用的2010数学分类次分类号。"
+      }
+    },
+    "colour_print": {
+      "type": "string",
+      "label": {
+        "en": "Figure colour",
+        "zh": "图件色彩"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "online",
+        "print"
+      ],
+      "optionLabels": {
+        "online": {
+          "en": "Colour online only",
+          "zh": "仅在线彩图"
+        },
+        "print": {
+          "en": "Colour online and print",
+          "zh": "在线及印刷彩图"
+        },
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        }
+      },
+      "description": {
+        "en": "Choose the journal’s required colour preference if relevant; print colour may incur fees.",
+        "zh": "按需选择彩图在线或印刷，印刷彩图或需付费。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if all authors have no competing interests; otherwise enter the actual declaration.",
+        "zh": "仅在全部作者确无竞争利益时勾选，否则填写真实声明。"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the actual contact detail for the corresponding author.",
+        "zh": "填写通讯作者真实联系方式。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the actual contact detail for the corresponding author.",
+        "zh": "填写通讯作者真实联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "table-descriptions",
+    "media-descriptions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

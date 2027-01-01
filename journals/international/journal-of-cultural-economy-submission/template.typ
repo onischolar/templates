@@ -13,7 +13,7 @@
   let authors=if named{meta.authors}else{()}
   set document(title:g("title"),author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
-  set text(font:if sans{latin-sans}else{("Times New Roman",)+latin-serif},size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set text(font:if sans{latin-sans}else{("Times New Roman",)+latin-serif},size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:if sans{0pt}else{36pt},all:false),leading:leading,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")

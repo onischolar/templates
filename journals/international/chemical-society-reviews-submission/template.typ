@@ -162,16 +162,16 @@
   }
   if part == "main" {
     if not meta.is_blind and has(s("cover-letter")) {
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter: Export separately using Document output → Cover letter.]))
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",[The cover letter is supplied separately.]))
     }
     if has(s("supplementary-information")) {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary information: Not included in this submission — export Document output → Supplementary information.]))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary information is supplied separately.]))
     }
     if has(s("toc-graphic")) {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Table of contents graphic: Not included in this submission — export Document output → TOC graphic.]))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [The table of contents graphic is supplied separately.]))
     }
     if has(s("toc-text")) {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Table of contents text: Not included in this submission — export Document output → TOC text.]))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [The table of contents text is supplied separately.]))
     }
   }
   if part=="supplement" or (part=="preview" and has(s("supplementary-information"))) {

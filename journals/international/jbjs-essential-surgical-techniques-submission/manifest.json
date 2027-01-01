@@ -1,0 +1,144 @@
+{
+  "id": "jbjs-essential-surgical-techniques-submission",
+  "name": {
+    "en": "JBJS Essential Surgical Techniques Title and Abstract",
+    "zh": "JBJS Essential Surgical Techniques 题名与摘要投稿稿"
+  },
+  "description": {
+    "en": "Written title-and-abstract submission for JBJS Essential Surgical Techniques, covering Subspecialty/Key Procedures and Pearls and Principles.",
+    "zh": "适用于 JBJS Essential Surgical Techniques 专科/关键术式及技巧与原则两类书面题名摘要投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "the-journal-of-bone-and-joint-surgery",
+  "reference": {
+    "label": "JBJS Essential Surgical Techniques Instructions for Authors and Templates",
+    "url": "https://www.jbjs.org/est-ifa.php"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "complete",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "additional",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Title and abstract",
+          "zh": "题名与摘要"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "additional": {
+          "en": "Additional material",
+          "zh": "其他材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Complete proof is default. Submit title and abstract (≤600 words); upload the storyboard and outcome articles separately.",
+        "zh": "默认完整核对；投稿选题名与摘要（≤600词），故事板及结局研究原文另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "procedure",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "procedure",
+        "pearls"
+      ],
+      "optionLabels": {
+        "procedure": {
+          "en": "Subspecialty or Key Procedures",
+          "zh": "专科/关键术式"
+        },
+        "pearls": {
+          "en": "Pearls and Principles",
+          "zh": "技巧与原则"
+        }
+      },
+      "description": {
+        "en": "PP description ≤250 words. Supply one to three full published outcome citations for either type.",
+        "zh": "技巧与原则的描述≤250词；两类均填写1–3条已发表结局研究完整引文。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Author degrees in author order, e.g. MD, PhD; MD.",
+        "zh": "按作者顺序填写，如MD, PhD；MD。"
+      }
+    }
+  },
+  "slotOrder": [
+    "outcomes-citations",
+    "abstract",
+    "abstract-background",
+    "abstract-description",
+    "alternatives",
+    "rationale",
+    "expected-outcomes",
+    "important-tips",
+    "use-cases",
+    "pearls",
+    "pitfalls",
+    "abbreviations",
+    "body",
+    "appendix",
+    "notes",
+    "figures",
+    "tables",
+    "supplement",
+    "author-contributions",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "cover-letter",
+    "funding",
+    "funding-blind",
+    "ai-methods-declaration",
+    "ai-methods-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "conflicts",
+      "ai-declaration",
+      "cover-letter",
+      "funding",
+      "ai-methods-declaration"
+    ]
+  }
+}

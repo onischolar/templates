@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="expanded" initialize="false">
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded" initialize="false">
   <info><title>Journal of Cultural Economy — Chicago author-date</title><id>https://onischolar.com/styles/journal-of-cultural-economy</id><link rel="self" href="https://onischolar.com/styles/journal-of-cultural-economy"/><link rel="documentation" href="https://www.journalofculturaleconomy.org/author-guidelines/"/><category citation-format="author-date"/><updated>2026-12-31T00:00:00+00:00</updated></info>
   <locale xml:lang="en"><style-options punctuation-in-quote="true"/></locale>
   <macro name="author"><names variable="author"><name name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="always" initialize="false"/><substitute><names variable="editor"><name name-as-sort-order="first" and="text" initialize="false"/><label form="short" prefix=", "/></names><text variable="title"/></substitute></names></macro>
@@ -15,7 +15,7 @@
     <else-if type="webpage post-weblog" match="any"><group delimiter=". "><text variable="container-title"/><date variable="issued" delimiter=" "><date-part name="month"/><date-part name="day"/></date></group></else-if>
     <else><group delimiter=". "><choose><if variable="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="ed."/></group></if></choose><text variable="genre"/><text macro="publication"/></group></else>
   </choose></macro>
-  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="doi:"/></if><else><group delimiter=". "><date variable="accessed" prefix="Accessed " delimiter=" "><date-part name="month"/><date-part name="day" suffix=","/><date-part name="year"/></date><text variable="URL"/></group></else></choose></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><group delimiter=". "><date variable="accessed" prefix="Accessed " delimiter=" "><date-part name="month"/><date-part name="day" suffix=","/><date-part name="year"/></date><text variable="URL"/></group></else></choose></macro>
   <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year"><sort><key macro="author-short"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><text variable="locator"/></group></layout></citation>
   <bibliography hanging-indent="true"><sort><key macro="author"/><key macro="year"/><key variable="title"/></sort><layout suffix="."><group delimiter=". "><text macro="author"/><text macro="year"/><text macro="title"/><text macro="source"/><text macro="access"/></group></layout></bibliography>
 </style>

@@ -35,6 +35,16 @@
   let section(label,k)=if present(k){heading(numbering:none,label);s(k);parbreak()}
   let key(k)=if named{k}else{k+"-blind"}
   let title()=if has(meta.title){block(width:100%,below:lead,align(center,strong(meta.title)))}
+  let declaration-fields=(("Funding","funding"),("Conflict of Interest","conflicts"),("Author contributions","author-contributions"),("Ethical approval","ethics"),("Informed consent","consent"),("Data availability","data-availability"))
+  let has-declarations=declaration-fields.any(x=>present(key(x.at(1))))
+  let declarations()=if has-declarations or present("body"){
+    heading(numbering:none)[Declarations]
+    for (label,k) in declaration-fields{
+      if present(key(k)) or k=="conflicts" or (k=="data-availability" and typ=="research" and present("body")){
+        heading(level:2,numbering:none,label);s(key(k));parbreak()
+      }
+    }
+  }
   let title-page()={
     title()
     if named{
@@ -49,6 +59,7 @@
       for (label,k) in (("Suggested running head","running_title"),("Correspondence address","correspondence_address"),("Telephone","correspondence_phone")){if has(meta.at(k,default:"")){block([#strong(label): #meta.at(k)])}}
       section("Contact details","contact-details");section("Author note","author-note");section("Title note","source-note")
     }
+    declarations()
   }
   let abstract()={
     let parts=("abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusions")
@@ -125,7 +136,7 @@
   if mode=="captions"{capture(manuscript-body(),only:true);heading(numbering:none)[Figure captions];replay(image,caption-only:true);section("Additional figure captions","figure-legends");return}
   if mode=="tables"{capture(manuscript-body(),only:true);replay(table);section("Additional table legends","table-legends");return}
   if mode=="supplement"{title();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");return}
-  if named and (people.len()>0 or ("contact-details","author-note","source-note").any(present) or ("running_title","correspondence_address","correspondence_phone").any(k=>has(meta.at(k,default:"")))){title-page();pagebreak(weak:true)}
+  if named and (people.len()>0 or has-declarations or ("contact-details","author-note","source-note").any(present) or ("running_title","correspondence_address","correspondence_phone").any(k=>has(meta.at(k,default:"")))){title-page();pagebreak(weak:true)}
   title()
   if not named{section("Title note","source-note-blind")}
   abstract()
@@ -133,11 +144,8 @@
   capture(manuscript-body())
   section("Additional notes","notes")
   if named{section("Acknowledgments","acknowledgements")}
-  section("Funding",key("funding"))
-  heading(numbering:none)[Conflict of Interest];s(key("conflicts"));parbreak()
-  section("Author contributions",key("author-contributions"))
-  section("Ethical approval",key("ethics"));section("Informed consent",key("consent"))
-  if typ=="research" and present("body"){heading(numbering:none)[Data availability];s(key("data-availability"));parbreak()}else{section("Data availability",key("data-availability"))}
+  if not named and mode=="complete"{declarations()}
+  else if not named and has-declarations{block([Declarations are provided on the separate title page.])}
   refs()
   context if query(<jps-art>).any(m=>m.value.kind==table){pagebreak(weak:true);replay(table)}
   section("Table legends","table-legends")

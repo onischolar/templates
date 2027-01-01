@@ -152,7 +152,7 @@
   section("ai-declaration",[Declaration of AI use])
    
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si{notice([Supporting information is supplied separately.])}
   refs()
   if has(g("anonymous_data_availability")){
     heading(numbering:none)[Data Accessibility Statement]

@@ -1,0 +1,231 @@
+{
+  "id": "combinatorics-probability-and-computing-submission",
+  "name": {
+    "en": "Combinatorics, Probability and Computing Submission",
+    "zh": "《组合学、概率与计算》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Combinatorics, Probability and Computing, with the journal’s numbered alphabetic references and required declarations.",
+    "zh": "适用于组合学、概率与计算杂志投稿稿，采用本刊姓氏排序数字引文及声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/combinatorics-probability-and-computing-submission/citation.csl",
+  "reference": {
+    "label": "Combinatorics, Probability and Computing: Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "accessibility"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "accessibility": {
+          "en": "Accessibility descriptions",
+          "zh": "无障碍描述"
+        }
+      },
+      "description": {
+        "en": "Prefer CPC LaTeX source. Include funding, data and competing interests. Enter the corresponding author ORCID and actual MSC2020.",
+        "zh": "优先CPC LaTeX源稿；填写基金、数据与竞争利益声明、通讯作者ORCID和真实MSC2020。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short title for the running header.",
+        "zh": "填写页眉短题名（可选）。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "MSC primary",
+        "zh": "MSC主分类"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter your actual 2020 Mathematics Subject Classification primary code, if applicable.",
+        "zh": "填写真实适用的2020数学分类主分类号。"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "en": "MSC secondary",
+        "zh": "MSC次分类"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter your actual optional 2020 Mathematics Subject Classification secondary codes.",
+        "zh": "可选真实2020数学分类次分类号。"
+      }
+    },
+    "colour_print": {
+      "type": "string",
+      "label": {
+        "en": "Figure colour",
+        "zh": "图件色彩"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "online",
+        "print"
+      ],
+      "optionLabels": {
+        "online": {
+          "en": "Colour online only",
+          "zh": "仅在线彩图"
+        },
+        "print": {
+          "en": "Colour online and print",
+          "zh": "在线及印刷彩图"
+        },
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        }
+      },
+      "description": {
+        "en": "Choose the journal’s required colour preference if relevant; print colour may incur fees.",
+        "zh": "按需选择彩图在线或印刷，印刷彩图或需付费。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if all authors have no competing interests; otherwise enter the actual declaration.",
+        "zh": "仅在全部作者确无竞争利益时勾选，否则填写真实声明。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if all authors had no specific research grant; otherwise enter actual funding and funder role.",
+        "zh": "仅确认全部作者确无专项基金时勾选，否则填写真实基金与资助方作用。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "competing-interests-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "table-descriptions",
+    "media-descriptions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

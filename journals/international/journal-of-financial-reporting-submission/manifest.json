@@ -1,0 +1,235 @@
+{
+  "id": "journal-of-financial-reporting-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Financial Reporting",
+    "zh": "Journal of Financial Reporting 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscript for the Journal of Financial Reporting, with initial, revised and accepted article layouts.",
+    "zh": "适用于 Journal of Financial Reporting 的研究稿，含初投、返修及录用版式。"
+  },
+  "reference": {
+    "label": "Journal of Financial Reporting — Editorial Policy",
+    "url": "https://aaahq.org/Research/Journals/Journal-of-Financial-Reporting/Editorial-Policy"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-financial-reporting-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "preview",
+        "cover-letter",
+        "figures",
+        "tables",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "preview": {
+          "en": "Complete authoring copy",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Online appendix",
+          "zh": "网络附录"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Manuscript ≤55 pages, including references, figures, tables and appendices; separate Word title page and original graphic files.",
+        "zh": "主稿含文献、图表及附录不超过55页；题名页须另交Word，图件原图另交。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision",
+        "final"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初投"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "返修"
+        },
+        "final": {
+          "en": "Accepted manuscript",
+          "zh": "录用稿"
+        }
+      },
+      "description": {
+        "en": "Initial artwork after references; revision tables inline, figures separate; accepted caption list, tables, appendices.",
+        "zh": "初投图表置文献后；返修表格正文、图片另交；录用稿图题、表格、附录。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "en": "AI writing disclosure",
+        "zh": "AI写作披露"
+      },
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Supply disclosure",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Confirm no use",
+          "zh": "确认未使用"
+        }
+      },
+      "description": {
+        "en": "Supply author’s writing-use statement or explicitly confirm no use; method use belongs in Methods.",
+        "zh": "填写作者实际写作用途声明，或确认未使用；方法用途列于方法节。"
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Supply each author’s disclosure",
+          "zh": "逐位作者填写"
+        },
+        "none": {
+          "en": "Confirm none for all",
+          "zh": "确认全体无"
+        }
+      },
+      "description": {
+        "en": "Supply disclosures for each author or confirm all authors have none. The official individual COI forms are separate.",
+        "zh": "逐位作者填写利益冲突，或确认全员无冲突；官方逐人表另交。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Accepted title page: up to 115 characters including spaces.",
+        "zh": "录用稿题名页，含空格不超过115字符。"
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL分类"
+      },
+      "description": {
+        "en": "Final title page: supply JEL classifications.",
+        "zh": "录用稿题名页填写JEL分类。"
+      }
+    },
+    "supplement_note": {
+      "type": "string",
+      "label": {
+        "en": "Supplement status",
+        "zh": "补材状态"
+      },
+      "description": {
+        "en": "State whether this paper has supplemental materials for publication.",
+        "zh": "说明是否有拟出版的补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics",
+    "ethics-blind",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "cover-letter",
+    "cover-coi",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-declaration",
+      "ai-methods",
+      "ethics",
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "cover-letter",
+      "cover-coi"
+    ]
+  }
+}

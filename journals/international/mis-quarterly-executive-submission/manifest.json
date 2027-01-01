@@ -1,0 +1,140 @@
+{
+  "id": "mis-quarterly-executive-submission",
+  "name": {
+    "zh": "MIS Quarterly Executive 投稿",
+    "en": "MIS Quarterly Executive Submission"
+  },
+  "description": {
+    "zh": "MISQE Research与Insight，首篇执行简报、页下注释、建议与结语、研究附录及网页问答。",
+    "en": "MISQE Research and Insight: executive briefing, footnote citations, recommendations, conclusions, research appendix and web Q&A."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mis-quarterly-executive-submission/references.csl",
+  "reference": {
+    "label": "MIS Quarterly Executive official Word template and guidelines",
+    "url": "https://aisel.aisnet.org/misqe/styleguide.html"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "description": {
+        "zh": "Research≤7500词；Insight 1800–3500，含简报及作者简介。",
+        "en": "Research ≤7,500 words; Insight 1,800–3,500, including briefing and author biographies."
+      },
+      "options": [
+        "research",
+        "insight"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "insight": {
+          "zh": "Insight",
+          "en": "Insight"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "main",
+      "description": {
+        "zh": "主稿供匿名审阅；终稿含作者署名、简介。问答与图件可独立导出。",
+        "en": "Main is for anonymous review. Accepted manuscript includes author details and biographies. Web Q&A and figures can export separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "final",
+        "figures",
+        "qa",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "final": {
+          "zh": "录用终稿",
+          "en": "Accepted manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "qa": {
+          "zh": "网页问答",
+          "en": "Web Q&A"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "recommendations_heading": {
+      "type": "string",
+      "label": {
+        "zh": "建议标题",
+        "en": "Recommendations heading"
+      },
+      "default": "Recommendations for Digital Leaders",
+      "description": {
+        "zh": "仅当建议针对更具体读者时修改标题。",
+        "en": "Change only when the recommendations address a more specific audience."
+      }
+    }
+  },
+  "slotOrder": [
+    "executive-key-problem",
+    "executive-key-insights",
+    "executive-action",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "recommendations",
+    "concluding-comments",
+    "appendix",
+    "acknowledgements",
+    "author-biographies",
+    "qa-question-1",
+    "qa-answer-1",
+    "qa-question-2",
+    "qa-answer-2",
+    "qa-question-3",
+    "qa-answer-3",
+    "bibliography",
+    "cover-letter",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-biographies",
+      "cover-letter",
+      "ai-disclosure"
+    ]
+  }
+}

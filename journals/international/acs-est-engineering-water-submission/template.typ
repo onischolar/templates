@@ -93,7 +93,7 @@
     }
   show footnote:f=>context{
       if mode!="main" or in-table.get() or not in-body.get(){f}else{
-        [#metadata(f.location()) <est-body-note> #text(style:"italic")[\[Body footnote not accepted by ACS ES&T Engineering / Water; integrate into the text: #f.body\]]]
+        [#metadata(f.location()) <est-body-note> (#f.body)]
       }
     }
   show footnote.entry:f=>context{
@@ -106,6 +106,7 @@
       #let indices=units(a).map(u=>str(orgs.position(x=>x==u)+1))
       #if indices.len()>0{super(indices.join(","))}
       #if a in contacts{super([\*])}
+      #if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}
     ]).join(", ")))
     for (i,u) in orgs.enumerate(){
       block(width:100%,below:4pt,align(center,[#super(str(i+1)) #u]))
@@ -239,21 +240,19 @@
       if has(s(k)){
         pagebreak(weak:true)
         heading(numbering:none,t)
-        if k in ("supporting-information","review-only"){
-          counter(figure.where(kind:image)).update(0)
-          counter(figure.where(kind:table)).update(0)
-          counter(math.equation).update(0)
-          {
-            show figure.where(kind:image):set figure(numbering:n=>"S"+str(n))
-            show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
-            set math.equation(numbering:n=>[(S#n)])
-            s(k)
-          }
-        }else{s(k)}
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          show figure.where(kind:image):set figure(numbering:n=>"S"+str(n))
+          show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
+          set math.equation(numbering:n=>[(S#n)])
+          s(k)
+        }
       }
     }
   }else if mode=="main" {
-    if has(s("supporting-information")){notice([Supporting information: Not included in this submission — export Document output → Supporting information.])}
-    if has(s("review-only")){notice([Review-only information: Not included in this submission — export Document output → Review-only information.])}
+    if has(s("supporting-information")){notice([Supporting information is supplied separately.])}
+    if has(s("review-only")){notice([Information for review only is supplied separately.])}
   }
 }

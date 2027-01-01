@@ -1,0 +1,131 @@
+{
+  "id": "acs-nanoscience-au-article-submission",
+  "name": {
+    "zh": "ACS Nanoscience Au 原创投稿",
+    "en": "ACS Nanoscience Au original article submission"
+  },
+  "description": {
+    "zh": "ACS Nanoscience Au 普通原著，正文、独立支持材料、仅供评审材料、目录图及投稿信可分别导出。",
+    "en": "ACS Nanoscience Au original Articles with separate supporting information, review-only information, TOC graphic and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-nanoscience-au-article-submission/citation.csl",
+  "reference": {
+    "label": "ACS Nanoscience Au Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=anaccx"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "zh": "普通原著摘要≤300词、关键词5–8，目录图3.25×1.75英寸；支持材料和投稿信另交。",
+        "en": "Articles: abstract ≤300 words, 5–8 keywords, TOC graphic 3.25×1.75 inches; submit supporting information and cover letter separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "review-only",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "ai-research",
+    "ai-research-blind",
+    "schemes",
+    "charts",
+    "graphs",
+    "data-availability",
+    "data-availability-blind",
+    "supporting-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "review-only",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "ai-declaration",
+      "ai-research"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

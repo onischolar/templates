@@ -32,7 +32,7 @@
     if has(m("funding")){frontnotes.push(m("funding"))}
     if has(s("acknowledgements")){frontnotes.push(s("acknowledgements"))}
   }
-  row([#meta.title#if frontnotes.len()>0{footnote(frontnotes.join(parbreak()))}],size:22pt,weight:"bold",pos:center,above:10pt,below:13pt,sticky:true,baseline:28pt)
+  row(meta.title,size:22pt,weight:"bold",pos:center,above:10pt,below:13pt,sticky:true,baseline:28pt)
   if has(m("subtitle")){row([——#m("subtitle")],size:18pt,pos:center,sticky:true,baseline:24pt)}
   if authors.len()>0{
     row(authors.map(a=>a.name).join("　"),face:zh-kai,size:11pt,pos:center,sticky:true)
@@ -98,6 +98,7 @@
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
+  if frontnotes.len()>0{footnote(frontnotes.join(parbreak()))}
   oni-run-in-headings(s("body"),levels:(3,4,5))
   if has(s("appendix")){{
       let ap-content=s("appendix")

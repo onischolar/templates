@@ -1,0 +1,206 @@
+{
+  "id": "integrative-conservation-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Integrative Conservation 原创投稿",
+    "en": "Integrative Conservation original research submission"
+  },
+  "description": {
+    "zh": "Integrative Conservation 普通原创稿，题名页、盲审主稿、补材与图形摘要可分别导出。",
+    "en": "Integrative Conservation original research with separate title page, anonymized manuscript, supporting files and graphical table of contents."
+  },
+  "reference": {
+    "label": "Integrative Conservation – Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27709329/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/integrative-conservation-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "普通原著正文≤6000词、摘要≤350、关键词≤7、图表≤6；通俗摘要≤200词，实践要点选填≤3条。",
+        "en": "Research: ≤6,000 main words, abstract ≤350, ≤7 keywords, ≤6 displays; plain language summary ≤200, optional ≤3 practitioner points."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "toc",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "toc": {
+          "zh": "图形目录（50×60 mm图片）",
+          "en": "Graphical table of contents (50×60 mm image)"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写邮址和电子邮件。",
+        "en": "Designate one corresponding author; provide postal address and email."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "实际稿件字数；每印刷页约1440词等量。",
+        "en": "Actual word count; about 1,440 word equivalents per published page."
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投（文末图表）",
+          "en": "Initial (end displays)"
+        },
+        "revision": {
+          "zh": "修订（图表另交）",
+          "en": "Revision (separate displays)"
+        }
+      },
+      "default": "initial",
+      "setup": true,
+      "description": {
+        "zh": "初投支持图表并入，修回主稿图表另交。",
+        "en": "Initial submission may include figures and tables; revised files use separate displays."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于40字符。",
+        "en": "Running title: fewer than 40 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "practitioner-points",
+    "plain-language-summary",
+    "translated-abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "toc-summary",
+    "graphical-abstract",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "ai-research",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "permission",
+      "data-availability",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

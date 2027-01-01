@@ -204,7 +204,7 @@
       part("appendix", "Appendix")
       if mode=="review-copy"{part("supporting-information","Supporting information")}
       else if has("supporting-information"){
-        block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information: export separately using Export file → Separate supporting material.]))
+        block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information is supplied separately.]))
       }
     }
   }

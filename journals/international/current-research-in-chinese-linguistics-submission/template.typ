@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(left:2em))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -24,13 +24,15 @@
   }).filter(has).join(if en { [; ] } else { [；] })
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1.25in, numbering: none)
+  let paper-serif = latin-text.slice(0,2) + ("PMingLiU", "Songti TC") + zh-serif
   let lead = 2.4pt
-  set text(font: zh-serif, size: 12pt, lang: "zh", region: "TW", top-edge: 1em, bottom-edge: 0pt)
+  set text(font: paper-serif, size: 12pt, lang: "zh", region: "TW", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 24pt, all: true), leading: lead, spacing: lead, justify: true)
+  set footnote(numbering:"1")
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)
-  show footnote.entry: set text(font: zh-serif, size: 10pt)
+  show footnote.entry: set text(font: paper-serif, size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt)
-  let line-row(value, stick:false, fs: 10.5pt, font: zh-serif, en: false, weight: "regular", edge: left, gap: 5pt) = if has(value) {
+  let line-row(value, stick:false, fs: 10.5pt, font: paper-serif, en: false, weight: "regular", edge: left, gap: 5pt) = if has(value) {
     block(width: 100%, below: gap, sticky:stick, {
       set text(font: font, size: fs, lang: if en { "en" } else { "zh" }, region: if en { none } else { "TW" }, weight: weight)
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: edge == left)
@@ -40,7 +42,7 @@
   let field(tag, value, en: false) = if has(value) {
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
-  line-row(meta.title,fs:16pt,font:zh-serif,weight:"bold",edge:center,gap:12pt)
+  line-row(meta.title,fs:16pt,font:paper-serif,weight:"bold",edge:center,gap:12pt)
   if named {
     line-row(authors.map(a=>a.name).join("，"),fs:12pt,edge:center)
     line-row(addresses(),fs:12pt,edge:center)
@@ -48,13 +50,9 @@
   if has(s("abstract")){line-row([提要],fs:12pt,weight:"bold",gap:6pt);line-row(s("abstract"),fs:12pt,gap:6pt)}
   if meta.keywords_list.len()>0{line-row([關鍵詞],fs:12pt,weight:"bold",gap:6pt);line-row(meta.keywords_list.join("，"),fs:12pt,gap:8pt)}
   set heading(numbering:"1.1.",supplement:[節])
-  show heading:set text(font:zh-serif,size:12pt,weight:"bold")
+  show heading:set text(font:paper-serif,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,sticky:true,above:14.4pt,below:2.4pt)
-  show quote.where(block:true):it=>block(width:100%,above:14.4pt,below:14.4pt,{
-    set par(first-line-indent:0pt)
-    pad(left:2em,it.body)
-  })
   show: oni-figures.with(translated: (image: [Figure], table: [Table]), layout: p => {
     let caption = block(width: 100%, sticky: p.above, below: if p.above { 5pt } else { 0pt }, align(center, p.captions))
     if p.above { p.words; caption }
@@ -70,7 +68,7 @@
   show figure.where(kind: image): set figure.caption(position: top)
   show figure.where(kind: table): set figure.caption(position: top)
   set figure.caption(separator: [　])
-  show figure.caption: set text(font: zh-serif, size: 9pt, weight: "regular")
+  show figure.caption: set text(font: paper-serif, size: 9pt, weight: "regular")
   show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   slots.body
@@ -109,7 +107,21 @@
     if has(g("funding")){g("funding")}
   }
   let bib=s("bibliography")
-  if has(bib){heading(numbering:none)[參考文獻];render-bib(bib,size:12pt,leading:2.4pt,entry-spacing:2.4pt,hanging-indent:2em)}
+  if has(bib){heading(numbering:none)[參考文獻];let tr=(:)
+    for ln in g("translated_refs").split("\n"){
+      let v=ln.split("=")
+      if v.len()>1 and v.first()!=""{tr.insert(v.first(),v.slice(1).join("="))}
+    }
+    let has-native-line(c)=c.func()==linebreak or c.fields().at("children",default:()).any(has-native-line)
+    if slots.bib_entries.len()>0 and tr.len()>0{
+      render-bib(s("bib_manual"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:2em)
+      let entries=slots.bib_entries.map(e=>{
+        let v=tr.at(e.key,default:none)
+        if has(v) and e.lang=="zh" and not has-native-line(e.body){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,v)])}
+        e
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:2em)
+    }else{render-bib(bib,size:12pt,leading:lead,entry-spacing:lead,hanging-indent:2em)}}
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
     if has(g("title_en")){line-row(g("title_en"),stick:has(s("abstract-en")),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center,gap:8pt)}
     if named{line-row(authors.map(a=>a.at("name_en",default:"")).filter(has).join(", "),fs:12pt,font:latin-serif,en:true,edge:center);line-row(addresses(en:true),fs:12pt,font:latin-serif,en:true,edge:center)}

@@ -1,0 +1,115 @@
+{
+  "id": "china-city-planning-review-submission",
+  "name": {
+    "zh": "《城市规划（英文版）》投稿稿",
+    "en": "China City Planning Review Submission"
+  },
+  "description": {
+    "zh": "China City Planning Review 普通、综述及书评投稿版，中英文可选、Harvard作者年引文。",
+    "en": "China City Planning Review articles, reviews and book reviews in English or Chinese, with Harvard author–date citations."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/china-city-planning-review-submission/references.csl",
+  "reference": {
+    "label": "China City Planning Review Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1894556616124735489&issn=1002-8447"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "article_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "en",
+        "zh"
+      ],
+      "default": "en",
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "普通/综述中文8000–10000字或英文5000–6000词；文献普通<30、综述<50。",
+        "en": "Articles/reviews: 8,000–10,000 Chinese characters or 5,000–6,000 English words; <30 refs for articles, <50 for reviews."
+      },
+      "options": [
+        "article",
+        "review",
+        "book-review"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "zh": "普通稿",
+          "en": "Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      }
+    },
+    "book_review_details": {
+      "type": "string",
+      "label": {
+        "zh": "书评著录",
+        "en": "Reviewed book"
+      },
+      "description": {
+        "zh": "书评约中文4000字或英文2500词，近10年出版；填写书籍真实著录。",
+        "en": "Book reviews: 4,000 Chinese characters or 2,500 English words, books published in last 10 years. Enter actual details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -30,7 +30,7 @@
     if c.len()==0{let e=a.filter(x=>has(x.at("email",default:"")));c=e.slice(0,calc.min(1,e.len()))}
     if a.len()>0{
       block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x in c{super("*")}#if x in author-notes or x in c{
-        footnote(numbering:n=>"",[#if x in c and has(x.at("email",default:"")){[Commentaries and letters: #x.name, #x.email]}#if has(x.at("note",default:"")){[ #x.note]}#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])
+        footnote(numbering:n=>"",[#if x in c and has(x.at("email",default:"")){[Correspondence: #x.name, #x.email]}#if has(x.at("note",default:"")){[ #x.note]}#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])
       }]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,[#super(numbering("1",i+1)) #u.name])}
     }
@@ -171,7 +171,7 @@
     if article=="letter"{block([For publication])}
     if has(s("body")){block((original:[Original Article],short:[Short Communication],case:[Case Report],review:[Approved Review],letter:[Letter to the Editor]).at(article))}
     author-front()
-    if not meta.is_blind{sec("acknowledgements",[Acknowledgments])}
+    if not meta.is_blind{if part=="main"{if has(s("acknowledgements")){block([Acknowledgments are supplied on the separate title page.])}}else{sec("acknowledgements",[Acknowledgments])}}
   }
   let abstract()={
     let groups=(((("abstract-background",),[Introduction]),(("abstract-objective",),[Aim]),(("abstract-methods",),[Methods]),(("abstract-results",),[Results]),(("abstract-conclusions",),[Conclusions])))
@@ -237,8 +237,8 @@
     else{manuscript-body();s("tables");s("figures");render-appendix()}
   }
   sec("abbreviations",[List of abbreviations])
-  bib([References],10pt,3.5pt)
   declarations()
+  bib([References],10pt,3.5pt)
   if article=="letter" and part!="preview"{if has(s("figure-legends")){block([Figure legends remain in complete proof.])}}else{sec("figure-legends",[Additional figure legends])}
   if part=="preview"{
     sec("supplementary",[Supplementary information])

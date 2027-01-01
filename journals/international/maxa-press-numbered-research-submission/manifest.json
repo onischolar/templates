@@ -1,0 +1,222 @@
+{
+  "id": "maxa-press-numbered-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Maxa Press ELS / OPR 原创投稿",
+    "en": "Maxa Press ELS / OPR original research submission"
+  },
+  "description": {
+    "zh": "适用于已核验的 Engineering in Life Sciences 和 Ornamental Plant Research 普通原创稿，首投图表原位、修回分件。",
+    "en": "Original research for Engineering in Life Sciences and Ornamental Plant Research: initial inline displays and separate revision files."
+  },
+  "reference": {
+    "label": "Maxa Press – Engineering in Life Sciences author guidelines",
+    "url": "https://www.maxapress.com/els/for_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/maxa-press-numbered-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著建议≤6500词（不含摘要、文献、图表及图题），摘要≤250词，图表≤8，文献≤60。",
+        "en": "Recommended ≤6,500 words excluding abstract, references, displays and legends; abstract ≤250 words; ≤8 displays; ≤60 references."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "response": {
+          "zh": "独立审稿回复",
+          "en": "Separate reviewer response"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission (inline displays)",
+          "zh": "首投稿（图表原位）"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "按刊规修订稿"
+        }
+      },
+      "description": {
+        "zh": "初投稿图表原位、补材附于文献后；修回稿使用独立图表及补材文件。",
+        "en": "Initial: inline figures and tables, supplementary material after references. Revision: separate figures, tables and supplementary files."
+      },
+      "setup": true
+    },
+    "line_number_mode": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Default (on)",
+          "zh": "默认开启"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      },
+      "description": {
+        "zh": "默认连续行号；可关闭用于独立核对。",
+        "en": "Continuous line numbering by default; turn off for a separate proof if needed."
+      },
+      "setup": false
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "els",
+      "options": [
+        "els",
+        "opr"
+      ],
+      "optionLabels": {
+        "els": {
+          "zh": "Engineering in Life Sciences",
+          "en": "Engineering in Life Sciences"
+        },
+        "opr": {
+          "zh": "Ornamental Plant Research",
+          "en": "Ornamental Plant Research"
+        }
+      },
+      "description": {
+        "zh": "ELS基金独立声明；OPR基金列入致谢、伦理适用时填写。",
+        "en": "ELS lists funding separately; OPR includes funding in acknowledgments, with ethics information when applicable."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-statement",
+    "supplementary-statement-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "cover-highlights",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response",
+      "cover-highlights",
+      "supplementary-statement"
+    ]
+  }
+}

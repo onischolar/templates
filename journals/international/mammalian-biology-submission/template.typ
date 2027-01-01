@@ -79,7 +79,7 @@
     (units+("department","location","address","email","phone","orcid").map(k=>a.at(k,default:"")).filter(has)).join(", ")
   }
   let title-block()=block(width:100%,sticky:true,strong(meta.title))
-  let front()={
+  let title-page()={
     title-block()
     if named{
       block(authors.map(a=>a.name).join(", "))
@@ -87,22 +87,28 @@
       if corr!=none{block([Corresponding author: #corr.name: #author-details(corr)])}
       sect("Contact details","contact-details")
       sect("Author note","author-note")
+      sect("Acknowledgements","acknowledgements")
     }
     let tk=if named{"source-note"}else{"source-note-blind"}
     if available(tk){s(tk);parbreak()}
+  }
+  let front()={
+    title-page()
     if available("abstract"){heading(numbering:none)[Abstract];s("abstract")}
     if has(g("trial_registration")){block([Trial registration: #g("trial_registration")])}
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join(", ")])}
   }
   let declaration-key(k)=if named{k}else{k+"-blind"}
   let declarations()={
-    if named{sect("Acknowledgements","acknowledgements");sect("Funding","funding")}
+    heading(numbering:none)[Statements and Declarations]
+    let decl(t,k)=if available(k){heading(level:2,numbering:none,t);s(k);parbreak()}
+    if named{decl("Funding","funding")}
     let ethics=declaration-key("ethics")
-    if available(ethics) or (available("body") and g("article_type",d:"research") in ("research","method","short")){heading(numbering:none)[Statement of Animal Ethics];s(ethics);parbreak()}
+    if available(ethics) or (available("body") and g("article_type",d:"research") in ("research","method","short")){heading(level:2,numbering:none)[Statement of Animal Ethics];s(ethics);parbreak()}
     let coi=declaration-key("conflicts")
-    if available("body") or available(coi){heading(numbering:none)[Conflict of Interest Statement];s(coi);parbreak()}
-    sect("Author contributions",declaration-key("author-contributions"))
-    sect("Data availability",declaration-key("data-availability"))
+    if available("body") or available(coi){heading(level:2,numbering:none)[Conflict of Interest Statement];s(coi);parbreak()}
+    decl("Author contributions",declaration-key("author-contributions"))
+    decl("Data availability",declaration-key("data-availability"))
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     heading(numbering:none)[References]
@@ -182,6 +188,7 @@
     set math.equation(numbering:"(S1)");counter(math.equation).update(0)
     s("supplement");s("supplementary-caption")
   }
+  if mode=="title"{title-page();return}
   if mode=="cover"{title-block();if named{if corr!=none{block([#corr.name: #author-details(corr)])};sect("Cover letter","cover-letter");sect("Previous reviews","previous-reviews");sect("Response to reviewers","response-to-reviewers")};return}
   if mode=="supplement"{supplement();refs();return}
   if mode in ("figures","tables"){capture(art-source(),source-only:true);art(if mode=="figures"{image}else{table});return}

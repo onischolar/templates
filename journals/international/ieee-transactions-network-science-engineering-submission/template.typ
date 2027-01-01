@@ -134,7 +134,7 @@
   oni-run-in-headings(slots.at("body",default:[]),levels:(3,4))
   if has(s("appendix")){
     if g("appendix_placement",d:"main")=="main" {appendices(s("appendix"))}
-    else if mode=="main" {notice([Appendices: Export separately using Document output → Appendices and supplementary material.])}
+    else if mode=="main" {notice([Appendices are supplied with the separate supplementary material.])}
   }
   if (named and (has(s("acknowledgements")) or has(s("funding")))) or has(s("ai-declaration")){
     heading(numbering:none)[Acknowledgment]
@@ -173,7 +173,7 @@
     }
     if has(s("supplementary")){pagebreak(weak:true);section("supplementary",[Supplementary Material])}
   }else{
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission — export Document output → Graphical abstract.])}
-    if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript — export Document output → Appendices and supplementary material.])}
+    if has(s("graphical-abstract")){notice([The graphical abstract is supplied in a separate file.])}
+    if has(s("supplementary")){notice([The supplementary material is supplied in a separate file.])}
   }
 }

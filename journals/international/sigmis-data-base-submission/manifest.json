@@ -1,0 +1,169 @@
+{
+  "id": "sigmis-data-base-submission",
+  "name": {
+    "zh": "The DATA BASE for Advances in Information Systems 投稿",
+    "en": "The DATA BASE for Advances in Information Systems Submission"
+  },
+  "description": {
+    "zh": "The DATA BASE 六种普通稿，APA、双倍行距、行号和页码，图表原位，独立投稿信。",
+    "en": "The DATA BASE ordinary submission types: APA, double spacing, line/page numbers, inline artwork and separate cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ACM SIGMIS official individual Submission Guidelines",
+    "url": "https://sigmis.hosting.acm.org/the-data-base/submission-guidelines"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "note",
+        "theory",
+        "scale",
+        "methodology",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "note": {
+          "zh": "研究简报",
+          "en": "Research Note"
+        },
+        "theory": {
+          "zh": "理论发展",
+          "en": "Theory Development"
+        },
+        "scale": {
+          "zh": "量表发展",
+          "en": "Scale Development"
+        },
+        "methodology": {
+          "zh": "研究方法",
+          "en": "Research Methodology"
+        },
+        "opinion": {
+          "zh": "议题与观点",
+          "en": "Issues and Opinions"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "main",
+      "description": {
+        "zh": "匿名独立控制署名；投稿信另交；录用后另按编辑部提供的正式模板。",
+        "en": "Anonymity controls identity independently; cover letter exports separately. Accepted papers use the editor-provided production template."
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "按作者指南建议开启；仅核对时可关闭。",
+        "en": "Keep enabled for submission; disable for preview if needed."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "description": {
+        "zh": "真实通讯地址；投稿信可另补所有作者联系资料。",
+        "en": "Actual corresponding author address; other authors’ contact details can be supplied in the cover letter."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "cover-letter",
+    "cover-scope",
+    "prior-publications",
+    "preferred-editors",
+    "suggested-reviewers",
+    "author-contact-details",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure",
+      "data-availability",
+      "cover-letter",
+      "cover-scope",
+      "prior-publications",
+      "preferred-editors",
+      "suggested-reviewers",
+      "author-contact-details"
+    ]
+  }
+}

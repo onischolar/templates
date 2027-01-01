@@ -1,0 +1,163 @@
+{
+  "id": "journal-of-cellular-physiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Cellular Physiology Research Submission",
+    "zh": "《细胞生理学杂志》研究稿"
+  },
+  "description": {
+    "en": "Original research for the Journal of Cellular Physiology (≤5,000 words, ≤5 displays and ≤50 references), with separate graphical TOC and cover letter.",
+    "zh": "适用于该刊原创研究（≤5000词、≤5个图表、≤50条文献），含独立图形目录及投稿信。"
+  },
+  "reference": {
+    "label": "Journal of Cellular Physiology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10974652/homepage/ForAuthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Abstract ≤300 words, 5–7 keywords. Main includes inline figures/tables and a separate figure-legend list.",
+        "zh": "摘要≤300词、关键词5–7个。主稿含原位图表及文末独立图题表。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "cover-letter",
+        "toc",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "toc": {
+          "en": "Graphical TOC (≤80 words or 3 sentences; 50 × 60 mm image)",
+          "zh": "独立图形目录（≤80词或3句、50×60毫米图）"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no competing interests.",
+        "zh": "仅当所有作者确认无利益冲突时勾选。"
+      },
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Enter a short running title of fewer than 40 characters.",
+        "zh": "填写少于40个字符的页眉短标题。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "permission",
+    "permission-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "toc-summary",
+    "toc-image",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "trial-registration",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "author-contributions",
+      "permission",
+      "competing-interests",
+      "data-availability",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

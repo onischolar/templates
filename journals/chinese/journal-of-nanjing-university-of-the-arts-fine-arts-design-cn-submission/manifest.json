@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-nanjing-university-of-the-arts-fine-arts-design-cn-submission",
+  "name": {
+    "zh": "《南京艺术学院学报（美术与设计版）》投稿稿",
+    "en": "Journal of Nanjing University of the Arts (Fine Arts & Design) Submission"
+  },
+  "description": {
+    "zh": "《南京艺术学院学报（美术与设计版）》中文研究论文，摘要300字以内、关键词3–6个，双语题名署名，圈码解释页注与数字参考文献。",
+    "en": "Chinese research, abstract ≤300 characters, 3–6 keywords, bilingual title and byline, circled explanatory notes and numbered references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-nanjing-university-of-the-arts-fine-arts-design-cn-submission/references.csl",
+  "reference": {
+    "label": "南京艺术学院学报（美术与设计版）官方来稿要求",
+    "url": "https://www.nua.edu.cn/2024/0829/c6154a108531/page.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "真实姓名、性别、出生年、出生地、工作或就学单位、职称或年级、研究方向。",
+        "en": "Actual name, gender, birth year and birthplace, affiliation, title or year of study, research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通讯地址、电话、电子邮箱。",
+        "en": "Mailing address, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实资助项目名称和编号。",
+        "en": "Actual project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -5,8 +5,8 @@
     "en": "MDPI Journal Manuscript"
   },
   "description": {
-    "zh": "适用于采用 MDPI 通用版式的期刊投稿稿。",
-    "en": "For submissions to journals using the standard MDPI layout."
+    "zh": "适用于采用 MDPI 通用版式的期刊投稿稿。Cells/Proteomes/Oceans/Poultry 单段摘要≤200词，Metabolites 与 Journal of Molecular Pathology 四段约250词，六刊关键词3–10个。",
+    "en": "For standard MDPI journal submissions. Cells, Proteomes, Oceans and Poultry use a single paragraph (≤200 words); Metabolites and Journal of Molecular Pathology use four headings (about 250 words), all six with 3–10 keywords."
   },
   "category": "journal",
   "lang": "en-US",
@@ -156,8 +156,8 @@
         "en": "Study registration (named)"
       },
       "description": {
-        "zh": "Nursing Reports 摘要末必填：前瞻性/回顾性注册的登记处、日期和编号；如未注册，说明未注册。",
-        "en": "Nursing Reports: prospective or retrospective registry, date and ID, or state that the study was not registered."
+        "zh": "Nursing Reports登记处、日期、编号或未注册；JMP、Oceans、Poultry实际预注册号。",
+        "en": "Nursing Reports: registry/date/ID or unregistered; JMP, Oceans and Poultry: actual relevant preregistration ID if applicable."
       }
     },
     "registration_blind": {
@@ -214,11 +214,65 @@
         "zh": "匿名稿专用，填写不识别作者的参与声明。",
         "en": "Public involvement statement without identifying details, for anonymous drafts."
       }
+    },
+    "contributions_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous contributions",
+        "zh": "匿名作者贡献"
+      },
+      "description": {
+        "en": "For Cells, Metabolites, Proteomes, JMP, Oceans and Poultry; omit identifying details.",
+        "zh": "Cells、Metabolites、Proteomes、JMP、Oceans、Poultry匿名声明。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous funding",
+        "zh": "匿名基金"
+      },
+      "description": {
+        "en": "For Cells, Metabolites, Proteomes, JMP, Oceans and Poultry; omit identifying details.",
+        "zh": "Cells、Metabolites、Proteomes、JMP、Oceans、Poultry匿名声明。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "ethics_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous ethics statement",
+        "zh": "匿名伦理声明"
+      },
+      "description": {
+        "en": "For Cells, Metabolites, Proteomes, JMP, Oceans and Poultry; omit identifying details.",
+        "zh": "Cells、Metabolites、Proteomes、JMP、Oceans、Poultry匿名声明。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "consent_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous consent statement",
+        "zh": "匿名知情同意"
+      },
+      "description": {
+        "en": "For Cells, Metabolites, Proteomes, JMP, Oceans and Poultry; omit identifying details.",
+        "zh": "Cells、Metabolites、Proteomes、JMP、Oceans、Poultry匿名声明。"
+      },
+      "default": "",
+      "setup": false
     }
   },
   "slotOrder": [
     "simple-summary",
     "highlights",
+    "highlights-findings",
+    "highlights-implications",
     "abstract",
     "abstract-background-objectives",
     "abstract-methods",
@@ -226,8 +280,12 @@
     "abstract-conclusions",
     "key-contribution",
     "body",
+    "ai-research",
+    "ai-research-blind",
     "supplementary-materials",
     "acknowledgements",
+    "ai-writing",
+    "ai-writing-blind",
     "appendix",
     "bibliography"
   ],
@@ -245,7 +303,9 @@
       "public_involvement"
     ],
     "privateSlots": [
-      "acknowledgements"
+      "acknowledgements",
+      "ai-research",
+      "ai-writing"
     ]
   }
 }

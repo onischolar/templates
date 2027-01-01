@@ -5,18 +5,18 @@
     "en": "Current Research in Chinese Linguistics Submission"
   },
   "description": {
-    "zh": "適用於《中國語文通訊》中文語言學論文投稿及錄用稿件。",
-    "en": "For research articles and reviews submitted to Current Research in Chinese Linguistics."
+    "zh": "《中國語文通訊》中文語言學研究稿：單行距、20頁以內，雙語提要和作者年引文。",
+    "en": "Chinese-language research manuscripts for Current Research in Chinese Linguistics, single-spaced, at most 20 pages, with bilingual abstracts."
   },
   "category": "journal",
   "class": "article",
   "lang": "zh-TW",
-  "requires": "0.18.4",
+  "requires": "0.19.0",
   "reference": {
     "label": "中國語文通訊 投稿指南",
     "url": "https://crcl.ojhhk.com/CN/column/column30.shtml"
   },
-  "citationStyle": "generic-style-rules-for-linguistics",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-research-in-chinese-linguistics-submission/references.csl",
   "params": {
     "title_en": {
       "type": "string",
@@ -47,6 +47,28 @@
       "description": "填寫實際資助；錄用後具名稿使用。",
       "default": "",
       "setup": false
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "參考文獻拼音譯文",
+        "en": "Romanized references"
+      },
+      "description": {
+        "zh": "每行填引用鍵=完整拼音譯文；已有題錄譯文不重複。",
+        "en": "One citation-key=complete romanized reference per line. Existing reference translations are not repeated."
+      },
+      "default": "",
+      "setup": false
     }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
   }
 }

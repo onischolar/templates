@@ -1,0 +1,219 @@
+{
+  "id": "laryngo-rhino-otologie-case-report-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "de-DE",
+  "name": {
+    "en": "Laryngo-Rhino-Otologie Case Report Submission",
+    "zh": "《耳鼻咽喉科学》病例投稿稿"
+  },
+  "description": {
+    "en": "Case report (Der interessante Fall) for Laryngo-Rhino-Otologie. Inline short references; abstracts and keywords are not submitted.",
+    "zh": "适用于《耳鼻咽喉科学》的病例稿，正文简短著录，不提交摘要及关键词。"
+  },
+  "reference": {
+    "title": "Laryngo-Rhino-Otologie Autorenrichtlinien (19.12.2024)",
+    "url": "https://www.thieme.de/statics/dokumente/thieme/final/de/dokumente/zw_laryngo-rhino-otologie/Tabelle_Autorenhinweise_LRO.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/laryngo-rhino-otologie-case-report-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Case reports omit abstract and keywords; title page, acknowledgments and separate display files export independently.",
+        "zh": "病例不列摘要关键词；题名页、致谢及图表可分别导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "ack-file",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "appendix",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "ack-file": {
+          "en": "Separate acknowledgments",
+          "zh": "独立致谢"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English title, maximum 100 characters including spaces.",
+        "zh": "英文题名，最多100字符（含空格）。"
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript language",
+        "zh": "正文语种"
+      },
+      "description": {
+        "en": "German for first submission; English only for the optional translated version at revision.",
+        "zh": "初投稿德语；修改阶段可选额外英文版本。"
+      },
+      "default": "de",
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "en": "Deutsch",
+          "zh": "德语"
+        },
+        "en": {
+          "en": "English (revision)",
+          "zh": "英语（修改稿）"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "video-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "data-availability",
+      "consent-publication"
+    ]
+  }
+}

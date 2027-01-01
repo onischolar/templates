@@ -13,6 +13,9 @@
   let journal = value("journal_name")
   let med=lower(journal) in ("medicina","medicina-lithuania","medicina (lithuania)","medicina (kaunas)")
   let nursing=lower(journal)=="nursing reports"
+  let targeted=lower(journal) in ("cells","metabolites","proteomes","journal of molecular pathology","jmp","oceans","poultry")
+  let plain-abstract=lower(journal) in ("cells","proteomes","oceans","poultry")
+  let safe-slot(k)=slots.at(if meta.is_blind{k+"-blind"}else{k},default:none)
   let abs-parts=if med {
     (("abstract-background-objectives",[Background and Objectives:]),("abstract-methods",[Materials and Methods:]),
       ("abstract-results",[Results:]),("abstract-conclusions",[Conclusion:]))
@@ -119,22 +122,30 @@
       if filled(simple){block({set par(first-line-indent:0pt);simple})}
     }
     let highlights=slots.at("highlights",default:none)
+    let findings=slots.at("highlights-findings",default:none)
+    let implications=slots.at("highlights-implications",default:none)
     let highlights-required=lower(journal) in ("smart cities","systems","forecasting","advances in respiratory medicine","arm") and lower(shown) in ("article","research article")
-    if filled(highlights) or (highlights-required and writing){
+    if filled(highlights) or (highlights-required and writing) or filled(findings) or filled(implications){
       block(above:11pt,below:6pt,text(weight:"bold")[Highlights])
       if filled(highlights){block({set par(first-line-indent:0pt);highlights})}
+      if filled(findings){block({set par(first-line-indent:0pt);strong([What are the main findings?]);findings})}
+      if filled(implications){block({set par(first-line-indent:0pt);strong([What are the implications of the main findings?]);implications})}
     }
     if "abstract" in slots or structured.len()>0 or filled(registration) or (nursing-research and writing) {
       v(11pt)
       block(above: 3pt, below: 6pt, text(weight: "bold")[Abstract])
       set par(first-line-indent: 0pt)
-      if "abstract" in slots {slots.abstract; if filled(slots.abstract) and structured.len()>0 {parbreak()}}
-      for (i,p) in structured.enumerate() {
+      if "abstract" in slots {slots.abstract; if filled(slots.abstract) and structured.len()>0 {if plain-abstract{[ ]}else{parbreak()}}}
+      let parts=if targeted and not plain-abstract and filled(registration) and structured.len()>0{abs-parts.filter(p=>filled(slots.at(p.first(),default:none)) or p.first()=="abstract-methods")}else{structured}
+      for (i,p) in parts.enumerate() {
         if i>0 {[ ]}
-        [#strong(p.last()) #slots.at(p.first())]
+        if plain-abstract{slots.at(p.first())}
+        else{[#strong(p.last()) #slots.at(p.first(),default:[])]}
+        if targeted and not plain-abstract and p.first()=="abstract-methods" and filled(registration){[ #registration]}
       }
+      if targeted and filled(registration) and (plain-abstract or structured.len()==0){[ #registration]}
     }
-    if filled(registration) or (nursing-research and writing){
+    if not targeted and (filled(registration) or (nursing-research and writing)){
       block[
         #set par(first-line-indent:0pt)
         #if filled(registration){registration}else{strong([Registration status:])}
@@ -155,7 +166,17 @@
     }
     line(length: 100%, stroke: 0.35pt)
     set heading(numbering: "1.1.")
-    slots.body
+    if filled(safe-slot("ai-research")){
+      let body=slots.body
+      let nodes=if filled(body){body.at("children",default:(body,))}else{()}
+      let start=nodes.position(e=>e.func()==heading and e.depth==1 and lower(number-text(e.body)) in ("method","methods","materials and methods","material and methods","methodology"))
+      let disclosure()={heading(level:2,numbering:none)[Use of generative AI in research];safe-slot("ai-research")}
+      if start!=none{
+        let next=nodes.slice(start+1).position(e=>e.func()==heading and e.depth==1)
+        let stop=if next==none{nodes.len()}else{start+1+next}
+        nodes.slice(0,stop).join();disclosure();nodes.slice(stop).join()
+      }else{nodes.join();heading(numbering:none)[Materials and Methods];disclosure()}
+    }else{slots.body}
     if filled(slots.at("supplementary-materials",default:none)){
       block(width:100%,sticky:true,strong([Supplementary Materials:]))
       slots.at("supplementary-materials")
@@ -172,12 +193,19 @@
       statement([Institutional Review Board Statement:], value("ethics"),required:true)
       statement([Informed Consent Statement:], value("consent"),required:true)
     }
-    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }),required:true)
-    if not meta.is_blind and "acknowledgements" in slots {
-      heading(numbering: none)[Acknowledgments]
-      slots.acknowledgements
+    if meta.is_blind{
+      statement([Author Contributions:],value("contributions_blind"))
+      statement([Funding:],value("funding_blind"))
+      statement([Institutional Review Board Statement:],value("ethics_blind"))
+      statement([Informed Consent Statement:],value("consent_blind"))
     }
-    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }),required:true)
+    statement([Data Availability Statement:], value(if meta.is_blind { "anonymous_data" } else { "data" }),required:not targeted or not meta.is_blind)
+    if (not meta.is_blind and "acknowledgements" in slots) or filled(safe-slot("ai-writing")){
+      heading(numbering: none)[Acknowledgments]
+      if not meta.is_blind and "acknowledgements" in slots{slots.acknowledgements}
+      if filled(safe-slot("ai-writing")){parbreak();safe-slot("ai-writing")}
+    }
+    statement([Conflicts of Interest:], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }),required:not targeted or not meta.is_blind)
     statement([Reporting Guideline:], report-guide,required:nursing-research)
     statement([Patient and Public Involvement:], public-involvement,required:nursing-research)
     if "appendix" in slots {
